@@ -1,0 +1,20 @@
+{
+  "name": "Avatar World \u2014 Uptown Waterloo",
+  "short_name": "Uptown",
+  "start_url": ".",
+  "display": "fullscreen",
+  "background_color": "#7b2cbf",
+  "theme_color": "#7b2cbf",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

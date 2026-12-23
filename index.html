@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7b2cbf" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Uptown Waterloo" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" type="image/png" href="icon-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Avatar World — Uptown Waterloo</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🌈 Avatar World <span>Mini Studio</span></h1>
+    <p class="tagline">Be whoever you want! Create your own character.</p>
+  </header>
+
+  <main>
+    <nav id="tabs" aria-label="Categories"></nav>
+
+    <section class="stage-wrap">
+      <div class="stage-card">
+        <svg id="stage-svg" viewBox="0 0 420 640" role="img" aria-label="Your avatar"></svg>
+      </div>
+      <div class="actions">
+        <button id="btn-play" class="action primary">▶ Play in Uptown Waterloo</button>
+        <button id="btn-random" class="action" title="Surprise me">🎲 Randomize</button>
+        <button id="btn-photo" class="action" title="Photo mode">📸 Photo</button>
+        <button id="btn-png" class="action" title="Download as image">🖼️ Save PNG</button>
+        <button id="btn-reset" class="action" title="Start over">↩️ Reset</button>
+      </div>
+    </section>
+
+    <aside id="panel" aria-label="Customization options"></aside>
+  </main>
+
+  <!-- ===== Uptown Waterloo world mode ===== -->
+  <section id="world-mode" hidden>
+    <div class="world-topbar">
+      <button id="btn-studio" class="action small-action">🎨 Studio</button>
+      <div id="hud-coins" class="hud-pill">🪙 10</div>
+      <button id="btn-objectives" class="action small-action">📜 Objectives</button>
+      <button id="btn-trophies" class="action small-action">🏆 Trophies</button>
+      <button id="btn-shop-world" class="action small-action">🛍️ Shop</button>
+      <button id="btn-night" class="action small-action">🌙 Nighttime</button>
+      <button id="btn-season" class="action small-action">❄️ Winterloo</button>
+      <button id="btn-rain" class="action small-action">🌧️ Rainy Day</button>
+      <button id="btn-sky" class="action small-action" title="Cycle the sky mood">🌇 Golden Hour</button>
+      <button id="btn-photo" class="action small-action">📸 Photo</button>
+    </div>
+    <div id="quest-banner" hidden></div>
+    <ul id="objectives" hidden></ul>
+    <div class="world-card">
+      <svg id="world-svg" viewBox="0 0 780 640" role="img" aria-label="Uptown Waterloo"></svg>
+      <div id="minimap" aria-hidden="true">
+        <div class="mm-zone" style="flex:900">Albert St. 🏠</div>
+        <div class="mm-zone" style="flex:960">King St. ☕</div>
+        <div class="mm-zone" style="flex:890">Public Square 🎷</div>
+        <div class="mm-zone" style="flex:700">Market 🍅</div>
+        <div class="mm-zone" style="flex:1050">Waterloo Park 🦆</div>
+        <div class="mm-zone" style="flex:800">Laurel Trail</div>
+        <div id="mm-marker">🚶</div>
+      </div>
+      <div id="inside" hidden><svg id="inside-svg" viewBox="0 0 780 640" role="img" aria-label="Inside a Uptown building"></svg></div>
+      <div id="prompt" hidden></div>
+      <button id="btn-photo-exit" hidden>✕ Exit Photo Mode</button>
+      <div id="photo-caption" hidden></div>
+      <div class="touch-controls">
+        <button id="t-left" aria-label="Walk left">◀</button>
+        <button id="t-use" aria-label="Interact">E</button>
+        <button id="t-right" aria-label="Walk right">▶</button>
+      </div>
+    </div>
+    <p class="hint">Stroll with ← → or A/D · Press <b>E</b> to interact · Say hi to the locals!</p>
+  </section>
+
+  <!-- ===== modal + toast ===== -->
+  <div id="modal" hidden><div id="modal-card"><button id="modal-x" aria-label="Close">✕</button><div id="modal-body"></div></div></div>
+  <div id="toast"></div>
+
+  <footer>
+    Fan-made practice clone inspired by avatar-creator games. All artwork is original.
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/world.js"></script>
+</body>
+</html>

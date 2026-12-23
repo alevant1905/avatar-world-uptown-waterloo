@@ -1,0 +1,668 @@
+# Avatar World — Uptown Waterloo Edition 🌈🍁
+
+A fan-made, browser-based avatar-creator game set in **Uptown Waterloo, Ontario**.
+Create your character in the Studio, then stroll through a side-scrolling tribute
+to the neighbourhood — Public Square, King Street shops, the farmers' market,
+the ION station, and Waterloo Park with Silver Lake, the Grist Mill and Eby Farm.
+
+**All artwork and code in this project are original** (hand-drawn SVG shapes);
+real place names are used only as factual references.
+
+## How to play
+
+Open `index.html` in any modern browser — no server or install needed.
+
+### 1. 🎨 Studio — design your avatar
+- **Hair** — 14 styles (incl. Waves, Top Knot, Mohawk), 11 colours, 6 skin tones
+- **Face** — eyes, eyebrows, mouths, blush
+- **Clothes** — tops (incl. Flannel & Maple Sweatshirt), bottoms (incl. Joggers), shoes (incl. High Tops), accessories (incl. Backpack & Bucket Hat) × 12 colours
+- **Scene** — 5 photo backgrounds
+- 🎲 Randomize · 📸 Photo mode · 🖼️ Save PNG · ↩️ Reset
+
+### 2. ▶ Play — explore Uptown Waterloo
+You start at the front door of **85 Albert St** 🏠 (yes, *your* house — porch light,
+welcome mat and flower pots included). Walk with **← → / A D** (or the on-screen
+buttons), press **E** to interact.
+
+**The stroll (west → east):**
+1. **Albert Street** — Victorian-style homes (#81, #83, **85 — yours!**) with porches,
+   chimneys and lit windows at night; **Carnegie Green** parkette with gazebo and bench.
+   At your door: take a nap 💛 or jump back to the Studio.
+2. **King Street** — Huether Hotel, café, bookshop, boutique, bus shelter, banner lamp,
+   bike rack, fire hydrant, parked cars and a crosswalk
+3. **Waterloo Public Square** — fountain, bunting, patio umbrellas, Willis Way sign,
+   busker, flower planters, ION station & train, condo towers on the skyline
+4. **Farmers' Market** — striped stalls, string lights, bakery sign
+5. **Waterloo Park** — Silver Lake with ducks, reeds and a sailboat, boardwalk,
+   Grist Mill (1806, enterable!), Eby Farm barn, animals, benches and trees
+6. **Laurel Trail** — a leafy eastern extension: a winding creek, **Trail Treats**
+   ice cream stand, a community **mural wall**, benches and big shade trees
+
+**Mini-games (earn 🪙 coins):**
+| Spot | Game |
+|---|---|
+| King St. Café | ☕ Latte-art timing bar |
+| Public Square | 🎷 Jam with the busker |
+| ION Station | 🚊 Memory match (fewer moves = bigger tip) |
+| Farmers' Market | 🍅 Scavenger hunt |
+| Eby Farm | 🐄 Catch-the-snacks basket game |
+| ION Station | 🚊 Ride the light rail — watch Uptown glide past the windows (+5 🪙) |
+| King St. bus stop | 🚌 Ride GRT Route 7 across Uptown (+6 🪙) |
+| Seven Shores Cafe | 🥐 Order breakfast & sticky buns (+3 🪙) · buy buns to go (2 🪙) |
+| Huether Pub (in the hotel) | 🍺 Order a root beer float (+3 🪙) or listen to a song |
+| Trail Treats (Laurel Trail) | 🍦 Cones, maple fudge bars & berry sorbet (+3 🪙) |
+
+**World features:**
+- 🌧️ **Rainy-day weather** — a third weather toggle brings pitter-pattering rain, puddles with ripples on every street, and a red umbrella for your avatar (stacks with Winterloo and night for proper moody Uptown evenings!) — and Seven Shores has a cozy line for wet days
+- ❄️ **Winterloo mode** — one button turns the seasons: snow drifts on every street, snowy roofs and treetops, a snowman on frozen Silver Lake, and the Public Square fountain becomes a **skating rink** with skaters and a winter-only mini-game (⛸️ land your spins to earn coins + a special objective)
+- 🌙 **Day/Night toggle** — nights bring stars, lamp glows, lit shop *and house* windows, a glowing porch light at 85 Albert St, and Lumen-style light beams (pair it with snow for a proper Winterloo evening!)
+- 🚌 **GRT Route 7** — hop on a bus at the King St. stop and ride it all the way to Waterloo Public Square (the traffic light on King St. even cycles green → yellow → red!)
+- 🥐 **Seven Shores Community Cafe** — the real community-owned cafe (10 Regina St N) is on King Street: order the Urban Farmer, Uptown Omelette, buttermilk pancakes or their famous in-house sticky buns
+- 🪟 **Storefront window displays** — the Huether Hotel, café, Seven Shores and boutique all show their goods in the windows
+- 🚊 **Ride the ION** — board the light rail at Public Square Station and watch the whole city scroll past the windows on a smooth automatic ride
+- 💦 **Splash Pad** by Silver Lake in Waterloo Park — jets, fountains and micro-mists (shut down for Winterloo, of course)
+- 🐶 **Adopt a puppy** at Eby Farm (play the feeding game once) — it follows you around from home; press E to pet it
+- 🗺️ **Minimap** with all six districts (Albert St. → King St. → Public Square → Market → Waterloo Park → Laurel Trail)
+- 🏠 **Home sweet home** — nap at your porch, hear about it from the neighbour, see it glow at night
+- 🏘️ **Realism pass** — clapboard-sided two-storey homes with shingled roofs, brick chimneys, shutters and flower boxes; sidewalk seams, street-name plates, a numbered mailbox at 85, bike racks, litter bins, café A-frames, drifting clouds, birds, a glowing sun, detailed parked cars, a picnic table and a squirrel in Waterloo Park
+
+**Shop (Willis Way Wears):** spend coins on originals — the **Uptown Collection**
+(Uptown Cap, Market Tote, Maple Scarf) plus a Jazz Fest Tee. Bought items appear
+in your Studio wardrobe. Collect the full Collection for the 🏆 trophy!
+
+**Quests** (talk to the 👋 neighbour on Albert St, or the 🎪 friend at Public Square):
+| Quest | Story | Reward |
+|---|---|---|
+| 🧶 Bitsy Got Loose | The neighbour's orange cat escaped — find her glowing near the Farmers' Market and carry her home | 8 🪙 |
+| 🎵 The Lost Sheet Music | The busker's pages blew across Uptown — collect all 3 (ION station, Grist Mill, your porch on Albert St) | 12 🪙 |
+| ⛄ The Snow King | *Winterloo only* — pack three rounds of snow at the Carnegie Green gazebo and crown the Snow King | 10 🪙 + 🌟 **UPTOWN HERO** finale |
+
+Finish all three for the UPTOWN HERO trophy and a confetti celebration. An active quest
+always shows a golden banner under the topbar and a bobbing marker on the street.
+
+**🐶 Side quest: A Good Doggo's Day** — after the main quests (and if you've adopted
+the pup), the neighbour has one more idea: take the doggo out on the town! Show them
+to the busker at Public Square 🎷, treat them to Seven Shores 🥐 (a bun on the house),
+then head home for **12 🪙 and the A GOOD DOGO'S DAY trophy**. The golden banner tracks
+the outing wherever you are.
+
+**🐾 Fashion Doggo** — all four tricks *plus* the red bandana? That's a trophy too.
+
+**🐈 Bitsy sightings** — keep an eye out: Bitsy the cat has been seen napping on the
+King Street sidewalk and behind the Grist Mill. Walk past and you'll spot her.
+
+**🎨 Seasonal mural** — the Laurel mural's story changes with the weather: a Winterloo
+repaint in winter, a rainy-day tie-dye when it pours.
+
+**🗺️ Uptown Explorer** — walking into each district for the first time earns a
+"District discovered!" toast: Albert St. → King Street → Public Square → Farmers'
+Market → Waterloo Park → Laurel Trail. See all six and unlock the **Uptown Explorer**
+trophy 🏆 (plus a new objective row).
+
+**🧣 Puppy Bandana** — a dashing red bandana for your pup is now for sale at Willis
+Way Wears (6 🪙). Buy it and the dog wears it everywhere — it stacks with the
+trick-star red collar for maximum good-doggo.
+
+**🌙 Weather flavor** — every weather toggle now comments on the mood: glowing lamps
+at nightfall, umbrellas up in the rain, rink talk for Winterloo.
+
+**📸 Photo mode** (new Studio tab) — strike a pose (stand, wave, cheer, heart, dance)
+and snap an instant polaroid of your avatar in Uptown Waterloo, captioned and
+date-stamped. Save it as a picture!
+
+**🛋️ Room decorating** — visit 85 Albert St and choose "Decorate our room": pick a
+wallpaper, a floor, and furnish with a sofa, rug, TV, lamp, plant and wall art.
+Your choices save automatically and count toward an objective.
+
+**🥮 Sticky-bun gifting** — buy buns to go at Seven Shores and gift them to any of
+the six Uptown locals. Three buns to one friend earns the **Uptown Besties** trophy
+(+5 🪙 and confetti!). "The way to the heart is through baked goods."
+
+**🚪 Go inside the buildings** — just like the real game! Step through the door at
+**85 Albert St** and wander your own decorated living room — your wallpaper, floor
+and furniture from Room Decorating appear for real, plus a puppy bed, food bowls,
+mustard curtains, a wall clock, a bookshelf, a coat rack and a little staircase.
+Every interior is packed with detail:
+
+- **Seven Shores Community Cafe** — chalkboard menu, pastry case (grab buns to go
+  right from the case), bistro tables, a community board of Uptown facts, a
+  barista at the counter and hanging plants.
+- **Willis Way Wears** — clothing racks, gold-framed mirror that makes you strike
+  a pose, mannequins, a fitting room and the register.
+- **Huether Hotel** — ring the reception bell, call home from the red phone box,
+  ride the brass elevator, admire the concierge and the key rack, peek at the
+  luggage cart — or step through the arch into the pub 🍺.
+- **Abraham Erb Grist Mill (1806)** — wander past the slowly **spinning water
+  wheel** with its rushing creek and splash, the great millstones, the grain
+  chute, grain sacks and flour barrels.
+- **The ION** — strap handles to hold, a route map, and a glowing
+  “NEXT STOP: EVERYWHERE” board as the scenery rolls by.
+
+Walk with ← →, press **E** at the 🚪 door to step back outside.
+
+**🐈 Bitsy at the mural** — the neighbour's great escape from Quest One has been holding
+court under the Laurel mural ever since. Sneak up on the orange cat for a purr session
+(and a one-time tip for services as official mural cat).
+
+**🕵️ Eight street secrets** — the streets of Uptown are full of little moments, just
+like the real game. Press **E** to peek in the **mailbox** on Albert St (a postcard
+from Lake Erie!), take five on the **bench**, read the **Uptown Times** news rack on
+King St., toss a coin in the **Public Square fountain**, befriend the **ducks** of
+Silver Lake, salute the park **squirrel**, find a secret note under the **picnic
+table**, and chat with the **balloon seller** on Laurel Trail. Each one pays coins —
+find all eight for the **STREET DETECTIVE** trophy 🕵️ (and a new objective row).
+
+**🕊️ Street life** — pigeons perch on King St., Public Square and the Farmers' Market
+(walk up too close and *SPLOT!* — they scatter), butterflies flutter over Waterloo
+Park, and a new **paperboy** on King St. will trade you the latest Uptown headlines
+(and loves a sticky bun, like everyone else). The Studio wardrobe grew too: two new
+hairstyles (**Hime Cut**, **Side Swept**) and three new extras (**Beret**,
+**Flower Crown**, **Star Cheek** stickers).
+
+**🎷 Jazz Fest night** — toggle 🌙 Nighttime and wander to Public Square: the bunting
+strings up with glowing lights, a golden **♪ JAZZ NIGHT ♪** sign lights up under the
+square banner, music notes drift over the busker's stage, and your friend at the
+square has special jazz-night chatter. First visit earns a front-row toast!
+
+**🖼️ Family portrait** — visit 85 Albert St and choose "Hang a family portrait": a
+golden-framed picture of you and your pup appears on the wall above the bookshelf
+inside the house (the neighbour insists on paying — +5 🪙).
+
+**🎾 Fetch with Bitsy** — the mural modal now offers "Play fetch with Bitsy": toss
+the ball and Bitsy becomes a blur of orange. First game earns her leftover favourite
+ball (+3 🪙), and she has a new line for every round after that.
+
+**🚸 Street polish** — zebra crosswalks at the Albert/King corner and along King St.,
+manhole covers, a ★ WELCOME TO UPTOWN WATERLOO ★ sign at the west end of King Street,
+and all the little road details that make a town feel real.
+
+**💧 Puddle hopping** — toggle 🌧️ rain and hunt for the three special puddles on
+Albert St., King St. and Public Square. Hop them for a splash and +1 🪙 each.
+
+**📸 Bitsy photo-bomb** — the mural modal now offers "Photograph Bitsy": the perfect
+mid-blink shot lands on Seven Shores' community board (+5 🪙). She has opinions
+about second takes.
+
+**🥐 Today's bake** — the Seven Shores regular on King St. now answers "Ask about
+today's bake" with a different fresh-out-of-the-oven line every visit: cardamom
+buns, honey-glazed sticky buns, oat-and-maple cookies…
+
+**🔑 Room 1906** — inside the Huether lobby, ask the concierge about Room 1906 (the
+year the mill was built!) and receive a heavy brass key. On the house for a good
+guest — plus a bellhop tip (+4 🪙).
+
+**🍮 New treat** — Trail Treats adds the **Maple Taffy Swirl**: warm maple taffy
+swirled into cold vanilla, poured fresh like at the old-time sugar shacks.
+
+**🦉 Night watch** — at night an owl moves into the Grist Mill chimney (visit after
+dark for a hoo), fireflies flicker over Laurel Trail, and lantern glows warm up the
+east end of the trail.
+
+**🐶 Doggo moments & poses** — take the pup to Silver Lake and it finds the best
+driftwood stick in the Waterloo Region. The Studio photo tab gained two poses:
+**Sit** 🪑 and **Peace** ✌️.
+
+**⛄ Snow angel** — during Winterloo, visit the Carnegie Green gazebo and flop into
+the fresh snow for a perfect snow angel (+2 🪙 from an old mittens pocket).
+
+**🪟 Window seat** — Seven Shores now has the best seat in the cafe: the King St.
+window seat. People-watching, cider optional.
+
+**📜 History plaque** — a bronze plaque outside the Huether tells the building's
+story (hoteliers, musicians, one very good breakfast). Readers find a coin: +3 🪙.
+
+**📢 Stop requested** — wait at the GRT stop on King St. and the driver announces
+the next stop for you. Smooth ride!
+
+**🌾 Grind a sack of flour** — inside the Grist Mill, turn the crank by the stones
+and grind a sack of flour for the Uptown bakers (+2 🪙, the miller insists).
+
+**🌃 Neon nights** — at night the King St. shops glow with neon **OPEN** signs, a
+shooting star streaks over Uptown, and Silver Lake shimmers.
+
+**🛎️ Night clerk** — ring the Huether bell after dark and the night clerk looks up
+from the crossword for a quieter, cosier welcome.
+
+**🎾 Splash-pad ball** — the pup retrieves a splash-pad tennis ball like a champion
+(summer only — it's a fountain, not a snowdrift).
+
+**🍁 UPTOWN LOCAL** — the big one: collect the special moments — jazz night, the
+mill owl, the family portrait, the brass key, Bitsy's photo, the puddle hops, the
+best stick in the region — and earn the **UPTOWN LOCAL** trophy 🏆 (+10 🪙). You're
+not a visitor anymore. You're one of us.
+
+**✨ Fourteen hidden moments** — the town is full of little one-time wonders, if
+you know where to look: blow a **dandelion** on Albert St., find a dropped
+**library book** by the gazebo, cross King Street **like a local**, admire the
+**bandana pup** (if yours wears one), spot a **rainbow during the rain**, lace up
+at the **Winterloo rink**, catch the busker's **encore**, play the **street piano**
+by the ION (+2 🪙), meet the judging **sparrow** at the market, hear the **mill
+creek frog** at night, dodge a marching **farm chicken** (+1 🪙), reach the **east
+end of Laurel Trail**, and see the **porch light at number 85** glow after dark —
+plus a hidden **fourth puddle** by the picnic table and a **snow-globe gazebo** on
+a winter night.
+
+**☕ More inside** — the cafe now has a **free refill tap** (Uptown hospitality,
++1 🪙), the boutique mannequin has **this season's look**, the mural has a
+guestbook to **sign** (+2 🪙), our porch pots need **watering** (+1 🪙), and the
+Huether serves **buttermilk pancakes** with local maple syrup (+2 🪙).
+
+**🌦️ Weather through the windows** — the interiors watch the weather with you: rain
+streaks down the glass at 85 Albert St and Seven Shores, and snowflakes drift past
+when Winterloo hits. Toggle 🌧️ or ❄️ and peek inside!
+
+**🎾 Puppy trick training** — if you've adopted the Eby Farm puppy, visit 85 Albert St
+and choose "Teach the pup a trick": land the timing bar to teach **Sit, Spin, High Five
+and Shake Paw**. Learn all four for the **Good Doggo** trophy 🏆 — and a dashing red
+collar with a golden tag for your very good dog.
+
+**🎣 Fishing at Silver Lake** — a new wooden dock sits by the boardwalk in Waterloo Park. Press E and cast away: land three bobber-timing reels to land the perch. In Winterloo you'll ice-fish instead — patience is everything!
+
+**🥮 Kitchen baking at 85 Albert St** — our house now has a sticky-bun kitchen. Mix the dough, bake at 180°C, glaze with caramel, and the whole street smells amazing. First batch earns the **Baker badge** (+3 🪙); every batch after adds to your sticky-bun count.
+
+**🎁 Daily gift box** — the neighbours leave a little gift box on our porch step. Open it once a day for coins and a handwritten note — it refills at midnight!
+
+**💇 Free salon blowout** — visiting Willis Way Wears? The Uptown Salon throws in a free blowout: a surprise new hairstyle every visit, with a tip the first time.
+
+**🎩 Dog Top Hat** — the boutique now sells a dashing top hat for your pup (5 🪙), stackable with the Puppy Bandana. Fashion Doggo never looked so dapper.
+
+**🚲 Willis Wheels bike rental** — a rental stand with two trusty bikes now sits on Albert Street. Press E to saddle up and pedal the whole uptown loop in rhythm — past the gazebo, down King Street, and home again.
+
+**💼 Barista shift at Seven Shores** — pull a shift behind the counter of the community cafe! Four customers in the morning rush, each served to the rhythm. Community-owned pride pays +2 🪙 a serve.
+
+**🎾 Two bonus pup tricks** — the trick training expands to six: teach the pup **Roll Over** 🔄 and **Play Bow** 🎀 on top of the original four. (Good Doggo still honours your first four.)
+
+**🪁 Carnegie Green moments** — keep your eyes on the sky: a kite dances over the gazebo on summer days. And keep an ear out for every little moment hiding around town.
+
+**💄 Lip colours in the Studio** — the Face tab now has a Lip Colour row: Natural, Rose, Berry, Coral or Plum, tinting your character's smile live. 🎲 Random looks include lip colour too!
+
+**🏆 Trophy Cabinet** — a new 🏆 button in the top bar opens your shelf: Uptown Explorer, Street Detective, Uptown Local, Good Doggo, Fashion Dogo, Uptown Besties, Quest Champion and the Uptown Collection — earned ones light up with their story.
+
+**🎫 ION conductor badge** — ask the conductor for a badge before boarding (one per rider, +3 🪙). "Ding-dong — next stop, proud!"
+
+**🤝 Market haggle** — at the Farmers' Market, chat up the tomato grower and haggle for a bargain with two rounds of charm.
+
+**📰 Paper round helper** — the King Street paperboy now lets you help with the Saturday round: toss three Uptown Times onto the right doorsteps.
+
+**🧶 Dog sweater** — the boutique's newest find: a mint-green sweater for your pup (7 🪙), layering with the bandana, top hat and collar.
+
+**🏭 Button Factory arts wall** — on Laurel Trail, the old Button Factory keeps making things: giant painted buttons now brighten its wall. Plus new moments hiding at the Huether (night bell), Public Square (bubbles!) and under the park maples.
+
+**🧊 Fridge at 85 Albert St** — step inside our house and open the fridge: lemonade, leftovers… and a coin taped inside by the neighbour's prankster kid.
+
+**🥕 Garden patch at 85 Albert St** — tend the backyard garden: plant the neighbour's seed swap the first time (+2 🪙), then watch the carrots, beans and sunflowers grow visit to visit.
+
+**🥖 Seven Shores bake case** — peek in the community cafe's glowing bake case: cardamom buns, oat-maple cookies, and the day-old shelf (a bargain and a secret).
+
+**🖼️ Mural gallery wall** — beside the Laurel mural, a rotating wall of mini-masterpieces by Uptown kids. Find your own old scribble and feel very seen (+2 🪙).
+
+**📚 Little library box** — a FREE BOOKS box now stands on Albert St: leave a book, take a book. A dragon story with a dog on the cover is tonight's pick.
+
+**🙌 High-five the driver** — the GRT Route 7 driver has a fist the size of a brake pedal. One high-five, +1 🪙, and now he has to high-five every rider.
+
+**📜 Huether stories** — the desk clerk at the Huether Hotel leans in and shares over a century of King Street history (+2 🪙, story hour included).
+
+**👢 Dog rain boots** — the boutique's tinyest find yet: sky-blue rain boots for the pup (4 🪙). Puddle-proof since the day they arrived.
+
+**Plus new moments**: a window-shopping spree on King Street, a bird-crumbling queue in Waterloo Park, and firefly counting after dark.
+
+**❄️ Winterloo seasonal spots** — toggle winter and two new spots pop up around town: the **Snow Cone Hut** on King Street (layer three syrups on the rhythm bar) and the **sledding hill** by the Farmers' Market (three runs, maximum giggles).
+
+**🎂 Birthday party at number 85** — throw a party on the porch: cake from Seven Shores, lemonade from the fridge, the whole street for cards (+3 🪙, confetti guaranteed).
+
+**🪞 Hall mirror + 📖 story time** — step inside our house and check the hall mirror (the neighbour pays compliments in coin), or visit Seven Shores for story time with the regulars and one very good pup.
+
+**🐠 Rainbow trout** — land a perfect 3/3 fishing session at Silver Lake and the whole dock cheers: +3 🪙 bonus catch.
+
+**✨ More Uptown life** — string lights strung across Albert Street, a parade-marshal snail on rainy King Street, an umbrella two-step in the rain at Public Square, and a BUSKER CARNIVAL poster flapping by the ION platform.
+
+**📢 ION platform announcements** — hear the two-stanza platform announcement at the ION ("Mind the gap, and enjoy the ride") with a little thank-you coin.
+
+**🧀 Market tasting flight** — the Farmers' Market now offers a tasting flight: cheddar cube, jam tartlet, and one 'artisanal' pickle.
+
+**💈 The barber's chair** — Willis Way Wears added a barber beside the salon: a sharp random trim, King Street ready (+3 🪙 first visit).
+
+**🌟 Trick showcase** — pup with four tricks learned? A new home button lets them perform the whole routine for the whole street (+4 🪙, confetti, collections passed hat in hand).
+
+**🖌️ Paint the mural** — an artist at the Laurel mural hands you a brush: three steady strokes and your mark joins the mural forever.
+
+**🎵 Jukebox at Seven Shores** — a new cafe hotspot: request a song, from tea-radio swingy to the sticky bun song.
+
+**📸 Two new photo poses** — Twirl 🌀 and Salute 🫡 join the pose roster (nine total).
+
+**Plus new moments**: a gazebo picnic with a referee dog, a professionally judged honeybee at the market, and a telescope on Laurel Trail under the stars.
+
+**Objectives** (📜 button) track your progress: play every mini-game, ride the bus,
+earn 40 coins, buy the Collection, complete all three quests, decorate your room,
+feel the rain, make a new bestie, teach the pup all four tricks, stroll all
+six districts, and uncover all eight street secrets.
+
+Progress auto-saves in your browser (localStorage).
+
+## Depth & intricacy pass (latest)
+
+**🌻 The backyard at 85 Albert St** — a whole new interior you can walk into straight from the house (🌻 hotspot by the sofa): a 26-picket fence, string lights, the side wall with the "85" back door, a swing set, a birdbath with a very busy bird, a clothes line, flower pots and a welcome mat. The garden patch you planted at home grows here — sprouts, then full carrot-and-sunflower harvest day (+3 🪙). With a pup, a little doghouse appears to tuck them into. Night and rain change the whole scene.
+
+**🧢 A bigger wardrobe** — 20 hairstyles now (High Pony, Fluffy Afro, Twin Buns and Beach Waves join the roster) and 20 extras (Cool Shades, Cowboy Hat, Fairy Wings and DJ Cans added on top).
+
+**💬 Locals with more to say** — the ION local shares transit tips, the Silver Lake local spills lake secrets, and the Grist Mill historian tells the story of the mill — each with a rotating set of answers behind a new in-dialog action button.
+
+**🏙️ Street-level detail** — a fire hydrant and a sparrow on the light line on Albert Street, plus storefront planters on King Street.
+
+## ❄️ Winter Holidays in Uptown (latest)
+
+**🎁 The Holiday Market on Willis Way** — flip the season to Winterloo and a striped market stall appears between King Street and Public Square. Wrap gifts for the neighbour, the busker and the Seven Shores crew (+2 🪙 each, +3 🪙 when all three are delivered).
+
+**🎄 Light the tree at number 85** — a fresh hotspot in your house. Light it once and the tree stays lit forever: gold star, coloured bulbs, garland and presents under the branches (+2 🪙). Do both the market and the tree and the **Holiday Hero 🎄 trophy** fires.
+
+**🍫 Hot chocolate at Seven Shores** — a new café hotspot with a mountain of marshmallows (+2 🪙 first sip, then rotating cocoa wisdom).
+
+**✨ Holiday decor everywhere** — wreaths on every door on Albert and King, twinkling light garlands strung across the storefronts and over the Albert Street houses, and carollers working the King Street crowd (new winter moment).
+
+**🧣 Festive wardrobe** — the Ugly Sweater 🦌 joins the tops, and the Santa Hat and Fleece Earmuffs join the extras.
+
+**💬 Neighbour holiday cheer** — in winter, the neighbour at number 85 has holiday wisdom to share (best carol, market rumours, tree traditions).
+
+**🎁 Cozy under the hood** — interiors now re-render the instant something changes (the tree lights up in front of you; the backyard patch grows right before your eyes).
+
+## 🐾 Community Life update (latest)
+
+**🥏 Paws & Reflect Dog Park** — a new fenced off-leash park in Waterloo Park (east end, by the lake path). Visit without a pup and it's adorably empty… adopt one at Eby Farmstead and play a three-throw frisbee game with maximum zoomies.
+
+**🎤 Open Mic Night at Seven Shores** — new button on the cafe menu: a three-round timing mini-game where the whole cafe is your audience. Standing ovations included.
+
+**📀 Two new decorate items** — a Record Player and a Fish Tank join your room at 85 Albert St (drawn in both the Studio preview and the house interior).
+
+**✋ Two new photo poses** — Curtsy 🎀 and High Five join the roster (eleven total).
+
+**🔔✨ New street moments** — the ION doors ding with a proud mayoral-style explanation, and a deer considers the picnics at the edge of Waterloo Park.
+
+## 📚 Uptown Stories update (latest)
+
+**📖 Chapter & Verse Books** — a whole new used & new bookshop on Public Square: a kiosk on the street, and a walk-in interior with towering book shelves, a rolling ladder, a reading nook — and a resident shop cat with strong opinions. Flip through picture books, ask for a staff pick (+2 🪙), and pay the cat's cover fee (+1 🪙).
+
+**🌱 Uptown Community Garden** — raised beds at the Farmers' Market end: water three plots in a timing mini-game and receive the zucchini's silent, vegetable nod.
+
+**🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
+
+## 🎨 Round 69 — The Locals Have Routines 🚶 (latest)
+
+**Every Uptown local now patrols their own patch of town** — a real daily routine driven by the game clock:
+
+- 👋 the Albert St neighbour strolls his block · 🥐 the King St foodie wanders cafe-ward · 🎪 a square walker circles the flags
+- 🚊 the ION regular paces the platform · 🦆 someone walks the Silver Lake loop · 🌾 the mill's historic-society regular haunts the gate
+- 📰 and the paper-route kid — fastest wheels in Uptown, zipping the King St corridor on his Saturday round
+
+They **freeze when you're close** so a hello is never missed, then set off again the moment you stroll away. Uptown feels lived-in because, now, it is.
+
+## 🎨 Round 68 — Golden Hour Skies 🌇
+
+**A new 🌇 Golden Hour button** cycles the whole town through three sky moods with a slow 1.4-second fade:
+
+- **🌇 Golden Hour** — honey-light pours over Uptown, every rooftop warming to amber with a plum-violet dusk gathering at street level
+- **🌄 Dawn** — soft lavender-to-rose light, the quiet before the paper-route bicycles start
+- **☀️ Midday** — back to full Uptown colour
+
+Stack it with Nighttime, Winterloo and Rain for as many kinds of Uptown as you can imagine.
+
+## 🎨 Round 67 — Uptown in Bloom 🌼
+
+**🌸 Wildflower meadows** — six clusters of hand-drawn wildflowers now drift along Waterloo Park (30 blooms in five colours), with red-cap mushrooms tucked by the tree trunks and a rustic log bench for lake watchers.
+
+**🦋 Butterflies** — two butterflies flutter over the park on looping drifts, wings flapping half a second per beat.
+
+**🪨 Trail texture** — Laurel Trail grew scattered pebbles so the path feels walked, not drawn.
+
+## 🎨 Round 66 — The Whole House at 85 Albert St 🏡
+
+**85 Albert St is now a real multi-floor home — every floor built from the family's actual floor plan:**
+
+- **Main floor (open concept)** — a full kitchen run under the window (sink, stove, cabinets, fridge with magnets) plus a dining nook with table, two chairs and a pendant lamp, all flowing into the living room.
+- **Second floor — the girls' rooms** — a pink hallway with doors for **EMY** (🎨 artist: easel, paint crate, rainbow poster), **VILDA** (🎵 musician: guitar, keyboard, floating notes) and **ATHENA** (📚 bookworm: shelves, globe desk, soccer ball), plus the **family washroom** with a glass rain shower and a proper **oval bathtub**, and a **laundry room** with stacked washer/dryer, folding table and soap shelf.
+- **Third floor — Alex & Stella** — our bedroom (king bed, King Street view window, dresser + TV), **Alex's office** (🖥️ desk, monitor, shelf) and **Stella's office** (💻 laptop, plants, book stacks), plus our own bathroom with glass shower.
+- **Basement rec room** — exposed beams, a green billiards table with balls in pockets, an ARCADE cabinet, movie-night couch + TV, beanbag and a board-game shelf.
+- **Backyard** — a **kidney-shaped swimming pool** with float ring, ladder and lounge chair, and a **WATERLOO PARK →** gate on the fence: the yard now opens straight onto the park.
+
+**🚶 Real navigation** — climb the stairs hotspots floor by floor, open every door, and little family moments wait inside each room. Where everyone lives, finally.
+
+## 🎨 Graphics round 65 — Interior Detail Wave 2
+
+**🏡 The house** grew a picture ledge above the radiator (three mini frames + a trailing pothos), plus a proper wall vent by the stairs.
+
+**🛍️ Willis Way Wears** got a hat-box shelf with a tilted 'NEW DROP ✦' banner by the door.
+
+**🏨 The Huether Hotel** now hangs an 'EST. 1906' heritage poster and sports a flower console table full of blooms.
+
+**📚 Chapter & Verse Books** grew a NEW ARRIVALS display table stacked with colourful books, a warm reading lamp, and a big corner plant in a pink pot.
+
+## 🎨 Graphics round 64 — Dollhouse Interior Pass
+
+**🏡 Our house at 85 Albert St got the Avatar World treatment** — crown molding along the ceiling, a brand-new second window with rose curtains and a garden view (moon at night, snow in winter), a gallery wall of three little frames (including a pup portrait!), a magazine rack stuffed with colourful spines, a welcome doormat with sneakers kicked off by the door, and a wall outlet by the rug. Real rooms have real clutter.
+
+**☕ Seven Shores got cozy too** — a 'Wall of Regulars' polaroid corner, a FREE WIFI poster by the door, and a crate of fresh bread waiting by the tables.
+
+## 🎨 Graphics round 63 — Cinematic Realism Pass
+
+**🎬 Film grain & vignette** — a photographic film-grain overlay and a soft cinematic vignette now sit over the whole town, like every stroll is a scene in a movie.
+
+**🌫️ Horizon haze & asphalt texture** — atmospheric haze softens the distance, the road gets a subtle asphalt speckle pattern, and the sidewalk grows real expansion joints with bright curb highlights and shadow lines.
+
+**☁️ Drifting cloud shadows** — big soft cloud shadows glide slowly across the street, and the sun gently breathes. Small things. Real things.
+
+## 🎨 Graphics round 62
+
+**🍅🥕🗣️ Market Day Details** — three new hidden moments: catch a perfect-red tomato tossed between the Farmers' Market stalls, meet the farm dog strutting off with a carrot the size of your arm, and hear Laurel Trail shout back your echo in three languages. (48 total moments now.)
+
+**🛹 Fresh street props** — a purple skateboard leans by the market (with a gentle sway), and a crate of giant carrots plus a tomato sits outside Eby Farmstead.
+
+## 🎨 Graphics round 61
+
+**🚪🍁 Two more hidden moments** — a sunshine-yellow front door on Albert Street, and a fated maple leaf landing on your knee in Waterloo Park. (45 total moments hiding around Uptown now.)
+
+## 🎨 Graphics rounds 59–60
+
+**🎫 Fest Badge** — a gold festival ribbon badge extra joins the wardrobe (25 extras now), pairing nicely with the UPTOWN FEST poster on King St.
+
+**🗺️ Landmark minimap** — the town strip now labels itself with landmarks: King St. ☕, Public Square 🎷, Market 🍅, Waterloo Park 🦆.
+
+## 🎨 Graphics round 58
+
+**📸 Postcard captions** — in Photo Mode, a cream-coloured caption bar now names the district you're photographing (✦ Public Square · Uptown Waterloo ✦) and updates live as you stroll. Perfect postcards, straight away.
+
+## 🎨 Graphics rounds 56–57
+
+**📸 Moment Collector trophy** — the cabinet now has a 10th shelf spot: discover 20 of Uptown's hidden street moments and the trophy is yours.
+
+**🍅 Tomato pyramid moment** — a new hidden moment at the Farmers' Market: the vendors stack perfect pyramids 'for admiring. But yes, they're for sale.'
+
+## 🎨 Graphics rounds 53–55
+
+**🚌 Festival poster** — the King St bus stop shelter now sports an UPTOWN FEST ad.
+
+**🪧 Trail signpost** — a green finger-post at the Laurel fork points the way to Carnegie Green and the trail ahead.
+
+**☕ Cafe steam** — the coffee cup at Seven Shores gives off two lazy wisps of steam.
+
+## 🎨 Graphics rounds 50–52
+
+**🧥 Windbreaker top** — a colour-any windbreaker with zipper, chest stripe, and pockets joins the tops (10 now).
+
+**🧢 ION Beanie & ⭐ Star Stickers** — two new extras: a transit-blue pom beanie, and a pair of cheek star stickers.
+
+**🗺️ Nighttime minimap** — the town strip dims softly after dark and brightens with sunrise.
+
+## 🎨 Graphics rounds 47–49
+
+**🏠 85 Albert goes deeper** — the hallway now has a keepsake shelf with books and a trophy, a finned radiator under the front window, and a light switch by the door.
+
+**🚊 New transit small talk** — the ION local learned a winter hot-chocolate hack.
+
+**🌼🎨 Two more street moments** — tulips at number 83's front garden, and a close-up of the Laurel mural with a tiny painted *you* in the corner.
+
+## 🎨 Graphics rounds 43–46
+
+**🎨 Three new hair colors** — Rose Gold, Forest, and Sunset join the studio palette.
+
+**🐈 Bitsy's cousin moves in** — a shop cat now naps on the King St roofline, tail swishing.
+
+**🚌🥐 Two new street moments** — a friendly No. 20 bus hello and the smell of warm sticky buns on King Street.
+
+**👆 Touch feedback** — the on-screen walk buttons press down satisfyingly.
+
+## 🎨 Graphics rounds 35–42
+
+**🪙 Coin pop** — the coin counter bounces every time you earn coins.
+
+**🗺️ Bouncy minimap** — your little 🚶 marker hops along the town strip as you walk.
+
+**✨ Living UI** — buttons lift on hover and the quest banner slides in with a soft fade.
+
+**🟥 Cozier rooms** — every interior gets a soft round rug and a potted plant in the corner.
+
+**💧 Lake rings** — gentle ripple rings spread across Silver Lake in daylight.
+
+**🚗 Headlight glow** — the King St car trails a warm pool of light ahead of it.
+
+## 🎨 Graphics rounds 25–34
+
+**💇 Two new hairstyles** — the shaggy Wolf Cut and the Maple Bob (with a tiny leaf clip), bringing the wardrobe to 22 styles.
+
+**🤸 Two new poses** — Bow and Superhero join the photo studio, making 13 poses.
+
+**📸 Photo Mode** — a new topbar button strips away all UI chrome for clean postcard shots of Uptown; tap ✕ to pop it back.
+
+**🖼️ Dressed rooms** — every interior now has baseboard trim, a working wall clock, and two framed pieces of art.
+
+**🎆 Night fireworks** — three coloured bursts pulse over Public Square after dark.
+
+**☀️ Daylight shafts + lake glints** — soft sun rays slant over the town and Silver Lake sparkles in the daytime.
+
+**🥏 Dog park toys** — a frisbee and a bone wait on the grass at Paws & Reflect.
+
+**💬 Richer townsfolk** — the Silver Lake local and the mill historian each have a new conversation line.
+
+**✨ A third constellation** — stars now trace a pattern over Laurel Trail too.
+
+## 🎨 Graphics rounds 4–24
+
+**🚰 Street wear & tear** — manhole covers, red fire hydrants, and a fresh crosswalk join the roads of Uptown.
+
+**🦆 Lake life** — two bobbing ducks, a moored little sailboat, and cattail reed beds bring Silver Lake to wakeful life.
+
+**🚙 King St traffic** — a blue car cruises down King Street with a headlight on, fading in and out of town.
+
+**⚡ Storm nights** — rain at night now crackles with periodic lightning flashes across the whole sky.
+
+**💡 Lit rooms** — every interior hangs a ceiling lamp with a warm glow.
+
+**🧍🐶 Living townsfolk** — all seven NPCs sway gently while they chat, staggered so nobody syncs up; your puppy bobs along behind you.
+
+**🗼 Distant skyline blinks** — the tall far-off towers carry blinking aircraft warning lights.
+
+**✨ Constellations** — two faint star patterns trace the night sky over Uptown.
+
+**🌇 Sun glare** — shop windows catch diagonal streaks of daylight.
+
+**🪧 Street signs** — green name signs mark Albert St, King St, Charles St and Park St corners.
+
+**🧱 Worn sidewalks** — hairline cracks weather the pavement, and steam curls out of a King St manhole.
+
+**🌕 Moon halo** — the night moon wears a soft glowing halo.
+
+**🏠 Rooftop life** — a wooden water tower crowns 81 Albert, a TV antenna tops 83, and AC units dot every shop roofline.
+
+**🚏 King St bus stop** — a sheltered stop with a bench and a transit-T sign waits on King Street.
+
+**🪑 Boardwalk bench** — the ducks' favourite bench now actually exists on the Silver Lake boardwalk.
+
+**🏡 Neighbours home** — at night, silhouettes appear in two warm Albert Street windows.
+
+**🚲 Street life** — a bike leans parked on Albert Street, and triple flower planters brighten three corners of town.
+
+**⛵ Fleet grows** — a second little sailboat (in transit blue) joins the moored one on Silver Lake.
+
+**🪞 Glassy windows** — every house window on Albert now catches a diagonal sun-glare streak.
+
+## 🎨 Graphics round 3
+
+Three new layers of life on top of the polish passes:
+
+**🏙️ Mid-parallax skyline** — distant tower silhouettes now sit between the clouds and the town, sliding past at their own (in-between) speed for true three-layer depth.
+
+**🌸 Seasonal petals** — warm-weather days have pink petals drifting down through town; toggle ❄️ Winterloo and they vanish with the snow season.
+
+**🫁 Living characters** — your avatar (street and indoors) gently breathes and sways while idle, on top of the existing walk bob.
+
+**🛋️ Grounded rooms** — every interior gets a soft corner vignette plus floor-contact shadows, so furniture and characters sit in real rooms instead of on flat backdrops.
+
+## 🎨 Graphics round 2
+
+Deeper atmosphere and living details on top of the first polish pass:
+
+**☁️ Parallax sky** — a second layer of high wispy clouds drifts at half camera speed, so the sky now has real depth behind the main cloud band.
+
+**🌌 Night sky tint** — nights open with a deep-blue gradient wash over the top of the sky, making the moon, stars and shooting star pop.
+
+**🏠 Chimney smoke at 85 Albert** — our house's chimney gives off three staggered puffs of smoke that rise and fade on a loop.
+
+**🌸 Lush window boxes** — every window flower box on Albert Street now spills green leaves beneath the blooms.
+
+**🏬 Cornice detailing** — shop facades get a sunlit highlight strip and soft under-shadow on their roofline.
+
+**🐦 Living sky** — a small flock of birds glides back and forth over the west side of town.
+
+## 🎨 Graphics polish pass
+
+A visual-fidelity upgrade across the whole game — hand-shaded characters, layered atmosphere, and ambient motion:
+
+**🧍 Shaded character art** — every avatar now has soft side shading on the face, a subtle nose, inner-ear shadows, a neck shadow, hair shine highlights, clothing contour shading, and leg shading — depth without losing the cute flat-art charm.
+
+**🌄 Layered world atmosphere** — rolling hills rise behind the skyline for real depth, a warm golden top-light washes over the street, and a soft vignette settles the scene.
+
+**✨ Ambient motion everywhere** — clouds drift slowly across the sky, every string light and holiday bulb twinkles on its own schedule, and Silver Lake shimmers.
+
+**🕴️ Grounded characters** — soft drop shadows under the player on the street and inside every room, so nobody floats.
+
+**💡 Interior lighting** — every room (house, backyard, cafe, bookshop, mill, hotel, boutique, ION) gets a warm overhead glow that shifts with night mode.
+
+## Tech
+
+Pure HTML + CSS + vanilla JavaScript, zero dependencies.
+- `js/data.js` — all original SVG character art & palettes
+- `js/app.js` — Studio editor, economy, mode switching
+- `js/world.js` — Uptown Waterloo world, walking engine, mini-games, shop
+- `css/style.css` — pastel UI
+
+## Ideas for extending
+
+- More districts: Laurel Trail, Barrel Warehouse Park, Button Factory arts
+- More quest chains, more dog tricks, room decorating in the Studio
+- Make 85 Albert St match the real house (storeys, colours, driveway…)
+## 📱 Playing on iPhone
+
+The game runs in Safari and installs like a real app:
+
+1. Make sure your iPhone is on the **same Wi-Fi** as this computer.
+2. Start the game server (from this folder): `python -m http.server 8577`
+   - If Windows Firewall pops up, click **Allow access**.
+3. On the iPhone, open **Safari** and go to `http://<your-computer-ip>:8577`
+   (find the IP with `ipconfig` — look for the Wi-Fi adapter, e.g. `10.0.0.x`).
+4. Tap the **Share** button → **Add to Home Screen** → **Add**.
+5. The purple house icon 🏠 appears on your home screen — tap it and the game
+   runs fullscreen, just like an app. Touch buttons (◀ E ▶) work automatically.
+
+> 💡 To play away from home Wi-Fi, host the folder on a free static host
+> (e.g. Netlify Drop) and open that URL instead.
+
+### 🌍 Play from anywhere (no home Wi-Fi needed)
+
+A Cloudflare quick tunnel exposes the local server to the internet:
+
+```
+cd /c/tmp/cf
+./cloudflared.exe tunnel --url http://localhost:8577
+```
+
+Cloudflare prints a public `https://….trycloudflare.com` URL — open it on any
+phone, anywhere. The URL changes each time the tunnel restarts, and it only
+works while this PC + server + tunnel are running.
