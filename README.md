@@ -385,7 +385,18 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 69 — The Locals Have Routines 🚶 (latest)
+## 🎨 Round 70 — King Street Restaurant Row 🍣🥓🍦 (latest)
+
+**King Street is now a full dining strip — six real storefronts, three of them brand new:**
+
+- 🍣 **Watami Sushi — 14 King St N**: navy storefront with its address in the window, and a walk-in sushi bar — chef at the counter, noren curtains, red lanterns, sake shelf and a roll-menu board. Order from the *real* menu (California $10 → Las Vegas $18, bento, donburi, and the famous $8 tofu cheesecake), or play the chopstick-practice timing game.
+- 🥓 **Daldongnae Korean BBQ — 51 King St N**: the grill is built into your table. Order real cuts (pork belly $20.99, signature LA galbi $30.99, wagyu from $55.99), watch the meat hit the grill, flip it in the timing game, then wrap ssams — with steamed egg and corn cheese bubbling in the rim wells, five banchan sides, lettuce and a stone-pot doenjang-jjigae. House rules included: minimum 2 servings, every BBQ comes with the sides.
+- 🍦 **Four All Ice Cream — Uptown Scoop Shop**: the trail treats stand is now the real Four All — 8 scoops on the counter (Vanilla Bean, Chocolate Milk, Birthday Cake, Hokey Pokey…) and a full board of all 21 real pints, from Pumpkin Pie to Whisky & Espresso, plus mini cups and “Fill Your Box.” Step inside for the flavour wall, display case and toppings bar.
+- 🥐 **Seven Shores** got its *actual* layout — window-seat nook, book-swap stand, community room, kid nook, water station and jukebox — plus the full real menu with prices.
+
+Plus: the King St foodie still wanders his patch (he just has more places to dream about now).
+
+## 🎨 Round 69 — The Locals Have Routines 🚶
 
 **Every Uptown local now patrols their own patch of town** — a real daily routine driven by the game clock:
 

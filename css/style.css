@@ -559,6 +559,8 @@ body.photo .stage-card { max-width: 560px; }
 /* ---- graphics rounds 12-16: manhole steam ---- */
 #world-svg .steam-p { animation: smokeRise 4.6s ease-in-out infinite; }
 #world-svg .steam-p.s2 { animation-delay: 2.3s; }
+#world-svg .bbq-puff { animation: smokeRise 4.6s ease-in-out infinite; }
+#world-svg .bbq-puff.s2 { animation-delay: 2.3s; }
 
 /* ---- graphics rounds 25-30 ---- */
 @keyframes glintPop { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }

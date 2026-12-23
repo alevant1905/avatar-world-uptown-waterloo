@@ -20,12 +20,14 @@
     { id: "cafe",     x: 1280, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
     { id: "boutique", x: 1720, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
+    { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
+    { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
     { id: "hotel",    x: 1010, icon: "🏨", label: "Huether Hotel — King St. landmark", game: "hotel" },
     { id: "mill",     x: 3980, icon: "🌾", label: "Abraham Erb Grist Mill — 1806", game: "mill" },
     { id: "ionride",  x: 2700, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
     { id: "splash",   x: 3465, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
     { id: "fish",     x: 3560, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
-    { id: "icecream", x: 4650, icon: "🍦", label: "Trail Treats — Ice Cream Stand", game: "icecream" },
+    { id: "icecream", x: 4650, icon: "🍦", label: "Four All Ice Cream — Uptown Scoop Shop", game: "icecream" },
     { id: "mural",    x: 4950, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
     { id: "busker",   x: 2355, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
     { id: "ion",      x: 2555, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
@@ -620,6 +622,7 @@
   function shopBuilding(x, w, h, body, sign, awning, extra = "", display = []) {
     const y = FEET - h;
     const winY = y + 84, winH = h * 0.32;
+    const signFs = Math.min(16, Math.max(8.5, (w - 30) / Math.max(6, String(sign).length * 0.62)));
     // window display: goods lined up along the bottom of each window
     const disp = (wx, items) => items.map((e, i) =>
       `<text x="${wx + 10 + i * 24}" y="${winY + winH - 8}" font-size="17">${e}</text>`).join("") +
@@ -632,7 +635,7 @@
     <rect x="${x + w - 44}" y="${y - 26}" width="22" height="12" rx="2" fill="#8b93a5"/>
     <path d="M${x + w - 40} ${y - 22} h14 M${x + w - 40} ${y - 18} h14" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>
     <rect x="${x + 12}" y="${y + 34}" width="${w - 24}" height="34" rx="8" fill="#fffdf5" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
-    <text x="${x + w / 2}" y="${y + 57}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="16" fill="#5a4636">${sign}</text>
+    <text x="${x + w / 2}" y="${y + 57}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="${signFs >= 16 ? 16 : signFs.toFixed(1)}" fill="#5a4636">${sign}</text>
     <rect x="${x + 18}" y="${winY}" width="${w * 0.3}" height="${winH}" rx="6" fill="#cfe8f7" stroke="#fff" stroke-width="4"/>
     <rect x="${x + w * 0.55}" y="${winY}" width="${w * 0.3}" height="${winH}" rx="6" fill="#cfe8f7" stroke="#fff" stroke-width="4"/>
     ${display.length ? disp(x + 18, display.slice(0, 2)) + disp(x + w * 0.55, display.slice(2, 4)) : ""}
@@ -1136,8 +1139,8 @@
   function holidayKing() {
     const cols = ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0"];
     let s = "";
-    [140, 385, 620, 840].forEach((dx) => { s += wreath(dx, FEET - 48, 9); });
-    [[40, 200, 330], [270, 230, 300], [530, 180, 340], [740, 200, 310]].forEach(([sx, sw, sh], k) => {
+    [107, 475, 625, 885].forEach((dx) => { s += wreath(dx, FEET - 48, 9); });
+    [[24, 166, 330], [210, 185, 300], [405, 140, 300], [550, 150, 340], [705, 110, 310], [810, 150, 310]].forEach(([sx, sw, sh], k) => {
       const yy = FEET - sh + 76;
       s += `<path d="M${sx + 10} ${yy} Q${sx + sw / 2} ${yy + 16} ${sx + sw - 10} ${yy}" stroke="#2f6b4f" stroke-width="2" fill="none"/>`;
       for (let i = 1; i <= 5; i++) {
@@ -1262,11 +1265,13 @@
     <rect x="0" y="586" width="960" height="6" fill="#b9b2c6"/>
     <rect x="0" y="592" width="960" height="48" fill="#9a94a8"/>
     <path d="M0 616 L960 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
-    ${shopBuilding(40, 200, 330, "#a5715b", "Huether Hotel", null, "", ["🛏️", "🥐", "🥂", "🌿"])}
-    ${shopBuilding(270, 230, 300, "#f3e0c8", "King St. Café", "#e5533d", "", ["☕", "🧁", "🥐", "🫖"])}
-    ${shopBuilding(530, 180, 340, "#e4eede", "Seven Shores", "#588157", `<text x="620" y="300" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#5a6e5a">COMMUNITY OWNED · EST. 2007</text>`, ["🥮", "🧁", "🥐", "🍪"])}
-    ${shopBuilding(740, 200, 310, "#e8d9f5", "Willis Way Wears", "#7b2cbf", "", ["👕", "🧣", "👒", "🧤"])}
-    <g class="roofcat" transform="translate(800 236)">
+    ${shopBuilding(24, 166, 330, "#a5715b", "Huether Hotel", null, "", ["🛏️", "🥐", "🥂", "🌿"])}
+    ${shopBuilding(210, 185, 300, "#f3e0c8", "King St. Café", "#e5533d", "", ["☕", "🧁", "🥐", "🫖"])}
+    ${shopBuilding(405, 140, 300, "#22304f", "Watami Sushi", "#c0392b", `<g><rect x="417" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="443" y="350" text-anchor="middle" font-size="15">🍣</text><text x="443" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="477" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="503" y="350" text-anchor="middle" font-size="15">🍱</text><text x="503" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>`, [])}
+    ${shopBuilding(550, 150, 340, "#e4eede", "Seven Shores", "#588157", `<text x="625" y="300" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a6e5a">COMMUNITY OWNED · EST. 2007</text>`, ["🥮", "🧁", "🥐", "🍪"])}
+    ${shopBuilding(705, 100, 310, "#7c2d2d", "Daldongnae", null, `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>`, [])}
+    ${shopBuilding(810, 150, 310, "#e8d9f5", "Willis Way Wears", "#7b2cbf", "", ["👕", "🧣", "👒", "🧤"])}
+    <g class="roofcat" transform="translate(885 236)">
       <path class="cat-tail" d="M-14 -6 q-10 -4 -8 -16" stroke="#3a3a45" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <ellipse cx="0" cy="-7" rx="12" ry="7" fill="#3a3a45"/>
       <circle cx="10" cy="-14" r="6" fill="#3a3a45"/>
@@ -1558,15 +1563,17 @@
       <rect x="-16" y="-52" width="32" height="52" rx="4" fill="#7a5c48"/>
     </g>
     ${tree(3660, FEET - 60, 1)}${tree(3880, FEET - 60, 1.15)}${tree(4180, FEET - 60, .9)}${tree(4360, FEET - 60, 1.1)}
-    <!-- Trail Treats ice cream stand -->
+    <!-- Four All Ice Cream — Uptown Scoop Shop -->
     <g transform="translate(3750 ${FEET})">
-      <rect x="-46" y="-98" width="92" height="98" rx="8" fill="#fff3d6" stroke="#d9c4a4" stroke-width="4"/>
-      ${Array.from({ length: 5 }, (_, i) => `<path d="M${-52 + i * 21} -98 l21 0 l-5 16 l-11 0 Z" fill="${i % 2 ? "#ffffff" : "#e5533d"}"/>`).join("")}
-      <rect x="-54" y="-130" width="108" height="26" rx="7" fill="#fff" stroke="#e5533d" stroke-width="3"/>
-      <text x="0" y="-112" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#e5533d">TRAIL TREATS</text>
+      <rect x="-46" y="-98" width="92" height="98" rx="8" fill="#fff0f3" stroke="#e05780" stroke-width="4"/>
+      ${Array.from({ length: 5 }, (_, i) => `<path d="M${-52 + i * 21} -98 l21 0 l-5 16 l-11 0 Z" fill="${i % 2 ? "#ffffff" : "#2a9d8f"}"/>`).join("")}
+      <rect x="-58" y="-132" width="116" height="28" rx="7" fill="#fff" stroke="#2a9d8f" stroke-width="3"/>
+      <text x="0" y="-118" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#e05780">🍦 FOUR ALL</text>
+      <text x="0" y="-108" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#2a9d8f">ICE CREAM · UPTOWN SCOOP SHOP</text>
       <rect x="-30" y="-74" width="60" height="36" rx="5" fill="#cfe8f7" stroke="#fff" stroke-width="3"/>
-      <text x="0" y="-48" text-anchor="middle" font-size="18">🍦</text>
+      <text x="-14" y="-50" text-anchor="middle" font-size="14">🍨</text><text x="12" y="-50" text-anchor="middle" font-size="14">🍧</text>
       <rect x="-34" y="-30" width="68" height="8" rx="4" fill="#c89b6c"/>
+      <g><circle cx="-38" cy="-16" r="6" fill="#ffd166"/><circle cx="38" cy="-16" r="6" fill="#f4978e"/><text x="-38" y="-12" text-anchor="middle" font-size="7">🍦</text><text x="38" y="-12" text-anchor="middle" font-size="7">🍦</text></g>
     </g>
     <!-- mural wall -->
     <g transform="translate(4050 ${FEET})">
@@ -2332,7 +2339,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -2756,6 +2763,10 @@
     "📌 The Huether Hotel on King Street is one of Waterloo's oldest buildings.",
     "📌 The Grist Mill in Waterloo Park dates back to 1806 — one of the oldest buildings in the region.",
     "📌 Uptown's farmers' market is a beloved weekly hangout for locals.",
+    "🍣 Watami Sushi on King St N rolls its hand rolls right at the bar — the 'Watami on King' roll is named for the street it lives on.",
+    "🥓 At Daldongnae the grill is built into the table: every BBQ comes with steamed egg, corn cheese, lettuce, five sides and soybean stew.",
+    "🍦 Four All Ice Cream stirs its pints in the Waterloo Region — 21 flavours on the board, from Birthday Cake to Hokey Pokey.",
+    "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
   ];
 
   function ifMarkers(list) {
@@ -3470,18 +3481,27 @@
     ${ifWeatherBits(188, 108, 134, 140)}
     <rect x="380" y="96" width="150" height="140" rx="8" fill="#3a3f4b" stroke="#8a5a44" stroke-width="6"/>
     <text x="455" y="126" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#fff">MENU</text>
-    <text x="455" y="152" text-anchor="middle" font-size="12" fill="#e8e2d0">🍳 Urban Farmer</text>
-    <text x="455" y="172" text-anchor="middle" font-size="12" fill="#e8e2d0">🥞 Buttermilk Pancakes</text>
-    <text x="455" y="192" text-anchor="middle" font-size="12" fill="#e8e2d0">🥮 Sticky Buns · 🍲 Soup</text>
+    <text x="455" y="152" text-anchor="middle" font-size="11" fill="#e8e2d0">🍳 Urban Farmer · $14</text>
+    <text x="455" y="172" text-anchor="middle" font-size="11" fill="#e8e2d0">🥞 Pancakes $14 · 🥮 Sticky Buns</text>
+    <text x="455" y="192" text-anchor="middle" font-size="11" fill="#e8e2d0">🍲 Soup $8/$12 · 🥢 Rolls $16</text>
     <rect x="170" y="300" width="120" height="92" rx="6" fill="#d9b98a" stroke="#b07f4f" stroke-width="5"/>
     <text x="230" y="320" text-anchor="middle" font-size="10" font-weight="bold" fill="#7a5c48">UPTOWN NEWS</text>
     <rect x="182" y="330" width="28" height="24" fill="#fff3d6" transform="rotate(-4 196 342)"/>
     <rect x="218" y="334" width="28" height="24" fill="#ffe4ec" transform="rotate(3 232 346)"/>
     <rect x="252" y="330" width="26" height="24" fill="#e0f5e9" transform="rotate(-2 265 342)"/>
     <rect x="545" y="366" width="222" height="104" rx="8" fill="#b07f4f"/>
-    <rect x="538" y="354" width="236" height="16" rx="7" fill="#8a5a44"/>
-    <rect x="560" y="288" width="130" height="64" rx="8" fill="#dff0fa" opacity=".92" stroke="#9fc4d8" stroke-width="3"/>
-    <text x="578" y="330" font-size="20">🥮</text><text x="608" y="330" font-size="20">🧁</text><text x="638" y="330" font-size="20">🥐</text><text x="666" y="330" font-size="18">🍪</text>
+    <path d="M565 370 v96 M585 370 v96 M605 370 v96 M625 370 v96 M645 370 v96 M665 370 v96 M685 370 v96 M705 370 v96 M725 370 v96 M745 370 v96" stroke="#8a5a44" stroke-width="3" opacity=".45"/>
+    <rect x="505" y="354" width="269" height="16" rx="7" fill="#8a5a44"/>
+    <rect x="545" y="288" width="115" height="64" rx="8" fill="#dff0fa" opacity=".92" stroke="#9fc4d8" stroke-width="3"/>
+    <text x="556" y="330" font-size="20">🥮</text><text x="584" y="330" font-size="20">🧁</text><text x="612" y="330" font-size="20">🥐</text><text x="640" y="330" font-size="18">🍪</text>
+    <g> <!-- hot chocolate + marshmallow jar on the counter -->
+      <rect x="666" y="332" width="20" height="22" rx="4" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
+      <path d="M686 338 q8 2 0 10" stroke="#d9c4a4" stroke-width="2.5" fill="none"/>
+      <circle class="steam-p" cx="674" cy="326" r="2.6" fill="rgba(255,255,255,.7)"/>
+      <circle class="steam-p s2" cx="680" cy="320" r="2.2" fill="rgba(255,255,255,.7)"/>
+      <rect x="688" y="334" width="12" height="20" rx="4" fill="#dff0fa" stroke="#9fc4d8" stroke-width="2"/>
+      <circle cx="692" cy="348" r="2.4" fill="#fff"/><circle cx="697" cy="345" r="2.4" fill="#fff"/>
+    </g>
     <rect x="706" y="296" width="52" height="56" rx="6" fill="#9aa2b5"/>
     <rect x="714" y="306" width="36" height="18" rx="3" fill="#5d6474"/>
     <rect x="722" y="330" width="20" height="12" rx="2" fill="#fff"/>
@@ -3490,10 +3510,14 @@
     <ellipse cx="250" cy="556" rx="26" ry="7" fill="#8a5a44"/>
     <text x="240" y="494" font-size="15">☕</text>
     <rect x="178" y="462" width="36" height="9" rx="4" fill="#c96a4b"/><rect x="180" y="471" width="7" height="62" fill="#8a5a44"/><rect x="205" y="471" width="7" height="62" fill="#8a5a44"/><rect x="176" y="424" width="9" height="42" fill="#c96a4b"/>
-    <ellipse cx="420" cy="516" rx="48" ry="11" fill="#fff" stroke="#d9c4a4" stroke-width="4"/>
-    <rect x="416" y="516" width="8" height="48" fill="#b07f4f"/>
-    <ellipse cx="420" cy="568" rx="24" ry="6" fill="#8a5a44"/>
-    <text x="410" y="510" font-size="14">🥐</text>
+    <g> <!-- the communal wooden table — six seats at the far end -->
+      <rect x="356" y="490" width="108" height="13" rx="6" fill="#b07f4f"/>
+      <path d="M362 496 h96" stroke="#8a5a44" stroke-width="2" opacity=".5"/>
+      <rect x="366" y="503" width="7" height="52" fill="#8a5a44"/><rect x="447" y="503" width="7" height="52" fill="#8a5a44"/>
+      ${[372, 405, 438].map((cx) => `<rect x="${cx}" y="466" width="20" height="8" rx="3" fill="#c96a4b"/><rect x="${cx + 2}" y="474" width="5" height="16" fill="#8a5a44"/><rect x="${cx + 13}" y="474" width="5" height="16" fill="#8a5a44"/>`).join("")}
+      ${[372, 405, 438].map((cx) => `<rect x="${cx}" y="548" width="20" height="8" rx="3" fill="#c96a4b"/><rect x="${cx + 2}" y="556" width="5" height="14" fill="#8a5a44"/><rect x="${cx + 13}" y="556" width="5" height="14" fill="#8a5a44"/>`).join("")}
+      <text x="380" y="486" font-size="12">🥮</text><text x="412" y="484" font-size="12">☕</text><text x="440" y="486" font-size="12">📖</text>
+    </g>
     <path d="M508 486 h34 l-5 26 h-24 Z" fill="#c96a4b"/>
     <ellipse cx="525" cy="474" rx="10" ry="16" fill="#5fae54"/>
     <ellipse cx="513" cy="478" rx="8" ry="12" fill="#6dbb60" transform="rotate(-24 513 478)"/>
@@ -3513,7 +3537,61 @@
     <g><rect x="604" y="96" width="36" height="42" rx="2" fill="#fff" stroke="#d9c4a4" stroke-width="2"/><text x="622" y="124" text-anchor="middle" font-size="15">☕</text></g>
     <text x="598" y="152" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#b07f4f">WALL OF REGULARS</text>
     <rect x="706" y="90" width="48" height="52" rx="4" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><text x="730" y="114" text-anchor="middle" font-size="14">📶</text><text x="730" y="132" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#3e9e5f">FREE WIFI</text>
-    <rect x="312" y="474" width="48" height="50" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="3"/><path d="M312 490 h48 M312 506 h48" stroke="#6b4230" stroke-width="2"/><ellipse cx="328" cy="470" rx="12" ry="7" fill="#e8a13c"/><ellipse cx="346" cy="468" rx="11" ry="6" fill="#c89b6c"/>`;
+    <rect x="640" y="474" width="48" height="50" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="3"/><path d="M640 490 h48 M640 506 h48" stroke="#6b4230" stroke-width="2"/><ellipse cx="656" cy="470" rx="12" ry="7" fill="#e8a13c"/><ellipse cx="674" cy="468" rx="11" ry="6" fill="#c89b6c"/>
+    <!-- round 70: the REAL Seven Shores layout — window nook, book swap, community room, kid nook, water station, jukebox -->
+    <g> <!-- the window-seat nook -->
+      <rect x="132" y="496" width="44" height="14" rx="5" fill="#c96a4b"/>
+      <rect x="136" y="510" width="6" height="34" fill="#8a5a44"/><rect x="166" y="510" width="6" height="34" fill="#8a5a44"/>
+      <rect x="136" y="488" width="16" height="10" rx="4" fill="#ffd166"/><rect x="156" y="488" width="16" height="10" rx="4" fill="#06d6a0"/>
+      <text x="154" y="482" font-size="11">☕</text>
+    </g>
+    <g> <!-- book swap stand (a real Seven Shores fixture) -->
+      <rect x="312" y="482" width="44" height="60" rx="5" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
+      <rect x="317" y="490" width="34" height="5" rx="2" fill="#5d4433"/><rect x="317" y="508" width="34" height="5" rx="2" fill="#5d4433"/><rect x="317" y="526" width="34" height="5" rx="2" fill="#5d4433"/>
+      <rect x="319" y="497" width="7" height="11" rx="1.5" fill="#e5533d"/><rect x="328" y="497" width="7" height="11" rx="1.5" fill="#4361ee"/><rect x="337" y="497" width="7" height="11" rx="1.5" fill="#06d6a0"/>
+      <rect x="319" y="515" width="7" height="11" rx="1.5" fill="#ffd166"/><rect x="328" y="515" width="7" height="11" rx="1.5" fill="#9a68e0"/><rect x="337" y="515" width="7" height="11" rx="1.5" fill="#ef476f"/>
+      <text x="334" y="476" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a5a44">BOOK SWAP</text>
+    </g>
+    <g> <!-- community room door -->
+      <rect x="348" y="244" width="64" height="220" rx="6" fill="#8a5a44" stroke="#6b4230" stroke-width="5"/>
+      <rect x="356" y="256" width="48" height="64" rx="4" fill="#cfe8f7" stroke="#6b4230" stroke-width="3"/>
+      <circle cx="404" cy="340" r="4" fill="#ffd23e"/>
+      <text x="380" y="360" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fffdf5">COMMUNITY</text>
+      <text x="380" y="372" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fffdf5">ROOM</text>
+      <text x="380" y="388" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffe9c9">meetings · quiet work</text>
+    </g>
+    <g> <!-- kid nook: toy shelf on the back wall -->
+      <rect x="424" y="286" width="82" height="9" rx="3" fill="#8a5a44"/>
+      <rect x="424" y="326" width="82" height="9" rx="3" fill="#8a5a44"/>
+      <text x="430" y="284" font-size="13">🧸</text><text x="452" y="284" font-size="13">🚗</text><text x="474" y="284" font-size="13">🧩</text>
+      <text x="430" y="324" font-size="12">📚</text><text x="452" y="324" font-size="12">🪀</text><text x="474" y="324" font-size="12">🎨</text>
+      <text x="465" y="266" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#b07f4f">KID NOOK ✦ toys &amp; picture books</text>
+    </g>
+    <ellipse cx="480" cy="524" rx="58" ry="16" fill="#f4e3c7" stroke="#d9c4a4" stroke-width="3"/>
+    <rect x="452" y="504" width="12" height="12" rx="2" fill="#e5533d"/><rect x="466" y="510" width="10" height="10" rx="2" fill="#4361ee"/><rect x="478" y="502" width="11" height="11" rx="2" fill="#ffd166"/>
+    <text x="496" y="518" font-size="12">🧸</text>
+    <g> <!-- the big UV air purifier (a real Seven Shores fixture) -->
+      <rect x="8" y="402" width="26" height="76" rx="7" fill="#f4f6fb" stroke="#c3cadb" stroke-width="3"/>
+      <rect x="13" y="410" width="16" height="26" rx="3" fill="#9ad0ec"/>
+      <circle cx="21" cy="452" r="5" fill="#06d6a0" opacity=".85"/>
+      <text x="21" y="396" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#8a94a8">UV CLEAN</text>
+    </g>
+    <g> <!-- mason-jar water station — help yourself -->
+      <rect x="430" y="400" width="60" height="10" rx="4" fill="#8a5a44"/>
+      <rect x="434" y="410" width="6" height="68" fill="#6b4230"/><rect x="480" y="410" width="6" height="68" fill="#6b4230"/>
+      <rect x="438" y="362" width="26" height="38" rx="5" fill="#dff0fa" opacity=".9" stroke="#9fc4d8" stroke-width="2.5"/>
+      <rect x="441" y="372" width="20" height="25" rx="3" fill="#bfe0f0"/>
+      <text x="451" y="356" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a7a94">WATER</text>
+      <rect x="468" y="376" width="10" height="24" rx="3" fill="#e8f4fb" stroke="#9fc4d8" stroke-width="2"/>
+      <rect x="480" y="380" width="8" height="20" rx="3" fill="#e8f4fb" stroke="#9fc4d8" stroke-width="2"/>
+    </g>
+    <g> <!-- jukebox -->
+      <rect x="497" y="400" width="44" height="78" rx="12" fill="#9a68e0" stroke="#6b4a9e" stroke-width="4"/>
+      <path d="M503 416 q16 -12 32 0" stroke="#ffd166" stroke-width="4" fill="none"/>
+      <circle cx="519" cy="438" r="10" fill="#2b1d3e"/><circle cx="519" cy="438" r="4" fill="#ffd166"/>
+      <rect x="505" y="456" width="28" height="10" rx="3" fill="#ffd166"/>
+      <text x="519" y="394" text-anchor="middle" font-size="11">🎵</text>
+    </g>`;
   }
 
   function sevenHotspots() {
@@ -3972,12 +4050,23 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  /* ----- Laurel Trail treats ----- */
+  /* ----- Four All Ice Cream — Uptown Scoop Shop (real flavours) ----- */
   const FLAVOURS = [
-    ["🍦", "Double-Double Cone", "Two scoops of creamy vanilla with rainbow sprinkles — a trail classic."],
-    ["🍁", "Maple Fudge Bar", "Local maple syrup folded into rich chocolate. Tastes like an Ontario autumn."],
-    ["🫐", "Berry Sorbet", "Tart, bright and freezing cold — the perfect splash-pad recovery snack."],
-    ["🍮", "Maple Taffy Swirl", "Warm maple taffy swirled into cold vanilla — poured fresh, just like at the old-time sugar shacks."],
+    ["🍦", "Vanilla Bean", "The one everyone comes back for — real vanilla bean, creamy and classic."],
+    ["🍫", "Chocolate Milk", "Rich, cocoa-deep, tastes like the best sip of chocolate milk. A Four All legend."],
+    ["🍪", "Cookies & Cream", "Cold cream with crushed chocolate cookies folded through — crunchy to the last spoonful."],
+    ["🎂", "Birthday Cake", "Sweet cake batter with rainbow sprinkles — tastes like a party in a cup."],
+    ["🍮", "Salted Caramel Swirl", "Buttery caramel ribbons plus a pinch of sea salt. Adults keep pretending it's theirs."],
+    ["🌿", "Mint Fudge Ripple", "Cool mint with dark fudge ripple — the classic that divides the table (and wins)."],
+    ["🍪", "Chocolate Chip Cookie Dough", "Safe-to-eat dough plus chocolate chips — the most fun scoop on the board."],
+    ["🍯", "Hokey Pokey", "Vanilla loaded with honeycomb toffee crunch. Pure childhood, straight from the Four All board."],
+  ];
+  const FOURALL_BOARD = [
+    "Vanilla Bean", "Chocolate Milk", "Cookies & Cream", "Birthday Cake", "Salted Caramel Swirl",
+    "Mint Fudge Ripple", "Chocolate Chip Cookie Dough", "Hokey Pokey", "Espresso Chip",
+    "Maple Crème Brûlée", "Strawberries & Cream", "Chocolate Brownie Chunk", "Gingerbread Cookie",
+    "Saturday Morning Cartoons", "Chocolate Orange", "White Chocolate Candy Cane", "Pumpkin Pie",
+    "Spice Girl (Brown Sugar & Cinnamon)", "Whisky & Espresso", "Lemon Coconut Square", "Apple Caramel Crisp",
   ];
 
   function openIceCream() {
@@ -3989,16 +4078,20 @@
           <p class="payout">+3 🪙 — worth every drip on a hot Uptown day.</p>
           <button class="big-btn" id="ice-again">Order another</button>
           <div style="height:8px"></div>
-          <button class="big-btn" id="rok">Thanks — see you on the trail!</button></div>`);
+          <button class="big-btn" id="rok">Thanks — see you at the scoop shop!</button></div>`);
         $("#ice-again").addEventListener("click", () => draw(null));
         $("#rok").addEventListener("click", closeModal);
         return;
       }
-      showModal(`<div class="result"><div class="big-emoji">🍦🌳</div>
-        <h2>Trail Treats — Ice Cream Stand</h2>
-        <p class="mini-sub">The little stand by Laurel Trail: cones, bars and sorbet, made fresh and shared with the whole neighbourhood.</p>
+      showModal(`<div class="result"><div class="big-emoji">🍦🍨</div>
+        <h2>Four All Ice Cream — Uptown Scoop Shop</h2>
+        <p class="mini-sub">The real Four All flavours, scooped fresh: pints, mini cups and cones — plus “Fill Your Box” if you can't choose just one.</p>
         <p>What sounds good?</p>
         ${FLAVOURS.map((f, i) => `<button class="big-btn ice-order" data-i="${i}">${f[0]} ${f[1]}</button>`).join("")}
+        <div style="height:8px"></div>
+        <button class="big-btn" id="ice-board">📜 The full flavour board — all 21 pints</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="in-fourall">🚪 Step inside the scoop shop</button>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Just browsing</button></div>`);
       document.querySelectorAll(".ice-order").forEach((btn) =>
@@ -4008,6 +4101,21 @@
           sfx.buy();
           draw(FLAVOURS[+btn.dataset.i]);
         }));
+      $("#ice-board").addEventListener("click", () => {
+        showModal(`<div class="result"><div class="big-emoji">📜🍧</div>
+          <h2>Four All — the full flavour board</h2>
+          <p class="mini-sub">Pints $12 · mini cups for little hands · cones &amp; sundaes. Can't pick? “Fill Your Box”: choose 4 or more flavours and box them up to 8.</p>
+          <div style="max-height:340px;overflow-y:auto;text-align:left">
+            ${FOURALL_BOARD.map((f) => `<p style="margin:3px 0"><b>🍨 ${f}</b></p>`).join("")}
+          </div>
+          <div style="height:10px"></div>
+          <button class="big-btn" id="ice-back">↩️ Back to the counter</button>
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Thanks — see you at the scoop shop!</button></div>`);
+        $("#ice-back").addEventListener("click", () => draw(null));
+        $("#rok").addEventListener("click", closeModal);
+      });
+      $("#in-fourall").addEventListener("click", () => enterInterior("fourall"));
       $("#rok").addEventListener("click", closeModal);
     };
     draw(null);
@@ -4134,6 +4242,9 @@
     ion: { svg: ionInteriorSvg, hotspots: ionHotspots },
     backyard: { svg: backyardSvg, hotspots: backyardHotspots },
     books: { svg: bookstoreSvg, hotspots: bookstoreHotspots },
+    watami: { svg: watamiInteriorSvg, hotspots: watamiHotspots },
+    daldongnae: { svg: daldongnaeInteriorSvg, hotspots: daldongnaeHotspots },
+    fourall: { svg: fourallInteriorSvg, hotspots: fourallHotspots },
   };
 
   function openPub() {
@@ -4384,13 +4495,54 @@
 
   /* ---------------- Seven Shores Community Cafe ---------------- */
   const SEVEN_MENU = [
-    ["🍳", "The Urban Farmer", "Three free-range eggs your style, peameal bacon, 7-grain toast and seasonal fruit."],
-    ["🍳", "Uptown Omelette", "Eggs with old cheddar and your choice of spinach, mushroom, ham, tomato or red pepper."],
-    ["🥞", "Buttermilk Pancakes", "Three fluffy pancakes with rich maple syrup — a Seven Shores classic."],
+    ["🍳", "The Urban Farmer", "$14 · Three free-range eggs your style, peameal bacon, 7-grain toast and a side of seasonal fruit."],
+    ["🍳", "Uptown Omelette", "$14 · Eggs with old cheddar and your choice of spinach, mushroom, ham, tomato or red pepper. 7-grain toast + fruit."],
+    ["🥞", "Buttermilk Pancakes", "$14 · Three fluffy pancakes with rich maple syrup and seasonal fruit. Vegan gluten-free pancakes too!"],
     ["🥮", "Sticky Buns", "Baked in-house daily. The smell alone is worth the visit!"],
-    ["🥢", "Fresh Spring Rolls", "Crisp, fresh and packed with local veggies."],
-    ["🍲", "Soup of the Day", "Always comforting, always local. Ask at the counter!"],
+    ["🥢", "Fresh Spring Rolls", "$16 · Four rice paper rolls — carrot, mango, red pepper, green onion, purple cabbage, cilantro + spicy Thai sauce."],
+    ["🍲", "Soup of the Day", "$8 / $12 · Changes on a regular basis — always comforting, always local."],
   ];
+
+  /* the REAL Seven Shores menu, straight from the community cafe */
+  const SEVEN_FULL_MENU = {
+    "🍳 Breakfast (until 3pm)": [
+      ["The Urban Farmer", "$14", "3 free-range eggs your style, peameal bacon, 7-grain toast, seasonal fruit"],
+      ["Breakfast Burrito", "$14", "Eggs, red peppers, sautéed mushrooms, ham, old cheddar, salsa, sour cream"],
+      ["Uptown Omelette", "$14", "Eggs + old cheddar with spinach, mushroom, ham, tomato or red pepper"],
+      ["Buttermilk Pancakes", "$14", "Three fluffy pancakes, maple syrup, seasonal fruit (vegan GF too!)"],
+      ["Egg & Old Cheddar", "$6", "Fried egg, yogurt dressing, old cheddar on an English muffin"],
+      ["Oatmeal", "$10", "Cinnamon, fruit, nutty granola, maple syrup drizzle, side of milk"],
+      ["Toast", "$5", "Buttered 7-grain toast with organic almond butter or homemade jam"],
+      ["Bagelwich", "$14", "Toasted Poppy's bagel, peameal, avocado, fried egg, sriracha mayo, cheddar, tomato & spinach"],
+      ["Toasted Bagel & Cream Cheese", "$9", "Buttered bagel, cream cheese, jam or salsa"],
+      ["Kids Pancakes", "$9", "Kids-sized pancakes + a Kuji juice box"],
+    ],
+    "🥗 Lunch (changes regularly)": [
+      ["Soup of the Day", "$8/$12", "Always local, always comforting"],
+      ["Mexican Corn & Black Bean Salad", "$9/$13", "Greens, peppers, grape tomatoes, corn, black beans, toasted pumpkin seeds"],
+      ["Chicken, Brie, Cranberry Kaiser", "$17", "Roasted chicken, brie, baby spinach, cranberry sage mayo"],
+      ["Avocado Tempeh Goat Cheese Wrap", "$17", "Avocado, goat cheese, tempeh bacon, tomato, greens, balsamic glaze"],
+      ["Turkey Red Pepper Wrap", "$17", "Turkey, havarti, lettuce, tomato, red pepper pesto mayo"],
+      ["Veggie Burger", "$17", "Black bean + red pepper burger, flavour changes weekly"],
+      ["Fresh Spring Rolls", "$16", "Four rice paper rolls with spicy Thai dipping sauce"],
+      ["Grilled Cheese", "$13.50", "Cheddar, havarti on cheese bread — the childhood classic, only cheesier"],
+    ],
+    "🥮 Baked Goods (in-house daily)": [
+      ["Muffin", "$3.75", "Flavour changes daily — regular & gluten-free"],
+      ["Scone", "$3.75", "Flavour changes daily — regular & gluten-free"],
+      ["Loaf Slice", "$3.75", "Flavour changes daily — always vegan!"],
+      ["Cookie", "$3.30", "M&M Sunbutter · Ginger Molasses · Cranberry Oatmeal"],
+      ["GF/V Granola Bars", "$3.75", "GF oats, coconut, almonds, cranberries, maple syrup"],
+      ["Sticky Buns", "—", "The famous ones. Baked in-house every single day."],
+    ],
+    "☕ Hot Drinks (fairly traded)": [
+      ["Drip Coffee / Tea", "$2.85", "Freshly brewed, community-approved"],
+      ["Americano / Espresso", "$3.75", ""],
+      ["Cappuccino / Flat White", "$4.65", "With creamy organic milk"],
+      ["Cortado", "$4.50", ""],
+      ["Latte", "$5.00", "Ask about the lavender & cardamom lattes!"],
+    ],
+  };
 
   function openSeven() {
     const draw = (served) => {
@@ -4415,6 +4567,8 @@
         <button class="big-btn" id="seven-takeout" ${GameAPI.state.coins < 2 ? "disabled" : ""}>🥮 Buns to go · 2 🪙${GameAPI.state.buns ? ` — carrying ${GameAPI.state.buns}` : ""}</button>
         <div style="height:8px"></div>
         <button class="big-btn" id="seven-shift">💼 Work a shift behind the counter</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="seven-fullmenu">📜 The full menu — breakfast, lunch, bakes & drinks</button>
         <div style="height:8px"></div>
         <button class="big-btn" id="seven-bakecase">🥖 Peek in the bake case</button>
         <div style="height:8px"></div>
@@ -4441,6 +4595,18 @@
         draw(null);
       });
       $("#seven-shift").addEventListener("click", () => { closeModal(); openShift(); });
+      $("#seven-fullmenu").addEventListener("click", () => {
+        showModal(`<div class="result"><div class="big-emoji">📜🥐</div>
+          <h2>Seven Shores — the real menu</h2>
+          <p class="mini-sub">10 Regina St N · community-owned since 2007 · kitchen closes at 3pm · breakfast all morning, lunch changes with the seasons.</p>
+          <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(SEVEN_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#588157">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
+          <div style="height:10px"></div>
+          <button class="big-btn" id="seven-back">↩️ Back to the counter</button>
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Thanks — see you next time!</button></div>`);
+        $("#seven-back").addEventListener("click", () => draw(null));
+        $("#rok").addEventListener("click", closeModal);
+      });
       $("#seven-bakecase").addEventListener("click", () => {
         const st = GameAPI.state;
         if (!st.done.bakeCase) {
@@ -4468,6 +4634,620 @@
       $("#rok").addEventListener("click", closeModal);
     };
     draw(null);
+  }
+
+  /* ---------------- Watami Sushi — 14 King St N ---------------- */
+  const WATAMI_MENU = [
+    ["🍣", "California Roll", "Crab, cucumber, avocado — the classic that started it all."],
+    ["🌶️", "Spicy Tuna Roll", "Chopped tuna, spicy mayo, scallion — rolled to order."],
+    ["🔥", "Dynamite Roll", "Tempura bits and spicy sauce, torched right at the bar."],
+    ["🐉", "Red Dragon Roll", "Eel and avocado draped over a shrimp tempura roll."],
+    ["👑", "Watami on King Roll", "The house signature — named for the street it lives on."],
+    ["🍱", "Chicken Teriyaki Bento", "Grilled chicken, rice, miso soup and the day's side."],
+    ["🍜", "Una Don", "Sweet grilled eel over steamed rice — a powerhouse bowl."],
+    ["🍮", "Tofu Cheesecake", "Silky, light and famously not too sweet — the famous finale."],
+  ];
+  const WATAMI_FULL_MENU = {
+    "Hand rolls & maki": [
+      ["California Roll", "$10", "Crab stick, cucumber, avocado"],
+      ["Spicy Tuna Roll", "$16", ""],
+      ["Spicy Salmon Roll", "$16", ""],
+      ["Dynamite Roll", "$14", "Torched at the bar"],
+      ["Red Dragon Roll", "$16", "Eel + avocado"],
+      ["Green Dragon Roll", "$16", ""],
+      ["Black Dragon Roll", "$16", ""],
+      ["Watami on King Roll", "$16", "House signature"],
+      ["Las Vegas Roll", "$18", ""],
+      ["Ice & Fire Roll", "$16", ""],
+      ["Salmon Crunch Roll", "$16", ""],
+      ["Rock Star Roll", "$16", ""],
+      ["Baked Scallop Roll", "$16", ""],
+      ["Jade Roll", "$12", ""],
+      ["Futo Maki", "$12", ""],
+      ["Rice Paper Roll", "$12", "Light and refreshing"],
+    ],
+    "Bento boxes": [
+      ["Kid's Bento", "$14", "The crowd-pleaser for little hands"],
+      ["Chicken / Salmon Teriyaki Bento", "$15", "With miso soup + side"],
+      ["Katsu / Tempura Bento", "$16", ""],
+      ["Unagi Bento", "$17", ""],
+      ["Maki Bento", "$18", "Rolls + sides"],
+      ["Traditional Nigiri Bento / Mix Bento", "$18–20", ""],
+    ],
+    "Donburi bowls": [
+      ["Katsu Don / Oyako Don", "$18", "Chicken, or egg & chicken over rice"],
+      ["Una Don", "$25", "Grilled eel"],
+      ["Salmon Don", "$27", ""],
+    ],
+    "Small plates & sides": [
+      ["Miso Shiru", "$4", "Warm miso soup with tofu + wakame"],
+      ["Goma Wakame", "$5", "Sesame seaweed salad"],
+      ["Edamame", "$6", "Steamed, sea salt"],
+      ["Gyoza", "$9", "Soup or fried"],
+      ["Takowasa", "$8", "Wasabi octopus"],
+      ["Chicken Karaage", "$12", "Japanese fried chicken"],
+    ],
+    "Sushi & sashimi": [
+      ["Nigiri Selection (4 pc)", "$12", ""],
+      ["Saba Oshizushi", "$16", "Pressed mackerel"],
+      ["Salmon Oshizushi", "$16", ""],
+      ["Shiro Maguro Carpaccio", "$15", ""],
+      ["Sashimi Selection", "$35+", "9 pieces"],
+    ],
+    "Sweets & drinks": [
+      ["Tofu Cheesecake", "$8", "The famous light finale"],
+      ["Green Tea / Lemon Tea", "$3", ""],
+      ["Ramune", "$4", "The marble-soda classic"],
+      ["Cold Sake (21+)", "$9", "Ask the bar for this week's pour"],
+    ],
+  };
+
+  function openWatami() {
+    const draw = (served) => {
+      if (served) {
+        showModal(`<div class="result"><div class="big-emoji">${served[0]}🍣</div>
+          <h2>${served[1]} — itadakimasu!</h2>
+          <p class="mini-sub">${served[2]}</p>
+          <p class="payout">+3 🪙 — rolled fresh, served with a bow.</p>
+          <button class="big-btn" id="watami-again">Order something else</button>
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Thanks — arigatou!</button></div>`);
+        $("#watami-again").addEventListener("click", () => draw(null));
+        $("#rok").addEventListener("click", closeModal);
+        return;
+      }
+      showModal(`<div class="result"><div class="big-emoji">🍣🏮</div>
+        <h2>Watami Sushi — 14 King St N</h2>
+        <p class="mini-sub">Uptown's sushi bar: hand rolls, bento, donburi and the famous tofu cheesecake — rolled right in front of you at the bar.</p>
+        <p>What can I get you?</p>
+        ${WATAMI_MENU.map((m, i) => `<button class="big-btn watami-order" data-i="${i}">${m[0]} ${m[1]}</button>`).join("")}
+        <div style="height:8px"></div>
+        <button class="big-btn" id="watami-fullmenu">📜 The full menu — rolls, bento, donburi & more</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="in-watami">🚪 Step inside the sushi bar</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Just browsing</button></div>`);
+      document.querySelectorAll(".watami-order").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const item = WATAMI_MENU[+btn.dataset.i];
+          addCoins(3);
+          markDone("watami");
+          sfx.buy();
+          draw(item);
+        }));
+      $("#watami-fullmenu").addEventListener("click", () => {
+        showModal(`<div class="result"><div class="big-emoji">📜🍣</div>
+          <h2>Watami Sushi — the real menu</h2>
+          <p class="mini-sub">14 King St N · hand rolls, bento, donburi, sashimi · the bar seats are the best seats on King Street.</p>
+          <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(WATAMI_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#c0392b">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
+          <div style="height:10px"></div>
+          <button class="big-btn" id="watami-back">↩️ Back to the counter</button>
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Thanks — arigatou!</button></div>`);
+        $("#watami-back").addEventListener("click", () => draw(null));
+        $("#rok").addEventListener("click", closeModal);
+      });
+      $("#in-watami").addEventListener("click", () => enterInterior("watami"));
+      $("#rok").addEventListener("click", closeModal);
+    };
+    draw(null);
+  }
+
+  /* ----- inside: Watami Sushi — 14 King St N ----- */
+  function watamiInteriorSvg() {
+    const st = GameAPI.state;
+    let floorPat = "";
+    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#8a5a44" stroke-width="4" opacity=".4"/>`;
+    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#8a5a44" stroke-width="2.5" opacity=".3"/>`;
+    return `
+    <rect width="780" height="470" fill="#31456e"/>
+    <path d="M60 0 v470 M180 0 v470 M300 0 v470 M420 0 v470 M540 0 v470 M660 0 v470" stroke="#2a3c60" stroke-width="3" opacity=".5"/>
+    <rect y="470" width="780" height="170" fill="#b98a5e"/>${floorPat}
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#fdf6ec">🍣 WATAMI SUSHI</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#ffd166">14 KING ST N · SUSHI · SAKE</text>
+    <g> <!-- noren over the door -->
+      <rect x="38" y="186" width="96" height="6" rx="3" fill="#8a5a44"/>
+      <rect x="42" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
+      <rect x="73" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
+      <rect x="104" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
+      <text x="86" y="240" text-anchor="middle" font-size="15" fill="#fdf6ec">🍣</text>
+    </g>
+    <g> <!-- red lantern -->
+      <circle cx="190" cy="92" r="36" fill="#ffd166" opacity=".14"/>
+      <path d="M190 36 v18" stroke="#8a5a44" stroke-width="3"/>
+      <ellipse cx="190" cy="82" rx="20" ry="26" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/>
+      <rect x="182" y="52" width="16" height="6" rx="2" fill="#ffd166"/>
+      <rect x="182" y="106" width="16" height="6" rx="2" fill="#ffd166"/>
+      <text x="190" y="88" text-anchor="middle" font-size="12" fill="#ffd166">寿</text>
+    </g>
+    <g> <!-- enso wall art -->
+      <circle cx="190" cy="290" r="38" fill="none" stroke="#fdf6ec" stroke-width="4" opacity=".5" stroke-dasharray="180 44" stroke-linecap="round" transform="rotate(-40 190 290)"/>
+      <text x="190" y="298" text-anchor="middle" font-size="20" fill="#fdf6ec" opacity=".85">すし</text>
+    </g>
+    <g> <!-- menu board -->
+      <rect x="300" y="96" width="240" height="150" rx="8" fill="#1a2438" stroke="#8a5a44" stroke-width="5"/>
+      <text x="420" y="122" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#ffd166">WATAMI ROLL MENU</text>
+      <text x="316" y="146" font-family="Courier New" font-size="10.5" fill="#fdf6ec">California Roll ........ 10</text>
+      <text x="316" y="164" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Dynamite Roll .......... 14</text>
+      <text x="316" y="182" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Red Dragon Roll ........ 16</text>
+      <text x="316" y="200" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Watami on King ......... 16</text>
+      <text x="316" y="218" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Las Vegas Roll ......... 18</text>
+      <text x="316" y="236" font-family="Courier New" font-size="9.5" fill="#e8a13c">Bento 14+ · Don 18+ · Cheesecake 8</text>
+    </g>
+    <g> <!-- sake shelf -->
+      <rect x="576" y="150" width="160" height="8" rx="3" fill="#8a5a44"/>
+      <rect x="588" y="112" width="16" height="38" rx="3" fill="#2e5e4e"/>
+      <rect x="612" y="104" width="16" height="46" rx="3" fill="#fdf6ec"/>
+      <rect x="636" y="112" width="16" height="38" rx="3" fill="#a02c2c"/>
+      <rect x="588" y="106" width="16" height="8" rx="2" fill="#ffd166"/>
+      <rect x="612" y="98" width="16" height="8" rx="2" fill="#c0392b"/>
+      <rect x="636" y="106" width="16" height="8" rx="2" fill="#ffd166"/>
+      <text x="694" y="136" font-size="10" fill="#ffd166">sake</text>
+    </g>
+    <g> <!-- chef behind the bar -->
+      <circle cx="460" cy="316" r="16" fill="#f0c8a0"/>
+      <path d="M444 306 q16 -14 32 0 l-2 -10 q-14 -10 -28 0 Z" fill="#fdf6ec"/>
+      <rect x="442" y="332" width="36" height="52" rx="8" fill="#fdf6ec"/>
+      <path d="M452 340 v30 M468 340 v30" stroke="#d9c4a4" stroke-width="2"/>
+      <circle cx="454" cy="314" r="2" fill="#2b2d42"/><circle cx="466" cy="314" r="2" fill="#2b2d42"/>
+      <path d="M454 324 q6 5 12 0" stroke="#2b2d42" stroke-width="2" fill="none"/>
+    </g>
+    <g> <!-- rice tub + steam -->
+      <ellipse cx="345" cy="374" rx="24" ry="8" fill="#8a5a44"/>
+      <path d="M321 374 q24 14 48 0 l-4 -16 q-20 -8 -40 0 Z" fill="#a06a48"/>
+      <ellipse cx="345" cy="358" rx="18" ry="6" fill="#fdf6ec"/>
+      <path d="M336 348 q3 -8 -2 -14 M352 348 q3 -8 -2 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>
+    </g>
+    <g> <!-- display case on the counter -->
+      <rect x="545" y="330" width="155" height="50" rx="6" fill="#cfe8f7" opacity=".55" stroke="#fdf6ec" stroke-width="3"/>
+      <text x="575" y="364" text-anchor="middle" font-size="17">🍣</text>
+      <text x="610" y="364" text-anchor="middle" font-size="17">🍤</text>
+      <text x="645" y="364" text-anchor="middle" font-size="17">🍱</text>
+      <text x="680" y="364" text-anchor="middle" font-size="17">🍙</text>
+    </g>
+    <g> <!-- sushi bar counter -->
+      <rect x="290" y="380" width="450" height="16" rx="5" fill="#8a5a44"/>
+      <rect x="290" y="380" width="450" height="5" rx="2.5" fill="#a06a48"/>
+      <rect x="296" y="396" width="438" height="74" fill="#6e4630"/>
+      <path d="M330 396 v74 M380 396 v74 M430 396 v74 M480 396 v74 M530 396 v74 M580 396 v74 M630 396 v74 M680 396 v74" stroke="#55371f" stroke-width="2.5" opacity=".7"/>
+    </g>
+    <g> <!-- bar stools -->
+      ${[340, 430, 520, 610, 700].map((x) => `<g><ellipse cx="${x}" cy="548" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="${x - 4}" y="512" width="8" height="34" fill="#6e4630"/><ellipse cx="${x}" cy="508" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>`).join("")}
+    </g>`;
+  }
+
+  function watamiHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King Street"),
+      { x: 200, emoji: "🥢", label: "Chopstick practice", fn: () => {
+          playTiming({ emoji: "🥢", title: "Chopstick Challenge", verb: "Pick",
+            howto: "Pick up the edamame without dropping it — tap right in the green zone, three times in a row. The chef is watching (lovingly).",
+            rounds: 3, per: 1, bonus: 2, speed: 2.0, flag: "chopsticks", resultEmoji: "🥢✨",
+            onDone: (hits) => toast(hits === 3 ? "🥢 Not a single edamame lost! The chef nods — the highest honour at the sushi bar." : "🥢 A few edamame escaped, but your chopstick form is improving. The chef encourages another go.") });
+        } },
+      { x: 300, emoji: "🪑", label: "Take a seat at the sushi bar", fn: () => {
+          toast("🪑 The sushi bar at Watami: watch every roll get made right in front of you. Best seat on King Street.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 430, emoji: "👨‍🍳", label: "Watch the chef slice", fn: () => {
+          toast("👨‍🍳 The chef slices a log of salmon so thin it turns to light. Precision is the whole philosophy here.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(587, 0.07, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 560, emoji: "🍣", label: "Order at the counter", fn: () => openWatami() },
+      { x: 660, emoji: "🍲", label: "Warm miso break", fn: () => {
+          if (!st.done.watamiMiso) {
+            st.done.watamiMiso = true; GameAPI.save();
+            addCoins(1);
+            toast("🍲 A small bowl of miso with real dashi — warm, salty, perfect. 'Uptown warmth,' the chef says. +1 🪙");
+          } else {
+            toast("🍲 The miso pot keeps warm for whoever needs it. That's the sushi bar way.");
+            sfx.hit();
+          }
+        } },
+      { x: 720, emoji: "🍮", label: "Tofu cheesecake counter", fn: () => {
+          toast("🍮 Tofu cheesecake — Watami's famous light-for-dessert. Silky, mild, dangerously good. $8 well spent.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+    ];
+  }
+
+  /* ---------------- Daldongnae Korean BBQ — 51 King St N ---------------- */
+  const DALDONGNAE_MENU = [
+    ["🥓", "Pork Belly (Samgyeopsal)", "Thick-cut classic — sizzle, dip in sesame oil, wrap it up."],
+    ["🥩", "Beef Boneless Short Rib", "The signature: sweet-marinated LA galbi, grilled fast and gone fast."],
+    ["🐄", "Wagyu Rib Eye Roll", "Marbled Wagyu, rolled and sliced at the table. A special-occasion grill."],
+    ["🍗", "Marinated Chicken Thigh", "Sweet-savoury, forgiving on the grill, beloved by everyone at the table."],
+    ["🌱", "Vegan Set", "Marinated veggie cuts — the full table BBQ experience, plant-based."],
+    ["🐖", "Pork Jowl (Moksal)", "The locals' favourite: juicy, slightly fatty, perfect with a ssamjang squeeze."],
+  ];
+  const DALDONGNAE_FULL_MENU = {
+    "Pork": [
+      ["Pork Belly (Samgyeopsal)", "$20.99", "The classic"],
+      ["Thin Sliced Pork Belly", "$20.99", "Grills extra fast"],
+      ["Pork Shoulder Butt", "$20.99", ""],
+      ["Marinated Pork Shoulder Butt", "$21.99", ""],
+      ["Pork Jowl (Moksal)", "$21.99", ""],
+      ["Pork Skirt", "$22.99", ""],
+    ],
+    "Beef": [
+      ["Beef Short Plate", "$23.99", ""],
+      ["Rib Finger", "$24.99", ""],
+      ["Beef Hanging Tender", "$25.99", ""],
+      ["Chuck Flap", "$26.99", ""],
+      ["Beef Tenderloin", "$26.99", ""],
+      ["Beef Boneless Short Rib (LA Galbi)", "$30.99", "The signature — sweet marinade"],
+      ["Wagyu selections", "$55.99–78.99", "Marbled, sliced at the table"],
+    ],
+    "Chicken & vegan": [
+      ["Marinated Chicken Thigh", "$21.99", ""],
+      ["Vegan Set", "$20.99", "The full table experience, plant-based"],
+    ],
+    "Included with every BBQ": [
+      ["Steamed egg (gyeran-jjim)", "included", "Bubbles around the grill rim"],
+      ["Corn cheese", "included", "Sweet corn + melted cheese"],
+      ["Lettuce & ssam wraps", "included", "For building the perfect ssam"],
+      ["Five seasonal banchan sides", "included", "Refillable, always"],
+      ["Doenjang-jjigae soybean stew", "included", "Bubbling in its stone pot"],
+    ],
+    "Drinks (all non-alcoholic)": [
+      ["Sikhye", "$4.50", "Sweet rice drink, served chilled"],
+      ["Sujeonggwa", "$4.50", "Cinnamon punch with pine nut"],
+      ["Iced corn tea", "included", "The table pour-over"],
+    ],
+    "House rules": [
+      ["Minimum 2 servings", "per table", "The table grill starts with at least two orders"],
+      ["One serving per person", "", "Your server can manage the grill at first!"],
+    ],
+  };
+
+  let bbqTable = null; // { meat: [emoji,name,blurb], stage: 1 raw | 2 cooked, ssams: n }
+
+  function bbqGrillArt() {
+    if (!bbqTable) return "";
+    if (bbqTable.stage === 1) {
+      return `<g>
+        <rect x="358" y="430" width="30" height="12" rx="5" fill="#f2a0a0" stroke="#d97f7f" stroke-width="1.5" transform="rotate(-8 373 436)"/>
+        <rect x="392" y="444" width="32" height="12" rx="5" fill="#f2a0a0" stroke="#d97f7f" stroke-width="1.5" transform="rotate(6 408 450)"/>
+        <rect x="366" y="460" width="28" height="11" rx="5" fill="#eda8a8" stroke="#d97f7f" stroke-width="1.5" transform="rotate(-4 380 465)"/>
+        <path d="M364 436 h16 M398 450 h18" stroke="#fff" stroke-width="1.6" opacity=".75"/>
+      </g>`;
+    }
+    return `<g>
+      <rect x="358" y="430" width="30" height="12" rx="5" fill="#c9772e" stroke="#8a4d1a" stroke-width="1.5" transform="rotate(-8 373 436)"/>
+      <rect x="392" y="444" width="32" height="12" rx="5" fill="#d98a3a" stroke="#8a4d1a" stroke-width="1.5" transform="rotate(6 408 450)"/>
+      <rect x="366" y="460" width="28" height="11" rx="5" fill="#bf6a24" stroke="#8a4d1a" stroke-width="1.5" transform="rotate(-4 380 465)"/>
+      <path d="M362 434 l22 6 M396 448 l24 6 M370 464 l20 5" stroke="#5e3210" stroke-width="2" opacity=".8"/>
+      <path d="M352 424 q4 -10 -2 -18 M390 418 q4 -10 -2 -18 M428 424 q4 -10 -2 -18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".55"/>
+      <path d="M348 472 q3 -8 0 -14 M432 472 q-3 -8 0 -14" stroke="#f77f00" stroke-width="3" fill="none" opacity=".8"/>
+    </g>`;
+  }
+
+  function refreshBBQ() {
+    if (!inside || inside.id !== "daldongnae") return;
+    inside.hotspots = INTERIORS.daldongnae.hotspots();
+    const m = document.getElementById("bbq-meat");
+    if (m) m.innerHTML = bbqGrillArt();
+    promptFor = null;
+  }
+
+  function openDaldongnae() {
+    const showMain = () => {
+      showModal(`<div class="result"><div class="big-emoji">🥓🔥</div>
+        <h2>Daldongnae Korean BBQ — 51 King St N</h2>
+        <p class="mini-sub">Table-grill Korean BBQ: the grill is built into your table, and every BBQ comes with steamed egg, corn cheese, lettuce, five seasonal sides and soybean stew. House rule: the grill starts with a minimum of 2 servings.</p>
+        <p>What's hitting the grill?</p>
+        ${DALDONGNAE_MENU.map((m, i) => `<button class="big-btn daldongnae-order" data-i="${i}">${m[0]} ${m[1]}</button>`).join("")}
+        <div style="height:8px"></div>
+        <button class="big-btn" id="daldongnae-fullmenu">📜 The full BBQ menu — cuts, prices & house rules</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="in-daldongnae">🚪 Step inside the BBQ room</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Just browsing</button></div>`);
+      document.querySelectorAll(".daldongnae-order").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const item = DALDONGNAE_MENU[+btn.dataset.i];
+          if (bbqTable && bbqTable.stage === 1) { toast("The grill is already sizzling — finish those flips first!"); sfx.miss(); return; }
+          bbqTable = { meat: item, stage: 1, ssams: 0 };
+          addCoins(3);
+          markDone("daldongnae");
+          sfx.buy();
+          GameAPI.save();
+          closeModal();
+          refreshBBQ();
+          toast(`${item[0]} ${item[1]} hits the grill — SSSSS! ${inside && inside.id === "daldongnae" ? "Head to the grill and flip it." : "Step inside and grill it at the table."}`);
+        }));
+      $("#daldongnae-fullmenu").addEventListener("click", () => {
+        showModal(`<div class="result"><div class="big-emoji">📜🥓</div>
+          <h2>Daldongnae — the real BBQ menu</h2>
+          <p class="mini-sub">51 King St N · every grill is table-side · every BBQ includes steamed egg, corn cheese, lettuce, five sides and soybean stew.</p>
+          <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(DALDONGNAE_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#7c2d2d">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
+          <div style="height:10px"></div>
+          <button class="big-btn" id="daldongnae-back">↩️ Back to the grill side</button>
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Thanks — see you at the table!</button></div>`);
+        $("#daldongnae-back").addEventListener("click", () => showMain());
+        $("#rok").addEventListener("click", closeModal);
+      });
+      $("#in-daldongnae").addEventListener("click", () => enterInterior("daldongnae"));
+      $("#rok").addEventListener("click", closeModal);
+    };
+    showMain();
+  }
+
+  /* ----- inside: Daldongnae Korean BBQ — 51 King St N ----- */
+  function daldongnaeInteriorSvg() {
+    const st = GameAPI.state;
+    let floorPat = "";
+    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#8a5a44" stroke-width="4" opacity=".4"/>`;
+    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#8a5a44" stroke-width="2.5" opacity=".3"/>`;
+    return `
+    <rect width="780" height="470" fill="#f6e7d7"/>
+    <rect y="400" width="780" height="70" fill="#8a3a3a"/>
+    <rect y="396" width="780" height="6" fill="#7c2d2d"/>
+    <rect y="470" width="780" height="170" fill="#c89b6c"/>${floorPat}
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.15)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#7c2d2d">🥓 DALDONGNAE</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#b07f4f">KOREAN BBQ · 51 KING ST N · UPTOWN WATERLOO</text>
+    <text x="390" y="94" text-anchor="middle" font-size="14" fill="#7c2d2d">달동네</text>
+    <g> <!-- exhaust hood over the grill -->
+      <rect x="372" y="56" width="36" height="76" fill="#8a92a2"/>
+      <path d="M330 192 L342 132 h96 l12 60 Z" fill="#9aa2b5" stroke="#6e7686" stroke-width="3"/>
+      <path d="M348 176 h84" stroke="#6e7686" stroke-width="2.5" opacity=".6"/>
+    </g>
+    <g> <!-- menu board -->
+      <rect x="60" y="130" width="200" height="180" rx="8" fill="#2b1d1a" stroke="#8a5a44" stroke-width="5"/>
+      <text x="160" y="156" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12" fill="#e8a13c">TODAY'S GRILL</text>
+      <text x="74" y="180" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Pork Belly ........ 20.99</text>
+      <text x="74" y="197" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Thin Sliced ........ 20.99</text>
+      <text x="74" y="214" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Short Rib (sig.) .. 30.99</text>
+      <text x="74" y="231" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Wagyu cuts ...... 55.99+</text>
+      <text x="74" y="248" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Chicken Thigh ..... 21.99</text>
+      <text x="74" y="265" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Vegan Set ......... 20.99</text>
+      <text x="74" y="288" font-family="Arial" font-weight="bold" font-size="8.5" fill="#e8a13c">Min 2 servings · egg, corn, 5 sides & stew incl.</text>
+    </g>
+    <g> <!-- sikhye shelf -->
+      <rect x="70" y="344" width="180" height="8" rx="3" fill="#8a5a44"/>
+      <rect x="84" y="308" width="18" height="36" rx="4" fill="#f2ead8" stroke="#d9c4a4" stroke-width="2"/>
+      <rect x="116" y="304" width="18" height="40" rx="4" fill="#b0703f" stroke="#8a5a2e" stroke-width="2"/>
+      <rect x="148" y="308" width="18" height="36" rx="4" fill="#e8c25a" stroke="#c9a23c" stroke-width="2"/>
+      <rect x="84" y="302" width="18" height="8" rx="2" fill="#7c2d2d"/>
+      <rect x="116" y="298" width="18" height="8" rx="2" fill="#7c2d2d"/>
+      <rect x="148" y="302" width="18" height="8" rx="2" fill="#7c2d2d"/>
+      <text x="196" y="326" font-size="9" fill="#7c2d2d">sikhye · sujeonggwa</text>
+    </g>
+    <g> <!-- wall poster -->
+      <rect x="560" y="130" width="160" height="104" rx="6" fill="#fff" stroke="#7c2d2d" stroke-width="4"/>
+      <text x="640" y="166" text-anchor="middle" font-size="20" fill="#7c2d2d">달동네</text>
+      <text x="640" y="190" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#b07f4f">KOREAN BBQ</text>
+      <text x="640" y="210" text-anchor="middle" font-size="9" fill="#7c2d2d">51 KING ST N · GRILL AT YOUR TABLE</text>
+    </g>
+    <g> <!-- pendant lamps -->
+      <circle cx="200" cy="66" r="30" fill="#ffd166" opacity=".16"/>
+      <path d="M200 20 v22" stroke="#8a5a44" stroke-width="3"/>
+      <path d="M184 42 h32 l-6 18 h-20 Z" fill="#e0576e"/>
+      <circle cx="620" cy="66" r="30" fill="#ffd166" opacity=".16"/>
+      <path d="M620 20 v22" stroke="#8a5a44" stroke-width="3"/>
+      <path d="M604 42 h32 l-6 18 h-20 Z" fill="#e0576e"/>
+    </g>
+    <g> <!-- main BBQ table -->
+      <ellipse cx="390" cy="560" rx="130" ry="12" fill="rgba(0,0,0,.13)"/>
+      <rect x="374" y="480" width="32" height="72" fill="#6e4630"/>
+      <ellipse cx="390" cy="554" rx="44" ry="10" fill="#55371f"/>
+      <ellipse cx="390" cy="462" rx="118" ry="32" fill="#a06a48" stroke="#7a4a2e" stroke-width="3"/>
+      <ellipse cx="390" cy="456" rx="104" ry="24" fill="#b07a54" opacity=".55"/>
+      <circle cx="390" cy="452" r="46" fill="#2b1d1a" stroke="#55575e" stroke-width="4"/>
+      <path d="M347 436 h86 M344 448 h92 M345 460 h90 M349 472 h82" stroke="#6e7686" stroke-width="2.5" opacity=".85"/>
+      <g id="bbq-meat">${bbqGrillArt()}</g>
+      <circle cx="320" cy="436" r="16" fill="#f5c542" stroke="#e8e2d0" stroke-width="3"/>
+      <path d="M312 434 q8 -6 16 0 M314 442 q6 -4 12 0" stroke="#e8a13c" stroke-width="2" fill="none" opacity=".8"/>
+      <circle cx="460" cy="436" r="16" fill="#f0a830" stroke="#e8e2d0" stroke-width="3"/>
+      <circle cx="454" cy="432" r="2.2" fill="#f7d488"/><circle cx="462" cy="438" r="2.2" fill="#f7d488"/><circle cx="466" cy="430" r="2.2" fill="#f7d488"/><circle cx="456" cy="442" r="2.2" fill="#f7d488"/>
+      <ellipse cx="296" cy="476" rx="26" ry="9" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
+      <circle cx="286" cy="472" r="7" fill="#5fae54"/><circle cx="298" cy="469" r="7" fill="#6bbf60"/><circle cx="308" cy="474" r="6" fill="#5fae54"/>
+      <ellipse cx="350" cy="486" rx="14" ry="6" fill="#fff" stroke="#d9c4a4" stroke-width="2"/>
+      <ellipse cx="350" cy="484" rx="10" ry="4" fill="#fdf6ec"/>
+      <ellipse cx="430" cy="486" rx="14" ry="6" fill="#fff" stroke="#d9c4a4" stroke-width="2"/>
+      <ellipse cx="430" cy="484" rx="10" ry="4" fill="#fdf6ec"/>
+      <path d="M364 484 l18 -6 M364 488 l18 -4" stroke="#8a5a44" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g> <!-- banchan side table -->
+      <ellipse cx="620" cy="560" rx="118" ry="10" fill="rgba(0,0,0,.12)"/>
+      <rect x="522" y="460" width="12" height="96" fill="#6e4630"/>
+      <rect x="706" y="460" width="12" height="96" fill="#6e4630"/>
+      <rect x="522" y="520" width="196" height="8" fill="#6e4630"/>
+      <rect x="510" y="444" width="220" height="16" rx="6" fill="#a06a48" stroke="#7a4a2e" stroke-width="3"/>
+      <circle cx="542" cy="450" r="12" fill="#5fae54" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="574" cy="450" r="12" fill="#e8a13c" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="606" cy="450" r="12" fill="#f2d0a4" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="638" cy="450" r="12" fill="#9aa2b5" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="670" cy="450" r="12" fill="#d64545" stroke="#fff" stroke-width="2.5"/>
+      <ellipse cx="706" cy="446" rx="20" ry="9" fill="#3a3a45"/>
+      <ellipse cx="706" cy="443" rx="14" ry="5" fill="#8a5a2e"/>
+      <path d="M698 434 q3 -8 -2 -14 M712 434 q3 -8 -2 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/>
+    </g>
+    <g> <!-- stools -->
+      <g><ellipse cx="240" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="236" y="522" width="8" height="30" fill="#6e4630"/><ellipse cx="240" cy="518" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>
+      <g><ellipse cx="470" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="466" y="526" width="8" height="30" fill="#6e4630"/><ellipse cx="470" cy="522" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>
+    </g>`;
+  }
+
+  function daldongnaeHotspots() {
+    const st = GameAPI.state;
+    const grillLabel = !bbqTable ? "Start the table BBQ — order meat"
+      : bbqTable.stage === 1 ? "Flip the meat — tongs ready!"
+      : "Make an ssam — wrap it in lettuce!";
+    return [
+      ifDoor("Step back onto King Street"),
+      { x: 200, emoji: "🥬", label: "Lettuce & ssam wraps", fn: () => {
+          toast("🥬 Butter lettuce, perilla and ssamjang piled high — the wrap station is the heart of Korean BBQ.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 300, emoji: "🍳", label: "Steamed egg (gyeran-jjim)", fn: () => {
+          toast("🍳 The egg around the grill rim is puffed and jiggly — included with every BBQ, just like at the real place.");
+          beep(440, 0.06, "triangle"); beep(554, 0.07, "triangle", 0.04, 0.07);
+        } },
+      { x: 390, emoji: "🔥", label: grillLabel, fn: () => {
+          if (!bbqTable) { openDaldongnae(); return; }
+          if (bbqTable.stage === 1) {
+            playTiming({ emoji: "🥓", title: "Daldongnae Grill", verb: "Flip",
+              howto: "The grill is SSSS-hot. Flip with the tongs right in the green zone — three flips and it's restaurant-perfect.",
+              rounds: 3, per: 1, bonus: 3, speed: 2.1, flag: "bbq", resultEmoji: "🥓🔥",
+              onDone: () => { if (bbqTable) bbqTable.stage = 2; refreshBBQ(); toast("🥓 Golden-brown and dripping with flavour — the whole table is starving. Time for an ssam!"); } });
+          } else {
+            bbqTable.ssams++;
+            addCoins(2);
+            st.bbqMeals = (st.bbqMeals || 0) + 1;
+            GameAPI.save(); updateHUD();
+            heartBurst(inside.px, IFEET - 120);
+            sfx.buy();
+            if (bbqTable.ssams >= 3) {
+              toast("🥬 Ssam number three — lettuce, meat, corn cheese, one perfect bite. The grill gets scraped clean… order more to keep going!");
+              bbqTable = null;
+            } else {
+              toast(`🥬 Ssam number ${bbqTable.ssams} — wrap, squeeze, one bite. +2 🪙. The table does the happy dance.`);
+            }
+            refreshBBQ();
+          }
+        } },
+      { x: 480, emoji: "🌽", label: "Corn cheese", fn: () => {
+          toast("🌽 Sweet corn + melted cheese, bubbling around the grill. People write poems about this.");
+          beep(494, 0.06, "triangle"); beep(587, 0.07, "triangle", 0.04, 0.07);
+        } },
+      { x: 560, emoji: "🥗", label: "The banchan spread — five sides", fn: () => {
+          if (!st.done.banchan) {
+            st.done.banchan = true; GameAPI.save();
+            addCoins(1);
+            toast("🥗 Five banchan: kimchi, seasoned spinach, crunchy radish, silverfish & bean sprouts — all free, all refillable. +1 🪙");
+          } else {
+            toast("🥗 The banchan dishes refill themselves — that's the rule, and nobody argues with the rule.");
+            sfx.hit();
+          }
+        } },
+      { x: 650, emoji: "🍲", label: "Doenjang-jjigae soybean stew", fn: () => {
+          toast("🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill.");
+          beep(392, 0.07, "triangle"); beep(494, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 720, emoji: "🍖", label: "Order more meat", fn: () => openDaldongnae() },
+    ];
+  }
+
+  /* ----- inside: Four All Ice Cream — Uptown Scoop Shop ----- */
+  function fourallInteriorSvg() {
+    const st = GameAPI.state;
+    const scoop = (x, y, c, name) => `<g><circle cx="${x}" cy="${y}" r="21" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${x - 10} ${y - 5} q10 -11 20 0" stroke="rgba(255,255,255,.6)" stroke-width="3" fill="none"/><text x="${x}" y="${y + 34}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#7a4a5e">${name}</text></g>`;
+    return `
+    <rect width="780" height="470" fill="#fff0f3"/>
+    <rect y="470" width="780" height="170" fill="#f9dce6"/>
+    <path d="M0 530 h780 M0 590 h780" stroke="#fff" stroke-width="3" opacity=".6"/>
+    <path d="M90 470 v170 M270 470 v170 M450 470 v170 M630 470 v170" stroke="#fff" stroke-width="3" opacity=".5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.1)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#e05780">🍦 FOUR ALL ICE CREAM</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10.5" fill="#2a9d8f">UPTOWN SCOOP SHOP · PINTS $12 · MINI CUPS · FILL YOUR BOX</text>
+    <g> <!-- bunting -->
+      <path d="M160 88 q230 20 470 0" stroke="#d9a4b8" stroke-width="2.5" fill="none"/>
+      ${Array.from({ length: 7 }, (_, i) => `<path d="M${172 + i * 66} 92 l14 0 l-7 14 Z" fill="${["#e05780", "#2a9d8f", "#ffd166"][i % 3]}"/>`).join("")}
+    </g>
+    <g> <!-- flavour wall -->
+      ${scoop(170, 150, "#fdf3d9", "Vanilla Bean")}
+      ${scoop(310, 150, "#7b4a2d", "Chocolate Milk")}
+      ${scoop(450, 150, "#cfc4b8", "Cookies &amp; Cream")}
+      ${scoop(590, 150, "#f6bccd", "Birthday Cake")}
+      ${scoop(170, 250, "#d9973f", "Salted Caramel Swirl")}
+      ${scoop(310, 250, "#9fd8b4", "Mint Fudge Ripple")}
+      ${scoop(450, 250, "#e0c088", "Chocolate Chip Cookie Dough")}
+      ${scoop(590, 250, "#f3d98b", "Hokey Pokey")}
+    </g>
+    <g> <!-- pink curtain over the door -->
+      <rect x="38" y="316" width="96" height="6" rx="3" fill="#e05780"/>
+      <rect x="42" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
+      <rect x="73" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
+      <rect x="104" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
+      <text x="86" y="368" text-anchor="middle" font-size="15">🍦</text>
+    </g>
+    <g> <!-- today's scoops board -->
+      <rect x="330" y="318" width="180" height="34" rx="6" fill="#2a9d8f"/>
+      <text x="420" y="340" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#fff">TODAY: HOKEY POKY + BIRTHDAY CAKE</text>
+    </g>
+    <g> <!-- display case -->
+      <rect x="280" y="400" width="280" height="70" rx="6" fill="#fdf6ec" stroke="#e05780" stroke-width="4"/>
+      <rect x="288" y="370" width="264" height="32" rx="4" fill="#cfe8f7" opacity=".55" stroke="#fff" stroke-width="3"/>
+      <text x="340" y="432" text-anchor="middle" font-size="20">🍦</text>
+      <text x="420" y="432" text-anchor="middle" font-size="20">🍨</text>
+      <text x="500" y="432" text-anchor="middle" font-size="20">🍧</text>
+      <rect x="280" y="446" width="280" height="8" fill="#2a9d8f" opacity=".5"/>
+    </g>
+    <g> <!-- toppings bar -->
+      <rect x="600" y="400" width="150" height="70" rx="6" fill="#fdf6ec" stroke="#2a9d8f" stroke-width="4"/>
+      <rect x="612" y="374" width="18" height="26" rx="3" fill="#f6bccd" stroke="#e05780" stroke-width="2"/>
+      <rect x="640" y="374" width="18" height="26" rx="3" fill="#7b4a2d" stroke="#5e3210" stroke-width="2"/>
+      <rect x="668" y="374" width="18" height="26" rx="3" fill="#cfc4b8" stroke="#9aa2b5" stroke-width="2"/>
+      <rect x="696" y="374" width="18" height="26" rx="3" fill="#f3d98b" stroke="#c9a23c" stroke-width="2"/>
+      <rect x="724" y="374" width="18" height="26" rx="3" fill="#d64545" stroke="#a02c2c" stroke-width="2"/>
+      <text x="621" y="368" text-anchor="middle" font-size="12">🌈</text>
+      <text x="649" y="368" text-anchor="middle" font-size="12">🍫</text>
+      <text x="677" y="368" text-anchor="middle" font-size="12">🍪</text>
+      <text x="705" y="368" text-anchor="middle" font-size="12">🥜</text>
+      <text x="733" y="368" text-anchor="middle" font-size="12">🍓</text>
+      <text x="675" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#2a9d8f">TOPPINGS BAR</text>
+    </g>
+    <g> <!-- stools -->
+      <g><ellipse cx="230" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="226" y="522" width="8" height="30" fill="#2a9d8f"/><ellipse cx="230" cy="518" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
+      <g><ellipse cx="575" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="571" y="526" width="8" height="30" fill="#2a9d8f"/><ellipse cx="575" cy="522" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
+    </g>`;
+  }
+
+  function fourallHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto the trail"),
+      { x: 250, emoji: "🍦", label: "Read the flavour wall", fn: () => {
+          toast(`🍦 The flavour wall: ${FOURALL_BOARD[factI % FOURALL_BOARD.length]} — ${FOURALL_BOARD.length} pints on the board today. Decisions were made here.`);
+          factI++;
+          beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 430, emoji: "🍨", label: "Peek in the display case", fn: () => {
+          if (!st.done.fourallCase) {
+            st.done.fourallCase = true; GameAPI.save();
+            addCoins(1);
+            toast("🍨 The display case glitters: cones, sundaes and mini cups lined up like tiny soldiers. +1 🪙 — the scoop-shop crew insisted.");
+          } else {
+            toast("🍨 The case fogs up cutely. Point at one — any one — and it's yours.");
+            sfx.hit();
+          }
+        } },
+      { x: 640, emoji: "🌈", label: "Build a topping combo", fn: () => {
+          toast("🌈 Sprinkles, chocolate chips, Oreo crumble, butterscotch… the toppings bar is where ice cream personalities are made.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 720, emoji: "🛎️", label: "Order at the scoop counter", fn: () => openIceCream() },
+    ];
   }
 
   /* ---------------- GRT Route 7 bus ride ---------------- */
