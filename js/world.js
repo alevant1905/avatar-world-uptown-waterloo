@@ -648,6 +648,121 @@
     ${extra}`;
   }
 
+  /* round 71: the real King Street — Huether Hotel, 59 King St N.
+     A four-storey Second Empire landmark in buff brick: mansard slate
+     roof with dormers, corbelled brickwork, arched stone entrance and
+     keystones. Rebscher's Lion Brewery dates to 1842 — one of Canada's
+     oldest breweries; the hotel has stood here since 1855. */
+  function huetherHotel() {
+    const x0 = 20, x1 = 194, w = x1 - x0, cx = 107;
+    const brick = "#d9b878", stone = "#eadfc4", slate = "#5a6b7c", glass = "#8fb4d4";
+    let brickLines = "";
+    for (let yy = 258; yy < 402; yy += 9) brickLines += `<path d="M${x0} ${yy} H${x1}" stroke="rgba(120,84,40,.13)" stroke-width="1"/>`;
+    const archWin = (wx, wy, ww, wh) => `
+      <path d="M${wx} ${wy + wh} V${wy + ww / 2} A${ww / 2} ${ww / 2} 0 0 1 ${wx + ww} ${wy + ww / 2} V${wy + wh} Z" fill="${glass}" stroke="${stone}" stroke-width="3"/>
+      <path d="M${wx + ww / 2} ${wy + 3} V${wy + wh}" stroke="${stone}" stroke-width="1.5"/>
+      <rect x="${wx + ww / 2 - 3}" y="${wy - 5}" width="6" height="7" fill="${stone}"/>`;
+    const dormer = (dx) => `
+      <path d="M${dx - 10} 234 V213 L${dx} 205 L${dx + 10} 213 V234 Z" fill="${stone}" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
+      <path d="M${dx - 5} 231 V217 A5 5 0 0 1 ${dx + 5} 217 V231 Z" fill="${glass}" stroke="#46586a" stroke-width="1.4"/>`;
+    return `
+    <g>
+      <!-- mansard slate roof, ridge and dormers -->
+      <path d="M${x0 + 2} 240 L${x0 + 16} 208 H${x1 - 16} L${x1 - 2} 240 Z" fill="${slate}"/>
+      <path d="M${x0 + 6} 232 H${x1 - 6} M${x0 + 10} 224 H${x1 - 10} M${x0 + 13} 216 H${x1 - 13}" stroke="#46586a" stroke-width="1.4"/>
+      <rect x="${x0 + 14}" y="202" width="${w - 28}" height="7" rx="3" fill="#46586a"/>
+      ${dormer(58)}${dormer(107)}${dormer(156)}
+      <!-- cornice + corbelled brickwork -->
+      <rect x="${x0 - 4}" y="238" width="${w + 8}" height="9" rx="2" fill="${stone}"/>
+      ${Array.from({ length: 12 }, (_, i) => `<rect x="${x0 + 4 + i * 14}" y="247" width="6" height="5" fill="rgba(120,84,40,.35)"/>`).join("")}
+      <!-- buff brick, four storeys -->
+      <rect x="${x0}" y="252" width="${w}" height="152" fill="${brick}"/>
+      ${brickLines}
+      ${archWin(40, 264, 16, 22)}${archWin(80, 264, 16, 22)}${archWin(120, 264, 16, 22)}${archWin(160, 264, 16, 22)}
+      <rect x="${x0 - 2}" y="298" width="${w + 4}" height="4" fill="${stone}"/>
+      ${archWin(46, 310, 18, 30)}${archWin(98, 310, 18, 30)}${archWin(150, 310, 18, 30)}
+      <rect x="${x0 - 2}" y="350" width="${w + 4}" height="4" fill="${stone}"/>
+      ${archWin(46, 360, 18, 32)}${archWin(98, 360, 18, 32)}${archWin(150, 360, 18, 32)}
+      <rect x="${x0 - 2}" y="402" width="${w + 4}" height="4" fill="${stone}"/>
+      <!-- corner quoins -->
+      ${Array.from({ length: 6 }, (_, i) => `<rect x="${x0 - 3}" y="${256 + i * 25}" width="7" height="11" fill="${stone}"/><rect x="${x1 - 4}" y="${268 + i * 25}" width="7" height="11" fill="${stone}"/>`).join("")}
+      <!-- the hotel sign -->
+      <rect x="${x0 + 6}" y="412" width="${w - 12}" height="28" rx="4" fill="#31404a" stroke="#c9a227" stroke-width="2"/>
+      <text x="${cx}" y="432" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="16" fill="#ffd166">Huether Hotel</text>
+      <!-- stone ground floor: Cafe 1842, Lion Brewery, arched entrance -->
+      <rect x="${x0}" y="444" width="${w}" height="${FEET - 444}" fill="${stone}"/>
+      <text x="${cx}" y="460" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#7a6a4e">59 KING ST N · EST. 1855 · LION BREWERY EST. 1842</text>
+      <path d="M${cx - 17} ${FEET} V494 A17 17 0 0 1 ${cx + 17} 494 V${FEET} Z" fill="#3c2f28"/>
+      <path d="M${cx - 17} ${FEET} V494 A17 17 0 0 1 ${cx + 17} 494 V${FEET}" fill="none" stroke="#c9b896" stroke-width="5"/>
+      <rect x="${cx - 4}" y="472" width="8" height="8" fill="#c9b896"/>
+      <path d="M${cx - 11} 502 V${FEET} M${cx} 496 V${FEET} M${cx + 11} 502 V${FEET}" stroke="#5a4636" stroke-width="1.6"/>
+      <rect x="${x0 + 8}" y="498" width="52" height="46" rx="3" fill="#cfe8f7" stroke="#b9a67e" stroke-width="3"/>
+      <text x="${x0 + 34}" y="493" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">CAFÉ 1842</text>
+      <rect x="${x1 - 60}" y="498" width="52" height="46" rx="3" fill="#cfe8f7" stroke="#b9a67e" stroke-width="3"/>
+      <text x="${x1 - 34}" y="493" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">LION BREWERY</text>
+    </g>`;
+  }
+
+  /* round 71: the heritage back row — real King St N neighbours drawn
+     behind the storefronts so the block reads like the real uptown:
+     Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture,
+     Carry-On Comics, the 1913 Old Post Office tower, Princess Twin
+     Cinemas, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown. */
+  function kingBackRow() {
+    const band = (x, w, y, t, bg, fg) => `
+      <rect x="${x}" y="${y}" width="${w}" height="17" rx="3" fill="${bg}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <text x="${x + w / 2}" y="${y + 12}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="${fg}">${t}</text>`;
+    const bldg = (x, w, h, c, trim, signs) => {
+      const top = FEET - h;
+      let win = "";
+      const rows = Math.max(2, Math.floor((h - 130) / 52));
+      for (let r = 0; r < rows; r++) {
+        const wy = top + 58 + r * 52;
+        for (let i = 0; i < Math.floor(w / 42); i++) {
+          win += `<rect x="${x + 16 + i * 42}" y="${wy}" width="18" height="30" rx="8" fill="#9db8cf" stroke="${trim}" stroke-width="2"/>`;
+        }
+      }
+      return `
+      <rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${c}"/>
+      <rect x="${x - 4}" y="${top - 8}" width="${w + 8}" height="10" rx="2" fill="${trim}"/>
+      <rect x="${x - 4}" y="${top + 4}" width="${w + 8}" height="4" fill="rgba(0,0,0,.18)"/>
+      ${win}${signs}`;
+    };
+    const tower = `
+      <rect x="462" y="104" width="54" height="52" fill="#96705f"/>
+      <rect x="458" y="98" width="62" height="8" rx="2" fill="#e8dcc2"/>
+      <path d="M458 98 L489 74 L520 98 Z" fill="#5a6b7c"/>
+      <rect x="487" y="64" width="4" height="12" fill="#46586a"/>
+      <circle cx="489" cy="122" r="12" fill="#f6f2e6" stroke="#46586a" stroke-width="2.5"/>
+      <path d="M489 122 V114 M489 122 L495 125" stroke="#33424e" stroke-width="2" stroke-linecap="round"/>
+      <text x="489" y="148" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#f2ead6">OLD POST OFFICE · 1913</text>`;
+    return `
+    <g>
+      ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "PUR & SIMPLE · 2 KING ST N", "#1f6f54", "#fff") + band(4, 134, FEET - 420 + 34, "LOST VESSEL · 13 KING ST N", "#274b65", "#ffd166"))}
+      ${bldg(146, 144, 412, "#7d6858", "#e6dcc6", band(154, 128, FEET - 412 + 13, "AJISEN RAMEN · 15 KING ST N", "#b3271e", "#fff") + band(154, 128, FEET - 412 + 34, "CHAMPA KITCHEN · 21 KING ST N", "#6a4c93", "#fff"))}
+      ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "COFFEE CULTURE · 31 KING ST N", "#4a2c1a", "#ffd166") + band(300, 120, FEET - 424 + 34, "CARRY-ON COMICS · 32 KING ST N", "#1d3557", "#fff"))}
+      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166"))}
+      ${tower}
+      ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(558, 134, FEET - 414 + 34, "WHITE RABBIT PH · 47 KING ST N", "#14532d", "#fff"))}
+      ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166") + band(710, 114, FEET - 420 + 34, "GRILLIES · 52 KING ST N", "#33415c", "#fff"))}
+      ${bldg(834, 132, 412, "#75604e", "#ddd0b8", band(842, 116, FEET - 412 + 13, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166") + band(842, 116, FEET - 412 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff"))}
+    </g>`;
+  }
+
+  /* round 71: a BIA-style King St N directory kiosk on the sidewalk */
+  function dirKiosk(x) {
+    const rows = ["59 HUETHER HOTEL", "35 OLD POST OFFICE", "PRINCESS TWIN · 46", "KATSUYA 23 · CHAMPA 21", "WATAMI 14 · DALDONGNAE 51", "FAILTE 85 · CAESAR BAR 90", "OLD GOAT 99 · ETHEL'S 114", "↑ PUBLIC SQUARE · ION →"];
+    const list = rows.map((r, i) => `<text x="${x + 23}" y="${492 + i * 9}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#33424e">${r}</text>`).join("");
+    return `
+    <g>
+      <rect x="${x - 3}" y="468" width="52" height="92" rx="4" fill="#37474f"/>
+      <rect x="${x}" y="472" width="46" height="84" rx="2" fill="#f4f1e8"/>
+      <rect x="${x - 3}" y="462" width="52" height="8" rx="3" fill="#2f3e46"/>
+      <text x="${x + 23}" y="482" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#1f6f54">KING ST N DIRECTORY</text>
+      ${list}
+    </g>`;
+  }
+
   function catNap(x, s = 1) {
     return `<g transform="translate(${x} ${FEET}) scale(${s})">
       <ellipse cx="0" cy="-10" rx="20" ry="11" fill="#e8a13c"/>
@@ -1262,10 +1377,13 @@
     /* --- district 1: King Street --- */
     let king = `
     <rect x="0" y="540" width="960" height="52" fill="#d8d2e0"/>
+    ${Array.from({ length: 25 }, (_, i) => `<path d="M${i * 40} 541 L${i * 40 - 12} 585" stroke="rgba(90,80,110,.10)" stroke-width="2.5"/>`).join("")}
+    <path d="M0 563 L960 563" stroke="rgba(90,80,110,.07)" stroke-width="2"/>
     <rect x="0" y="586" width="960" height="6" fill="#b9b2c6"/>
     <rect x="0" y="592" width="960" height="48" fill="#9a94a8"/>
     <path d="M0 616 L960 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
-    ${shopBuilding(24, 166, 330, "#a5715b", "Huether Hotel", null, "", ["🛏️", "🥐", "🥂", "🌿"])}
+    ${kingBackRow()}
+    ${huetherHotel()}
     ${shopBuilding(210, 185, 300, "#f3e0c8", "King St. Café", "#e5533d", "", ["☕", "🧁", "🥐", "🫖"])}
     ${shopBuilding(405, 140, 300, "#22304f", "Watami Sushi", "#c0392b", `<g><rect x="417" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="443" y="350" text-anchor="middle" font-size="15">🍣</text><text x="443" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="477" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="503" y="350" text-anchor="middle" font-size="15">🍱</text><text x="503" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>`, [])}
     ${shopBuilding(550, 150, 340, "#e4eede", "Seven Shores", "#588157", `<text x="625" y="300" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a6e5a">COMMUNITY OWNED · EST. 2007</text>`, ["🥮", "🧁", "🥐", "🍪"])}
@@ -1294,7 +1412,7 @@
       <rect x="-18" y="-16" width="36" height="16" rx="3" fill="#8a5a44"/>
       <circle cx="-10" cy="-20" r="6" fill="#4cc9f0"/><circle cx="0" cy="-24" r="6" fill="#06d6a0"/><circle cx="10" cy="-20" r="6" fill="#ef476f"/>
     </g>
-    ${newsrack(255)}${pigeon(512, "pig-king")}
+    ${dirKiosk(56)}${newsrack(255)}${pigeon(512, "pig-king")}
     ${catNap(470, 0.8)}
     ${trafficLight(905)}
     ${crosswalk(880)}${manhole(620)}
@@ -1320,7 +1438,7 @@
     </g>
     ${car(60, "#4361ee")}${car(760, "#e5533d")}
     <g fill="#fff" opacity=".85">${Array.from({ length: 5 }, (_, i) => `<rect x="${916 + i * 9}" y="596" width="5" height="42" rx="2"/>`).join("")}</g>
-    ${sign(105, "KING STREET")}
+    ${sign(105, "KING ST N")}
     <g transform="translate(20 ${FEET})"><rect x="-4" y="-150" width="8" height="150" fill="#4a4a58"/><rect x="-8" y="-192" width="252" height="44" rx="8" fill="#2b3a67" stroke="#ffd166" stroke-width="3"/><text x="118" y="-174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#ffd166">★ WELCOME TO ★</text><text x="118" y="-158" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#fff">UPTOWN WATERLOO</text></g>${st.winter ? holidayKing() : ""}`;
 
     /* --- district 2: Public Square + ION --- */
@@ -1604,7 +1722,7 @@
       <rect x="1022" y="592" width="5" height="6" rx="2" fill="#ffd166"/>
       <ellipse cx="1046" cy="601" rx="16" ry="5" fill="#ffd166" opacity=".22"/>
     </g>`;
-    const signs = streetSign(895, "Albert St") + streetSign(1868, "King St") + streetSign(2758, "Charles St") + streetSign(3458, "Park St");
+    const signs = streetSign(895, "Albert St") + streetSign(1868, "King St N") + streetSign(2758, "Charles St") + streetSign(3458, "Park St");
     const bike = `<g transform="translate(705 584)" stroke="#4a4a58" stroke-width="3" fill="none" stroke-linecap="round">
       <circle cx="-15" cy="-10" r="10"/><circle cx="15" cy="-10" r="10"/>
       <path d="M-15 -10 L-5 -28 L9 -28 L15 -10 M-5 -28 L0 -12 L9 -28"/>
@@ -1709,7 +1827,7 @@
     for (let x = 0; x < W; x += 150) {
       drift += ` Q${x + 38} 538 ${x + 75} 550 Q${x + 112} 562 ${x + 150} 550`;
     }
-    const roofs = [[940, 200, 330], [1170, 230, 300], [1430, 180, 340], [1640, 200, 310]]
+    const roofs = [[922, 190, 344], [1170, 230, 300], [1430, 180, 340], [1640, 200, 310]]
       .map(([x, w, h]) => `<rect x="${x - 8}" y="${FEET - h - 22}" width="${w + 16}" height="9" rx="4" fill="#fff"/>`).join("");
     const houseSnow = [[40, 170], [240, 170], [440, 200]].map(([x, w]) => {
       const y0 = FEET - 200, cx = x + w / 2;
@@ -2767,6 +2885,10 @@
     "🥓 At Daldongnae the grill is built into the table: every BBQ comes with steamed egg, corn cheese, lettuce, five sides and soybean stew.",
     "🍦 Four All Ice Cream stirs its pints in the Waterloo Region — 21 flavours on the board, from Birthday Cake to Hokey Pokey.",
     "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
+    "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
+    "📮 The old Post Office at 35 King St N opened in 1913 with its clock tower; the Old Firehall Dessert Café sits beside it today.",
+    "🎬 The Princess Twin Cinemas at 46 King St N have been Uptown's picture house for decades — double features and popcorn on King St N.",
+    "🍺 King St N's real neighbour row: Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture, Carry-On Comics, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown Brewery, Failte Irish Pub, 1858 Caesar Bar, Old Goat Books, Ethel's Lounge and Midnight Run Café.",
   ];
 
   function ifMarkers(list) {

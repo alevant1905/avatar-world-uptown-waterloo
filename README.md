@@ -385,7 +385,18 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 70 — King Street Restaurant Row 🍣🥓🍦 (latest)
+## 🎨 Round 71 — The Real King Street 🏛️ (latest)
+
+**King Street now reads like the real King St N, drawn from the actual street:**
+
+- 🏨 **Huether Hotel redrawn as the real landmark** — 59 King St N: a four-storey Second Empire building in buff brick with a mansard slate roof, dormer windows, corbelled brickwork, corner quoins, arched stone entrance with keystone, and its stone ground floor hosting **Café 1842** and the **Lion Brewery** (Rebscher's brewery, est. 1842 — one of Canada's oldest). Plaque: *59 King St N · Est. 1855*.
+- 🏛️ **Heritage back row of real King St N neighbours** rises behind the storefronts: Pur & Simple (2), Lost Vessel (13), Ajisen Ramen (15), Champa Kitchen (21), Coffee Culture (31), Carry-On Comics (32), Kindred Spirit (34), Princess Twin Cinemas (46), White Rabbit PH (47), Hop House (49), Grillies (52), The Order (56) and Gold Crown Brewery (71) — each with its address band on the facade.
+- 📮 **The 1913 Old Post Office clock tower** (35 King St N) now crowns the block, clock face and all, beside the Old Firehall Dessert Café.
+- 🪧 **A BIA-style King St N directory kiosk** on the sidewalk lists the real strip — Huether, the Post Office, Princess Twin, Katsuya, Champa, Watami, Daldongnae, Failte Irish Pub, 1858 Caesar Bar, Old Goat Books, Ethel's Lounge and more.
+- 🛣️ **Street details**: brick-paved sidewalk joints on King St, the street sign now reads **King St N**, and the winter roof-snow sits right on the new mansard ridge.
+- 📌 Four new Uptown facts about the Huether's 1842 brewery, the 1913 Post Office, the Princess Twin and the full King St N neighbour row.
+
+## 🎨 Round 70 — King Street Restaurant Row 🍣🥓🍦
 
 **King Street is now a full dining strip — six real storefronts, three of them brand new:**
 
