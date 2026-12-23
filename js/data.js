@@ -1,5 +1,5 @@
 /* =========================================================
-   Avatar World Mini Studio — art & data
+   Avatar Uptown Waterloo Mini Studio — art & data
    All artwork below is original, drawn with simple SVG
    shapes for this fan-made practice project.
    ========================================================= */

@@ -1,4 +1,4 @@
-# Avatar World — Uptown Waterloo Edition 🌈🍁
+# Avatar Uptown Waterloo Edition 🌈🍁
 
 A fan-made, browser-based avatar-creator game set in **Uptown Waterloo, Ontario**.
 Create your character in the Studio, then stroll through a side-scrolling tribute
@@ -448,7 +448,7 @@ Stack it with Nighttime, Winterloo and Rain for as many kinds of Uptown as you c
 
 ## 🎨 Graphics round 64 — Dollhouse Interior Pass
 
-**🏡 Our house at 85 Albert St got the Avatar World treatment** — crown molding along the ceiling, a brand-new second window with rose curtains and a garden view (moon at night, snow in winter), a gallery wall of three little frames (including a pup portrait!), a magazine rack stuffed with colourful spines, a welcome doormat with sneakers kicked off by the door, and a wall outlet by the rug. Real rooms have real clutter.
+**🏡 Our house at 85 Albert St got the full dollhouse treatment** — crown molding along the ceiling, a brand-new second window with rose curtains and a garden view (moon at night, snow in winter), a gallery wall of three little frames (including a pup portrait!), a magazine rack stuffed with colourful spines, a welcome doormat with sneakers kicked off by the door, and a wall outlet by the rug. Real rooms have real clutter.
 
 **☕ Seven Shores got cozy too** — a 'Wall of Regulars' polaroid corner, a FREE WIFI poster by the door, and a crate of fresh bread waiting by the tables.
 

@@ -1,4 +1,4 @@
-/* Avatar World Mini Studio — playful pastel UI */
+/* Avatar Uptown Waterloo Mini Studio — playful pastel UI */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* the hidden attribute must always win over display rules below */
 [hidden] { display: none !important; }
@@ -450,7 +450,7 @@ body.photo .stage-card { max-width: 560px; }
 @keyframes tlY { 0%, 44% { opacity: .22; } 48%, 56% { opacity: 1; } 60%, 100% { opacity: .22; } }
 @keyframes tlR { 0%, 56% { opacity: .22; } 62%, 96% { opacity: 1; } 100% { opacity: .22; } }
 
-/* ---------- Avatar-World-style extras: photo mode + room decorating ---------- */
+/* ---------- Studio extras: photo mode + room decorating ---------- */
 .polaroid svg {
   width: min(300px, 72vw); height: auto; display: block; margin: 10px auto;
   border-radius: 14px; box-shadow: 0 8px 24px rgba(90, 70, 54, .18);
