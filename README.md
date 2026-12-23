@@ -666,3 +666,13 @@ cd /c/tmp/cf
 Cloudflare prints a public `https://….trycloudflare.com` URL — open it on any
 phone, anywhere. The URL changes each time the tunnel restarts, and it only
 works while this PC + server + tunnel are running.
+
+### 🌐 Permanent public site (GitHub Pages)
+
+**https://alevant1905.github.io/avatar-world-uptown-waterloo/**
+
+Works on any device, anywhere — no computer needed. After game changes:
+
+```
+git add -A && git commit -m "update" && git push
+```
