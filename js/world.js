@@ -35,6 +35,7 @@
     { id: "farm",     x: 4260, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
     { id: "dogpark", x: 3880,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
     { id: "books",    x: 2280,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
+    { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
   ];
 
@@ -763,6 +764,75 @@
     </g>`;
   }
 
+  /* round 72: Waterloo Public Square — the real surroundings.
+     The square sits at 75 King Street South, the corner of King &
+     Willis Way (opened May 2009 on the former Waterloo Square Mall
+     site, National Urban Design Award 2010). Around the plaza: City
+     Hall at 100 Regina St S, the Cenotaph at Peace Grove, Seagram
+     Lofts, the Clay & Glass Gallery (25 Caroline St N), the Uptown
+     Parkade and the Waterloo Bell public-art piece. */
+  function squareBackRow() {
+    const flagCA = (fx) => `
+      <rect x="${fx - 1.5}" y="238" width="3" height="64" fill="#7d8a99"/>
+      <rect x="${fx + 1.5}" y="240" width="34" height="20" fill="#fff"/>
+      <rect x="${fx + 1.5}" y="240" width="9" height="20" fill="#d52b1e"/>
+      <rect x="${fx + 26.5}" y="240" width="9" height="20" fill="#d52b1e"/>
+      <text x="${fx + 18.5}" y="255" text-anchor="middle" font-size="9">🍁</text>`;
+    const flagON = (fx) => `
+      <rect x="${fx - 1.5}" y="238" width="3" height="64" fill="#7d8a99"/>
+      <rect x="${fx + 1.5}" y="240" width="34" height="20" fill="#fff"/>
+      <rect x="${fx + 1.5}" y="240" width="34" height="8" fill="#d52b1e"/>
+      <circle cx="${fx + 18.5}" cy="254" r="4" fill="#d52b1e" opacity=".8"/>`;
+    return `
+    <g>
+      <!-- Waterloo City Hall — 100 Regina St S ("City Centre") -->
+      <rect x="950" y="300" width="170" height="260" fill="#cdd3da"/>
+      <rect x="946" y="292" width="178" height="10" rx="3" fill="#aab2bd"/>
+      <rect x="950" y="306" width="170" height="26" fill="#37474f"/>
+      <text x="1035" y="317" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">WATERLOO CITY HALL</text>
+      <text x="1035" y="328" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#cfd8e3">100 REGINA ST S · CITY CENTRE</text>
+      ${[0, 1, 2].map((r) => `<rect x="962" y="${344 + r * 34}" width="146" height="20" rx="3" fill="#9db8cf" stroke="#e8edf2" stroke-width="2"/>`).join("")}
+      <rect x="950" y="444" width="170" height="5" fill="#aab2bd"/>
+      <rect x="962" y="480" width="30" height="80" rx="3" fill="#8fa3b8"/>
+      ${flagCA(968)}${flagON(1102)}
+      <!-- Cenotaph at Peace Grove, near City Hall -->
+      <rect x="1058" y="536" width="52" height="24" rx="3" fill="#b9b2c6"/>
+      <path d="M1068 536 L1072 486 L1096 486 L1100 536 Z" fill="#9aa2b5"/>
+      <rect x="1070" y="478" width="28" height="9" rx="2" fill="#b9b2c6"/>
+      <text x="1084" y="514" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#414a5c">CENOTAPH</text>
+      <circle cx="1076" cy="526" r="3" fill="#d52b1e"/><circle cx="1084" cy="529" r="3" fill="#d52b1e"/><circle cx="1092" cy="526" r="3" fill="#d52b1e"/>
+      <!-- Seagram Lofts -->
+      <rect x="1140" y="160" width="160" height="400" fill="#9c6b4f"/>
+      <rect x="1136" y="152" width="168" height="10" rx="3" fill="#7d5238"/>
+      <rect x="1140" y="168" width="160" height="20" fill="#5d3a28"/>
+      <text x="1220" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd9a0">SEAGRAM LOFTS</text>
+      ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${1152 + c * 36}" y="${198 + r * 62}" width="26" height="42" rx="2" fill="#41586e" stroke="#e0d3bd" stroke-width="2"/><path d="M${1165 + c * 36} ${198 + r * 62} V${240 + r * 62}" stroke="#e0d3bd" stroke-width="1.4"/>`).join("")).join("")}
+      <!-- Clay & Glass Gallery — 25 Caroline St N -->
+      <rect x="1320" y="360" width="140" height="200" fill="#8a6a48"/>
+      <rect x="1316" y="352" width="148" height="12" rx="3" fill="#6b4f33"/>
+      <rect x="1328" y="372" width="124" height="150" rx="4" fill="#bcd9ea" stroke="#6b4f33" stroke-width="4"/>
+      ${[1, 2, 3].map((i) => `<path d="M${1328 + i * 31} 372 V522 M1328 ${372 + i * 37.5} H1452" stroke="#6b4f33" stroke-width="2"/>`).join("")}
+      <rect x="1330" y="378" width="120" height="15" rx="3" fill="#fffdf5"/>
+      <text x="1390" y="389" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#5d4433">CLAY & GLASS GALLERY · 25 CAROLINE ST N</text>
+      <!-- Uptown Parkade -->
+      <rect x="1700" y="210" width="156" height="350" fill="#b9b2c6"/>
+      <rect x="1696" y="202" width="164" height="10" rx="3" fill="#8e8899"/>
+      <rect x="1700" y="216" width="156" height="18" fill="#414a5c"/>
+      <text x="1778" y="229" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">UPTOWN PARKADE</text>
+      ${[0, 1, 2, 3].map((r) => {
+        const oy = 244 + r * 62;
+        return `<rect x="1710" y="${oy}" width="136" height="46" rx="3" fill="#6e6880"/>
+          <rect x="${r % 2 ? 1722 : 1790}" y="${oy + 16}" width="34" height="15" rx="5" fill="${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"][r]}"/>
+          <circle cx="${r % 2 ? 1730 : 1798}" cy="${oy + 33}" r="4" fill="#2b2d42"/><circle cx="${r % 2 ? 1748 : 1816}" cy="${oy + 33}" r="4" fill="#2b2d42"/>`;
+      }).join("")}
+      <!-- The Waterloo Bell — public art on the square -->
+      <rect x="1516" y="518" width="28" height="42" rx="3" fill="#7a5c48"/>
+      <path d="M1522 518 Q1530 486 1538 518 Z" fill="#b08d3e"/>
+      <rect x="1528" y="480" width="4" height="10" fill="#8a6d2f"/>
+      <text x="1530" y="550" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#f2ead6">WATERLOO BELL</text>
+    </g>`;
+  }
+
   function catNap(x, s = 1) {
     return `<g transform="translate(${x} ${FEET}) scale(${s})">
       <ellipse cx="0" cy="-10" rx="20" ry="11" fill="#e8a13c"/>
@@ -1446,12 +1516,21 @@
     <rect x="960" y="540" width="890" height="100" fill="#e9dcc6"/>
     ${Array.from({ length: 10 }, (_, i) => `<path d="M${990 + i * 88} 540 L${975 + i * 88} 640" stroke="rgba(0,0,0,.06)" stroke-width="4"/>`).join("")}
     <rect x="960" y="536" width="890" height="6" fill="#d4c3a4"/>
-    <!-- fountain -->
+    ${squareBackRow()}
+    <!-- the square's display fountain: water wall, cascading pools, night lights (75 King St S) -->
     <g transform="translate(1120 ${FEET})">
-      <ellipse cx="0" cy="-14" rx="86" ry="22" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="5"/>
-      <rect x="-12" y="-72" width="24" height="58" rx="8" fill="#cfd8e3"/>
-      <ellipse cx="0" cy="-74" rx="34" ry="10" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="4"/>
-      <path d="M0 -84 q-14 -22 0 -34 q14 12 0 34" fill="#8ec9ec"/>
+      <ellipse cx="0" cy="-6" rx="86" ry="18" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="5"/>
+      <rect x="-80" y="-26" width="160" height="20" rx="6" fill="#cfd8e3" stroke="#9cc3d8" stroke-width="3"/>
+      <rect x="-26" y="-118" width="52" height="94" rx="4" fill="#cfd8e3" stroke="#9cc3d8" stroke-width="3"/>
+      <rect x="-20" y="-112" width="40" height="84" fill="#8ec9ec" opacity=".85"/>
+      <path d="M-14 -110 V-30 M-6 -110 V-30 M2 -110 V-30 M10 -110 V-30 M18 -110 V-30" stroke="#dbeffc" stroke-width="2" opacity=".9"/>
+      <rect x="-64" y="-78" width="38" height="12" rx="4" fill="#cfd8e3"/>
+      <path d="M-58 -66 q-4 14 2 26 M-32 -66 q4 14 -2 26" stroke="#8ec9ec" stroke-width="3" fill="none"/>
+      <rect x="26" y="-78" width="38" height="12" rx="4" fill="#cfd8e3"/>
+      <path d="M32 -66 q-4 14 2 26 M58 -66 q4 14 -2 26" stroke="#8ec9ec" stroke-width="3" fill="none"/>
+      <path d="M-46 -30 q-10 -22 4 -34 M46 -30 q10 -22 -4 -34" stroke="#8ec9ec" stroke-width="3" fill="none"/>
+      <circle cx="0" cy="-20" r="30" fill="#ffe9a0" opacity=".16"/>
+      <circle cx="0" cy="-70" r="16" fill="#ffe9a0" opacity=".2"/>
     </g>
     <!-- bunting + banner -->
     <path d="M980 180 Q1400 240 1830 170" stroke="#c9b896" stroke-width="4" fill="none"/>
@@ -1462,6 +1541,19 @@
     }).join("")}
     <rect x="1180" y="270" width="240" height="46" rx="10" fill="#fff" stroke="#e0b7cf" stroke-width="5"/>
     <text x="1300" y="300" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="19" fill="#b04a80">WATERLOO PUBLIC SQUARE</text>
+    <text x="1300" y="332" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#b04a80" stroke="#fff" stroke-width="3" paint-order="stroke">75 KING ST S · CORNER OF KING & WILLIS WAY · EST. 2009</text>
+    <g> <!-- leaf-shaped shade structures: wood-slat leaves on steel posts (the real ones) -->
+      <g transform="translate(1220 0)">
+        <rect x="-3" y="398" width="6" height="162" fill="#7d8a99"/>
+        <path d="M-62 380 Q0 338 62 380 Q0 420 -62 380 Z" fill="#c89b6c" stroke="#8a6a48" stroke-width="3"/>
+        <path d="M-42 362 V398 M-21 352 V406 M0 346 V410 M21 352 V406 M42 362 V398" stroke="#8a6a48" stroke-width="2" opacity=".75"/>
+      </g>
+      <g transform="translate(1360 0)">
+        <rect x="-3" y="398" width="6" height="162" fill="#7d8a99"/>
+        <path d="M-62 380 Q0 338 62 380 Q0 420 -62 380 Z" fill="#c89b6c" stroke="#8a6a48" stroke-width="3"/>
+        <path d="M-42 362 V398 M-21 352 V406 M0 346 V410 M21 352 V406 M42 362 V398" stroke="#8a6a48" stroke-width="2" opacity=".75"/>
+      </g>
+    </g>
     <!-- busker stage -->
     <g transform="translate(1455 ${FEET})">
       <rect x="-52" y="-26" width="104" height="26" rx="8" fill="#b98a5a"/>
@@ -1477,6 +1569,7 @@
     ${bin(990)}${bin(1826)}
     <text x="1246" y="${FEET - 52}" font-size="13">☕</text>
     ${sign(995, "WILLIS WAY")}
+    <text x="995" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6a52">REGINA ST ↔ CAROLINE ST</text>
     <g transform="translate(1380 ${FEET})"> <!-- Chapter & Verse books kiosk -->
       <rect x="-46" y="-62" width="92" height="62" rx="6" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
       <rect x="-52" y="-90" width="104" height="26" rx="6" fill="#5a5e7a" stroke="#494d63" stroke-width="2"/>
@@ -1503,9 +1596,15 @@
         <rect x="150" y="450" width="34" height="24" rx="5" fill="#bcd9ea"/>
         <text x="105" y="492" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#4361ee">ION · PUBLIC SQUARE STN</text>
       </g>
-      <rect x="150" y="380" width="14" height="60" fill="#4a4a58"/>
-      <rect x="96" y="368" width="122" height="26" rx="6" fill="#2b3a67"/>
-      <text x="157" y="386" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#fff">ION STATION</text>
+      <rect x="143" y="392" width="14" height="48" fill="#4a4a58"/>
+      <rect x="40" y="364" width="210" height="28" rx="6" fill="#2b3a67"/>
+      <text x="145" y="382" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#fff">ION · WATERLOO PUBLIC SQUARE STN</text>
+      <text x="145" y="408" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#2b3a67" stroke="#fff" stroke-width="2.5" paint-order="stroke">STOP 6118 · NEXT: WILLIS WAY STN (6006) →</text>
+    </g>
+    <g> <!-- interactive pavement features for kids (real square amenity) -->
+      <ellipse cx="1580" cy="548" rx="7" ry="3.5" fill="#ef476f" opacity=".7"/>
+      <ellipse cx="1594" cy="551" rx="7" ry="3.5" fill="#4cc9f0" opacity=".7"/>
+      <ellipse cx="1608" cy="548" rx="7" ry="3.5" fill="#ffd166" opacity=".7"/>
     </g>
     ${lamp(1010)}${lamp(1560)}`;
 
@@ -2457,7 +2556,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -2889,6 +2988,11 @@
     "📮 The old Post Office at 35 King St N opened in 1913 with its clock tower; the Old Firehall Dessert Café sits beside it today.",
     "🎬 The Princess Twin Cinemas at 46 King St N have been Uptown's picture house for decades — double features and popcorn on King St N.",
     "🍺 King St N's real neighbour row: Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture, Carry-On Comics, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown Brewery, Failte Irish Pub, 1858 Caesar Bar, Old Goat Books, Ethel's Lounge and Midnight Run Café.",
+    "🏛️ Waterloo Public Square opened in May 2009 on the site of the old Waterloo Square Mall — and won a National Urban Design Award in 2010.",
+    "⛲ The square's fountain has a water wall and cascading pools that light up at night — in winter the water is shut off and the rink takes over, open 9 a.m. to 10 p.m.",
+    "🍃 The square's shade structures are giant leaf-shaped wood-slat canopies on steel posts, inspired by the city's history.",
+    "🚊 Two ION stops serve the square: Waterloo Public Square Station (6118) and Willis Way Station (6006).",
+    "🕊️ The Waterloo Cenotaph at Peace Grove honours the 14 men of Waterloo who died in the First World War — re-dedicated near City Hall on May 26, 1993.",
   ];
 
   function ifMarkers(list) {
@@ -4355,6 +4459,154 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* ================= round 72: Waterloo City Hall — 100 Regina St S ================= */
+  let chI = 0;
+  function openCityHall() {
+    const st = GameAPI.state;
+    showModal(`<div class="result"><div class="big-emoji">🏛️🍁</div>
+      <h2>Waterloo City Hall — 100 Regina St S</h2>
+      <p class="mini-sub">The City Centre: council chambers above, service counters below, and the Cenotaph at Peace Grove just around the corner. Across the square, the ION glides into Waterloo Public Square Station.</p>
+      <button class="big-btn" id="in-ch">🚪 Step into the council chamber</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="ch-agenda">🗳️ Peek at tonight's agenda</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="ch-ceno">🕊️ Hear the Cenotaph's story</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just admiring the doors</button></div>`);
+    $("#in-ch").addEventListener("click", () => enterInterior("cityhall"));
+    $("#ch-agenda").addEventListener("click", () => {
+      const items = [
+        "🗳️ Item 1: extend the fountain's night lights through the summer concert season.",
+        "🗳️ Item 2: keep the Public Square rink open 'til 10 p.m. — weather permitting.",
+        "🗳️ Item 3: approve two more benches under the leaf shades on Willis Way.",
+      ];
+      toast(items[chI % items.length]); chI++; beep(520, 0.06);
+    });
+    $("#ch-ceno").addEventListener("click", () => {
+      if (!st.done.cenotaphStory) {
+        st.done.cenotaphStory = true; GameAPI.save();
+        addCoins(2); sfx.buy();
+        showModal(`<div class="result"><div class="big-emoji">🕊️🌹</div>
+          <h2>The Cenotaph at Peace Grove</h2>
+          <p>The Waterloo Cenotaph honours the 14 men of Waterloo who died in the First World War. Moved from Memorial Park, it was re-dedicated at Peace Grove near City Hall on May 26, 1993 — and every November 11 the whole city gathers there.</p>
+          <p class="payout">+2 🪙 — a poppy pin, pressed flat between the pages of history.</p>
+          <button class="big-btn" id="rok">Thank you.</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } else {
+        toast("🕊️ Poppies rest at the cenotaph's base. Someone always straightens them a little more before Remembrance Day.");
+        closeModal();
+      }
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function cityhallSvg() {
+    const chair = (cx, mayor) => `
+      <rect x="${cx - (mayor ? 17 : 13)}" y="${mayor ? 352 : 362}" width="${mayor ? 34 : 26}" height="${mayor ? 58 : 48}" rx="7" fill="${mayor ? "#7a4b2a" : "#3d5a80"}" stroke="rgba(0,0,0,.2)" stroke-width="2"/>`;
+    const councillor = (cx) => `
+      <circle cx="${cx}" cy="384" r="9" fill="#f2c39b"/>
+      <path d="M${cx - 12} 412 q0 -18 12 -18 q12 0 12 18 Z" fill="#415a77"/>`;
+    return `
+    <rect width="780" height="560" fill="#8a6a48"/>
+    ${Array.from({ length: 12 }, (_, i) => `<path d="M${i * 66} 0 V430" stroke="rgba(74,54,38,.35)" stroke-width="3"/>`).join("")}
+    <rect y="424" width="780" height="10" fill="#5d4433"/>
+    <rect y="434" width="780" height="126" fill="#6b4f33"/>
+    <rect y="520" width="780" height="120" fill="#9c5a5a"/>
+    <path d="M0 528 H780" stroke="#7d4444" stroke-width="4"/>
+    <!-- door, window and the service-counter plaque -->
+    <rect x="58" y="416" width="52" height="104" rx="5" fill="#4a3626" stroke="#3a2a1c" stroke-width="3"/>
+    <circle cx="100" cy="470" r="3.5" fill="#ffd166"/>
+    <rect x="96" y="180" width="110" height="110" rx="6" fill="#cfe8f7" stroke="#5d4433" stroke-width="5"/>
+    <path d="M151 180 V290 M96 235 H206" stroke="#5d4433" stroke-width="3"/>
+    ${ifWeatherBits(100, 184, 102, 102)}
+    <rect x="96" y="312" width="126" height="64" rx="6" fill="#f4f1e8" stroke="#5d4433" stroke-width="3"/>
+    <text x="159" y="330" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#37474f">SERVICE COUNTERS</text>
+    <text x="159" y="345" text-anchor="middle" font-family="Arial" font-size="8" fill="#5a6273">MON–FRI · 8:30–4:30</text>
+    <text x="159" y="360" text-anchor="middle" font-family="Arial" font-size="7" fill="#8a6a52">drop box: William St side</text>
+    <!-- chamber sign + clock -->
+    <rect x="268" y="196" width="244" height="40" rx="9" fill="#37474f" stroke="#c9a227" stroke-width="2"/>
+    <text x="390" y="214" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#ffd166">WATERLOO CITY HALL</text>
+    <text x="390" y="229" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#cfd8e3">COUNCIL CHAMBER · 100 REGINA ST S</text>
+    <circle cx="390" cy="126" r="26" fill="#f6f2e6" stroke="#5d4433" stroke-width="4"/>
+    <path d="M390 126 V108 M390 126 L402 132" stroke="#33424e" stroke-width="3" stroke-linecap="round"/>
+    <!-- flags: Canada and Ontario flanking the dais -->
+    <rect x="238" y="252" width="4" height="164" fill="#7d8a99"/>
+    <rect x="242" y="256" width="46" height="28" fill="#fff"/>
+    <rect x="242" y="256" width="12" height="28" fill="#d52b1e"/>
+    <rect x="276" y="256" width="12" height="28" fill="#d52b1e"/>
+    <text x="265" y="276" text-anchor="middle" font-size="12">🍁</text>
+    <rect x="538" y="252" width="4" height="164" fill="#7d8a99"/>
+    <rect x="542" y="256" width="46" height="28" fill="#fff"/>
+    <rect x="542" y="256" width="46" height="11" fill="#d52b1e"/>
+    <circle cx="565" cy="275" r="5" fill="#d52b1e" opacity=".85"/>
+    <!-- dais: platform, chairs, crest, councillors, curved table -->
+    <rect x="150" y="486" width="480" height="36" rx="6" fill="#7a5c48"/>
+    <rect x="150" y="486" width="480" height="6" fill="#8a6a52"/>
+    ${chair(230)}${chair(286)}${chair(342)}${chair(390, true)}${chair(438)}${chair(494)}${chair(550)}
+    <circle cx="390" cy="368" r="10" fill="#c9a227"/><text x="390" y="373" text-anchor="middle" font-size="10">🍁</text>
+    ${councillor(286)}${councillor(438)}${councillor(550)}
+    <path d="M182 452 Q390 414 598 452 L598 470 Q390 432 182 470 Z" fill="#6b4f33" stroke="#4a3626" stroke-width="3"/>
+    <rect x="378" y="424" width="24" height="8" rx="3" fill="#8a5a44"/>
+    <rect x="386" y="430" width="8" height="12" rx="2" fill="#6b4f33"/>
+    <!-- podium with the city crest -->
+    <rect x="152" y="420" width="42" height="66" rx="5" fill="#5d4433" stroke="#4a3626" stroke-width="3"/>
+    <path d="M152 420 L194 420 L188 408 L158 408 Z" fill="#6b4f33"/>
+    <circle cx="173" cy="446" r="9" fill="#c9a227"/>
+    <path d="M186 408 q10 -14 22 -16" stroke="#414a5c" stroke-width="3" fill="none"/>
+    <circle cx="210" cy="390" r="4" fill="#414a5c"/>
+    <!-- public gallery -->
+    <rect x="612" y="336" width="156" height="8" rx="3" fill="#4a3626"/>
+    ${[620, 658, 696, 734, 762].map((px) => `<rect x="${px}" y="336" width="5" height="56" fill="#4a3626"/>`).join("")}
+    <rect x="622" y="356" width="136" height="10" rx="3" fill="#7a5c48"/>
+    <rect x="622" y="376" width="136" height="10" rx="3" fill="#7a5c48"/>
+    <rect x="612" y="392" width="156" height="12" rx="4" fill="#5d4433"/>
+    <rect x="620" y="404" width="10" height="116" fill="#4a3626"/>
+    <rect x="752" y="404" width="10" height="116" fill="#4a3626"/>`;
+  }
+
+  function cityhallHotspots() {
+    const st = GameAPI.state;
+    const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
+    return [
+      ifDoor("Step back onto Public Square"),
+      spot(145, "📋", "Read the service-counter plaque", () => {
+        toast("📋 City Hall plaque: service counters open Monday to Friday, 8:30 to 4:30 — and the drop box on the William Street side never sleeps.");
+        beep(500, 0.06);
+      }),
+      spot(190, "🎙️", "Speak from the podium", () => {
+        toast("🎙️ You try the mayor's podium. 'Item one: the leaf shades on Public Square are officially leaf-tastic.' The chamber echoes politely.");
+        heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "triangle"); beep(494, 0.09, "sine", 0.04, 0.08);
+      }),
+      spot(262, "🍁", "Salute the flags", () => {
+        toast("🍁 Canada and Ontario stand together over the council chamber. Someone straightened these flags this morning — you can tell.");
+        heartBurst(inside.px, IFEET - 120); beep(523, 0.06, "triangle");
+      }),
+      spot(390, "🔔", "Ring the council bell", () => {
+        if (!st.done.cityHallBell) {
+          st.done.cityHallBell = true; GameAPI.save();
+          addCoins(3); sfx.buy();
+          showModal(`<div class="result"><div class="big-emoji">🔔</div>
+            <h2>Bell rung!</h2>
+            <p>The clerk looks up, half-amused. "Technically that adjourns things early." The chamber's gavel-lover's corner is officially yours.</p>
+            <p class="payout">+3 🪙 — for civic initiative.</p>
+            <button class="big-btn" id="rok">Nice to meet you, City Hall!</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } else {
+          toast("🔔 Ding! A councillor smiles: 'The motion to ring the bell twice passes unanimously.'");
+          beep(659, 0.08, "triangle"); beep(880, 0.12, "triangle", 0.04, 0.1);
+        }
+      }),
+      spot(560, "🎖️", "Admire the Ontario flag", () => {
+        toast("🎖️ The Ontario ensign over the dais — and beneath it, seven councillors arguing amicably about bench budgets.");
+        heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
+      }),
+      spot(690, "🪑", "Take a seat in the public gallery", () => {
+        toast("🪑 The public gallery: where Uptown watches council sweat the small stuff — like whether the fountain jets go up to eleven.");
+        beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
+      }),
+    ];
+  }
+
   const INTERIORS = {
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
     seven: { svg: sevenInteriorSvg, hotspots: sevenHotspots },
@@ -4367,6 +4619,7 @@
     watami: { svg: watamiInteriorSvg, hotspots: watamiHotspots },
     daldongnae: { svg: daldongnaeInteriorSvg, hotspots: daldongnaeHotspots },
     fourall: { svg: fourallInteriorSvg, hotspots: fourallHotspots },
+    cityhall: { svg: cityhallSvg, hotspots: cityhallHotspots },
   };
 
   function openPub() {

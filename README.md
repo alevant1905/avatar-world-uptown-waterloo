@@ -385,7 +385,19 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 71 — The Real King Street 🏛️ (latest)
+## 🎨 Round 72 — Waterloo Public Square, Exactly Right ⛲ (latest)
+
+**The Public Square is now drawn from the real place — 75 King Street South, the corner of King & Willis Way:**
+
+- ⛲ **The real display fountain**: a water wall with cascading side pools and night lights — and in Winterloo the water shuts off and the rink takes over, just like the city says (9 a.m.–10 p.m., weather permitting).
+- 🍃 **The real leaf-shaped shade structures** — giant wood-slat leaves on steel posts, inspired by the city's history — plus the kids' interactive pavement features.
+- 🏛️ **Waterloo City Hall (100 Regina St S)** rises at the west end with Canada and Ontario flags — and you can now **step inside its council chamber**: curved dais, mayor's crest, seven councillors, the podium, the public gallery, and the service-counter plaque (Mon–Fri 8:30–4:30, drop box on the William St side). Ring the council bell for +3 🪙.
+- 🕊️ **The Cenotaph at Peace Grove** stands by City Hall with its poppies — hear its story (the 14 men of Waterloo, re-dedicated May 26, 1993) for +2 🪙.
+- 🏢 **The real neighbours**: Seagram Lofts, the Clay & Glass Gallery (25 Caroline St N), the Uptown Parkade with its levels of parked cars, and **The Waterloo Bell** public-art piece on the plaza.
+- 🚊 **Real ION signage**: “Waterloo Public Square Stn · Stop 6118 · Next: Willis Way Stn (6006)”, and the Willis Way sign now reads *Regina St ↔ Caroline St*. The banner marks the corner: *75 King St S · Est. 2009*.
+- 📌 Five new Uptown facts: the 2009 opening on the old Waterloo Square Mall site, the 2010 National Urban Design Award, the fountain/rink seasons, the leaf shades, and the two ION stops.
+
+## 🎨 Round 71 — The Real King Street 🏛️
 
 **King Street now reads like the real King St N, drawn from the actual street:**
 
