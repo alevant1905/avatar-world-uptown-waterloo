@@ -565,7 +565,7 @@ Progress auto-saves in your browser (localStorage).
 - 🏆 **An eleventh trophy** — complete all 44 stamps and the **Uptown Passport** trophy fires with confetti and the ceremony: "UPTOWN PASSPORT — COMPLETE!… from the Carnegie Library to the missing plinth at the Parkade. Cafés, landmarks, parks and public art: you've been everywhere, and the whole uptown knows it."
 - ✅ New Round 109 test suite (28 checks — first stamp & no double-stamps, an eight-stop tour, the cabinet section, the 44/44 completion ceremony, corridor regressions, wiring) plus regressions on suites 91–108: all green.
 
-## ✨ Round 110 — Public Square Ambience Pass: Ground Jets, String Lights & Planters 💦🎇 (latest)
+## ✨ Round 110 — Public Square Ambience Pass: Ground Jets, String Lights & Planters 💦🎇
 
 **The finishing graphics pass on Uptown's heart — the Square's plaza comes alive with motion, and the R101–110 build campaign ends with every one of its 20 test suites green:**
 
@@ -574,6 +574,19 @@ Progress auto-saves in your browser (localStorage).
 - 🌸 **Flower planters** — two wooden planters with geraniums and violas sit under the lights, softening the east plaza.
 - 🎯 **Placement discipline** — every new graphic was coordinate-audited against the fountain ellipse, the Chapter & Verse kiosk, the shade-structure posts, the Bell graphic and the Triad memorial before a single pixel was drawn; no prompt band, NPC patrol or FIND radius is touched.
 - ✅ New Round 110 test suite (17 checks — rendered DOM counts for jets/bulbs/planters, CSS animation machinery, source markers, seven-point corridor regression, passport survival) plus regressions on suites 91–109: all green. **The full battery — 20 suites, 691 checks — passes end to end.**
+
+## 🥾 Round 111 — Laurel Trail Trailhead: 8 km Along Laurel Creek 🌲💧 (latest)
+
+**The last unclaimed window on the map finally gets its spot — the real Laurel Trail, verified against the City of Waterloo, the Ontario Trails Council and the 2023 Laurel Greenway Master Plan:**
+
+- 📍 **On the street** — the Trailhead spot (🥾 x=4545) takes the corridor's last open window between the 1820 Log Schoolhouse (4440) and Four All Ice Cream (4650), owning 4492–4597 with no NPC interference — right beside the game's existing trail-fork signpost, which now wears a **trailhead crest**: "🥾 LAUREL TRAIL · 8 KM · LAUREL CREEK · YEAR-ROUND". Four **white-and-blue trail blazes** are painted along the path at the fork.
+- 🌲 **The real trail** — 8 kilometres along Laurel Creek from **Waterloo City Centre**: the west leg threads through **Waterloo Park** — the city's "jewel," 111 acres that opened in 1893 as West Side Park — past the Grist Mill and Silver Lake toward the U of W, on to Columbia Lake and the **Laurel Creek Conservation Area**; the east leg runs through uptown to **Hillside Park** near Conestoga College. Flat, mostly paved, multi-use — and cross-country skiable in a Waterloo winter.
+- 🚲 **The city counts** — Waterloo keeps trail counters across its **150 km** of year-round trails, and the busiest stretch of the whole green network is the Laurel Creek / Silver Lake pedestrian bridge.
+- 🎨 **The greenway to be** — the **Laurel Greenway Master Plan (2023)** envisions a nearly 2 km linear park wrapping the trail from Waterloo Park to Weber Street in three sections — **The Park** (Manulife Clocktower, Clay & Glass Gallery, Perimeter Institute), **Uptown**, and the woodland **Urban Wild**.
+- 💧 **The creek's secret run** — Laurel Creek exits Silver Lake, dives underground toward City Hall, resurfaces by the Cenotaph, then slips underground again on its way to the Grand River.
+- 🥾 **Walk it** — a Walk button answers with +2 🪙 the first time ("you follow the blazes west…") and a gentle variant ever after. The passport grew its **45th stamp** automatically.
+- 📌 Two new Uptown facts join the community board (the 8 km trail · the Greenway Master Plan).
+- ✅ New Round 111 test suite (23 checks — seven-point trailhead band, verified story, walk button, crest & blazes rendered, passport growth, corridor regressions) plus regressions on suites 91–110: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

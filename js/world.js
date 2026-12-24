@@ -30,6 +30,7 @@
     { id: "caesar1858", x: 890, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
     { id: "bell", x: 2430, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
     { id: "triad", x: 2620, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
+    { id: "laureltrail", x: 4545, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
@@ -2206,6 +2207,33 @@
       }
       beep(330, 0.2, "sine"); beep(262, 0.25, "sine", 0.1, 0.3);
       heartBurst(2620, 470);
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* ---------------- Laurel Trail Trailhead (round 111) ---------------- */
+  function openLaurelTrail() {
+    showModal(`<div class="result"><div class="big-emoji">🥾🌲</div>
+      <h2>Laurel Trail Trailhead</h2>
+      <p class="mini-sub">8 km of multi-use trail along Laurel Creek · from Waterloo City Centre east to Hillside Park, west through Waterloo Park toward the U of W · year-round · family friendly</p>
+      <p>🌲 <b>The trail</b> — the Laurel Trail runs <b>8 kilometres</b> along Laurel Creek: the west leg threads through <b>Waterloo Park</b> — the city's "jewel," 111 acres that opened in 1893 as West Side Park — past the Grist Mill and Silver Lake toward the University of Waterloo, on to Columbia Lake and the <b>Laurel Creek Conservation Area</b>. The east leg runs through uptown to <b>Hillside Park</b> near Conestoga College.</p>
+      <p>🚲 <b>How it's used</b> — flat, mostly paved and multi-use: hiking, walking, cycling and — in a Waterloo winter — cross-country skiing. The city even counts the traffic: the busiest stretch of the whole green network is the Laurel Creek / Silver Lake pedestrian bridge.</p>
+      <p>🎨 <b>The greenway to be</b> — Waterloo's <b>Laurel Greenway Master Plan</b> (2023) envisions a nearly two-kilometre linear park wrapping the trail from Waterloo Park to Weber Street, in three character sections — <b>The Park</b> (past the Manulife Clocktower, the Clay &amp; Glass Gallery and Perimeter Institute), <b>Uptown</b>, and the woodland <b>Urban Wild</b> along the creek.</p>
+      <p>💧 <b>The creek itself</b> — Laurel Creek flows out of Silver Lake, dives underground toward City Hall and resurfaces by the Cenotaph before slipping underground again on its long way to the Grand River. Follow the white-and-blue blazes and you'll never get lost.</p>
+      <button class="big-btn" id="laurel-walk">🥾 Walk a stretch of the trail</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Head back to Uptown</button>
+      <p class="tiny">City of Waterloo trails — a 150 km network, year-round · Ontario Trails Council · Laurel Greenway Master Plan, 2023.</p></div>`);
+    $("#laurel-walk").addEventListener("click", () => {
+      const stt = GameAPI.state;
+      if (!stt.done.laurelWalk) {
+        stt.done.laurelWalk = true; GameAPI.save(); addCoins(2);
+        toast("🥾 You follow the blazes west out of Uptown — 8 km of trail along the creek, from the park's jewel-green to the conservation woods. +2 🪙");
+      } else {
+        toast("🥾 Another stretch of Laurel Trail — flat, mostly paved, and green the whole way. The blazes keep company.");
+      }
+      beep(392, 0.12, "triangle"); beep(494, 0.14, "triangle", 0.09);
+      heartBurst(4545, 470);
     });
     $("#rok").addEventListener("click", closeModal);
   }
@@ -5318,13 +5346,22 @@
     </g>`;
     const trailSign = `<g transform="translate(4550 584)">
       <rect x="-3" y="-64" width="6" height="64" fill="#7a5c48"/>
+      <!-- round 111: trailhead header over the fork sign — the trail's own crest -->
+      <rect x="-2.5" y="-104" width="5" height="42" fill="#7a5c48"/>
+      <rect x="-44" y="-124" width="88" height="22" rx="4" fill="#2f6b4f" stroke="#1f4a35" stroke-width="2"/>
+      <text x="0" y="-115" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff" font-family="Arial, sans-serif">🥾 LAUREL TRAIL</text>
+      <text x="0" y="-107" text-anchor="middle" font-size="5" fill="#cfe8d8" font-family="Arial, sans-serif">8 KM · LAUREL CREEK · YEAR-ROUND</text>
       <rect x="-3" y="-78" width="74" height="18" rx="4" fill="#5a9e4b"/>
       <path d="M71 -78 l10 9 l-10 9 Z" fill="#5a9e4b"/>
       <text x="32" y="-65" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff" font-family="Arial, sans-serif">Laurel Trail</text>
       <rect x="-67" y="-56" width="64" height="16" rx="4" fill="#4a8a3f"/>
       <text x="-35" y="-44" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff" font-family="Arial, sans-serif">Carnegie Green</text>
     </g>`;
-    return sky + parallaxFar() + hills() + parallaxMid() + skyline() + albert + wrap(king) + wrap(square) + wrap(market) + wrap(park) + wrap(laurel) + atmosphere() + traffic + roadDetails() + signs + busStop + trailSign + bike + planters + roundProps() + bloomPass() + seasonalPetals() + cinematicPass();
+    /* round 111: white-and-blue trail blazes painted along the path at the trailhead */
+    const trailBlazes = `<g>
+      ${[4505, 4522, 4578, 4596].map((bx) => `<rect x="${bx - 2}" y="556" width="4" height="12" rx="1" fill="#fff" opacity=".9"/><rect x="${bx - 2}" y="560" width="4" height="4" fill="#4361ee"/>`).join("")}
+    </g>`;
+    return sky + parallaxFar() + hills() + parallaxMid() + skyline() + albert + wrap(king) + wrap(square) + wrap(market) + wrap(park) + wrap(laurel) + atmosphere() + traffic + roadDetails() + signs + busStop + trailSign + trailBlazes + bike + planters + roundProps() + bloomPass() + seasonalPetals() + cinematicPass();
   }
 
   /* ---------------- night layer (Lumen-style lights) ---------------- */
@@ -6154,7 +6191,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -6598,6 +6635,8 @@
     "🔔 Bell for Kepler honours Johannes Kepler's balance of faith and science, and its asymmetric head, body and legs are 'like humans or communities in motion' — barrel staves and hoops for a Waterloo built on barrels.",
     "🕯️ Triad: Dual, Interface and Reunited — Ann Roberts' lost-wax bronzes from 1981 — was the City of Waterloo's FIRST public art commission, and it stood in front of the Uptown Parkade at 60 King St S, tour order 3.",
     "🕯️ Triad was stolen on October 29, 2026 and is valued near $175,000. WRPS is investigating (tip line 519-570-9777 ext. 6399) and the Roberts family hopes it will be found and returned to the community.",
+    "🥾 The Laurel Trail is 8 km of multi-use trail along Laurel Creek — the west leg runs through Waterloo Park toward the U of W and the Laurel Creek Conservation Area, the east leg through uptown to Hillside Park near Conestoga College.",
+    "🥾 Waterloo's 2023 Laurel Greenway Master Plan envisions a nearly 2 km linear park wrapping the trail from Waterloo Park to Weber Street — its sections are named The Park, Uptown and Urban Wild.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",
