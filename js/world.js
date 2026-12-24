@@ -5836,6 +5836,8 @@
     "🍦 The Four All board works in fours: four standard flavours — Vanilla Bean, Chocolate Milk, Salted Caramel & Mad Cat Espresso — plus four new rotating varieties every month. The Uptown shop's entrance is on Willis Way at 75 King St. S.",
     "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
     "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
+    "☕ Café 1842 takes its name from 1842 — the year brewer Wilhelm Rebscher started Waterloo's first brewery on the King & Princess corner. Inside: real lattes, Iced Capps ($3.85 — add espresso, EXTREME) and $6.25 build-your-own smoothies.",
+    "☕ The Huether's café was a family fight Sonia Adlys won: 'Some of us wanted it, some of us didn't, but eventually we won out.' Café 1842 serves pastries, soups, salads and pizza — and the hotel kitchen claims the best Eggs Benedict in town.",
     "📮 The old Post Office at 35 King St N opened in 1913 with its clock tower; the Old Firehall Dessert Café sits beside it today.",
     "🎬 The Princess Twin Cinemas at 46 King St N have been Uptown's picture house for decades — double features and popcorn on King St N.",
     "🍺 King St N's real neighbour row: Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture, Carry-On Comics, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown Brewery, Roost (formerly Failte Irish Pub), 1858 Caesar Bar, Old Goat Books, Ethel's Lounge and Midnight Run Café.",
@@ -6881,7 +6883,16 @@
       <text x="90" y="382" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#e8dcc8" opacity=".9">vaulted stone ceiling · uncovered 1961</text>
     </g>
     <rect x="52" y="428" width="84" height="8" rx="3" fill="#5d4433"/><rect x="58" y="436" width="7" height="34" fill="#5d4433"/><rect x="127" y="436" width="7" height="34" fill="#5d4433"/>
-    <path d="M76 428 h36 l-5 -18 h-26 Z" fill="#c0392b" opacity="0"/><ellipse cx="94" cy="414" rx="17" ry="10" fill="#e5533d"/><circle cx="84" cy="410" r="5" fill="#ffd166"/><circle cx="96" cy="406" r="5" fill="#ef476f"/><circle cx="105" cy="411" r="5" fill="#fff"/><path d="M700 100 q10 -12 22 0" stroke="#c9a227" stroke-width="0" fill="none"/>`;
+    <path d="M76 428 h36 l-5 -18 h-26 Z" fill="#c0392b" opacity="0"/><ellipse cx="94" cy="414" rx="17" ry="10" fill="#e5533d"/><circle cx="84" cy="410" r="5" fill="#ffd166"/><circle cx="96" cy="406" r="5" fill="#ef476f"/><circle cx="105" cy="411" r="5" fill="#fff"/><path d="M700 100 q10 -12 22 0" stroke="#c9a227" stroke-width="0" fill="none"/>
+    <!-- round 103: the Café 1842 standing board, by the lobby -->
+    <g>
+      <path d="M234 560 L239 498 L255 498 L260 560 Z" fill="#5d4433"/>
+      <rect x="237" y="502" width="20" height="40" rx="2" fill="#3e2f23" stroke="#c9a227" stroke-width="1.3"/>
+      <text x="247" y="517" text-anchor="middle" font-size="9">☕</text>
+      <text x="247" y="528" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.5" fill="#e8c66a">CAFÉ</text>
+      <text x="247" y="536" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6" fill="#e8c66a">1842</text>
+      <text x="247" y="574" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#6b2d3a">espresso &amp; pastries</text>
+    </g>`;
   }
 
   function hotelHotspots() {
@@ -6907,6 +6918,7 @@
           toast("☎️ Ring-ring... “Hello? It's me — down in Uptown Waterloo, having the best day!”");
           beep(440, 0.1, "square", 0.03); beep(440, 0.1, "square", 0.03, 0.18);
         } },
+      { x: 247, emoji: "☕", label: "Read the Café 1842 board", fn: openCafe1842 },
       { x: 290, emoji: "🔑", label: "Ask about Room 1906", fn: () => {
           const st = GameAPI.state;
           if (!st.done.roomKey) {
@@ -8371,6 +8383,22 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* ---------------- Café 1842 — inside the Huether (round 103) ---------------- */
+  function openCafe1842() {
+    showModal(`<div class="result"><div class="big-emoji">☕🏛️</div>
+      <h2>☕ Café 1842 — inside the Huether</h2>
+      <p class="mini-sub">59 King St N · the corner of King & Princess · (519) 886-3350 — the Huether's in-house café: <b>coffee, lattes, fresh-baked pastries, and a relaxed atmosphere</b> — perfect for a quiet meeting or a casual catch-up. The Jazz Room sits adjacent to the lobby and the café: follow the sound of the grand piano.</p>
+      <p>🫖 <b>The espresso bar</b> — drip coffee & decaf/caffeinated tea · latte · cappuccino · americano · hot chocolate · <b>mochaccino</b> (hot chocolate with espresso) · chai latte · <b>London Fog</b> · matcha latte (sweetened matcha with steamed milk).</p>
+      <p>🧊 <b>Cold &amp; sweet</b> — iced latte <b>$4.65</b> · Iced Capp <b>$3.85</b> (add espresso — <b>EXTREME</b>) · Frappuccino <b>$5.75</b> (espresso, ice cream and flavor) · milkshake <b>$6.35</b> (chocolate or vanilla) · chocolate milk <b>$3.25</b> · soft drinks <b>$2.50</b> · Monster <b>$2.95</b> · juice <b>$2.95</b> · bottled water <b>$1.95</b>.</p>
+      <p>🥤 <b>Smoothies</b> — Mango Sunrise <b>$6.85</b> · Matcha Madness <b>$7.25</b> · Strawberry Cyclone <b>$7.25</b> · Nutty Bean <b>$7.25</b> (almond milk, bananas, almond butter, espresso beans, chia seeds) · Chocolate PB Paradise <b>$7.25</b> · Banana Chai <b>$6.85</b> · build-your-own <b>$6.25</b>.</p>
+      <p>🥐 <b>And the food</b> — fresh-baked pastries plus café eats: soups, salads and pizzas — while the hotel kitchen claims <b>the best Eggs Benedict in town</b> for breakfast. (The Lion Brewery Restaurant next door handles the pub fare.)</p>
+      <p>🕰️ <b>Why "1842"?</b> — in 1842 brewer <b>Wilhelm Rebscher</b> bought this land from <b>Elias Snider</b> and ran Waterloo's first brewery here until 1856; Adam & Christopher Huether took over and renamed it the <b>Lion Brewery</b>. The café is named for the brewery's founding year — the same decade the vaulted cavern under our feet was dug.</p>
+      <p>👵 <b>The family fight Sonia won</b> — "Some of us wanted it, some of us didn't, but eventually we won out," says Sonia Adlys of the café's creation. The café keeps the lighter menu — pastries, soups, salads, pizza — against the pub's heartier fare, and the espresso selection got a recent upgrade worth seeking out.</p>
+      <p class="tiny">Hours: Sun–Wed 8am–11pm · Thu 8am–midnight · Fri–Sat 8am–1am · (519) 886-3350 · huetherhotel.com.</p>
+      <button class="big-btn" id="rok">One London Fog, for the piano across the hall.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function openHotel() {
     showModal(`<div class="result"><div class="big-emoji">🏨🍁</div>
       <h2>The Huether Hotel</h2>
@@ -8379,10 +8407,13 @@
       <div style="height:8px"></div>
       <button class="big-btn" id="hotel-breakfast">🥞 Breakfast at the Huether</button>
       <div style="height:8px"></div>
+      <button class="big-btn" id="hotel-cafe">☕ Café 1842 — the real menu &amp; the name's story</button>
+      <div style="height:8px"></div>
       <button class="big-btn" id="hotel-story">📜 Hear the hotel's stories</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Just admiring the bricks</button></div>`);
     $("#in-hotel").addEventListener("click", () => enterInterior("hotel"));
+    $("#hotel-cafe").addEventListener("click", openCafe1842);
     $("#hotel-breakfast").addEventListener("click", () => {
       const st = GameAPI.state;
       if (!st.done.huetherBreakfast) {

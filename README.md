@@ -468,7 +468,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (42 years at 96 · the 2011 staff buyout).
 - ✅ New Round 101 test suite (41 checks — prompts, story & clubs modals, blade sign, kiosk listing, interior, all interactions, King St S neighbour regressions incl. the Starbucks/Abe Erb bands) plus regressions on suites 91–100: all green.
 
-## 🍦 Round 102 — Four All Ice Cream, Verified to the Letter 🐄🌞 (latest)
+## 🍦 Round 102 — Four All Ice Cream, Verified to the Letter 🐄🌞
 
 **The Uptown scoop shop's real flavours were already on the board — this round verifies them against fourall.ca (Nov 2026), the shop's FAQ and UW Imprint (July 2026), and fills in everything the real shop has that the game didn't yet say:**
 
@@ -479,6 +479,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏭 **Two scoop shops & delivery** — the DTK Factory & Scoop Shop at **97 King St. W, Kitchener** · (519) 745-0091; free local pickup (ready within 24 hours) and delivery within 72 hours to Kitchener, Waterloo, Cambridge, Guelph, Elmira & St. Jacobs. 4.6★ from 1,100+ Google reviews.
 - 📌 Two new Uptown facts join the community board (the founder & the 4+4 board).
 - ✅ New Round 102 test suite (26 checks — address, story, 4+4 rotation, seasonal fours, DTK shop, interior plaque, facts, trail regressions) plus regressions on suites 91–101: all green — including test91's original Four All pins (21 pints, hours, pricing, Fill Your Box).
+
+## ☕ Round 103 — Café 1842 Gets Its Real Menu Inside the Huether 🏛️🥤 (latest)
+
+**The Huether's in-house café was already named in the game — now it has the real menu, the real prices, the real hours and the story behind its name, verified against huetherhotel.com and its RezPlus takeout menu:**
+
+- ☕ **The real menu** — espresso bar (latte, cappuccino, americano, hot chocolate, **mochaccino**, chai latte, **London Fog**, matcha latte) · cold & sweet (**iced latte $4.65**, **Iced Capp $3.85 — add espresso, EXTREME**, **Frappuccino $5.75**, milkshake $6.35, chocolate milk $3.25, soft drinks $2.50, water $1.95) · smoothies (**Mango Sunrise $6.85**, **Matcha Madness $7.25**, Strawberry Cyclone, **Nutty Bean**, Chocolate PB Paradise, Banana Chai, **build-your-own $6.25**) · fresh-baked pastries, soups, salads & pizzas — with the hotel kitchen's claim on **the best Eggs Benedict in town**.
+- 🕰️ **Why "1842"?** — brewer **Wilhelm Rebscher** bought the King & Princess land from **Elias Snider** in 1842 and ran Waterloo's first brewery there until 1856; Adam & Christopher Huether took over and renamed it the **Lion Brewery**. Plus Sonia Adlys's family fight she won ("eventually we won out") and the café's recently upgraded espresso.
+- 🕰️ **Real hours** — Sun–Wed 8am–11pm · Thu 8am–midnight · Fri–Sat 8am–1am · (519) 886-3350 — and the Jazz Room sits adjacent to the lobby and the café: "follow the sound of the grand piano."
+- 🪧 **Two ways in** — a new ☕ button on the Huether modal, and a **CAFÉ 1842 standing board** in the lobby interior (between the red phone box and the key rack) that opens the same menu — the phone box, key rack, bell, elevator, cavern and pub hotspots all verified intact.
+- 📌 Two new Uptown facts join the community board (the naming story · Sonia's café fight + Eggs Benedict).
+- ✅ New Round 103 test suite (24 checks — café button, full menu & prices, name story, hours, lobby board, interior hotspot regressions, King St N corridor regressions) plus regressions on suites 91–102: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
