@@ -406,7 +406,7 @@ Progress auto-saves in your browser (localStorage).
 - 📍 **Street presence** — the heritage block on King St N now carries the fourth tenant band, **ROOST · 85 KING ST N**, and the BIA directory kiosk (and the walking-guide modal) list Roost 85 among the real neighbours — Fáilte's address, re-lived.
 - ✅ New Round 95 test suite (39 checks — prompts, real menu, full building history, tenant band, interior, all interactions, King St N row + winter-market slot regressions) plus regressions on suites 91/92/93/94: all green.
 
-## 🎷 Round 96 — The Jazz Room Comes to the Huether Hotel 🎺📻 (latest)
+## 🎷 Round 96 — The Jazz Room Comes to the Huether Hotel 🎺📻
 
 **Uptown Waterloo's real jazz club joins the game — inside the Huether Hotel the game already had at 59 King St N, verified against kwjazzroom.com:**
 
@@ -415,6 +415,15 @@ Progress auto-saves in your browser (localStorage).
 - 🥁 **The free Jazz Jam** — first & third Saturdays, 2–4 pm, no charge to play or listen: all ages and abilities, **The Real Book Vol. 1** with charts on stage in C, B♭ and E♭, drum kit and grand piano provided, a professional musician and sound engineer facilitating, food and bar courtesy of the Huether.
 - 🏨 **Inside the Huether** — the listening-room interior carries the stage (grand piano, drum kit, mic, spotlights), the poster board, the jam board, the GRJS placard and rows of listening-room chairs; the Huether façade gains a little **♪ JAZZ ROOM blade sign** by the Café 1842 doors. Five coin interactions, a chair to sink into, and two new Uptown facts.
 - ✅ New Round 96 test suite (36 checks — prompts, real Season 16 lineup, jam details, blade sign, interior, all interactions, Huether/kiosk/Ethel's regressions) plus regressions on suites 91/92/93/94/95: all green.
+
+## 🌙🍨 Round 97 — Midnight Run Café & Old Firehall Dessert Café Join King St N ☕🍦 (latest)
+
+**Two more real King Street N tenants become visitable places — verified against midnightruncafe.ca, the Uptown Waterloo BIA and oldfirehallconfectionery.com:**
+
+- 🌙 **Midnight Run Café — 84 King St N** — Uptown's cozy, slightly-European café **and live music venue** in the historic King Street block: low lighting, quiet corners, heavy chairs (on purpose) and a vintage soul — a favourite study spot, open later than most coffee shops. **4.5★ from 600+ neighbours.** The real menu: espresso bar (cappuccino, **flat white — locals rate it the best in the region**, mocha, matcha & chai lattés, iced chai with oat milk, the **Nakamura bean latté**, dairy-free milks), the **smoked salmon & cream cheese bagels** on sesame or whole wheat, Montreal smoked meat sandwiches, **lemon poppy seed cake**, matcha & chocolate chip cookies. And the nights: **poetry open mic**, the **silent book club**, chill events most weekend nights. Hours Mon 8:30–7 · Tue–Sat 8:30–8 · Sun 8:30–7 · (226) 609-0128. Inside: espresso bar, bagel counter, pastry case, book-club corner with armchair, events chalkboard and the little patio window — five coin interactions.
+- 🍦 **Old Firehall Dessert Café — 35 King St N** — beside the **1913 post office with its clock tower**, Uptown's sweet spot **since December 2025**: handcrafted gelato, high-quality ice cream, gourmet cookie sandwiches and signature milkshakes on **Kawartha's**. The real menu with real prices: cup **$6.50** · classic waffle cone **$7.50** · Belgian waffle cone **$7.99** · toppings **$0.89** each (sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms) · gourmet ice cream cookie sandwiches **$10.99** (**It's My Birthday!!**, The Sugar and the Diva, The Tuxedo, S'Mores, **Cookie Dough** (the popular one), Vegan Lover, Red Velvet Dreams, Gluten Free Lovers, Make Your Own) · pick-an-OFC-cookie **$8.99** · signature shakes **$7.99** (**Tall, Dark & Handsome** — Kawartha's death by chocolate; **The Unicorn** — cotton candy). Hours Sun 10–10 · Mon–Thu 10–11 · Fri–Sat 10–1 am · 905-691-1048. Inside: gelato display case, cookie-sandwich wall, milkshake station, toppings bar, waffle-cone iron and the menu board — five coin interactions.
+- 🪧 **Street presence** — the heritage blocks on King St N gain two tenant bands: **MIDNIGHT RUN · 84 KING ST N** on the Coffee Culture/Carry-On block and **OLD FIREHALL · 35 KING ST N** beside the 1913 tower — the same addresses the BIA kiosk and walking guide already list. Two new Uptown facts join the community board.
+- ✅ New Round 97 test suite (61 checks — prompts, both full menus with real prices, events & hours, tenant bands, both interiors, all interactions, King St N row + Ethel's/Watami/kiosk regressions) plus regressions on suites 91/92/93/94/95/96: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

@@ -24,6 +24,8 @@
     { id: "macgregor", x: 1845, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
     { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
     { id: "roost", x: 1745, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
+    { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
+    { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
@@ -1166,6 +1168,315 @@
     ];
   }
 
+  /* ---------------- Midnight Run Café — 84 King St N (round 97) ---------------- */
+  function openMidnightRun() {
+    showModal(`<div class="result"><div class="big-emoji">🌙☕</div>
+      <h2>Midnight Run Café — 84 King St N</h2>
+      <p class="mini-sub">Uptown's cozy, slightly-European café and live music venue in the historic King Street block: low lighting, quiet corners, heavy chairs (on purpose) and a vintage soul. A favourite spot to study, meet friends, or catch a poetry open mic — and open later than most coffee shops, 8:30 am to 7 or 8 pm every day. 4.5 stars from 600+ neighbours.</p>
+      <button class="big-btn" id="in-midnightrun">🚪 Step inside the café</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="mr-menu">☕ The drinks &amp; the bagel counter</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="mr-events">🎤 Poetry nights &amp; the silent book club</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just people-watching</button></div>`);
+    $("#in-midnightrun").addEventListener("click", () => enterInterior("midnightrun"));
+    $("#mr-menu").addEventListener("click", openMrMenu);
+    $("#mr-events").addEventListener("click", openMrEvents);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openMrMenu() {
+    showModal(`<div class="result">
+      <h2>☕ Midnight Run — Drinks &amp; Bites</h2>
+      <p class="mini-sub">84 King St N · hand-crafted, dairy-free milks available</p>
+      <p>🥛 <b>Espresso bar</b> — cappuccino & flat white (locals rate it the best in the region), mocha latté, matcha & chai lattés, iced chai with oat milk, and the Nakamura bean latté.</p>
+      <p>🥯 <b>Bagel counter</b> — smoked salmon & cream cheese bagels on sesame or whole wheat, plus Montreal smoked meat sandwiches.</p>
+      <p>🍰 <b>Sweets</b> — lemon poppy seed cake, matcha cookies, and a chocolate chip cookie worth the walk down King.</p>
+      <p class="tiny">Hours: Mon 8:30–7 · Tue–Sat 8:30–8 · Sun 8:30–7 · (226) 609-0128 · midnightruncafe.ca · stable Wi-Fi & grab-and-go for the GO Train.</p>
+      <button class="big-btn" id="rok">One flat white, please.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openMrEvents() {
+    showModal(`<div class="result">
+      <h2>🎤 Nights at the Midnight Run</h2>
+      <p class="mini-sub">84 King St N · café by day, live music venue by night</p>
+      <p>🎤 <b>Poetry open mic</b> — Uptown's verses come out at night. Bring yours, or just bring an ear.</p>
+      <p>📖 <b>Silent book club</b> — everyone reads the same book, nobody talks, everybody is deeply understood.</p>
+      <p>🎶 <b>Chill events most weekend nights</b> — it's a licensed live music venue too: the low light and calm corner booths suit a record spin or an acoustic set beautifully.</p>
+      <p class="tiny">Working session? Stable fast internet, plenty of outlets-hunting chairs, and a small outside patio with a European feel.</p>
+      <button class="big-btn" id="rok">See you at open mic.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function midnightRunSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#2e2420" : "#463831";
+    const wains = night ? "#241c18" : "#3a2e28";
+    const wood = night ? "#3d2c1e" : "#6b4f33";
+    const woodDk = night ? "#2e2116" : "#4f3a26";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#4a3a2c"}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="#ffd98a">🌙 MIDNIGHT RUN CAFÉ</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#d8c8b8">84 KING ST N · UPTOWN WATERLOO · CAFE, BAKERY & LIVE MUSIC VENUE · SINCE THE BLOCK GOT COZY</text>
+    <!-- string of edison bulbs -->
+    <path d="M132 102 q128 24 258 0 q128 -24 258 0" stroke="${woodDk}" stroke-width="2" fill="none"/>
+    ${[152, 212, 272, 332, 392, 452, 512, 572, 632].map((bx, i) => `<circle cx="${bx}" cy="${110 + (i % 2) * 12}" r="4" fill="#ffd98a" opacity="${night ? ".95" : ".75"}"/>`).join("")}
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
+    <!-- espresso bar -->
+    <g>
+      <rect x="140" y="380" width="130" height="120" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="150" y="330" width="64" height="50" rx="6" fill="#8b9099" stroke="#5a6273" stroke-width="2.5"/>
+      <rect x="158" y="380" width="10" height="14" fill="#5a6273"/><rect x="196" y="380" width="10" height="14" fill="#5a6273"/>
+      <circle cx="166" cy="352" r="7" fill="#2b2d31"/><circle cx="198" cy="352" r="7" fill="#2b2d31"/>
+      <rect x="224" y="352" width="14" height="28" rx="3" fill="#f2ead6"/><rect x="242" y="358" width="12" height="22" rx="3" fill="#e8dcc2"/>
+      <circle cx="280" cy="352" r="13" fill="#e8b88a"/><path d="M267 348 q13 -11 26 0 l-2 -8 q-11 -7 -22 0 Z" fill="#2b2118"/><rect x="268" y="365" width="24" height="16" rx="5" fill="#1f6f54"/>
+      <text x="205" y="420" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd98a">THE ESPRESSO BAR</text>
+    </g>
+    <!-- bagel counter -->
+    <g>
+      <rect x="292" y="400" width="110" height="100" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      ${[[312, 388], [336, 384], [360, 388], [384, 384]].map(([bx, by]) => `<circle cx="${bx}" cy="${by}" r="11" fill="#d9a05b" stroke="#a9752f" stroke-width="2"/><circle cx="${bx}" cy="${by}" r="4" fill="${wall}"/>`).join("")}
+      <rect x="300" y="366" width="26" height="10" rx="3" fill="#f2ead6"/><text x="313" y="362" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#d8c8b8">cream cheese</text>
+      <path d="M348 368 q14 -8 28 0 l-4 8 h-20 Z" fill="#f0705a"/><text x="362" y="362" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#d8c8b8">smoked salmon</text>
+      <text x="347" y="430" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd98a">SMOKED SALMON &amp; CREAM CHEESE</text>
+      <text x="347" y="444" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#d8c8b8">sesame · whole wheat · Montreal smoked meat</text>
+    </g>
+    <!-- pastry case -->
+    <g>
+      <rect x="424" y="330" width="104" height="170" rx="6" fill="#cfe8f7" opacity=".35" stroke="#8b9099" stroke-width="3"/>
+      <path d="M424 390 h104 M424 440 h104" stroke="#8b9099" stroke-width="2.5"/>
+      <path d="M436 388 l20 -22 l4 22 Z" fill="#ffd166" stroke="#d9a23b" stroke-width="1.6"/><text x="448" y="382" text-anchor="middle" font-family="Arial" font-size="5" fill="#7a5c3e">lemon poppy</text>
+      <circle cx="486" cy="378" r="8" fill="#7fb069"/><circle cx="504" cy="380" r="7" fill="#8bc78b"/>
+      <circle cx="440" cy="430" r="8" fill="#8a5a44"/><circle cx="458" cy="432" r="8" fill="#7a4a34"/><circle cx="476" cy="430" r="8" fill="#8a5a44"/>
+      <circle cx="444" cy="430" r="1.4" fill="#3a2418"/><circle cx="462" cy="432" r="1.4" fill="#3a2418"/><circle cx="480" cy="430" r="1.4" fill="#3a2418"/>
+      <rect x="424" y="470" width="104" height="30" rx="4" fill="${wood}"/>
+      <text x="476" y="490" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#ffd98a">MATCHA COOKIE · CHOC CHIP</text>
+    </g>
+    <!-- silent book club corner -->
+    <g>
+      <rect x="548" y="300" width="86" height="120" rx="5" fill="${woodDk}" stroke="${wood}" stroke-width="2.5"/>
+      ${[[556, "#e5533d"], [566, "#4361ee"], [576, "#06d6a0"], [586, "#ffd166"], [596, "#9a68e0"], [606, "#4cc9f0"], [616, "#f0705a"]].map(([bx, c]) => `<rect x="${bx}" y="312" width="8" height="44" rx="1.5" fill="${c}"/>`).join("")}
+      ${[[556, "#f4a259"], [568, "#588157"], [580, "#b3271e"], [592, "#274b65"], [604, "#8a6d1f"]].map(([bx, c]) => `<rect x="${bx}" y="368" width="9" height="40" rx="1.5" fill="${c}"/>`).join("")}
+      <text x="591" y="290" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd98a">SILENT BOOK CLUB</text>
+      <g><rect x="556" y="440" width="60" height="40" rx="10" fill="#7a1f2b"/><rect x="550" y="470" width="72" height="16" rx="8" fill="#8f2836"/><rect x="560" y="486" width="10" height="16" fill="${woodDk}"/><rect x="602" y="486" width="10" height="16" fill="${woodDk}"/></g>
+    </g>
+    <!-- events chalkboard -->
+    <g>
+      <rect x="648" y="150" width="104" height="150" rx="6" fill="#2b3a2e" stroke="${wood}" stroke-width="5"/>
+      <text x="700" y="174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">THIS WEEK</text>
+      <path d="M658 182 h84" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
+      <text x="700" y="200" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">🎤 POETRY OPEN MIC</text>
+      <text x="700" y="216" text-anchor="middle" font-family="Arial" font-size="7" fill="#4cc9f0">📖 SILENT BOOK CLUB</text>
+      <text x="700" y="232" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">🎶 CHILL NIGHTS</text>
+      <text x="700" y="248" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#d8c8b8">weekends · live music venue</text>
+      <text x="700" y="272" text-anchor="middle" font-size="11">🌙</text>
+    </g>
+    <!-- window: the european feel + patio -->
+    <g>
+      <rect x="652" y="330" width="92" height="140" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
+      <rect x="660" y="338" width="76" height="124" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
+      <circle cx="686" cy="366" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
+      <path d="M660 430 q24 -12 76 -6 v38 h-76 Z" fill="#5f9e54"/>
+      <rect x="676" y="418" width="26" height="14" rx="3" fill="#8a5a44"/>
+      <path d="M698 338 v124 M660 400 h76" stroke="#f2ead6" stroke-width="3"/>
+      ${ifWeatherBits(662, 342, 72, 110)}
+      <text x="698" y="486" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#d8c8b8">the little patio · heavy chairs inside</text>
+    </g>`;
+  }
+
+  function midnightRunHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 190, emoji: "☕", label: "Order at the espresso bar", fn: () => {
+          if (!st.done.mrBar) { st.done.mrBar = true; GameAPI.save(); addCoins(1); }
+          toast("☕ A flat white — locals rate it the best in the region — or the Nakamura bean latté, matcha, chai, or iced chai with oat milk. Dairy-free milks for everyone. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 320, emoji: "🥯", label: "Hit the bagel counter", fn: () => {
+          if (!st.done.mrBagels) { st.done.mrBagels = true; GameAPI.save(); addCoins(1); }
+          toast("🥯 Smoked salmon & cream cheese on a sesame or whole-wheat bagel — the customer favourite — or a Montreal smoked meat sandwich. +1 🪙");
+        } },
+      { x: 445, emoji: "🍰", label: "Peer into the pastry case", fn: () => {
+          if (!st.done.mrPastries) { st.done.mrPastries = true; GameAPI.save(); addCoins(1); }
+          toast("🍰 Lemon poppy seed cake, matcha cookies, and a chocolate chip cookie worth the walk down King Street. You get the last one. It's a good day. +1 🪙");
+        } },
+      { x: 555, emoji: "📖", label: "Join the silent book club", fn: () => {
+          if (!st.done.mrBooks) { st.done.mrBooks = true; GameAPI.save(); addCoins(1); }
+          toast("📖 Silent book club: everyone reads the same book, nobody talks, and somehow everybody is deeply understood. You join the armchair. +1 🪙");
+        } },
+      { x: 655, emoji: "🎤", label: "Read the events board", fn: () => {
+          if (!st.done.mrEvents) { st.done.mrEvents = true; GameAPI.save(); addCoins(1); }
+          toast("🎤 Poetry open mic, silent book club, and chill events most weekend nights — the Midnight Run is a licensed live music venue too. +1 🪙");
+        } },
+      { x: 700, emoji: "🌙", label: "Watch the evening settle over King St", fn: () => {
+          toast("🌙 From the window: King Street at night, the patio tables emptying, the vintage lamps glowing. Study here, or just breathe — that's the whole menu.");
+          beep(330, 0.08, "sine");
+        } },
+    ];
+  }
+
+  /* ---------------- Old Firehall Dessert Café — 35 King St N (round 97) ---------------- */
+  function openOldFirehall() {
+    showModal(`<div class="result"><div class="big-emoji">🍨🍪</div>
+      <h2>Old Firehall Dessert Café — 35 King St N</h2>
+      <p class="mini-sub">Beside the 1913 post office with its clock tower, Uptown's sweet spot since December 2025: handcrafted gelato, high-quality ice cream, gourmet ice cream cookie sandwiches and signature milkshakes built on Kawartha's. Modern, welcoming, and dangerously good — a single scoop is $6.50 and the cookie sandwiches are $10.99.</p>
+      <button class="big-btn" id="in-oldfirehall">🚪 Step into the dessert café</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="of-menu">🍨 The full menu &amp; prices</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="of-about">🏛️ The old firehall &amp; hours</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-licking</button></div>`);
+    $("#in-oldfirehall").addEventListener("click", () => enterInterior("oldfirehall"));
+    $("#of-menu").addEventListener("click", openOfMenu);
+    $("#of-about").addEventListener("click", openOfAbout);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openOfMenu() {
+    showModal(`<div class="result">
+      <h2>🍨 Old Firehall — The Menu</h2>
+      <p class="mini-sub">35 King St N · ice cream or gelato, your call</p>
+      <p>🍨 <b>Scoops</b> — cup $6.50 · classic waffle cone $7.50 · Belgian waffle cone $7.99 · decorated waffle cone (chocolate dip + toppings) $7.99. Same price whether it's ice cream or handcrafted gelato.</p>
+      <p>🍪 <b>Gourmet ice cream cookie sandwiches — $10.99</b> — It's My Birthday!! (confetti cookie, vanilla, rainbow sprinkles) · The Sugar and the Diva (salty caramel + death by chocolate) · The Tuxedo (cookies & cream) · S'Mores (campfire marshmallow) · Cookie Dough (the popular one) · Vegan Lover (oat milk PB brownie) · Red Velvet Dreams · Gluten Free Lovers (mint chocolate chip). Make Your Own $10.99 · pick an OFC bakery cookie $8.99.</p>
+      <p>🥤 <b>Signature milkshakes — $7.99</b> — Tall, Dark & Handsome (Kawartha's death by chocolate, whipped cream, chocolate shavings) · The Unicorn (Kawartha's cotton candy + gourmet cotton candy).</p>
+      <p>🍫 <b>Toppings — $0.89 each</b> — sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms.</p>
+      <p class="tiny">Also: freshly roasted organic/fair-trade beans, premium teas & tea lattés, and Old Firehall hot chocolate · 905-691-1048 · oldfirehallconfectionery.com.</p>
+      <button class="big-btn" id="rok">The Unicorn, obviously.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openOfAbout() {
+    showModal(`<div class="result">
+      <h2>🏛️ The Old Firehall & Hours</h2>
+      <p class="mini-sub">35 King St N · beside the 1913 post office clock tower</p>
+      <p>🕰️ <b>The address</b> — 35 King St N is home to the old post office that opened in 1913 with its clock tower; the dessert café carries the firehall name beside it, and Uptown's sweet tooth has been winning here since December 2025.</p>
+      <p>🍦 <b>The ice cream</b> — handcrafted gelato and high-quality ice cream (the milkshakes run on Kawartha's), with unique flavours, gourmet cookie sandwiches and beautifully crafted desserts.</p>
+      <p>🕚 <b>Hours</b> — Sunday 10 am–10 pm · Monday–Thursday 10 am–11 pm · Friday & Saturday 10 am–1 am.</p>
+      <p class="tiny">905-691-1048 · oldfirehallconfectionery.com · quick indulgence or a relaxed visit with friends — both approved.</p>
+      <button class="big-btn" id="rok">Sweet dreams, Uptown.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function oldFirehallSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#b9a2ab" : "#f7e3ea";
+    const wains = night ? "#8f7580" : "#e8c3d1";
+    const counter = night ? "#7a5c68" : "#b3567a";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#d9cdd2" : "#f2e8ec"}"/>
+    ${Array.from({ length: 13 }, (_, i) => `<rect x="${i * 60}" y="${470 + (i % 2) * 0}" width="60" height="85" fill="${i % 2 ? (night ? "#c9bcc2" : "#e8d5dc") : (night ? "#e5dade" : "#fff")}" opacity=".7"/>`).join("")}
+    <path d="M0 555 h780 M0 600 h780" stroke="rgba(120,80,100,.2)" stroke-width="2"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${night ? "#5d3a4a" : "#b3567a"}">🍨 OLD FIREHALL DESSERT CAFÉ</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${night ? "#6e5560" : "#8a5a70"}">35 KING ST N · GELATO · ICE CREAM · GOURMET COOKIE SANDWICHES · OPENED DEC 2025</text>
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${counter}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${counter}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${night ? "#8f7580" : "#d98aa8"}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${counter}">KING ST N</text>
+    <!-- gelato display case -->
+    <g>
+      <rect x="140" y="330" width="130" height="170" rx="8" fill="#cfe8f7" opacity=".4" stroke="#8b9099" stroke-width="3.5"/>
+      ${[[160, 366, "#f4a259"], [192, 366, "#8a5a44"], [224, 366, "#7fb069"], [256, 366, "#f0705a"], [160, 402, "#ffd166"], [192, 402, "#4cc9f0"], [224, 402, "#f2ead6"], [256, 402, "#9a68e0"]].map(([gx, gy, c]) => `<ellipse cx="${gx}" cy="${gy}" rx="14" ry="7" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/><path d="M${gx - 6} ${gy - 2} q6 -6 12 0" stroke="rgba(255,255,255,.5)" stroke-width="1.5" fill="none"/>`).join("")}
+      <path d="M140 386 h130 M140 422 h130" stroke="#8b9099" stroke-width="2.5"/>
+      <rect x="140" y="452" width="130" height="48" rx="5" fill="${counter}"/>
+      <text x="205" y="472" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#fff">HANDCRAFTED GELATO</text>
+      <text x="205" y="486" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#ffe3ee">cup $6.50 · waffle cone $7.50 · Belgian $7.99</text>
+    </g>
+    <!-- gourmet cookie-sandwich wall -->
+    <g>
+      <rect x="292" y="300" width="120" height="130" rx="6" fill="${night ? "#e5dade" : "#fff"}" stroke="${counter}" stroke-width="3"/>
+      <text x="352" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${night ? "#5d3a4a" : "#b3567a"}">COOKIE SANDWICHES · $10.99</text>
+      ${[[306, 330, "IT'S MY BIRTHDAY!!"], [306, 356, "THE TUXEDO"], [306, 382, "S'MORES · COOKIE DOUGH"], [306, 408, "VEGAN LOVER · RED VELVET"]].map(([tx, ty, label]) => `<g><circle cx="${tx + 8}" cy="${ty}" r="7" fill="#c98d5a"/><circle cx="${tx + 20}" cy="${ty}" r="7" fill="#b3763f"/><rect x="${tx + 9}" y="${ty - 2}" width="10" height="4" rx="2" fill="#f2ead6"/><text x="${tx + 34}" y="${ty + 3}" text-anchor="start" font-family="Arial" font-weight="bold" font-size="5.6" fill="#5d3a4a">${label}</text></g>`).join("")}
+      <text x="352" y="446" text-anchor="middle" font-family="Arial" font-size="6" fill="#8a5a70">make your own · or pick an OFC bakery cookie $8.99</text>
+    </g>
+    <!-- milkshake station -->
+    <g>
+      <rect x="432" y="350" width="96" height="150" rx="6" fill="${counter}"/>
+      ${[[452, "#4a2c1a"], [484, "#f497c4"]].map(([mx, c]) => `<g><rect x="${mx}" y="360" width="22" height="52" rx="5" fill="#8b9099" stroke="#5a6273" stroke-width="2"/><rect x="${mx + 4}" y="412" width="14" height="22" rx="3" fill="#f2ead6"/><path d="M${mx + 4} 412 q7 -10 14 0" fill="${c}"/><rect x="${mx + 7}" y="352" width="8" height="10" rx="2" fill="#5a6273"/></g>`).join("")}
+      <text x="480" y="452" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#fff">TALL, DARK & HANDSOME</text>
+      <text x="480" y="464" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#fff">THE UNICORN · $7.99</text>
+      <text x="480" y="482" text-anchor="middle" font-family="Arial" font-size="6" fill="#ffe3ee">Kawartha's ice cream, whipped cream, gourmet garnish</text>
+    </g>
+    <!-- toppings bar -->
+    <g>
+      <rect x="548" y="390" width="110" height="110" rx="6" fill="${night ? "#e5dade" : "#fff"}" stroke="${counter}" stroke-width="3"/>
+      ${[[562, "#ffd166", "SPRINKLES"], [584, "#d9a05b", "PEANUTS"], [606, "#b3763f", "SKOR"], [628, "#3a3d44", "OREO"], [650, "#e5533d", "SMARTIES"]].map(([tx, c, label]) => `<g><rect x="${tx}" y="410" width="18" height="30" rx="3" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/><text x="${tx + 9}" y="452" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#5d3a4a">${label}</text></g>`).join("")}
+      <text x="603" y="380" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${night ? "#5d3a4a" : "#b3567a"}">TOPPINGS · $0.89 EACH</text>
+      <text x="603" y="470" text-anchor="middle" font-family="Arial" font-size="6" fill="#8a5a70">and M&M's for the sixth bin — we promise</text>
+    </g>
+    <!-- waffle cone iron + menu board -->
+    <g>
+      <rect x="676" y="150" width="88" height="180" rx="6" fill="#2b3a2e" stroke="${counter}" stroke-width="4"/>
+      <text x="720" y="172" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#f2ead6">MENU</text>
+      <text x="720" y="190" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#ffd166">CUP $6.50 · CONE $7.50</text>
+      <text x="720" y="204" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#ffd166">BELGIAN CONE $7.99</text>
+      <text x="720" y="218" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">SANDWICHES $10.99</text>
+      <text x="720" y="232" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">SHAKES $7.99</text>
+      <text x="720" y="246" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">TOPPINGS $0.89</text>
+      <path d="M686 256 h68" stroke="#f2ead6" stroke-width="1.2" opacity=".5"/>
+      <text x="720" y="272" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">SUN 10–10 · MON–THU 10–11</text>
+      <text x="720" y="284" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">FRI–SAT 10–1 AM</text>
+      <text x="720" y="304" text-anchor="middle" font-size="11">🍦</text>
+      <g transform="translate(700 360)">
+        <rect x="-16" y="0" width="32" height="26" rx="4" fill="#8b9099" stroke="#5a6273" stroke-width="2"/>
+        <path d="M-12 6 h24 M-12 12 h24 M-12 18 h24" stroke="#5a6273" stroke-width="1.6"/>
+        ${[[-8, 34], [0, 40], [8, 34]].map(([cx2, cy2]) => `<path d="M${cx2 - 6} ${cy2} l6 16 l6 -16 Z" fill="#d9a05b" stroke="#a9752f" stroke-width="1.4"/>`).join("")}
+        <text x="0" y="64" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#8a5a70">waffle cone iron</text>
+      </g>
+    </g>`;
+  }
+
+  function oldFirehallHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 200, emoji: "🍨", label: "Pick a gelato from the case", fn: () => {
+          if (!st.done.ofGelato) { st.done.ofGelato = true; GameAPI.save(); addCoins(1); }
+          toast("🍨 Handcrafted gelato — cup $6.50, classic waffle cone $7.50, Belgian waffle cone $7.99. Same price whether it's gelato or ice cream. You pick salty caramel. +1 🪙");
+          beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 340, emoji: "🍪", label: "Study the cookie-sandwich wall", fn: () => {
+          if (!st.done.ofSandwich) { st.done.ofSandwich = true; GameAPI.save(); addCoins(1); }
+          toast("🍪 It's My Birthday!!, The Tuxedo, S'Mores, Cookie Dough (the popular one), Vegan Lover, Red Velvet Dreams, Gluten Free Lovers — $10.99, or build your own. +1 🪙");
+        } },
+      { x: 460, emoji: "🥤", label: "Watch a signature milkshake", fn: () => {
+          if (!st.done.ofShakes) { st.done.ofShakes = true; GameAPI.save(); addCoins(1); }
+          toast("🥤 Tall, Dark & Handsome — Kawartha's death by chocolate with whipped cream and chocolate shavings — or The Unicorn, cotton candy with gourmet cotton candy on top. $7.99. +1 🪙");
+        } },
+      { x: 590, emoji: "🍫", label: "Load up the toppings bar", fn: () => {
+          if (!st.done.ofToppings) { st.done.ofToppings = true; GameAPI.save(); addCoins(1); }
+          toast("🍫 Sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms — $0.89 each, and yes, you may load the whole cone. The waffle cone iron is right there. +1 🪙");
+        } },
+      { x: 720, emoji: "📋", label: "Read the menu board & hours", fn: () => {
+          if (!st.done.ofMenu) { st.done.ofMenu = true; GameAPI.save(); addCoins(1); }
+          toast("📋 Scoops from $6.50, sandwiches $10.99, shakes $7.99 — and hours: Sun 10–10, Mon–Thu 10–11, Fri & Sat 10–1 am. Uptown's sweet spot since December 2025. +1 🪙");
+        } },
+    ];
+  }
+
   /* ---------------- The Jazz Room — inside the Huether Hotel (round 96) ---------------- */
   function openJazzRoom() {
     showModal(`<div class="result"><div class="big-emoji">🎷✨</div>
@@ -2159,8 +2470,8 @@
     <g>
       ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "PUR & SIMPLE · 2 KING ST N", "#1f6f54", "#fff") + band(4, 134, FEET - 420 + 34, "LOST VESSEL · 13 KING ST N", "#274b65", "#ffd166"))}
       ${bldg(146, 144, 412, "#7d6858", "#e6dcc6", band(154, 128, FEET - 412 + 13, "AJISEN RAMEN · 15 KING ST N", "#b3271e", "#fff") + band(154, 128, FEET - 412 + 34, "CHAMPA KITCHEN · 21 KING ST N", "#6a4c93", "#fff"))}
-      ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "COFFEE CULTURE · 31 KING ST N", "#4a2c1a", "#ffd166") + band(300, 120, FEET - 424 + 34, "CARRY-ON COMICS · 32 KING ST N", "#1d3557", "#fff"))}
-      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166"))}
+      ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "COFFEE CULTURE · 31 KING ST N", "#4a2c1a", "#ffd166") + band(300, 120, FEET - 424 + 34, "CARRY-ON COMICS · 32 KING ST N", "#1d3557", "#fff") + band(300, 120, FEET - 424 + 55, "MIDNIGHT RUN · 84 KING ST N", "#1b1b2f", "#9ad1ff"))}
+      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166") + band(438, 102, FEET - 410 + 34, "OLD FIREHALL · 35 KING ST N", "#b3567a", "#fff"))}
       ${tower}
       ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(558, 134, FEET - 414 + 34, "WHITE RABBIT PH · 47 KING ST N", "#14532d", "#fff"))}
       ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166") + band(710, 114, FEET - 420 + 34, "GRILLIES · 50 KING ST N", "#33415c", "#fff"))}
@@ -4360,7 +4671,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -4821,6 +5132,8 @@
     "🏠 85 King St N was built as a private residence in 1871 and is a now-rare example of a banked building — built into the hillside behind it. It has been Fáilte Irish Pub (from 1998), Becky's Apartment, Dive Bar, and since 2025, Roost.",
     "🎷 The Jazz Room has played live jazz inside the Huether Hotel (59 King St N) since 2011, presented by the volunteer-run Grand River Jazz Society — Friday & Saturday nights 8–10:30 pm, Soul/R&B on select Thursdays, and Sunday matinees, September through June.",
     "🥁 The Jazz Room's free Jazz Jams run the first and third Saturday of each month, 2–4 pm: all ages and abilities welcome, Real Book Vol. 1 charts provided, grand piano and drum kit on stage — no charge to play or to listen.",
+    "🌙 Midnight Run Café at 84 King St N is Uptown's cozy late-night café and live music venue — flat whites, smoked salmon & cream cheese bagels, a silent book club, a poetry open mic and chill events most weekend nights. Open 8:30 am daily until 7 (Mon & Sun) or 8 pm.",
+    "🍨 Old Firehall Dessert Café at 35 King St N opened in December 2025 beside the 1913 post office — handcrafted gelato, scoops from $6.50, gourmet ice cream cookie sandwiches $10.99, and Kawartha's milkshakes $7.99. Open till 11 pm (1 am Fri & Sat).",
   ];
 
   function ifMarkers(list) {
@@ -7275,6 +7588,8 @@
     logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
     roost: { svg: roostSvg, hotspots: roostHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
+    midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
+    oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
   };
 
   function openPub() {
