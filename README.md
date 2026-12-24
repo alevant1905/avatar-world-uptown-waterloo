@@ -416,7 +416,7 @@ Progress auto-saves in your browser (localStorage).
 - 🏨 **Inside the Huether** — the listening-room interior carries the stage (grand piano, drum kit, mic, spotlights), the poster board, the jam board, the GRJS placard and rows of listening-room chairs; the Huether façade gains a little **♪ JAZZ ROOM blade sign** by the Café 1842 doors. Five coin interactions, a chair to sink into, and two new Uptown facts.
 - ✅ New Round 96 test suite (36 checks — prompts, real Season 16 lineup, jam details, blade sign, interior, all interactions, Huether/kiosk/Ethel's regressions) plus regressions on suites 91/92/93/94/95: all green.
 
-## 🌙🍨 Round 97 — Midnight Run Café & Old Firehall Dessert Café Join King St N ☕🍦 (latest)
+## 🌙🍨 Round 97 — Midnight Run Café & Old Firehall Dessert Café Join King St N ☕🍦
 
 **Two more real King Street N tenants become visitable places — verified against midnightruncafe.ca, the Uptown Waterloo BIA and oldfirehallconfectionery.com:**
 
@@ -424,6 +424,16 @@ Progress auto-saves in your browser (localStorage).
 - 🍦 **Old Firehall Dessert Café — 35 King St N** — beside the **1913 post office with its clock tower**, Uptown's sweet spot **since December 2025**: handcrafted gelato, high-quality ice cream, gourmet cookie sandwiches and signature milkshakes on **Kawartha's**. The real menu with real prices: cup **$6.50** · classic waffle cone **$7.50** · Belgian waffle cone **$7.99** · toppings **$0.89** each (sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms) · gourmet ice cream cookie sandwiches **$10.99** (**It's My Birthday!!**, The Sugar and the Diva, The Tuxedo, S'Mores, **Cookie Dough** (the popular one), Vegan Lover, Red Velvet Dreams, Gluten Free Lovers, Make Your Own) · pick-an-OFC-cookie **$8.99** · signature shakes **$7.99** (**Tall, Dark & Handsome** — Kawartha's death by chocolate; **The Unicorn** — cotton candy). Hours Sun 10–10 · Mon–Thu 10–11 · Fri–Sat 10–1 am · 905-691-1048. Inside: gelato display case, cookie-sandwich wall, milkshake station, toppings bar, waffle-cone iron and the menu board — five coin interactions.
 - 🪧 **Street presence** — the heritage blocks on King St N gain two tenant bands: **MIDNIGHT RUN · 84 KING ST N** on the Coffee Culture/Carry-On block and **OLD FIREHALL · 35 KING ST N** beside the 1913 tower — the same addresses the BIA kiosk and walking guide already list. Two new Uptown facts join the community board.
 - ✅ New Round 97 test suite (61 checks — prompts, both full menus with real prices, events & hours, tenant bands, both interiors, all interactions, King St N row + Ethel's/Watami/kiosk regressions) plus regressions on suites 91/92/93/94/95/96: all green.
+
+## 🍺 Round 98 — Abe Erb Comes to King St S 🍻🎯 (latest)
+
+**Uptown Waterloo's real flagship pub joins the game at 15 King St S — verified against abeerb.com, Google (4.3★, 2,084 reviews) and Explore Waterloo Region:**
+
+- 🍺 **The pub** — a sleek yet cosy lounge **named for Abraham Erb (1772–1830)**, the first Mennonite settler from Pennsylvania and founder of Waterloo: *"Like Abe, intention is behind everything we do."* **Casual. Crafted. Intentional.** — house brews, bold cocktails and food crafted with intention. The street gains a green-and-gold **ABE ERB rooftop sign** over the Seagram Lofts block on King St S — the address the BIA kiosk already lists.
+- 🍻 **The real taps & menu** — Flight Sampler **$13.95** across six house brews: Abe Light, **1857 Kölsch**, Transatlantic NEIPA, Buggywhip IPA, Men in Night stout, Malt Maverick amber. Burgers with house-cut fries: **The Big Abe $23.95** (double smash, bacon-onion jam, Abe sauce), The Belt Buster $22.95 (cheese-curd-infused patty, housemade apple butter), The Crust Burger $17.95, The Classic $15.95, Braised Beef Grilled Cheese, Fried Chicken Sandwich (ask for Nashville Hot), The Big Fish. Starters: Chicken Cheddar Jalapeño Bites, **Garlic Butter Pretzels** (sauerkraut + pastrami-spiced mustard), Sawmill Nachos, wings. Cocktails, mocktails, Chocolate Stout Cake, Pretzel Praline Sundae, kids' menu.
+- 🎯 **What's on** — **trivia every Thursday at 8 pm** (teams form at the bar), **happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps**, and the games room: mini golf, pool, cornhole, darts, shuffleboard, foosball, crokinole and video games. Real hours: Mon closed · Tue–Thu 4–10 · Fri 4–12 · Sat 11:30–12 · Sun 11:30–9 · (519) 208-0858.
+- 🛋️ **Inside the lounge** — tap wall with the six house brews and a flight paddle, the sleek-yet-cosy booth, the games corner (pool table + dartboard), the kitchen pass with The Big Abe on the grill, the trivia/happy-hour chalkboard and a window onto King St S — five coin interactions plus two new Uptown facts.
+- ✅ New Round 98 test suite (40 checks — prompts, full menu with real prices, Abe story & hours, rooftop sign, interior, all interactions, Starbucks/fountain/City Hall/Ethel's/Midnight Run/Old Firehall regressions) plus regressions on suites 91–97: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

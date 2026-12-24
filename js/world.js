@@ -26,6 +26,7 @@
     { id: "roost", x: 1745, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
     { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
+    { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
@@ -1164,6 +1165,169 @@
         } },
       { x: 726, emoji: "📚", label: "Borrow from the classroom library", fn: () => {
           toast("📚 The classroom library: adventure, graphic novels, and a dog-eared copy of a book about the War of 1812 — Waterloo County's best-kept chapter.");
+        } },
+    ];
+  }
+
+  /* ---------------- Abe Erb — 15 King St S (round 98) ---------------- */
+  function openAbeErb() {
+    showModal(`<div class="result"><div class="big-emoji">🍺🍻</div>
+      <h2>Abe Erb — 15 King St S</h2>
+      <p class="mini-sub">Uptown Waterloo's flagship pub: a sleek yet cosy lounge named for Abraham Erb, the visionary who founded Waterloo. <b>Casual. Crafted. Intentional.</b> House brews on six taps, bold cocktails, global comfort eats — and a games room worth staying late for: mini golf, pool, cornhole, darts, shuffleboard, foosball, crokinole and video games. 4.3★ from 2,000+ neighbours. Trivia every Thursday at 8 pm, and happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps.</p>
+      <button class="big-btn" id="in-abeerb">🚪 Step into the lounge</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="abe-menu">🍔 The food &amp; the taps</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="abe-about">🏛️ The Abe story &amp; hours</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just people-watching</button></div>`);
+    $("#in-abeerb").addEventListener("click", () => enterInterior("abeerb"));
+    $("#abe-menu").addEventListener("click", openAbeMenu);
+    $("#abe-about").addEventListener("click", openAbeAbout);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openAbeMenu() {
+    showModal(`<div class="result">
+      <h2>🍔 Abe Erb — Food &amp; Drinks</h2>
+      <p class="mini-sub">15 King St S · global comfort eats &amp; house brews</p>
+      <p>🍺 <b>Abe taps</b> — Flight Sampler $13.95 (build your own four) · Abe Light $8.45 · 1857 Kölsch $8.45 · Transatlantic NEIPA $9.25 · Buggywhip IPA $9.25 · Men in Night Stout $8.85 · Malt Maverick Amber $8.85.</p>
+      <p>🍔 <b>Burgers &amp; handhelds</b> (house-cut fries included) — <b>The Big Abe $23.95</b> (double smash, American, bacon-onion jam, Abe sauce — the reason people come back) · The Belt Buster $22.95 (cheese-curd-infused patty, smoked cheddar, black pepper bacon, housemade apple butter) · The Crust Burger $17.95 (fried onions + the holy trio) · The Classic $15.95 (smash or chickpea) · Braised Beef Grilled Cheese $23.95 · Fried Chicken Sandwich $20.95 (ask for it Nashville Hot) · The Big Fish $21.95 (beer-battered cod).</p>
+      <p>🥨 <b>Starters</b> — Chicken Cheddar Jalapeño Bites $14.95 (house sri-rancha) · Garlic Butter Pretzels $14.95 (sauerkraut, crispy onions, pastrami-spiced mustard) · Crispy Brussels Sprouts $12.95 · Sawmill Nachos $23.95 · Chicken Wings $19.95.</p>
+      <p>🍸 <b>Cocktails</b> — Red &amp; White Sangria $11.95 · Strawberry Aperol Margarita $13.95 · Caesar $11.95 · mocktails from $9.95. 🍦 <b>Desserts</b> — Chocolate Stout Cake $12.95 · Pretzel Praline Sundae $10.95. Kids' menu from $9.95.</p>
+      <p class="tiny">Happy hour: weekdays 3–5 pm &amp; after 9 pm in Waterloo — $2 off draft, cocktails & apps · (519) 208-0858 · abeerb.com · take-out &amp; beer-shop cans to go.</p>
+      <button class="big-btn" id="rok">A flight of four, please.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openAbeAbout() {
+    showModal(`<div class="result">
+      <h2>🏛️ The Abe Story</h2>
+      <p class="mini-sub">15 King St S · Uptown Waterloo · three good locations</p>
+      <p>🪵 <b>The name</b> — Abraham Erb (1772–1830), the first Mennonite settler from Pennsylvania and founder of Waterloo, offered immigrants education, shelter and employment. "Like Abe, intention is behind everything we do — from our own beers, to the cocktails we shake, and the food we craft."</p>
+      <p>🍻 <b>Three locations</b> — Uptown Waterloo at 15 King St S (this sleek yet cosy lounge), Downtown Kitchener at 151 Charles St W (the games area with mini golf, cornhole and bocce), and Ayr Village at 143 Northumberland St (the family favourite).</p>
+      <p>🕓 <b>Hours</b> — Monday closed · Tue–Thu 4–10 pm · Fri 4 pm–12 am · Sat 11:30 am–12 am · Sun 11:30 am–9 pm.</p>
+      <p>🎯 <b>What's on</b> — trivia every Thursday at 8 pm (come as a team or form one at the bar) · private events &amp; weddings: full restaurant buyouts for 50–130 guests and a 12-seat communal table.</p>
+      <p class="tiny">(519) 208-0858 · info@abeerb.com · abeerb.com · casual, group-friendly, kid-friendly, Wi-Fi &amp; reservations.</p>
+      <button class="big-btn" id="rok">Cheers to Abe.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function abeErbSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#1c3a2c" : "#2c5941";
+    const wains = night ? "#15291f" : "#1f4230";
+    const wood = night ? "#3d2c1e" : "#6b4f33";
+    const woodDk = night ? "#2e2116" : "#4f3a26";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#241a12" : "#3e2f22"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="#ffd166">🍺 ABE ERB</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#cfe3d6">15 KING ST S · UPTOWN WATERLOO · CASUAL · CRAFTED · INTENTIONAL</text>
+    <!-- door back onto King St S -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST S</text>
+    <!-- tap wall & bar -->
+    <g>
+      <rect x="130" y="370" width="150" height="130" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="138" y="300" width="134" height="56" rx="5" fill="${woodDk}" stroke="#8b9099" stroke-width="2"/>
+      ${[[152, "ABE"], [174, "1857"], [196, "TRANS"], [218, "BUGGY"], [240, "M&N"], [260, "MALT"]].map(([tx, label]) => `<g><rect x="${tx - 3}" y="308" width="6" height="26" rx="3" fill="#c9a227"/><circle cx="${tx}" cy="306" r="5" fill="#8b9099"/><text x="${tx}" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#ffd166">${label}</text></g>`).join("")}
+      <g transform="translate(205 420)"><rect x="-42" y="-8" width="84" height="16" rx="4" fill="#a9825e" stroke="#7a5c3e" stroke-width="1.6"/>${[[-30, "#ffd166"], [-10, "#f4a259"], [10, "#8a5a44"], [30, "#3a2418"]].map(([fx2, c]) => `<rect x="${fx2 - 7}" y="-5" width="14" height="10" rx="2" fill="${c}"/>`).join("")}<text x="0" y="18" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd9a0">FLIGHT SAMPLER · $13.95</text></g>
+      <text x="205" y="478" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE ABE TAPS · HOUSE BREWS</text>
+    </g>
+    <!-- sleek yet cosy lounge -->
+    <g>
+      <rect x="300" y="420" width="120" height="80" rx="12" fill="#7a1f2b"/>
+      <rect x="296" y="470" width="128" height="26" rx="10" fill="#8f2836"/>
+      <rect x="306" y="400" width="108" height="26" rx="8" fill="#8f2836"/>
+      <ellipse cx="360" cy="530" rx="34" ry="10" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
+      <rect x="356" y="530" width="8" height="26" fill="${woodDk}"/>
+      <rect x="348" y="518" width="24" height="6" rx="3" fill="#ffd166" opacity=".8"/>
+      <text x="360" y="392" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">SLEEK YET COSY</text>
+      <text x="360" y="404" text-anchor="middle" font-family="Arial" font-size="6" fill="#cfe3d6">made for relaxing, sipping & connecting</text>
+    </g>
+    <!-- games corner: pool, darts, foosball -->
+    <g>
+      <rect x="440" y="430" width="110" height="60" rx="6" fill="#1f6f54" stroke="${woodDk}" stroke-width="4"/>
+      <rect x="448" y="438" width="94" height="44" rx="3" fill="#2e8b68"/>
+      <circle cx="466" cy="452" r="4" fill="#fff"/><circle cx="486" cy="452" r="4" fill="#2b2d31"/><circle cx="506" cy="452" r="4" fill="#e5533d"/><circle cx="526" cy="452" r="4" fill="#4361ee"/><circle cx="476" cy="472" r="4" fill="#ffd166"/><circle cx="501" cy="472" r="4" fill="#1f6f54"/><circle cx="526" cy="472" r="4" fill="#fff"/>
+      <rect x="440" y="490" width="110" height="8" rx="3" fill="${woodDk}"/>
+      <g transform="translate(585 430)"><circle r="26" fill="#2b2d31" stroke="#f2ead6" stroke-width="3"/><path d="M0 -26 L0 26 M-26 0 L26 0 M-18 -18 L18 18 M18 -18 L-18 18" stroke="#f2ead6" stroke-width="1.4"/><circle r="6" fill="#e5533d"/><path d="M-2 -34 l2 -8 l2 8 Z" fill="#ffd166"/></g>
+      <text x="510" y="420" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE GAMES CORNER</text>
+      <text x="510" y="432" text-anchor="middle" font-family="Arial" font-size="6" fill="#cfe3d6">pool · darts · foosball · cornhole · crokinole · mini golf · video games</text>
+    </g>
+    <!-- kitchen pass -->
+    <g>
+      <rect x="600" y="380" width="120" height="120" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="610" y="392" width="100" height="40" rx="4" fill="#2b2d31"/>
+      <ellipse cx="640" cy="412" rx="16" ry="7" fill="#8a5a44"/><path d="M624 408 q16 -10 32 0" stroke="#ffd166" stroke-width="2.5" fill="none"/>
+      <ellipse cx="684" cy="412" rx="12" ry="6" fill="#c98d5a"/>
+      <text x="660" y="452" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">THE BIG ABE · $23.95</text>
+      <text x="660" y="464" text-anchor="middle" font-family="Arial" font-size="6" fill="#cfe3d6">double smash · bacon-onion jam · Abe sauce</text>
+      <text x="660" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">pretzels $14.95 · wings $19.95 · stout cake $12.95</text>
+    </g>
+    <!-- trivia + happy hour board -->
+    <g>
+      <rect x="648" y="150" width="104" height="160" rx="6" fill="#2b3a2e" stroke="${wood}" stroke-width="5"/>
+      <text x="700" y="174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">WHAT'S ON</text>
+      <path d="M658 182 h84" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
+      <text x="700" y="200" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">🎯 TRIVIA THURSDAYS</text>
+      <text x="700" y="214" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">8 pm · teams at the bar</text>
+      <text x="700" y="232" text-anchor="middle" font-family="Arial" font-size="7" fill="#4cc9f0">🍻 HAPPY HOUR</text>
+      <text x="700" y="246" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">weekdays 3–5 · after 9 pm</text>
+      <text x="700" y="260" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#9fd6b0">$2 off draft, cocktails, apps</text>
+      <text x="700" y="284" text-anchor="middle" font-size="11">🍺</text>
+    </g>
+    <!-- window onto King St S -->
+    <g>
+      <rect x="652" y="340" width="92" height="130" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
+      <rect x="660" y="348" width="76" height="114" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
+      <circle cx="686" cy="374" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
+      <path d="M660 432 q24 -12 76 -6 v36 h-76 Z" fill="#5f9e54"/>
+      <rect x="678" y="420" width="26" height="14" rx="3" fill="#8a5a44"/>
+      <path d="M698 348 v114 M660 402 h76" stroke="#f2ead6" stroke-width="3"/>
+      ${ifWeatherBits(662, 352, 72, 100)}
+      <text x="698" y="486" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#cfe3d6">King St S toward the square</text>
+    </g>`;
+  }
+
+  function abeErbHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St S"),
+      { x: 170, emoji: "🍺", label: "Order a flight at the taps", fn: () => {
+          if (!st.done.abeTaps) { st.done.abeTaps = true; GameAPI.save(); addCoins(1); }
+          toast("🍺 A flight of four, $13.95: Abe Light, 1857 Kölsch, Transatlantic NEIPA, Buggywhip IPA — or the Men in Night stout and Malt Maverick amber. House brews, casual and crafted. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 290, emoji: "🛋️", label: "Sink into the lounge", fn: () => {
+          if (!st.done.abeLounge) { st.done.abeLounge = true; GameAPI.save(); addCoins(1); }
+          toast("🛋️ Sleek yet cosy — the booth by the window is made for relaxing, sipping and connecting. Trivia teams form here on Thursdays. +1 🪙");
+        } },
+      { x: 410, emoji: "🎱", label: "Challenge someone to pool", fn: () => {
+          if (!st.done.abeGames) { st.done.abeGames = true; GameAPI.save(); addCoins(1); }
+          toast("🎱 The games corner: pool, darts, foosball, cornhole, crokinole, mini golf and video games. You rack 'em up — the break is always satisfying. +1 🪙");
+        } },
+      { x: 530, emoji: "🍔", label: "Order The Big Abe", fn: () => {
+          if (!st.done.abeFood) { st.done.abeFood = true; GameAPI.save(); addCoins(1); }
+          toast("🍔 The Big Abe — double smash, American cheese, bacon-onion jam and Abe sauce. Big, messy, and worth every bite. $23.95 with house-cut fries. +1 🪙");
+        } },
+      { x: 655, emoji: "🎯", label: "Read the what's-on board", fn: () => {
+          if (!st.done.abeBoard) { st.done.abeBoard = true; GameAPI.save(); addCoins(1); }
+          toast("🎯 Trivia every Thursday at 8 pm (come as a team or form one at the bar) — and happy hour weekdays 3–5 plus after 9 pm in Waterloo: $2 off drafts, cocktails and apps. +1 🪙");
+        } },
+      { x: 700, emoji: "🌆", label: "Watch King St S from the window", fn: () => {
+          toast("🌆 From the window: King St S heading toward the square, the fountain glinting, the ION humming past. Casual. Crafted. Intentional.");
+          beep(330, 0.08, "sine");
         } },
     ];
   }
@@ -2537,6 +2701,11 @@
       <!-- Seagram Lofts -->
       <rect x="1150" y="160" width="160" height="400" fill="#9c6b4f"/>
       <rect x="1146" y="152" width="168" height="10" rx="3" fill="#7d5238"/>
+      <!-- round 98: Abe Erb rooftop sign — 15 King St S, the pub named for Waterloo's founder -->
+      <rect x="1226" y="140" width="6" height="16" fill="#7d5238"/>
+      <rect x="1156" y="112" width="148" height="32" rx="7" fill="#1f4d3a" stroke="#ffd166" stroke-width="2.5"/>
+      <text x="1230" y="126" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">🍺 ABE ERB</text>
+      <text x="1230" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.2" fill="#e8f5ee">15 KING ST S · CASUAL · CRAFTED · INTENTIONAL</text>
       <rect x="1150" y="168" width="160" height="20" fill="#5d3a28"/>
       <text x="1230" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd9a0">SEAGRAM LOFTS</text>
       ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${1162 + c * 36}" y="${198 + r * 62}" width="26" height="42" rx="2" fill="#41586e" stroke="#e0d3bd" stroke-width="2"/><path d="M${1175 + c * 36} ${198 + r * 62} V${240 + r * 62}" stroke="#e0d3bd" stroke-width="1.4"/>`).join("")).join("")}
@@ -4671,7 +4840,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -5134,6 +5303,8 @@
     "🥁 The Jazz Room's free Jazz Jams run the first and third Saturday of each month, 2–4 pm: all ages and abilities welcome, Real Book Vol. 1 charts provided, grand piano and drum kit on stage — no charge to play or to listen.",
     "🌙 Midnight Run Café at 84 King St N is Uptown's cozy late-night café and live music venue — flat whites, smoked salmon & cream cheese bagels, a silent book club, a poetry open mic and chill events most weekend nights. Open 8:30 am daily until 7 (Mon & Sun) or 8 pm.",
     "🍨 Old Firehall Dessert Café at 35 King St N opened in December 2025 beside the 1913 post office — handcrafted gelato, scoops from $6.50, gourmet ice cream cookie sandwiches $10.99, and Kawartha's milkshakes $7.99. Open till 11 pm (1 am Fri & Sat).",
+    "🍺 Abe Erb at 15 King St S brews its own beer — Abe Light, 1857 Kölsch, Transatlantic NEIPA, Buggywhip IPA, Men in Night stout and Malt Maverick amber — and the name honours Abraham Erb (1772–1830), Waterloo's founding settler.",
+    "🎯 Abe Erb runs trivia every Thursday at 8 pm and happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps. Games room: pool, darts, foosball, cornhole, crokinole and more.",
   ];
 
   function ifMarkers(list) {
@@ -7590,6 +7761,7 @@
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
+    abeerb: { svg: abeErbSvg, hotspots: abeErbHotspots },
   };
 
   function openPub() {
