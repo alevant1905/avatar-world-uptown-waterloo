@@ -6611,6 +6611,6 @@
       window.removeEventListener("keyup", onKeyUp);
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, setInsideX: (x) => { if (inside) inside.px = x; } },
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; } },
   };
 })();

@@ -52,6 +52,8 @@
       <button id="btn-rain" class="action small-action">🌧️ Rainy Day</button>
       <button id="btn-sky" class="action small-action" title="Cycle the sky mood">🌇 Golden Hour</button>
       <button id="btn-photo" class="action small-action">📸 Photo</button>
+      <button id="btn-mp" class="action small-action" title="Play with family — same screen or across devices">👥 Play Together</button>
+      <span id="mp-pill" class="hud-pill" hidden></span>
     </div>
     <div id="quest-banner" hidden></div>
     <ul id="objectives" hidden></ul>
@@ -68,6 +70,28 @@
       </div>
       <div id="inside" hidden><svg id="inside-svg" viewBox="0 0 780 640" role="img" aria-label="Inside a Uptown building"></svg></div>
       <div id="prompt" hidden></div>
+      <div id="mp-panel" hidden>
+        <div class="mp-head">👥 Play Together <button id="mp-close" aria-label="Close">✕</button></div>
+        <div class="mp-row"><label for="mp-name">Your name</label><input id="mp-name" maxlength="14"></div>
+        <div id="mp-lobby">
+          <button id="mp-host" class="big-btn">🏠 Open a room</button>
+          <div class="mp-or">— or —</div>
+          <div class="mp-row"><input id="mp-code" placeholder="Room code" maxlength="4"><button id="mp-join" class="big-btn">Join</button></div>
+          <p class="mp-hint">Same computer? Just open this page in another tab or window — you'll see each other automatically, no code needed.</p>
+          <p class="mp-hint">Different devices? Open a room and share the 4-letter code.</p>
+        </div>
+        <div id="mp-room" hidden>
+          <p class="mp-roomline">Room code: <b id="mp-room-code"></b></p>
+          <p class="mp-hint">Share this code! Anyone with it can join from a phone, tablet or computer.</p>
+          <div class="mp-row"><button id="mp-chat-toggle" class="big-btn">💬 Chat</button><button id="mp-leave" class="big-btn">Leave</button></div>
+        </div>
+        <p id="mp-msg" class="mp-hint"></p>
+      </div>
+      <div id="mp-chatbox" hidden>
+        <div id="mp-msgs"></div>
+        <div class="mp-crow"><input id="mp-input" maxlength="80" placeholder="Say hi to Uptown…"><button id="mp-send" aria-label="Send">➤</button></div>
+        <div id="mp-emotes"><button data-e="👋" aria-label="Wave">👋</button><button data-e="❤️" aria-label="Love">❤️</button><button data-e="😂" aria-label="Laugh">😂</button><button data-e="🎉" aria-label="Celebrate">🎉</button><button data-e="🕺" aria-label="Dance">🕺</button></div>
+      </div>
       <button id="btn-photo-exit" hidden>✕ Exit Photo Mode</button>
       <div id="photo-caption" hidden></div>
       <div class="touch-controls">
@@ -90,5 +114,6 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
   <script src="js/world.js"></script>
+  <script src="js/multiplayer.js"></script>
 </body>
 </html>

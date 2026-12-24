@@ -385,7 +385,20 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 74 — Uptown Comes Alive 🧭🎧🏃 (latest)
+## 🎨 Round 75 — Multiplayer: Play Together 👥 (latest)
+
+**Uptown Waterloo is no longer a solo stroll — family can now play at the same time and see each other:**
+
+- 👥 **New “Play Together” button** in the world top bar opens the multiplayer panel: pick your name, then either **Open a room** or **Join** with a 4-letter code.
+- 🖥️ **Same computer:** open the page in another tab or window and you'll see each other automatically — no code, no setup (players discover each other over a BroadcastChannel).
+- 📱 **Different devices:** open a room and share the code (like `K1NG`). Peers connect over WebRTC (PeerJS), the host relays everyone — phones, tablets and computers all join the same stroll. A 👥 pill in the top bar shows how many players are in and the room code.
+- 🚶 **Live avatars:** everyone sees each other's real avatar (hair, skin, outfit, extras all sync), walking, facing and posing — with a name tag overhead and smooth position interpolation.
+- 💬 **Chat + emotes:** a chat box (toggle 💬) with a message log, quick-chat bubbles above avatars, and five emote buttons (👋 ❤️ 😂 🎉 🕺) that pop over your head and everyone else's.
+- 🏠 **Indoors too:** if a family member steps inside a building, you see them there when you step inside too — and they get a “headed home” toast when they leave.
+- 🛡️ Zero impact on single-player: everything degrades gracefully (no BroadcastChannel, offline PeerJS, etc.) and the world stays fully playable alone.
+- ✅ New test69 suite (16 checks: panel UI, remote sprites, name tags, position sync, emotes, chat, rebuild resilience, interior layer, leave cleanup) — full 70-suite regression green.
+
+## 🎨 Round 74 — Uptown Comes Alive 🧭🎧🏃
 
 **The streets got busier, the kiosk got brains, and a marquee started blinking:**
 
