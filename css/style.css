@@ -523,6 +523,16 @@ body.photo .stage-card { max-width: 560px; }
 #world-svg .smoke-p { animation: smokeRise 3.6s ease-in-out infinite; }
 #world-svg .smoke-p.s2 { animation-delay: 1.2s; }
 #world-svg .smoke-p.s3 { animation-delay: 2.4s; }
+
+/* ---- graphics round 110: Public Square ambience — ground jets + string lights ---- */
+@keyframes jetRise { 0%, 100% { opacity: .5; transform: scaleY(.7); } 50% { opacity: .95; transform: scaleY(1.1); } }
+#world-svg .pjet { animation: jetRise 1.7s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+#world-svg .pjet.p2 { animation-delay: .45s; }
+#world-svg .pjet.p3 { animation-delay: .9s; }
+#world-svg .pjet.p4 { animation-delay: 1.35s; }
+#world-svg .slbulb { animation: twinkle 2.2s ease-in-out infinite; }
+#world-svg .slbulb:nth-of-type(2n) { animation-delay: .6s; }
+#world-svg .slbulb:nth-of-type(3n) { animation-delay: 1.1s; }
 @keyframes birdDrift { from { transform: translateX(0); } to { transform: translateX(140px); } }
 #world-svg .birds { animation: birdDrift 14s ease-in-out infinite alternate; }
 

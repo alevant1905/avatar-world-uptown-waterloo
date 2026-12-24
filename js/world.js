@@ -4958,6 +4958,38 @@
         <path d="M-42 362 V398 M-21 352 V406 M0 346 V410 M21 352 V406 M42 362 V398" stroke="#8a6a48" stroke-width="2" opacity=".75"/>
       </g>
     </g>
+    <!-- round 110: Public Square ambience — the interactive ground jets on the plaza
+         pavement, event string lights over the east plaza, and flower planters. -->
+    <g> <!-- ground jets east of the fountain — the Square's interactive pavement feature -->
+      ${[1232, 1258, 1284, 1310].map((jx, i) => `
+      <g transform="translate(${jx} 552)">
+        <ellipse cx="0" cy="1" rx="8" ry="2.2" fill="#bcd9ea" opacity=".65"/>
+        <rect x="-2.5" y="-4" width="5" height="5" rx="1.5" fill="#7d8a99"/>
+        <path class="pjet ${["p1", "p2", "p3", "p4"][i]}" d="M0 -3 q-5.5 -17 0 -27 q5.5 10 0 27" fill="#8ec9ec" opacity=".8"/>
+        <circle cx="-4" cy="-14" r="1.1" fill="#dbeffc" opacity=".85"/>
+        <circle cx="4" cy="-19" r="1" fill="#dbeffc" opacity=".75"/>
+      </g>`).join("")}
+    </g>
+    <g> <!-- event string lights over the east plaza -->
+      <rect x="1588" y="300" width="5" height="260" fill="#4a4a58"/>
+      <rect x="1676" y="300" width="5" height="260" fill="#4a4a58"/>
+      <path d="M1590 306 Q1635 354 1678 306" stroke="#4a4a58" stroke-width="2" fill="none"/>
+      ${Array.from({ length: 7 }, (_, i) => {
+        const t = (i + 1) / 8;
+        const lx = (1 - t) * (1 - t) * 1590 + 2 * (1 - t) * t * 1635 + t * t * 1678;
+        const ly = (1 - t) * (1 - t) * 306 + 2 * (1 - t) * t * 354 + t * t * 306;
+        const cols = ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0"];
+        return `<circle class="slbulb" cx="${lx.toFixed(1)}" cy="${(ly + 6).toFixed(1)}" r="3.4" fill="${cols[i % 4]}"/>`;
+      }).join("")}
+    </g>
+    <g> <!-- flower planters under the lights -->
+      ${[1610, 1648].map((px) => `
+      <g transform="translate(${px} ${FEET})">
+        <rect x="-14" y="-16" width="28" height="16" rx="3" fill="#8a6a48" stroke="#6b4f33" stroke-width="1.5"/>
+        <circle cx="-7" cy="-20" r="5" fill="#5fae54"/><circle cx="0" cy="-23" r="6" fill="#6bbf5e"/><circle cx="7" cy="-20" r="5" fill="#5fae54"/>
+        <circle cx="-6" cy="-24" r="2.4" fill="#ef476f"/><circle cx="2" cy="-27" r="2.4" fill="#ffd166"/><circle cx="7" cy="-23" r="2.4" fill="#9a68e0"/>
+      </g>`).join("")}
+    </g>
     <!-- busker stage -->
     <g transform="translate(1455 ${FEET})">
       <rect x="-52" y="-26" width="104" height="26" rx="8" fill="#b98a5a"/>

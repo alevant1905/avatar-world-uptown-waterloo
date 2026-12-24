@@ -555,7 +555,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (the first commission · the theft & the tip line).
 - ✅ New Round 108 test suite (27 checks — spot & story, meaning/artist/family/city, candles, seven-point Parkade band, corridor regressions, facts) plus regressions on suites 91–107: all green.
 
-## 🛂 Round 109 — Uptown Passport: A Stamp at Every Spot 🛂🗺️ (latest)
+## 🛂 Round 109 — Uptown Passport: A Stamp at Every Spot 🛂🗺️
 
 **The whole uptown becomes a stamp rally — every one of the game's 44 spots is now a passport stamp, and the collection lives in the Trophy Cabinet:**
 
@@ -564,6 +564,16 @@ Progress auto-saves in your browser (localStorage).
 - 🔢 **Dynamic by design** — the stamp list is generated from the spot table itself, so every future spot automatically joins the passport; no hand-maintained checklist to fall out of date.
 - 🏆 **An eleventh trophy** — complete all 44 stamps and the **Uptown Passport** trophy fires with confetti and the ceremony: "UPTOWN PASSPORT — COMPLETE!… from the Carnegie Library to the missing plinth at the Parkade. Cafés, landmarks, parks and public art: you've been everywhere, and the whole uptown knows it."
 - ✅ New Round 109 test suite (28 checks — first stamp & no double-stamps, an eight-stop tour, the cabinet section, the 44/44 completion ceremony, corridor regressions, wiring) plus regressions on suites 91–108: all green.
+
+## ✨ Round 110 — Public Square Ambience Pass: Ground Jets, String Lights & Planters 💦🎇 (latest)
+
+**The finishing graphics pass on Uptown's heart — the Square's plaza comes alive with motion, and the R101–110 build campaign ends with every one of its 20 test suites green:**
+
+- 💦 **The interactive ground jets** — Waterloo Public Square's signature pavement feature now plays out on the plaza: four nozzled jets east of the fountain, each with a puddle, drifting droplets and a staggered `jetRise` animation so the water rises and falls in a natural wave.
+- 🎇 **Event string lights** — two poles over the east plaza carry a catenary of seven twinkling bulbs (gold/red/green/blue, staggered on the shared `twinkle` keyframes) — the lights the Square strings up for its 400+ events a year. Poles are placed to clear the Waterloo Bell's plaque text and the Triad plinth exactly.
+- 🌸 **Flower planters** — two wooden planters with geraniums and violas sit under the lights, softening the east plaza.
+- 🎯 **Placement discipline** — every new graphic was coordinate-audited against the fountain ellipse, the Chapter & Verse kiosk, the shade-structure posts, the Bell graphic and the Triad memorial before a single pixel was drawn; no prompt band, NPC patrol or FIND radius is touched.
+- ✅ New Round 110 test suite (17 checks — rendered DOM counts for jets/bulbs/planters, CSS animation machinery, source markers, seven-point corridor regression, passport survival) plus regressions on suites 91–109: all green. **The full battery — 20 suites, 691 checks — passes end to end.**
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
