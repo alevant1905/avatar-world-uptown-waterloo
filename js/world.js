@@ -25,6 +25,7 @@
     { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
     { id: "roost", x: 1745, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
     { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
+    { id: "carryon", x: 1210, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
@@ -1538,6 +1539,189 @@
       { x: 715, emoji: "⭐", label: "Take a staff pick", fn: () => {
           if (!st.done.wwStaff) { st.done.wwStaff = true; GameAPI.save(); addCoins(1); }
           toast("⭐ Staff picks from Chris, Alex (queer fiction), Sena (manga), Jess (poetry), Sarah (kids) and Tom (fiction & sci-fi) — and the staff review books on the store blog. +1 🪙");
+        } },
+    ];
+  }
+
+  /* ---------------- Carry-On Comics & Books — 32 King St N (round 104) ---------------- */
+  function openCarryOn() {
+    showModal(`<div class="result"><div class="big-emoji">🦸📚</div>
+      <h2>Carry-On Comics &amp; Books — 32 King St N</h2>
+      <p class="mini-sub">Uptown's comic haven <b>since 1980</b> — 46 years of graphic novels, comics and collectibles, just across from Poppy's. Owned and run by <b>Andy Brast</b> for 35 of those years, with shop dog <b>Bella</b> on duty.</p>
+      <p class="mini-sub">New releases on the spin rack, long boxes of back issues, a wall of graphic novels, POP! figurines (2 for $20 this week) — and they'll <b>order any comic for you</b>.</p>
+      <button class="big-btn" id="in-carryon">🚪 Step into the comic shop</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="carryon-story">📜 46 years of Carry-On</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="carryon-fcbd">📅 Free Comic Book Day &amp; hours</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button>
+      <p class="tiny">Mon 12–5 · Tue 12–5 · Wed &amp; Thu 11–6 · Fri &amp; Sat 11–5 · Sun 12–4 · (519) 886-4267 · 4.7★ from 236 Google reviews.</p></div>`);
+    $("#in-carryon").addEventListener("click", () => enterInterior("carryon"));
+    $("#carryon-story").addEventListener("click", openCarryOnStory);
+    $("#carryon-fcbd").addEventListener("click", openCarryOnFCBD);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openCarryOnStory() {
+    showModal(`<div class="result">
+      <h2>📜 46 Years of Carry-On</h2>
+      <p class="mini-sub">32 King St N · the nostalgia shop that never needed an upgrade</p>
+      <p>💥 <b>1980</b> — Carry-On Comics &amp; Books opens on King St N, across from Poppy's. Nearly half a century later, it's still the Tri-City area's one-stop shop for <b>vintage and new comics and collectibles</b> — and one of the best comic stores in Ontario, by its customers' argument.</p>
+      <p>✏️ <b>No computer? On purpose.</b> — "We don't even have a computer," owner <b>Andy Brast</b> says with a shrug — he's run the place for 35 of its 46 years. "I write everything down on paper." The paper ledger knows every regular by name, and the staff remember you when you walk in.</p>
+      <p>🐶 <b>Bella</b> — the shop dog is "the only thing here that isn't for sale." Thursdays are the favourite day: Bella lies in front of the fan and waits patiently for rubs, pats and cuddles.</p>
+      <p>📰 <b>The smell of nostalgia</b> — shelves brim with graphic novels, stacks of boxes are weighed down with back issues, and sun-faded posters line the windows (protecting precious titles from the same light damage). It's the shop where Saturday afternoons were spent pouring over Judge Dredd, The Flash and Ghost Rider — and still are.</p>
+      <p>🛎️ <b>The service</b> — they're happy to order any comic in for you, from single issues to full trades. 4.7★ from 236 Google reviews, and the reviews say it plainly: "they've been open for 40 years so they gotta be doing something right."</p>
+      <button class="big-btn" id="rok">Forty-six years — and counting.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openCarryOnFCBD() {
+    showModal(`<div class="result">
+      <h2>📅 Free Comic Book Day &amp; Hours</h2>
+      <p class="mini-sub">32 King St N · Uptown Waterloo</p>
+      <p>🦸 <b>Free Comic Book Day</b> — the first Saturday in May, every year: special-edition issues <b>given away</b>, and the line forms early, stretching out the door. Pick up your free issues, then let the staff talk you into a trade.</p>
+      <p>🎭 <b>Collectibles</b> — POP! figurines and vintage toys; this week's deal: <b>2 for $20</b> on the originals that run $15–$17.</p>
+      <p>🕰️ <b>Hours</b> — Mon 12–5 · Tue 12–5 · Wed &amp; Thu 11–6 · Fri &amp; Sat 11–5 · Sun 12–4.</p>
+      <p class="tiny">(519) 886-4267 · 32 King St N, Waterloo · across from Poppy's Bagel &amp; Bakery (35 King St N).</p>
+      <button class="big-btn" id="rok">See you in line — early.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function carryOnSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#1d2547" : "#2b3a67";
+    const wall2 = night ? "#242e58" : "#354779";
+    const wood = night ? "#3d2c1e" : "#6b4f33";
+    const woodDk = night ? "#2e2116" : "#4f3a26";
+    const lbl = night ? "#ffd98a" : "#ffe9c4";
+    const sub = night ? "#c8d2ee" : "#dfe6f7";
+    const comic = (x, y, c, w = 16, h = 22) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1"/><circle cx="${x + w / 2}" cy="${y + h / 3}" r="${w / 5}" fill="#fff" opacity=".85"/>`;
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wall2}" opacity=".5"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#221c14" : "#4a3b28"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${lbl}">🦸 CARRY-ON COMICS &amp; BOOKS</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">32 KING ST N · WATERLOO · SINCE 1980 · ACROSS FROM POPPY'S</text>
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
+    <!-- new-releases spin rack -->
+    <g>
+      <rect x="186" y="300" width="8" height="180" fill="${woodDk}"/>
+      ${[0, 1, 2, 3].map((i) => `<ellipse cx="190" cy="${320 + i * 42}" rx="34" ry="9" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>${comic(170 + (i % 2) * 14, 300 + i * 42, ["#d52b1e", "#4361ee", "#06d6a0", "#ffd166"][i], 14, 18)}`).join("")}
+      <rect x="158" y="270" width="64" height="20" rx="4" fill="#d52b1e"/>
+      <text x="190" y="284" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">NEW THIS WEEK</text>
+      <text x="190" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SPIN RACK</text>
+      <text x="190" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">every new release, Tuesday onwards</text>
+    </g>
+    <!-- long boxes of back issues -->
+    <g>
+      ${[250, 292, 334].map((bx, i) => `<rect x="${bx}" y="440" width="36" height="60" rx="3" fill="#b98a5a" stroke="#8a5a44" stroke-width="2.5"/><path d="M${bx} 452 h36" stroke="#8a5a44" stroke-width="2"/>${comic(bx + 6, 428, ["#7a1f2b", "#31456e", "#1f4d3a"][i], 10, 16)}${comic(bx + 20, 430, ["#5d3a6e", "#b8860b", "#41586e"][i], 10, 14)}`).join("")}
+      <text x="310" y="412" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">📦 LONG BOXES</text>
+      <text x="310" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BACK ISSUES · THE LONG BOXES</text>
+      <text x="310" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">flip, flip, flip — the sound of a Saturday afternoon</text>
+    </g>
+    <!-- graphic novel wall -->
+    <g>
+      <rect x="360" y="300" width="96" height="200" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      ${[0, 1, 2].map((r) => Array.from({ length: 5 }, (_, c) => comic(368 + c * 17, 316 + r * 60, ["#d52b1e", "#4361ee", "#06d6a0", "#9a68e0", "#ffd166"][(r + c) % 5], 13, 40)).join("")).join("")}
+      ${[0, 1].map((r) => `<rect x="364" y="${358 + r * 60}" width="88" height="5" fill="${woodDk}"/>`).join("")}
+      <text x="408" y="288" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">GRAPHIC NOVELS</text>
+      <text x="408" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE GRAPHIC-NOVEL WALL</text>
+      <text x="408" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">sun-faded posters guard the windows' light</text>
+    </g>
+    <!-- collectibles & POP! shelf -->
+    <g>
+      <rect x="462" y="360" width="72" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      <rect x="462" y="416" width="72" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      ${["#ef476f", "#4cc9f0", "#ffd166", "#06d6a0"].map((c, i) => `<g><rect x="${468 + i * 16}" y="336" width="12" height="24" rx="4" fill="${c}" stroke="rgba(0,0,0,.25)"/><circle cx="${474 + i * 16}" cy="330" r="6" fill="${c}" stroke="rgba(0,0,0,.25)"/></g>`).join("")}
+      ${["#9a68e0", "#f0705a", "#4361ee", "#e8a13c"].map((c, i) => `<rect x="${468 + i * 16}" y="392" width="12" height="24" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join("")}
+      <rect x="470" y="432" width="48" height="16" rx="3" fill="#ffd166"/>
+      <text x="494" y="443" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5d4433">2 FOR $20</text>
+      <text x="498" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">🎭 POP! &amp; COLLECTIBLES</text>
+      <text x="498" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">COLLECTIBLES · POP! FIGURINES</text>
+      <text x="498" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">originals $15–$17 — this week 2 for $20</text>
+    </g>
+    <!-- Bella's corner: the shop dog, not for sale -->
+    <g>
+      <ellipse cx="576" cy="520" rx="34" ry="12" fill="#c0392b" opacity=".8"/>
+      <ellipse cx="576" cy="506" rx="26" ry="12" fill="#8a5a44"/>
+      <circle cx="556" cy="492" r="11" fill="#a5713b"/>
+      <path d="M548 484 q-4 -8 2 -10 M562 482 q4 -8 -2 -10" stroke="#6b4230" stroke-width="3.5" fill="none"/>
+      <circle cx="552" cy="490" r="1.8" fill="#2b2d42"/><circle cx="560" cy="490" r="1.8" fill="#2b2d42"/>
+      <ellipse cx="556" cy="496" rx="3.5" ry="2.5" fill="#2b2d42"/>
+      <path d="M600 502 q10 -4 8 -14" stroke="#6b4230" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g><circle cx="612" cy="452" r="14" fill="none" stroke="#9aa2b5" stroke-width="2.5"/><path d="M612 440 v-8 M612 464 v8 M600 452 h-8 M624 452 h8 M604 444 l-6 -6 M620 460 l6 6 M620 444 l6 -6 M604 460 l-6 6" stroke="#9aa2b5" stroke-width="2"/><rect x="609" y="466" width="6" height="30" fill="#9aa2b5"/></g>
+      <text x="578" y="424" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">🐶 BELLA — NOT FOR SALE</text>
+      <text x="578" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BELLA'S CORNER · BY THE FAN</text>
+      <text x="578" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Thursdays: rubs, pats and cuddles, patiently awaited</text>
+    </g>
+    <!-- Free Comic Book Day poster on the wall -->
+    <g>
+      <rect x="636" y="150" width="64" height="110" rx="4" fill="#fffdf5" stroke="#d52b1e" stroke-width="3"/>
+      <text x="668" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#d52b1e">FREE COMIC</text>
+      <text x="668" y="182" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#d52b1e">BOOK DAY</text>
+      <text x="668" y="198" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#2b3a67">FIRST SATURDAY</text>
+      <text x="668" y="208" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#2b3a67">IN MAY</text>
+      <text x="668" y="224" text-anchor="middle" font-family="Arial" font-size="5.8" fill="#4a3c28">special issues —</text>
+      <text x="668" y="233" text-anchor="middle" font-family="Arial" font-size="5.8" fill="#4a3c28">given away!</text>
+      <text x="668" y="248" text-anchor="middle" font-size="11">🦸</text>
+      <text x="668" y="284" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">the line forms early, out the door</text>
+    </g>
+    <!-- Andy's counter: no computer, just paper -->
+    <g>
+      <rect x="700" y="430" width="72" height="70" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="706" y="414" width="34" height="16" rx="2" fill="#f2ead6" stroke="#d9c4a4" stroke-width="1.4"/><path d="M723 414 v16" stroke="#d9c4a4" stroke-width="1.2"/>
+      <path d="M748 424 l14 -10" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+      <rect x="708" y="382" width="56" height="18" rx="3" fill="#2b3a67" stroke="#ffd166" stroke-width="1.5"/>
+      <text x="736" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ORDER ANY COMIC</text>
+      <text x="736" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">ANDY'S PAPER LEDGER</text>
+      <text x="736" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">"we don't even have a computer"</text>
+    </g>`;
+  }
+
+  function carryOnHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 190, emoji: "🆕", label: "Check the new-releases rack", fn: () => {
+          if (!st.done.coNew) { st.done.coNew = true; GameAPI.save(); addCoins(1); }
+          toast("🦸 New this week: the spin rack holds every new release — Judge Dredd trades, The Flash, Ghost Rider and whatever else came in Tuesday. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 310, emoji: "📦", label: "Flip through the long boxes", fn: () => {
+          if (!st.done.coBoxes) { st.done.coBoxes = true; GameAPI.save(); addCoins(1); }
+          toast("📦 The long boxes: stacks weighed down with back issues. Flip, flip, flip — that's the sound of a Saturday afternoon in Uptown. +1 🪙");
+        } },
+      { x: 408, emoji: "📚", label: "Scan the graphic-novel wall", fn: () => {
+          if (!st.done.coGN) { st.done.coGN = true; GameAPI.save(); addCoins(1); }
+          toast("📚 The graphic-novel wall runs the length of the shop — and sun-faded posters line the windows, protecting precious titles from the same light damage. +1 🪙");
+        } },
+      { x: 498, emoji: "🎭", label: "Eye the POP! figurines", fn: () => {
+          if (!st.done.coPOP) { st.done.coPOP = true; GameAPI.save(); addCoins(1); }
+          toast("🎭 Collectibles & POP! figurines — this week: 2 for $20 on the originals that run $15–$17. The case is glass; the prices are not. +1 🪙");
+        } },
+      { x: 578, emoji: "🐶", label: "Pet Bella, the shop dog", fn: () => {
+          if (!st.done.coBella) { st.done.coBella = true; GameAPI.save(); addCoins(1); }
+          toast("🐶 Bella is 'the only thing here that isn't for sale.' Thursdays she lies in front of the fan and waits patiently for rubs, pats and cuddles. You give her all three. +1 🪙");
+          heartBurst(inside.px, IFEET - 120);
+        } },
+      { x: 668, emoji: "📅", label: "Read the Free Comic Book Day poster", fn: () => {
+          if (!st.done.coFCBD) { st.done.coFCBD = true; GameAPI.save(); addCoins(1); }
+          toast("📅 Free Comic Book Day — the first Saturday in May: special-edition issues given away, and the line forms early, stretching out the door. +1 🪙");
+        } },
+      { x: 736, emoji: "✏️", label: "Ask Andy to order a comic", fn: () => {
+          if (!st.done.coLedger) { st.done.coLedger = true; GameAPI.save(); addCoins(1); }
+          toast("✏️ 'We don't even have a computer,' Andy says with a shrug. 'I write everything down on paper.' The ledger knows every regular by name — and they'll order any comic for you. +1 🪙");
         } },
     ];
   }
@@ -5393,7 +5577,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -5826,6 +6010,8 @@
     "📚 Words Worth Books opened in 1984 and moved one door down within its first year — 96 King St S has been home for 42 years, through e-readers, Amazon, the pandemic and the ION construction.",
     "📚 In 2011 the Words Worth staff bought the store: David Worsley & Mandy Brouse — who'd joined in 1999 and 2005 — took over from founders Tricia Siemens & Chuck Erion. Uptown's bookshop is women-owned.",
     "🦸 Carry-On Comics & Books has been on King St N since 1980 — nearly half a century of graphic novels, across from Poppy's.",
+    "🦸 Carry-On's shop dog Bella is 'the only thing here that isn't for sale' — on Thursdays she lies in front of the fan and waits patiently for rubs, pats and cuddles.",
+    "🦸 Every first Saturday in May is Free Comic Book Day at Carry-On on King St N — special-edition issues given away, and the line forms early, stretching out the door.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",
@@ -8357,6 +8543,7 @@
     mortys: { svg: mortysSvg, hotspots: mortysHotspots },
     carnegie: { svg: carnegieSvg, hotspots: carnegieHotspots },
     wordsworth: { svg: wordsWorthSvg, hotspots: wordsWorthHotspots },
+    carryon: { svg: carryOnSvg, hotspots: carryOnHotspots },
   };
 
   function openPub() {

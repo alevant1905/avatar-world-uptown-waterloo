@@ -480,7 +480,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (the founder & the 4+4 board).
 - ✅ New Round 102 test suite (26 checks — address, story, 4+4 rotation, seasonal fours, DTK shop, interior plaque, facts, trail regressions) plus regressions on suites 91–101: all green — including test91's original Four All pins (21 pints, hours, pricing, Fill Your Box).
 
-## ☕ Round 103 — Café 1842 Gets Its Real Menu Inside the Huether 🏛️🥤 (latest)
+## ☕ Round 103 — Café 1842 Gets Its Real Menu Inside the Huether 🏛️🥤
 
 **The Huether's in-house café was already named in the game — now it has the real menu, the real prices, the real hours and the story behind its name, verified against huetherhotel.com and its RezPlus takeout menu:**
 
@@ -490,6 +490,18 @@ Progress auto-saves in your browser (localStorage).
 - 🪧 **Two ways in** — a new ☕ button on the Huether modal, and a **CAFÉ 1842 standing board** in the lobby interior (between the red phone box and the key rack) that opens the same menu — the phone box, key rack, bell, elevator, cavern and pub hotspots all verified intact.
 - 📌 Two new Uptown facts join the community board (the naming story · Sonia's café fight + Eggs Benedict).
 - ✅ New Round 103 test suite (24 checks — café button, full menu & prices, name story, hours, lobby board, interior hotspot regressions, King St N corridor regressions) plus regressions on suites 91–102: all green.
+
+## 🦸 Round 104 — Carry-On Comics & Books, 32 King St N 📚💥 (latest)
+
+**Uptown's real comic shop joins the King St N tenant row — 46 years on the street, with the real owner, the real shop dog, the real Free Comic Book Day story and a walk-in interior:**
+
+- 📍 **On the street** — Carry-On takes its spot (🦸 x≈1210) directly under its existing decorative storefront band "CARRY-ON COMICS · 32 KING ST N" on the King St N back row, across from Poppy's Bagel (35) exactly as in real life; the kiosk guide has listed "Carry-On Comics & Books 32 (since 1980)" all along. Honest band note: the news rack ("Read the Uptown Times") owns ≈1150–1179 and the Saturday paperboy patrols 1160–1240, so Carry-On's prompt window is ≈1180–1215 — tight, but the shop sits dead-centre under its own sign.
+- 💥 **The real story** — opened **1980**, 46 years of vintage and new comics and collectibles; owner **Andy Brast** ran it for 35 of those years; "We don't even have a computer… I write everything down on paper" — the paper ledger knows every regular by name; customers call it **one of the best comic stores in Ontario** ("open 40 years, gotta be doing something right").
+- 🐶 **Bella the shop dog** — "the only thing here that isn't for sale"; Thursdays she lies in front of the fan for rubs, pats and cuddles. Pet her inside for +1 🪙.
+- 📅 **Free Comic Book Day** — every **first Saturday in May**: special-edition issues given away, and the line forms early, stretching out the door. Plus the real window-shop deal — **POP! figurines 2 for $20** (originals $15–$17) — and the real hours: Mon 12–5 · Tue 12–5 · Wed & Thu 11–6 · Fri & Sat 11–5 · Sun 12–4 · (519) 886-4267 · 4.7★ from 236 Google reviews.
+- 🏪 **The enterable interior** — seven stations, seven coins: the **spin rack** of new releases (Judge Dredd et al), the **long boxes** of back issues, the **graphic-novel wall**, the **POP! shelf**, **Bella's corner by the fan**, the **FCBD poster**, and **Andy's paper ledger counter** — under a header reading "32 KING ST N · WATERLOO · SINCE 1980 · ACROSS FROM POPPY'S", with the door stepping back onto King St N.
+- 📌 Two new Uptown facts join the community board (Bella · Free Comic Book Day) beside the existing since-1980 fact.
+- ✅ New Round 104 test suite (39 checks — spot & intro modal, 46-year story, FCBD & hours, tenant band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–103: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
