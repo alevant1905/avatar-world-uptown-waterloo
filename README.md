@@ -597,7 +597,7 @@ Progress auto-saves in your browser (localStorage).
 - 🐈 **Bitsy ranges wider** — an orange blur chases the **ION** at the platform edge (x≈2880), and the trail's unofficial supervisor sunbathes on a **Laurel Trail rock** (x≈5050).
 - ✅ New Round 112 test suite (15 checks — marquee DOM/CSS, night toggle, three moments polled through night-toast queues, two Bitsy sightings, corridor + passport regressions) plus regressions on suites 91–111: all green.
 
-## 🗺️ Round 113 — King St N Geography Realignment: The Corridor Now Matches the Real Street 📍 (latest)
+## 🗺️ Round 113 — King St N Geography Realignment: The Corridor Now Matches the Real Street 📍
 
 **Every King St N storefront, sign and moment was audited against real map data (OSM geocoding) and reordered into TRUE street order — the corridor west end is now King St N's north end, running south:**
 
@@ -607,6 +607,16 @@ Progress auto-saves in your browser (localStorage).
 - 🎭 **Moments & quests moved with their buildings** — the mom-at-the-café moments, the croissant NPC (now "at 10 Regina St N"), the Uptown Times news rack (1600), the plaque watch and the dog-walk anchor all relocated to their new home streets; holiday garlands and wreaths were repositioned onto the new tenant bands.
 - 🧭 **In-game stylization** — the game corridor compresses a few blocks of King St N for playability; relative order, addresses and neighbors are the real ones.
 - ✅ All 22 regression suites (91–112) re-pointed to the new coordinates and re-run: all green.
+
+## 🍦 Round 114 — Four All Comes Home: The Scoop Shop Moves to Its Real Address 📍 (latest)
+
+**A geocoding audit caught a real mistake: the map data behind the old Four All placement was the Kitchener factory (97 King St W), not the Uptown scoop shop. The real shop is verified — and it now stands at its true home:**
+
+- 📍 **The real address, verified** — Four All Ice Cream Uptown is at **75 King St S, Unit 56 — The Shops at Waterloo Town Square**, entrance on **Willis Way** (fourall.ca, Google/Apple Maps, Uptown Waterloo BIA all agree; coordinates 43.4633, -80.5231 — the same latitude as City Hall, directly across the square).
+- 🛒 **The cart at Town Square** — the spot moves from the far east trail end (4650) to **x=2092**, in its true north→south slot between Abe Erb (15 King St S) and City Hall (100 Regina St S), right by the Public Square banner that already reads "75 King St S · Corner of King & Willis Way". A new **Four All ice-cream cart** prop (🍦 teal-and-pink, "75 KING ST S · TOWN SQ") marks the spot on the sidewalk.
+- 🌲 **The trail end breathes** — with the shop gone, the Laurel Trail east end opens up: the Trailhead spot now owns its band cleanly from the Log Schoolhouse to open trailhead ground.
+- 🍧 **Everything inside is unchanged** — the 21 real flavours, the 4+4 Mad Cat rotation, the summer seasonal four, real hours, the Ajoa Mintah story and the Willis Way entrance detail all stay exactly as verified in round 102.
+- ✅ All 22 regression suites re-pointed and re-run: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

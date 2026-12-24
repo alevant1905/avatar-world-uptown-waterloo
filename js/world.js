@@ -49,7 +49,7 @@
     { id: "ionride",  x: 2700, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
     { id: "splash",   x: 3465, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
     { id: "fish",     x: 3560, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
-    { id: "icecream", x: 4650, icon: "🍦", label: "Four All Ice Cream — Uptown Scoop Shop", game: "icecream" },
+    { id: "icecream", x: 2092, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
     { id: "mural",    x: 4950, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
     { id: "busker",   x: 2355, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
     { id: "ion",      x: 2555, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
@@ -4976,6 +4976,16 @@
       <circle cx="0" cy="-20" r="30" fill="#ffe9a0" opacity=".16"/>
       <circle cx="0" cy="-70" r="16" fill="#ffe9a0" opacity=".2"/>
     </g>
+    <!-- round 114: Four All Ice Cream cart — its real home, 75 King St S · Shops at Waterloo Town Square (entrance on Willis Way) -->
+    <g transform="translate(1192 ${FEET})">
+      <rect x="-22" y="-44" width="44" height="34" rx="6" fill="#fff0f3" stroke="#e05780" stroke-width="3"/>
+      <rect x="-26" y="-53" width="52" height="11" rx="4" fill="#2a9d8f"/>
+      <text x="0" y="-45" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#fff">🍦 FOUR ALL</text>
+      <text x="0" y="-32" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#e05780">75 KING ST S · TOWN SQ</text>
+      <text x="0" y="-19" text-anchor="middle" font-size="9">🍨🍧</text>
+      <rect x="-24" y="-12" width="48" height="4" rx="2" fill="#c89b6c"/>
+      <circle cx="-14" cy="-4" r="4.5" fill="#c89b6c"/><circle cx="14" cy="-4" r="4.5" fill="#c89b6c"/>
+    </g>
     <!-- bunting + banner -->
     <path d="M980 180 Q1400 240 1830 170" stroke="#c9b896" stroke-width="4" fill="none"/>
     ${Array.from({ length: 14 }, (_, i) => {
@@ -5294,18 +5304,7 @@
       <rect x="-16" y="-52" width="32" height="52" rx="4" fill="#7a5c48"/>
     </g>
     ${tree(3660, FEET - 60, 1)}${tree(3880, FEET - 60, 1.15)}${tree(4180, FEET - 60, .9)}${tree(4360, FEET - 60, 1.1)}
-    <!-- Four All Ice Cream — Uptown Scoop Shop -->
-    <g transform="translate(3750 ${FEET})">
-      <rect x="-46" y="-98" width="92" height="98" rx="8" fill="#fff0f3" stroke="#e05780" stroke-width="4"/>
-      ${Array.from({ length: 5 }, (_, i) => `<path d="M${-52 + i * 21} -98 l21 0 l-5 16 l-11 0 Z" fill="${i % 2 ? "#ffffff" : "#2a9d8f"}"/>`).join("")}
-      <rect x="-58" y="-132" width="116" height="28" rx="7" fill="#fff" stroke="#2a9d8f" stroke-width="3"/>
-      <text x="0" y="-118" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#e05780">🍦 FOUR ALL</text>
-      <text x="0" y="-108" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#2a9d8f">ICE CREAM · UPTOWN SCOOP SHOP</text>
-      <rect x="-30" y="-74" width="60" height="36" rx="5" fill="#cfe8f7" stroke="#fff" stroke-width="3"/>
-      <text x="-14" y="-50" text-anchor="middle" font-size="14">🍨</text><text x="12" y="-50" text-anchor="middle" font-size="14">🍧</text>
-      <rect x="-34" y="-30" width="68" height="8" rx="4" fill="#c89b6c"/>
-      <g><circle cx="-38" cy="-16" r="6" fill="#ffd166"/><circle cx="38" cy="-16" r="6" fill="#f4978e"/><text x="-38" y="-12" text-anchor="middle" font-size="7">🍦</text><text x="38" y="-12" text-anchor="middle" font-size="7">🍦</text></g>
-    </g>
+    <!-- round 114: the Four All scoop shop moved home to 75 King St S (Town Square) -->
     <!-- mural wall -->
     <g transform="translate(4050 ${FEET})">
       <rect x="-84" y="-196" width="168" height="196" rx="6" fill="#e8dcc8" stroke="#c9b896" stroke-width="5"/>
