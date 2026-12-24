@@ -491,17 +491,30 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (the naming story · Sonia's café fight + Eggs Benedict).
 - ✅ New Round 103 test suite (24 checks — café button, full menu & prices, name story, hours, lobby board, interior hotspot regressions, King St N corridor regressions) plus regressions on suites 91–102: all green.
 
-## 🦸 Round 104 — Carry-On Comics & Books, 32 King St N 📚💥 (latest)
+## 🦸 Round 104 — Carry-On Comics & Books, 32 King St N 📚💥
 
 **Uptown's real comic shop joins the King St N tenant row — 46 years on the street, with the real owner, the real shop dog, the real Free Comic Book Day story and a walk-in interior:**
 
-- 📍 **On the street** — Carry-On takes its spot (🦸 x≈1210) directly under its existing decorative storefront band "CARRY-ON COMICS · 32 KING ST N" on the King St N back row, across from Poppy's Bagel (35) exactly as in real life; the kiosk guide has listed "Carry-On Comics & Books 32 (since 1980)" all along. Honest band note: the news rack ("Read the Uptown Times") owns ≈1150–1179 and the Saturday paperboy patrols 1160–1240, so Carry-On's prompt window is ≈1180–1215 — tight, but the shop sits dead-centre under its own sign.
+- 📍 **On the street** — Carry-On takes its spot (🦸 x≈1210) directly under its existing decorative storefront band "CARRY-ON COMICS · 32 KING ST N" on the King St N back row — in the real world it sits across from Poppy's Bagel (35), and in-game Poppy's got its own stylized slot further along the corridor (Round 105); the kiosk guide has listed "Carry-On Comics & Books 32 (since 1980)" all along. Honest band note: the news rack ("Read the Uptown Times") owns ≈1150–1179 and the Saturday paperboy patrols 1160–1240, so Carry-On's prompt window is ≈1180–1215 — tight, but the shop sits dead-centre under its own sign.
 - 💥 **The real story** — opened **1980**, 46 years of vintage and new comics and collectibles; owner **Andy Brast** ran it for 35 of those years; "We don't even have a computer… I write everything down on paper" — the paper ledger knows every regular by name; customers call it **one of the best comic stores in Ontario** ("open 40 years, gotta be doing something right").
 - 🐶 **Bella the shop dog** — "the only thing here that isn't for sale"; Thursdays she lies in front of the fan for rubs, pats and cuddles. Pet her inside for +1 🪙.
 - 📅 **Free Comic Book Day** — every **first Saturday in May**: special-edition issues given away, and the line forms early, stretching out the door. Plus the real window-shop deal — **POP! figurines 2 for $20** (originals $15–$17) — and the real hours: Mon 12–5 · Tue 12–5 · Wed & Thu 11–6 · Fri & Sat 11–5 · Sun 12–4 · (519) 886-4267 · 4.7★ from 236 Google reviews.
 - 🏪 **The enterable interior** — seven stations, seven coins: the **spin rack** of new releases (Judge Dredd et al), the **long boxes** of back issues, the **graphic-novel wall**, the **POP! shelf**, **Bella's corner by the fan**, the **FCBD poster**, and **Andy's paper ledger counter** — under a header reading "32 KING ST N · WATERLOO · SINCE 1980 · ACROSS FROM POPPY'S", with the door stepping back onto King St N.
 - 📌 Two new Uptown facts join the community board (Bella · Free Comic Book Day) beside the existing since-1980 fact.
 - ✅ New Round 104 test suite (39 checks — spot & intro modal, 46-year story, FCBD & hours, tenant band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–103: all green.
+
+## 🥯 Round 105 — Poppy's Bagel & Bakery, 35 King St N 🥯👵 (latest)
+
+**Uptown's real bagel institution joins King St N — hand-rolled Montreal-style bagels, the real feature-bagel board, the real signature bagels, and an oven that stays lit until 3 AM on weekend nights:**
+
+- 📍 **On the street** — Poppy's takes the corridor's one clean window: x≈1597 between Seven Shores (1540) and Daldongnae (1650), a prompt band of ≈1569–1623, marked by a new blade sign — **POPPY'S BAGEL & BAKERY · 35 KING ST N · OVEN-TO-TABLE · LATE FRI & SAT**. Honest note: the real 35 King St N sits across from Carry-On (32); the fully built-out corridor gave the bakery a stylized slot further along (the same labelled pattern as the Round 92 library), with its real address on the sign — and the kiosk guide has listed "Poppy's Bagel 35" all along.
+- 🥯 **The real deal** — family-run, **hand-rolled Montreal-style bagels**: kettle-boiled, deck-baked, **oven-to-table** · 35 King St N, N2J 2W9 · (519) 886-9686 · Sun 8:30–3 · Mon–Thu 7:30–5 · Fri–Sat 7:30–5.
+- 🗓️ **The feature-bagel board** — chalked fresh every day: **Mon** dill/cheddar/asiago · **Tue** pretzel · **Wed** caramelized onion & rosemary · **Thu** apple pie · **Fri** jalapeño cheddar · **Sat & Sun** baker's choice.
+- 🥪 **The signature menu** — **The Lox** (cold-smoked salmon, red onion, capers, pickles, dill — ask for the jalapeño schmear), **Wake and Bake** (fried egg, caramelized onions, tomato, spinach, cheddar, bacon schmear), **The Mama** (any bagel, any schmear, the way the family eats it), the blueberry bagel with **cinnamon brown sugar cream cheese**, and **"The Kyrie"** — the bagel TOQUE couldn't stop raving about.
+- 🌙 **Late nights** — **Friday & Saturday, 11:30 PM – 3 AM**: while King Street is still humming, the oven stays lit. Plus the **second counter at Conestoga Mall, 550 King St N** — the bagels go north, too.
+- 🏪 **The enterable interior** — seven stations, seven coins: the **deck oven** (oven-to-table), the **schmear wall**, the **feature-of-the-day board & display case**, **The Lox & Wake and Bake** counter, the **late window** under a moon, the **Conestoga second-counter poster**, and the **family corner** with "The Kyrie" chalked up.
+- 📌 Two new Uptown facts join the community board (oven-to-table & the 3 AM weekend window · the daily feature rotation + The Mama).
+- ✅ New Round 105 test suite (41 checks — spot & intro modal, bagel board, late nights, six-point tenant band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–104: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

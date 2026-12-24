@@ -26,6 +26,7 @@
     { id: "roost", x: 1745, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
     { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1210, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
+    { id: "poppy", x: 1597, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
@@ -1722,6 +1723,206 @@
       { x: 736, emoji: "✏️", label: "Ask Andy to order a comic", fn: () => {
           if (!st.done.coLedger) { st.done.coLedger = true; GameAPI.save(); addCoins(1); }
           toast("✏️ 'We don't even have a computer,' Andy says with a shrug. 'I write everything down on paper.' The ledger knows every regular by name — and they'll order any comic for you. +1 🪙");
+        } },
+    ];
+  }
+
+  /* ---------------- Poppy's Bagel & Bakery — 35 King St N (round 105) ---------------- */
+  function openPoppy() {
+    showModal(`<div class="result"><div class="big-emoji">🥯👵</div>
+      <h2>Poppy's Bagel &amp; Bakery — 35 King St N</h2>
+      <p class="mini-sub">Family-run and <b>hand-rolling Montreal-style bagels</b> — kettle-boiled, deck-baked, <b>oven-to-table</b>. The queue moves fast and the coffee is bottomless.</p>
+      <p class="mini-sub">Chalk today's <b>feature bagel</b> on the board, pick your schmears, and take the Lox or the Wake and Bake to go — or eat it warm on the bench outside.</p>
+      <button class="big-btn" id="in-poppy">🚪 Step into the bakery</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="poppy-menu">🥯 The bagel board</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="poppy-late">🌙 Late nights &amp; the second counter</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button>
+      <p class="tiny">Sun 8:30–3 · Mon–Thu 7:30–5 · Fri–Sat 7:30–5, plus late Fri &amp; Sat 11:30 PM–3 AM · (519) 886-9686.</p></div>`);
+    $("#in-poppy").addEventListener("click", () => enterInterior("poppy"));
+    $("#poppy-menu").addEventListener("click", openPoppyMenu);
+    $("#poppy-late").addEventListener("click", openPoppyLate);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openPoppyMenu() {
+    showModal(`<div class="result">
+      <h2>🥯 The Bagel Board</h2>
+      <p class="mini-sub">35 King St N · hand-rolled, Montreal-style, oven-to-table</p>
+      <p>🗓️ <b>Feature bagel, every day</b> — Mon: dill/cheddar/asiago · Tue: pretzel · Wed: caramelized onion &amp; rosemary · Thu: apple pie · Fri: jalapeño cheddar · Sat &amp; Sun: baker's choice.</p>
+      <p>🐟 <b>The Lox</b> — cold-smoked salmon, red onion, capers, pickles and dill on a fresh bagel; ask for the <b>jalapeño schmear</b> and it gets interesting.</p>
+      <p>🍳 <b>Wake and Bake</b> — fried egg, caramelized onions, tomato, spinach and cheddar on a bagel with <b>bacon schmear</b>. Breakfast that fixes anything.</p>
+      <p>🫓 <b>The Mama</b> — any bagel, any schmear, the way the family eats it. And the classic pairing: a <b>blueberry bagel</b> with <b>cinnamon brown sugar cream cheese</b>.</p>
+      <p>⭐ <b>"The Kyrie"</b> — the bagel TOQUE couldn't stop raving about. Ask at the counter; the family-run crew loves a challenge.</p>
+      <button class="big-btn" id="rok">Come hungry.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openPoppyLate() {
+    showModal(`<div class="result">
+      <h2>🌙 Late Nights &amp; the Second Counter</h2>
+      <p class="mini-sub">35 King St N · Uptown Waterloo</p>
+      <p>🦉 <b>Friday &amp; Saturday, 11:30 PM – 3 AM</b> — while King Street is still humming, Poppy's oven stays lit. Bagels for the night owls: the walk home starts with something warm in your hands.</p>
+      <p>🛍️ <b>Second counter: Conestoga Mall, 550 King St N</b> — the bagels go north, too. Same hand-rolling, same schmears, mall hours.</p>
+      <p>🕰️ <b>Hours</b> — Sun 8:30–3 · Mon–Thu 7:30–5 · Fri–Sat 7:30–5, plus the late window Fri &amp; Sat 11:30 PM–3 AM.</p>
+      <p class="tiny">(519) 886-9686 · 35 King St N, Waterloo · N2J 2W9 · family-run, Montreal-style, oven-to-table.</p>
+      <button class="big-btn" id="rok">See you at 3 AM.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function poppySvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#4a3626" : "#f2e4c9";
+    const wall2 = night ? "#5a4430" : "#e8d6b6";
+    const wood = night ? "#3d2c1e" : "#8a5a44";
+    const woodDk = night ? "#2e2116" : "#5d3a2a";
+    const lbl = night ? "#ffd98a" : "#5a4636";
+    const sub = night ? "#e8d6b6" : "#7a6248";
+    const bagel = (x, y, r = 7, c = "#d9a05b", hole = wall2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${(r * 0.32).toFixed(1)}" fill="${hole}"/>`;
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wall2}" opacity=".5"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#221c14" : "#4a3b28"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${lbl}">🥯 POPPY'S BAGEL &amp; BAKERY</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">35 KING ST N · WATERLOO · MONTREAL-STYLE · OVEN-TO-TABLE</text>
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
+    <!-- deck oven: oven-to-table -->
+    <g>
+      <rect x="150" y="330" width="80" height="150" rx="6" fill="${night ? "#33241a" : "#6b4a35"}" stroke="${woodDk}" stroke-width="3"/>
+      <path d="M162 400 A28 28 0 0 1 218 400 V452 H162 Z" fill="${night ? "#1d130c" : "#3d2c1e"}"/>
+      <path d="M166 402 A24 24 0 0 1 214 402 V448 H166 Z" fill="#e8632a" opacity="${night ? ".9" : ".55"}"/>
+      ${bagel(180, 436, 6, "#f0b46a", night ? "#1d130c" : "#3d2c1e")}${bagel(196, 438, 6, "#f0b46a", night ? "#1d130c" : "#3d2c1e")}
+      <rect x="158" y="344" width="64" height="18" rx="3" fill="#5d3a2a"/>
+      <text x="190" y="356" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">DECK OVEN</text>
+      <text x="190" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">OVEN-TO-TABLE</text>
+      <text x="190" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">kettle-boiled, deck-baked, straight to the counter</text>
+    </g>
+    <!-- the schmear wall -->
+    <g>
+      <rect x="270" y="300" width="80" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      <rect x="270" y="356" width="80" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      ${["#fdf6ec", "#fdf6ec", "#ffd9e8", "#e8f4e0", "#fff3c4"].map((c, i) => `<g><rect x="${276 + i * 14}" y="330" width="11" height="26" rx="3" fill="${c}" stroke="rgba(0,0,0,.2)"/><rect x="${276 + i * 14}" y="326" width="11" height="5" rx="2" fill="#d52b1e"/></g>`).join("")}
+      ${["#fdf6ec", "#ffe9c4", "#e0e8f4", "#f4e0e8", "#fffdf5"].map((c, i) => `<g><rect x="${276 + i * 14}" y="386" width="11" height="26" rx="3" fill="${c}" stroke="rgba(0,0,0,.2)"/><rect x="${276 + i * 14}" y="382" width="11" height="5" rx="2" fill="#1f6f54"/></g>`).join("")}
+      <text x="310" y="288" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">🧈 THE SCHMEAR WALL</text>
+      <text x="310" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#b3567a">⭐ cinnamon brown sugar — house pride</text>
+      <text x="310" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">SCHMEAR WALL</text>
+      <text x="310" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">plain · scallion · jalapeño · cinnamon brown sugar</text>
+    </g>
+    <!-- feature-bagel chalkboard & display case -->
+    <g>
+      <rect x="368" y="120" width="80" height="112" rx="4" fill="#2b3a2e" stroke="${woodDk}" stroke-width="3"/>
+      <text x="408" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">FEATURE BAGEL</text>
+      <text x="408" y="152" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">MON dill·cheddar·asiago</text>
+      <text x="408" y="161" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">TUE pretzel</text>
+      <text x="408" y="170" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">WED onion·rosemary</text>
+      <text x="408" y="179" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">THU apple pie</text>
+      <text x="408" y="188" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">FRI jalapeño cheddar</text>
+      <text x="408" y="197" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">SAT·SUN baker's choice</text>
+      <text x="408" y="216" text-anchor="middle" font-size="10">🥯</text>
+      <rect x="360" y="380" width="96" height="100" rx="5" fill="#cfe8f7" opacity=".8" stroke="${woodDk}" stroke-width="3"/>
+      <path d="M360 430 h96" stroke="${woodDk}" stroke-width="2"/>
+      ${[0, 1, 2, 3].map((i) => bagel(378 + i * 20, 408, 7, ["#d9a05b", "#c98d4d", "#e0b070", "#b8834a"][i])).join("")}
+      ${[0, 1, 2, 3].map((i) => bagel(378 + i * 20, 456, 7, ["#e0b070", "#d9a05b", "#b8834a", "#c98d4d"][i])).join("")}
+      <text x="408" y="368" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE DISPLAY CASE</text>
+      <text x="408" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">FEATURE-OF-THE-DAY BOARD</text>
+      <text x="408" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">a new feature bagel chalked up every single day</text>
+    </g>
+    <!-- the sandwich counter: The Lox & Wake and Bake -->
+    <g>
+      <rect x="462" y="420" width="72" height="60" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="466" y="388" width="64" height="26" rx="3" fill="#3d2c1e" stroke="#e8a13c" stroke-width="1.4"/>
+      <text x="498" y="398" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">THE LOX</text>
+      <text x="498" y="408" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">WAKE AND BAKE</text>
+      ${bagel(482, 448, 9, "#d9a05b")}${bagel(514, 448, 9, "#d9a05b")}
+      <ellipse cx="482" cy="444" rx="7" ry="3" fill="#f08a7a"/><ellipse cx="514" cy="444" rx="7" ry="3" fill="#f6c453"/>
+      <circle cx="514" cy="441" r="3.4" fill="#fffdf5"/><circle cx="514" cy="441" r="1.6" fill="#f6a01d"/>
+      <text x="498" y="352" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">🥪 THE COUNTER</text>
+      <text x="498" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE LOX &amp; WAKE AND BAKE</text>
+      <text x="498" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">cold-smoked salmon · fried egg &amp; bacon schmear</text>
+    </g>
+    <!-- the late window: Fri & Sat 11:30 PM – 3 AM -->
+    <g>
+      <rect x="546" y="150" width="64" height="150" rx="4" fill="${night ? "#1d2547" : "#2b3a67"}" stroke="${woodDk}" stroke-width="3"/>
+      <circle cx="592" cy="182" r="11" fill="#f6f2e6"/><circle cx="588" cy="179" r="9" fill="${night ? "#1d2547" : "#2b3a67"}"/>
+      ${[[556, 170], [566, 196], [600, 210], [558, 230], [596, 246]].map(([sx, sy]) => `<circle cx="${sx}" cy="${sy}" r="1.2" fill="#fff" opacity=".9"/>`).join("")}
+      <text x="578" y="266" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">FRI &amp; SAT</text>
+      <text x="578" y="276" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">11:30 PM–3 AM</text>
+      <text x="578" y="288" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#c8d2ee">oven stays lit</text>
+      <text x="578" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE LATE WINDOW</text>
+      <text x="578" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">bagels for the night owls of King Street</text>
+    </g>
+    <!-- second counter: Conestoga Mall -->
+    <g>
+      <rect x="636" y="330" width="64" height="110" rx="4" fill="#fffdf5" stroke="#1f6f54" stroke-width="3"/>
+      <text x="668" y="352" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#1f6f54">SECOND COUNTER</text>
+      <text x="668" y="364" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#1f6f54">CONESTOGA MALL</text>
+      <text x="668" y="376" text-anchor="middle" font-family="Arial" font-size="6" fill="#5a4636">550 KING ST N</text>
+      <text x="668" y="398" text-anchor="middle" font-size="13">🛍️</text>
+      <text x="668" y="418" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#7a6248">the bagels go north, too</text>
+      <text x="668" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SECOND COUNTER</text>
+      <text x="668" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Conestoga Mall · 550 King St N · mall hours</text>
+    </g>
+    <!-- the family corner -->
+    <g>
+      <rect x="708" y="196" width="56" height="70" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="714" y="202" width="44" height="58" rx="2" fill="#fdf6ec"/>
+      <circle cx="726" cy="220" r="6" fill="#e8b88a"/><circle cx="740" cy="218" r="7" fill="#e8b88a"/><circle cx="752" cy="222" r="5" fill="#e8b88a"/>
+      <path d="M718 248 q10 -12 20 0 q10 -12 20 0" stroke="#8a5a44" stroke-width="2.5" fill="none"/>
+      <rect x="706" y="330" width="60" height="150" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="712" y="344" width="48" height="20" rx="3" fill="#fffdf5" stroke="#b3567a" stroke-width="1.4"/>
+      <text x="736" y="352" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.6" fill="#b3567a">⭐ "THE KYRIE"</text>
+      <text x="736" y="360" text-anchor="middle" font-family="Arial" font-size="4.8" fill="#5a4636">TOQUE's fave</text>
+      ${bagel(724, 396, 7)}${bagel(748, 396, 7)}
+      <text x="736" y="316" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">FAMILY-RUN</text>
+      <text x="736" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE FAMILY CORNER</text>
+      <text x="736" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">The Mama: any bagel, any schmear — the way the family eats it</text>
+    </g>`;
+  }
+
+  function poppyHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 190, emoji: "🔥", label: "Watch the deck oven", fn: () => {
+          if (!st.done.poOven) { st.done.poOven = true; GameAPI.save(); addCoins(1); }
+          toast("🔥 Oven-to-table: Poppy's hand-rolls Montreal-style bagels — kettle-boiled, deck-baked, straight from the oven to the counter. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 310, emoji: "🧈", label: "Browse the schmear wall", fn: () => {
+          if (!st.done.poSchmear) { st.done.poSchmear = true; GameAPI.save(); addCoins(1); }
+          toast("🧈 The schmear wall: plain, scallion, jalapeño — and the house pride, cinnamon brown sugar cream cheese, which demands a blueberry bagel. +1 🪙");
+        } },
+      { x: 408, emoji: "🥯", label: "Read today's feature bagel", fn: () => {
+          if (!st.done.poFeature) { st.done.poFeature = true; GameAPI.save(); addCoins(1); }
+          toast("🥯 Chalked fresh daily: dill/cheddar/asiago Monday, pretzel Tuesday, caramelized onion & rosemary Wednesday, apple pie Thursday, jalapeño cheddar Friday, baker's choice Saturday & Sunday. +1 🪙");
+        } },
+      { x: 498, emoji: "🥪", label: "Order The Lox or Wake and Bake", fn: () => {
+          if (!st.done.poLox) { st.done.poLox = true; GameAPI.save(); addCoins(1); }
+          toast("🥪 The Lox — cold-smoked salmon, red onion, capers, pickles, dill (ask for the jalapeño schmear) — and the Wake and Bake: fried egg, caramelized onions, tomato, spinach, cheddar, bacon schmear. +1 🪙");
+        } },
+      { x: 578, emoji: "🌙", label: "Check the late-night window", fn: () => {
+          if (!st.done.poLate) { st.done.poLate = true; GameAPI.save(); addCoins(1); }
+          toast("🌙 Friday & Saturday, 11:30 PM – 3 AM: while King Street is still humming, Poppy's oven stays lit. Bagels for the night owls. +1 🪙");
+        } },
+      { x: 668, emoji: "🛍️", label: "Read about the second counter", fn: () => {
+          if (!st.done.poMall) { st.done.poMall = true; GameAPI.save(); addCoins(1); }
+          toast("🛍️ Poppy's runs a second counter at Conestoga Mall, 550 King St N — same hand-rolling, same schmears, mall hours. +1 🪙");
+        } },
+      { x: 736, emoji: "⭐", label: "Ask about 'The Kyrie'", fn: () => {
+          if (!st.done.poFamily) { st.done.poFamily = true; GameAPI.save(); addCoins(1); }
+          toast("⭐ 'The Kyrie' — the bagel TOQUE couldn't stop raving about. Family-run to the core: The Mama is any bagel, any schmear, the way the family eats it. +1 🪙");
         } },
     ];
   }
@@ -4274,6 +4475,19 @@
     ${heritageStore(300, 96, 300, { wall: "#f0e6d2", trim: "#fffdf5", base: "#d9c9a8", sign: "King St. Café", signBg: "#5a4636", signFg: "#ffe9c4", door: "#8a5a44", awning: "#e5533d" })}
     ${heritageStore(405, 140, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [464], extra: `<g><rect x="409" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="435" y="350" text-anchor="middle" font-size="15">🍣</text><text x="435" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="488" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="514" y="350" text-anchor="middle" font-size="15">🍱</text><text x="514" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>` })}
     ${heritageStore(550, 150, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
+    <!-- round 105: Poppy's Bagel & Bakery blade sign — 35 King St N, squeezed between Seven Shores and Daldongnae -->
+    <g>
+      <rect x="684" y="366" width="18" height="3.5" fill="#46586a"/>
+      <rect x="690" y="360" width="34" height="80" rx="3" fill="#5d3a2a" stroke="#e8a13c" stroke-width="1.6"/>
+      <text x="707" y="377" text-anchor="middle" font-size="11">🥯</text>
+      <text x="707" y="389" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.6" fill="#ffd166">POPPY'S</text>
+      <text x="707" y="398" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.6" fill="#ffd166">BAGEL</text>
+      <text x="707" y="407" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.6" fill="#ffd166">&amp; BAKERY</text>
+      <path d="M695 412 h24" stroke="#e8a13c" stroke-width="1" opacity=".7"/>
+      <text x="707" y="421" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#f2ead6">35 KING ST N</text>
+      <text x="707" y="430" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#f2ead6">OVEN-TO-TABLE</text>
+      <text x="707" y="437" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">LATE FRI &amp; SAT</text>
+    </g>
     ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], addr: "51 KING ST N", extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
     ${heritageStore(810, 150, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
     <g> <!-- Ethel's Lounge neon — rescued from Detroit's Ethel's, peeking over King Street -->
@@ -5577,7 +5791,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -6012,6 +6226,8 @@
     "🦸 Carry-On Comics & Books has been on King St N since 1980 — nearly half a century of graphic novels, across from Poppy's.",
     "🦸 Carry-On's shop dog Bella is 'the only thing here that isn't for sale' — on Thursdays she lies in front of the fan and waits patiently for rubs, pats and cuddles.",
     "🦸 Every first Saturday in May is Free Comic Book Day at Carry-On on King St N — special-edition issues given away, and the line forms early, stretching out the door.",
+    "🥯 Poppy's hand-rolls Montreal-style bagels oven-to-table at 35 King St N — and on Friday & Saturday nights the oven stays lit until 3 AM.",
+    "🥯 Poppy's feature-bagel board changes daily — dill/cheddar/asiago Monday, pretzel Tuesday, apple pie Thursday, jalapeño cheddar Friday — and The Mama pairs any bagel with any schmear.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",
@@ -8544,6 +8760,7 @@
     carnegie: { svg: carnegieSvg, hotspots: carnegieHotspots },
     wordsworth: { svg: wordsWorthSvg, hotspots: wordsWorthHotspots },
     carryon: { svg: carryOnSvg, hotspots: carryOnHotspots },
+    poppy: { svg: poppySvg, hotspots: poppyHotspots },
   };
 
   function openPub() {
