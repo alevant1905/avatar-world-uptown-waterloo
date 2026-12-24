@@ -2640,23 +2640,29 @@
      King St and inside rooms. Grab anywhere near the avatar; the camera and
      the walk cycle follow your finger. */
   let drag = null;
-  function svgScale(svg, vbW) {
+  /* round 80: letterbox-aware mapping — the SVG scales with
+     preserveAspectRatio="xMidYMid meet", so when the element box and the
+     scene ratio differ, the content centres with bars either side. Pointer
+     maths must run through that mapping or drags drift on odd screens. */
+  function svgMap(svg) {
     const r = svg.getBoundingClientRect();
-    return r.width > 0 ? vbW / r.width : 1;
+    const vb = (svg.getAttribute("viewBox") || "0 0 100 100").split(/[\s,]+/).map(Number);
+    const vw = vb[2] || 100, vh = vb[3] || 100;
+    if (!r.width || !r.height) return { vb, scale: 1, ox: 0, oy: 0, left: 0, top: 0 };
+    const scale = Math.min(r.width / vw, r.height / vh);
+    return { vb, scale, ox: (r.width - vw * scale) / 2, oy: (r.height - vh * scale) / 2, left: r.left, top: r.top };
   }
   function hitAvatar(e, mode) {
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
     const r = svg.getBoundingClientRect();
     if (!r.width || !r.height) return false;
+    const m = svgMap(svg);
     const px = mode === "world" ? player.x : inside.px;
     const feet = mode === "world" ? FEET : IFEET;
-    const lx = (e.clientX - r.left) * svgScale(svg, mode === "world" ? VIEW : 780);
-    const ly = (e.clientY - r.top) * (640 / r.height);
+    const lx = (e.clientX - m.left - m.ox) / m.scale;
+    const ly = (e.clientY - m.top - m.oy) / m.scale;
     let ax = lx;
-    if (mode === "world") {
-      const vb = (svg.getAttribute("viewBox") || "0 0 1386 640").split(/[\s,]+/).map(Number);
-      ax = vb[0] + lx; /* translate through the camera */
-    }
+    if (mode === "world") ax = m.vb[0] + lx; /* translate through the camera */
     return Math.abs(ax - px) < 85 && ly > feet - 265 && ly < feet + 20;
   }
   function startDrag(e, mode) {
@@ -2670,7 +2676,7 @@
     if (!drag) return;
     const mode = drag.mode;
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
-    const dx = (e.clientX - drag.startClientX) * svgScale(svg, mode === "world" ? VIEW : 780);
+    const dx = (e.clientX - drag.startClientX) / svgMap(svg).scale;
     if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
     if (mode === "world") {
       const nx = Math.max(60, Math.min(W - 60, drag.startPX + dx));

@@ -385,7 +385,19 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 79 — Drag-to-Move: Press Your Avatar, Stroll Uptown 👟📱 (latest)
+## 🎨 Round 80 — iPhone Fit: Edge-to-Edge Uptown 📱✨ (latest)
+
+**The game now hugs an iPhone screen the way native apps do:**
+
+- 📱 **Full-bleed world mode**: on phones the street fills the screen edge to edge — no 1000px cap, no page scrolling, no rubber-banding. The toolbar becomes one slim swipeable row so the 393px-tall landscape screen is almost all Uptown.
+- 🏝️ **Notch & home-indicator aware**: every control sits inside the safe areas — buttons never hide under the Dynamic Island or the home swipe bar, in any orientation.
+- 👍 **Thumb-corner controls**: the walk buttons grow to 54px and split to the corners (◀ bottom-left, E ▶ bottom-right) where your thumbs actually rest; the gaps between them pass touches straight through to drag-to-move.
+- 🔄 **Gentle rotate nudge**: held upright, a small pill suggests rotating the phone — never a blocker, the game still plays in portrait.
+- 🎯 **Letterbox-perfect dragging**: the pointer maths now runs through the SVG's real "meet" scaling, so drag-to-move is exact on any screen shape — including interiors, where the 780-wide room centres inside the wide frame (this quietly fixed a drift on wide displays).
+- 🚫 **Game-locked viewport**: pinch-zoom and double-tap zoom are off (viewport-fit=cover kept), tap-highlight removed, and the manifest's fullscreen mode carries through.
+- ✅ New test74 suite (11 checks: viewport meta, rotate hint, fit CSS, letterbox drag maths world + interior) — full 74-suite regression green.
+
+## 🎨 Round 79 — Drag-to-Move: Press Your Avatar, Stroll Uptown 👟📱
 
 **The avatar is now grabbable — press it and slide it anywhere, the way the best mobile avatar games feel:**
 

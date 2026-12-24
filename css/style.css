@@ -689,3 +689,58 @@ body.photo .stage-card { max-width: 560px; }
 /* round 77: Princess Twin marquee bulbs */
 .marquee-bulb { animation: bulbBlink 1.5s ease-in-out infinite; }
 @keyframes bulbBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+
+/* round 80: iPhone fit — world mode fills the screen edge to edge, the thumbs
+   own the corners, and the notch/home-indicator never eat a button */
+body:has(#world-mode:not([hidden])) { overflow: hidden; overscroll-behavior: none; }
+body { -webkit-tap-highlight-color: transparent; }
+#world-mode, #world-mode button { -webkit-touch-callout: none; }
+#world-mode input { -webkit-user-select: text; user-select: text; }
+
+@media (max-width: 900px), (max-height: 520px) {
+  #world-mode {
+    height: 100vh; height: 100dvh;
+    max-width: none; margin: 0; gap: 5px;
+    padding: max(5px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right))
+             max(5px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
+  }
+  /* one slim scrollable toolbar instead of a wrapped stack of buttons */
+  .world-topbar {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 6px;
+    scrollbar-width: none; flex-shrink: 0;
+  }
+  .world-topbar::-webkit-scrollbar { display: none; }
+  .world-topbar .action, .world-topbar .hud-pill { padding: 6px 10px; font-size: .72rem; flex-shrink: 0; }
+  #quest-banner { padding: 4px 12px; font-size: .72rem; margin-top: 2px; }
+  /* the street gets every leftover pixel */
+  .world-card {
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+    justify-content: center; padding: 5px; border-radius: 14px;
+  }
+  #world-svg { width: 100%; height: 100%; min-height: 0; flex: 1; }
+  #minimap { height: 16px; margin-top: 4px; border-radius: 8px; flex-shrink: 0; }
+  .mm-zone { font-size: .5rem; }
+  .hint { display: none; }
+  /* thumbs in the corners, clear of the home indicator and the notch */
+  .touch-controls {
+    left: 0; right: 0; bottom: 0; justify-content: space-between; pointer-events: none;
+    padding: 0 max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+             max(12px, env(safe-area-inset-left));
+  }
+  .touch-controls button {
+    pointer-events: auto; width: 54px; height: 54px; font-size: 1.35rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  }
+  #t-use { margin-left: auto; }
+}
+
+/* a gentle nudge (never a blocker) when the phone is held upright */
+#rotate-hint { display: none; }
+@media (orientation: portrait) and (max-width: 900px) {
+  #rotate-hint {
+    display: block; position: fixed; z-index: 60; pointer-events: none;
+    top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+    background: rgba(43,42,62,.92); color: #fff; font-weight: 700; font-size: .8rem;
+    padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+  }
+}
