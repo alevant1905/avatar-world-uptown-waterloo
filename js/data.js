@@ -472,6 +472,18 @@ const EXTRAS = [
     <path d="M196 282 L188 344 L208 338 L210 286 Z" fill="#d64545"/>
     <path d="M190 330 L206 326" stroke="#f3e3c3" stroke-width="4"/>
     <path d="M190 344 L188 356 M196 342 L195 354 M202 340 L202 352" stroke="#d64545" stroke-width="3" stroke-linecap="round"/>` },
+  { id: "floralScarf", n: "Floral Scarf", locked: true, view: "140 210 160 170", fn: () => `
+    <path d="M180 250 Q210 272 240 250 L244 276 Q210 298 176 276 Z" fill="#d9cde8"/>
+    <path d="M196 282 L188 344 L208 338 L210 286 Z" fill="#d9cde8"/>
+    <path d="M184 258 q6 -9 12 0 q-6 9 -12 0 Z" fill="#5a4a7a"/>
+    <path d="M212 266 q6 -9 12 0 q-6 9 -12 0 Z" fill="#5a4a7a"/>
+    <path d="M195 298 q5 -8 10 0 q-5 8 -10 0 Z" fill="#5a4a7a"/>
+    <path d="M199 286 l4 -6 4 6 -4 6 Z" fill="#7a689a"/>
+    <path d="M196 316 l3 -5 3 5 -3 5 Z" fill="#7a689a"/>
+    <path d="M190 330 L206 326" stroke="#b9a8d4" stroke-width="4"/>
+    <path d="M190 344 L188 356 M196 342 L195 354 M202 340 L202 352" stroke="#d9cde8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="131" cy="201" r="4" fill="#d6456b"/>
+    <circle cx="289" cy="201" r="4" fill="#d6456b"/>` },
   { id: "ionBeanie", n: "ION Beanie", fn: () => `
     <path d="M136 136 Q210 70 284 136 L284 152 L136 152 Z" fill="#4361ee"/>
     <rect x="132" y="146" width="156" height="16" rx="8" fill="#2b3a67"/>
@@ -589,6 +601,7 @@ const UPTOWN_SHOP = [
   { id: "uptownCap", price: 15, collection: true },
   { id: "tote",      price: 12, collection: true },
   { id: "scarf",     price: 10, collection: true },
+  { id: "floralScarf", price: 10, collection: true },
   { id: "jazzTee",   price: 8 },
   { id: "dogBandana", price: 6 },
   { id: "dogHat",      price: 5 },

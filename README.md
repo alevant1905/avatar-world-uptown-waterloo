@@ -629,7 +629,7 @@ Progress auto-saves in your browser (localStorage).
 - 🧭 **The walk now tells the truth** — south from the Huether you pass Abe Erb → the Square fountain & Cenotaph → the Four All cart → City Hall → Words Worth → Starbucks, then on down King St toward downtown.
 - ✅ All 22 regression suites re-pointed (abeerb/wordsworth/starbucks/cityhall corridors) and re-run: all green.
 
-## 🎓 Round 116 — Wilfrid Laurier University Comes to Albert Street 🧪 (latest)
+## 🎓 Round 116 — Wilfrid Laurier University Comes to Albert Street 🧪
 
 **The west end of Albert Street was two old houses (81 & 83) — it is now a campus. Laurier is truly northwest of uptown, so the map compresses that direction: the university now stands at the west end of our street, with its Science Building at 75 University Ave W — the real building, opened January 1995:**
 
@@ -642,6 +642,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏠 **81 & 83 Albert make way** — the two houses are replaced by the campus lawn; the 👋 neighbour now patrols 430–500 (east of the campus, still in front of 85 Albert's neighbourhood).
 - 🛂 **The passport grows to 46 stamps** — the 46th stamp is the campus itself.
 - ✅ New test116 suite (31 checks) + all 22 regression suites re-run: all green.
+
+## 🧪 Round 117 — Dr. Sperling Joins the Cast, Drawn From Her Photo 👩‍🔬 (latest)
+
+**The Science Building got a character of its own: Dr. Erin Sperling, drawn in the game's avatar style from her photograph — and she's now the tenth local of Uptown:**
+
+- 👩‍🔬 **She looks like her** — long dark hair with a soft part, warm open smile, rosy cheeks, a charcoal coat, boots, dark jeans, small stud earrings, and her signature **lavender scarf with dark floral motifs** (a brand-new `floralScarf` wardrobe piece, also sold in the Willis Way shop as a collectible).
+- 🌳 **She patrols the Science Building lawn** (345–415) with a 🧪 bubble — the prompt now reads *"Talk to Dr. Sperling"* so she's easy to find, and her chat lines are her real research: citizen science, place-based learning, classrooming in Ontario/England/Tanzania, the 2025 backyard-skating paper, and the kettle on the third floor.
+- 🚪 **Her office door answers now** — knocking opens a scene with her at the door in a high-five pose (drawn, not an emoji): first visit pays +2 🪙 for *"Every backyard is a laboratory!"*, later visits get the gentle *"citizen science never sleeps"* wave.
+- 🖼️ **She's in the office too** — standing portrait beside the whiteboard of citizen-science maps, in the same avatar style as the player.
+- ✅ New test117 suite (15 checks) + test116 re-pointed to the new door flow + all 22 regression suites re-run: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

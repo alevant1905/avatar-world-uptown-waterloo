@@ -233,6 +233,15 @@
       ];
       return { ...base, action: { label: "🌾 Ask for mill history", fn: () => { toast(l[gardenI % l.length]); gardenI++; closeModal(); } } };
     }
+    if (i === 9) { // Dr. Sperling — Science Building lawn, Albert St
+      const l = [
+        "🧪 Citizen science 101: you, your backyard and a question — that's a real study. My 2025 paper was literally kids skating on backyard ice.",
+        "🔬 Place-based learning: the best classroom in Uptown is outside — Silver Lake, the Grist Mill, even this lawn under the laurels.",
+        "🌍 I've classroomed in Ontario, England and Tanzania — same kids, same curiosity, three continents.",
+        "🫖 The kettle's on in my Science Building office, third floor. Bring a question, leave with a hypothesis.",
+      ];
+      return { ...base, action: { label: "🧪 Ask about her science", fn: () => { toast(l[gardenI % l.length]); gardenI++; closeModal(); } } };
+    }
     if (i === 6) { // the paperboy on King Street
       return { ...base, action: { label: "📰 Help toss papers", fn: () => {
         playTiming({ emoji: "📰", title: "Paper Round Helper", verb: "Toss",
@@ -296,6 +305,13 @@
     }
   }
 
+  /* round 117: Dr. Erin Sperling — drawn from her photo: long dark hair with a
+     soft part, warm open smile, rosy cheeks, charcoal coat, lavender floral
+     scarf and small stud earrings. */
+  const SPERLING = { skin: 1, hairStyle: 2, hairColor: 0, eyes: 0, brows: 0, mouth: 1, blush: true,
+    top: "jacket", topColor: 8, bottom: "jeans", bottomColor: 8, shoes: "boots", shoeColor: 10,
+    extra: "floralScarf", bg: 0 };
+
   const NPCS = [
     { x: 465,  emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
     { x: 1800, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
@@ -306,6 +322,7 @@
     { x: 1200, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
     { x: 800,  emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
     { x: 3680, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
+    { x: 380, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
   ];
 
   /* round 69: daily routines — every local patrols their patch of Uptown.
@@ -320,6 +337,7 @@
     { min: 1160, max: 1240, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
     { min: 770,  max: 860,  speed: 15 }, // 🎧 the band's practice loop down Albert St
     { min: 3640, max: 3730, speed: 34 }, // 🏃 the Silver Lake morning jogger
+    { min: 345, max: 415, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
   ];
   const npcWalk = NPCS.map((n, i) => ({ x: n.x, dir: i % 2 ? -1 : 1, ...NPC_ROUTINES[i] }));
   function npcRoutine(dt) {
@@ -440,9 +458,13 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  function sperlingFig(poseId, w) {
+    return `<svg viewBox="96 44 228 536" style="width:${w || 150}px;height:auto" role="img" aria-label="Dr. Erin Sperling — long dark hair, charcoal coat, lavender floral scarf">${buildCharacter(SPERLING, poseId)}</svg>`;
+  }
+
   function laurSperlingOffice() {
     const st = GameAPI.state;
-    showModal(`<div class="result"><div class="big-emoji">🧪🚪</div>
+    showModal(`<div class="result"><div style="text-align:center">${sperlingFig("stand", 150)}</div>
       <h2>Dr. Sperling's Office</h2>
       <p class="mini-sub">Up on the third floor of the Science Building — the door is open to the curious. <b>Dr. Erin Sperling (she/her), PhD, OCT</b> teaches future teachers how young people learn science: <b>citizen science, science &amp; technology methods, nature-based and place-based learning</b>, and environmental sustainability education. She has classroomed in Ontario, England and Tanzania, and her 2025 paper <i>"Skating on Thinning Ice"</i> turned backyard skating into citizen science for climate awareness.</p>
       <p class="tiny">The office: a whiteboard covered in citizen-science maps, towers of science-education books, a gold-and-black Laurier pennant, and a window that faces the laurels. Office hours: by appointment — the kettle is always on. 🫖</p>
@@ -450,15 +472,28 @@
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Back</button></div>`);
     $("#laur-knock").addEventListener("click", () => {
+      const first = !st.done.laurSperling;
       closeModal();
-      if (!st.done.laurSperling) {
-        markDone("laurSperling");
-        addCoins(2);
-        sfx.coin();
-        toast("🧪 Dr. Sperling high-fives you at the door: \"Every backyard is a laboratory!\" +2 🪙");
-      } else {
-        toast("🧪 Dr. Sperling waves from her desk — citizen science never sleeps.");
-      }
+      showModal(`<div class="result"><div style="text-align:center">${sperlingFig("highfive", 150)}</div>
+        <h2>${first ? "The door opens!" : "Back at the office door"}</h2>
+        <p class="mini-sub">${first
+          ? `Dr. Erin Sperling looks up from her citizen-science maps and beams: <b>"Oh, a visitor! Come in — every backyard is a laboratory!"</b>`
+          : `Dr. Sperling waves from her desk, the kettle still on: <b>"Citizen science never sleeps — back again?"</b>`}</p>
+        <button class="big-btn" id="sperling-highfive">✋ ${first ? "High-five!" : "Say hello"}</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Back to the office</button></div>`);
+      $("#sperling-highfive").addEventListener("click", () => {
+        if (first && !st.done.laurSperling) {
+          markDone("laurSperling");
+          addCoins(2);
+          sfx.coin();
+          toast("🧪 Dr. Sperling high-fives you at the door: \"Every backyard is a laboratory!\" +2 🪙");
+        } else {
+          toast("🧪 Dr. Sperling waves from her desk — citizen science never sleeps.");
+        }
+        closeModal();
+      });
+      $("#rok").addEventListener("click", () => { closeModal(); laurSperlingOffice(); });
     });
     $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
   }
@@ -5744,7 +5779,7 @@
     NPCS.forEach((n, i) => {
       const s = SCALE * 0.92;
       const tx = n.x - s * 210, ty = FEET - s * 590;
-      npcs += `<g class="npc" data-i="${i}" transform="translate(${tx} ${ty}) scale(${s} ${s})"><g class="npc-in" style="animation-delay:${-(i * 0.7)}s">${buildCharacter(npcState(i + 3))}</g>
+      npcs += `<g class="npc" data-i="${i}" transform="translate(${tx} ${ty}) scale(${s} ${s})"><g class="npc-in" style="animation-delay:${-(i * 0.7)}s">${buildCharacter(n.state || npcState(i + 3))}</g>
         <g transform="translate(210 ${-30})"><circle r="16" fill="#fff" stroke="#e0b7cf" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">${n.emoji}</text></g></g>`;
     });
     const st = GameAPI.state;
@@ -6288,7 +6323,7 @@
     const label = near ? (near.kind === "spot" || near.kind === "quest" || near.kind === "find"
       ? `${near.o.icon} ${near.o.label} — press E`
       : near.kind === "npc"
-        ? `${near.o.emoji} Talk — press E`
+        ? `${near.o.emoji} ${near.o.name ? "Talk to " + near.o.name : "Talk"} — press E`
         : "🐶 Pet the pup — press E") : null;
     if (label !== promptFor) {
       promptFor = label;
