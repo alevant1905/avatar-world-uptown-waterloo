@@ -653,7 +653,7 @@ Progress auto-saves in your browser (localStorage).
 - 🖼️ **She's in the office too** — standing portrait beside the whiteboard of citizen-science maps, in the same avatar style as the player.
 - ✅ New test117 suite (15 checks) + test116 re-pointed to the new door flow + all 22 regression suites re-run: all green.
 
-## 🏫 Round 118 — KCI Comes to King Street, and Stella Teaches Art 🎨 (latest)
+## 🏫 Round 118 — KCI Comes to King Street, and Stella Teaches Art 🎨
 
 **Kitchener-Waterloo Collegiate & Vocational School — KCI to everyone who lives here — joins the map at the south end of the King St corridor (the "down King toward downtown" direction; the real school is 787 King St W in Kitchener, map-compressed like Laurier):**
 
@@ -663,6 +663,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏳️ **The facade** — brick schoolhouse with the black-and-gold KCI fascia, the full name, 787 King St W, the Raider tricolour flag, and 🎨 on the sidewalk.
 - 🛂 **The passport grows to 47 stamps** — KCI is the 47th.
 - ✅ New test118 suite (22 checks) + passport suites re-pointed to 47 + all 22 regression suites re-run: all green.
+
+## 🎨 Round 119 — Stella Andonoff: the real teacher behind the character 🖌️ (latest)
+
+**The art teacher is Stella Andonoff — a real teacher on the KCI staff list — and her scene now carries her real résumé, researched and verified:**
+
+- 📋 **On the KCI staff list** — "Andonoff, Stella — Teacher" (kci.wrdsb.ca), and her headline is *Secondary French Immersion and Visual Arts Teacher, WRDSB* — so the game now has her teaching the French Immersion art course **AVI1OF** alongside Visual Arts.
+- 🎓 **The real degrees** — **BA from McGill** (International Development Studies & Psychology); **MA and BEd from OISE, University of Toronto** (sociology & equity studies in education; social justice).
+- 🧠 **Expressive arts therapy** — certified **Expressive Arts Therapist (EXAT)**; she was a teacher and expressive arts therapist with the **TDSB from 2006 to 2018** and has run her own private practice since **2012**.
+- 🖌️ **The KCI Arts program, upgraded to the real thing** — two streams: **studio** (drawing, painting, printmaking, sculpture) and **digital** (photography, graphic design, Photoshop, Illustrator, InDesign); co-curricular **Arts Council** ("we make the table big enough for everyone"), **After Hours** (100+ creators) and year-round **Open Studio**.
+- 🗣️ **Her new lines** — the two-language French Immersion room, equity at OISE / psychology at McGill ("art class is where every kid gets a voice"), and twelve years of expressive arts therapy before KCI. Her look is unchanged: long a-bit-wavy brown hair, blue eyes, long dress.
+- ✅ New test119 suite (14 checks) + test118 + all 22 regression suites re-run: all green (26 suites).
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
