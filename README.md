@@ -575,7 +575,7 @@ Progress auto-saves in your browser (localStorage).
 - 🎯 **Placement discipline** — every new graphic was coordinate-audited against the fountain ellipse, the Chapter & Verse kiosk, the shade-structure posts, the Bell graphic and the Triad memorial before a single pixel was drawn; no prompt band, NPC patrol or FIND radius is touched.
 - ✅ New Round 110 test suite (17 checks — rendered DOM counts for jets/bulbs/planters, CSS animation machinery, source markers, seven-point corridor regression, passport survival) plus regressions on suites 91–109: all green. **The full battery — 20 suites, 691 checks — passes end to end.**
 
-## 🥾 Round 111 — Laurel Trail Trailhead: 8 km Along Laurel Creek 🌲💧 (latest)
+## 🥾 Round 111 — Laurel Trail Trailhead: 8 km Along Laurel Creek 🌲💧
 
 **The last unclaimed window on the map finally gets its spot — the real Laurel Trail, verified against the City of Waterloo, the Ontario Trails Council and the 2023 Laurel Greenway Master Plan:**
 
@@ -587,6 +587,15 @@ Progress auto-saves in your browser (localStorage).
 - 🥾 **Walk it** — a Walk button answers with +2 🪙 the first time ("you follow the blazes west…") and a gentle variant ever after. The passport grew its **45th stamp** automatically.
 - 📌 Two new Uptown facts join the community board (the 8 km trail · the Greenway Master Plan).
 - ✅ New Round 111 test suite (23 checks — seven-point trailhead band, verified story, walk button, crest & blazes rendered, passport growth, corridor regressions) plus regressions on suites 91–110: all green.
+
+## 🌙 Round 112 — Uptown After Dark, Part 2: Marquee Chase Lights & Bitsy Ranges Wider 🎬🐈 (latest)
+
+**The night gets a cinema marquee, and the town's hidden life gets three more moments and two more cat sightings:**
+
+- 🎬 **Princess Twin marquee** — at night the cinema sign gets a warm glow and a **canopy of ten chase bulbs** stepping across King St N on a hard `marqueeChase` animation — the kind of marquee that tells the whole street what's playing.
+- 🦸 **Three new hidden moments** — a longbox comic blows out of **Carry-On** and lands face-up at your feet; at night the **Princess Twin marquee** moment and a quiet one at the **Triad plinth** ("the whole street keeps a light on for Triad").
+- 🐈 **Bitsy ranges wider** — an orange blur chases the **ION** at the platform edge (x≈2880), and the trail's unofficial supervisor sunbathes on a **Laurel Trail rock** (x≈5050).
+- ✅ New Round 112 test suite (15 checks — marquee DOM/CSS, night toggle, three moments polled through night-toast queues, two Bitsy sightings, corridor + passport regressions) plus regressions on suites 91–111: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

@@ -5423,6 +5423,12 @@
     const neon = `<g><rect x="1252" y="336" width="66" height="26" rx="6" fill="none" stroke="#ff6fa5" stroke-width="3"/><text x="1285" y="355" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#ff6fa5">OPEN</text><rect x="1246" y="330" width="78" height="38" rx="9" fill="#ff6fa5" opacity=".14"/></g>
       <g><rect x="1706" y="336" width="66" height="26" rx="6" fill="none" stroke="#4cc9f0" stroke-width="3"/><text x="1739" y="355" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#4cc9f0">OPEN</text><rect x="1700" y="330" width="78" height="38" rx="9" fill="#4cc9f0" opacity=".14"/></g>
       <g><ellipse cx="1734" cy="195" rx="54" ry="36" fill="#ff6fa5" opacity=".13"/><rect x="1700" y="172" width="68" height="46" rx="7" fill="none" stroke="#ff6fa5" stroke-width="2" opacity=".85"/><text x="1743" y="194" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ff9ecf">ETHEL'S</text><text x="1743" y="205" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#7adfff">LOUNGE</text></g>`;
+    /* round 112: Princess Twin marquee — chase bulbs under the cinema sign (king district: world = local + 900) */
+    const cinemaMarquee = `<g>
+      <ellipse cx="1525" cy="172" rx="86" ry="30" fill="#ffd166" opacity=".12"/>
+      <rect x="1462" y="200" width="126" height="8" rx="3" fill="#7a1f2b"/>
+      ${Array.from({ length: 10 }, (_, i) => `<circle class="mbulb" cx="${(1468 + i * 12.6).toFixed(1)}" cy="212" r="2.6" fill="#ffd166"/>`).join("")}
+    </g>`;
     const shootingStar = `<g id="shoot"><path d="M1560 54 L1408 118" stroke="#fff" stroke-width="2.5" opacity=".7" stroke-linecap="round"/><circle cx="1560" cy="54" r="3" fill="#fff"/></g>`;
     const lakeShimmer = [3520, 3600, 3680, 3760, 3830].map((sx, i) => `<circle class="shimmer" cx="${sx}" cy="${505 + (i % 3) * 9}" r="2.5" fill="#fff" style="animation-delay:${-(i * 0.5)}s"/>`).join("");
     return `
@@ -5438,7 +5444,7 @@
     <g fill="#fff" class="cstar"><circle cx="520" cy="70" r="2.2"/><circle cx="600" cy="108" r="2.6"/><circle cx="688" cy="92" r="2"/><circle cx="760" cy="140" r="2.4"/><circle cx="1980" cy="60" r="2.2"/><circle cx="2060" cy="96" r="2.6"/><circle cx="2150" cy="84" r="2"/><circle cx="2210" cy="128" r="2.4"/><circle cx="2300" cy="118" r="2"/><circle cx="4700" cy="80" r="2.2"/><circle cx="4780" cy="112" r="2.6"/><circle cx="4860" cy="92" r="2"/><circle cx="4930" cy="132" r="2.4"/></g>
     <circle cx="330" cy="92" r="58" fill="url(#moonglow)"/>
     <circle cx="330" cy="92" r="34" fill="#fdf6d8"/><circle cx="318" cy="82" r="6" fill="#e8dfb8"/><circle cx="344" cy="102" r="8" fill="#e8dfb8"/>
-    ${beams}${shopWins}${homeWins}${carnegieNight}
+    ${beams}${shopWins}${homeWins}${carnegieNight}${cinemaMarquee}
     <g class="silhouettes"><circle cx="82" cy="418" r="9" fill="#1b2440" opacity=".8"/><rect x="70" y="428" width="24" height="24" rx="8" fill="#1b2440" opacity=".8"/><circle cx="482" cy="418" r="9" fill="#1b2440" opacity=".8"/><rect x="470" y="428" width="24" height="24" rx="8" fill="#1b2440" opacity=".8"/></g>
     ${porchGlow}${lamps}
     ${stageGlow}${jazz}${jazzSign}${notes}
@@ -5742,6 +5748,9 @@
   const BITSY_SPOTS = [
     { x: 1370, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
     { x: 4070, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
+    /* round 112: Bitsy ranges wider */
+    { x: 2880, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
+    { x: 5050, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
   ];
 
   function critterWatch() {
@@ -5988,6 +5997,10 @@
     { x: 2830, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
     { x: 4330, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
     { x: 4780, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
+    /* round 112: three more hiding around town */
+    { x: 1210, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." },
+    { x: 2620, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
+    { x: 1478, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." },
   ];
 
   function momentsWatch() {
