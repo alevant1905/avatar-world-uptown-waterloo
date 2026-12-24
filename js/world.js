@@ -1613,7 +1613,7 @@
     ${heritageStore(300, 96, 300, { wall: "#f0e6d2", trim: "#fffdf5", base: "#d9c9a8", sign: "King St. Café", signBg: "#5a4636", signFg: "#ffe9c4", door: "#8a5a44", awning: "#e5533d" })}
     ${heritageStore(405, 140, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [464], extra: `<g><rect x="409" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="435" y="350" text-anchor="middle" font-size="15">🍣</text><text x="435" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="488" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="514" y="350" text-anchor="middle" font-size="15">🍱</text><text x="514" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>` })}
     ${heritageStore(550, 150, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", display: ["🥮", "🧁", "🥐", "🍪"] })}
-    ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
+    ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], addr: "51 KING ST N", extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
     ${heritageStore(810, 150, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
     <g class="roofcat" transform="translate(885 236)">
       <path class="cat-tail" d="M-14 -6 q-10 -4 -8 -16" stroke="#3a3a45" stroke-width="3.5" fill="none" stroke-linecap="round"/>
@@ -5868,7 +5868,7 @@
       $("#seven-fullmenu").addEventListener("click", () => {
         showModal(`<div class="result"><div class="big-emoji">📜🥐</div>
           <h2>Seven Shores — the real menu</h2>
-          <p class="mini-sub">10 Regina St N · community-owned since 2007 · kitchen closes at 3pm · breakfast all morning, lunch changes with the seasons.</p>
+          <p class="mini-sub">10 Regina St N · community-owned since 2007 · open Mon–Fri 7am–5pm, Sat & Sun 8am–4pm · kitchen closes at 3pm daily · breakfast all morning, lunch changes with the seasons.</p>
           <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(SEVEN_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#588157">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
           <div style="height:10px"></div>
           <button class="big-btn" id="seven-back">↩️ Back to the counter</button>
@@ -5888,6 +5888,7 @@
             "🥖 Fresh from the oven: something cinnamon and dangerous.",
             "🥖 The day-old shelf is a bargain — and the best-kept secret on King Street.",
             "🥖 A croissant so flaky the whole counter goes quiet.",
+            "🥖 Regulars swear by the apple cheddar roll — flaky, salty, sweet. Beat someone to it.",
           ];
           toast(lines[bakeI % lines.length]); bakeI++;
         }
@@ -5911,64 +5912,75 @@
     ["🍣", "California Roll", "Crab, cucumber, avocado — the classic that started it all."],
     ["🌶️", "Spicy Tuna Roll", "Chopped tuna, spicy mayo, scallion — rolled to order."],
     ["🔥", "Dynamite Roll", "Tempura bits and spicy sauce, torched right at the bar."],
-    ["🐉", "Red Dragon Roll", "Eel and avocado draped over a shrimp tempura roll."],
-    ["👑", "Watami on King Roll", "The house signature — named for the street it lives on."],
-    ["🍱", "Chicken Teriyaki Bento", "Grilled chicken, rice, miso soup and the day's side."],
-    ["🍜", "Una Don", "Sweet grilled eel over steamed rice — a powerhouse bowl."],
+    ["🐉", "Red Dragon Roll", "Salmon and avocado draped over a dynamite roll — the red one."],
+    ["👑", "Watami on King Roll", "The house signature — assorted raw fish, mayo, crab meat & tobiko."],
+    ["🍱", "Chicken Teriyaki Bento", "Teriyaki chicken, stir-fried vegetables & mixed rice — $17."],
+    ["🍜", "Salmon Don", "Chef-marinated salmon with ikura over mixed rice — $27."],
     ["🍮", "Tofu Cheesecake", "Silky, light and famously not too sweet — the famous finale."],
   ];
   const WATAMI_FULL_MENU = {
     "Hand rolls & maki": [
-      ["California Roll", "$10", "Crab stick, cucumber, avocado"],
-      ["Spicy Tuna Roll", "$16", ""],
-      ["Spicy Salmon Roll", "$16", ""],
-      ["Dynamite Roll", "$14", "Torched at the bar"],
-      ["Red Dragon Roll", "$16", "Eel + avocado"],
-      ["Green Dragon Roll", "$16", ""],
-      ["Black Dragon Roll", "$16", ""],
-      ["Watami on King Roll", "$16", "House signature"],
-      ["Las Vegas Roll", "$18", ""],
-      ["Ice & Fire Roll", "$16", ""],
-      ["Salmon Crunch Roll", "$16", ""],
-      ["Rock Star Roll", "$16", ""],
-      ["Baked Scallop Roll", "$16", ""],
-      ["Jade Roll", "$12", ""],
-      ["Futo Maki", "$12", ""],
-      ["Rice Paper Roll", "$12", "Light and refreshing"],
+      ["California Roll", "$10", "Crab stick, cucumber, avocado — the classic"],
+      ["Rice Paper Roll", "$12", "Spicy salmon, avocado, crab, shrimp tempura & lettuce"],
+      ["Jade Roll", "$12", "Crab, avocado, tobiko & salmon wrapped in cucumber"],
+      ["Futo Maki", "$12", "Avocado, cucumber, yellow radish, yam tempura"],
+      ["Mango Tango Roll", "$16", "Avocado & cucumber wrapped in fresh mango"],
+      ["Ginger Wasabi Roll", "$18", "Ginger, wasabi, cucumber & tobiko wrapped in salmon"],
+      ["Ice & Fire Roll", "$19", "Shrimp tempura & crab topped with baked red snapper"],
+      ["Baked Scallop Roll", "$19", "Seared scallop with creamy mayo & mushrooms"],
+      ["Salmon Crunch Roll", "$19", "Deep-fried roll: crab, salmon, tobiko & spicy mayo"],
+      ["Watami on King Roll", "$19", "House signature — assorted raw fish, mayo, crab & tobiko"],
+      ["Dynamite Roll", "$19", "Tempura shrimp, tobiko, avocado, lettuce & mayo"],
+      ["Black Dragon Roll", "$16", "Dynamite roll topped with BBQ eel & avocado"],
+      ["Green Dragon Roll", "$19", "Dynamite roll topped with avocado"],
+      ["Red Dragon Roll", "$18", "Dynamite roll topped with salmon & avocado"],
+      ["Las Vegas Roll (5 pc)", "$19", "Deep-fried: avocado, cream cheese, crab & assorted fish"],
     ],
-    "Bento boxes": [
+    "Bento boxes (all with miso soup & salad)": [
       ["Kid's Bento", "$14", "The crowd-pleaser for little hands"],
-      ["Chicken / Salmon Teriyaki Bento", "$15", "With miso soup + side"],
-      ["Katsu / Tempura Bento", "$16", ""],
-      ["Unagi Bento", "$17", ""],
-      ["Maki Bento", "$18", "Rolls + sides"],
-      ["Traditional Nigiri Bento / Mix Bento", "$18–20", ""],
+      ["Garden Select Bento", "$17", "6 pc avocado cucumber roll + stir-fried vegetables"],
+      ["Chicken Teriyaki Bento", "$17", "Stir-fried mix vegetables & mixed rice"],
+      ["Salmon Teriyaki Bento", "$17", ""],
+      ["Katsu Bento", "$17", "Pork cutlet"],
+      ["Tempura Bento", "$18", "Shrimp tempura & vegetable tempura"],
+      ["Unagi Bento", "$19", "Torched BBQ eel"],
+      ["Maki Bento", "$20", "Salmon maki, California roll & shrimp tempura roll"],
+      ["Salmon Lover Bento", "$22", "Salmon maki, sashimi & sushi — all salmon"],
+      ["Mix Bento", "$23", "Assorted sashimi, sushi & salmon maki"],
+      ["Traditional Nigiri Bento", "$24", "8 pc assorted sushi & 6 pc salmon maki"],
+      ["Sashimi Bento", "$26", "12 pc assorted sashimi with mixed rice"],
     ],
     "Donburi bowls": [
-      ["Katsu Don / Oyako Don", "$18", "Chicken, or egg & chicken over rice"],
-      ["Una Don", "$25", "Grilled eel"],
-      ["Salmon Don", "$27", ""],
+      ["Salmon Don", "$27", "Chef-marinated salmon with ikura & mixed rice"],
     ],
-    "Small plates & sides": [
-      ["Miso Shiru", "$4", "Warm miso soup with tofu + wakame"],
-      ["Goma Wakame", "$5", "Sesame seaweed salad"],
-      ["Edamame", "$6", "Steamed, sea salt"],
-      ["Gyoza", "$9", "Soup or fried"],
-      ["Takowasa", "$8", "Wasabi octopus"],
-      ["Chicken Karaage", "$12", "Japanese fried chicken"],
+    "Small plates (beginners)": [
+      ["Miso Shiru", "$4", "Miso soup with mixed mushrooms"],
+      ["Goma Wakame", "$5", "Seaweed salad with sesame"],
+      ["Edamame", "$6", "Steamed soybeans with sea salt"],
+      ["Takowasa", "$8", "Marinated octopus with wasabi stem"],
+      ["Deep Fried Tako Yaki", "$9", "Fried octopus bits with radish"],
+      ["Gyoza", "$12", "Pork & shrimp dumplings — soup or fried"],
+      ["Chicken Karaage", "$12", "Soy-marinated Japanese fried chicken"],
+      ["Watami Green Salad", "$12", "Salad mix with avocado"],
     ],
     "Sushi & sashimi": [
       ["Nigiri Selection (4 pc)", "$12", ""],
       ["Saba Oshizushi", "$16", "Pressed mackerel"],
       ["Salmon Oshizushi", "$16", ""],
-      ["Shiro Maguro Carpaccio", "$15", ""],
-      ["Sashimi Selection", "$35+", "9 pieces"],
+      ["Shiro Maguro Carpaccio", "$16", "Seared albacore with ponzo & scallion"],
+      ["Sashimi Selection", "$46", "9 pc chef's selection"],
     ],
     "Sweets & drinks": [
       ["Tofu Cheesecake", "$8", "The famous light finale"],
       ["Green Tea / Lemon Tea", "$3", ""],
       ["Ramune", "$4", "The marble-soda classic"],
       ["Cold Sake (21+)", "$9", "Ask the bar for this week's pour"],
+    ],
+    "Hours": [
+      ["Monday", "closed", ""],
+      ["Tuesday – Thursday", "12 – 9:30 pm", ""],
+      ["Friday – Saturday", "12 – 10 pm", ""],
+      ["Sunday", "12 – 9 pm", ""],
     ],
   };
 
@@ -5988,7 +6000,7 @@
       }
       showModal(`<div class="result"><div class="big-emoji">🍣🏮</div>
         <h2>Watami Sushi — 14 King St N</h2>
-        <p class="mini-sub">Uptown's sushi bar: hand rolls, bento, donburi and the famous tofu cheesecake — rolled right in front of you at the bar.</p>
+        <p class="mini-sub">Uptown's sushi & sake bar at 14 King St N: hand rolls, bento, donburi and the famous tofu cheesecake — rolled right in front of you at the bar. Open Tue–Thu 12–9:30pm, Fri–Sat 12–10pm, Sun 12–9pm (Mondays: closed).</p>
         <p>What can I get you?</p>
         ${WATAMI_MENU.map((m, i) => `<button class="big-btn watami-order" data-i="${i}">${m[0]} ${m[1]}</button>`).join("")}
         <div style="height:8px"></div>
@@ -6008,7 +6020,7 @@
       $("#watami-fullmenu").addEventListener("click", () => {
         showModal(`<div class="result"><div class="big-emoji">📜🍣</div>
           <h2>Watami Sushi — the real menu</h2>
-          <p class="mini-sub">14 King St N · hand rolls, bento, donburi, sashimi · the bar seats are the best seats on King Street.</p>
+          <p class="mini-sub">14 King St N · hand rolls, bento, donburi, sashimi · the bar seats are the best seats on King Street. Open Tue–Thu 12–9:30pm, Fri–Sat 12–10pm, Sun 12–9pm — closed Mondays.</p>
           <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(WATAMI_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#c0392b">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
           <div style="height:10px"></div>
           <button class="big-btn" id="watami-back">↩️ Back to the counter</button>
@@ -6059,11 +6071,11 @@
       <rect x="300" y="96" width="240" height="150" rx="8" fill="#1a2438" stroke="#8a5a44" stroke-width="5"/>
       <text x="420" y="122" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#ffd166">WATAMI ROLL MENU</text>
       <text x="316" y="146" font-family="Courier New" font-size="10.5" fill="#fdf6ec">California Roll ........ 10</text>
-      <text x="316" y="164" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Dynamite Roll .......... 14</text>
-      <text x="316" y="182" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Red Dragon Roll ........ 16</text>
-      <text x="316" y="200" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Watami on King ......... 16</text>
-      <text x="316" y="218" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Las Vegas Roll ......... 18</text>
-      <text x="316" y="236" font-family="Courier New" font-size="9.5" fill="#e8a13c">Bento 14+ · Don 18+ · Cheesecake 8</text>
+      <text x="316" y="164" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Rice Paper·Jade·Futo ... 12</text>
+      <text x="316" y="182" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Mango Tango ............ 16</text>
+      <text x="316" y="200" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Ginger Wasabi .......... 18</text>
+      <text x="316" y="218" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Specialty rolls ........ 19</text>
+      <text x="316" y="236" font-family="Courier New" font-size="9.5" fill="#e8a13c">Bento 14+ · Salmon Don 27 · Cheesecake 8</text>
     </g>
     <g> <!-- sake shelf -->
       <rect x="576" y="150" width="160" height="8" rx="3" fill="#8a5a44"/>

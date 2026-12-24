@@ -385,7 +385,18 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 80 — iPhone Fit: Edge-to-Edge Uptown 📱✨ (latest)
+## 🎨 Round 81 — Real Menus & Real Addresses: The King St Buildings Get Accurate 🍣📜 (latest)
+
+**Every King St eatery now matches the real place — menu, prices, hours and street number:**
+
+- 🍣 **Watami Sushi (14 King St N) gets its true menu**: the full hand-roll line-up (Rice Paper, Jade, Futo Maki, Mango Tango, Ginger Wasabi, Ice & Fire, Baked Scallop, Salmon Crunch), the signature **Watami on King Roll**, the whole dragon family, the Las Vegas roll, and the complete bento ladder from Kid's ($14) up to **Sashimi Bento ($26)** and **Traditional Nigiri ($24)** — plus the real **Salmon Don ($27)**, the beginners' small plates (Tako Yaki, Watami Green Salad), and the real **Sashimi Selection ($46)**.
+- 🕐 **Real opening hours** everywhere Watami appears: Tue–Thu 12–9:30pm, Fri–Sat 12–10pm, Sun 12–9pm, **closed Mondays** — on the counter, the full menu, and the in-bar menu board.
+- 🧹 **Retired the made-up bits**: the old Rock Star Roll, Katsu/Oyako Don, Una Don and the "$35+" placeholder are gone, replaced by what's actually on the menu.
+- 🥐 **Seven Shores** now shows its real hours (Mon–Fri 7am–5pm, Sat & Sun 8am–4pm, kitchen closes 3pm daily) and the bake case mentions the locals' favourite **apple cheddar roll**.
+- 🥓 **Daldongnae (51 King St N)** gets a proper street-number address plate on its heritage facade, alongside its real table-BBQ house rules.
+- ✅ New test75 suite (22 checks: real Watami prices/rolls/hours, retired items removed, Seven Shores hours, Daldongnae address, interior board, live DOM render) — full 75-suite regression green.
+
+## 🎨 Round 80 — iPhone Fit: Edge-to-Edge Uptown 📱✨
 
 **The game now hugs an iPhone screen the way native apps do:**
 
