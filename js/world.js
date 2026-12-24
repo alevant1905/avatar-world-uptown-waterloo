@@ -27,6 +27,7 @@
     { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
+    { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
@@ -1165,6 +1166,174 @@
         } },
       { x: 726, emoji: "📚", label: "Borrow from the classroom library", fn: () => {
           toast("📚 The classroom library: adventure, graphic novels, and a dog-eared copy of a book about the War of 1812 — Waterloo County's best-kept chapter.");
+        } },
+    ];
+  }
+
+  /* ---------------- Morty's Pub — 272 King St N (round 99) ---------------- */
+  function openMortys() {
+    showModal(`<div class="result"><div class="big-emoji">🍗🍺</div>
+      <h2>Morty's Pub — 272 King St N</h2>
+      <p class="mini-sub">Serving Waterloo's best wings and community <b>since 1981</b> — Morty Taylor opened the doors on the corner of King Street & University Avenue with 76 seats, and it became the comfortable local hangout it always is. On July 27, 2000 the pub moved to 272 King St N — movers weren't in the budget, so the day before, family, friends, staff and loyal customers grabbed tables and chairs and <b>walked them ~300 steps up the street</b>. Three decades on: still independent, still family-owned, still tens of millions of wings deep. 4.2★ from 2,400+ neighbours, sports on the TVs and a patio out back.</p>
+      <button class="big-btn" id="in-mortys">🚪 Step into the pub</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="morty-menu">🍗 The famous wings &amp; the menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="morty-about">📜 The Morty's story &amp; hours</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just sniffing the fryer</button></div>`);
+    $("#in-mortys").addEventListener("click", () => enterInterior("mortys"));
+    $("#morty-menu").addEventListener("click", openMortyMenu);
+    $("#morty-about").addEventListener("click", openMortyAbout);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openMortyMenu() {
+    showModal(`<div class="result">
+      <h2>🍗 Morty's — The Famous Wings</h2>
+      <p class="mini-sub">272 King St N · breaded or unbreaded · your choice of 12 wing sauces</p>
+      <p>🍗 <b>Famous Chicken Wings from $15.99</b> — the wings Waterloo asks about: big, juicy, seasoned perfectly, drenched in just the right amount of sauce. Six to a pound, and yes — you can split a pound unevenly across flavours. The 12: Mild, Medium, Spicy, <b>Honey Garlic</b>, <b>Sweet Chili Thai</b>, BBQ, <b>Dry Cajun</b>, Wet Cajun and more of the house favourites.</p>
+      <p>🔥 <b>Wing nights</b> — the eat-in specials start at noon: <b>Monday &amp; Thursday: Wing Special</b> · Tuesday: Nacho Special · Wednesday: Foot-Long Dog · Sunday: Burger Special.</p>
+      <p>🍔 <b>The 10 oz house-made burgers</b> (brioche, house salad) — The Morty Burger $19.99 (one of KW's best-kept secrets) · Cheddar $21.49 · Cheddar &amp; Bacon $22.99 · The Deluxe $23.99 (bacon, cheddar, sautéed onions &amp; mushrooms).</p>
+      <p>🥨 <b>Pub favourites</b> — Mom's Home-made Chilli $18.99 (with cheesy garlic bread &amp; chips) · Morty's Classic Panzerotti $12.99 · Fish &amp; Chips $23.99 (10 oz battered haddock) · All Dressed Fries $14.99 · Spinach Dip $16.99 · Traditional Poutine $12.99 · Buffalo Chicken Fingers $20.99 (tossed in any wing sauce).</p>
+      <p class="tiny">Take-out via mortys.com (better value than the apps) or phone 519-886-0440 · beer cans &amp; alcohol to go with food, 19+ · Good Friday: the iconic battered-haddock fish &amp; chips, take-out only, by pre-order.</p>
+      <button class="big-btn" id="rok">Honey Garlic + Dry Cajun, split down the middle.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openMortyAbout() {
+    showModal(`<div class="result">
+      <h2>📜 The Morty's Story</h2>
+      <p class="mini-sub">272 King St N · family-owned since 1981 · Jay Taylor &amp; Steve Campbell</p>
+      <p>🪵 <b>1981</b> — Morty Taylor establishes Morty's Pub on the corner of King Street & University Avenue. It seats 76 people and quickly becomes the comfortable local hangout.</p>
+      <p>🛋️ <b>July 27, 2000</b> — the move to 272 King St N. Movers weren't in the budget, so the day before the big move, the family, friends, staff and loyal customers grabbed tables and chairs and walked the ~300 steps up the street. The community carried the pub — which is exactly what a pub is for.</p>
+      <p>🍗 <b>Since the beginning</b> — millions of guests hosted, tens of millions of wings prepared, and a menu of unique homemade items: daily soup, panzerottis, pizzas, 10 oz burgers, lasagna and, of course, the chicken wings. "Morty's is like a home for many of us, and we hope that you feel at home when you're in our home."</p>
+      <p>🕕 <b>Hours</b> — Sun–Wed 11:30 am–11 pm · Thu–Sat 11:30 am–12 am. Open 7 days, open late, sports on the TVs, patio seating. Loud, casual, good for groups.</p>
+      <p class="tiny">(519) 886-0440 · mortys.com · jay@mortys.com · $25 &amp; $50 gift cards · wheelchair accessible.</p>
+      <button class="big-btn" id="rok">Feel at home.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function mortysSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#4a2323" : "#6e3434";
+    const wains = night ? "#331818" : "#4f2424";
+    const wood = night ? "#3d2c1e" : "#6b4f33";
+    const woodDk = night ? "#2e2116" : "#4f3a26";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#4a3a2c"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="#ffd166">🍗 MORTY'S PUB</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#e8c9a0">272 KING ST N · WATERLOO · SERVING WATERLOO'S BEST WINGS SINCE 1981</text>
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
+    <!-- wing kitchen pass: fryer + sauce toss -->
+    <g>
+      <rect x="130" y="380" width="140" height="120" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="140" y="392" width="56" height="36" rx="4" fill="#2b2d31"/>
+      <path d="M146 400 q8 -8 16 0 q8 8 16 0 q8 -8 16 0" stroke="#ffd166" stroke-width="2" fill="none" opacity=".85"/>
+      <rect x="146" y="430" width="44" height="8" rx="3" fill="#8b9099"/>
+      <g transform="translate(232 408)"><ellipse rx="22" ry="9" fill="#8b9099" stroke="#5a6273" stroke-width="2"/><path d="M-14 -2 q14 -10 28 0" fill="#e5533d" opacity=".85"/><circle cx="-8" cy="-4" r="4" fill="#c98d5a"/><circle cx="2" cy="-6" r="4" fill="#b3763f"/><circle cx="10" cy="-3" r="4" fill="#c98d5a"/><text x="0" y="22" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd9a0">WING TOSS</text></g>
+      <text x="200" y="456" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">FAMOUS WINGS · FROM $15.99</text>
+      <text x="200" y="470" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">breaded or unbreaded · six to a pound</text>
+      <text x="200" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">🔥 wing special Mon &amp; Thu, from noon</text>
+    </g>
+    <!-- the 12-sauce wall -->
+    <g>
+      <rect x="292" y="290" width="128" height="140" rx="6" fill="${woodDk}" stroke="${wood}" stroke-width="2.5"/>
+      <text x="356" y="308" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE 12 SAUCES</text>
+      ${[[306, "#e5533d", "MILD"], [330, "#c1442e", "MEDIUM"], [354, "#8f2836", "SPICY"], [378, "#d9a23b", "HONEY GARLIC"], [402, "#e5793d", "SWEET CHILI THAI"], [306, "#7a4a34", "BBQ"], [330, "#b3763f", "DRY CAJUN"], [354, "#96562e", "WET CAJUN"]].map(([sx, c, label]) => `<g><rect x="${sx}" y="318" width="18" height="26" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="${sx + 5}" y="312" width="8" height="8" rx="2" fill="#2b2d31"/><text x="${sx + 9}" y="354" text-anchor="middle" font-family="Arial" font-size="4" fill="#e8c9a0">${label}</text></g>`).join("")}
+      <text x="356" y="372" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">+ four more house favourites</text>
+      <text x="356" y="384" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">split any pound across flavours — no judgement</text>
+      <text x="356" y="412" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">ranch · blue cheese · dill</text>
+    </g>
+    <!-- bar + sports TVs -->
+    <g>
+      <rect x="440" y="390" width="130" height="110" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="448" y="180" width="52" height="34" rx="3" fill="#14161c" stroke="#2b2d31" stroke-width="3"/>
+      <rect x="452" y="184" width="44" height="26" rx="2" fill="#2e6df6" opacity="${night ? ".9" : ".7"}"/>
+      <text x="474" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#fff">⚽ GAME</text>
+      <rect x="510" y="180" width="52" height="34" rx="3" fill="#14161c" stroke="#2b2d31" stroke-width="3"/>
+      <rect x="514" y="184" width="44" height="26" rx="2" fill="#22a04a" opacity="${night ? ".9" : ".7"}"/>
+      <text x="536" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#fff">🏒 GAME</text>
+      ${[[460, "#ffd166"], [480, "#e5533d"], [500, "#4361ee"], [520, "#06d6a0"], [540, "#9a68e0"]].map(([tx, c]) => `<g><rect x="${tx - 2}" y="330" width="5" height="22" rx="2.5" fill="#c9a227"/><circle cx="${tx}" cy="328" r="4" fill="${c}"/></g>`).join("")}
+      <text x="505" y="368" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">SPORTS ON THE TVs</text>
+      <text x="505" y="424" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">taps &amp; cans to go with food · 19+</text>
+      <text x="505" y="438" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">beer singles from $3.99</text>
+    </g>
+    <!-- family tables: chilli, panzerotti, specials board -->
+    <g>
+      <rect x="590" y="430" width="70" height="44" rx="8" fill="#5d4433"/>
+      <rect x="586" y="466" width="78" height="16" rx="8" fill="#6e523d"/>
+      <rect x="598" y="482" width="9" height="20" fill="${woodDk}"/><rect x="643" y="482" width="9" height="20" fill="${woodDk}"/>
+      <g transform="translate(625 424)"><ellipse rx="16" ry="6" fill="#f2ead6" stroke="#d9c4a4" stroke-width="2"/><path d="M-8 -2 q8 -6 16 0" fill="#b3271e" opacity=".8"/><text x="0" y="16" text-anchor="middle" font-family="Arial" font-size="5" fill="#e8c9a0">Mom's chilli</text></g>
+      <text x="625" y="520" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">panzerotti $12.99 · spinach dip $16.99</text>
+    </g>
+    <!-- eat-in specials chalkboard -->
+    <g>
+      <rect x="648" y="150" width="104" height="170" rx="6" fill="#2b3a2e" stroke="${wood}" stroke-width="5"/>
+      <text x="700" y="174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">EAT-IN SPECIALS</text>
+      <path d="M658 182 h84" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
+      <text x="700" y="200" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#ffd166">MON &amp; THU — WINGS 🔥</text>
+      <text x="700" y="214" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">TUE — NACHOS</text>
+      <text x="700" y="228" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">WED — FOOT-LONG DOG</text>
+      <text x="700" y="242" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">SUN — BURGERS</text>
+      <path d="M658 252 h84" stroke="#f2ead6" stroke-width="1" opacity=".4"/>
+      <text x="700" y="266" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">specials start at noon</text>
+      <text x="700" y="282" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">Good Friday: fish &amp; chips 🐟</text>
+      <text x="700" y="302" text-anchor="middle" font-size="11">🍗</text>
+    </g>
+    <!-- patio window -->
+    <g>
+      <rect x="652" y="350" width="92" height="120" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
+      <rect x="660" y="358" width="76" height="104" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
+      <circle cx="686" cy="382" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
+      <path d="M660 434 q24 -12 76 -6 v34 h-76 Z" fill="#5f9e54"/>
+      <rect x="678" y="422" width="26" height="14" rx="3" fill="#8a5a44"/>
+      <path d="M698 358 v104 M660 404 h76" stroke="#f2ead6" stroke-width="3"/>
+      ${ifWeatherBits(662, 362, 72, 90)}
+      <text x="698" y="486" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#e8c9a0">the patio · open late, 7 days</text>
+    </g>`;
+  }
+
+  function mortysHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 170, emoji: "🍗", label: "Watch the wings get tossed", fn: () => {
+          if (!st.done.mortyWings) { st.done.mortyWings = true; GameAPI.save(); addCoins(1); }
+          toast("🍗 The famous wings — big, juicy, seasoned perfectly, drenched in just the right sauce. Breaded or unbreaded, from $15.99, six to a pound. You get Honey Garlic. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 290, emoji: "🌶️", label: "Read the 12-sauce wall", fn: () => {
+          if (!st.done.mortySauces) { st.done.mortySauces = true; GameAPI.save(); addCoins(1); }
+          toast("🌶️ Mild, Medium, Spicy, Honey Garlic, Sweet Chili Thai, BBQ, Dry Cajun, Wet Cajun — twelve sauces, and the kitchen lets you split a pound unevenly. Dry Cajun for the win. +1 🪙");
+        } },
+      { x: 445, emoji: "📺", label: "Grab a seat for the game", fn: () => {
+          if (!st.done.mortyBar) { st.done.mortyBar = true; GameAPI.save(); addCoins(1); }
+          toast("📺 Sports on the TVs, beer singles from $3.99, and a loud-casual room that's good for groups. This is what a neighbourhood pub is for. +1 🪙");
+        } },
+      { x: 590, emoji: "🍲", label: "Order Mom's home-made chilli", fn: () => {
+          if (!st.done.mortyEats) { st.done.mortyEats = true; GameAPI.save(); addCoins(1); }
+          toast("🍲 Mom's Home-made Chilli $18.99 — beef, beans, corn, peppers and onions stewed hearty, with cheesy garlic bread and tortilla chips. Plus panzerotti and the 10 oz Morty Burger. +1 🪙");
+        } },
+      { x: 655, emoji: "🔥", label: "Read the specials board", fn: () => {
+          if (!st.done.mortySpecials) { st.done.mortySpecials = true; GameAPI.save(); addCoins(1); }
+          toast("🔥 Eat-in specials from noon — Monday & Thursday: WINGS. Tuesday: nachos. Wednesday: foot-long dog. Sunday: burgers. And Good Friday means battered-haddock fish & chips. +1 🪙");
+        } },
+      { x: 700, emoji: "🌆", label: "Look out at the patio", fn: () => {
+          toast("🌆 The patio out back, King St N passing by, and a room that's felt like everyone's home since 1981. The community carried these tables up the street once — it can carry you to your next round.");
+          beep(330, 0.08, "sine");
         } },
     ];
   }
@@ -2632,7 +2801,7 @@
       <text x="489" y="148" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#f2ead6">OLD POST OFFICE · 1913</text>`;
     return `
     <g>
-      ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "PUR & SIMPLE · 2 KING ST N", "#1f6f54", "#fff") + band(4, 134, FEET - 420 + 34, "LOST VESSEL · 13 KING ST N", "#274b65", "#ffd166"))}
+      ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "PUR & SIMPLE · 2 KING ST N", "#1f6f54", "#fff") + band(4, 134, FEET - 420 + 34, "LOST VESSEL · 13 KING ST N", "#274b65", "#ffd166") + band(4, 134, FEET - 420 + 55, "MORTY'S PUB · 272 KING ST N", "#7a1f1f", "#ffd166"))}
       ${bldg(146, 144, 412, "#7d6858", "#e6dcc6", band(154, 128, FEET - 412 + 13, "AJISEN RAMEN · 15 KING ST N", "#b3271e", "#fff") + band(154, 128, FEET - 412 + 34, "CHAMPA KITCHEN · 21 KING ST N", "#6a4c93", "#fff"))}
       ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "COFFEE CULTURE · 31 KING ST N", "#4a2c1a", "#ffd166") + band(300, 120, FEET - 424 + 34, "CARRY-ON COMICS · 32 KING ST N", "#1d3557", "#fff") + band(300, 120, FEET - 424 + 55, "MIDNIGHT RUN · 84 KING ST N", "#1b1b2f", "#9ad1ff"))}
       ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166") + band(438, 102, FEET - 410 + 34, "OLD FIREHALL · 35 KING ST N", "#b3567a", "#fff"))}
@@ -4840,7 +5009,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -5305,6 +5474,8 @@
     "🍨 Old Firehall Dessert Café at 35 King St N opened in December 2025 beside the 1913 post office — handcrafted gelato, scoops from $6.50, gourmet ice cream cookie sandwiches $10.99, and Kawartha's milkshakes $7.99. Open till 11 pm (1 am Fri & Sat).",
     "🍺 Abe Erb at 15 King St S brews its own beer — Abe Light, 1857 Kölsch, Transatlantic NEIPA, Buggywhip IPA, Men in Night stout and Malt Maverick amber — and the name honours Abraham Erb (1772–1830), Waterloo's founding settler.",
     "🎯 Abe Erb runs trivia every Thursday at 8 pm and happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps. Games room: pool, darts, foosball, cornhole, crokinole and more.",
+    "🍗 Morty's Pub at 272 King St N has served Waterloo's best wings since 1981 — twelve house sauces, and the famous Monday & Thursday wing specials from noon.",
+    "🛋️ When Morty's moved to 272 King St N on July 27, 2000, movers weren't in the budget — so family, friends, staff and customers carried the tables and chairs ~300 steps up the street. The community moved the pub.",
   ];
 
   function ifMarkers(list) {
@@ -7065,7 +7236,7 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
+      <p class="tiny">NORTH END (King St N): Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
@@ -7762,6 +7933,7 @@
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
     abeerb: { svg: abeErbSvg, hotspots: abeErbHotspots },
+    mortys: { svg: mortysSvg, hotspots: mortysHotspots },
   };
 
   function openPub() {

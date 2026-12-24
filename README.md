@@ -425,7 +425,7 @@ Progress auto-saves in your browser (localStorage).
 - 🪧 **Street presence** — the heritage blocks on King St N gain two tenant bands: **MIDNIGHT RUN · 84 KING ST N** on the Coffee Culture/Carry-On block and **OLD FIREHALL · 35 KING ST N** beside the 1913 tower — the same addresses the BIA kiosk and walking guide already list. Two new Uptown facts join the community board.
 - ✅ New Round 97 test suite (61 checks — prompts, both full menus with real prices, events & hours, tenant bands, both interiors, all interactions, King St N row + Ethel's/Watami/kiosk regressions) plus regressions on suites 91/92/93/94/95/96: all green.
 
-## 🍺 Round 98 — Abe Erb Comes to King St S 🍻🎯 (latest)
+## 🍺 Round 98 — Abe Erb Comes to King St S 🍻🎯
 
 **Uptown Waterloo's real flagship pub joins the game at 15 King St S — verified against abeerb.com, Google (4.3★, 2,084 reviews) and Explore Waterloo Region:**
 
@@ -434,6 +434,17 @@ Progress auto-saves in your browser (localStorage).
 - 🎯 **What's on** — **trivia every Thursday at 8 pm** (teams form at the bar), **happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps**, and the games room: mini golf, pool, cornhole, darts, shuffleboard, foosball, crokinole and video games. Real hours: Mon closed · Tue–Thu 4–10 · Fri 4–12 · Sat 11:30–12 · Sun 11:30–9 · (519) 208-0858.
 - 🛋️ **Inside the lounge** — tap wall with the six house brews and a flight paddle, the sleek-yet-cosy booth, the games corner (pool table + dartboard), the kitchen pass with The Big Abe on the grill, the trivia/happy-hour chalkboard and a window onto King St S — five coin interactions plus two new Uptown facts.
 - ✅ New Round 98 test suite (40 checks — prompts, full menu with real prices, Abe story & hours, rooftop sign, interior, all interactions, Starbucks/fountain/City Hall/Ethel's/Midnight Run/Old Firehall regressions) plus regressions on suites 91–97: all green.
+
+## 🍗 Round 99 — Morty's Pub: Waterloo's Best Wings Since 1981 🔥🍻 (latest)
+
+**The user asked for Morty's and their delicious wings — and Morty's delivers, verified against mortys.com, Google (4.2★, 2,412 reviews), Yelp and Explore Waterloo Region:**
+
+- 🍗 **Morty's Pub — 272 King St N** — serving Waterloo's best wings and community **since 1981**: Morty Taylor opened on the corner of King Street & University Avenue with 76 seats; on **July 27, 2000** the pub moved to 272 King St N — movers weren't in the budget, so family, friends, staff and loyal customers **carried the tables and chairs ~300 steps up the street**. Still independent, still family-owned (Jay Taylor & Steve Campbell), millions of guests and tens of millions of wings later.
+- 🔥 **The famous wings** — from **$15.99**, breaded or unbreaded, six to a pound, and the kitchen lets you split a pound unevenly across the **12 house sauces**: Mild, Medium, Spicy, **Honey Garlic**, **Sweet Chili Thai**, BBQ, **Dry Cajun**, Wet Cajun and more. **Eat-in specials from noon: Monday & Thursday Wing Special** · Tuesday nachos · Wednesday foot-long dog · Sunday burgers — plus the **Good Friday battered-haddock fish & chips** tradition (take-out, pre-order).
+- 🍔 **The real menu** — 10 oz house-made burgers (The Morty Burger $19.99, Cheddar & Bacon $22.99, The Deluxe $23.99), Mom's Home-made Chilli $18.99, Classic Panzerotti $12.99, Fish & Chips $23.99, All Dressed Fries $14.99, Spinach Dip $16.99, Poutine $12.99, Buffalo Chicken Fingers $20.99 — sports on the TVs, patio out back, open late 7 days (Sun–Wed 11:30–11, Thu–Sat 11:30–12) · (519) 886-0440.
+- 🪧 **Street presence** — 272 King St N is the real **north end** of King Street N, so Morty's takes the north end of the game's King St N corridor (by the welcome sign), with a third tenant band — **MORTY'S PUB · 272 KING ST N** — on the west-end heritage block, and the BIA kiosk's walking guide now leads its north-end list with "Morty's Pub 272 (famous wings since 1981)". Two new Uptown facts join the community board.
+- 🍺 **Inside the pub** — wing pass with the fryer and the sauce toss, the 12-sauce wall, sports TVs and taps, Mom's chilli on the family table, the eat-in specials chalkboard and the patio window — five coin interactions.
+- ✅ New Round 99 test suite (37 checks — prompts, full menu & sauces & specials, the 1981/2000 story, tenant band, kiosk listing, interior, all interactions, King St N corridor regressions) plus regressions on suites 91–98: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
