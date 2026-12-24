@@ -377,7 +377,18 @@ Progress auto-saves in your browser (localStorage).
 
 **🔔✨ New street moments** — the ION doors ding with a proud mayoral-style explanation, and a deer considers the picnics at the edge of Waterloo Park.
 
-## 📚 Uptown Stories update (latest)
+## 🍽️ Round 91 — Every Menu Verified Against the Real Establishment 📜✅ (latest)
+
+**Every restaurant and cafe menu in the game was checked line-by-line against the real places' current menus:**
+
+- 🥗 **Seven Shores lunch corrected** — the real header is **"Lunch (Until 3pm)"** with features that **change every few weeks**, and every lunch main now carries the note that it's **served with your choice of soup, salad or kettle chips**. A new **Cold Drinks** section joins the real hot-drinks list: Iced Latte $5, Hitchhiker Lemonade $4 and the kids' Kuji Juice Box $2.65 (sevenshores.ca/menu — breakfast, bakes and hot drinks were already verified accurate).
+- 🍣 **Watami Sushi & Sake Bar gets its current sushi & sashimi page** — Nigiri Selection is now **3 pc for $10**, a new **Nigiri Set (8 pc + tuna toro maki) $44**, both oshizushi move to **$18**, and **Salmon Carpaccio $17** joins the Shiro Maguro. A new **Entrées & noodles** section adds Chicken Katsu $25, Fish Bowl $32, Shioyaki Set $28, Seafood Yakimeshi $29, Yaki Udon / Soup Udon $16 and the Stir Fry Veg Set $18. Bento boxes now carry their real fine print — **lunch only** — and the full-menu header wears the restaurant's new **"Watami Sushi & Sake Bar"** name (watami-sushi.com).
+- 🥓 **Daldongnae Korean BBQ menu completed** — straight from daldongnaebbq.com/menu-waterloo: **Pork Belly with Skin $20.99**, **Beef Chuck Steak $24.99**, **Beef Rib Eye Roll $27.99**, the wagyu ladder spelled out (**Chuck Steak $55.99 · Tenderloin $69.99 · Rib Eye Roll $78.99**, 200g servings), every cut's real description, a new **Grill sides & extras** section (Assorted Mushroom $6.99, Black Tiger Shrimp $11.99, Marinated Pork Skin $15.99) and the real hours — **Sun–Thu 12 pm–12 am, Fri–Sat 12 pm–1 am**. The signature Boneless Short Rib $30.99, min-2-servings rule and included banchan all stay.
+- 🍦 **Four All's flavour board gets real scoop-shop hours** — the 21 pints were already the real catalogue (verified against shop.fourall.ca, $12/pint, Fill Your Box); now the board also lists the Uptown Scoop Shop's hours (**closed Mondays · Tue–Thu 2–9pm · Fri & Sat 12–10pm · Sun 12–9pm**) and the vegan & gluten-free options.
+- 🏨 **The Huether describes today's Huether** — one historic roof, many rooms: **Café 1842** for espresso and pastries, the **Lion Brewery Restaurant pouring 10 house-crafted brews**, the **Jazz Room**, a pool hall and a rooftop patio over King Street (huetherhotel.com).
+- ✅ New Round 91 test suite (34 checks across all five venues, live DOM) plus regressions on suites 65/67/72/75: all green. Tim Hortons' pinned prices ($1.83 coffee, $3.99 Iced Capp, $14.49 dozen) and Starbucks' generic no-price menu stay as verified.
+
+## 📚 Uptown Stories update
 
 **📖 Chapter & Verse Books** — a whole new used & new bookshop on Public Square: a kiosk on the street, and a walk-in interior with towering book shelves, a rolling ladder, a reading nook — and a resident shop cat with strong opinions. Flip through picture books, ask for a staff pick (+2 🪙), and pay the cat's cover fee (+1 🪙).
 
@@ -385,7 +396,7 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🏠 Round 90 — Outside & Inside, Everything Looks Correct 🏗️✨ (latest)
+## 🏠 Round 90 — Outside & Inside, Everything Looks Correct 🏗️✨
 
 **The buildings now look the way they really are — starting with our own house, which finally matches its floors:**
 

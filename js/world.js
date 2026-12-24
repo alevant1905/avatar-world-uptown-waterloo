@@ -4840,7 +4840,7 @@
       $("#ice-board").addEventListener("click", () => {
         showModal(`<div class="result"><div class="big-emoji">📜🍧</div>
           <h2>Four All — the full flavour board</h2>
-          <p class="mini-sub">Pints $12 · mini cups for little hands · cones &amp; sundaes. Can't pick? “Fill Your Box”: choose 4 or more flavours and box them up to 8.</p>
+          <p class="mini-sub">Pints $12 · mini cups for little hands · cones &amp; sundaes — with vegan &amp; gluten-free options too. Uptown Scoop Shop hours: closed Mondays · Tue–Thu 2–9pm · Fri &amp; Sat 12–10pm · Sun 12–9pm. Can't pick? “Fill Your Box”: choose 4 or more flavours and box them up to 8.</p>
           <div style="max-height:340px;overflow-y:auto;text-align:left">
             ${FOURALL_BOARD.map((f) => `<p style="margin:3px 0"><b>🍨 ${f}</b></p>`).join("")}
           </div>
@@ -5954,7 +5954,7 @@
   function openHotel() {
     showModal(`<div class="result"><div class="big-emoji">🏨🍁</div>
       <h2>The Huether Hotel</h2>
-      <p class="mini-sub">59 King Street North, at the corner of King & Princess — built 1855 with additions in 1870 and 1880, on the site of Waterloo's first brewery (est. 1842, the Lion Brewery). Today it's a hotel, pub and café with a lobby full of character — and a vaulted stone cavern in the basement.</p>
+      <p class="mini-sub">59 King Street North, at the corner of King & Princess — built 1855 with additions in 1870 and 1880, on the site of Waterloo's first brewery (est. 1842, the Lion Brewery). Today it's a whole village under one historic roof: Café 1842 for espresso and fresh-baked pastries, the Lion Brewery Restaurant pouring 10 house-crafted brews, the Jazz Room for live music, a pool hall and a rooftop patio over King Street — plus that vaulted stone cavern in the basement.</p>
       <button class="big-btn" id="in-hotel">🚪 Step into the lobby</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="hotel-breakfast">🥞 Breakfast at the Huether</button>
@@ -6197,7 +6197,7 @@
       ["Toasted Bagel & Cream Cheese", "$9", "Buttered bagel, cream cheese, jam or salsa"],
       ["Kids Pancakes", "$9", "Kids-sized pancakes + a Kuji juice box"],
     ],
-    "🥗 Lunch (changes regularly)": [
+    "🥗 Lunch (until 3pm — features change every few weeks)": [
       ["Soup of the Day", "$8/$12", "Always local, always comforting"],
       ["Mexican Corn & Black Bean Salad", "$9/$13", "Greens, peppers, grape tomatoes, corn, black beans, toasted pumpkin seeds"],
       ["Chicken, Brie, Cranberry Kaiser", "$17", "Roasted chicken, brie, baby spinach, cranberry sage mayo"],
@@ -6206,6 +6206,12 @@
       ["Veggie Burger", "$17", "Black bean + red pepper burger, flavour changes weekly"],
       ["Fresh Spring Rolls", "$16", "Four rice paper rolls with spicy Thai dipping sauce"],
       ["Grilled Cheese", "$13.50", "Cheddar, havarti on cheese bread — the childhood classic, only cheesier"],
+      ["—", "", "Every lunch main is served with your choice of soup, salad or kettle chips"],
+    ],
+    "🧊 Cold Drinks": [
+      ["Iced Latte", "$5.00", "Espresso over ice with creamy organic milk"],
+      ["Hitchhiker Lemonade", "$4.00", "The house refresher — sweet, citrusy, cold"],
+      ["Kuji Juice Box", "$2.65", "The kids' favourite, straight from the fridge"],
     ],
     "🥮 Baked Goods (in-house daily)": [
       ["Muffin", "$3.75", "Flavour changes daily — regular & gluten-free"],
@@ -6278,7 +6284,7 @@
       $("#seven-fullmenu").addEventListener("click", () => {
         showModal(`<div class="result"><div class="big-emoji">📜🥐</div>
           <h2>Seven Shores — the real menu</h2>
-          <p class="mini-sub">10 Regina St N · community-owned since 2007 · open Mon–Fri 7am–5pm, Sat & Sun 8am–4pm · kitchen closes at 3pm daily · breakfast all morning, lunch changes with the seasons.</p>
+          <p class="mini-sub">10 Regina St N · community-owned since 2007 · open Mon–Fri 7am–5pm, Sat & Sun 8am–4pm · kitchen closes at 3pm daily · breakfast until 3pm, lunch features change every few weeks · mains come with your choice of soup, salad or kettle chips.</p>
           <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(SEVEN_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#588157">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
           <div style="height:10px"></div>
           <button class="big-btn" id="seven-back">↩️ Back to the counter</button>
@@ -6346,7 +6352,7 @@
       ["Red Dragon Roll", "$18", "Dynamite roll topped with salmon & avocado"],
       ["Las Vegas Roll (5 pc)", "$19", "Deep-fried: avocado, cream cheese, crab & assorted fish"],
     ],
-    "Bento boxes (all with miso soup & salad)": [
+    "Bento boxes (lunch only — all with miso soup & salad)": [
       ["Kid's Bento", "$14", "The crowd-pleaser for little hands"],
       ["Garden Select Bento", "$17", "6 pc avocado cucumber roll + stir-fried vegetables"],
       ["Chicken Teriyaki Bento", "$17", "Stir-fried mix vegetables & mixed rice"],
@@ -6361,7 +6367,16 @@
       ["Sashimi Bento", "$26", "12 pc assorted sashimi with mixed rice"],
     ],
     "Donburi bowls": [
-      ["Salmon Don", "$27", "Chef-marinated salmon with ikura & mixed rice"],
+      ["Salmon Don", "$27", "Chef-marinated salmon with ikura & mixed rice — the house donburi"],
+    ],
+    "Entrées & noodles": [
+      ["Chicken Katsu", "$25", "Panko-fried chicken cutlet"],
+      ["Fish Bowl", "$32", "The chef's seafood bowl"],
+      ["Shioyaki Set", "$28", "Salt-grilled fish set meal"],
+      ["Seafood Yakimeshi", "$29", "Stir-fried seafood rice"],
+      ["Yaki Udon", "$16", "Stir-fried udon noodles"],
+      ["Soup Udon", "$16", "Udon noodles in hot broth"],
+      ["Stir Fry Veg Set", "$18", "Vegetarian stir-fry set"],
     ],
     "Small plates (beginners)": [
       ["Miso Shiru", "$4", "Miso soup with mixed mushrooms"],
@@ -6374,10 +6389,12 @@
       ["Watami Green Salad", "$12", "Salad mix with avocado"],
     ],
     "Sushi & sashimi": [
-      ["Nigiri Selection (4 pc)", "$12", ""],
-      ["Saba Oshizushi", "$16", "Pressed mackerel"],
-      ["Salmon Oshizushi", "$16", ""],
+      ["Nigiri Selection (3 pc)", "$10", ""],
+      ["Nigiri Set (8 pc + tuna toro maki)", "$44", ""],
+      ["Salmon Oshizushi", "$18", "Pressed salmon over seasoned rice"],
+      ["Saba Oshizushi", "$18", "Pressed mackerel"],
       ["Shiro Maguro Carpaccio", "$16", "Seared albacore with ponzo & scallion"],
+      ["Salmon Carpaccio", "$17", ""],
       ["Sashimi Selection", "$46", "9 pc chef's selection"],
     ],
     "Sweets & drinks": [
@@ -6430,7 +6447,7 @@
       $("#watami-fullmenu").addEventListener("click", () => {
         showModal(`<div class="result"><div class="big-emoji">📜🍣</div>
           <h2>Watami Sushi — the real menu</h2>
-          <p class="mini-sub">14 King St N · hand rolls, bento, donburi, sashimi · the bar seats are the best seats on King Street. Open Tue–Thu 12–9:30pm, Fri–Sat 12–10pm, Sun 12–9pm — closed Mondays.</p>
+          <p class="mini-sub">14 King St N · Watami Sushi &amp; Sake Bar · hand rolls, bento, donburi, sashimi · the bar seats are the best seats on King Street. Open Tue–Thu 12–9:30pm, Fri–Sat 12–10pm, Sun 12–9pm — closed Mondays.</p>
           <div style="max-height:340px;overflow-y:auto;text-align:left">${Object.entries(WATAMI_FULL_MENU).map(([sec, items]) => `<h3 style="margin:10px 0 4px;color:#c0392b">${sec}</h3>${items.map((it) => `<p style="margin:3px 0"><b>${it[0]}</b> <span style="color:#b07f4f">${it[1]}</span>${it[2] ? `<br><span style="font-size:12px;opacity:.8">${it[2]}</span>` : ""}</p>`).join("")}`).join("")}</div>
           <div style="height:10px"></div>
           <button class="big-btn" id="watami-back">↩️ Back to the counter</button>
@@ -6582,18 +6599,21 @@
       ["Pork Belly (Samgyeopsal)", "$20.99", "The classic"],
       ["Thin Sliced Pork Belly", "$20.99", "Grills extra fast"],
       ["Pork Shoulder Butt", "$20.99", ""],
-      ["Marinated Pork Shoulder Butt", "$21.99", ""],
-      ["Pork Jowl (Moksal)", "$21.99", ""],
-      ["Pork Skirt", "$22.99", ""],
+      ["Marinated Pork Shoulder Butt", "$21.99", "Lean and tender with a savoury marinade"],
+      ["Pork Belly with Skin", "$20.99", "More chewy and crispy than pork belly"],
+      ["Pork Jowl (Moksal)", "$21.99", "Tender and fatty — rich and juicy"],
+      ["Pork Skirt", "$22.99", "Herbal seasoning & sesame oil"],
     ],
     "Beef": [
-      ["Beef Short Plate", "$23.99", ""],
-      ["Rib Finger", "$24.99", ""],
-      ["Beef Hanging Tender", "$25.99", ""],
-      ["Chuck Flap", "$26.99", ""],
-      ["Beef Tenderloin", "$26.99", ""],
-      ["Beef Boneless Short Rib (LA Galbi)", "$30.99", "The signature — sweet marinade"],
-      ["Wagyu selections", "$55.99–78.99", "Marbled, sliced at the table"],
+      ["Beef Short Plate", "$23.99", "Thin sliced beef belly — fatty and juicy"],
+      ["Rib Finger", "$24.99", "Slender rib strips, herb-seasoned"],
+      ["Beef Chuck Steak", "$24.99", "Balance of tenderness and meatiness"],
+      ["Beef Hanging Tender", "$25.99", "Meaty and chewy, sesame-oil seasoned"],
+      ["Chuck Flap", "$26.99", "Thinly sliced from the shoulder"],
+      ["Beef Tenderloin", "$26.99", "Medallion cut — less fat, high meatiness"],
+      ["Beef Rib Eye Roll", "$27.99", "Marbled steak — tender and juicy"],
+      ["Beef Boneless Short Rib (LA Galbi)", "$30.99", "The signature meat — thin-medium cut, rich marbling"],
+      ["Wagyu selections", "$55.99–78.99", "Chuck Steak $55.99 · Tenderloin $69.99 · Rib Eye Roll $78.99 (200g servings)"],
     ],
     "Chicken & vegan": [
       ["Marinated Chicken Thigh", "$21.99", ""],
@@ -6606,10 +6626,18 @@
       ["Five seasonal banchan sides", "included", "Refillable, always"],
       ["Doenjang-jjigae soybean stew", "included", "Bubbling in its stone pot"],
     ],
+    "Grill sides & extras": [
+      ["Assorted Mushroom", "$6.99", "Grill-ready mushrooms"],
+      ["Black Tiger Shrimp (5 pc)", "$11.99", "For the grill"],
+      ["Marinated Pork Skin", "$15.99", "150g — chewy, smoky, beloved"],
+    ],
     "Drinks (all non-alcoholic)": [
       ["Sikhye", "$4.50", "Sweet rice drink, served chilled"],
       ["Sujeonggwa", "$4.50", "Cinnamon punch with pine nut"],
-      ["Iced corn tea", "included", "The table pour-over"],
+    ],
+    "Hours": [
+      ["Sunday – Thursday", "12 pm – 12 am", ""],
+      ["Friday – Saturday", "12 pm – 1 am", ""],
     ],
     "House rules": [
       ["Minimum 2 servings", "per table", "The table grill starts with at least two orders"],
