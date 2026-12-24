@@ -386,7 +386,7 @@ Progress auto-saves in your browser (localStorage).
 - 📍 **Placement, honestly** — King Street is fully built out, so both take their true relative positions on the King St N corridor: Ethel's at the north end of the numbered row (past Gold Crown 71, the game's ascending-address edge) and MacGregor's gates at the corridor's King-&-Central corner, next to Starbucks at 95 King St S.
 - ✅ New Round 93 test suite (52 checks — prompts, real menu & specials, trivia/hours, neon, both interiors, interactions, night glow) plus regressions on suites 27/28/32/33/35/67/91/92: all green.
 
-## 🛖 Round 94 — The 1820 Log Schoolhouse Comes to Waterloo Park 📜🕯️ (latest)
+## 🛖 Round 94 — The 1820 Log Schoolhouse Comes to Waterloo Park 📜🕯️
 
 **Waterloo's first school — and Ontario's oldest standing schoolhouse — is now a visitable landmark in the park, verified against the City of Waterloo museum, Historic Waterloo and the heritage register:**
 
@@ -394,6 +394,17 @@ Progress auto-saves in your browser (localStorage).
 - 📜 **Two hundred years of history** — built in **1820** by Pennsylvania German settlers on land conveyed by **Abraham Erb** (five acres, one rood, 25 perches) at **King & Central**, right where MacGregor stands; **Jonathan Good**, first teacher; winter-only terms taught by farmer-teachers. Outgrew by **1842**, it moved to Greenbush (now Kitchener) and became the home of **Levi Carroll** — born enslaved in Maryland, self-emancipated in **1843** via the Underground Railroad; wife Lucretia and son Charles joined him, and the house sheltered friends seeking temporary freedom. Saved from rot by MPP and park commissioner **Isaac E. Bowman**, it moved to Waterloo Park in **1894**; the last class of 1842 reunited beside it in 1895 with teacher Benjamin Burkholder. Restored by Laurel Vocational students in 1971–72, designated under the Heritage Act on **April 23, 2012**, and opened for Doors Open Waterloo Region in 2012–13.
 - 🚪 **Step inside the one-room school** — log walls with V-notch corners and chinking seams, a cast-iron stove, the **A B C blackboard** (schoolbooks were scarce — lessons went on the board, sometimes in German), a window onto farmland toward King & Central, **one-room desks** for the children who walked up to five miles, the **Levi Carroll** memorial panel, and the heritage plaque on its stand. Five coin-earning interactions, plus two new Uptown facts on the community board.
 - ✅ New Round 94 test suite (35 checks — prompts, both story modals, park presence, interior, all interactions, neighbouring spots) plus regressions on suites 91/92/93: all green.
+
+## 🍸 Round 95 — Roost, 85 King St N: the 1871 Banked House 🏠🍸 (latest)
+
+**Uptown's real cocktail-forward pub joins King Street — and the building's whole 150-year story comes with it, verified against roostuptown.ca, the Uptown Waterloo BIA and local news:**
+
+- 🏠 **The house on the hill** — 85 King St N was built as a private residence in **1871** and is a now-rare example of a **banked building** in Waterloo, built into the hillside behind it (it even faced the other way once, before being turned to face King Street). The game's interior shows that hillside through the window, and a brass plaque by the door reads EST. 1871 · BANKED HOUSE.
+- 🍀 **Every era, honestly told** — **Fáilte Irish Pub** (1998; "fáilte" means welcome — Celtic bands, good Guinness pours, haddock fish & chips, a rear patio) → **Becky's Apartment** (2017) → **Dive Bar** (2019–2024) → **Roost** (2025): Jimmy & Terry's pub, social hub and cocktail bar — "a place to Rest", casual but a little elevated.
+- 🍸 **The real signature menu** — Old Fashioned **$12** (bourbon, bitters, sugar, orange twist) · Espresso Martini **$14** (vodka, coffee liqueur, fresh espresso) · Negroni **$13** (gin, Campari, sweet vermouth) · Aperol Spritz **$11** · Whiskey Sour **$13** (bourbon, lemon, egg white, cherry) — plus tonight's off-menu creations, if you ask the bartender. Hours **7 pm–2 am Mon, Tue, Thu, Fri & Sat**, closed Wed & Sun.
+- 🎲 **What's on** — trivia night at 8 pm (teams of 2–6, win bar tabs), live music Thursdays with doors at 7, DJ nights, and movie night on the third Thursday. The interior carries the cocktail board, the Jimmy & Terry bar, the history panel, the what's-on board and the hillside window — five coin interactions plus two new Uptown facts.
+- 📍 **Street presence** — the heritage block on King St N now carries the fourth tenant band, **ROOST · 85 KING ST N**, and the BIA directory kiosk (and the walking-guide modal) list Roost 85 among the real neighbours — Fáilte's address, re-lived.
+- ✅ New Round 95 test suite (33 checks — prompts, real menu, full building history, tenant band, interior, all interactions, King St N row + winter-market slot regressions) plus regressions on suites 91/92/93/94: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

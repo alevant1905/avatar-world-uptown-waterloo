@@ -23,6 +23,7 @@
     { id: "ethels", x: 1775, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
     { id: "macgregor", x: 1845, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
     { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
+    { id: "roost", x: 1745, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
@@ -1164,6 +1165,178 @@
     ];
   }
 
+  /* ---------------- Roost — 85 King St N (round 95) ---------------- */
+  function openRoost() {
+    showModal(`<div class="result"><div class="big-emoji">🍸🏠</div>
+      <h2>Roost — 85 King St N</h2>
+      <p class="mini-sub">"A place to Rest" — Uptown Waterloo's cocktail-forward pub and social hub, housed in an 1871 private residence that is a now-rare example of a banked building, built into the hillside behind it. Casual but a little elevated: expertly mixed drinks without the pretense. Come for the cocktails, stay for the vibe. Open evenings 7 pm–2 am, Monday, Tuesday, Thursday, Friday & Saturday.</p>
+      <button class="big-btn" id="in-roost">🚪 Step inside the Roost</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="roost-menu">🍸 The signature cocktail menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="roost-history">🏠 1871 → Fáilte → Dive Bar → Roost</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-roost").addEventListener("click", () => enterInterior("roost"));
+    $("#roost-menu").addEventListener("click", openRoostMenu);
+    $("#roost-history").addEventListener("click", openRoostHistory);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openRoostMenu() {
+    showModal(`<div class="result">
+      <h2>🍸 Roost Signature Drinks</h2>
+      <p class="mini-sub">85 King St N · crafted without the pretense</p>
+      <p>🥃 <b>Old Fashioned — $12</b> — bourbon, bitters, sugar, orange twist.</p>
+      <p>☕ <b>Espresso Martini — $14</b> — vodka, coffee liqueur, fresh espresso.</p>
+      <p>🍊 <b>Negroni — $13</b> — gin, Campari, sweet vermouth.</p>
+      <p>🫧 <b>Aperol Spritz — $11</b> — Aperol, prosecco, soda, orange.</p>
+      <p>🍋 <b>Whiskey Sour — $13</b> — bourbon, lemon, egg white, cherry.</p>
+      <p class="tiny">Ask your bartender about tonight's off-menu creations · info@roostuptown.ca · Mon, Tue, Thu, Fri & Sat 7 pm–2 am · closed Wed & Sun · @roostuptown.</p>
+      <button class="big-btn" id="rok">Bottoms up.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openRoostHistory() {
+    showModal(`<div class="result">
+      <h2>🏠 The House on the Hill</h2>
+      <p class="mini-sub">85 King St N · built 1871 · a now-rare banked building in Waterloo</p>
+      <p>🏗️ <b>1871</b> — built as a private residence, banked into the hillside behind it — a now-rare example in Waterloo. The house once faced the other way before it was turned to face King Street, and a door was put in.</p>
+      <p>🍀 <b>1998</b> — Fáilte Irish Pub opens ("fáilte" means welcome): live Celtic bands weekly, a good pour of Guinness, haddock fish & chips, a rear patio — and Irish patrons who said it was "about as close to Ireland as you can get."</p>
+      <p>🎉 <b>2017–2024</b> — Becky's Apartment (2017), then Dive Bar (2019–2024): the years Uptown's nightlife block rocked like the one made famous in downtown Kitchener decades ago.</p>
+      <p>🍸 <b>2025</b> — Jimmy & Terry open Roost: a pub, social hub and cocktail bar. Trivia nights for teams of 2–6, live music on Thursdays, DJ nights, and movie night on the third Thursday. A place to Rest — right in Uptown Waterloo.</p>
+      <button class="big-btn" id="rok">Every era left a mark.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function roostSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#1f2f35" : "#2e4147";
+    const wains = night ? "#3a2c1e" : "#5d452c";
+    const wood = night ? "#46301f" : "#7a5c3e";
+    const gold = "#ffd166";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#4a3624"}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="${gold}">🍸 ROOST</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#cfe0e5">A PLACE TO REST · 85 KING ST N · UPTOWN WATERLOO · COCKTAIL-FORWARD PUB</text>
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="#3d2b56"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="#3d2b56" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="#4a3668"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="${gold}"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#3d2b56">KING ST N</text>
+    <!-- the 1871 brass plaque by the door -->
+    <g>
+      <rect x="132" y="300" width="52" height="64" rx="5" fill="#8a6d2f" stroke="#5d4a1e" stroke-width="2.5"/>
+      <text x="158" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#fff3d6">EST. 1871</text>
+      <text x="158" y="332" text-anchor="middle" font-family="Arial" font-size="6" fill="#fff3d6">BANKED HOUSE</text>
+      <text x="158" y="344" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#fff3d6">built into the</text>
+      <text x="158" y="354" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#fff3d6">hillside behind</text>
+    </g>
+    <!-- the signature cocktail board -->
+    <g>
+      <rect x="196" y="140" width="112" height="190" rx="7" fill="#16232a" stroke="${gold}" stroke-width="3"/>
+      <text x="252" y="162" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="${gold}">SIGNATURE DRINKS</text>
+      <path d="M206 170 h92" stroke="${gold}" stroke-width="1.4" opacity=".6"/>
+      <text x="252" y="188" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">OLD FASHIONED — $12</text>
+      <text x="252" y="204" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">ESPRESSO MARTINI — $14</text>
+      <text x="252" y="220" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">NEGRONI — $13</text>
+      <text x="252" y="236" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">APEROL SPRITZ — $11</text>
+      <text x="252" y="252" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">WHISKEY SOUR — $13</text>
+      <path d="M206 262 h92" stroke="${gold}" stroke-width="1" opacity=".4"/>
+      <text x="252" y="278" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#9fc3cd">tonight's off-menu creations —</text>
+      <text x="252" y="290" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#9fc3cd">ask your bartender</text>
+      <text x="252" y="312" text-anchor="middle" font-size="12">🍸</text>
+    </g>
+    <!-- the bar: Jimmy & Terry behind the taps -->
+    <g>
+      <rect x="330" y="200" width="150" height="12" rx="4" fill="${wood}"/>
+      ${[[340, "#7a1f2b"], [362, "#1f6f54"], [384, "#8a6d1f"], [406, "#274b65"], [428, "#6a4c93"], [450, "#b3271e"]].map(([bx, c]) => `<rect x="${bx}" y="168" width="12" height="32" rx="3" fill="${c}" stroke="rgba(255,255,255,.3)" stroke-width="1"/><rect x="${bx + 4}" y="158" width="4" height="10" fill="${c}"/>`).join("")}
+      <rect x="330" y="380" width="150" height="120" rx="6" fill="${wood}" stroke="#4a3624" stroke-width="3"/>
+      <rect x="338" y="392" width="134" height="30" rx="4" fill="rgba(255,255,255,.08)"/>
+      <text x="398" y="412" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="${gold}">JIMMY & TERRY</text>
+      <g><circle cx="368" cy="352" r="13" fill="#e8b88a"/><path d="M355 348 q13 -11 26 0 l-2 -8 q-11 -7 -22 0 Z" fill="#4a3320"/><rect x="356" y="365" width="24" height="16" rx="5" fill="#3d2b56"/></g>
+      <g><circle cx="428" cy="352" r="13" fill="#d9a066"/><path d="M415 346 q13 -10 26 2 l-3 -9 q-10 -6 -20 1 Z" fill="#2b2118"/><rect x="416" y="365" width="24" height="16" rx="5" fill="#1f6f54"/></g>
+      <g><path d="M388 372 l14 0 l-7 10 Z" fill="#cfe8f7" stroke="#fff" stroke-width="1"/><path d="M395 382 v8 M390 390 h10" stroke="#cfe8f7" stroke-width="2"/><circle cx="395" cy="370" r="2.4" fill="#e5533d"/></g>
+    </g>
+    <!-- the history panel: 1871 → Fáilte → Dive Bar → Roost -->
+    <g>
+      <rect x="500" y="150" width="110" height="180" rx="6" fill="#f2ead6" stroke="#5d452c" stroke-width="3.5"/>
+      <text x="555" y="170" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#3d2b56">THE HOUSE ON THE HILL</text>
+      <path d="M510 178 h90" stroke="#5d452c" stroke-width="1.2" opacity=".5"/>
+      <text x="555" y="196" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a3624">1871 — built as a residence,</text>
+      <text x="555" y="207" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a3624">banked into the hillside</text>
+      <text x="555" y="224" text-anchor="middle" font-family="Arial" font-size="7" fill="#1f6f54">1998 — Fáilte Irish Pub</text>
+      <text x="555" y="235" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">"fáilte" means welcome</text>
+      <text x="555" y="252" text-anchor="middle" font-family="Arial" font-size="7" fill="#7a1f2b">2017 — Becky's Apartment</text>
+      <text x="555" y="269" text-anchor="middle" font-family="Arial" font-size="7" fill="#274b65">2019 — Dive Bar</text>
+      <text x="555" y="286" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6d1f">2025 — ROOST opens</text>
+      <text x="555" y="306" text-anchor="middle" font-size="11">🏠</text>
+      <text x="555" y="322" text-anchor="middle" font-family="Arial" font-size="6" fill="#4a3624">a now-rare example in Waterloo</text>
+    </g>
+    <!-- window: the banked hillside -->
+    <g>
+      <rect x="630" y="150" width="90" height="150" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
+      <rect x="638" y="158" width="74" height="134" rx="3" fill="#cfe8f7"/>
+      <path d="M638 240 q24 -44 74 -52 v104 h-74 Z" fill="#8fd07c"/>
+      <path d="M638 268 q30 -10 74 -14 v38 h-74 Z" fill="#7fc8e8" opacity=".7"/>
+      <circle cx="660" cy="184" r="9" fill="#ffd166" opacity=".9"/>
+      <path d="M675 158 v134 M638 225 h74" stroke="#f2ead6" stroke-width="3"/>
+      ${ifWeatherBits(640, 162, 70, 120)}
+      <text x="675" y="316" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#cfe0e5">the hillside the house is banked into</text>
+    </g>
+    <!-- events & hours board -->
+    <g>
+      <rect x="622" y="340" width="130" height="120" rx="6" fill="#16232a" stroke="#3d5a63" stroke-width="3"/>
+      <text x="687" y="360" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${gold}">WHAT'S ON</text>
+      <text x="687" y="378" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">TRIVIA NIGHT · 8 PM · teams of 2–6</text>
+      <text x="687" y="392" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">LIVE MUSIC THU · doors 7 pm</text>
+      <text x="687" y="406" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">DJ nights · movie night 3rd Thu</text>
+      <path d="M632 414 h110" stroke="${gold}" stroke-width="1" opacity=".4"/>
+      <text x="687" y="428" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#9fc3cd">MON TUE THU FRI SAT · 7 PM–2 AM</text>
+      <text x="687" y="442" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#9fc3cd">closed Wed & Sun · @roostuptown</text>
+    </g>`;
+  }
+
+  function roostHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 155, emoji: "🪧", label: "Read the 1871 brass plaque", fn: () => {
+          if (!st.done.roostPlaque) { st.done.roostPlaque = true; GameAPI.save(); addCoins(1); }
+          toast("🪧 EST. 1871 — a private residence banked into the hillside behind it, a now-rare example in Waterloo. The house even faced the other way once, before it was turned to face King Street. +1 🪙");
+        } },
+      { x: 235, emoji: "🍸", label: "Read the signature cocktail board", fn: () => {
+          if (!st.done.roostMenu) { st.done.roostMenu = true; GameAPI.save(); addCoins(1); }
+          toast("🍸 Old Fashioned $12 · Espresso Martini $14 · Negroni $13 · Aperol Spritz $11 · Whiskey Sour $13 — and tonight's off-menu creations, if you ask the bartender nicely. +1 🪙");
+          beep(587, 0.06, "triangle"); beep(740, 0.08, "triangle", 0.05, 0.09);
+        } },
+      { x: 385, emoji: "🍹", label: "Chat with Jimmy & Terry at the bar", fn: () => {
+          if (!st.done.roostBar) { st.done.roostBar = true; GameAPI.save(); addCoins(1); }
+          toast("🍹 Jimmy & Terry — the guys behind the Roost — pour without the pretense: 'casual but a little elevated.' A place to Rest, and the whole uptown night block says thanks. +1 🪙");
+        } },
+      { x: 535, emoji: "📜", label: "Read the history panel", fn: () => {
+          if (!st.done.roostHistory) { st.done.roostHistory = true; GameAPI.save(); addCoins(1); }
+          toast("📜 1871 residence → 1998 Fáilte Irish Pub ('fáilte' means welcome, with its Celtic bands and good pours) → Becky's Apartment → Dive Bar → 2025: Roost. Every era of uptown left a mark on this house. +1 🪙");
+        } },
+      { x: 655, emoji: "⛰️", label: "Look at the banked hillside", fn: () => {
+          toast("⛰️ Through the window: the grassy bank the house is built into — that's what makes it a 'banked' building. In summer the hill glows; in winter it's all white and quiet.");
+          beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.08);
+        } },
+      { x: 745, emoji: "🎲", label: "Check what's on", fn: () => {
+          if (!st.done.roostEvents) { st.done.roostEvents = true; GameAPI.save(); addCoins(1); }
+          toast("🎲 Trivia night at 8 (teams of 2–6, win bar tabs), live music Thursdays with doors at 7, DJ nights, and movie night on the third Thursday. Open 7 pm–2 am Mon, Tue, Thu, Fri & Sat. +1 🪙");
+        } },
+    ];
+  }
+
   /* ---------------- 1820 Log Schoolhouse — Waterloo Park (round 94) ---------------- */
   function openLogSchool() {
     showModal(`<div class="result"><div class="big-emoji">🛖📜</div>
@@ -1800,13 +1973,13 @@
       ${tower}
       ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(558, 134, FEET - 414 + 34, "WHITE RABBIT PH · 47 KING ST N", "#14532d", "#fff"))}
       ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166") + band(710, 114, FEET - 420 + 34, "GRILLIES · 50 KING ST N", "#33415c", "#fff"))}
-      ${bldg(834, 132, 412, "#75604e", "#ddd0b8", band(842, 116, FEET - 412 + 13, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166") + band(842, 116, FEET - 412 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff") + band(842, 116, FEET - 412 + 55, "ETHEL'S LOUNGE · 114 KING ST N", "#3a1f4d", "#ff9ecf"))}
+      ${bldg(834, 132, 412, "#75604e", "#ddd0b8", band(842, 116, FEET - 412 + 13, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166") + band(842, 116, FEET - 412 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff") + band(842, 116, FEET - 412 + 55, "ETHEL'S LOUNGE · 114 KING ST N", "#3a1f4d", "#ff9ecf") + band(842, 116, FEET - 412 + 76, "ROOST · 85 KING ST N", "#7a1f4e", "#ffd9e8"))}
     </g>`;
   }
 
   /* round 71: a BIA-style King St N directory kiosk on the sidewalk */
   function dirKiosk(x) {
-    const rows = ["59 HUETHER HOTEL", "35 OLD POST OFFICE", "PRINCESS TWIN · 46", "KATSUYA 23 · CHAMPA 21", "WATAMI 14 · DALDONGNAE 51", "FAILTE 85 · CAESAR BAR 90", "OLD GOAT BOOKS · 8 WILLIAM ST E", "↑ PUBLIC SQUARE · ION →"];
+    const rows = ["59 HUETHER HOTEL", "35 OLD POST OFFICE", "PRINCESS TWIN · 46", "KATSUYA 23 · CHAMPA 21", "WATAMI 14 · DALDONGNAE 51", "ROOST 85 · CAESAR BAR 90", "OLD GOAT BOOKS · 8 WILLIAM ST E", "↑ PUBLIC SQUARE · ION →"];
     const list = rows.map((r, i) => `<text x="${x + 23}" y="${492 + i * 9}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#33424e">${r}</text>`).join("");
     return `
     <g>
@@ -3996,7 +4169,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -4437,7 +4610,7 @@
     "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
     "📮 The old Post Office at 35 King St N opened in 1913 with its clock tower; the Old Firehall Dessert Café sits beside it today.",
     "🎬 The Princess Twin Cinemas at 46 King St N have been Uptown's picture house for decades — double features and popcorn on King St N.",
-    "🍺 King St N's real neighbour row: Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture, Carry-On Comics, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown Brewery, Failte Irish Pub, 1858 Caesar Bar, Old Goat Books, Ethel's Lounge and Midnight Run Café.",
+    "🍺 King St N's real neighbour row: Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture, Carry-On Comics, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown Brewery, Roost (formerly Failte Irish Pub), 1858 Caesar Bar, Old Goat Books, Ethel's Lounge and Midnight Run Café.",
     "🏛️ Waterloo Public Square opened in May 2009 on the site of the old Waterloo Square Mall — and won a National Urban Design Award in 2010.",
     "⛲ The square's fountain has a water wall and cascading pools that light up at night — in winter the water is shut off and the rink takes over, open 9 a.m. to 10 p.m.",
     "🍃 The square's shade structures are giant leaf-shaped wood-slat canopies on steel posts, inspired by the city's history.",
@@ -4453,6 +4626,8 @@
     "🏫 MacGregor Public School (32 Central St, grades 6–8, French immersion) began on Abraham Erb's farm at King & Central: Erb built a log schoolhouse there in 1820 and Jonathan Good was the first teacher. The log school still stands in Waterloo Park as a historic landmark.",
     "🛖 The 1820 Log Schoolhouse in Waterloo Park is the oldest standing schoolhouse in Ontario — hand-hewn squared logs with V-notched corners, chinked with lime mortar, not a nail in sight. It stood at King & Central until 1842, when the stone Central School replaced it.",
     "🕯️ Between school and the park, the log schoolhouse was the home of Levi Carroll — born enslaved in Maryland, self-emancipated in 1843 via the Underground Railroad. Isaac E. Bowman campaigned to save it and the town moved it to the park in 1894. Today it stands as a tribute to education and Black resilience.",
+    "🍸 Roost at 85 King St N — 'a place to Rest' — is Uptown's cocktail-forward pub and social hub: Old Fashioned $12, Espresso Martini $14, Negroni $13, Aperol Spritz $11, Whiskey Sour $13. Open 7 pm–2 am Monday, Tuesday, Thursday, Friday & Saturday.",
+    "🏠 85 King St N was built as a private residence in 1871 and is a now-rare example of a banked building — built into the hillside behind it. It has been Fáilte Irish Pub (from 1998), Becky's Apartment, Dive Bar, and since 2025, Roost.",
   ];
 
   function ifMarkers(list) {
@@ -6213,8 +6388,8 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
-      <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Failte Irish 85 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
+      <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
+      <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
@@ -6905,6 +7080,7 @@
     ethels: { svg: ethelsSvg, hotspots: ethelsHotspots },
     macgregor: { svg: macGregorSvg, hotspots: macGregorHotspots },
     logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
+    roost: { svg: roostSvg, hotspots: roostHotspots },
   };
 
   function openPub() {
