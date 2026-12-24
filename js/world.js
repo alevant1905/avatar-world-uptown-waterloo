@@ -5832,6 +5832,8 @@
     "🧱 The library is red pressed brick from Milton with sandstone from the Credit River Valley, designed by architect Charles Moogk in the Classical Revival style — Waterloo's only historic public building with a virtually unchanged façade.",
     "🏛️ When the library outgrew its building (the new one opened at 35 Albert St in 1966), the Carnegie building became a police detachment — and since 1990 it has been Habitat for Humanity Canada's head office. Its first children's story hour was in 1922.",
     "🍦 Four All Ice Cream stirs its pints in the Waterloo Region — 21 flavours on the board, from Birthday Cake to Hokey Pokey.",
+    "🍦 Four All was founded by UW chemical-engineering alum Ajoa Mintah — and the ice cream is made with Guernsey cow's milk, which folks with milk sensitivities often tolerate better. Gluten-free waffle cones, dairy-free whipped cream, vegan options.",
+    "🍦 The Four All board works in fours: four standard flavours — Vanilla Bean, Chocolate Milk, Salted Caramel & Mad Cat Espresso — plus four new rotating varieties every month. The Uptown shop's entrance is on Willis Way at 75 King St. S.",
     "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
     "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
     "📮 The old Post Office at 35 King St N opened in 1913 with its clock tower; the Old Firehall Dessert Café sits beside it today.",
@@ -7216,7 +7218,10 @@
         <div style="height:8px"></div>
         <button class="big-btn" id="in-fourall">🚪 Step inside the scoop shop</button>
         <div style="height:8px"></div>
-        <button class="big-btn" id="rok">Just browsing</button></div>`);
+        <button class="big-btn" id="ice-about">🐄 The Four All story — founder, Guernsey milk &amp; the 4+4 board</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Just browsing</button>
+        <p class="tiny">75 King St. S, Unit 56 — entrance on Willis Way · (519) 888-8387 · fourall.ca · open year-round.</p></div>`);
       document.querySelectorAll(".ice-order").forEach((btn) =>
         btn.addEventListener("click", () => {
           addCoins(3);
@@ -7231,6 +7236,8 @@
           <div style="max-height:340px;overflow-y:auto;text-align:left">
             ${FOURALL_BOARD.map((f) => `<p style="margin:3px 0"><b>🍨 ${f}</b></p>`).join("")}
           </div>
+          <p class="mini-sub" style="margin-top:6px">4️⃣ The board works in fours: four standard flavours — Vanilla Bean, Chocolate Milk, Salted Caramel &amp; Mad Cat Espresso (beans from a Cambridge roaster) — plus four new rotating varieties every month.</p>
+          <p class="mini-sub">🌞 Summer 2026 seasonal four: Lemon Lavender Blueberry (GF) · Goose Tracks (GF — matcha with white chocolate almond bark) · Roasted Strawberry Rhubarb Sorbet (V, GF) · Zobo Hibiscus Sherbet (V, GF — hibiscus, ginger, clove, star anise &amp; lemon).</p>
           <div style="height:10px"></div>
           <button class="big-btn" id="ice-back">↩️ Back to the counter</button>
           <div style="height:8px"></div>
@@ -7239,9 +7246,23 @@
         $("#rok").addEventListener("click", closeModal);
       });
       $("#in-fourall").addEventListener("click", () => enterInterior("fourall"));
+      $("#ice-about").addEventListener("click", openIceCreamAbout);
       $("#rok").addEventListener("click", closeModal);
     };
     draw(null);
+  }
+
+  function openIceCreamAbout() {
+    showModal(`<div class="result"><div class="big-emoji">🐄🍦</div>
+      <h2>The Four All Story</h2>
+      <p class="mini-sub">75 King St. S, Unit 56, Waterloo — entrance on Willis Way · (519) 888-8387 · fourall.ca</p>
+      <p>🎓 <b>The founder</b> — <b>Ajoa Mintah</b> graduated from UW's chemical engineering program, worked six years in the automotive sector and nine as a consultant — then took a course on food process engineering and came up with the idea to make ice cream. Four All was born: locally sourced, all-natural, and well-tolerated by folks with milk sensitivities.</p>
+      <p>🐄 <b>The Guernsey milk</b> — the ice cream is made with milk from <b>Guernsey cows</b>, whose milk protein is typically better tolerated. Plus <b>gluten-free waffle cones</b>, <b>dairy-free whipped cream</b> and vegan options — nobody gets left out of the scoop line.</p>
+      <p>4️⃣ <b>The board works in fours</b> — four standard flavours: Vanilla Bean, Chocolate Milk, Salted Caramel &amp; <b>Mad Cat Espresso</b> (beans from a Cambridge roaster) — plus <b>four new rotating varieties every month</b>. Summer 2026's seasonal four: Lemon Lavender Blueberry (GF), Goose Tracks (GF — matcha with white chocolate almond bark), Roasted Strawberry Rhubarb Sorbet (V, GF) and Zobo Hibiscus Sherbet (V, GF — hibiscus, ginger, clove, star anise &amp; lemon).</p>
+      <p>🏭 <b>Two scoop shops</b> — Uptown Waterloo at 75 King St. S (this one) and the <b>DTK Factory &amp; Scoop Shop at 97 King St. W, Kitchener</b> · (519) 745-0091. Free local pickup (ready within 24 hours) and delivery within 72 hours to Kitchener, Waterloo, Cambridge, Guelph, Elmira &amp; St. Jacobs.</p>
+      <p class="tiny">4.6★ from 1,100+ Google reviews · open year-round · Uptown hours: closed Mondays · Tue–Thu 2–9pm · Fri &amp; Sat 12–10pm · Sun 12–9pm.</p>
+      <button class="big-btn" id="rok">Guernsey milk, four in fours — worth the scoop.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
   }
 
   function openMural() {
@@ -9312,6 +9333,8 @@
     <g> <!-- today's scoops board -->
       <rect x="330" y="318" width="180" height="34" rx="6" fill="#2a9d8f"/>
       <text x="420" y="340" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#fff">TODAY: HOKEY POKY + BIRTHDAY CAKE</text>
+      <rect x="330" y="354" width="180" height="16" rx="4" fill="#e05780"/>
+      <text x="420" y="365" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">75 KING ST S · UNIT 56 · ENTRANCE ON WILLIS WAY</text>
     </g>
     <g> <!-- display case -->
       <rect x="280" y="400" width="280" height="70" rx="6" fill="#fdf6ec" stroke="#e05780" stroke-width="4"/>

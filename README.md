@@ -456,7 +456,7 @@ Progress auto-saves in your browser (localStorage).
 - 📍 **Placement** — right at the building's front steps (x=765), between the bench/mailbox finds and the Winterloo Snow King quest spot at the gazebo — all regressions verified intact, including the real Waterloo Public Library up the street at 624 (35 Albert St).
 - ✅ New Round 100 test suite (39 checks — prompts, full story & today modals, façade details, interior, all interactions, Albert St neighbour regressions) plus regressions on suites 91–99: all green. **One hundred rounds of Uptown Waterloo.** 🍁
 
-## 📚 Round 101 — Words Worth Books, 96 King St S 🕵️📖 (latest)
+## 📚 Round 101 — Words Worth Books, 96 King St S 🕵️📖
 
 **Uptown's real independent bookshop — verified against wordsworthbooks.com and its 40-year coverage — joins King St S, right next door to Starbucks (95 vs 96):**
 
@@ -467,6 +467,18 @@ Progress auto-saves in your browser (localStorage).
 - 🕯️ **The enterable interior** — new-arrivals & Canadian-fiction tables, the Mystery wall, the **children's reading nook** (cushions, picture books, one more story), the **special-orders desk** (5M+ titles, holds for pickup), the **book-clubs corkboard**, the **staff-picks shelf** and the **40th-anniversary poster** — seven coin interactions.
 - 📌 Two new Uptown facts join the community board (42 years at 96 · the 2011 staff buyout).
 - ✅ New Round 101 test suite (41 checks — prompts, story & clubs modals, blade sign, kiosk listing, interior, all interactions, King St S neighbour regressions incl. the Starbucks/Abe Erb bands) plus regressions on suites 91–100: all green.
+
+## 🍦 Round 102 — Four All Ice Cream, Verified to the Letter 🐄🌞 (latest)
+
+**The Uptown scoop shop's real flavours were already on the board — this round verifies them against fourall.ca (Nov 2026), the shop's FAQ and UW Imprint (July 2026), and fills in everything the real shop has that the game didn't yet say:**
+
+- 📍 **The real shop, finally named** — Four All's Uptown scoop shop is at **75 King St. S, Unit 56 — entrance on Willis Way** · (519) 888-8387 · fourall.ca · open year-round. The counter modal now carries the address, and the interior's scoops board grew a pink address plaque (75 KING ST S · UNIT 56 · ENTRANCE ON WILLIS WAY).
+- 🐄 **The founder's story** — **Ajoa Mintah**: UW chemical-engineering alum, six years in the automotive sector, nine as a consultant — then a food-process-engineering course and an idea to make ice cream. The ice cream is made with **Guernsey cow's milk** (protein typically better tolerated with milk sensitivities), with **gluten-free waffle cones**, **dairy-free whipped cream** and vegan options.
+- 4️⃣ **The board works in fours** — four standard flavours (**Vanilla Bean, Chocolate Milk, Salted Caramel & Mad Cat Espresso** — beans from a Cambridge roaster) plus **four new rotating varieties every month**, now explained on the full flavour board.
+- 🌞 **Summer 2026's seasonal four** — Lemon Lavender Blueberry (GF) · Goose Tracks (GF — matcha with white chocolate almond bark) · Roasted Strawberry Rhubarb Sorbet (V, GF) · Zobo Hibiscus Sherbet (V, GF — hibiscus, ginger, clove, star anise & lemon).
+- 🏭 **Two scoop shops & delivery** — the DTK Factory & Scoop Shop at **97 King St. W, Kitchener** · (519) 745-0091; free local pickup (ready within 24 hours) and delivery within 72 hours to Kitchener, Waterloo, Cambridge, Guelph, Elmira & St. Jacobs. 4.6★ from 1,100+ Google reviews.
+- 📌 Two new Uptown facts join the community board (the founder & the 4+4 board).
+- ✅ New Round 102 test suite (26 checks — address, story, 4+4 rotation, seasonal fours, DTK shop, interior plaque, facts, trail regressions) plus regressions on suites 91–101: all green — including test91's original Four All pins (21 pints, hours, pricing, Fill Your Box).
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
