@@ -38,6 +38,7 @@
     { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
     { id: "timhortons", x: 1145, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
     { id: "starbucks", x: 1932, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "princesstwin", x: 1478, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
     { id: "kiosk",     x: 956,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
   ];
@@ -1715,6 +1716,7 @@
       <circle cx="12.5" cy="-14.5" r="1" fill="#ffd166"/>
     </g>
     ${seams(0, 960)}
+    ${princessEntrance()}
     ${princessMarquee()}
     <g transform="translate(220 ${FEET})"> <!-- Snow Cone Hut (Winterloo) -->
       <rect x="-30" y="-64" width="60" height="64" rx="6" fill="#cfe8f7" stroke="#9cc3d8" stroke-width="4"/>
@@ -2924,7 +2926,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin") })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -5052,6 +5054,48 @@
       .catch(() => { /* offline: the embedded listings stay on the marquee */ });
   }
 
+  /* round 88: the Princess Twin's street entrance — a bulb-lined vestibule that
+     projects from the heritage block right under the big marquee, with a live
+     lightbox over the doors showing tonight's first feature. Walk up on King St
+     and press E to step straight into the lobby. */
+  function princessEntrance() {
+    let lightbox = "SEE YOU AT THE BOX OFFICE";
+    try {
+      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
+      if (films.length && films[0].title) lightbox = films[0].title.toUpperCase();
+    } catch (e) { /* default line stands */ }
+    let bulbs = "";
+    for (let i = 0; i < 6; i++) bulbs += `<circle class="marquee-bulb" cx="${545 + i * 12}" cy="413" r="1.6" fill="#ffe9a0" style="animation-delay:${(-(i * 0.24)).toFixed(2)}s"/>`;
+    return `
+    <g> <!-- Princess Twin street entrance — 46 King St N -->
+      <rect x="543" y="404" width="70" height="156" fill="#4a1622" stroke="#2b1d3a" stroke-width="2"/>
+      <rect x="543" y="404" width="8" height="156" fill="#7a1f2b"/>
+      <rect x="605" y="404" width="8" height="156" fill="#7a1f2b"/>
+      <!-- live lightbox over the doors: tonight's first feature -->
+      <rect x="553" y="350" width="50" height="34" rx="4" fill="#2b1d3a" stroke="#ffd166" stroke-width="2"/>
+      <text x="578" y="361" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#ffd166">TONIGHT ON SCREEN</text>
+      <text x="578" y="375" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#fff" textLength="44" lengthAdjust="spacingAndGlyphs">${lightbox}</text>
+      <!-- bulb-lined canopy -->
+      <rect x="536" y="388" width="84" height="22" rx="4" fill="#7a1f2b" stroke="#ffd166" stroke-width="2"/>
+      <text x="578" y="397.5" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.5" fill="#ffd166">PRINCESS TWIN</text>
+      <text x="578" y="406" text-anchor="middle" font-family="Arial" font-size="5" fill="#ffe9a0">46 KING ST N</text>
+      ${bulbs}
+      <!-- glass double doors -->
+      <rect x="556" y="420" width="44" height="140" fill="#2b1d3a" stroke="#ffd166" stroke-width="2"/>
+      <rect x="560" y="426" width="16" height="96" rx="2" fill="#31456e" opacity=".9"/>
+      <rect x="580" y="426" width="16" height="96" rx="2" fill="#31456e" opacity=".9"/>
+      <path d="M568 426 V522 M588 426 V522" stroke="#ffd166" stroke-width="1" opacity=".5"/>
+      <rect x="573" y="474" width="3" height="22" rx="1.5" fill="#ffd166"/>
+      <rect x="580" y="474" width="3" height="22" rx="1.5" fill="#ffd166"/>
+      <text x="578" y="464" text-anchor="middle" font-size="9">🎬</text>
+      <rect x="560" y="530" width="36" height="26" fill="#3a2430"/>
+      <!-- red carpet + stanchions on the sidewalk -->
+      <rect x="560" y="556" width="36" height="4" fill="#b0233a"/>
+      <rect x="546" y="540" width="4" height="20" rx="2" fill="#c9a227"/><circle cx="548" cy="538" r="3.2" fill="#ffd166"/>
+      <rect x="606" y="540" width="4" height="20" rx="2" fill="#c9a227"/><circle cx="608" cy="538" r="3.2" fill="#ffd166"/>
+    </g>`;
+  }
+
   /* the glowing king-street marquee over the Princess Twin's roofline */
   function princessMarquee() {
     let line = "SEE YOU AT THE BOX OFFICE";
@@ -5171,6 +5215,37 @@
     for (let i = 0; i < 9; i++) bulbs += `<circle class="marquee-bulb" cx="${246 + i * 26}" cy="150" r="2.2" fill="#ffe9a0" style="animation-delay:${(-(i * 0.2)).toFixed(2)}s"/>`;
     let carpet = "";
     for (let i = 0; i < 8; i++) carpet += `<path d="M${60 + i * 95} 560 L${110 + i * 95} 470" stroke="rgba(255,209,102,.14)" stroke-width="3"/>`;
+    /* round 88: the poster cases turn nightly with the REAL listings — titles,
+       ratings and showtimes are generated from princessData (live from
+       showtimes.json, offline fallback embedded), never hardcoded. */
+    let posterHTML = "";
+    try {
+      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
+      const emo = (t) => (/dune|desert|sand|arrakeen/i.test(t) ? "🏜️" : /muppet|christmas|carol/i.test(t) ? "🎭" : /debut|musical|stage|theatre/i.test(t) ? "🎭" : "🎬");
+      const f0 = films[0], f1 = films[1];
+      posterHTML = `
+      <rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/>
+      <rect x="496" y="172" width="100" height="120" rx="4" fill="url(#posterGrad)"/>
+      <defs><linearGradient id="posterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a3e"/><stop offset="1" stop-color="#5a3a1e"/></linearGradient></defs>
+      ${f0
+        ? `<text x="546" y="224" text-anchor="middle" font-size="28">${emo(f0.title || "")}</text>
+      <text x="546" y="252" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff" textLength="92" lengthAdjust="spacingAndGlyphs">${(f0.title || "TONIGHT").toUpperCase()}</text>
+      <text x="546" y="268" text-anchor="middle" font-family="Arial" font-size="6" fill="#ffe9a0" textLength="92" lengthAdjust="spacingAndGlyphs">${(f0.times || []).slice(0, 3).join(" · ")}</text>
+      ${f0.rating ? `<text x="546" y="282" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">RATED ${f0.rating}</text>` : ""}`
+        : `<text x="546" y="240" text-anchor="middle" font-size="28">🎬</text>`}
+      <text x="546" y="308" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">TONIGHT</text>
+      <text x="546" y="322" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2d9c8">THE TWIN · 46 KING ST N</text>
+      <rect x="620" y="180" width="90" height="130" rx="6" fill="#1e3d2f" stroke="#7a5c48" stroke-width="4"/>
+      ${f1
+        ? `<text x="665" y="228" text-anchor="middle" font-size="22">${emo(f1.title || "")}</text>
+      <text x="665" y="258" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166" textLength="82" lengthAdjust="spacingAndGlyphs">${(f1.title || "").toUpperCase()}</text>
+      <text x="665" y="274" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2d9c8" textLength="82" lengthAdjust="spacingAndGlyphs">${(f1.times || []).slice(0, 2).join(" · ")}</text>`
+        : `<text x="665" y="238" text-anchor="middle" font-size="20">🎟️</text>
+      <text x="665" y="264" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffd166">SEE THE BOARD</text>`}
+      <text x="665" y="322" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">${f1 ? "ALSO TONIGHT" : "LISTINGS BOARD →"}</text>`;
+    } catch (e) {
+      posterHTML = `<rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/><text x="546" y="250" text-anchor="middle" font-size="28">🎬</text><text x="546" y="300" text-anchor="middle" font-family="Arial" font-size="8" fill="#ffd166">TONIGHT</text>`;
+    }
     return `
     <rect width="780" height="470" fill="#4a2230"/>
     <rect width="780" height="24" fill="#2b1d3a"/>
@@ -5206,19 +5281,19 @@
       ${boardLines}
       <text x="352" y="322" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#c9a227">live from princesscinemas.com</text>
     </g>
-    <!-- poster case -->
+    <!-- round 88: Theatre 1 doors under the board — peep at tonight's feature -->
     <g>
-      <rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/>
-      <rect x="496" y="172" width="100" height="120" rx="4" fill="url(#posterGrad)"/>
-      <defs><linearGradient id="posterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a3e"/><stop offset="1" stop-color="#5a3a1e"/></linearGradient></defs>
-      <circle cx="546" cy="212" r="22" fill="#e8c87e" opacity=".85"/>
-      <path d="M524 232 q22 -18 44 0" stroke="#5a3a1e" stroke-width="3" fill="none"/>
-      <text x="546" y="308" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">THE DEBUT</text>
-      <text x="546" y="322" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2d9c8">6× GOLDEN GLOBE NOMINEE</text>
-      <rect x="620" y="180" width="90" height="130" rx="6" fill="#1e3d2f" stroke="#7a5c48" stroke-width="4"/>
-      <text x="665" y="240" text-anchor="middle" font-size="22">🏜️</text>
-      <text x="665" y="322" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">DUNE: PART THREE</text>
+      <rect x="318" y="336" width="84" height="16" rx="3" fill="#2b1d3a" stroke="#ffd166" stroke-width="1.5"/>
+      <text x="360" y="347.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THEATRE 1</text>
+      <rect x="322" y="356" width="76" height="114" fill="#3a1420" stroke="#ffd166" stroke-width="2"/>
+      <rect x="327" y="362" width="30" height="102" rx="3" fill="#5a1f2d" stroke="#c9a227" stroke-width="1.5"/>
+      <rect x="363" y="362" width="30" height="102" rx="3" fill="#5a1f2d" stroke="#c9a227" stroke-width="1.5"/>
+      <circle cx="354" cy="416" r="2.6" fill="#ffd166"/><circle cx="366" cy="416" r="2.6" fill="#ffd166"/>
+      <text x="360" y="392" text-anchor="middle" font-size="11">🤫</text>
+      <rect x="336" y="470" width="48" height="5" fill="#b0233a"/>
     </g>
+    <!-- poster case — turns nightly with the real listings (round 88) -->
+    ${posterHTML}
     <!-- round 82: the Odeon Gallery plaque — monthly exhibits by local artists -->
     <rect x="490" y="338" width="82" height="14" rx="3" fill="#2b1d3a" stroke="#7a5c48" stroke-width="1.5"/>
     <text x="531" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ODEON GALLERY</text>
@@ -5258,8 +5333,39 @@
         toast(`🎬 Tonight at the Twin: ${tonight}. The bulbs blink twice — showtime's in an hour.`);
         beep(440, 0.06, "triangle"); beep(554, 0.08, "sine", 0.04, 0.07);
       }),
+      spot(360, "🎥", "Peep into Theatre 1", () => {
+        let films = [];
+        try { films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || []; } catch (e) { /* default stands */ }
+        const f = films[0] || null;
+        const title = f && f.title ? f.title : "tonight's feature";
+        const times = f && f.times && f.times.length ? f.times.join(" · ") : "see the board";
+        const first = !st.done.theatrePeep;
+        if (first) { st.done.theatrePeep = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+        showModal(`<div class="result"><div class="big-emoji">🎥🍿</div>
+          <h2>Theatre 1 — peeking in</h2>
+          <svg viewBox="0 0 320 170" style="width:100%;max-width:340px;display:block;margin:8px auto">
+            <rect width="320" height="170" rx="8" fill="#14101c"/>
+            <defs><linearGradient id="t1grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c5e"/><stop offset="1" stop-color="#14101c"/></linearGradient></defs>
+            <polygon points="160,166 34,20 286,20" fill="#ffe9a0" opacity=".07"/>
+            <rect x="24" y="18" width="272" height="110" rx="4" fill="url(#t1grad)" stroke="#2b1d3a" stroke-width="2"/>
+            <text x="160" y="64" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="15" fill="#ffd166" textLength="240" lengthAdjust="spacingAndGlyphs">${title}</text>
+            <text x="160" y="86" text-anchor="middle" font-family="Arial" font-size="8.5" fill="#f2d9c8" textLength="240" lengthAdjust="spacingAndGlyphs">TONIGHT · ${times}</text>
+            <text x="160" y="110" text-anchor="middle" font-size="15">🎬✨🎬</text>
+            ${Array.from({ length: 8 }, (_, i) => `<circle cx="${28 + i * 38}" cy="148" r="9" fill="#2b1d3a"/><rect x="${20 + i * 38}" y="154" width="16" height="10" rx="4" fill="#2b1d3a"/>`).join("")}
+          </svg>
+          <p class="mini-sub">${f && f.synopsis ? f.synopsis : "The projector whirs; the reel threads itself. Shhh — the trailers are about to start."}</p>
+          <p class="tiny">🕐 Tonight at the Twin: ${times}${films[1] ? " · also " + films[1].title : ""} · stadium seating since January 2005 · the Twin screens first-run indies and blockbusters alike.</p>
+          ${first ? '<p class="payout">+2 🪙 — the usher mouthed "nice seat choice."</p>' : ""}
+          <button class="big-btn" id="rok">Shhh. Enjoy the show.</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      }),
       spot(455, "🖼️", "Study the poster case", () => {
-        toast("🖼️ Julianne Moore becomes a method actor for Jesse Eisenberg's musical comedy — six Golden Globe nominations, and a popcorn-soggy napkin of a review that said 'wilder'.");
+        let titles = "tonight's features";
+        try {
+          const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
+          if (films.length) titles = films.map((f) => f.title).join(" & ");
+        } catch (e) { /* default stands */ }
+        toast(`🖼️ The cases turn nightly with the real listings — tonight: ${titles}. Fresh lightboxes straight from princesscinemas.com, glowing on King St.`);
         heartBurst(inside.px, IFEET - 120); beep(392, 0.06);
       }),
       spot(520, "🖼️", "Visit the Odeon Gallery", () => {

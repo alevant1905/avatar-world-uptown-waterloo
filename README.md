@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 📱 Round 87 — True iPhone Widescreen Fit: The View Now Breathes With Your Screen 📐✨ (latest)
+## 🎬 Round 88 — The Princess Twin Can Now Be Entered From King St — Live Listings Everywhere 🍿🎟️ (latest)
+
+**Uptown's real picture house is now a proper destination — walk up, press E, and you're in the lobby:**
+
+- 🚪 **A street entrance on King St N**: a bulb-lined vestibule projects from the heritage block under the big marquee — glass double doors, red carpet, gold stanchions, and a **live lightbox over the doors showing tonight's first feature** (straight from the daily-updated showtimes feed). The door hotspot at 46 King St N steps you straight into the lobby.
+- 🖼️ **The poster cases turn nightly with the real listings** — titles, ratings and showtimes are generated from the live data (Dune: Part Three / The Debut today), never hardcoded; the poster-case hotspot quotes the real nightly titles.
+- 🎥 **Theatre 1 doors** appear under the listings board: peep in and a mini screen shows tonight's feature with its showtimes, synopsis and a sea of seat silhouettes — first peep pays +2 🪙.
+- 🧭 The kiosk's "What's on at the Princess Twin?" route still works, and the live feed (showtimes.json, refreshed daily by the GitHub Action) now powers the marquee, lightbox, board, posters and Theatre 1 screen from one source.
+- ✅ New test82 suite (17 checks — street entry, live listings in every surface, Theatre 1 coins, exit door) — full 83-suite regression green.
+
+## 📱 Round 87 — True iPhone Widescreen Fit: The View Now Breathes With Your Screen 📐✨
 
 **No more letterbox bars or wasted pixels when the phone is held sideways:**
 
