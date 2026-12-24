@@ -4237,7 +4237,17 @@
     ${[676, 700, 724].map((bx) => `<rect x="${bx}" y="352" width="10" height="28" rx="3" fill="#3e6b4f"/><rect x="${bx + 2}" y="344" width="6" height="10" rx="2" fill="#3e6b4f"/>`).join("")}
     <circle cx="686" cy="480" r="12" fill="#7a5c48"/><circle cx="726" cy="480" r="12" fill="#7a5c48"/>
     <!-- round 65: heritage poster + flower console -->
-    <rect x="460" y="160" width="52" height="70" rx="4" fill="#5d4433"/><rect x="466" y="166" width="40" height="58" rx="2" fill="#e8dcc8"/><text x="486" y="192" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#8e2a20">EST.</text><text x="486" y="208" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#8e2a20">1906</text><path d="M472 216 h28" stroke="#c9a227" stroke-width="2"/>
+    <rect x="460" y="160" width="52" height="70" rx="4" fill="#5d4433"/><rect x="466" y="166" width="40" height="58" rx="2" fill="#e8dcc8"/><text x="486" y="192" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#8e2a20">EST.</text><text x="486" y="208" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#8e2a20">1855</text><path d="M472 216 h28" stroke="#c9a227" stroke-width="2"/>
+    <!-- round 82: the REAL brewery cavern — vaulted stone ceiling, semicircular arched entrance, uncovered 1961 -->
+    <g>
+      <path d="M46 360 V244 A44 44 0 0 1 134 244 V360 Z" fill="#8d8577" stroke="#6e675c" stroke-width="4"/>
+      <path d="M56 360 V248 A34 34 0 0 1 124 248 V360 Z" fill="#2e2a26"/>
+      <path d="M60 262 q30 -18 60 0 M62 282 q28 -14 56 0 M64 302 q26 -12 52 0 M66 322 q24 -10 48 0" stroke="#57504a" stroke-width="2.5" fill="none" opacity=".85"/>
+      <path d="M50 244 A40 40 0 0 1 130 244" stroke="#a39a8a" stroke-width="3" fill="none" opacity=".7"/>
+      <rect x="44" y="192" width="92" height="17" rx="3" fill="#5d4433" stroke="#c9a227" stroke-width="1.5"/>
+      <text x="90" y="204" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c66a">BREWERY CAVERN · 1842</text>
+      <text x="90" y="382" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#e8dcc8" opacity=".9">vaulted stone ceiling · uncovered 1961</text>
+    </g>
     <rect x="52" y="428" width="84" height="8" rx="3" fill="#5d4433"/><rect x="58" y="436" width="7" height="34" fill="#5d4433"/><rect x="127" y="436" width="7" height="34" fill="#5d4433"/>
     <path d="M76 428 h36 l-5 -18 h-26 Z" fill="#c0392b" opacity="0"/><ellipse cx="94" cy="414" rx="17" ry="10" fill="#e5533d"/><circle cx="84" cy="410" r="5" fill="#ffd166"/><circle cx="96" cy="406" r="5" fill="#ef476f"/><circle cx="105" cy="411" r="5" fill="#fff"/><path d="M700 100 q10 -12 22 0" stroke="#c9a227" stroke-width="0" fill="none"/>`;
   }
@@ -4245,6 +4255,22 @@
   function hotelHotspots() {
     return [
       ifDoor("Step back onto King Street"),
+      { x: 90, emoji: "🏛️", label: "Visit the brewery cavern", fn: () => {
+          const st = GameAPI.state;
+          if (!st.done.cavern) {
+            st.done.cavern = true; GameAPI.save();
+            addCoins(2); sfx.buy();
+            showModal(`<div class="result"><div class="big-emoji">🏛️🍺</div>
+              <h2>The Brewery Cavern</h2>
+              <p>Beyond the semicircular arched entrance hides a rare storage cavern with a vaulted stone ceiling — part of Waterloo's first brewery, operated by brewer Wilhelm Rebscher from 1842 and later renamed the <b>Lion Brewery</b> by the Huether family. The Adlys family, who restored the hotel in 1953, uncovered the cavern in 1961 when the city paved the lot behind.</p>
+              <p class="payout">+2 🪙 — the clerk pours a toast to 1842.</p>
+              <button class="big-btn" id="rok">Cheers!</button></div>`);
+            $("#rok").addEventListener("click", closeModal);
+          } else {
+            toast("🏛️ The cavern keeps its cool — vaulted stone, arched entrance, and the quiet of 1842.");
+            sfx.hit();
+          }
+        } },
       { x: 183, emoji: "☎️", label: "Call home from the red phone box", fn: () => {
           toast("☎️ Ring-ring... “Hello? It's me — down in Uptown Waterloo, having the best day!”");
           beep(440, 0.1, "square", 0.03); beep(440, 0.1, "square", 0.03, 0.18);
@@ -4256,7 +4282,7 @@
             addCoins(4);
             showModal(`<div class="result"><div class="big-emoji">🔑</div>
               <h2>The key to Room 1906!</h2>
-              <p>The concierge produces a heavy brass key from the rack: “Room 1906 — the year the mill was built. Our fanciest room, right over King Street. On the house for a good guest.”</p>
+              <p>The concierge produces a heavy brass key from the rack: “Room 1906 — the corner room over King Street, with the best view in Uptown. On the house for a good guest.”</p>
               <p class="payout">+4 🪙 — the concierge insists you tip the bellhop.</p>
               <button class="big-btn" id="rok">With thanks!</button></div>`);
             $("#rok").addEventListener("click", closeModal);
@@ -4959,9 +4985,9 @@
     const st = GameAPI.state;
     showModal(`<div class="result"><div class="big-emoji">🎬🍿</div>
       <h2>Princess Twin Cinemas — 46 King St N</h2>
-      <p class="mini-sub">KW's premiere art house since 1985 — Uptown's independent picture house. Tonight at the Twin Cinema:</p>
+      <p class="mini-sub">Uptown's independent picture house: the <b>Original Princess</b> (6 Princess St W, est. 1985 — 177 seats above a historic brewery, behind the Huether Hotel) and the <b>Princess Twin</b> around the block (46 King St N, screening since January 2005 — stadium seating in a converted furniture store). Tonight at the Twin:</p>
       ${princessListingsHTML()}
-      <p class="tiny">Live listings from princesscinemas.com · updated ${princessData.updated || "recently"} · 519-884-5112</p>
+      <p class="tiny">Live listings from princesscinemas.com · updated ${princessData.updated || "recently"} · 519-884-5112 · dinner & a movie at the Princess Cafe · the Odeon Gallery exhibits local artists monthly</p>
       ${st.done.cinemaTicket ? '<p class="tiny">Your stub is in the souvenir box. The projectionist nods respectfully.</p>' : ''}
       <button class="big-btn" id="pt-lobby">🚪 Step into the lobby</button>
       <div style="height:8px"></div>
@@ -5010,7 +5036,7 @@
     ${carpet}
     <path d="M0 464 H780" stroke="#ffd166" stroke-width="3" opacity=".5"/>
     <text x="390" y="64" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="#ffd166">🎬 PRINCESS TWIN</text>
-    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#f2d9c8">46 KING ST N · KW'S PREMIERE ART HOUSE SINCE 1985</text>
+    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#f2d9c8">46 KING ST N · THE TWIN SINCE JAN 2005 · ORIGINAL PRINCESS EST. 1985</text>
     <!-- ceiling string lights -->
     <path d="M20 108 Q390 138 760 108" stroke="#7a5c48" stroke-width="2" fill="none"/>
     ${Array.from({ length: 13 }, (_, i) => `<circle cx="${40 + i * 58}" cy="${112 + Math.sin((i / 12) * Math.PI) * 24}" r="3" fill="#ffe9a0" opacity=".9"/>`).join("")}
@@ -5051,6 +5077,9 @@
       <text x="665" y="240" text-anchor="middle" font-size="22">🏜️</text>
       <text x="665" y="322" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">DUNE: PART THREE</text>
     </g>
+    <!-- round 82: the Odeon Gallery plaque — monthly exhibits by local artists -->
+    <rect x="490" y="338" width="82" height="14" rx="3" fill="#2b1d3a" stroke="#7a5c48" stroke-width="1.5"/>
+    <text x="531" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ODEON GALLERY</text>
     <!-- popcorn counter -->
     <g>
       <rect x="540" y="470" width="200" height="90" fill="#7a1f2b" stroke="#5d1f28" stroke-width="3"/>
@@ -5091,6 +5120,10 @@
         toast("🖼️ Julianne Moore becomes a method actor for Jesse Eisenberg's musical comedy — six Golden Globe nominations, and a popcorn-soggy napkin of a review that said 'wilder'.");
         heartBurst(inside.px, IFEET - 120); beep(392, 0.06);
       }),
+      spot(520, "🖼️", "Visit the Odeon Gallery", () => {
+        toast("🖼️ The Odeon Gallery hangs new work by local artists every month — the Princess Twin's love letter to Uptown's art scene.");
+        heartBurst(inside.px, IFEET - 120); beep(587, 0.06, "triangle");
+      }),
       spot(600, "🍿", "Grab the popcorn", () => {
         if (!st.done.popcorn) {
           st.done.popcorn = true; GameAPI.save();
@@ -5106,8 +5139,12 @@
           beep(440, 0.06, "triangle");
         }
       }),
+      spot(690, "☕", "Ask about the Princess Cafe", () => {
+        toast("☕ The Princess Cafe: the famous Dinner & a Movie combo — supper first, then a show around the block at the Twin.");
+        beep(440, 0.06, "triangle"); beep(554, 0.07, "sine", 0.04, 0.06);
+      }),
       spot(740, "🎬", "Admire the marquee lights", () => {
-        toast("🎬 Twenty-four bulbs, one blade sign, zero streaming-era irony. The Princess Twin has been Uptown's picture house since 1985.");
+        toast("🎬 Twenty-four bulbs, one blade sign, zero streaming-era irony. The Princess family has been Uptown's picture house since 1985 — the Original at 6 Princess St W, the Twin around the block since 2005.");
         heartBurst(inside.px, IFEET - 120); beep(659, 0.07, "triangle");
       }),
     ];
@@ -5544,7 +5581,7 @@
   function openHotel() {
     showModal(`<div class="result"><div class="big-emoji">🏨🍁</div>
       <h2>The Huether Hotel</h2>
-      <p class="mini-sub">One of the oldest and most storied buildings on King Street — a true Uptown Waterloo landmark. Today it's a beloved hotel, pub and gathering place with a lobby full of character.</p>
+      <p class="mini-sub">59 King Street North, at the corner of King & Princess — built 1855 with additions in 1870 and 1880, on the site of Waterloo's first brewery (est. 1842, the Lion Brewery). Today it's a hotel, pub and café with a lobby full of character — and a vaulted stone cavern in the basement.</p>
       <button class="big-btn" id="in-hotel">🚪 Step into the lobby</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="hotel-breakfast">🥞 Breakfast at the Huether</button>
@@ -5578,7 +5615,7 @@
         sfx.buy();
         showModal(`<div class="result"><div class="big-emoji">🏨📜</div>
           <h2>Over a century of King Street</h2>
-          <p>The desk clerk leans in: "These walls have watched over Uptown Waterloo for well over a hundred years — travellers, musicians, election nights and rainy Tuesday coffees. Every brick has a story."</p>
+          <p>The desk clerk leans in: "1842 — brewer Wilhelm Rebscher builds Waterloo's first brewery on this land. The Huether family takes over and names it the Lion Brewery. 1855 — the hotel rises; 1870 and 1880 — the additions, the buff brick and that Victorian façade with its mansard roof and dormers. 1953 — the Adlys family restores her to her original glory. Every brick has a story."</p>
           <p class="payout">+2 🪙 — the clerk's grandfather used to say stories pay their own way.</p>
           <button class="big-btn" id="rok">Fascinating!</button></div>`);
         $("#rok").addEventListener("click", closeModal);

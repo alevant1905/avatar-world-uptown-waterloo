@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 81 — Real Menus & Real Addresses: The King St Buildings Get Accurate 🍣📜 (latest)
+## 🎨 Round 82 — Real History & Real Landmarks: The Huether and the Princess Tell the Truth 🏛️🎬 (latest)
+
+**Two Uptown institutions now carry their actual, verified history — researched from heritage registers and the businesses themselves:**
+
+- 🏨 **The Huether Hotel (59 King St N)** gets its true story: built **1855** with additions in 1870 and 1880, at the corner of King & Princess, on the site of **Waterloo's first brewery** — brewer Wilhelm Rebscher's 1842 operation, renamed the **Lion Brewery** by the Huether family, restored by the Adlys family in 1953. The lobby poster's wrong "EST. 1906" is corrected to 1855.
+- 🍺 **New: the Brewery Cavern** — the hotel's real, rare basement storage cavern with its **vaulted stone ceiling and semicircular arched entrance**, uncovered in 1961 when the city paved the lot behind. Step up to the arch in the lobby and hear the story (+2 🪙).
+- 🎬 **Princess Twin** now tells the real two-cinema story: the **Original Princess** (6 Princess St W, est. 1985 — 177 seats above a historic brewery, behind the Huether) and the **Twin** around the block (46 King St N, screening since **January 2005** — stadium seating in a converted furniture store).
+- 🖼️ **New lobby features**: the **Odeon Gallery** plaque + hotspot (monthly exhibits by local artists) and the **Princess Cafe** hotspot (the famous Dinner & a Movie combo).
+- ✅ New test76 suite (18 checks) + test60 updated for the corrected poster — full 77-suite regression green.
+
+## 🎨 Round 81 — Real Menus & Real Addresses: The King St Buildings Get Accurate 🍣📜
 
 **Every King St eatery now matches the real place — menu, prices, hours and street number:**
 
