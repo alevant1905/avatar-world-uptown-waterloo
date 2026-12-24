@@ -29,6 +29,7 @@
     { id: "poppy", x: 1597, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
     { id: "caesar1858", x: 890, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
     { id: "bell", x: 2430, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
+    { id: "triad", x: 2620, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
@@ -2149,6 +2150,34 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* ---------------- Triad — the missing bronze (round 108) ---------------- */
+  function openTriad() {
+    showModal(`<div class="result"><div class="big-emoji">🕯️</div>
+      <h2>Triad: Dual, Interface and Reunited</h2>
+      <p class="mini-sub">Ann Roberts · 1981 · lost-wax bronze · in front of the Uptown Parkade, 60 King St S · the City of Waterloo's first public art commission</p>
+      <p>🕳️ <b>The plinth is empty.</b> On <b>October 29, 2026</b>, <b>Triad</b> — three bronze sculptures by ceramic sculptor <b>Ann Roberts</b> — was stolen from in front of the Uptown Parkade at the corner of King Street South and Willis Way. The city values it near <b>$175,000</b>. The Waterloo Regional Police Service is investigating, and anyone with information can call the tip line at <b>519-570-9777 ext. 6399</b>.</p>
+      <p>🦴 <b>What Triad means</b> — references to bones, armour and helmets speak to the futility of war. By suggesting that these objects possess human or vegetative qualities, Roberts offers hope through nature's ability to regenerate in times of harsh and menacing conflict. "I purposefully introduce hope and regeneration into the detritus of harsh and menacing war time conflicts," she said.</p>
+      <p>🎨 <b>The artist</b> — Ann Roberts was born in South Africa: 18 solo exhibitions and 131 invitational/juried shows, eight major sculpture and mural commissions, illustrations in 15 books, and work held in 22 museums including the Royal Ontario Museum and the Canadian Clay &amp; Glass Gallery. Twice nominated for a Governor General's Award, finalist for the Saidye Bronfman Arts Award, elected to the International Academy of Ceramics (1988) and the Royal Canadian Academy of Arts (1997).</p>
+      <p>💔 <b>The family</b> — "The Roberts family is deeply saddened by the theft of Triad… Our mother, Ann Roberts, has been a longtime and passionate supporter of the arts in Waterloo… We are hopeful that the work will be found and returned so that it can once again be enjoyed by the community."</p>
+      <p>🏙️ <b>The city</b> — culture program specialist Sonya Poweska: "Theft of public artwork is particularly disappointing because these pieces belong to the entire community. Public art helps make our public spaces welcoming, engaging and unique."</p>
+      <button class="big-btn" id="triad-candle">🕯️ Leave a candle</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Stand a while in silence</button>
+      <p class="tiny">City of Waterloo public art · tour order 3 · stolen October 29, 2026 · WRPS tip line 519-570-9777 ext. 6399.</p></div>`);
+    $("#triad-candle").addEventListener("click", () => {
+      const stt = GameAPI.state;
+      if (!stt.done.triadCandle) {
+        stt.done.triadCandle = true; GameAPI.save(); addCoins(2);
+        toast("🕯️ You leave a candle at the empty plinth. Triad spoke of hope and regeneration even amid the detritus of war — tonight the whole square hopes it finds its way home. +2 🪙");
+      } else {
+        toast("🕯️ The candles at the plinth flicker quietly. Bones, armour, helmets — and one small hope: that Triad comes home.");
+      }
+      beep(330, 0.2, "sine"); beep(262, 0.25, "sine", 0.1, 0.3);
+      heartBurst(2620, 470);
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   /* ---------------- Morty's Pub — 272 King St N (round 99) ---------------- */
   function openMortys() {
     showModal(`<div class="result"><div class="big-emoji">🍗🍺</div>
@@ -3875,6 +3904,28 @@
           <rect x="${r % 2 ? 1722 : 1790}" y="${oy + 16}" width="34" height="15" rx="5" fill="${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"][r]}"/>
           <circle cx="${r % 2 ? 1730 : 1798}" cy="${oy + 33}" r="4" fill="#2b2d42"/><circle cx="${r % 2 ? 1748 : 1816}" cy="${oy + 33}" r="4" fill="#2b2d42"/>`;
       }).join("")}
+      <!-- round 108: "Triad: Dual, Interface and Reunited" — Ann Roberts, 1981, lost-wax bronze;
+           the City of Waterloo's FIRST public art commission. Stolen October 29, 2026 from in front
+           of the Uptown Parkade, 60 King St S — valued near $175,000, still missing. The plinth
+           stands empty: a MISSING poster taped to it, candles kept by the community. -->
+      <g>
+        <ellipse cx="1720" cy="557" rx="44" ry="5" fill="#3d2417" opacity=".45"/>
+        <rect x="1698" y="549" width="44" height="8" rx="2" fill="#7a5c48" stroke="#5d4433" stroke-width="1.2"/>
+        <rect x="1704" y="514" width="32" height="35" rx="2" fill="#b9b2c6" stroke="#7d8a99" stroke-width="1.5"/>
+        <rect x="1700" y="508" width="40" height="7" rx="2" fill="#cdd3da" stroke="#7d8a99" stroke-width="1"/>
+        <text x="1720" y="544" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#414a5c">TRIAD · 1981</text>
+        <g transform="rotate(-2 1741 529)">
+          <rect x="1726" y="516" width="30" height="26" rx="2" fill="#fffdf5" stroke="#c9c2b8" stroke-width="1"/>
+          <text x="1741" y="525" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#d52b1e">MISSING</text>
+          <text x="1741" y="532" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.2" fill="#414a5c">TRIAD · ANN ROBERTS</text>
+          <text x="1741" y="538" text-anchor="middle" font-family="Arial" font-size="3.8" fill="#414a5c">STOLEN OCT 29 2026</text>
+        </g>
+        <rect x="1684" y="545" width="5" height="12" rx="1.5" fill="#f2ead6"/>
+        <path d="M1686.5 539 q3 4 0 7 q-3 -3 0 -7" fill="#ffb703"/>
+        <rect x="1692" y="548" width="4" height="9" rx="1.5" fill="#e8a13c"/>
+        <path d="M1694 543 q2.4 3.2 0 5.6 q-2.4 -2.4 0 -5.6" fill="#fb8500"/>
+        <text x="1720" y="564" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#f2ead6">🕯️ TRIAD STOLEN · WRPS 519-570-9777 EXT. 6399</text>
+      </g>
       <!-- round 107: The Waterloo Bell — Bell for Kepler (Royden Rabinowitch, 2009).
            10 feet of corten steel, 6,750 lbs, asymmetric: head, body and legs slightly
            out of balance "like humans or communities in motion"; barrel-stave seams and
@@ -6039,7 +6090,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -6480,6 +6531,8 @@
     "🍹 1858 Caesar Bar pours 48 Signature Caesars — or Build Your Own, down to the rim, the garnish skewer and every flavour in between. Home of Canada's national cocktail, owned by Piper & Libby Walker since October 2025.",
     "🔔 The Waterloo Bell — Bell for Kepler is 10 feet of corten steel (6,750 lbs) by Royden Rabinowitch O.C., built by Double R Steel over 30 days — and it 'marinated' at the Institute for Quantum Computing until May 2009 before finding its home at King & Willis Way.",
     "🔔 Bell for Kepler honours Johannes Kepler's balance of faith and science, and its asymmetric head, body and legs are 'like humans or communities in motion' — barrel staves and hoops for a Waterloo built on barrels.",
+    "🕯️ Triad: Dual, Interface and Reunited — Ann Roberts' lost-wax bronzes from 1981 — was the City of Waterloo's FIRST public art commission, and it stood in front of the Uptown Parkade at 60 King St S, tour order 3.",
+    "🕯️ Triad was stolen on October 29, 2026 and is valued near $175,000. WRPS is investigating (tip line 519-570-9777 ext. 6399) and the Roberts family hopes it will be found and returned to the community.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",

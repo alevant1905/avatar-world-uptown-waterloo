@@ -530,7 +530,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (The Big One · the 48 signatures & the Walkers).
 - ✅ New Round 106 test suite (41 checks — spot & intro, full menu, happy hour/events, five-point gateway band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–105: all green.
 
-## 🔔 Round 107 — The Waterloo Bell, Bell for Kepler · Public Square 🗿🪐 (latest)
+## 🔔 Round 107 — The Waterloo Bell, Bell for Kepler · Public Square 🗿🪐
 
 **Uptown's real public-art landmark becomes ringable — the whole true story of Royden Rabinowitch's corten-steel Bell, verified against the City of Waterloo's public-art registry and the artist's own words:**
 
@@ -542,6 +542,18 @@ Progress auto-saves in your browser (localStorage).
 - 🔔 **Ring it** — a Ring the Bell button answers with a three-note peal and +2 🪙 the first time ("the call to gather rolls across Public Square"), and a sympathetic BRRRONG ever after.
 - 📌 Two new Uptown facts join the community board (the marinating story · Kepler & the asymmetry).
 - ✅ New Round 107 test suite (28 checks — spot & story, meaning, ringing, seven-point Square band, corridor regressions, facts) plus regressions on suites 91–106: all green.
+
+## 🕯️ Round 108 — Triad: The Missing Bronze · A Memorial at the Parkade 💔🕯️ (latest)
+
+**Uptown's real current-events moment, handled with the respect it deserves — the true story of Ann Roberts' stolen Triad, verified against CityNews, CBC and the City of Waterloo's news of November 2026:**
+
+- 🕳️ **The plinth stands empty** — *Triad: Dual, Interface and Reunited*, Ann Roberts' lost-wax bronze triptych from **1981** and the **City of Waterloo's first public art commission**, stood in front of the **Uptown Parkade at 60 King St S** (King Street South & Willis Way, tour order 3). On **October 29, 2026 it was stolen** — valued near **$175,000**. WRPS is investigating; the tip line is **519-570-9777 ext. 6399**. The new spot (🕯️ x≈2620) sits in the clean window between the ION memory game (2555) and the ION ride (2700), and the street now shows the empty plinth with a taped-on **MISSING — TRIAD · ANN ROBERTS · 1981** poster, two community candles and the tip line on the ground.
+- 🦴 **What Triad means** — the city's registry: references to **bones, armour and helmets** speak to the **futility of war**; by giving these objects human or vegetative qualities, Roberts "purposefully introduce[s] hope and regeneration into the detritus of harsh and menacing war time conflicts."
+- 🎨 **The artist** — Ann Roberts, born in **South Africa**: 18 solo and 131 invitational/juried exhibitions, eight major sculpture & mural commissions, illustrations in 15 books, work in **22 museums** including the Royal Ontario Museum and the Canadian Clay & Glass Gallery; twice nominated for a Governor General's Award, Saidye Bronfman Arts Award finalist, elected to the International Academy of Ceramics (1988) and the Royal Canadian Academy of Arts (1997).
+- 💔 **The family & the city** — the Roberts family: "deeply saddened by the theft… hopeful that the work will be found and returned so that it can once again be enjoyed by the community." Culture specialist Sonya Poweska: public artwork "belong[s] to the entire community."
+- 🕯️ **Leave a candle** — a quiet interaction button: the first candle earns +2 🪙 ("tonight the whole square hopes it finds its way home"); every candle after flickers gently, no coins. No jokes — the theft is real, recent, and unresolved.
+- 📌 Two new Uptown facts join the community board (the first commission · the theft & the tip line).
+- ✅ New Round 108 test suite (27 checks — spot & story, meaning/artist/family/city, candles, seven-point Parkade band, corridor regressions, facts) plus regressions on suites 91–107: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
