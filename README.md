@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 83 — The Real King St Roster: Every Business on the Directory Is Real 🧭🗺️ (latest)
+## 🎨 Round 84 — Real Book Row & Real Fashion Row: The Bookshop and Boutique Get Grounded 📚🛍️ (latest)
+
+**The game's bookshop and boutique now name-check Uptown Waterloo's actual, long-standing independent shops (verified via the BIA and local press):**
+
+- 📚 **Old Goat Books corrected** to its real current home — **8 William Street East** (it relocated there after the 2024 fire; the old 99 King St N listing is gone).
+- 🦸 **Carry-On Comics & Books (32 King St N, since 1980)** and 📖 **Words Worth Books (96 King St S, since 1984)** join the directory — Uptown's real book row, which the in-game Chapter & Verse Books now acknowledges.
+- 👗 **Real fashion added to the King St S line**: Harmony Jewelry 42, Luster & Oak 2 (vintage & consignment), Channer's Mens Apparel 95 (Unit C105) — and the Willis Way Wears boutique hat-tips Kindred Spirit, Lost Vessel's vintage & vinyl, Luster & Oak and Unique Boutique (Young St E, since 2000).
+- 💡 **New street trivia**: Words Worth's out-of-print hunts, Carry-On's nearly-half-century of graphic novels across from Poppy's, Lost Vessel's vintage-and-vinyl double act, and Old Goat's relocation story.
+- ✅ New test78 suite (12 checks) — full 79-suite regression green.
+
+## 🎨 Round 83 — The Real King St Roster: Every Business on the Directory Is Real 🧭🗺️
 
 **The BIA directory kiosk now lists Uptown Waterloo's actual businesses, verified against the Uptown Waterloo BIA and current local directories:**
 

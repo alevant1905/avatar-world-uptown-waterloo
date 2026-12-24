@@ -344,7 +344,7 @@
   function openBookstore() {
     showModal(`<div class="result"><div class="big-emoji">📚✨</div>
       <h2>Chapter &amp; Verse Books</h2>
-      <p class="mini-sub">A used &amp; new bookshop on Public Square — tall shelves, a reading nook, and one resident cat with strong opinions about every genre.</p>
+      <p class="mini-sub">A used &amp; new bookshop on Public Square — tall shelves, a reading nook, and one resident cat with strong opinions about every genre. Uptown's real book row backs it up: <b>Words Worth Books</b> on King St S since 1984, <b>Carry-On Comics & Books</b> since 1980, and <b>Old Goat Books</b> on William St E.</p>
       <button class="big-btn" id="in-books">🚪 Step inside the shop</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Just window-shopping</button></div>`);
@@ -3222,6 +3222,10 @@
     "🍺 Abe Erb, the pub on King St S, is named for Abraham Erb — builder of the Grist Mill and founder of Waterloo. The mill ground the grain; the pub raises a pint to it.",
     "🥯 Poppy's Bagel & Bakery on King St N bakes the very bagels Seven Shores toasts for the Bagelwich — Uptown feeding Uptown.",
     "☕ Pilot Coffee Roasters on King St S roasts its own beans — the Pilot Cold Brew is the locals' standing iced order.",
+    "📚 Words Worth Books has been Uptown's independent bookshop since 1984 — ask them for the hard-to-find and the out-of-print.",
+    "🦸 Carry-On Comics & Books has been on King St N since 1980 — nearly half a century of graphic novels, across from Poppy's.",
+    "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
+    "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "🍦 Four All Ice Cream stirs its pints in the Waterloo Region — 21 flavours on the board, from Birthday Cake to Hokey Pokey.",
     "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
     "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
@@ -4955,9 +4959,9 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Old Goat Books 99 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109</p>
+      <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Failte Irish 85 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
-      <p class="tiny">KING ST S: Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
+      <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
@@ -6959,7 +6963,7 @@
     const st = GameAPI.state;
     const draw = () => {
       showModal(`<h2>🛍️ Willis Way Wears</h2>
-        <p class="mini-sub">Spend your hard-earned coins on Uptown originals. The full <b>Uptown Collection</b> earns you a trophy!</p>
+        <p class="mini-sub">Spend your hard-earned coins on Uptown originals. The full <b>Uptown Collection</b> earns you a trophy! A hat-tip to Uptown's real fashion row: Kindred Spirit at 34 King St N, Lost Vessel's vintage & vinyl at 13, Luster & Oak's consignment rails at 2 King St S, and Unique Boutique on Young St E since 2000.</p>
         <div class="shop-grid">${UPTOWN_SHOP.map((it) => {
           const owned = st.unlocked.includes(it.id);
           const info = { n: shopName(it.id) };
