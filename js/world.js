@@ -1127,6 +1127,92 @@
     </g>`;
   }
 
+  /* round 90: 85 Albert St — a proper THREE-storey family house with a warm
+     basement rec-room window, so the outside finally matches the floors inside:
+     main floor (open-concept kitchen/dining/living), the girls' floor (Emy,
+     Vilda & Athena), our floor (Alex & Stella's bedroom + offices) and the
+     rec room below. Neighbours 81 & 83 keep their classic two-storey look. */
+  function tallHouse85(x, w) {
+    const y0 = FEET - 300;                 /* three 100px storeys */
+    const cx = x + w / 2;
+    const color = "#cfe0f0", roof = "#5a5e7a", doorC = "#2a9d8f";
+    let siding = "";
+    for (let sy = y0 + 14; sy < FEET - 4; sy += 14) siding += `<path d="M${x + 3} ${sy} h${w - 6}" stroke="rgba(0,0,0,.055)" stroke-width="2"/>`;
+    let shingles = "";
+    for (let r = 1; r <= 3; r++) {
+      const yy = y0 - 64 + r * 16;
+      const half = (r * 16 / 64) * (w / 2 + 12);
+      shingles += `<path d="M${cx - half + 4} ${yy} h${half * 2 - 8}" stroke="rgba(0,0,0,.14)" stroke-width="2.5"/>`;
+    }
+    /* upper-storey window (36 x 46) with an optional flower box */
+    const upWin = (wx, wy, flowers) => `
+      <rect x="${wx}" y="${wy}" width="36" height="46" rx="3" fill="#cfe8f7" stroke="#fff" stroke-width="3.5"/>
+      <path d="M${wx + 18} ${wy} v46 M${wx} ${wy + 23} h36" stroke="#fff" stroke-width="2.2"/>
+      <path d="M${wx + 5} ${wy + 38} L${wx + 26} ${wy + 8}" stroke="#fff" stroke-width="3.5" opacity=".25" stroke-linecap="round"/>
+      <rect x="${wx - 4}" y="${wy + 46}" width="44" height="5" rx="2" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.2"/>
+      ${flowers ? `
+      <rect x="${wx - 1}" y="${wy + 51}" width="38" height="9" rx="3" fill="#8a5a44"/>
+      <circle cx="${wx + 6}" cy="${wy + 50}" r="4" fill="#ef476f"/><circle cx="${wx + 16}" cy="${wy + 48}" r="4" fill="#ffd166"/><circle cx="${wx + 26}" cy="${wy + 50}" r="4" fill="#9a68e0"/>
+      <circle cx="${wx + 2}" cy="${wy + 53}" r="2.8" fill="#5a9e4b"/><circle cx="${wx + 11}" cy="${wy + 55}" r="2.6" fill="#4c8a3f"/><circle cx="${wx + 21}" cy="${wy + 55}" r="2.6" fill="#5a9e4b"/><circle cx="${wx + 30}" cy="${wy + 53}" r="2.8" fill="#4c8a3f"/>` : ""}`;
+    /* main-floor window (40 x 54) flanking the front door */
+    const gWin = (wx) => `
+      <rect x="${wx}" y="472" width="40" height="54" rx="3" fill="#cfe8f7" stroke="#fff" stroke-width="4"/>
+      <path d="M${wx + 20} 472 v54 M${wx} 499 h40" stroke="#fff" stroke-width="2.5"/>
+      <path d="M${wx + 6} 518 L${wx + 30} 480" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round"/>
+      <rect x="${wx - 4}" y="526" width="48" height="6" rx="2" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`;
+    return `<g>
+      <rect x="${x}" y="${y0}" width="${w}" height="300" fill="${color}"/>
+      ${siding}
+      <rect x="${x}" y="${y0}" width="${w}" height="7" fill="rgba(0,0,0,.08)"/>
+      <path d="M${x - 12} ${y0} L${cx} ${y0 - 64} L${x + w + 12} ${y0} Z" fill="${roof}"/>
+      ${shingles}
+      <path d="M${x - 12} ${y0} L${cx} ${y0 - 64} L${x + w + 12} ${y0}" stroke="rgba(0,0,0,.15)" stroke-width="3" fill="none"/>
+      <rect x="${x + w - 48}" y="${y0 - 54}" width="18" height="42" fill="${roof}"/>
+      <path d="M${x + w - 48} ${y0 - 44} h18 M${x + w - 48} ${y0 - 32} h18 M${x + w - 48} ${y0 - 20} h18" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+      <rect x="${x + w - 51}" y="${y0 - 58}" width="24" height="7" rx="2" fill="rgba(0,0,0,.28)"/>
+      <circle class="smoke-p" cx="${x + w - 39}" cy="${y0 - 66}" r="5" fill="rgba(255,255,255,.85)"/>
+      <circle class="smoke-p s2" cx="${x + w - 43}" cy="${y0 - 78}" r="6.5" fill="rgba(255,255,255,.85)"/>
+      <circle class="smoke-p s3" cx="${x + w - 36}" cy="${y0 - 92}" r="5" fill="rgba(255,255,255,.85)"/>
+      <!-- floor divider bands: main / girls' floor / our floor -->
+      <rect x="${x}" y="358" width="${w}" height="4" fill="rgba(0,0,0,.07)"/>
+      <rect x="${x}" y="458" width="${w}" height="4" fill="rgba(0,0,0,.07)"/>
+      <text x="${cx}" y="${y0 + 26}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="15" fill="#5a4636">85</text>
+      <!-- third floor — Alex & Stella's offices and our bedroom -->
+      ${upWin(x + 23, 300, false)}${upWin(x + 82, 300, false)}${upWin(x + 141, 300, false)}
+      <!-- second floor — Emy, Vilda & Athena's rooms, flower boxes out front -->
+      ${upWin(x + 23, 386, true)}${upWin(x + 82, 386, true)}${upWin(x + 141, 386, true)}
+      <!-- main floor — open-concept kitchen, dining & living -->
+      ${gWin(x + 22)}${gWin(x + w - 62)}
+      <!-- basement rec-room window, warm and glowing -->
+      <path d="M${x + 26} 552 V542 A12 8 0 0 1 ${x + 50} 542 V552 Z" fill="#ffe9a0" stroke="#fff" stroke-width="3" opacity=".92"/>
+      <path d="M${x + 38} 536 V552" stroke="#fff" stroke-width="2"/>
+      <!-- front door + porch, exactly where it has always been -->
+      <rect x="${cx - 20}" y="${FEET - 74}" width="40" height="74" rx="4" fill="${doorC}"/>
+      <rect x="${cx - 14}" y="${FEET - 66}" width="12" height="24" rx="2" fill="rgba(255,255,255,.22)"/>
+      <rect x="${cx + 2}" y="${FEET - 66}" width="12" height="24" rx="2" fill="rgba(255,255,255,.22)"/>
+      <rect x="${cx - 14}" y="${FEET - 36}" width="12" height="30" rx="2" fill="rgba(0,0,0,.14)"/>
+      <rect x="${cx + 2}" y="${FEET - 36}" width="12" height="30" rx="2" fill="rgba(0,0,0,.14)"/>
+      <circle cx="${cx + 11}" cy="${FEET - 38}" r="3" fill="#ffd166"/>
+      <rect x="${cx - 36}" y="${FEET - 92}" width="72" height="10" rx="4" fill="${roof}"/>
+      <rect x="${cx - 34}" y="${FEET - 82}" width="6" height="82" fill="#fff"/>
+      <rect x="${cx + 28}" y="${FEET - 82}" width="6" height="82" fill="#fff"/>
+      <rect x="${cx - 34}" y="${FEET - 82}" width="6" height="82" fill="rgba(0,0,0,.06)"/>
+      <rect x="${cx - 28}" y="${FEET - 6}" width="56" height="6" rx="2" fill="#b8b2a6"/>
+      <circle cx="${cx}" cy="${FEET - 102}" r="7" fill="#ffe9a0" stroke="#7a5c48" stroke-width="3"/>
+      <text x="${cx + 34}" y="${FEET - 96}" font-size="16">💛</text>
+      <rect x="${cx - 20}" y="${FEET + 2}" width="40" height="9" rx="3" fill="#c96a4b"/>
+      <text x="${cx}" y="${FEET + 9.5}" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">WELCOME</text>
+      <g transform="translate(${cx - 52} ${FEET})">
+        <rect x="-8" y="-16" width="16" height="16" rx="3" fill="#b98a5a"/>
+        <circle cx="0" cy="-20" r="6" fill="#ef476f"/><circle cx="-6" cy="-16" r="5" fill="#ffd166"/><circle cx="6" cy="-16" r="5" fill="#9a68e0"/>
+      </g>
+      <g transform="translate(${cx + 52} ${FEET})">
+        <rect x="-8" y="-16" width="16" height="16" rx="3" fill="#b98a5a"/>
+        <circle cx="0" cy="-20" r="6" fill="#4cc9f0"/><circle cx="-6" cy="-16" r="5" fill="#ff9f68"/><circle cx="6" cy="-16" r="5" fill="#06d6a0"/>
+      </g>
+    </g>`;
+  }
+
   /* ----- realistic street furniture ----- */
   function seams(x0, x1) {
     let s = "";
@@ -1643,7 +1729,7 @@
     ${house(240, 170, "83", "#dce8d9", "#6b6f8f", "#e5533d")}
     <g><rect x="105" y="268" width="40" height="32" rx="4" fill="#8a6f5a"/><path d="M105 268 L125 252 L145 268 Z" fill="#6f5644"/><path d="M112 300 v12 M138 300 v12" stroke="#6f5644" stroke-width="4"/><path d="M105 278 h40 M105 288 h40" stroke="rgba(0,0,0,.15)" stroke-width="2"/></g>
     <path d="M325 296 v-36 M311 268 h28 M315 278 h20" stroke="#5a6273" stroke-width="3" fill="none"/>
-    ${house(440, 200, "85", "#cfe0f0", "#5a5e7a", "#2a9d8f", true)}
+    ${tallHouse85(440, 200)}
     ${tree(225, FEET - 60, .75)}${tree(425, FEET - 60, .75)}${tree(668, FEET - 60, .9)}
     ${lamp(300)}
     <path d="M300 428 Q484 474 668 430" stroke="#4a4a58" stroke-width="2" fill="none"/>
@@ -2141,7 +2227,12 @@
       <rect x="753" y="469" width="12" height="18" rx="2" fill="#ffe9a0" opacity=".85"/>
       <rect x="771" y="469" width="12" height="18" rx="2" fill="#ffe9a0" opacity=".85"/>
       <rect x="816" y="464" width="18" height="54" rx="6" fill="#ffd166" opacity=".5"/>`;
-    const homeWins = [[62, 400, 40, 52], [148, 400, 40, 52], [262, 400, 40, 52], [348, 400, 40, 52], [462, 400, 40, 52], [578, 400, 40, 52]]
+    /* round 90: 85 Albert is now three storeys — glow its third-floor offices,
+       the girls' floor, the main floor and the warm basement rec-room window */
+    const homeWins = [[62, 400, 40, 52], [148, 400, 40, 52], [262, 400, 40, 52], [348, 400, 40, 52],
+      [463, 300, 36, 46], [522, 300, 36, 46], [581, 300, 36, 46],
+      [463, 386, 36, 46], [522, 386, 36, 46], [581, 386, 36, 46],
+      [462, 472, 40, 54], [578, 472, 40, 54], [466, 536, 24, 16]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffe9a0" opacity=".85"/>`).join("");
     const porchGlow = `<circle cx="540" cy="${FEET - 100}" r="52" fill="url(#lampglow)"/>`;
     // Jazz Fest night at Public Square: string lights along the bunting, notes over the busker stage
@@ -5419,23 +5510,39 @@
       <path d="M198 552 h94" stroke="rgba(0,0,0,.1)" stroke-width="1.5"/>
       <rect x="194" y="282" width="102" height="12" rx="3" fill="#DA291C"/>
       <rect x="193" y="279" width="104" height="4" rx="2" fill="#fff"/>
-      <rect x="202" y="300" width="86" height="26" rx="4" fill="#DA291C"/>
-      <text x="245" y="317" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#fff">TIM HORTONS</text>
-      <rect x="204" y="332" width="82" height="12" rx="3" fill="#fff" stroke="#DA291C" stroke-width="1.5"/>
-      <text x="245" y="341" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#DA291C">109 KING ST N · DRIVE THRU</text>
+      <!-- round 90: the real brand header — red band, white roundel with the
+           steaming cup, and the wordmark beside it, like the King St sign -->
+      <rect x="200" y="296" width="90" height="36" rx="5" fill="#DA291C"/>
+      <rect x="202.5" y="298.5" width="85" height="31" rx="4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+      <circle cx="214" cy="314" r="9.5" fill="#fff"/>
+      <path d="M209 310 h10 l-1.5 9 h-7 Z" fill="#DA291C"/>
+      <path d="M219 312 q4.5 0.5 4.5 3.5 q0 3 -4.5 3.5" stroke="#DA291C" stroke-width="1.6" fill="none"/>
+      <path d="M211.5 307.5 q1 -1.5 0 -3 M215.5 307.5 q1 -1.5 0 -3" stroke="#DA291C" stroke-width="1.2" fill="none"/>
+      <rect x="207.5" y="319.5" width="13" height="1.8" rx="0.9" fill="#DA291C"/>
+      <text x="256" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10.5" fill="#fff">TIM HORTONS</text>
+      <rect x="204" y="336" width="82" height="12" rx="3" fill="#fff" stroke="#DA291C" stroke-width="1.5"/>
+      <text x="245" y="345" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#DA291C">109 KING ST N · DRIVE THRU</text>
       <rect x="204" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
       <path d="M219 356 V442 M204 385 H234" stroke="#DA291C" stroke-width="1.4"/>
+      <path d="M208 430 L226 366" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
       <rect x="256" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
       <path d="M271 356 V442 M256 385 H286" stroke="#DA291C" stroke-width="1.4"/>
+      <path d="M260 430 L278 366" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+      <rect x="201" y="442" width="36" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
+      <rect x="253" y="442" width="36" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
       <text x="219" y="434" text-anchor="middle" font-size="13">🍩</text>
       <text x="271" y="434" text-anchor="middle" font-size="13">☕</text>
       <rect x="232" y="452" width="26" height="108" rx="3" fill="#DA291C"/>
       <rect x="237" y="460" width="16" height="52" rx="2" fill="#cfe8f7"/>
       <path d="M245 460 V512" stroke="#DA291C" stroke-width="1.2"/>
+      <rect x="239" y="463" width="12" height="6" rx="1.5" fill="#fff"/>
+      <text x="245" y="467.8" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4" fill="#DA291C">OPEN</text>
       <rect x="236" y="496" width="18" height="3" rx="1.5" fill="#fff" opacity=".85"/>
       <circle cx="253" cy="516" r="2" fill="#ffd166"/>
       <text x="219" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">FREE WI-FI</text>
       <text x="271" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">MOBILE ORDER</text>
+      <text x="214" y="555" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#8a6a52">5 AM – 11 PM</text>
+      <text x="276" y="555" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#8a6a52">EVERY DAY</text>
     </g>`;
   }
 
@@ -5458,13 +5565,22 @@
       <text x="1032" y="412.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#00704A">95 KING ST S · KING &amp; WILLIS WAY</text>
       <rect x="976" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
       <path d="M995 422 V528 M976 460 H1014" stroke="#00704A" stroke-width="1.4"/>
+      <path d="M982 516 L1002 434" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
       <rect x="1050" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
       <path d="M1069 422 V528 M1050 460 H1088" stroke="#00704A" stroke-width="1.4"/>
+      <path d="M1056 516 L1076 434" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+      <!-- round 90: the real suite number as a window decal by the door -->
+      <rect x="1049" y="430" width="22" height="9" rx="2" fill="#fff" stroke="#00704A" stroke-width="1"/>
+      <text x="1060" y="436.8" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">UNIT C111</text>
+      <rect x="973" y="528" width="44" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
+      <rect x="1047" y="528" width="44" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
       <text x="995" y="520" text-anchor="middle" font-size="12">🥐</text>
       <text x="1069" y="520" text-anchor="middle" font-size="12">🧁</text>
       <rect x="1018" y="422" width="28" height="138" rx="3" fill="#00704A"/>
       <rect x="1023" y="430" width="18" height="60" rx="2" fill="#cfe8f7"/>
       <path d="M1032 430 V490" stroke="#00704A" stroke-width="1.2"/>
+      <rect x="1025" y="434" width="14" height="7" rx="1.5" fill="#fff"/>
+      <text x="1032" y="439.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">OPEN</text>
       <rect x="1022" y="478" width="20" height="3" rx="1.5" fill="#fff" opacity=".85"/>
       <circle cx="1040" cy="496" r="2" fill="#ffd166"/>
       <text x="995" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">MOBILE ORDER · WI-FI</text>

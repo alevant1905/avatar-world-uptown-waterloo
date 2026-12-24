@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🧭 Round 89 — Every Building in Its Correct Location: The Geography Accuracy Pass 🗺️📍 (latest)
+## 🏠 Round 90 — Outside & Inside, Everything Looks Correct 🏗️✨ (latest)
+
+**The buildings now look the way they really are — starting with our own house, which finally matches its floors:**
+
+- 🏠 **85 Albert St goes three storeys** — the outside was a two-storey cottage, but the house inside has a main floor, the girls' floor, our floor and a basement rec room. Now the facade tells the truth: **third-floor windows for Alex & Stella's offices and bedroom**, **the girls' floor with flower boxes for Emy, Vilda & Athena**, **tall main-floor windows flanking the front door** (the open-concept kitchen/dining/living), floor-divider bands, and a **warm little basement rec-room window** by the porch. The door, porch, welcome mat and smoke are exactly where they were — and the night glows now light every floor. Neighbours 81 & 83 keep their classic two-storey look.
+- ☕ **Tim Hortons (109 King St N) gets its real brand header** — red sign band with the white roundel and steaming cup beside the TIM HORTONS wordmark, window sills and glass reflections, an OPEN decal on the door, and the real hours — **5 AM – 11 PM, every day** — on the base. Drive-thru, mobile order and free Wi-Fi plates stay.
+- 💚 **Starbucks (95 King St S) wears its real suite number** — the BIA directory lists it as **Unit C111** (Channer's is C105 next door, Erban Corner C112): a suite decal now sits on the window by the door, alongside new sills, reflections and an OPEN decal. The "King St. & Willis Way" store-name plate stays.
+- 🔍 **Inside audit** — every enterable interior was checked against its real counterpart: the four floors of 85 Albert + the backyard's kidney pool and park gate, Seven Shores' community-cafe menu and bake case, Watami's sushi bar, Daldongnae's table-side grill, Tim Hortons' menu board and donut case, Starbucks' siren wall and Nitro tap, the Huether lobby, the Princess Twin's theatre, City Hall's chamber, Chapter & Verse, the Four All flavour board, the Grist Mill and the ION — all in place.
+- ✅ New Round 90 test suite (19 checks — house geometry, night glows, storefronts, live render) plus regressions across suites 27/32/67/70/80/89: all green.
+
+## 🧭 Round 89 — Every Building in Its Correct Location: The Geography Accuracy Pass 🗺️📍
 
 **Every address, corner and street name now matches the real Uptown Waterloo — checked against the city directory and live geocoding:**
 
