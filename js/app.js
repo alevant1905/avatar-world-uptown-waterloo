@@ -94,6 +94,8 @@ function buildCharacter(s, poseId = "stand") {
   } else {
     eyes = EYE_STYLES[s.eyes].fn(176) + EYE_STYLES[s.eyes].fn(244);
   }
+  // round 118: optional iris colour (e.g. Stella's blue eyes)
+  if (s.eyeColor) eyes = eyes.replaceAll("#3a2b28", s.eyeColor);
 
   const shoeTpl = SHOE_L[s.shoes] || "";
   const shoe = shoeTpl

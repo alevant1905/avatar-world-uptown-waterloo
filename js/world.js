@@ -65,6 +65,7 @@
     { id: "princesstwin", x: 1680, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
     { id: "kiosk",     x: 956,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
+    { id: "kci",      x: 2900,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
   ];
 
   const RINK_SPOT = { id: "rink", x: 2020, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
@@ -312,6 +313,12 @@
     top: "jacket", topColor: 8, bottom: "jeans", bottomColor: 8, shoes: "boots", shoeColor: 10,
     extra: "floralScarf", bg: 0 };
 
+  /* round 118: Stella — teaches art at KCI, drawn to order: long, a-bit-wavy
+     brown hair, blue eyes, long dress. */
+  const STELLA = { skin: 1, hairStyle: 11, hairColor: 1, eyes: 0, brows: 0, mouth: 0, blush: true,
+    top: "dress", topColor: 6, bottom: "none", bottomColor: 8, shoes: "flats", shoeColor: 9,
+    extra: "none", eyeColor: "#4a90d9", bg: 0 };
+
   const NPCS = [
     { x: 465,  emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
     { x: 1800, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
@@ -456,6 +463,63 @@
       $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
     });
     $("#rok").addEventListener("click", closeModal);
+  }
+
+  function stellaFig(poseId, w) {
+    return `<svg viewBox="96 44 228 536" style="width:${w || 150}px;height:auto" role="img" aria-label="Stella — long wavy brown hair, blue eyes, long dress">${buildCharacter(STELLA, poseId)}</svg>`;
+  }
+
+  /* ---------------- KCI — Kitchener-Waterloo Collegiate & Vocational (round 118) ---------------- */
+  function openKci() {
+    showModal(`<div class="result"><div class="big-emoji">🏫🚩</div>
+      <h2>KCI</h2>
+      <p class="mini-sub"><b>Kitchener-Waterloo Collegiate &amp; Vocational School</b> — 787 King St W, down King Street toward downtown. Founded <b>1855</b> as the Berlin Grammar School; the school took its present name on <b>April 4, 1924</b>. Grades 9–12, about <b>1,600 students</b>, and the whole school calls itself <b>"ONE KCI"</b>. Motto: <b>Veritas Vincat</b> — "may truth prevail". Colours red, yellow &amp; black; the teams are the <b>Raiders</b>, mascot Rodney Raider the pirate. 🏴☠️</p>
+      <button class="big-btn" id="kci-stella">🎨 Meet Stella in the art room</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="kci-about">🏫 About KCI — 1855 to today</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="kci-arts">🎭 The arts at KCI</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Back to the street</button></div>`);
+    $("#kci-stella").addEventListener("click", kciArtRoom);
+    $("#kci-about").addEventListener("click", () => {
+      closeModal();
+      showModal(`<div class="result"><div class="big-emoji">🏫📜</div>
+        <h2>Since 1855</h2>
+        <p class="mini-sub"><b>1855</b> — the Berlin Grammar School opens, one of the oldest schools in the region. <b>1922–23</b> — the old building is modernised and a new gymnasium, auditorium, front hall and classrooms rise in front of it; the new school opens <b>September 4, 1923</b>. <b>April 4, 1924</b> — it is renamed Kitchener Collegiate &amp; Vocational Institute. <b>1948</b> — KCI introduces driver education, one of the first schools in the country to do so. <b>1955</b> — the centennial, the only public high school between Kitchener and Waterloo.</p>
+        <p class="tiny">Today: school hours <b>8:20 a.m. – 2:30 p.m.</b>, office <b>7:45 a.m. – 3:15 p.m.</b> Every December the students run the whole <b>Community Dinner</b> — a hot meal, entertainment and prizes for hundreds of neighbours. 🍲</p>
+        <button class="big-btn" id="rok">Back</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); openKci(); });
+    });
+    $("#kci-arts").addEventListener("click", () => {
+      closeModal();
+      showModal(`<div class="result"><div class="big-emoji">🎭</div>
+        <h2>The Arts at KCI</h2>
+        <p class="mini-sub">Four arts doors down one hallway: <b>Visual Arts</b>, <b>Drama</b>, <b>Media &amp; Film</b> and <b>Music</b>.</p>
+        <p class="tiny">Music students play the semi-annual <b>OSSIA</b> showcase — decades and centuries in one evening (OSSIA 39 was December 2026). The Visual Arts room is where Stella holds court: easels, drying racks and a wall of Raider-red, Raider-yellow and Raider-black. 🖌️</p>
+        <button class="big-btn" id="rok">Back</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); openKci(); });
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function kciArtRoom() {
+    const lines = [
+      "🎨 Art-room rule number one: draw what you see, not what you think you see. Start with the Huether — it's kinder than it looks.",
+      "🖌️ Long dresses spin beautifully when you're twirling a brush. Practical wear, really.",
+      "🏴‍☠️ Raider colours: red, yellow and black. Wear them to every game — and to every paint-off.",
+      "🎭 Visual Arts, Drama, Media & Film, Music — four doors, one hallway, endless mess. That's the good kind.",
+    ];
+    let li = 0;
+    closeModal();
+    showModal(`<div class="result"><div style="text-align:center">${stellaFig("wave", 150)}</div>
+      <h2>Stella — Visual Arts</h2>
+      <p class="mini-sub"><b>Stella</b> teaches art at KCI: long, a-bit-wavy <b>brown hair</b>, <b>blue eyes</b>, and a <b>long dress</b> she spins between the easels. Her room lives by the stairwell — drying racks full of Uptown sketches, a wall of Raider-red, yellow and black, and the kettle that keeps the paint from cracking. 🫖</p>
+      <button class="big-btn" id="kci-stella-ask">🎨 Ask Stella about art</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Back</button></div>`);
+    $("#kci-stella-ask").addEventListener("click", () => { toast(lines[li % lines.length]); li++; closeModal(); openKci(); });
+    $("#rok").addEventListener("click", () => { closeModal(); openKci(); });
   }
 
   function sperlingFig(poseId, w) {
@@ -5257,6 +5321,24 @@
     <g fill="#ffe9a0">${[[2000, 426], [2024, 434], [2048, 437], [2072, 433], [2094, 424], [2200, 426], [2224, 434], [2248, 437], [2272, 433], [2294, 424]].map(([bx, by]) => `<circle cx="${bx}" cy="${by}" r="4"/>`).join("")}</g>
     <rect x="2128" y="330" width="112" height="32" rx="7" fill="#fff" stroke="#c96a1b" stroke-width="3"/>
     <text x="2184" y="352" text-anchor="middle" font-size="13" font-weight="bold" fill="#c96a1b">🥖 BAKERY</text>
+    <!-- round 118: KCI — Kitchener-Waterloo Collegiate & Vocational School, 787 King St W (local 2000 = world 2900) -->
+    <g transform="translate(2000 ${FEET})">
+      <rect x="-78" y="-196" width="156" height="196" fill="#a8563e"/>
+      <rect x="-84" y="-206" width="168" height="12" rx="3" fill="#6b4230"/>
+      <rect x="-78" y="-196" width="156" height="32" fill="#1c1c1c"/>
+      <text x="0" y="-182" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#ffd200">🚩 KCI</text>
+      <text x="0" y="-170" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffffff">KITCHENER-WATERLOO COLLEGIATE &amp; VOCATIONAL</text>
+      <text x="0" y="-163" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#ffd200">787 KING ST W · RAIDERS · VERITAS VINCAT</text>
+      ${[[-62, -150], [-14, -150], [34, -150], [-62, -108], [-14, -108], [34, -108], [-62, -66], [34, -66]].map(([wx, wy]) => `<rect x="${wx}" y="${wy}" width="28" height="30" rx="2" fill="#41586e" stroke="#dfe6ee" stroke-width="2"/>`).join("")}
+      <rect x="-14" y="-42" width="28" height="42" rx="3" fill="#2b2d42"/>
+      <circle cx="8" cy="-22" r="2.5" fill="#ffd200"/>
+      <path d="M70 -206 V-262" stroke="#5a6273" stroke-width="3"/>
+      <rect x="70" y="-262" width="34" height="6" fill="#d64545"/>
+      <rect x="70" y="-256" width="34" height="6" fill="#ffd166"/>
+      <rect x="70" y="-250" width="34" height="6" fill="#1c1c1c"/>
+      <text x="-92" y="-6" font-size="12">🎨</text>
+      <text x="86" y="-6" font-size="11">🎒</text>
+    </g>
     <g transform="translate(2450 ${FEET})"> <!-- Uptown community garden -->
       <rect x="-56" y="-26" width="52" height="26" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="2.5"/>
       <rect x="4" y="-26" width="52" height="26" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="2.5"/>
@@ -6353,7 +6435,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 

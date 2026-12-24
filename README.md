@@ -643,7 +643,7 @@ Progress auto-saves in your browser (localStorage).
 - 🛂 **The passport grows to 46 stamps** — the 46th stamp is the campus itself.
 - ✅ New test116 suite (31 checks) + all 22 regression suites re-run: all green.
 
-## 🧪 Round 117 — Dr. Sperling Joins the Cast, Drawn From Her Photo 👩‍🔬 (latest)
+## 🧪 Round 117 — Dr. Sperling Joins the Cast, Drawn From Her Photo 👩‍🔬
 
 **The Science Building got a character of its own: Dr. Erin Sperling, drawn in the game's avatar style from her photograph — and she's now the tenth local of Uptown:**
 
@@ -652,6 +652,17 @@ Progress auto-saves in your browser (localStorage).
 - 🚪 **Her office door answers now** — knocking opens a scene with her at the door in a high-five pose (drawn, not an emoji): first visit pays +2 🪙 for *"Every backyard is a laboratory!"*, later visits get the gentle *"citizen science never sleeps"* wave.
 - 🖼️ **She's in the office too** — standing portrait beside the whiteboard of citizen-science maps, in the same avatar style as the player.
 - ✅ New test117 suite (15 checks) + test116 re-pointed to the new door flow + all 22 regression suites re-run: all green.
+
+## 🏫 Round 118 — KCI Comes to King Street, and Stella Teaches Art 🎨 (latest)
+
+**Kitchener-Waterloo Collegiate & Vocational School — KCI to everyone who lives here — joins the map at the south end of the King St corridor (the "down King toward downtown" direction; the real school is 787 King St W in Kitchener, map-compressed like Laurier):**
+
+- 🏫 **The real school** — founded **1855** as the Berlin Grammar School; the new building opened **September 4, 1923** and the school was renamed Kitchener Collegiate & Vocational Institute on **April 4, 1924**; grades 9–12, ~**1,600 students**, all under **"ONE KCI"**; motto **Veritas Vincat** ("may truth prevail"); colours red, yellow & black; the teams are the **Raiders**, mascot Rodney Raider the pirate; driver education in 1948 was among the first in Canada; school hours 8:20–2:30, office 7:45–3:15; every December the students run the whole **Community Dinner**.
+- 🎭 **The arts at KCI** — Visual Arts, Drama, Media & Film and Music, plus the semi-annual **OSSIA** music showcase.
+- 🎨 **Stella, the art teacher** — drawn to order in the avatar style: **long, a-bit-wavy brown hair, blue eyes, and a long dress**. She waves from the art room by the stairwell — drying racks of Uptown sketches, a Raider-colour wall, and the kettle that keeps the paint from cracking. Blue eyes needed a new engine feature: characters can now carry an iris colour (`eyeColor`).
+- 🏳️ **The facade** — brick schoolhouse with the black-and-gold KCI fascia, the full name, 787 King St W, the Raider tricolour flag, and 🎨 on the sidewalk.
+- 🛂 **The passport grows to 47 stamps** — KCI is the 47th.
+- ✅ New test118 suite (22 checks) + passport suites re-pointed to 47 + all 22 regression suites re-run: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
