@@ -377,7 +377,16 @@ Progress auto-saves in your browser (localStorage).
 
 **🔔✨ New street moments** — the ION doors ding with a proud mayoral-style explanation, and a deer considers the picnics at the edge of Waterloo Park.
 
-## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖 (latest)
+## 🍺🏫 Round 93 — Ethel's Lounge & MacGregor Public School 🎶📜 (latest)
+
+**Two more real Uptown landmarks join the King Street corridor — verified against ethelslounge.com and mcg.wrdsb.ca:**
+
+- 🍺 **Ethel's Lounge — 114 King St N** — legendary since 1994, with its rooftop neon sign (tipped martini glass, "SINCE 1994") rescued from Ethel's, the Eastside Detroit R&B & soul club — it literally peeks over King Street, and glows at night. The Gold Crown heritage building now carries the real tenant band. Inside: the yellow walls and thrifted treasure (starlet portraits, Bee Gees & Cat Stevens posters, sock-hop stools, the carved wooden macaw over the taps), the bumper-sticker bar where Glenn swaps lies, the daily-specials chalkboard (**Burger Monday $10 · Taco Tuesday $3.33 · Wing Ding Wednesday $11/lb · Meatloaf Thursday $14/$18 · Wildcard Friday · Sunday pulled pork $11**), the trivia board (**Sunday 7–9 with Randy**, live music Wednesdays 7:30–10:30 with Turk & The Hobbits on the third Wednesday), three TVs ("one TV? OK, three"), the legendary photo booth, and a hint toward the raised patio. The menu carries the real prices: brisket sandwich $19, wings brined-smoked-grilled **never fried** ($15.50 six / $12 pound), burrito bowls $14.50–$17, pulled pork nachos from $20, burgers from $16, weekend breakfast plates from $10, $6 kids' menu.
+- 🏫 **MacGregor Public School — 32 Central St** — brick pillars, iron gates and a sign at the corner of **King & Central**, where the school has stood since **1820, on Abraham Erb's original farm** (Jonathan Good, first teacher; the log schoolhouse still stands in Waterloo Park as a historic landmark). Inside the classroom: the blackboard (7×8=56, a Grist Mill field-trip doodle), the school-hours sign (8:30–2:50, break 10:30, lunch 1:10), a **French immersion** corner with a proud fleur-de-lis, desks for the school's ~510 students in grades 6–8, the PA announcements board (WRDSB · 519-885-6200) and an "EST. 1820" plaque.
+- 📍 **Placement, honestly** — King Street is fully built out, so both take their true relative positions on the King St N corridor: Ethel's at the north end of the numbered row (past Gold Crown 71, the game's ascending-address edge) and MacGregor's gates at the corridor's King-&-Central corner, next to Starbucks at 95 King St S.
+- ✅ New Round 93 test suite (52 checks — prompts, real menu & specials, trivia/hours, neon, both interiors, interactions, night glow) plus regressions on suites 27/28/32/33/35/67/91/92: all green.
+
+## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
 **Uptown's real main library joins Albert Street — with its true relative position, its real hours, and a detailed enterable interior:**
 
