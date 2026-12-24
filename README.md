@@ -446,7 +446,7 @@ Progress auto-saves in your browser (localStorage).
 - 🍺 **Inside the pub** — wing pass with the fryer and the sauce toss, the 12-sauce wall, sports TVs and taps, Mom's chilli on the family table, the eat-in specials chalkboard and the patio window — five coin interactions.
 - ✅ New Round 99 test suite (37 checks — prompts, full menu & sauces & specials, the 1981/2000 story, tenant band, kiosk listing, interior, all interactions, King St N corridor regressions) plus regressions on suites 91–98: all green.
 
-## 🏛️ Round 100 — The Carnegie Library Opens Its Doors 💯📜 (latest)
+## 🏛️ Round 100 — The Carnegie Library Opens Its Doors 💯📜
 
 **A milestone round: the 1905 Carnegie Library — already drawn on Albert Street since Round 85 and already carrying three Uptown facts — becomes visitable. Verified against the game's own Round 85 heritage research and the City of Waterloo's records:**
 
@@ -455,6 +455,18 @@ Progress auto-saves in your browser (localStorage).
 - 🕯️ **Step into the 1905 reading room** — a historic interpretation: oak reading desks with green glass banker's lamps, the **card catalogue** (every book in Waterloo on index cards), the **stained-glass window** in Moogk's red/gold/blue/green, the **honour roll** (IN MEMORIAM), a **story-hour corner** for the 1922 tradition, a three-era plaque (library 1905–1966 · police 1966–1990 · Habitat since 1990) and a window onto **Carnegie Green** and its gazebo — six coin interactions plus a view of the Snow King's kingdom.
 - 📍 **Placement** — right at the building's front steps (x=765), between the bench/mailbox finds and the Winterloo Snow King quest spot at the gazebo — all regressions verified intact, including the real Waterloo Public Library up the street at 624 (35 Albert St).
 - ✅ New Round 100 test suite (39 checks — prompts, full story & today modals, façade details, interior, all interactions, Albert St neighbour regressions) plus regressions on suites 91–99: all green. **One hundred rounds of Uptown Waterloo.** 🍁
+
+## 📚 Round 101 — Words Worth Books, 96 King St S 🕵️📖 (latest)
+
+**Uptown's real independent bookshop — verified against wordsworthbooks.com and its 40-year coverage — joins King St S, right next door to Starbucks (95 vs 96):**
+
+- 📚 **The shop** — opened **1984** by **Tricia Siemens & Chuck Erion** (the lease signed in June, the window asking *"Wouldn't a good bookstore look great here?"*), moved **one door down** within its first year, and has been at **96 King St S for 42 years** — through e-readers, Amazon, the pandemic and the ION construction. **David Worsley** joined as manager in 1999 (2006 Harper Collins Hand-Selling Award), **Mandy Brouse** in 2005 (the first-ever **"Young Bookseller of the Year"**, Canadian Booksellers Association, 2010) — and in **2011 they bought the store** from the founders: Uptown's bookshop is **women-owned**. On **May 11, 2024** they celebrated 40 years with 250+ visitors and the first **Words Worthy Award** to a Canadian author.
+- 🕵️ **What's inside the modals** — the best in new Canadian & international fiction, a carefully considered backlist, the **top-notch Mystery section**, cookbooks and non-fiction, special orders for the **hard-to-find and the out-of-print** from a **5,000,000+ title** catalogue with holds for pickup, and the real hours (Mon–Wed 9–6 · Thu–Fri 9–8 · Sat 9–6 · Sun 12–5 · (519) 884-2665).
+- 📖 **Book clubs & events** — **Blomkvist Wannabes** (the men's crime-fiction club, 2nd Thursday 7 pm, meeting at a *"top secret location"*, 12–15 members), **Spec-Fics and Chill** (last Wednesday 7 pm), 20% off book-club orders of 6+ copies, dozens of readings/launches/talks a year, the in-store literary salon, and partnerships with the Wild Writer's Literary Festival, St. Jerome's University, **Perimeter Institute** and **CIGI**, the Waterloo & Kitchener public libraries and the Woolwich Community Health Centre. The staff — Chris, Alex (queer fiction), Sena (manga), Jess (poetry), Sarah (kids), Tom (fiction & sci-fi) — review books on the store blog.
+- 🪧 **Street presence** — a blade sign on the King St S storefront corner (the same pattern as the Jazz Room's sign at the Huether): **📚 WORDS WORTH BOOKS · 96 KING ST S · SINCE 1984**, next to Starbucks 95 — and the BIA kiosk's King St S walking guide already listed it ("Words Worth Books 96 (since 1984)").
+- 🕯️ **The enterable interior** — new-arrivals & Canadian-fiction tables, the Mystery wall, the **children's reading nook** (cushions, picture books, one more story), the **special-orders desk** (5M+ titles, holds for pickup), the **book-clubs corkboard**, the **staff-picks shelf** and the **40th-anniversary poster** — seven coin interactions.
+- 📌 Two new Uptown facts join the community board (42 years at 96 · the 2011 staff buyout).
+- ✅ New Round 101 test suite (41 checks — prompts, story & clubs modals, blade sign, kiosk listing, interior, all interactions, King St S neighbour regressions incl. the Starbucks/Abe Erb bands) plus regressions on suites 91–100: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

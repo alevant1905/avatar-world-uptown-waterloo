@@ -49,6 +49,7 @@
     { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
     { id: "timhortons", x: 1145, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
     { id: "starbucks", x: 1932, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "wordsworth", x: 1996, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
     { id: "princesstwin", x: 1478, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
     { id: "kiosk",     x: 956,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
@@ -1343,6 +1344,200 @@
       { x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
           toast("⛄ Carnegie Green outside: the gazebo, the picnic lawns, and every Winterloo the Snow King reigning beside a 1905 library. Number 85's porch is a short stroll up Albert.");
           beep(330, 0.08, "sine");
+        } },
+    ];
+  }
+
+  /* ---------------- Words Worth Books — 96 King St S (round 101) ---------------- */
+  function openWordsWorth() {
+    showModal(`<div class="result"><div class="big-emoji">📚🕵️</div>
+      <h2>Words Worth Books — 96 King St S</h2>
+      <p class="mini-sub">Uptown's independent bookshop <b>since 1984</b> — opened by Tricia Siemens & Chuck Erion, women-owned since 2011 when staff David Worsley & Mandy Brouse bought the store. Forty-two years at the same address on King St S, through e-readers, Amazon, the pandemic and the ION construction.</p>
+      <p class="mini-sub">The best in new Canadian & international fiction, a carefully considered backlist, a <b>top-notch Mystery section</b>, a children's reading nook — and special orders for the <b>hard-to-find and the out-of-print</b> from a catalogue of 5,000,000+ titles.</p>
+      <button class="big-btn" id="in-wordsworth">🚪 Step into the bookshop</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="ww-story">📜 The Words Worth story</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="ww-clubs">📚 Book clubs &amp; events</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just browsing the window</button>
+      <p class="tiny">Mon–Wed 9–6 · Thu–Fri 9–8 · Sat 9–6 · Sun 12–5 · (519) 884-2665 · wordsworthbooks.com · special orders &amp; holds for pickup.</p></div>`);
+    $("#in-wordsworth").addEventListener("click", () => enterInterior("wordsworth"));
+    $("#ww-story").addEventListener("click", openWWStory);
+    $("#ww-clubs").addEventListener("click", openWWClubs);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openWWStory() {
+    showModal(`<div class="result">
+      <h2>📜 The Words Worth Story</h2>
+      <p class="mini-sub">96 King St S · Waterloo's bookshop that kept being worth it</p>
+      <p>🔑 <b>1984</b> — the lease is signed in June, and the window carries a hand-painted question: <i>"Wouldn't a good bookstore look great here?"</i> Tricia Siemens & Chuck Erion say yes, and Words Worth Books opens. Within its first year the shop moves one door down — to 96 King St S, where it has stayed for 42 years.</p>
+      <p>📖 <b>1999 & 2005</b> — David Worsley joins as manager (the 2006 Harper Collins Hand-Selling Award follows), and Mandy Brouse joins the staff — the first-ever <b>"Young Bookseller of the Year"</b> of the Canadian Booksellers Association (2010).</p>
+      <p>🤝 <b>2011</b> — Siemens & Erion retire, and Worsley & Brouse <b>buy the store</b>. Uptown's bookshop is women-owned, and the handover never felt like an ending — more like passing the book to the next reader.</p>
+      <p>🌪️ <b>The hard years</b> — e-readers, Amazon, the pandemic and the great ION construction all try to close the shop. They don't. The shelves just get more careful, the staff picks more personal.</p>
+      <p>🎂 <b>May 11, 2024</b> — forty years: 250+ visitors fill the shop for the anniversary, and the first <b>Words Worthy Award</b> goes to a Canadian author. The window sign's question, forty years on, still reads like a good investment.</p>
+      <button class="big-btn" id="rok">Every bookshop is a neighbourhood's memory. This one's 42 years deep.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openWWClubs() {
+    showModal(`<div class="result">
+      <h2>📚 Book Clubs &amp; Events</h2>
+      <p class="mini-sub">96 King St S · dozens of reasons to linger</p>
+      <p>🕵️ <b>Blomkvist Wannabes</b> — the men's crime-fiction club. Second Thursday of every month, 7 pm, meeting at a <b>"top secret location"</b> (the kind of secrecy a Le Carré novel would admire). 12–15 members strong.</p>
+      <p>🚀 <b>Spec-Fics and Chill</b> — speculative fiction fans, last Wednesday of every month, 7 pm. Space operas, quiet apocalypses and everything in between.</p>
+      <p>📖 <b>The official club</b> — the store's own literary club met at the end of each month (on hiatus since December 2022, but the board still lists it). <b>Book clubs get 20% off orders of 6+ copies.</b></p>
+      <p>🎤 <b>Events</b> — dozens every year: readings, launches and talks, the in-store literary salon, and ticketing for regional concerts. Partners include the Wild Writer's Literary Festival, St. Jerome's University, <b>Perimeter Institute</b> and <b>CIGI</b>, the Waterloo & Kitchener public libraries, and the Woolwich Community Health Centre.</p>
+      <p>⭐ <b>The staff</b> — Chris (manager), Alex (queer fiction), Sena (manga), Jess (poetry), Sarah (kids) and Tom (fiction & sci-fi) — review books on the store blog and interview authors in-store.</p>
+      <p class="tiny">Mon–Wed 9–6 · Thu–Fri 9–8 · Sat 9–6 · Sun 12–5 · (519) 884-2665 · hello@wordsworthbooks.com · wordsworthbooks.com.</p>
+      <button class="big-btn" id="rok">See you at the club meeting. (Well — at the shop. The rest is top secret.)</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function wordsWorthSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#6e5f49" : "#f0e7d2";
+    const wains = night ? "#4a3c28" : "#6b4f33";
+    const wood = night ? "#3d2c1e" : "#6b4f33";
+    const woodDk = night ? "#2e2116" : "#4f3a26";
+    const green = night ? "#24463a" : "#2f5d46";
+    const lbl = night ? "#ffd98a" : "#5d4433";
+    const sub = night ? "#d8c8a8" : "#6b5636";
+    const spine = (x, y, c) => `<rect x="${x}" y="${y}" width="12" height="38" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}" opacity=".25"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#5a4632"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.2)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="${lbl}">📚 WORDS WORTH BOOKS</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">96 KING ST S · WATERLOO · SINCE 1984 · INDEPENDENT · WOMEN-OWNED</text>
+    <!-- door back onto King St S -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST S</text>
+    <!-- 40th-anniversary poster & events, by the door -->
+    <g>
+      <rect x="140" y="128" width="70" height="120" rx="4" fill="#fffdf5" stroke="${green}" stroke-width="3"/>
+      <text x="175" y="150" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="${green}">40 YEARS</text>
+      <text x="175" y="164" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="${woodDk}">1984 · 2024</text>
+      <path d="M148 172 h54" stroke="${green}" stroke-width="1" opacity=".5"/>
+      <text x="175" y="186" text-anchor="middle" font-family="Arial" font-size="6" fill="${woodDk}">May 11, 2024 party</text>
+      <text x="175" y="196" text-anchor="middle" font-family="Arial" font-size="6" fill="${woodDk}">250+ visitors</text>
+      <text x="175" y="212" text-anchor="middle" font-size="12">🏆</text>
+      <text x="175" y="226" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#b8860b">WORDS WORTHY AWARD</text>
+      <text x="175" y="238" text-anchor="middle" font-family="Arial" font-size="5.6" fill="${woodDk}">to a Canadian author</text>
+      <text x="175" y="264" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">dozens of readings &amp; launches every year</text>
+    </g>
+    <!-- new arrivals & Canadian fiction table -->
+    <g>
+      <rect x="162" y="446" width="120" height="13" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
+      <rect x="170" y="459" width="9" height="56" fill="${woodDk}"/><rect x="267" y="459" width="9" height="56" fill="${woodDk}"/>
+      <g transform="translate(180 424) rotate(-6)"><rect width="24" height="34" rx="2" fill="#d52b1e" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M4 8 h16 M4 14 h12" stroke="#fff" stroke-width="1.4" opacity=".8"/></g>
+      <g transform="translate(210 422) rotate(4)"><rect width="24" height="34" rx="2" fill="${green}" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M4 8 h16 M4 14 h12" stroke="#fff" stroke-width="1.4" opacity=".8"/></g>
+      <g transform="translate(240 424) rotate(-3)"><rect width="24" height="34" rx="2" fill="#31456e" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M4 8 h16 M4 14 h12" stroke="#ffd166" stroke-width="1.4" opacity=".8"/></g>
+      <rect x="176" y="438" width="34" height="6" rx="1.5" fill="#7a1f2b"/><rect x="178" y="432" width="30" height="6" rx="1.5" fill="#41586e"/>
+      <text x="222" y="412" text-anchor="middle" font-size="12">🍁</text>
+      <text x="222" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">NEW ARRIVALS · CANADIAN FICTION</text>
+      <text x="222" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">the best new fiction + a carefully considered backlist</text>
+    </g>
+    <!-- the top-notch mystery section -->
+    <g>
+      <rect x="300" y="330" width="90" height="212" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      ${[0, 1, 2, 3].map((r) => ["#31456e", "#5d3a6e", "#1f4d3a", "#7a1f2b", "#41586e"].map((c, i2) => spine(308 + i2 * 16, 352 + r * 48, r % 2 ? c : ["#5d3a6e", "#31456e", "#7a1f2b", "#1f4d3a", "#41586e"][i2])).join("")).join("")}
+      ${[0, 1, 2].map((r) => `<rect x="304" y="${392 + r * 48}" width="82" height="5" fill="${woodDk}"/>`).join("")}
+      <text x="345" y="320" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="${lbl}">🕵️ MYSTERY</text>
+      <text x="345" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE TOP-NOTCH MYSTERY SECTION</text>
+      <text x="345" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">every new crime novel, shelf-ready</text>
+    </g>
+    <!-- children's reading nook -->
+    <g>
+      <ellipse cx="447" cy="565" rx="46" ry="13" fill="#e05780" opacity=".45"/>
+      <rect x="408" y="470" width="80" height="46" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="2.5"/>
+      ${["#4cc9f0", "#ffd166", "#06d6a0", "#ef476f"].map((c, i) => `<rect x="${414 + i * 18}" y="476" width="14" height="22" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`).join("")}
+      <ellipse cx="425" cy="552" rx="14" ry="8" fill="#4cc9f0"/><ellipse cx="452" cy="558" rx="14" ry="8" fill="#ffd166"/><ellipse cx="475" cy="550" rx="13" ry="8" fill="#06d6a0"/>
+      <text x="447" y="462" text-anchor="middle" font-size="12">🧸</text>
+      <text x="447" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">CHILDREN'S READING NOOK</text>
+      <text x="447" y="580" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">curated picture books &amp; YA · one more story!</text>
+    </g>
+    <!-- special orders desk: the hard-to-find & the out-of-print -->
+    <g>
+      <rect x="505" y="470" width="84" height="13" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
+      <rect x="512" y="483" width="9" height="46" fill="${woodDk}"/><rect x="573" y="483" width="9" height="46" fill="${woodDk}"/>
+      <rect x="516" y="452" width="30" height="18" rx="2" fill="#f2ead6" stroke="#d9c4a4" stroke-width="1.4"/><path d="M531 452 v18" stroke="#d9c4a4" stroke-width="1.2"/>
+      <text x="568" y="466" text-anchor="middle" font-size="13">🔎</text>
+      <rect x="546" y="502" width="28" height="16" rx="2" fill="#8a5a44" stroke="${woodDk}" stroke-width="1.6"/>
+      <text x="547" y="440" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">📦 SPECIAL ORDERS</text>
+      <text x="547" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SPECIAL ORDERS DESK</text>
+      <text x="547" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">hard-to-find &amp; out-of-print · 5M+ titles · holds for pickup</text>
+    </g>
+    <!-- book clubs corkboard -->
+    <g>
+      <rect x="600" y="300" width="64" height="124" rx="4" fill="#b98a5a" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="606" y="308" width="52" height="34" rx="2" fill="#fffdf5"/>
+      <text x="632" y="318" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#31456e">BLOMKVIST</text>
+      <text x="632" y="325" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#31456e">WANNABES</text>
+      <text x="632" y="336" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#4a3c28">2nd Thu · 7 pm</text>
+      <rect x="606" y="348" width="52" height="34" rx="2" fill="#fffdf5"/>
+      <text x="632" y="358" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#1f4d3a">SPEC-FICS</text>
+      <text x="632" y="365" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#1f4d3a">&amp; CHILL</text>
+      <text x="632" y="376" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#4a3c28">last Wed · 7 pm</text>
+      <rect x="606" y="388" width="52" height="28" rx="2" fill="#ffd166"/>
+      <text x="632" y="399" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.4" fill="#5d4433">20% OFF</text>
+      <text x="632" y="409" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#5d4433">orders of 6+ copies</text>
+      <text x="632" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BOOK CLUBS</text>
+      <text x="632" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Blomkvist Wannabes · Spec-Fics and Chill</text>
+    </g>
+    <!-- staff picks shelf -->
+    <g>
+      <rect x="678" y="352" width="78" height="7" fill="${wood}" stroke="${woodDk}" stroke-width="1.4"/>
+      <rect x="678" y="404" width="78" height="7" fill="${wood}" stroke="${woodDk}" stroke-width="1.4"/>
+      ${["#7a1f2b", "#31456e", "#1f4d3a", "#5d3a6e", "#b8860b", "#41586e"].map((c, i) => `<rect x="${682 + i * 12}" y="322" width="9" height="30" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`).join("")}
+      ${["#1f4d3a", "#5d3a6e", "#7a1f2b", "#31456e", "#41586e", "#b8860b"].map((c, i) => `<rect x="${682 + i * 12}" y="374" width="9" height="30" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`).join("")}
+      <text x="717" y="312" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">⭐ STAFF PICKS</text>
+      <text x="717" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">STAFF PICKS &amp; REVIEWS</text>
+      <text x="717" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Chris · Alex · Sena · Jess · Sarah · Tom</text>
+    </g>`;
+  }
+
+  function wordsWorthHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St S"),
+      { x: 175, emoji: "🎂", label: "Read the 40th-anniversary poster", fn: () => {
+          if (!st.done.wwEvents) { st.done.wwEvents = true; GameAPI.save(); addCoins(1); }
+          toast("🎂 Dozens of readings, launches and talks every year, plus the in-store literary salon. On May 11, 2024 they celebrated 40 years with 250+ visitors and the Words Worthy Award to a Canadian author. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 225, emoji: "🍁", label: "Browse the new-arrivals table", fn: () => {
+          if (!st.done.wwFiction) { st.done.wwFiction = true; GameAPI.save(); addCoins(1); }
+          toast("🍁 Face-out tables of the best in new Canadian & international fiction, backed by a carefully considered backlist. Tell the staff what you're after and they'll pull it. +1 🪙");
+        } },
+      { x: 340, emoji: "🕵️", label: "Prowl the Mystery section", fn: () => {
+          if (!st.done.wwMystery) { st.done.wwMystery = true; GameAPI.save(); addCoins(1); }
+          toast("🕵️ The top-notch Mystery section — the one Words Worth is famous for. Every new crime novel, sorted by the only question that matters: 'would I stay up reading this?' +1 🪙");
+        } },
+      { x: 445, emoji: "🧸", label: "Sink into the children's nook", fn: () => {
+          if (!st.done.wwKids) { st.done.wwKids = true; GameAPI.save(); addCoins(1); }
+          toast("🧸 The children's reading nook: curated picture books and YA, cushions on the floor, and Sarah's standing 'one more story' pile. +1 🪙");
+        } },
+      { x: 545, emoji: "🔎", label: "Order the hard-to-find book", fn: () => {
+          if (!st.done.wwRare) { st.done.wwRare = true; GameAPI.save(); addCoins(1); }
+          toast("🔎 Special orders: the hard-to-find and the out-of-print. The catalogue reaches 5,000,000+ titles, and they'll hold your copy for pickup. +1 🪙");
+        } },
+      { x: 630, emoji: "📚", label: "Join a book club", fn: () => {
+          if (!st.done.wwClubs) { st.done.wwClubs = true; GameAPI.save(); addCoins(1); }
+          toast("📚 Blomkvist Wannabes — the men's crime-fiction club, 2nd Thursday 7 pm, location 'top secret'. Spec-Fics and Chill meets the last Wednesday. Book clubs get 20% off orders of 6+ copies. +1 🪙");
+        } },
+      { x: 715, emoji: "⭐", label: "Take a staff pick", fn: () => {
+          if (!st.done.wwStaff) { st.done.wwStaff = true; GameAPI.save(); addCoins(1); }
+          toast("⭐ Staff picks from Chris, Alex (queer fiction), Sena (manga), Jess (poetry), Sarah (kids) and Tom (fiction & sci-fi) — and the staff review books on the store blog. +1 🪙");
         } },
     ];
   }
@@ -3985,6 +4180,18 @@
     <rect x="960" y="536" width="890" height="6" fill="#d4c3a4"/>
     ${squareBackRow()}
     ${starbucksStore()}
+    <!-- round 101: Words Worth Books blade sign — 96 King St S, next door to Starbucks (95) -->
+    <g>
+      <rect x="1096" y="372" width="16" height="3.5" fill="#46586a"/>
+      <rect x="1100" y="368" width="32" height="70" rx="3" fill="#3e2f23" stroke="#c9a227" stroke-width="1.6"/>
+      <text x="1116" y="384" text-anchor="middle" font-size="11">📚</text>
+      <text x="1116" y="396" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.4" fill="#ffd166">WORDS</text>
+      <text x="1116" y="404" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.4" fill="#ffd166">WORTH</text>
+      <text x="1116" y="412" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.4" fill="#ffd166">BOOKS</text>
+      <path d="M1104 417 h24" stroke="#c9a227" stroke-width="1" opacity=".7"/>
+      <text x="1116" y="426" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#f2ead6">96 KING ST S</text>
+      <text x="1116" y="434" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#f2ead6">SINCE 1984</text>
+    </g>
     <!-- the square's display fountain: water wall, cascading pools, night lights (75 King St S) -->
     <g transform="translate(1120 ${FEET})">
       <ellipse cx="0" cy="-6" rx="86" ry="18" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="5"/>
@@ -5186,7 +5393,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -5616,6 +5823,8 @@
     "🥯 Poppy's Bagel & Bakery on King St N bakes the very bagels Seven Shores toasts for the Bagelwich — Uptown feeding Uptown.",
     "☕ Pilot Coffee Roasters on King St S roasts its own beans — the Pilot Cold Brew is the locals' standing iced order.",
     "📚 Words Worth Books has been Uptown's independent bookshop since 1984 — ask them for the hard-to-find and the out-of-print.",
+    "📚 Words Worth Books opened in 1984 and moved one door down within its first year — 96 King St S has been home for 42 years, through e-readers, Amazon, the pandemic and the ION construction.",
+    "📚 In 2011 the Words Worth staff bought the store: David Worsley & Mandy Brouse — who'd joined in 1999 and 2005 — took over from founders Tricia Siemens & Chuck Erion. Uptown's bookshop is women-owned.",
     "🦸 Carry-On Comics & Books has been on King St N since 1980 — nearly half a century of graphic novels, across from Poppy's.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
@@ -8114,6 +8323,7 @@
     abeerb: { svg: abeErbSvg, hotspots: abeErbHotspots },
     mortys: { svg: mortysSvg, hotspots: mortysHotspots },
     carnegie: { svg: carnegieSvg, hotspots: carnegieHotspots },
+    wordsworth: { svg: wordsWorthSvg, hotspots: wordsWorthHotspots },
   };
 
   function openPub() {
