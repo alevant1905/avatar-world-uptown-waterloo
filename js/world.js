@@ -1291,6 +1291,97 @@
     </g>`;
   }
 
+  /* round 85: the REAL Carnegie Library — 40 Albert St. Two storeys of red
+     pressed brick from Milton with Credit Valley sandstone, Classical
+     Revival by architect Charles Moogk. Andrew Carnegie's $10,000 grant,
+     asked for by Mayor David Bean; cornerstone laid Nov 12, 1903 bearing
+     "Carnegie" and "1903"; opened to the public Nov 1, 1905. Front steps
+     lift the entrance well above street level; stained glass east of the
+     door; bronze honour roll; deep eaves on rafters with a dentil cornice;
+     metal roof and a north chimney. It stands behind Carnegie Green, just
+     like the real building overlooks the Albert & Dorset delta. */
+  function carnegieLibrary(x) {
+    const w = 224;
+    const brick = "#b0503a", sand = "#e9dfc6", sandDark = "#cfc3a4", roofC = "#6e7686";
+    let seams = "";
+    for (let yy = 345; yy < 538; yy += 8) seams += `<path d="M${x} ${yy} H${x + w}" stroke="rgba(70,25,15,.13)" stroke-width="1"/>`;
+    const win = (wx, wy, ww, wh) => `
+      <rect x="${wx - 3}" y="${wy - 6}" width="${ww + 6}" height="6" fill="${sand}"/>
+      <rect x="${wx - 2}" y="${wy - 3}" width="${ww + 4}" height="3" fill="rgba(0,0,0,.12)"/>
+      <rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="#9db8cf" stroke="${sand}" stroke-width="2.5"/>
+      <path d="M${wx + ww / 2} ${wy} V${wy + wh}" stroke="${sand}" stroke-width="1.4" opacity=".8"/>
+      <rect x="${wx - 4}" y="${wy + wh}" width="${ww + 8}" height="5" fill="${sand}"/>`;
+    return `<g>
+      <ellipse cx="${x + w / 2}" cy="${FEET + 2}" rx="${w / 2 + 10}" ry="8" fill="rgba(0,0,0,.10)"/>
+      <!-- north chimney -->
+      <rect x="${x + 184}" y="272" width="18" height="46" fill="${brick}" stroke="rgba(70,25,15,.3)" stroke-width="1.5"/>
+      <rect x="${x + 181}" y="268" width="24" height="6" rx="2" fill="${sandDark}"/>
+      <!-- metal roof, deep eaves on rafters, dentil cornice -->
+      <path d="M${x - 6} 324 L${x + 12} 302 H${x + w - 12} L${x + w + 6} 324 Z" fill="${roofC}"/>
+      <path d="M${x + 2} 318 H${x + w - 2} M${x + 8} 311 H${x + w - 8} M${x + 13} 305 H${x + w - 13}" stroke="#59616e" stroke-width="1.6"/>
+      <path d="M${x + 12} 302 H${x + w - 12}" stroke="#8b93a1" stroke-width="2"/>
+      <rect x="${x - 10}" y="316" width="${w + 20}" height="8" fill="${sand}"/>
+      ${Array.from({ length: 22 }, (_, i) => `<rect x="${x - 8 + i * 11}" y="324" width="5" height="5" fill="#8a6a48"/>`).join("")}
+      ${Array.from({ length: 32 }, (_, i) => `<rect x="${x - 5 + i * 7}" y="329" width="3.5" height="4" fill="${sand}"/>`).join("")}
+      <rect x="${x - 4}" y="333" width="${w + 8}" height="8" fill="${sandDark}"/>
+      <!-- ornamental pediment over the front entrance -->
+      <path d="M${x + 66} 316 L${x + 112} 286 L${x + 158} 316 Z" fill="${sand}"/>
+      <path d="M${x + 78} 312 L${x + 112} 292 L${x + 146} 312 Z" fill="${brick}"/>
+      <circle cx="${x + 112}" cy="305" r="4" fill="${sand}" opacity=".9"/>
+      <!-- walls: red pressed brick -->
+      <rect x="${x}" y="341" width="${w}" height="199" fill="${brick}"/>
+      ${seams}
+      <!-- above-ground sandstone foundation -->
+      <rect x="${x - 3}" y="540" width="${w + 6}" height="20" fill="${sandDark}"/>
+      ${Array.from({ length: 14 }, (_, i) => `<path d="M${x + 4 + i * 16} 540 V560" stroke="rgba(90,70,40,.25)" stroke-width="1.4"/>`).join("")}
+      <!-- storey divider -->
+      <rect x="${x - 2}" y="432" width="${w + 4}" height="6" fill="${sand}"/>
+      <!-- central-bay pilasters with capitals -->
+      <rect x="${x + 70}" y="341" width="8" height="199" fill="${sand}" opacity=".92"/>
+      <rect x="${x + 146}" y="341" width="8" height="199" fill="${sand}" opacity=".92"/>
+      <rect x="${x + 68}" y="341" width="12" height="7" fill="${sandDark}"/>
+      <rect x="${x + 144}" y="341" width="12" height="7" fill="${sandDark}"/>
+      <!-- second-storey windows: symmetric tripartite -->
+      ${win(x + 28, 360, 24, 50)}${win(x + 100, 360, 24, 50)}${win(x + 172, 360, 24, 50)}
+      <!-- first floor: west window, stained glass east of the door, east window -->
+      ${win(x + 16, 452, 26, 72)}
+      <g><!-- the stained-glass window -->
+        <path d="M${x + 158} 520 V470 A11 11 0 0 1 ${x + 180} 470 V520 Z" fill="#31456e" stroke="${sand}" stroke-width="2.5"/>
+        <path d="M${x + 169} 462 V520 M${x + 158} 486 H${x + 180} M${x + 158} 504 H${x + 180}" stroke="${sand}" stroke-width="1.4"/>
+        <path d="M${x + 160} 472 A9 9 0 0 1 ${x + 168} 464 L${x + 168} 484 H${x + 160} Z" fill="#d52b1e" opacity=".85"/>
+        <path d="M${x + 170} 464 A9 9 0 0 1 ${x + 178} 472 V484 H${x + 170} Z" fill="#ffd166" opacity=".85"/>
+        <rect x="${x + 160}" y="488" width="8" height="14" fill="#4361ee" opacity=".8"/>
+        <rect x="${x + 171}" y="488" width="8" height="14" fill="#06d6a0" opacity=".75"/>
+        <rect x="${x + 160}" y="506" width="8" height="12" fill="#ffd166" opacity=".8"/>
+        <rect x="${x + 171}" y="506" width="8" height="12" fill="#d52b1e" opacity=".8"/>
+      </g>
+      ${win(x + 182, 452, 24, 72)}
+      <!-- entrance: frieze, sandstone surround, double doors -->
+      <rect x="${x + 84}" y="446" width="56" height="14" rx="2" fill="${sand}"/>
+      <text x="${x + 112}" y="456" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#5d4433">CARNEGIE LIBRARY</text>
+      <rect x="${x + 90}" y="462" width="44" height="70" fill="${sand}"/>
+      <rect x="${x + 94}" y="466" width="36" height="66" fill="#3c2f28"/>
+      <path d="M${x + 112} 466 V532" stroke="${sand}" stroke-width="2"/>
+      <rect x="${x + 97}" y="469" width="12" height="18" rx="2" fill="#9db8cf" opacity=".85"/>
+      <rect x="${x + 115}" y="469" width="12" height="18" rx="2" fill="#9db8cf" opacity=".85"/>
+      <circle cx="${x + 108}" cy="502" r="1.8" fill="#ffd166"/><circle cx="${x + 116}" cy="502" r="1.8" fill="#ffd166"/>
+      <!-- front steps: the entrance sits well above street level -->
+      ${[0, 1, 2, 3].map((i) => `<rect x="${x + 88 - i * 6}" y="${532 + i * 7}" width="${48 + i * 12}" height="7" fill="${i % 2 ? sandDark : sand}"/>`).join("")}
+      <!-- bronze honour roll on the south façade -->
+      <rect x="${x + 48}" y="476" width="20" height="34" rx="2" fill="#7a5c3a" stroke="#5d4433" stroke-width="1.5"/>
+      <text x="${x + 58}" y="488" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.2" fill="#f2e2c4">HONOUR</text>
+      <text x="${x + 58}" y="496" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.2" fill="#f2e2c4">ROLL</text>
+      <text x="${x + 58}" y="505" text-anchor="middle" font-family="Arial" font-size="3.2" fill="#e8dcc8">IN MEMORIAM</text>
+      <!-- address plate -->
+      <rect x="${x + 150}" y="538" width="46" height="14" rx="2" fill="${sand}" stroke="${sandDark}" stroke-width="1"/>
+      <text x="${x + 173}" y="547.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#5d4433">40 ALBERT ST</text>
+      <!-- cornerstone at the south-east corner: "Carnegie" + "1903" -->
+      <rect x="${x + 204}" y="528" width="18" height="24" fill="${sand}" stroke="${sandDark}" stroke-width="1.5"/>
+      <text x="${x + 213}" y="538" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="3.8" fill="#5d4433">CARNEGIE</text>
+      <text x="${x + 213}" y="546" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="4.4" fill="#5d4433">1903</text>
+    </g>`;
+  }
+
   function gazebo(x) {
     return `<g transform="translate(${x} ${FEET})">
       <ellipse cx="0" cy="2" rx="56" ry="9" fill="#c9c2b8"/>
@@ -1539,6 +1630,7 @@
     <rect x="0" y="592" width="900" height="48" fill="#9a94a8"/>
     <path d="M0 616 L900 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
     <rect x="655" y="540" width="245" height="52" fill="#8fd07c"/>
+    ${carnegieLibrary(656)}
     ${house(40, 170, "81", "#f2e2c4", "#8a5a44", "#588157")}
     ${house(240, 170, "83", "#dce8d9", "#6b6f8f", "#e5533d")}
     <g><rect x="105" y="268" width="40" height="32" rx="4" fill="#8a6f5a"/><path d="M105 268 L125 252 L145 268 Z" fill="#6f5644"/><path d="M112 300 v12 M138 300 v12" stroke="#6f5644" stroke-width="4"/><path d="M105 278 h40 M105 288 h40" stroke="rgba(0,0,0,.15)" stroke-width="2"/></g>
@@ -3226,6 +3318,9 @@
     "🦸 Carry-On Comics & Books has been on King St N since 1980 — nearly half a century of graphic novels, across from Poppy's.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
+    "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",
+    "🧱 The library is red pressed brick from Milton with sandstone from the Credit River Valley, designed by architect Charles Moogk in the Classical Revival style — Waterloo's only historic public building with a virtually unchanged façade.",
+    "🏛️ When the library outgrew its building (the new one opened at 35 Albert St in 1966), the Carnegie building became a police detachment — and since 1990 it has been Habitat for Humanity Canada's head office. Its first children's story hour was in 1922.",
     "🍦 Four All Ice Cream stirs its pints in the Waterloo Region — 21 flavours on the board, from Birthday Cake to Hokey Pokey.",
     "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
     "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
@@ -4962,7 +5057,7 @@
       <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Failte Irish 85 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
-      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N</p>
+      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
       <div style="height:8px"></div>

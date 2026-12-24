@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 84 — Real Book Row & Real Fashion Row: The Bookshop and Boutique Get Grounded 📚🛍️ (latest)
+## 🏛️ Round 85 — The Real Carnegie Library Comes to Albert St (1903–1905) 📚🧱 (latest)
+
+**Albert Street now has its most famous historic building — the actual Carnegie Library of Waterloo, researched via Historic Places, the Waterloo heritage register and Waterloo Public Library history:**
+
+- 🧱 **A faithful Carnegie Library** rises behind Carnegie Green at the corner of Albert & Dorset: two storeys of **red pressed brick from Milton** with **Credit Valley sandstone** trim, deep eaves with rafters and a dentil cornice, an ornamental pediment, a metal roof and the north chimney — architect **Charles Moogk**, Classical Revival.
+- 🪟 **The real façade details**: symmetric tripartite windows, the central entrance lifted **up four front steps well above street level**, the **stained-glass window east of the door**, pilasters with capitals, the **bronze honour roll plaque** on the south face, the "40 ALBERT ST" address plate — and the **cornerstone that still reads 'Carnegie' and '1903'**.
+- 📖 **Three new street-trivia facts**: the $10,000 Carnegie grant requested by Mayor David Bean (cornerstone laid Nov 12, 1903; opened Nov 1, 1905); the Milton brick / Credit Valley sandstone / Moogk story — Waterloo's only historic public building with a virtually unchanged façade; and the building's afterlife — outgrown by 1966 (new library at 35 Albert St), a police detachment, then **Habitat for Humanity Canada's head office since 1990**, with Uptown's first children's story hour in 1922.
+- 🧭 The AROUND TOWN kiosk row now points to **Carnegie Library, 40 Albert St (1905)**.
+- ✅ New test79 suite (15 checks) — full 80-suite regression green.
+
+## 🎨 Round 84 — Real Book Row & Real Fashion Row: The Bookshop and Boutique Get Grounded 📚🛍️
 
 **The game's bookshop and boutique now name-check Uptown Waterloo's actual, long-standing independent shops (verified via the BIA and local press):**
 
