@@ -28,6 +28,7 @@
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
     { id: "hotel",    x: 1010, icon: "🏨", label: "Huether Hotel — King St. landmark", game: "hotel" },
+    { id: "jazzroom", x: 1070, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
     { id: "mill",     x: 3980, icon: "🌾", label: "Abraham Erb Grist Mill — 1806", game: "mill" },
     { id: "ionride",  x: 2700, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
     { id: "splash",   x: 3465, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
@@ -1165,6 +1166,188 @@
     ];
   }
 
+  /* ---------------- The Jazz Room — inside the Huether Hotel (round 96) ---------------- */
+  function openJazzRoom() {
+    showModal(`<div class="result"><div class="big-emoji">🎷✨</div>
+      <h2>The Jazz Room — inside the Huether Hotel</h2>
+      <p class="mini-sub">59 King Street North, at the corner of King & Princess St — live jazz in Uptown Waterloo since 2011, presented by the volunteer-run Grand River Jazz Society. An exceptional stage, superb acoustics and an intimate listening room: one of Canada's premier live jazz venues. Friday & Saturday nights 8–10:30 pm, Soul/R&B on select Thursdays, and special Sunday matinees. Enter through the King Street doors closest to Princess Street and the 1842 Café.</p>
+      <button class="big-btn" id="in-jazzroom">🚪 Step into the listening room</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="jazz-whats-on">📻 Season 16 — what's on</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="jazz-jam">🥁 The free Jazz Jam</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just listening at the door</button></div>`);
+    $("#in-jazzroom").addEventListener("click", () => enterInterior("jazzroom"));
+    $("#jazz-whats-on").addEventListener("click", openJazzWhatsOn);
+    $("#jazz-jam").addEventListener("click", openJazzJam);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openJazzWhatsOn() {
+    showModal(`<div class="result">
+      <h2>📻 Season 16 — The Poster Board</h2>
+      <p class="mini-sub">The Jazz Room · Grand River Jazz Society · poster board as of December 2026</p>
+      <p>🎤 <b>Fri Dec 4</b> — Sonja Gustafson: London's award-winning jazz songstress, with Nevin Campbell (piano), Larry Ernewein (bass) & Rich Brisco (drums).</p>
+      <p>🎷 <b>Sat Dec 5</b> — Roy Patterson Quartet: the award-winning Canadian guitarist from rural Nova Scotia, with Andrew Downing, Nick Fraser & Michael Davidson on vibes.</p>
+      <p>🎶 <b>Thu Dec 10</b> — Quisha Wint: A Soulful Holiday (Thursday Soul Series) — Christmas favourites with warmth and energy.</p>
+      <p>🎹 <b>Fri Dec 11</b> — Rob Fekete Quintet, album release! The Canadian jazz pianist (36 years on stage, U of T Master of Music) with two self-titled releases.</p>
+      <p>🎺 <b>Sat Dec 12</b> — Tom Reynolds Trio, grown out of Sunday services at St. Andrew's United Church in Toronto.</p>
+      <p>🎄 <b>Fri Dec 18</b> — Tom Nagy's Christmas Spectacular — <b>sold out</b>, year after year.</p>
+      <p class="tiny">Season runs September–June · shows 8–10:30 pm Fri & Sat · Soul/R&B on select Thursdays · Sunday matinees · Season 16 Jazz Passes available · a registered charity — kwjazzroom.com · (519) 497-2786.</p>
+      <button class="big-btn" id="rok">See you on a Friday.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openJazzJam() {
+    showModal(`<div class="result">
+      <h2>🥁 The Free Jazz Jam</h2>
+      <p class="mini-sub">First & third Saturday of every month · 2–4 pm · no charge to play or to listen</p>
+      <p>🎺 <b>Everyone welcome</b> — amateur musicians of all ages, abilities and backgrounds, plus listeners who just love live jazz. Instrumentalists and singers alike.</p>
+      <p>📖 <b>The Real Book, Volume 1</b> — songs vary session to session, so there's always something new. Charts on stage: three in concert C, two in B♭, one in E♭.</p>
+      <p>🎹 <b>On stage</b> — a drum kit and a grand piano are there for the taking. Playing something else? Bring your own. Drummers: bring your sticks.</p>
+      <p>🎧 <b>Supported</b> — each two-hour session is facilitated by a local professional musician with a sound engineer beside them. Food and bar service all afternoon, courtesy of the Huether.</p>
+      <button class="big-btn" id="rok">I'll bring my horns.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function jazzRoomSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#1c1526" : "#2c2138";
+    const wood = night ? "#46301f" : "#7a5c3e";
+    const gold = "#ffd166";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${night ? "#241a2e" : "#3a2c48"}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#5d452c"}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="${gold}">🎷 THE JAZZ ROOM</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#d8cbe8">LIVE JAZZ IN UPTOWN WATERLOO · INSIDE THE HUETHER HOTEL · 59 KING ST N · SINCE 2011</text>
+    <!-- door back to the Huether lobby -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="#46301f"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="#46301f" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="#5d452c"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="${gold}"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#46301f">HUETHER LOBBY</text>
+    <!-- spotlights over the stage -->
+    <path d="M200 96 L150 380 L290 380 Z" fill="${gold}" opacity=".10"/>
+    <path d="M320 96 L270 380 L400 380 Z" fill="#fff" opacity=".07"/>
+    <!-- the stage: grand piano, drum kit, mic -->
+    <g>
+      <rect x="140" y="380" width="270" height="26" rx="5" fill="${wood}" stroke="#4a3624" stroke-width="3"/>
+      <path d="M150 380 q10 -8 24 -4 l96 0 q10 14 26 16 l0 10 -146 0 Z" fill="#17181c"/>
+      <path d="M174 376 l100 0 q-6 -26 -44 -30 q-40 -4 -56 30 Z" fill="#22242c" stroke="#0e0f12" stroke-width="2"/>
+      <path d="M180 372 q44 -18 90 0" stroke="#3a3d44" stroke-width="2" fill="none"/>
+      <rect x="160" y="396" width="8" height="22" fill="#0e0f12"/><rect x="252" y="396" width="8" height="22" fill="#0e0f12"/>
+      <g transform="translate(330 330)">
+        <ellipse cx="0" cy="44" rx="26" ry="8" fill="#8a6d2f"/>
+        <rect x="-24" y="20" width="48" height="24" rx="4" fill="#c9a227" stroke="#8a6d2f" stroke-width="2"/>
+        <ellipse cx="-30" cy="8" rx="14" ry="5" fill="#e5533d" stroke="#a33526" stroke-width="2"/>
+        <path d="M-30 13 V20" stroke="#5a6273" stroke-width="2"/>
+        <ellipse cx="28" cy="4" rx="12" ry="4.5" fill="#4361ee" stroke="#2f47b8" stroke-width="2"/>
+        <path d="M28 8 V20" stroke="#5a6273" stroke-width="2"/>
+      </g>
+      <g transform="translate(210 300)">
+        <path d="M0 80 V20" stroke="#5a6273" stroke-width="3"/>
+        <circle cx="0" cy="14" r="8" fill="#2b2d31" stroke="#5a6273" stroke-width="2"/>
+        <path d="M-10 80 h20" stroke="#5a6273" stroke-width="3"/>
+      </g>
+    </g>
+    <!-- the Season 16 poster board -->
+    <g>
+      <rect x="430" y="130" width="140" height="210" rx="7" fill="#16232a" stroke="${gold}" stroke-width="3"/>
+      <text x="500" y="152" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="${gold}">SEASON 16 · POSTER BOARD</text>
+      <path d="M442 160 h116" stroke="${gold}" stroke-width="1.4" opacity=".6"/>
+      <text x="500" y="178" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 4 FRI — SONJA GUSTAFSON</text>
+      <text x="500" y="193" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 5 SAT — ROY PATTERSON QUARTET</text>
+      <text x="500" y="208" text-anchor="middle" font-family="Arial" font-size="7" fill="#ff9ecf">DEC 10 THU — QUISHA WINT · SOULFUL HOLIDAY</text>
+      <text x="500" y="223" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 11 FRI — ROB FEKETE QUINTET</text>
+      <text x="500" y="238" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 12 SAT — TOM REYNOLDS TRIO</text>
+      <text x="500" y="253" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">DEC 18 FRI — TOM NAGY'S CHRISTMAS</text>
+      <text x="500" y="265" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.6" fill="#e5533d">— SOLD OUT, year after year —</text>
+      <path d="M442 274 h116" stroke="${gold}" stroke-width="1" opacity=".4"/>
+      <text x="500" y="290" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#9fc3cd">poster board as of Dec 2026</text>
+      <text x="500" y="302" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#9fc3cd">kwjazzroom.com · Season 16 passes</text>
+      <text x="500" y="322" text-anchor="middle" font-size="12">🎷</text>
+    </g>
+    <!-- the free Jazz Jam board -->
+    <g>
+      <rect x="590" y="140" width="120" height="170" rx="7" fill="#2b3a2e" stroke="#7a5c48" stroke-width="4"/>
+      <text x="650" y="162" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">FREE JAZZ JAM</text>
+      <text x="650" y="180" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">1st & 3rd SAT · 2–4 PM</text>
+      <text x="650" y="198" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">all ages & abilities welcome</text>
+      <text x="650" y="212" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">The Real Book, Vol. 1 —</text>
+      <text x="650" y="224" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">charts in C, B♭ & E♭ on stage</text>
+      <text x="650" y="242" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4cc9f0">drum kit + grand piano provided</text>
+      <text x="650" y="256" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">bring your own instrument</text>
+      <text x="650" y="268" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">(drummers: bring sticks!)</text>
+      <text x="650" y="290" text-anchor="middle" font-size="11">🎺🎸🎤</text>
+    </g>
+    <!-- GRJS placard -->
+    <g>
+      <rect x="600" y="340" width="150" height="110" rx="6" fill="#f2ead6" stroke="#5d452c" stroke-width="3"/>
+      <text x="675" y="360" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#2c2138">GRAND RIVER JAZZ SOCIETY</text>
+      <text x="675" y="376" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">building community through</text>
+      <text x="675" y="387" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">excellence in jazz · since 2011</text>
+      <text x="675" y="403" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">Fri & Sat 8–10:30 pm · Soul/R&B</text>
+      <text x="675" y="414" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">select Thursdays · Sun matinees</text>
+      <text x="675" y="430" text-anchor="middle" font-family="Arial" font-size="6" fill="#7a6a4e">volunteer-run registered charity</text>
+      <text x="675" y="442" text-anchor="middle" font-family="Arial" font-size="6" fill="#7a6a4e">food & bar by the Huether</text>
+    </g>
+    <!-- listening-room chairs -->
+    <g>
+      ${[420, 470, 520, 570].map((cx2) => `<g>
+        <rect x="${cx2}" y="486" width="34" height="8" rx="3" fill="#8a6d2f"/>
+        <rect x="${cx2}" y="458" width="8" height="30" rx="3" fill="#8a6d2f"/>
+        <rect x="${cx2 + 3}" y="494" width="5" height="26" fill="#5d452c"/>
+        <rect x="${cx2 + 26}" y="494" width="5" height="26" fill="#5d452c"/>
+      </g>`).join("")}
+      ${[440, 490, 540].map((cx2) => `<g opacity=".92">
+        <rect x="${cx2}" y="540" width="34" height="8" rx="3" fill="#7a5f28"/>
+        <rect x="${cx2}" y="514" width="8" height="28" rx="3" fill="#7a5f28"/>
+        <rect x="${cx2 + 3}" y="548" width="5" height="22" fill="#4a3624"/>
+        <rect x="${cx2 + 26}" y="548" width="5" height="22" fill="#4a3624"/>
+      </g>`).join("")}
+    </g>`;
+  }
+
+  function jazzRoomHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Back to the Huether lobby"),
+      { x: 220, emoji: "🎹", label: "Sit at the grand piano", fn: () => {
+          if (!st.done.jazzPiano) { st.done.jazzPiano = true; GameAPI.save(); addCoins(1); }
+          toast("🎹 The grand piano from Jazz Jam night is still warm. You play eight bars of a Real Book standard; somewhere, a trumpet player would approve. +1 🪙");
+          beep(262, 0.08, "triangle"); beep(330, 0.08, "triangle", 0.06, 0.08); beep(392, 0.1, "triangle", 0.12, 0.1);
+        } },
+      { x: 320, emoji: "🥁", label: "Peer at the stage setup", fn: () => {
+          if (!st.done.jazzStage) { st.done.jazzStage = true; GameAPI.save(); addCoins(1); }
+          toast("🥁 Drum kit, combo amps, the mic ready for the quintet — an exceptional stage with superb acoustics and professional sound engineering behind every show. +1 🪙");
+        } },
+      { x: 500, emoji: "📻", label: "Read the Season 16 poster board", fn: () => {
+          if (!st.done.jazzMarquee) { st.done.jazzMarquee = true; GameAPI.save(); addCoins(1); }
+          toast("📻 Sonja Gustafson, the Roy Patterson Quartet, Quisha Wint's Soulful Holiday, the Rob Fekete Quintet, Tom Reynolds — and Tom Nagy's Christmas Spectacular, sold out yet again. +1 🪙");
+        } },
+      { x: 650, emoji: "🎺", label: "The free Jazz Jam board", fn: () => {
+          if (!st.done.jazzJam) { st.done.jazzJam = true; GameAPI.save(); addCoins(1); }
+          toast("🎺 Free Jazz Jams, first & third Saturdays, 2–4 pm: all ages and abilities, Real Book Vol. 1 charts, grand piano and drum kit on stage, no charge to play or listen. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(523, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 560, emoji: "🪑", label: "Sink into the listening room", fn: () => {
+          toast("🪑 You settle into the intimate listening room — the room where Waterloo Region comes to hear some of Canada's finest jazz players, from local legends to visitors from New York City.");
+          beep(440, 0.06, "sine");
+        } },
+      { x: 675, emoji: "📜", label: "Read the Grand River Jazz Society placard", fn: () => {
+          if (!st.done.jazzInfo) { st.done.jazzInfo = true; GameAPI.save(); addCoins(1); }
+          toast("📜 'Building community through excellence in jazz' — the volunteer-run Grand River Jazz Society has filled this stage since September 2011, with food and bar service from the Huether. +1 🪙");
+        } },
+    ];
+  }
+
   /* ---------------- Roost — 85 King St N (round 95) ---------------- */
   function openRoost() {
     showModal(`<div class="result"><div class="big-emoji">🍸🏠</div>
@@ -1916,6 +2099,14 @@
       <path d="M${cx - 11} 502 V${FEET} M${cx} 496 V${FEET} M${cx + 11} 502 V${FEET}" stroke="#5a4636" stroke-width="1.6"/>
       <rect x="${x0 + 8}" y="498" width="52" height="46" rx="3" fill="#cfe8f7" stroke="#b9a67e" stroke-width="3"/>
       <text x="${x0 + 34}" y="493" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">CAFÉ 1842</text>
+      <!-- round 96: the Jazz Room blade sign by the Café 1842 doors -->
+      <g>
+        <rect x="${x0 - 10}" y="468" width="3" height="30" fill="#46586a"/>
+        <rect x="${x0 - 27}" y="468" width="19" height="42" rx="3" fill="#31404a" stroke="#c9a227" stroke-width="1.6"/>
+        <text x="${x0 - 17.5}" y="482" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#ffd166">♪</text>
+        <text x="${x0 - 17.5}" y="492" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#f2ead6">JAZZ</text>
+        <text x="${x0 - 17.5}" y="500" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#f2ead6">ROOM</text>
+      </g>
       <rect x="${x1 - 60}" y="498" width="52" height="46" rx="3" fill="#cfe8f7" stroke="#b9a67e" stroke-width="3"/>
       <text x="${x1 - 34}" y="493" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">LION BREWERY</text>
     </g>`;
@@ -4169,7 +4360,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -4628,6 +4819,8 @@
     "🕯️ Between school and the park, the log schoolhouse was the home of Levi Carroll — born enslaved in Maryland, self-emancipated in 1843 via the Underground Railroad. Isaac E. Bowman campaigned to save it and the town moved it to the park in 1894. Today it stands as a tribute to education and Black resilience.",
     "🍸 Roost at 85 King St N — 'a place to Rest' — is Uptown's cocktail-forward pub and social hub: Old Fashioned $12, Espresso Martini $14, Negroni $13, Aperol Spritz $11, Whiskey Sour $13. Open 7 pm–2 am Monday, Tuesday, Thursday, Friday & Saturday.",
     "🏠 85 King St N was built as a private residence in 1871 and is a now-rare example of a banked building — built into the hillside behind it. It has been Fáilte Irish Pub (from 1998), Becky's Apartment, Dive Bar, and since 2025, Roost.",
+    "🎷 The Jazz Room has played live jazz inside the Huether Hotel (59 King St N) since 2011, presented by the volunteer-run Grand River Jazz Society — Friday & Saturday nights 8–10:30 pm, Soul/R&B on select Thursdays, and Sunday matinees, September through June.",
+    "🥁 The Jazz Room's free Jazz Jams run the first and third Saturday of each month, 2–4 pm: all ages and abilities welcome, Real Book Vol. 1 charts provided, grand piano and drum kit on stage — no charge to play or to listen.",
   ];
 
   function ifMarkers(list) {
@@ -7081,6 +7274,7 @@
     macgregor: { svg: macGregorSvg, hotspots: macGregorHotspots },
     logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
     roost: { svg: roostSvg, hotspots: roostHotspots },
+    jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
   };
 
   function openPub() {
