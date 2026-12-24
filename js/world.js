@@ -36,6 +36,8 @@
     { id: "dogpark", x: 3880,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
     { id: "books",    x: 2280,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
     { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
+    { id: "timhortons", x: 1145, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
+    { id: "starbucks", x: 1932, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
   ];
 
@@ -796,17 +798,17 @@
       <rect x="962" y="480" width="30" height="80" rx="3" fill="#8fa3b8"/>
       ${flagCA(968)}${flagON(1102)}
       <!-- Cenotaph at Peace Grove, near City Hall -->
-      <rect x="1058" y="536" width="52" height="24" rx="3" fill="#b9b2c6"/>
-      <path d="M1068 536 L1072 486 L1096 486 L1100 536 Z" fill="#9aa2b5"/>
-      <rect x="1070" y="478" width="28" height="9" rx="2" fill="#b9b2c6"/>
-      <text x="1084" y="514" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#414a5c">CENOTAPH</text>
-      <circle cx="1076" cy="526" r="3" fill="#d52b1e"/><circle cx="1084" cy="529" r="3" fill="#d52b1e"/><circle cx="1092" cy="526" r="3" fill="#d52b1e"/>
+      <rect x="1098" y="536" width="52" height="24" rx="3" fill="#b9b2c6"/>
+      <path d="M1108 536 L1112 486 L1136 486 L1140 536 Z" fill="#9aa2b5"/>
+      <rect x="1110" y="478" width="28" height="9" rx="2" fill="#b9b2c6"/>
+      <text x="1124" y="514" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#414a5c">CENOTAPH</text>
+      <circle cx="1116" cy="526" r="3" fill="#d52b1e"/><circle cx="1124" cy="529" r="3" fill="#d52b1e"/><circle cx="1132" cy="526" r="3" fill="#d52b1e"/>
       <!-- Seagram Lofts -->
-      <rect x="1140" y="160" width="160" height="400" fill="#9c6b4f"/>
-      <rect x="1136" y="152" width="168" height="10" rx="3" fill="#7d5238"/>
-      <rect x="1140" y="168" width="160" height="20" fill="#5d3a28"/>
-      <text x="1220" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd9a0">SEAGRAM LOFTS</text>
-      ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${1152 + c * 36}" y="${198 + r * 62}" width="26" height="42" rx="2" fill="#41586e" stroke="#e0d3bd" stroke-width="2"/><path d="M${1165 + c * 36} ${198 + r * 62} V${240 + r * 62}" stroke="#e0d3bd" stroke-width="1.4"/>`).join("")).join("")}
+      <rect x="1150" y="160" width="160" height="400" fill="#9c6b4f"/>
+      <rect x="1146" y="152" width="168" height="10" rx="3" fill="#7d5238"/>
+      <rect x="1150" y="168" width="160" height="20" fill="#5d3a28"/>
+      <text x="1230" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd9a0">SEAGRAM LOFTS</text>
+      ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${1162 + c * 36}" y="${198 + r * 62}" width="26" height="42" rx="2" fill="#41586e" stroke="#e0d3bd" stroke-width="2"/><path d="M${1175 + c * 36} ${198 + r * 62} V${240 + r * 62}" stroke="#e0d3bd" stroke-width="1.4"/>`).join("")).join("")}
       <!-- Clay & Glass Gallery — 25 Caroline St N -->
       <rect x="1320" y="360" width="140" height="200" fill="#8a6a48"/>
       <rect x="1316" y="352" width="148" height="12" rx="3" fill="#6b4f33"/>
@@ -1454,7 +1456,8 @@
     <path d="M0 616 L960 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
     ${kingBackRow()}
     ${huetherHotel()}
-    ${shopBuilding(210, 185, 300, "#f3e0c8", "King St. Café", "#e5533d", "", ["☕", "🧁", "🥐", "🫖"])}
+    ${timHortonsStore()}
+    ${shopBuilding(300, 96, 300, "#f3e0c8", "King St. Café", "#e5533d", "", [])}
     ${shopBuilding(405, 140, 300, "#22304f", "Watami Sushi", "#c0392b", `<g><rect x="417" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="443" y="350" text-anchor="middle" font-size="15">🍣</text><text x="443" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="477" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="503" y="350" text-anchor="middle" font-size="15">🍱</text><text x="503" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>`, [])}
     ${shopBuilding(550, 150, 340, "#e4eede", "Seven Shores", "#588157", `<text x="625" y="300" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a6e5a">COMMUNITY OWNED · EST. 2007</text>`, ["🥮", "🧁", "🥐", "🍪"])}
     ${shopBuilding(705, 100, 310, "#7c2d2d", "Daldongnae", null, `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>`, [])}
@@ -1509,7 +1512,7 @@
     ${car(60, "#4361ee")}${car(760, "#e5533d")}
     <g fill="#fff" opacity=".85">${Array.from({ length: 5 }, (_, i) => `<rect x="${916 + i * 9}" y="596" width="5" height="42" rx="2"/>`).join("")}</g>
     ${sign(105, "KING ST N")}
-    <g transform="translate(20 ${FEET})"><rect x="-4" y="-150" width="8" height="150" fill="#4a4a58"/><rect x="-8" y="-192" width="252" height="44" rx="8" fill="#2b3a67" stroke="#ffd166" stroke-width="3"/><text x="118" y="-174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#ffd166">★ WELCOME TO ★</text><text x="118" y="-158" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#fff">UPTOWN WATERLOO</text></g>${st.winter ? holidayKing() : ""}`;
+    <g transform="translate(20 ${FEET})"><rect x="-4" y="-150" width="8" height="150" fill="#4a4a58"/><rect x="-8" y="-192" width="170" height="44" rx="8" fill="#2b3a67" stroke="#ffd166" stroke-width="3"/><text x="77" y="-174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#ffd166">★ WELCOME TO ★</text><text x="77" y="-158" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#fff">UPTOWN WATERLOO</text></g>${st.winter ? holidayKing() : ""}`;
 
     /* --- district 2: Public Square + ION --- */
     let square = `
@@ -1517,6 +1520,7 @@
     ${Array.from({ length: 10 }, (_, i) => `<path d="M${990 + i * 88} 540 L${975 + i * 88} 640" stroke="rgba(0,0,0,.06)" stroke-width="4"/>`).join("")}
     <rect x="960" y="536" width="890" height="6" fill="#d4c3a4"/>
     ${squareBackRow()}
+    ${starbucksStore()}
     <!-- the square's display fountain: water wall, cascading pools, night lights (75 King St S) -->
     <g transform="translate(1120 ${FEET})">
       <ellipse cx="0" cy="-6" rx="86" ry="18" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="5"/>
@@ -1564,12 +1568,12 @@
       <rect x="34" y="-20" width="30" height="20" rx="4" fill="#c89b6c"/>
       <text x="49" y="-6" text-anchor="middle" font-size="9" fill="#7a5c3e">TIPS</text>
     </g>
-    ${patio(1020)}${patio(1240)}
+    ${patio(975)}${patio(1240)}
     ${pigeon(1500, "pig-square")}
     ${bin(990)}${bin(1826)}
     <text x="1246" y="${FEET - 52}" font-size="13">☕</text>
-    ${sign(995, "WILLIS WAY")}
-    <text x="995" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6a52">REGINA ST ↔ CAROLINE ST</text>
+    ${sign(880, "WILLIS WAY")}
+    <text x="880" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6a52">REGINA ST ↔ CAROLINE ST</text>
     <g transform="translate(1380 ${FEET})"> <!-- Chapter & Verse books kiosk -->
       <rect x="-46" y="-62" width="92" height="62" rx="6" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
       <rect x="-52" y="-90" width="104" height="26" rx="6" fill="#5a5e7a" stroke="#494d63" stroke-width="2"/>
@@ -2556,7 +2560,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -2993,6 +2997,8 @@
     "🍃 The square's shade structures are giant leaf-shaped wood-slat canopies on steel posts, inspired by the city's history.",
     "🚊 Two ION stops serve the square: Waterloo Public Square Station (6118) and Willis Way Station (6006).",
     "🕊️ The Waterloo Cenotaph at Peace Grove honours the 14 men of Waterloo who died in the First World War — re-dedicated near City Hall on May 26, 1993.",
+    "☕ Tim Hortons at 109 King St N brews its coffee fresh every 20 minutes and bakes Timbits all day long — drive-thru, mobile order, delivery and free Wi-Fi, 5 AM to 11 PM daily.",
+    "💚 The Starbucks at 95 King St S sits at the corner of King & Willis Way — the directory calls it 'King St. & Willis Way', right near The Waterloo Bell, with outdoor seating, free Wi-Fi and mobile order & pay.",
   ];
 
   function ifMarkers(list) {
@@ -4607,6 +4613,377 @@
     ];
   }
 
+  /* ---------------- round 73: Tim Hortons (109 King St N) & Starbucks (95 King St S) ---------------- */
+
+  /* exterior: Tim Hortons storefront — 109 King St N, King St N east block */
+  function timHortonsStore() {
+    return `
+    <g> <!-- Tim Hortons — 109 King St North -->
+      <rect x="198" y="290" width="94" height="270" fill="#f7f3e8" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+      <rect x="194" y="282" width="102" height="12" rx="3" fill="#DA291C"/>
+      <rect x="202" y="300" width="86" height="26" rx="4" fill="#DA291C"/>
+      <text x="245" y="317" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#fff">TIM HORTONS</text>
+      <rect x="204" y="332" width="82" height="12" rx="3" fill="#fff" stroke="#DA291C" stroke-width="1.5"/>
+      <text x="245" y="341" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#DA291C">109 KING ST N · DRIVE THRU</text>
+      <rect x="204" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
+      <rect x="256" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
+      <text x="219" y="434" text-anchor="middle" font-size="13">🍩</text>
+      <text x="271" y="434" text-anchor="middle" font-size="13">☕</text>
+      <rect x="232" y="452" width="26" height="108" rx="3" fill="#DA291C"/>
+      <rect x="237" y="460" width="16" height="52" rx="2" fill="#cfe8f7"/>
+      <circle cx="253" cy="516" r="2" fill="#ffd166"/>
+      <text x="219" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">FREE WI-FI</text>
+      <text x="271" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">MOBILE ORDER</text>
+    </g>`;
+  }
+
+  /* exterior: Starbucks storefront — 95 King St S, corner of King & Willis Way */
+  function starbucksStore() {
+    return `
+    <g> <!-- Starbucks — 95 King St S, King & Willis Way -->
+      <rect x="968" y="360" width="128" height="200" fill="#f2efe4" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+      <rect x="964" y="352" width="136" height="12" rx="3" fill="#00704A"/>
+      <rect x="974" y="370" width="116" height="30" rx="4" fill="#00704A"/>
+      <circle cx="990" cy="385" r="11" fill="#fff"/>
+      <circle cx="990" cy="385" r="7.5" fill="#00704A"/>
+      <circle cx="990" cy="385" r="4.5" fill="#fff"/>
+      <circle cx="990" cy="385" r="2" fill="#00704A"/>
+      <text x="1046" y="390" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#fff">STARBUCKS</text>
+      <rect x="978" y="404" width="108" height="11" rx="3" fill="#fff" stroke="#00704A" stroke-width="1.5"/>
+      <text x="1032" y="412.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#00704A">95 KING ST S · KING &amp; WILLIS WAY</text>
+      <rect x="976" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
+      <rect x="1050" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
+      <text x="995" y="520" text-anchor="middle" font-size="12">🥐</text>
+      <text x="1069" y="520" text-anchor="middle" font-size="12">🧁</text>
+      <rect x="1018" y="422" width="28" height="138" rx="3" fill="#00704A"/>
+      <rect x="1023" y="430" width="18" height="60" rx="2" fill="#cfe8f7"/>
+      <circle cx="1040" cy="496" r="2" fill="#ffd166"/>
+      <text x="995" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">MOBILE ORDER · WI-FI</text>
+      <text x="1069" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">OUTDOOR SEATING</text>
+    </g>`;
+  }
+
+  function openTimHortons() {
+    showModal(`<div class="result"><div class="big-emoji">🍩☕</div>
+      <h2>Tim Hortons — 109 King St North</h2>
+      <p class="mini-sub">The red-roof institution on King St N. Coffee brewed fresh every 20 minutes, Timbits baked all day long, and the drive-thru never sleeps. Open 5:00 AM – 11:00 PM daily.</p>
+      <button class="big-btn" id="in-tims">🚪 Step inside</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="tims-menu">📋 See the menu &amp; prices</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-tims").addEventListener("click", () => enterInterior("timhortons"));
+    $("#tims-menu").addEventListener("click", openTimsMenu);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openTimsMenu() {
+    showModal(`<div class="result">
+      <h2>☕ Tim Hortons Menu</h2>
+      <p class="mini-sub">109 King St North · Uptown Waterloo</p>
+      <p>☕ <b>Brewed Coffee</b> — $1.83. 100% Arabica, fresh brew made every 20 minutes.</p>
+      <p>🥤 <b>Original Iced Capp</b> — $3.99. The classic, swirled to order.</p>
+      <p>🌯 <b>Farmer's Breakfast Wrap with Sausage</b> — from $4.29. Freshly cracked Canadian eggs until 4 pm.</p>
+      <p>🍩 <b>Dozen Donuts</b> — $14.49. Dream Donuts, Boston Cream and the weekend classics.</p>
+      <p>🍩 <b>10 Assorted Timbits</b> — Chocolate Glazed, Honey Dip, Birthday Cake… baked fresh all throughout the day.</p>
+      <p>🍲 <b>Soups</b> — Chicken Noodle, Cream of Broccoli or Chili, with Canadian potato wedges.</p>
+      <p>🥔 Hash browns · cookies · muffins · real-fruit Quenchers · hot chocolate · tea.</p>
+      <p class="tiny">Drive Thru · Mobile Order · Delivery · Free Wi-Fi · 5:00 AM – 11:00 PM daily.</p>
+      <button class="big-btn" id="rok">Mmm — Double Double, please.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function timhortonsSvg() {
+    const st = GameAPI.state;
+    return `
+    <rect width="780" height="440" fill="#fdf6ec"/>
+    <rect width="780" height="26" fill="#DA291C"/>
+    <rect y="440" width="780" height="120" fill="#e8e0d0"/>
+    <path d="M0 470 H780 M0 505 H780 M0 540 H780" stroke="rgba(90,80,60,.14)" stroke-width="2"/>
+    <path d="M120 440 L100 560 M300 440 L290 560 M480 440 L470 560 M660 440 L650 560" stroke="rgba(90,80,60,.10)" stroke-width="2"/>
+    <!-- door -->
+    <rect x="48" y="150" width="56" height="410" rx="6" fill="#DA291C"/>
+    <rect x="56" y="170" width="40" height="180" rx="4" fill="#cfe8f7"/>
+    <circle cx="94" cy="400" r="4" fill="#ffd166"/>
+    <text x="76" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#DA291C">KING ST N</text>
+    <!-- window with the street outside -->
+    <rect x="116" y="150" width="134" height="170" rx="8" fill="#cfe8f7" stroke="#DA291C" stroke-width="5"/>
+    <path d="M183 150 V320 M116 235 H250" stroke="#DA291C" stroke-width="3"/>
+    ${ifWeatherBits(120, 154, 126, 162)}
+    <text x="183" y="342" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#8a6a52">KING ST N · 5 AM – 11 PM</text>
+    <!-- little table + chairs by the window -->
+    <g>
+      <ellipse cx="170" cy="470" rx="44" ry="10" fill="#fff" stroke="#d9c4a4" stroke-width="3"/>
+      <rect x="167" y="474" width="6" height="56" fill="#7a5c48"/>
+      <rect x="116" y="440" width="22" height="52" rx="5" fill="#DA291C"/>
+      <rect x="202" y="440" width="22" height="52" rx="5" fill="#DA291C"/>
+      <text x="170" y="466" text-anchor="middle" font-size="12">☕</text>
+    </g>
+    <!-- soup pot -->
+    <g>
+      <rect x="270" y="470" width="58" height="60" rx="6" fill="#8a6a48"/>
+      <ellipse cx="299" cy="470" rx="32" ry="9" fill="#5d4433"/>
+      <ellipse cx="299" cy="468" rx="24" ry="6" fill="#e8a13c"/>
+      <path d="M292 452 q-3 -8 2 -14 M304 452 q3 -8 -2 -14" stroke="#c9c2b2" stroke-width="2.5" fill="none"/>
+      <text x="299" y="506" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">SOUP</text>
+    </g>
+    <!-- breakfast cart -->
+    <g>
+      <rect x="345" y="452" width="110" height="78" rx="8" fill="#DA291C"/>
+      <rect x="341" y="444" width="118" height="12" rx="5" fill="#fff" stroke="#DA291C" stroke-width="2"/>
+      <text x="400" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">BREAKFAST WRAPS</text>
+      <text x="400" y="502" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd8d3">FRESHLY CRACKED CANADIAN EGGS 'TIL 4PM</text>
+      <text x="400" y="470" text-anchor="middle" font-size="14">🌯</text>
+    </g>
+    <!-- Iced Capp swirl machine -->
+    <g>
+      <rect x="468" y="330" width="64" height="110" rx="8" fill="#3a3a45"/>
+      <rect x="476" y="340" width="48" height="44" rx="5" fill="#cfe8f7"/>
+      <path d="M484 376 q8 -14 16 0 q8 -14 16 0" stroke="#8a5a44" stroke-width="4" fill="none"/>
+      <rect x="488" y="392" width="24" height="30" rx="4" fill="#fff"/>
+      <text x="500" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#DA291C">ICED CAPP</text>
+    </g>
+    <!-- wall badge -->
+    <g>
+      <ellipse cx="620" cy="96" rx="120" ry="34" fill="#DA291C"/>
+      <text x="620" y="92" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="20" fill="#fff">Tim Hortons</text>
+      <text x="620" y="112" text-anchor="middle" font-family="Arial" font-size="8" fill="#ffd8d3">109 KING ST N · UPTOWN WATERLOO</text>
+    </g>
+    <!-- menu board -->
+    <g>
+      <rect x="440" y="140" width="310" height="150" rx="8" fill="#2b2118" stroke="#c9a227" stroke-width="3"/>
+      <text x="595" y="164" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166">MENU</text>
+      <text x="456" y="186" font-family="Arial" font-size="9.5" fill="#fff">Brewed Coffee · 100% Arabica, fresh every 20 min</text>
+      <text x="738" y="186" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$1.83</text>
+      <text x="456" y="206" font-family="Arial" font-size="9.5" fill="#fff">Original Iced Capp</text>
+      <text x="738" y="206" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$3.99</text>
+      <text x="456" y="226" font-family="Arial" font-size="9.5" fill="#fff">Farmer's Breakfast Wrap w/ Sausage</text>
+      <text x="738" y="226" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">from $4.29</text>
+      <text x="456" y="246" font-family="Arial" font-size="9.5" fill="#fff">Dozen Donuts · 10 Assorted Timbits</text>
+      <text x="738" y="246" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$14.49</text>
+      <text x="456" y="266" font-family="Arial" font-size="9.5" fill="#fff">Chicken Noodle · Cream of Broccoli · Chili</text>
+      <text x="738" y="266" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">+ wedges</text>
+      <text x="456" y="283" font-family="Arial" font-size="8" fill="#c9b896">Hash browns · Quenchers · hot chocolate · tea</text>
+    </g>
+    <!-- counter with donut case, register, timbits box -->
+    <g>
+      <rect x="530" y="430" width="250" height="130" fill="#DA291C"/>
+      <rect x="524" y="422" width="256" height="12" rx="5" fill="#fdf6ec" stroke="#d9c4a4" stroke-width="2"/>
+      <rect x="552" y="376" width="120" height="46" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
+      <circle cx="576" cy="399" r="9" fill="#e8a13c"/><circle cx="576" cy="399" r="3.5" fill="#fff"/>
+      <circle cx="602" cy="399" r="9" fill="#7a4b2a"/><circle cx="602" cy="399" r="3.5" fill="#fff"/>
+      <circle cx="628" cy="399" r="9" fill="#ef8fa3"/><circle cx="628" cy="399" r="3.5" fill="#fff"/>
+      <circle cx="654" cy="399" r="9" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><circle cx="654" cy="399" r="3.5" fill="#fff"/>
+      <rect x="696" y="384" width="56" height="38" rx="5" fill="#3a3a45"/>
+      <rect x="702" y="390" width="44" height="16" rx="3" fill="#cfe8f7"/>
+      <text x="724" y="374" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">TIMBITS</text>
+      <rect x="712" y="352" width="24" height="20" rx="3" fill="#ffd166" stroke="#c9a227" stroke-width="2"/>
+      <!-- barista -->
+      <circle cx="630" cy="452" r="13" fill="#f2c39b"/>
+      <path d="M613 486 q0 -22 17 -22 q17 0 17 22 Z" fill="#DA291C"/>
+      <path d="M618 444 q12 -10 24 0 l-2 -8 q-10 -7 -20 0 Z" fill="#DA291C"/>
+      <text x="630" y="502" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#ffd8d3">“Welcome to Tim's!”</text>
+    </g>`;
+  }
+
+  function timhortonsHotspots() {
+    const st = GameAPI.state;
+    const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
+    return [
+      ifDoor("Step back onto King St"),
+      spot(300, "🍲", "Smell the soup of the day", () => {
+        toast("🍲 Cream of Broccoli today, with Canadian potato wedges on the side. The steam fogs the sneeze-guard a little.");
+        beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
+      }),
+      spot(400, "🌯", "Order a Farmer's Breakfast Wrap", () => {
+        toast("🌯 Farmer's Breakfast Wrap with sausage — freshly cracked Canadian eggs, from $4.29. 'Eggs 'til 4, buddy!'");
+        heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
+      }),
+      spot(500, "🥤", "Watch an Iced Capp get swirled", () => {
+        toast("🥤 The Iced Capp machine swirls one up — the Original, $3.99. Thick, cold, and dangerously drinkable.");
+        heartBurst(inside.px, IFEET - 120); beep(523, 0.06, "triangle"); beep(659, 0.08, "sine", 0.04, 0.07);
+      }),
+      spot(620, "☕", "Order a Double Double", () => {
+        if (!st.done.timsOrder) {
+          st.done.timsOrder = true; GameAPI.save();
+          addCoins(2); sfx.buy();
+          showModal(`<div class="result"><div class="big-emoji">☕🍩</div>
+            <h2>Double Double, coming up!</h2>
+            <p>Two creams, two sugars — the canonical Canadian order. The barista slides it across: “Fresh brew, made every 20 minutes. Just like the sign says.”</p>
+            <p class="payout">+2 🪙 — your first Tim's run of the day.</p>
+            <button class="big-btn" id="rok">Thanks — see you at 5 AM too!</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } else {
+          toast("☕ 'The usual, Double Double?' You nod. Tim Hortons remembers.");
+          beep(440, 0.06, "triangle");
+        }
+      }),
+      spot(700, "📋", "Read the menu board", () => {
+        openTimsMenu();
+      }),
+    ];
+  }
+
+  function openStarbucks() {
+    showModal(`<div class="result"><div class="big-emoji">🥤💚</div>
+      <h2>Starbucks — 95 King Street South</h2>
+      <p class="mini-sub">The Uptown Waterloo store at the corner of King St &amp; Willis Way — right by The Waterloo Bell on Public Square. Mobile order &amp; pay, free Wi-Fi and outdoor seating.</p>
+      <button class="big-btn" id="in-sbux">🚪 Step inside</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="sbux-menu">📋 See the menu &amp; drinks</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-sbux").addEventListener("click", () => enterInterior("starbucks"));
+    $("#sbux-menu").addEventListener("click", openSbuxMenu);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openSbuxMenu() {
+    showModal(`<div class="result">
+      <h2>💚 Starbucks Menu</h2>
+      <p class="mini-sub">95 King St S · King &amp; Willis Way · Uptown Waterloo</p>
+      <p>☕ <b>Brewed Coffee · Caffè Americano</b> — the classic hot cups of the day.</p>
+      <p>🥛 <b>Caffè Latte · Flat White · Cappuccino</b> — espresso with steamed milk, your way.</p>
+      <p>🍺 <b>Nitro Cold Brew</b> — cascading, creamy, on tap. Also: Cold Brew &amp; Iced Coffee.</p>
+      <p>🥐 <b>Oven-warmed food &amp; bakery</b> — breakfast sandwiches, croissants, muffins and treats.</p>
+      <p class="tiny">Redeem Rewards · Mobile Order &amp; Pay · MOP ASAP + Scheduled Ordering.</p>
+      <p class="tiny">Free Wi-Fi · Outdoor seating on the square side.</p>
+      <p class="tiny">95 King St S — near The Waterloo Bell.</p>
+      <button class="big-btn" id="rok">One Flat White, please.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function starbucksSvg() {
+    return `
+    <rect width="780" height="440" fill="#f4f1e6"/>
+    <rect width="780" height="26" fill="#00704A"/>
+    <rect y="440" width="780" height="120" fill="#c9a87c"/>
+    <path d="M0 472 H780 M0 506 H780 M0 540 H780" stroke="rgba(90,60,30,.18)" stroke-width="2"/>
+    <path d="M130 440 V560 M330 440 V560 M530 440 V560 M730 440 V560" stroke="rgba(90,60,30,.12)" stroke-width="2"/>
+    <!-- door -->
+    <rect x="48" y="150" width="56" height="410" rx="6" fill="#00704A"/>
+    <rect x="56" y="170" width="40" height="180" rx="4" fill="#cfe8f7"/>
+    <circle cx="94" cy="400" r="4" fill="#ffd166"/>
+    <text x="76" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#00704A">KING &amp; WILLIS</text>
+    <!-- window with booth bench below -->
+    <rect x="116" y="150" width="134" height="170" rx="8" fill="#cfe8f7" stroke="#00704A" stroke-width="5"/>
+    <path d="M183 150 V320 M116 235 H250" stroke="#00704A" stroke-width="3"/>
+    ${ifWeatherBits(120, 154, 126, 162)}
+    <g>
+      <rect x="112" y="392" width="142" height="34" rx="6" fill="#7a4b2a"/>
+      <rect x="112" y="360" width="142" height="12" rx="5" fill="#8a5a44"/>
+      <rect x="118" y="426" width="10" height="40" fill="#5d3a28"/>
+      <rect x="238" y="426" width="10" height="40" fill="#5d3a28"/>
+      <text x="183" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#8a6a52">PEOPLE-WATCHING BOOTH</text>
+    </g>
+    <!-- siren logo on the wall -->
+    <g>
+      <circle cx="330" cy="110" r="34" fill="#00704A"/>
+      <circle cx="330" cy="110" r="26" fill="#fff"/>
+      <circle cx="330" cy="110" r="19" fill="#00704A"/>
+      <circle cx="330" cy="110" r="12" fill="#fff"/>
+      <circle cx="330" cy="110" r="6" fill="#00704A"/>
+      <text x="330" y="164" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#00704A">STARBUCKS</text>
+      <text x="330" y="180" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#8a6a52">95 KING ST S · KING &amp; WILLIS WAY</text>
+    </g>
+    <!-- rewards poster -->
+    <g>
+      <rect x="270" y="230" width="120" height="70" rx="6" fill="#fffdf5" stroke="#00704A" stroke-width="3"/>
+      <text x="330" y="252" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#00704A">⭐ REDEEM REWARDS</text>
+      <text x="330" y="268" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#5a6273">Stars for every sip.</text>
+      <text x="330" y="282" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#5a6273">Freebrew on us someday.</text>
+    </g>
+    <!-- menu board -->
+    <g>
+      <rect x="400" y="100" width="350" height="150" rx="8" fill="#1e3d2f" stroke="#c9a227" stroke-width="3"/>
+      <text x="575" y="124" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166">DRINKS &amp; BITES</text>
+      <text x="416" y="148" font-family="Arial" font-size="9.5" fill="#fff">Caffè Latte · Flat White · Cappuccino</text>
+      <text x="416" y="168" font-family="Arial" font-size="9.5" fill="#fff">Brewed Coffee · Caffè Americano</text>
+      <text x="416" y="188" font-family="Arial" font-size="9.5" fill="#fff">Nitro Cold Brew · Cold Brew · Iced Coffee</text>
+      <text x="416" y="208" font-family="Arial" font-size="9.5" fill="#fff">Oven-warmed food · croissants · muffins</text>
+      <text x="416" y="230" font-family="Arial" font-size="8" fill="#c9dcc9">Redeem Rewards · Mobile Order &amp; Pay · Wi-Fi</text>
+    </g>
+    <!-- Nitro tap tower -->
+    <g>
+      <rect x="330" y="330" width="44" height="100" rx="6" fill="#3a3a45"/>
+      <rect x="344" y="342" width="16" height="26" rx="4" fill="#00704A"/>
+      <path d="M352 368 V382" stroke="#c9a227" stroke-width="3"/>
+      <rect x="342" y="382" width="20" height="30" rx="3" fill="#4a332c"/>
+      <rect x="342" y="382" width="20" height="8" rx="3" fill="#f5e9d5"/>
+      <text x="352" y="424" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">NITRO</text>
+    </g>
+    <!-- pastry case -->
+    <g>
+      <rect x="420" y="352" width="110" height="50" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
+      <text x="446" y="386" text-anchor="middle" font-size="16">🥐</text>
+      <text x="476" y="386" text-anchor="middle" font-size="16">🧁</text>
+      <text x="506" y="386" text-anchor="middle" font-size="16">🍪</text>
+      <text x="475" y="344" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#00704A">BAKERY CASE</text>
+    </g>
+    <!-- mobile order shelf -->
+    <g>
+      <rect x="690" y="300" width="80" height="120" rx="6" fill="#00704A"/>
+      ${[0, 1, 2].map((r) => `<rect x="698" y="${312 + r * 34}" width="64" height="24" rx="4" fill="#fffdf5"/><text x="730" y="${328 + r * 34}" text-anchor="middle" font-family="Arial" font-size="7" fill="#00704A">${["📱 ORDER AHEAD", "⏰ MOP ASAP", "🗓️ SCHEDULED"][r]}</text>`).join("")}
+    </g>
+    <!-- green counter with wood top, espresso machine -->
+    <g>
+      <rect x="560" y="430" width="220" height="130" fill="#00704A"/>
+      <rect x="554" y="422" width="226" height="12" rx="5" fill="#8a5a44" stroke="#5d3a28" stroke-width="2"/>
+      <rect x="600" y="340" width="90" height="82" rx="7" fill="#3a3a45"/>
+      <rect x="610" y="350" width="70" height="24" rx="4" fill="#cfe8f7"/>
+      <circle cx="622" cy="392" r="5" fill="#c9a227"/><circle cx="640" cy="392" r="5" fill="#c9a227"/>
+      <path d="M622 397 V406 M640 397 V406" stroke="#8a8a95" stroke-width="3"/>
+      <text x="645" y="334" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#00704A">ESPRESSO BAR</text>
+      <!-- barista -->
+      <circle cx="720" cy="452" r="13" fill="#f2c39b"/>
+      <path d="M703 486 q0 -22 17 -22 q17 0 17 22 Z" fill="#1e3d2f"/>
+      <path d="M708 444 q12 -10 24 0 l-2 -8 q-10 -7 -20 0 Z" fill="#00704A"/>
+      <text x="720" y="502" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#c9dcc9">“Flat white, extra hot!”</text>
+    </g>`;
+  }
+
+  function starbucksHotspots() {
+    const st = GameAPI.state;
+    const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
+    return [
+      ifDoor("Step back onto Public Square"),
+      spot(183, "🪑", "Take the window booth", () => {
+        toast("🪑 The booth by the window: perfect for people-watching King & Willis Way — the Waterloo Bell rings softly across the square.");
+        beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
+      }),
+      spot(352, "🍺", "Watch the Nitro Cold Brew pour", () => {
+        toast("🍺 Nitro on tap — cascading, creamy, zero dairy needed. The foam settles into that famous cascading wave.");
+        heartBurst(inside.px, IFEET - 120); beep(523, 0.06, "triangle"); beep(659, 0.08, "sine", 0.04, 0.07);
+      }),
+      spot(475, "🥐", "Pick something from the bakery case", () => {
+        toast("🥐 Croissant, muffin or cookie — oven-warmed if you ask nicely. The barista slides the case tray toward you.");
+        heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
+      }),
+      spot(645, "☕", "Order a Flat White", () => {
+        if (!st.done.sbuxOrder) {
+          st.done.sbuxOrder = true; GameAPI.save();
+          addCoins(2); sfx.buy();
+          showModal(`<div class="result"><div class="big-emoji">🥤💚</div>
+            <h2>Flat White, coming right up!</h2>
+            <p>Two ristretto shots, silky steamed milk, latte art you almost hate to disturb. “Mobile order &amp; pay any time — or just say hi like a regular.”</p>
+            <p class="payout">+2 🪙 — your first Starbucks run in Uptown.</p>
+            <button class="big-btn" id="rok">Cheers — see you tomorrow!</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } else {
+          toast("☕ 'The usual Flat White?' You nod. The cup gets your name — slightly misspelled, as is tradition.");
+          beep(440, 0.06, "triangle");
+        }
+      }),
+      spot(720, "📋", "Read the menu board", () => {
+        openSbuxMenu();
+      }),
+      spot(755, "📱", "Peek at mobile order & pay", () => {
+        toast("📱 MOP ASAP + Scheduled Ordering: order from the sofa, skip the line, pick up when it's ready. Uptown coffee, upgraded.");
+        beep(587, 0.06, "triangle");
+      }),
+    ];
+  }
+
   const INTERIORS = {
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
     seven: { svg: sevenInteriorSvg, hotspots: sevenHotspots },
@@ -4620,6 +4997,8 @@
     daldongnae: { svg: daldongnaeInteriorSvg, hotspots: daldongnaeHotspots },
     fourall: { svg: fourallInteriorSvg, hotspots: fourallHotspots },
     cityhall: { svg: cityhallSvg, hotspots: cityhallHotspots },
+    timhortons: { svg: timhortonsSvg, hotspots: timhortonsHotspots },
+    starbucks: { svg: starbucksSvg, hotspots: starbucksHotspots },
   };
 
   function openPub() {

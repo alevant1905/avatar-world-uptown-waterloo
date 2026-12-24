@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 72 — Waterloo Public Square, Exactly Right ⛲ (latest)
+## 🎨 Round 73 — Tim Hortons & Starbucks on King St ☕🥤 (latest)
+
+**The two coffee counters of Uptown Waterloo, at their real addresses, walk-in interiors included:**
+
+- ☕ **Tim Hortons — 109 King St North** joins the King St N heritage row between the Huether Hotel and the King St. Café: red cornice, 🍩 + ☕ windows, drive-thru plate, free Wi-Fi and mobile-order signs. Step inside for the **real menu with real prices** — Brewed Coffee $1.83 (100% Arabica, fresh brew every 20 minutes), Original Iced Capp $3.99, Farmer's Breakfast Wrap from $4.29, Dozen Donuts $14.49, 10 Assorted Timbits, and the soup-and-potato-wedges lineup. The interior has the Iced Capp swirl machine, the breakfast cart (“freshly cracked Canadian eggs 'til 4pm”), the soup pot, the donut case, the Timbits box and a menu board straight from the store. Order a Double Double for +2 🪙.
+- 🥤 **Starbucks — 95 King Street South** lands at the corner of **King & Willis Way** — exactly where the city directory lists it, right by The Waterloo Bell on Public Square. Green siren signage, pastry windows and outdoor-seating plates outside; inside, the siren logo wall, the people-watching booth, the **Nitro Cold Brew tap**, the bakery case, the mobile-order shelf (MOP ASAP + Scheduled Ordering) and the espresso bar. Order a Flat White for +2 🪙.
+- 🗺️ King St N's welcome sign was trimmed so the new storefront fits the real south→north order: Starbucks (95 King St S) → the Square (75 King St S) → the Huether (59 King St N) → Tim Hortons (109 King St N). The Cenotaph and Seagram Lofts shifted to make room, and the patio umbrella moved in front of the Starbucks window.
+- 📌 Two new Uptown facts: Tim's hours/amenities (5 AM–11 PM daily, drive-thru, mobile order, delivery, free Wi-Fi) and the Starbucks' King & Willis Way address.
+- ✅ New test67 suite (29 checks: storefronts, spot placement vs. the newsrack/paperboy/fountain finds, menus, orders, exits) — full 68-suite regression green.
+
+## 🎨 Round 72 — Waterloo Public Square, Exactly Right ⛲
 
 **The Public Square is now drawn from the real place — 75 King Street South, the corner of King & Willis Way:**
 
