@@ -27,6 +27,7 @@
     { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1210, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1597, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
+    { id: "caesar1858", x: 890, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
@@ -1923,6 +1924,198 @@
       { x: 736, emoji: "⭐", label: "Ask about 'The Kyrie'", fn: () => {
           if (!st.done.poFamily) { st.done.poFamily = true; GameAPI.save(); addCoins(1); }
           toast("⭐ 'The Kyrie' — the bagel TOQUE couldn't stop raving about. Family-run to the core: The Mama is any bagel, any schmear, the way the family eats it. +1 🪙");
+        } },
+    ];
+  }
+
+  /* ---------------- 1858 Caesar Bar — 90 King St N (round 106) ---------------- */
+  function openCaesar1858() {
+    showModal(`<div class="result"><div class="big-emoji">🍹🇨🇦</div>
+      <h2>1858 Caesar Bar — 90 King St N</h2>
+      <p class="mini-sub">Home of <b>Canada's national cocktail</b> — <b>48 Signature Caesars</b>, or <b>Build Your Own</b> down to the rim, the garnish skewer and every flavour in between. Cocktails | Beers | Food.</p>
+      <p class="mini-sub">Owned by <b>Piper &amp; Libby Walker</b>, opened October 2025 in the former Harmony Lunch spot — nicely renovated interior, a patio, and an upstairs lounge that becomes a holiday lounge every December.</p>
+      <button class="big-btn" id="in-caesar1858">🚪 Step into the bar</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="caesar-menu">🍹 More than Caesars</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="caesar-happy">🎉 Happy hour &amp; events</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button>
+      <p class="tiny">Mon–Wed 11:30–9 · Thu 11:30–10 · Fri–Sat 11:30–11 · Sun 11:30–8 · 548-889-5774 · 4.7★ from 219 Google reviews.</p></div>`);
+    $("#in-caesar1858").addEventListener("click", () => enterInterior("caesar1858"));
+    $("#caesar-menu").addEventListener("click", openCaesarMenu);
+    $("#caesar-happy").addEventListener("click", openCaesarHappy);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openCaesarMenu() {
+    showModal(`<div class="result">
+      <h2>🍹 More Than Caesars</h2>
+      <p class="mini-sub">90 King St N · Canada's #1 Caesar Bar</p>
+      <p>🍹 <b>48 Signature Caesars</b> — or <b>Build Your Own</b>: "being able to build your own Caesar and choose everything down to the rim and every garnish in between" is the house specialty. A few of the 48: <b>Korean Beef</b> (spicy) · <b>Feeling Dill</b> · <b>Bacon Bomb</b> · <b>Scorpion</b> (scorpion tabasco meets habanero elixir — extra hot) · <b>Lucky Irish</b> (smoked meat &amp; Jameson) · <b>Breakie</b> (bacon, egg &amp; sausage) · <b>Smashville</b> (chicken wings &amp; spiced rum) · <b>Maple BBQ</b> (maple bacon whiskey) · <b>Smokehouse</b> (cheese, beef skewer, bacon) · <b>Beet Drop</b> (fully vegan) · <b>Aussie</b> (a shrimpy on the rim) · <b>Booberry</b> · <b>Everything Caesar</b> — and the <b>1858 Flight</b>, a new flight every month, $18.58.</p>
+      <p>🦀 <b>The Big One — $120</b>: snow crab legs, a lobster tail, chicken wings, a giant pretzel and skewers of meat — up to 45 minutes to assemble, and it arrives in a massive souvenir mug while the lights dim, a sparkler is lit and AC/DC's <i>Thunderstruck</i> blasts over the speakers.</p>
+      <p>🍟 <b>The kitchen</b> — the famous <b>dill fries</b> (or tater tots), breaded mozzarella ravioli, Brazilian cheese balls, and <b>Wing Wednesday</b>: a pound of naked or dusted wings, fries and a canned pop in one combo, with free glassware to take home. A dedicated fryer keeps it gluten-free/celiac friendly.</p>
+      <p>🛍️ <b>The retail shelf</b> — 1858 elixirs, rimmers and rimmer trays to build Caesars at home, plus hoodies and crewnecks.</p>
+      <button class="big-btn" id="rok">Sláinte — or should we say, Cheers?</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openCaesarHappy() {
+    showModal(`<div class="result">
+      <h2>🎉 Happy Hour &amp; Events</h2>
+      <p class="mini-sub">90 King St N · every single day, twice</p>
+      <p>🍸 <b>Happy hour: 4:30–6:30 PM &amp; 8:00 PM–close, every day</b> — $5 classic Caesars · $5 shots · $5 Cottage Springs · $5 red &amp; white wine · $6 pints &amp; tall boys · $8 margaritas, mimosas &amp; mojitos · <b>half off apps</b> (cauliflower bites, guac &amp; chips, jalapeño poppers, onion rings, mozzarella ravioli). And the double Caesar for $5 — "which is insane," say the regulars.</p>
+      <p>🧠 <b>Trivia night</b> — Wednesdays at 7 PM: compete for 1858 gift cards, with a <b>secret menu</b> available exclusively on trivia nights, and happy hour before and after trivia. 🏒 <b>Leafs game nights</b> — rep your team, wear your jersey, get a free VIP shot. 🎧 DJ nights and live music round out the week.</p>
+      <p>🎄 <b>Upstairs at 1858</b> — the holiday lounge is open throughout December: festive cocktails, cozy nights out and holiday gatherings. Reservations open early — the best dates go fast.</p>
+      <p>🇨🇦 <b>The family</b> — 1858 Caesar Bar runs Waterloo, Collingwood, Charlottetown, Sauble Beach (back in 2027) and Blue Mountain, with Newmarket coming soon. Students: $5 Caesars all day Sunday.</p>
+      <button class="big-btn" id="rok">See you at happy hour.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function caesarSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#33161f" : "#5d1a26";
+    const wall2 = night ? "#3f1c27" : "#7a2233";
+    const wood = night ? "#3d2c1e" : "#8a5a44";
+    const woodDk = night ? "#2e2116" : "#5d3a2a";
+    const lbl = night ? "#ffd98a" : "#ffe9c4";
+    const sub = night ? "#e8c8d2" : "#f2d4dc";
+    const glass = (x, y, rim, fill = "#d52b1e") => `<g><path d="M${x - 9} ${y} h18 l-3 34 h-12 Z" fill="${fill}" opacity=".85" stroke="rgba(0,0,0,.25)"/><rect x="${x - 10}" y="${y - 3}" width="20" height="4" rx="2" fill="${rim}"/></g>`;
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wall2}" opacity=".5"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#1d1114" : "#3d2417"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${lbl}">🍹 1858 CAESAR BAR</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">90 KING ST N · WATERLOO · CANADA'S #1 CAESAR BAR</text>
+    <!-- door back onto King St N -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
+    <!-- build-your-own Caesar bar -->
+    <g>
+      <rect x="150" y="420" width="80" height="60" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      ${["#06d6a0", "#ffd166", "#ef476f", "#4cc9f0"].map((c, i) => `<g><rect x="${158 + i * 17}" y="398" width="12" height="20" rx="3" fill="#fdf6ec" stroke="rgba(0,0,0,.2)"/><rect x="${158 + i * 17}" y="392" width="12" height="7" rx="2" fill="${c}"/></g>`).join("")}
+      <g><path d="M190 340 l0 52" stroke="#c9a227" stroke-width="2"/><circle cx="190" cy="336" r="5" fill="#ffd166"/><rect x="182" y="348" width="16" height="5" rx="2" fill="#b8834a"/><circle cx="186" cy="360" r="4" fill="#d52b1e"/><circle cx="194" cy="362" r="3.4" fill="#f6c453"/></g>
+      ${glass(170, 300, "#06d6a0")}${glass(210, 300, "#ffd166")}
+      <text x="190" y="284" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">RIMS · GARNISH · FLAVOUR</text>
+      <text x="190" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BUILD YOUR OWN CAESAR</text>
+      <text x="190" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">choose everything down to the rim and every garnish in between</text>
+    </g>
+    <!-- the 48-signature wall -->
+    <g>
+      <rect x="268" y="300" width="84" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      ${["#06d6a0", "#ffd166", "#ef476f", "#4cc9f0", "#9a68e0", "#f0705a", "#06d6a0", "#ffd166"].map((c, i) => glass(280 + i % 4 * 20, 258 + Math.floor(i / 4) * 56, c, ["#d52b1e", "#e8632a", "#b3271e", "#8a1f2b"][i % 4])).join("")}
+      <rect x="272" y="380" width="76" height="22" rx="3" fill="#2b1d1a" stroke="#ffd166" stroke-width="1.4"/>
+      <text x="310" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">48 SIGNATURE CAESARS</text>
+      <text x="310" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SIGNATURE WALL</text>
+      <text x="310" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Korean Beef · Feeling Dill · Scorpion · Lucky Irish · Smashville…</text>
+    </g>
+    <!-- The Big One -->
+    <g>
+      <path d="M378 470 h60 l-6 -70 h-48 Z" fill="#fdf6ec" stroke="#c9a227" stroke-width="3"/>
+      <path d="M438 410 q18 4 16 22 q-2 16 -20 18" fill="none" stroke="#c9a227" stroke-width="4"/>
+      <path d="M384 400 q-8 -14 4 -18 M396 396 q-6 -16 6 -18 M410 396 q6 -16 -4 -20 M422 400 q10 -12 0 -18" stroke="#d52b1e" stroke-width="3" fill="none"/>
+      <circle cx="392" cy="386" r="4" fill="#f08a7a"/><circle cx="408" cy="382" r="4" fill="#f6c453"/><circle cx="420" cy="388" r="4" fill="#b8834a"/>
+      <path d="M408 368 l0 -14 M402 358 l12 6 M414 358 l-12 6" stroke="#ffd166" stroke-width="1.6"/>
+      <text x="408" y="344" text-anchor="middle" font-size="9">✨</text>
+      <rect x="376" y="480" width="64" height="18" rx="3" fill="#2b1d1a" stroke="#ffd166" stroke-width="1.4"/>
+      <text x="408" y="492" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.6" fill="#ffd166">$120 · 45 MIN</text>
+      <text x="408" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE BIG ONE</text>
+      <text x="408" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">souvenir mug · sparkler lit · Thunderstruck blasting</text>
+    </g>
+    <!-- kitchen pass: dill fries & wings -->
+    <g>
+      <rect x="462" y="430" width="72" height="50" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <g><rect x="470" y="404" width="26" height="26" rx="3" fill="#d52b1e"/><path d="M474 404 v-12 M480 404 v-16 M486 404 v-13 M492 404 v-15" stroke="#f6c453" stroke-width="3"/><path d="M474 396 l26 0" stroke="#06d6a0" stroke-width="2" stroke-dasharray="3 2"/></g>
+      <circle cx="512" cy="416" r="9" fill="#fdf6ec" stroke="#c9a227" stroke-width="1.6"/><circle cx="512" cy="416" r="4" fill="#f6c453"/>
+      <rect x="466" y="368" width="64" height="22" rx="3" fill="#2b1d1a" stroke="#e8a13c" stroke-width="1.4"/>
+      <text x="498" y="377" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">WING WEDNESDAY</text>
+      <text x="498" y="386" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">1 lb wings · dill fries · free glassware</text>
+      <text x="498" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE KITCHEN PASS</text>
+      <text x="498" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">famous dill fries · mozzarella ravioli · cheese balls</text>
+    </g>
+    <!-- happy hour board -->
+    <g>
+      <rect x="546" y="140" width="66" height="150" rx="4" fill="#2b3a2e" stroke="${woodDk}" stroke-width="3"/>
+      <text x="579" y="160" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">HAPPY HOUR</text>
+      <text x="579" y="172" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#f2ead6">EVERY DAY · TWICE</text>
+      <text x="579" y="186" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">4:30–6:30 PM</text>
+      <text x="579" y="196" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">&amp; 8 PM–CLOSE</text>
+      <text x="579" y="212" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd166">$5 CAESARS · $5 SHOTS</text>
+      <text x="579" y="222" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd166">$6 PINTS · $8 MARGS</text>
+      <text x="579" y="232" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd166">½ OFF APPS</text>
+      <text x="579" y="248" text-anchor="middle" font-family="Arial" font-size="5.2" fill="#c8e6c9">double Caesar $5 — insane</text>
+      <text x="579" y="262" text-anchor="middle" font-size="9">🍹</text>
+      <text x="579" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">HAPPY HOUR BOARD</text>
+      <text x="579" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">every single day, twice a day — it's called happy hour for a reason</text>
+    </g>
+    <!-- events board -->
+    <g>
+      <rect x="636" y="320" width="66" height="120" rx="4" fill="#1a1a2e" stroke="#4cc9f0" stroke-width="2"/>
+      <text x="669" y="338" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#4cc9f0">🧠 TRIVIA WED 7PM</text>
+      <text x="669" y="348" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">secret menu · gift cards</text>
+      <text x="669" y="362" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#4cc9f0">🏒 LEAFS NIGHTS</text>
+      <text x="669" y="372" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">jersey = free VIP shot</text>
+      <text x="669" y="386" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#4cc9f0">🎧 DJ &amp; LIVE MUSIC</text>
+      <text x="669" y="396" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">9PM–12AM weekends</text>
+      <text x="669" y="410" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ff9ecf">🎄 UPSTAIRS IN DECEMBER</text>
+      <text x="669" y="420" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">holiday lounge · reserve early</text>
+      <text x="669" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE EVENTS BOARD</text>
+      <text x="669" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">trivia, Leafs nights, DJ sets — and the December upstairs lounge</text>
+    </g>
+    <!-- retail shelf: elixirs & rimmers -->
+    <g>
+      <rect x="706" y="330" width="60" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      <rect x="706" y="386" width="60" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
+      ${["#d52b1e", "#06d6a0", "#ffd166"].map((c, i) => `<g><rect x="${712 + i * 17}" y="352" width="12" height="34" rx="3" fill="${c}" opacity=".9" stroke="rgba(0,0,0,.25)"/><rect x="${715 + i * 17}" y="346" width="6" height="8" rx="2" fill="#2b2d42"/></g>`).join("")}
+      ${["#7a1f2b", "#2f3e46", "#588157"].map((c, i) => `<rect x="${712 + i * 17}" y="404" width="13" height="10" rx="2" fill="${c}" stroke="rgba(255,255,255,.3)"/>`).join("")}
+      <rect x="710" y="424" width="52" height="16" rx="3" fill="#ffd166"/>
+      <text x="736" y="435" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#5d4433">ELIXIRS · RIMMERS</text>
+      <text x="736" y="316" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">TAKE 1858 HOME</text>
+      <text x="736" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE RETAIL SHELF</text>
+      <text x="736" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">elixirs, rimmer trays, hoodies — build Caesars at home</text>
+    </g>`;
+  }
+
+  function caesarHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 190, emoji: "🍹", label: "Build your own Caesar", fn: () => {
+          if (!st.done.cyBYO) { st.done.cyBYO = true; GameAPI.save(); addCoins(1); }
+          toast("🍹 Build Your Own: choose everything down to the rim and every garnish in between — celery salt, dill, a shrimpy on the rim, beef skewers, wings, pickles. 'A Caesar lover's dream come true.' +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 310, emoji: "🧱", label: "Scan the 48 signature Caesars", fn: () => {
+          if (!st.done.cyWall) { st.done.cyWall = true; GameAPI.save(); addCoins(1); }
+          toast("🧱 The signature wall: 48 Caesars — Korean Beef, Feeling Dill, Bacon Bomb, Scorpion (extra hot), Lucky Irish, Smashville, Maple BBQ, Beet Drop (vegan), Everything Caesar… and the 1858 Flight, $18.58, new every month. +1 🪙");
+        } },
+      { x: 408, emoji: "🦀", label: "Stand before The Big One", fn: () => {
+          if (!st.done.cyBig) { st.done.cyBig = true; GameAPI.save(); addCoins(1); }
+          toast("🦀 The Big One — $120: snow crab legs, lobster tail, wings, a giant pretzel and meat skewers. 45 minutes to assemble, delivered to a souvenir mug as the lights dim, a sparkler is lit and Thunderstruck blasts. +1 🪙");
+        } },
+      { x: 498, emoji: "🍟", label: "Hit the kitchen pass", fn: () => {
+          if (!st.done.cyKitchen) { st.done.cyKitchen = true; GameAPI.save(); addCoins(1); }
+          toast("🍟 The kitchen pass: famous dill fries, breaded mozzarella ravioli, Brazilian cheese balls — and Wing Wednesday, 1 lb of naked or dusted wings with fries and free glassware. Dedicated fryer for the gluten-free crew. +1 🪙");
+        } },
+      { x: 578, emoji: "🎉", label: "Read the happy hour board", fn: () => {
+          if (!st.done.cyHappy) { st.done.cyHappy = true; GameAPI.save(); addCoins(1); }
+          toast("🎉 Happy hour, every day, twice: 4:30–6:30 PM & 8 PM–close — $5 Caesars, $5 shots, $6 pints, $8 margs, half off apps, and the double Caesar for $5. 'It's called happy hour for a reason.' +1 🪙");
+        } },
+      { x: 668, emoji: "🧠", label: "Check the events board", fn: () => {
+          if (!st.done.cyEvents) { st.done.cyEvents = true; GameAPI.save(); addCoins(1); }
+          toast("🧠 Trivia Wednesdays at 7 PM — gift cards and a secret menu exclusive to trivia nights. Leafs game nights: wear your jersey for a free VIP shot. And upstairs becomes the holiday lounge every December. +1 🪙");
+        } },
+      { x: 736, emoji: "🛍️", label: "Browse the retail shelf", fn: () => {
+          if (!st.done.cyRetail) { st.done.cyRetail = true; GameAPI.save(); addCoins(1); }
+          toast("🛍️ Take 1858 home: elixirs, rimmers and rimmer trays for building Caesars at home — plus hoodies and crewnecks. +1 🪙");
         } },
     ];
   }
@@ -4488,6 +4681,22 @@
       <text x="707" y="430" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#f2ead6">OVEN-TO-TABLE</text>
       <text x="707" y="437" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">LATE FRI &amp; SAT</text>
     </g>
+    <!-- round 106: 1858 Caesar Bar blade sign — 90 King St N, at the King St N gateway.
+         The real 90 King St N is mid-block; the corridor is fully built out, so the bar
+         takes the gateway slot (the in-game King addresses already shuffle — Morty's 272
+         sits beside Pur & Simple 2) with its real address on the sign. -->
+    <g>
+      <rect x="-10" y="366" width="18" height="3.5" fill="#46586a"/>
+      <rect x="-16" y="360" width="34" height="84" rx="3" fill="#7a1f2b" stroke="#fff" stroke-width="1.6"/>
+      <text x="1" y="377" text-anchor="middle" font-size="10">🍹</text>
+      <text x="1" y="390" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7" fill="#fff">1858</text>
+      <text x="1" y="400" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.6" fill="#ffd166">CAESAR</text>
+      <text x="1" y="409" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.6" fill="#ffd166">BAR</text>
+      <path d="M-11 414 h24" stroke="#fff" stroke-width="1" opacity=".7"/>
+      <text x="1" y="423" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#f2ead6">90 KING ST N</text>
+      <text x="1" y="432" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">MORE THAN</text>
+      <text x="1" y="440" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">CAESARS</text>
+    </g>
     ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], addr: "51 KING ST N", extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
     ${heritageStore(810, 150, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
     <g> <!-- Ethel's Lounge neon — rescued from Detroit's Ethel's, peeking over King Street -->
@@ -5791,7 +6000,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858 })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -6228,6 +6437,8 @@
     "🦸 Every first Saturday in May is Free Comic Book Day at Carry-On on King St N — special-edition issues given away, and the line forms early, stretching out the door.",
     "🥯 Poppy's hand-rolls Montreal-style bagels oven-to-table at 35 King St N — and on Friday & Saturday nights the oven stays lit until 3 AM.",
     "🥯 Poppy's feature-bagel board changes daily — dill/cheddar/asiago Monday, pretzel Tuesday, apple pie Thursday, jalapeño cheddar Friday — and The Mama pairs any bagel with any schmear.",
+    "🍹 The Big One at 1858 Caesar Bar (90 King St N) is a $120 mountain of pub fare — snow crab legs, lobster tail, chicken wings, a giant pretzel and meat skewers — 45 minutes to assemble, served in a souvenir mug with a sparkler lit and AC/DC's Thunderstruck blasting.",
+    "🍹 1858 Caesar Bar pours 48 Signature Caesars — or Build Your Own, down to the rim, the garnish skewer and every flavour in between. Home of Canada's national cocktail, owned by Piper & Libby Walker since October 2025.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",
@@ -8761,6 +8972,7 @@
     wordsworth: { svg: wordsWorthSvg, hotspots: wordsWorthHotspots },
     carryon: { svg: carryOnSvg, hotspots: carryOnHotspots },
     poppy: { svg: poppySvg, hotspots: poppyHotspots },
+    caesar1858: { svg: caesarSvg, hotspots: caesarHotspots },
   };
 
   function openPub() {

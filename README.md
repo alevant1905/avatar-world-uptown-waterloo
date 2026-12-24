@@ -503,7 +503,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (Bella · Free Comic Book Day) beside the existing since-1980 fact.
 - ✅ New Round 104 test suite (39 checks — spot & intro modal, 46-year story, FCBD & hours, tenant band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–103: all green.
 
-## 🥯 Round 105 — Poppy's Bagel & Bakery, 35 King St N 🥯👵 (latest)
+## 🥯 Round 105 — Poppy's Bagel & Bakery, 35 King St N 🥯👵
 
 **Uptown's real bagel institution joins King St N — hand-rolled Montreal-style bagels, the real feature-bagel board, the real signature bagels, and an oven that stays lit until 3 AM on weekend nights:**
 
@@ -515,6 +515,20 @@ Progress auto-saves in your browser (localStorage).
 - 🏪 **The enterable interior** — seven stations, seven coins: the **deck oven** (oven-to-table), the **schmear wall**, the **feature-of-the-day board & display case**, **The Lox & Wake and Bake** counter, the **late window** under a moon, the **Conestoga second-counter poster**, and the **family corner** with "The Kyrie" chalked up.
 - 📌 Two new Uptown facts join the community board (oven-to-table & the 3 AM weekend window · the daily feature rotation + The Mama).
 - ✅ New Round 105 test suite (41 checks — spot & intro modal, bagel board, late nights, six-point tenant band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–104: all green.
+
+## 🍹 Round 106 — 1858 Caesar Bar, 90 King St N 🇨🇦🍹 (latest)
+
+**Canada's #1 Caesar Bar joins Uptown — the real 48-signature menu, the $120 Big One, twice-daily happy hour prices, trivia nights and Leafs game nights, all verified against 1858.ca and the bar's current listings:**
+
+- 📍 **On the street** — the bar takes the **King St N gateway** (🍹 x≈890, right by the Albert/King transition), marked by a new red-and-white blade sign — **1858 · CAESAR BAR · 90 KING ST N · MORE THAN CAESARS**. Honest note: the real 90 King St N is mid-block; the corridor is fully built out, so the bar takes the gateway slot — the in-game King addresses already shuffle (Morty's 272 sits beside Pur & Simple 2) — with its real address on the sign, and the sidewalk directory kiosk has listed "CAESAR BAR 90" all along.
+- 🇨🇦 **The real story** — home of **Canada's national cocktail**, owned by **Piper & Libby Walker**, opened **October 2025** in the former Harmony Lunch spot: nicely renovated interior, a patio, and 4.7★ from 219 Google reviews.
+- 🍹 **48 Signature Caesars — or Build Your Own** — "choose everything down to the rim and every garnish in between": **Korean Beef · Feeling Dill · Bacon Bomb · Scorpion** (scorpion tabasco meets habanero elixir, extra hot) **· Lucky Irish** (smoked meat & Jameson) **· Breakie · Smashville** (wings & spiced rum) **· Maple BBQ · Smokehouse · Beet Drop** (fully vegan) **· Aussie · Booberry · Everything Caesar** — plus the **1858 Flight**, a new flight every month, **$18.58**.
+- 🦀 **The Big One — $120** — snow crab legs, a lobster tail, chicken wings, a giant pretzel and skewers of meat; up to **45 minutes** to assemble, delivered to a **massive souvenir mug** while the lights dim, a sparkler is lit and **AC/DC's *Thunderstruck*** blasts (The Record, Oct 2025).
+- 🎉 **Happy hour, every day, twice** — 4:30–6:30 PM & 8 PM–close: **$5 classic Caesars · $5 shots · $5 Cottage Springs · $5 red & white wine · $6 pints & tall boys · $8 margaritas/mimosas/mojitos · half off apps** — and the double Caesar for $5. **Trivia Wednesdays at 7 PM** with a secret menu and gift cards; **Leafs game nights** (wear your jersey, free VIP shot); DJ nights & live music; the **upstairs holiday lounge** every December; students get $5 Caesars all day Sunday.
+- 🍟 **The kitchen & the shelf** — famous **dill fries**, breaded mozzarella ravioli, Brazilian cheese balls, **Wing Wednesday** combos with free glassware, a dedicated fryer for the gluten-free crew — and retail **elixirs, rimmers and rimmer trays** plus hoodies.
+- 🏪 **The enterable interior** — seven stations, seven coins: the **build-your-own bar** (rims, garnish skewers), the **signature wall**, **The Big One** under its sparkler, the **kitchen pass**, the **happy hour board**, the **events board**, and the **retail shelf**.
+- 📌 Two new Uptown facts join the community board (The Big One · the 48 signatures & the Walkers).
+- ✅ New Round 106 test suite (41 checks — spot & intro, full menu, happy hour/events, five-point gateway band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–105: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
