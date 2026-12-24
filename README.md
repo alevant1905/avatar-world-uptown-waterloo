@@ -618,7 +618,7 @@ Progress auto-saves in your browser (localStorage).
 - 🍧 **Everything inside is unchanged** — the 21 real flavours, the 4+4 Mad Cat rotation, the summer seasonal four, real hours, the Ajoa Mintah story and the Willis Way entrance detail all stay exactly as verified in round 102.
 - ✅ All 22 regression suites re-pointed and re-run: all green.
 
-## 🏛️ Round 115 — The King St S Row, Turned Right Side Up No More ☕📚 (latest)
+## 🏛️ Round 115 — The King St S Row, Turned Right Side Up No More ☕📚
 
 **A latitude audit of every King St S address proved the south row ran in reverse — 95/96 King St S (Starbucks, Words Worth) are at the SOUTH end of the row by Willis Way, not the north end. The row now runs in true north→south order:**
 
@@ -628,6 +628,20 @@ Progress auto-saves in your browser (localStorage).
 - ☕ **Starbucks becomes what it really is** — Unit C111 in the Town Square strip, not a free-standing store: a green sidewalk order kiosk ("95 KING ST S · UNIT C111 · KING & WILLIS WAY") across from the **Words Worth** blade sign (96) at the south end of the row, exactly where the 95/96 block truly sits.
 - 🧭 **The walk now tells the truth** — south from the Huether you pass Abe Erb → the Square fountain & Cenotaph → the Four All cart → City Hall → Words Worth → Starbucks, then on down King St toward downtown.
 - ✅ All 22 regression suites re-pointed (abeerb/wordsworth/starbucks/cityhall corridors) and re-run: all green.
+
+## 🎓 Round 116 — Wilfrid Laurier University Comes to Albert Street 🧪 (latest)
+
+**The west end of Albert Street was two old houses (81 & 83) — it is now a campus. Laurier is truly northwest of uptown, so the map compresses that direction: the university now stands at the west end of our street, with its Science Building at 75 University Ave W — the real building, opened January 1995:**
+
+- 🎓 **The Science Building, verified** — 75 University Ave W, construction began 1993, opened **January 1995**, originally home to Physics & Computing, Psychology, Chemistry and Biology; it heads the Faculty of Science. The atrium is exactly as described: rows of tables between trees and pillars, Laurier banners overhead.
+- 🏢 **All eleven current departments** — Biology · Chemistry & Biochemistry · Computer Science & Physics · Data Science · Environmental Science · Geography & Environmental Studies · Health Sciences · Kinesiology & Physical Education · Mathematics · Psychology · Water Science & Environmental Health.
+- 🔬 **The research campus next door** — the four-storey **Science Research Centre** (2004), home of the Science Maker Lab, plus the **CCRWS** (opened 2013) — Cold Regions Research Centre and the Laurier Institute for Water Science.
+- 🧪 **Dr. Sperling's office** — inside the Science Building: a third-floor lab office for **Dr. Erin Sperling** (she/her, PhD, OCT) — assistant professor in the Faculty of Education. Her real research: citizen science, science & technology methods, nature-based and place-based learning, environmental sustainability education and ecojustice — classrooms in Ontario, England and Tanzania, and her 2025 paper *Skating on Thinning Ice* (backyard skating as citizen science). Knock on her door for a high-five: *"Every backyard is a laboratory!"* (+2 🪙).
+- 🏛️ **A campus on the street** — black-and-gold monument sign ("Wilfrid Laurier University · 75 University Ave W"), the brick Science Building with its gold WELCOME canopy, the SRC annex, students on the lawn — and the real building hours (Mon–Thu 6 a.m.–11 p.m., Fri 6–9, weekends 9–6) in the hub.
+- 📜 **The story in the hub** — 1911 Evangelical Lutheran Seminary of Canada → 1924 Waterloo College → 1960 Waterloo Lutheran University → 1973 Wilfrid Laurier University.
+- 🏠 **81 & 83 Albert make way** — the two houses are replaced by the campus lawn; the 👋 neighbour now patrols 430–500 (east of the campus, still in front of 85 Albert's neighbourhood).
+- 🛂 **The passport grows to 46 stamps** — the 46th stamp is the campus itself.
+- ✅ New test116 suite (31 checks) + all 22 regression suites re-run: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

@@ -40,6 +40,7 @@
     { id: "abeerb", x: 1895, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 1085, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
     { id: "carnegie", x: 765, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
+    { id: "laurier", x: 250, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
     { id: "seven",    x: 1800, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
     { id: "watami",   x: 1830, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
     { id: "daldongnae", x: 1635, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
@@ -296,7 +297,7 @@
   }
 
   const NPCS = [
-    { x: 320,  emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
+    { x: 465,  emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
     { x: 1800, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
     { x: 2200, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
     { x: 2780, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
@@ -310,7 +311,7 @@
   /* round 69: daily routines — every local patrols their patch of Uptown.
      They freeze when you're near, so a hello is never missed. */
   const NPC_ROUTINES = [
-    { min: 280, max: 360, speed: 22 },   // 👋 the Albert St neighbour strolls the block
+    { min: 430, max: 500, speed: 22 },   // 👋 the Albert St neighbour strolls the block (round 116: east of the new Laurier campus)
     { min: 1760, max: 1840, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
     { min: 2160, max: 2240, speed: 20 }, // 🎪 square walker
     { min: 2740, max: 2820, speed: 17 }, // 🚊 ION platform pacing
@@ -397,6 +398,71 @@
   }
 
   /* ---------------- Chapter & Verse Books ---------------- */
+  /* ---------------- Wilfrid Laurier University — Science Building (round 116) ---------------- */
+  function openLaurier() {
+    showModal(`<div class="result"><div class="big-emoji">🎓🔬</div>
+      <h2>Wilfrid Laurier University</h2>
+      <p class="mini-sub">The <b>Science Building — 75 University Ave W</b>, watching over the west end of Albert St. Laurier began in 1911 as the Evangelical Lutheran Seminary of Canada → <b>Waterloo College</b> (1924) → Waterloo Lutheran University (1960) → <b>Wilfrid Laurier University</b> (1973). The Science Building opened in <b>January 1995</b> and heads the Faculty of Science.</p>
+      <button class="big-btn" id="laur-sperling">🚪 Visit Dr. Sperling's office</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="laur-tour">🏛️ The atrium &amp; eleven departments</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="laur-src">🔬 Science Research Centre &amp; CCRWS</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="laur-hours">🕰️ Building hours</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just passing by</button></div>`);
+    $("#laur-sperling").addEventListener("click", laurSperlingOffice);
+    $("#laur-tour").addEventListener("click", () => {
+      showModal(`<div class="result"><div class="big-emoji">🏛️🌳</div>
+        <h2>The Atrium &amp; the Eleven Departments</h2>
+        <p class="mini-sub">The atrium is a big open space — rows of tables between trees and pillars wrapped in Laurier banners, room for around 200 people, and it tends to be loud in the best way.</p>
+        <p class="tiny">When it opened in 1995 the building housed <b>Physics &amp; Computing, Psychology, Chemistry and Biology</b>. Today the Faculty of Science runs eleven departments from here: <b>Biology · Chemistry &amp; Biochemistry · Computer Science &amp; Physics · Data Science · Environmental Science · Geography &amp; Environmental Studies · Health Sciences · Kinesiology &amp; Physical Education · Mathematics · Psychology · Water Science &amp; Environmental Health</b>. Science advising lives on the main floor.</p>
+        <button class="big-btn" id="rok">Back</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
+    });
+    $("#laur-src").addEventListener("click", () => {
+      showModal(`<div class="result"><div class="big-emoji">🔬🏢</div>
+        <h2>Science Research Centre &amp; CCRWS</h2>
+        <p class="mini-sub">Next door stands the <b>Science Research Centre</b> — a four-storey research building from <b>2004</b> where much of the Faculty's cutting-edge work happens: research labs for psychology, kinesiology, computer science, biology and chemistry, plus the <b>Science Maker Lab</b> where student enterprises prototype their big ideas.</p>
+        <p class="tiny">And since <b>2013</b>, the <b>Centre for Cold Regions and Water Science (CCRWS)</b> on campus houses the Cold Regions Research Centre and the Laurier Institute for Water Science — state-of-the-art analytical equipment, from frozen cores to river water. Waterloo winters are a research instrument here. ❄️</p>
+        <button class="big-btn" id="rok">Back</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
+    });
+    $("#laur-hours").addEventListener("click", () => {
+      showModal(`<div class="result"><div class="big-emoji">🕰️</div>
+        <h2>Science Building Hours</h2>
+        <p class="mini-sub">Monday to Thursday <b>6 a.m. – 11 p.m.</b> · Friday <b>6 a.m. – 9 p.m.</b> · Weekends &amp; holidays <b>9 a.m. – 6 p.m.</b></p>
+        <p class="tiny">Late-night library-energy realness: the atrium stays open long after the labs close, and somewhere a graduate student is nursing the 11 p.m. coffee. ☕</p>
+        <button class="big-btn" id="rok">Back</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function laurSperlingOffice() {
+    const st = GameAPI.state;
+    showModal(`<div class="result"><div class="big-emoji">🧪🚪</div>
+      <h2>Dr. Sperling's Office</h2>
+      <p class="mini-sub">Up on the third floor of the Science Building — the door is open to the curious. <b>Dr. Erin Sperling (she/her), PhD, OCT</b> teaches future teachers how young people learn science: <b>citizen science, science &amp; technology methods, nature-based and place-based learning</b>, and environmental sustainability education. She has classroomed in Ontario, England and Tanzania, and her 2025 paper <i>"Skating on Thinning Ice"</i> turned backyard skating into citizen science for climate awareness.</p>
+      <p class="tiny">The office: a whiteboard covered in citizen-science maps, towers of science-education books, a gold-and-black Laurier pennant, and a window that faces the laurels. Office hours: by appointment — the kettle is always on. 🫖</p>
+      <button class="big-btn" id="laur-knock">✊ Knock and pop in</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Back</button></div>`);
+    $("#laur-knock").addEventListener("click", () => {
+      closeModal();
+      if (!st.done.laurSperling) {
+        markDone("laurSperling");
+        addCoins(2);
+        sfx.coin();
+        toast("🧪 Dr. Sperling high-fives you at the door: \"Every backyard is a laboratory!\" +2 🪙");
+      } else {
+        toast("🧪 Dr. Sperling waves from her desk — citizen science never sleeps.");
+      }
+    });
+    $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
+  }
+
   function openBookstore() {
     showModal(`<div class="result"><div class="big-emoji">📚✨</div>
       <h2>Chapter &amp; Verse Books</h2>
@@ -4748,17 +4814,49 @@
     <path d="M0 616 L900 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
     <rect x="655" y="540" width="245" height="52" fill="#8fd07c"/>
     ${carnegieLibrary(656)}
-    ${house(40, 170, "81", "#f2e2c4", "#8a5a44", "#588157")}
-    ${house(240, 170, "83", "#dce8d9", "#6b6f8f", "#e5533d")}
+    <!-- round 116: Wilfrid Laurier University takes the west end of Albert St —
+         the Science Building (75 University Ave W) + the Science Research Centre
+         anchor the campus green where the old 81/83 houses stood -->
+    <rect x="16" y="540" width="396" height="52" fill="#8fd07c"/>
+    <g transform="translate(64 ${FEET})"> <!-- campus monument sign — Laurier gold on black -->
+      <ellipse cx="0" cy="1" rx="30" ry="4" fill="rgba(0,0,0,.12)"/>
+      <rect x="-34" y="-58" width="68" height="58" rx="6" fill="#1c1c1c" stroke="#ffd200" stroke-width="3"/>
+      <text x="0" y="-42" text-anchor="middle" font-size="13">🎓</text>
+      <text x="0" y="-30" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd200">WILFRID</text>
+      <text x="0" y="-22" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd200">LAURIER</text>
+      <text x="0" y="-12" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#fff">UNIVERSITY</text>
+      <rect x="-30" y="-8" width="60" height="7" rx="2" fill="#ffd200"/>
+      <text x="0" y="-2.6" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="3.8" fill="#1c1c1c">75 UNIVERSITY AVE W</text>
+    </g>
+    <g> <!-- Science Building — construction began 1993, opened January 1995; heads the Faculty of Science -->
+      <rect x="140" y="196" width="186" height="364" fill="#9c6b4f"/>
+      <rect x="134" y="186" width="198" height="12" rx="3" fill="#7d5238"/>
+      <rect x="140" y="204" width="186" height="26" fill="#2b2b2b"/>
+      <text x="233" y="215" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ffd200">🎓 SCIENCE BUILDING</text>
+      <text x="233" y="226" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#e8e0c9">FACULTY OF SCIENCE · 75 UNIVERSITY AVE W</text>
+      ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => `<rect x="${152 + c * 34}" y="${244 + r * 56}" width="26" height="40" rx="2" fill="#41586e" stroke="#e0d3bd" stroke-width="2"/><path d="M${165 + c * 34} ${244 + r * 56} V${284 + r * 56}" stroke="#e0d3bd" stroke-width="1.2"/>`).join("")).join("")}
+      <rect x="196" y="478" width="74" height="10" rx="3" fill="#ffd200"/>
+      <text x="233" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#1c1c1c">WELCOME</text>
+      <rect x="204" y="490" width="58" height="70" rx="4" fill="#2b2b2b"/>
+      <rect x="210" y="496" width="46" height="50" rx="3" fill="#cfe8f7"/>
+      <path d="M233 496 V546" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="118" y="${FEET - 6}" font-size="12">🚶</text><text x="420" y="${FEET - 4}" font-size="11">🎒</text>
+    </g>
+    <g> <!-- Science Research Centre — the four-storey research building next door (2004) -->
+      <rect x="340" y="272" width="64" height="16" rx="4" fill="#1c1c1c"/>
+      <text x="372" y="283" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd200">SRC · 2004</text>
+      <rect x="336" y="292" width="72" height="268" fill="#8a94a6"/>
+      ${[0, 1, 2, 3].map((r) => `<rect x="344" y="${312 + r * 58}" width="56" height="40" rx="2" fill="#41586e" stroke="#dfe6ee" stroke-width="2"/>`).join("")}
+    </g>
     <g><rect x="105" y="268" width="40" height="32" rx="4" fill="#8a6f5a"/><path d="M105 268 L125 252 L145 268 Z" fill="#6f5644"/><path d="M112 300 v12 M138 300 v12" stroke="#6f5644" stroke-width="4"/><path d="M105 278 h40 M105 288 h40" stroke="rgba(0,0,0,.15)" stroke-width="2"/></g>
     <path d="M325 296 v-36 M311 268 h28 M315 278 h20" stroke="#5a6273" stroke-width="3" fill="none"/>
     ${tallHouse85(440, 200)}
-    ${tree(225, FEET - 60, .75)}${tree(425, FEET - 60, .75)}${tree(668, FEET - 60, .9)}
+    ${tree(112, FEET - 60, .8)}${tree(425, FEET - 60, .75)}${tree(668, FEET - 60, .9)}
     ${lamp(300)}
-    <path d="M300 428 Q484 474 668 430" stroke="#4a4a58" stroke-width="2" fill="none"/>
+    <path d="M430 428 Q549 474 668 430" stroke="#4a4a58" stroke-width="2" fill="none"/>
     ${Array.from({ length: 9 }, (_, i) => {
       const t = (i + 1) / 10;
-      const lx = (1 - t) * (1 - t) * 300 + 2 * (1 - t) * t * 484 + t * t * 668;
+      const lx = (1 - t) * (1 - t) * 430 + 2 * (1 - t) * t * 549 + t * t * 668;
       const ly = (1 - t) * (1 - t) * 428 + 2 * (1 - t) * t * 474 + t * t * 430;
       const cols = ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0"];
       return `<circle class="bulb" cx="${lx.toFixed(1)}" cy="${(ly + 6).toFixed(1)}" r="3.5" fill="${cols[i % 4]}"/>`;
@@ -4770,7 +4868,7 @@
     ${seams(0, 900)}
     ${crosswalk(826)}${manhole(200)}
     ${mailbox(652, "85")}
-    ${rack(796)}${bin(352)}
+    ${rack(796)}${bin(445)}
     <g transform="translate(566 ${FEET})"> <!-- little library box -->
       <rect x="-14" y="-42" width="28" height="42" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="3"/>
       <rect x="-10" y="-36" width="20" height="15" rx="2" fill="#cfe8f7"/>
@@ -6220,7 +6318,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
