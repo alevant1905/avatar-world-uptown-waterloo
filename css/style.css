@@ -678,3 +678,8 @@ body.photo .stage-card { max-width: 560px; }
 #mp-emotes button { flex: 1; border: none; border-radius: 8px; background: rgba(255,255,255,.14); font-size: 1.05rem; padding: 4px 0; cursor: pointer; }
 #mp-emotes button:hover { background: rgba(255,255,255,.3); }
 #world-mode.photo-mode #mp-panel, #world-mode.photo-mode #mp-chatbox { display: none; }
+
+/* round 76: iPhone-sideways widescreen — interiors get a cinema-style frame
+   (the 780-wide rooms letterbox centred inside the wide screen) */
+#inside { background: radial-gradient(ellipse at center, #2b2440 0%, #191426 100%); }
+#inside-svg { filter: drop-shadow(0 0 18px rgba(0,0,0,.45)); }

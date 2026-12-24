@@ -385,7 +385,16 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 75 — Multiplayer: Play Together 👥 (latest)
+## 🎨 Round 76 — iPhone-Sideways Widescreen 📱 (latest)
+
+**The game screen is now wide, like an iPhone held sideways:**
+
+- 📱 **Widescreen viewport**: the world camera now shows a 1386×640 window — the same ~2.17:1 aspect ratio as an iPhone in landscape (852×393). Hold your phone sideways and Uptown fills the screen edge to edge.
+- 🔭 **More of Uptown in view**: you see roughly 78% more street at once — the whole King St N block, the full Public Square and the park paths read better on wide screens. The camera still follows you and clamps at both ends of the 5,300-unit world; clouds, snow, rain and night layers already spanned the whole map, so the wide view just works.
+- 🎬 **Interiors get a cinema frame**: the 780-wide rooms letterbox centred inside the wide screen over a dark theatre backdrop, so stepping into 85 Albert or the council chamber feels like stepping into a scene.
+- ✅ New test70 suite (9 checks: wide viewBox, aspect ratio, camera clamping both ends, interior letterbox, world sanity) — full 71-suite regression green.
+
+## 🎨 Round 75 — Multiplayer: Play Together 👥
 
 **Uptown Waterloo is no longer a solo stroll — family can now play at the same time and see each other:**
 

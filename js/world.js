@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  const W = 5300, VIEW = 780, FEET = 560, SCALE = 0.75;
+  const W = 5300, VIEW = 1386, FEET = 560, SCALE = 0.75; /* round 76: iPhone-sideways widescreen viewport (2.17:1) */
   const $ = (s) => document.querySelector(s);
 
   let built = false, rafId = null, lastT = 0, modeOn = false;
