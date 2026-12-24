@@ -18,28 +18,33 @@
     { id: "wpl",      x: 624,  icon: "📚", label: "Waterloo Public Library — 35 Albert St", game: "library" },
     { id: "bike",     x: 690,  icon: "🚲", label: "Willis Wheels — Bike Rental", game: "bike" },
     { id: "bus",      x: 1050, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
-    { id: "cafe",     x: 1280, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
-    { id: "boutique", x: 1720, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
-    { id: "ethels", x: 1775, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
-    { id: "macgregor", x: 1845, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
+    /* round 113: King St N now reads in REAL street order — walk east and you
+       walk south: 272 Morty's & MacGregor (north end) first, then 114 Ethel's,
+       109 Tim Hortons, 90 Caesar, 84/85, the Huether (59), 51 Daldongnae,
+       46 Princess Twin, 35/32, Seven Shores (10 Regina), down to Watami 14 &
+       Ajisen 15 at the King St S / Public Square seam. */
+    { id: "cafe",     x: 1855, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
+    { id: "boutique", x: 1565, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
+    { id: "ethels", x: 1160, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
+    { id: "macgregor", x: 1122, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
     { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
-    { id: "roost", x: 1745, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
-    { id: "midnightrun", x: 1250, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
-    { id: "carryon", x: 1210, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
-    { id: "poppy", x: 1597, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
-    { id: "caesar1858", x: 890, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
+    { id: "roost", x: 1405, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
+    { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
+    { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
+    { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
+    { id: "caesar1858", x: 1315, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
     { id: "bell", x: 2430, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
     { id: "triad", x: 2620, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
     { id: "laureltrail", x: 4545, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
-    { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
+    { id: "oldfirehall", x: 1710, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
-    { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
+    { id: "mortys", x: 1085, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
     { id: "carnegie", x: 765, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
-    { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
-    { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
-    { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
-    { id: "hotel",    x: 1010, icon: "🏨", label: "Huether Hotel — King St. landmark", game: "hotel" },
-    { id: "jazzroom", x: 1070, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
+    { id: "seven",    x: 1800, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
+    { id: "watami",   x: 1830, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
+    { id: "daldongnae", x: 1635, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
+    { id: "hotel",    x: 1460, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
+    { id: "jazzroom", x: 1505, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
     { id: "mill",     x: 3980, icon: "🌾", label: "Abraham Erb Grist Mill — 1806", game: "mill" },
     { id: "ionride",  x: 2700, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
     { id: "splash",   x: 3465, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
@@ -53,20 +58,20 @@
     { id: "dogpark", x: 3880,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
     { id: "books",    x: 2280,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
     { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
-    { id: "timhortons", x: 1145, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
+    { id: "timhortons", x: 1245, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
     { id: "starbucks", x: 1932, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
     { id: "wordsworth", x: 1996, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
-    { id: "princesstwin", x: 1478, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
+    { id: "princesstwin", x: 1680, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
     { id: "kiosk",     x: 956,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
   ];
 
   const RINK_SPOT = { id: "rink", x: 2020, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
   const WINTER_SPOTS = [
-    { id: "snowcone", x: 1120, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
+    { id: "snowcone", x: 1355, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
     { id: "sled", x: 3240, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
   ];
-  const HOLIDAY_SPOT = { id: "holidayMarket", x: 1800, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
+  const HOLIDAY_SPOT = { id: "holidayMarket", x: 1120, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
 
   /* ---------------- quest system ---------------- */
   function questSpots() {
@@ -292,7 +297,7 @@
 
   const NPCS = [
     { x: 320,  emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
-    { x: 1430, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
+    { x: 1800, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
     { x: 2200, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
     { x: 2780, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
     { x: 3800, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
@@ -306,7 +311,7 @@
      They freeze when you're near, so a hello is never missed. */
   const NPC_ROUTINES = [
     { min: 280, max: 360, speed: 22 },   // 👋 the Albert St neighbour strolls the block
-    { min: 1390, max: 1470, speed: 18 }, // 🥐 the King St foodie wanders cafe-ward
+    { min: 1760, max: 1840, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
     { min: 2160, max: 2240, speed: 20 }, // 🎪 square walker
     { min: 2740, max: 2820, speed: 17 }, // 🚊 ION platform pacing
     { min: 3760, max: 3840, speed: 19 }, // 🦆 lake loop walker
@@ -3509,7 +3514,7 @@
       title: "Porch-sitting duties",
       text: "You take five and watch Albert St. drift by. A kid on bikes pedals past, waves, and peddles off. This really is the best porch on the street — and now the best bench, too.",
       again: "The bench creaks a happy hello. Regulars nod as they pass." },
-    { id: "newsrack", x: 1150, icon: "🗞️", label: "Read the Uptown Times", coins: 2,
+    { id: "newsrack", x: 1600, icon: "🗞️", label: "Read the Uptown Times", coins: 2,
       title: "Extra! Extra!",
       text: "HEADLINE: 'ION extends platform hours — riders cheer.' Below the fold: the Grist Mill's water wheel turns again after a very long nap. You feel richer for the news (and the coin someone folded into the rack).",
       again: "You re-read your favourite headline. It's still your favourite headline." },
@@ -3825,10 +3830,15 @@
   }
 
   /* round 71: the heritage back row — real King St N neighbours drawn
-     behind the storefronts so the block reads like the real uptown:
-     Pur & Simple, Lost Vessel, Ajisen Ramen, Champa, Coffee Culture,
-     Carry-On Comics, the 1913 Old Post Office tower, Princess Twin
-     Cinemas, White Rabbit PH, Hop House, Grillies, The Order, Gold Crown. */
+     behind the storefronts so the block reads like the real uptown.
+     round 113: the bands now run in TRUE street order, west→east =
+     south→north reversed: 272 Morty's & MacGregor at the north-end
+     gateway, then Ethel's 114, Tim Hortons 109, Caesar 90, Midnight Run
+     84, Roost 85, Gold Crown 71, The Order 56, Grillies 50, Hop House
+     49, Princess Twin 46, White Rabbit 47, Kindred 34, Old Firehall 35,
+     Carry-On 32, Coffee Culture 31, Champa 21, Lost Vessel 13, Ajisen
+     15 and Pur & Simple 2 down at the King St S seam. The 1913 Old Post
+     Office tower stands by the 35 King St N block. */
   function kingBackRow() {
     const band = (x, w, y, t, bg, fg) => `
       <rect x="${x}" y="${y}" width="${w}" height="17" rx="3" fill="${bg}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
@@ -3869,14 +3879,14 @@
       <text x="489" y="148" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#f2ead6">OLD POST OFFICE · 1913</text>`;
     return `
     <g>
-      ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "PUR & SIMPLE · 2 KING ST N", "#1f6f54", "#fff") + band(4, 134, FEET - 420 + 34, "LOST VESSEL · 13 KING ST N", "#274b65", "#ffd166") + band(4, 134, FEET - 420 + 55, "MORTY'S PUB · 272 KING ST N", "#7a1f1f", "#ffd166"))}
-      ${bldg(146, 144, 412, "#7d6858", "#e6dcc6", band(154, 128, FEET - 412 + 13, "AJISEN RAMEN · 15 KING ST N", "#b3271e", "#fff") + band(154, 128, FEET - 412 + 34, "CHAMPA KITCHEN · 21 KING ST N", "#6a4c93", "#fff"))}
-      ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "COFFEE CULTURE · 31 KING ST N", "#4a2c1a", "#ffd166") + band(300, 120, FEET - 424 + 34, "CARRY-ON COMICS · 32 KING ST N", "#1d3557", "#fff") + band(300, 120, FEET - 424 + 55, "MIDNIGHT RUN · 84 KING ST N", "#1b1b2f", "#9ad1ff"))}
-      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166") + band(438, 102, FEET - 410 + 34, "OLD FIREHALL · 35 KING ST N", "#b3567a", "#fff"))}
-      ${tower}
-      ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(558, 134, FEET - 414 + 34, "WHITE RABBIT PH · 47 KING ST N", "#14532d", "#fff"))}
-      ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166") + band(710, 114, FEET - 420 + 34, "GRILLIES · 50 KING ST N", "#33415c", "#fff"))}
-      ${bldg(834, 132, 412, "#75604e", "#ddd0b8", band(842, 116, FEET - 412 + 13, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166") + band(842, 116, FEET - 412 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff") + band(842, 116, FEET - 412 + 55, "ETHEL'S LOUNGE · 114 KING ST N", "#3a1f4d", "#ff9ecf") + band(842, 116, FEET - 412 + 76, "ROOST · 85 KING ST N", "#7a1f4e", "#ffd9e8"))}
+      ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "MORTY'S PUB · 272 KING ST N", "#7a1f1f", "#ffd166") + band(4, 134, FEET - 420 + 34, "MACGREGOR · 32 CENTRAL ST", "#2e4a3c", "#fff"))}
+      ${bldg(146, 144, 412, "#7d6858", "#e6dcc6", band(154, 128, FEET - 412 + 13, "ETHEL'S LOUNGE · 114 KING ST N", "#3a1f4d", "#ff9ecf") + band(154, 128, FEET - 412 + 34, "TIM HORTONS · 109 KING ST N", "#DA291C", "#fff"))}
+      ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "1858 CAESAR · 90 KING ST N", "#7a1f2b", "#ffd166") + band(300, 120, FEET - 424 + 34, "MIDNIGHT RUN · 84 KING ST N", "#1b1b2f", "#9ad1ff"))}
+      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "ROOST · 85 KING ST N", "#7a1f4e", "#ffd9e8") + band(438, 102, FEET - 410 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff") + band(438, 102, FEET - 410 + 55, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166"))}
+      <g transform="translate(278 0)">${tower}</g>
+      ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "GRILLIES · 50 KING ST N", "#33415c", "#fff") + band(558, 134, FEET - 414 + 34, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166"))}
+      ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(710, 114, FEET - 420 + 34, "WHITE RABBIT PH · 47", "#14532d", "#fff") + band(710, 114, FEET - 420 + 55, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166"))}
+      ${bldg(834, 132, 412, "#75604e", "#ddd0b8", band(842, 116, FEET - 412 + 13, "OLD FIREHALL · 35 KING ST N", "#b3567a", "#fff") + band(842, 116, FEET - 412 + 34, "CARRY-ON COMICS · 32 KING ST N", "#1d3557", "#fff") + band(842, 116, FEET - 412 + 55, "COFFEE CULTURE · 31 KING ST N", "#4a2c1a", "#ffd166") + band(842, 116, FEET - 412 + 76, "CHAMPA KITCHEN · 21 KING ST N", "#6a4c93", "#fff") + band(842, 116, FEET - 412 + 97, "LOST VESSEL · 13 KING ST N", "#274b65", "#ffd166") + band(842, 116, FEET - 412 + 118, "AJISEN RAMEN · 15 KING ST N", "#b3271e", "#fff") + band(842, 116, FEET - 412 + 139, "PUR & SIMPLE · 2 KING ST N", "#1f6f54", "#fff"))}
     </g>`;
   }
 
@@ -4672,8 +4682,8 @@
   function holidayKing() {
     const cols = ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0"];
     let s = "";
-    [107, 475, 625, 885].forEach((dx) => { s += wreath(dx, FEET - 48, 9); });
-    [[24, 166, 330], [210, 185, 300], [405, 140, 300], [550, 150, 340], [705, 110, 310], [810, 150, 310]].forEach(([sx, sw, sh], k) => {
+    [160, 480, 700, 930].forEach((dx) => { s += wreath(dx, FEET - 48, 9); });
+    [[305, 94, 300], [484, 170, 330], [625, 85, 310], [680, 100, 310], [820, 100, 340], [895, 100, 300]].forEach(([sx, sw, sh], k) => {
       const yy = FEET - sh + 76;
       s += `<path d="M${sx + 10} ${yy} Q${sx + sw / 2} ${yy + 16} ${sx + sw - 10} ${yy}" stroke="#2f6b4f" stroke-width="2" fill="none"/>`;
       for (let i = 1; i <= 5; i++) {
@@ -4813,13 +4823,16 @@
     <rect x="0" y="592" width="960" height="48" fill="#9a94a8"/>
     <path d="M0 616 L960 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
     ${kingBackRow()}
-    ${huetherHotel()}
-    ${timHortonsStore()}
-    ${heritageStore(300, 96, 300, { wall: "#f0e6d2", trim: "#fffdf5", base: "#d9c9a8", sign: "King St. Café", signBg: "#5a4636", signFg: "#ffe9c4", door: "#8a5a44", awning: "#e5533d" })}
-    ${heritageStore(405, 140, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [464], extra: `<g><rect x="409" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="435" y="350" text-anchor="middle" font-size="15">🍣</text><text x="435" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="488" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="514" y="350" text-anchor="middle" font-size="15">🍱</text><text x="514" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>` })}
-    ${heritageStore(550, 150, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
-    <!-- round 105: Poppy's Bagel & Bakery blade sign — 35 King St N, squeezed between Seven Shores and Daldongnae -->
-    <g>
+    <!-- round 113: every storefront now stands at its real spot along King St N —
+         walk east and you walk south down the street. The Huether (59) anchors the
+         middle of the block; Watami (14) sits down at the King St S seam. -->
+    <g transform="translate(460 0)">${huetherHotel()}</g>
+    <g transform="translate(107 0)">${timHortonsStore()}</g>
+    ${heritageStore(895, 100, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [900], extra: `<g><rect x="924" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="950" y="350" text-anchor="middle" font-size="15">🍣</text><text x="950" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text></g>` })}
+    ${heritageStore(820, 100, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
+    <!-- round 105: Poppy's Bagel & Bakery blade sign — 35 King St N, by the Old
+         Firehall / Old Post Office block (round 113: its real 35 King St N number) -->
+    <g transform="translate(126 0)">
       <rect x="684" y="366" width="18" height="3.5" fill="#46586a"/>
       <rect x="690" y="360" width="34" height="80" rx="3" fill="#5d3a2a" stroke="#e8a13c" stroke-width="1.6"/>
       <text x="707" y="377" text-anchor="middle" font-size="11">🥯</text>
@@ -4831,11 +4844,10 @@
       <text x="707" y="430" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#f2ead6">OVEN-TO-TABLE</text>
       <text x="707" y="437" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">LATE FRI &amp; SAT</text>
     </g>
-    <!-- round 106: 1858 Caesar Bar blade sign — 90 King St N, at the King St N gateway.
-         The real 90 King St N is mid-block; the corridor is fully built out, so the bar
-         takes the gateway slot (the in-game King addresses already shuffle — Morty's 272
-         sits beside Pur & Simple 2) with its real address on the sign. -->
-    <g>
+    <!-- round 106: 1858 Caesar Bar blade sign — 90 King St N. round 113: the bar
+         now stands mid-block at its real number, between Tim Hortons 109 and
+         Midnight Run 84, exactly where the real 90 King St N sits. -->
+    <g transform="translate(431 0)">
       <rect x="-10" y="366" width="18" height="3.5" fill="#46586a"/>
       <rect x="-16" y="360" width="34" height="84" rx="3" fill="#7a1f2b" stroke="#fff" stroke-width="1.6"/>
       <text x="1" y="377" text-anchor="middle" font-size="10">🍹</text>
@@ -4847,9 +4859,9 @@
       <text x="1" y="432" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">MORE THAN</text>
       <text x="1" y="440" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">CAESARS</text>
     </g>
-    ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], addr: "51 KING ST N", extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
-    ${heritageStore(810, 150, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
-    <g> <!-- Ethel's Lounge neon — rescued from Detroit's Ethel's, peeking over King Street -->
+    <g transform="translate(-25 0)">${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], addr: "51 KING ST N", extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}</g>
+    ${heritageStore(625, 85, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
+    <g transform="translate(-540 0)"> <!-- Ethel's Lounge neon — rescued from Detroit's Ethel's, peeking over King Street at 114 -->
       <rect x="812" y="216" width="4" height="28" fill="#2b2d42"/>
       <rect x="852" y="216" width="4" height="28" fill="#2b2d42"/>
       <rect x="800" y="172" width="68" height="46" rx="7" fill="#1a1a2e" stroke="#3a3a45" stroke-width="2"/>
@@ -4861,7 +4873,7 @@
       <text x="843" y="205" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#4cc9f0">LOUNGE</text>
       <text x="843" y="213" text-anchor="middle" font-family="Arial" font-size="4" fill="#ffd166">SINCE 1994</text>
     </g>
-    <g> <!-- MacGregor Public School gates — 32 Central St, at King & Central -->
+    <g transform="translate(-692 0)"> <!-- MacGregor Public School gates — 32 Central St, at King & Central (north end of the corridor) -->
       <rect x="924" y="440" width="3" height="24" fill="#5a6273"/>
       <path d="M927 441 h14 v8 h-14 Z" fill="#e5533d"/><rect x="931" y="441" width="6" height="8" fill="#fff"/>
       <rect x="920" y="496" width="9" height="64" fill="#8f5e4a" stroke="#6b4230" stroke-width="1.5"/>
@@ -4884,15 +4896,15 @@
       <circle cx="12.5" cy="-14.5" r="1" fill="#ffd166"/>
     </g>
     ${seams(0, 960)}
-    ${princessEntrance()}
-    ${princessMarquee()}
-    <g transform="translate(220 ${FEET})"> <!-- Snow Cone Hut (Winterloo) -->
+    <g transform="translate(202 0)">${princessEntrance()}</g>
+    <g transform="translate(111 0)">${princessMarquee()}</g>
+    <g transform="translate(455 ${FEET})"> <!-- Snow Cone Hut (Winterloo) -->
       <rect x="-30" y="-64" width="60" height="64" rx="6" fill="#cfe8f7" stroke="#9cc3d8" stroke-width="4"/>
       <path d="M-36 -64 L0 -88 L36 -64 Z" fill="#e9f5fc" stroke="#9cc3d8" stroke-width="3"/>
       <text x="0" y="-42" text-anchor="middle" font-size="18">🍧</text>
       <text x="0" y="-14" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#3e7a8f">SNOW CONES</text>
     </g>
-    ${aframe(392, "☕")}${aframe(652, "🥐")}
+    ${aframe(392, "☕")}${aframe(652, "🥐")}${aframe(950, "☕")}
     <g transform="translate(350 ${FEET})"> <!-- storefront planter -->
       <rect x="-18" y="-16" width="36" height="16" rx="3" fill="#8a5a44"/>
       <circle cx="-10" cy="-20" r="6" fill="#ef476f"/><circle cx="0" cy="-24" r="6" fill="#ffd166"/><circle cx="10" cy="-20" r="6" fill="#9a68e0"/>
@@ -4901,7 +4913,7 @@
       <rect x="-18" y="-16" width="36" height="16" rx="3" fill="#8a5a44"/>
       <circle cx="-10" cy="-20" r="6" fill="#4cc9f0"/><circle cx="0" cy="-24" r="6" fill="#06d6a0"/><circle cx="10" cy="-20" r="6" fill="#ef476f"/>
     </g>
-    ${dirKiosk(56)}${newsrack(255)}${pigeon(512, "pig-king")}
+    ${dirKiosk(56)}${newsrack(700)}${pigeon(512, "pig-king")}
     ${catNap(470, 0.8)}
     ${trafficLight(905)}
     ${crosswalk(880)}${manhole(620)}
@@ -5787,7 +5799,7 @@
       toast("🎷 The busker plays a special jingle — the pup's tail goes WWOOOSH! Next stop: Seven Shores!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
-    } else if (st.dogQ === 2 && Math.abs(player.x - 1540) < 90) {
+    } else if (st.dogQ === 2 && Math.abs(player.x - 1800) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
       st.dogQ = 3; st.buns++; GameAPI.save(); updateQuestUI(); updateHUD();
       toast("🥐 The Seven Shores staff adores the pup — a sticky bun, on the house! Head home to show the neighbour!");
       heartBurst(dogX, FEET - 80);
@@ -5911,7 +5923,7 @@
   function plaqueWatch() {
     const st = GameAPI.state;
     if (st.done.plaqueHuether) return;
-    if (Math.abs(player.x - 940) > 40) return;
+    if (Math.abs(player.x - 1400) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.plaqueHuether = true; GameAPI.save();
@@ -5977,12 +5989,12 @@
     { x: 4060, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
     { x: 4260, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
     { x: 5200, key: "momTrailEnd", text: "🌲 Mile marker: the east end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
-    { x: 1020, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." },
+    { x: 1467, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
     { x: 2200, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
     { x: 4150, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
     { x: 4690, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
     { x: 600, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
-    { x: 1480, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." },
+    { x: 1565, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
     { x: 3820, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
     { x: 2900, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
     { x: 1900, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
@@ -5998,9 +6010,9 @@
     { x: 4330, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
     { x: 4780, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
     /* round 112: three more hiding around town */
-    { x: 1210, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." },
+    { x: 1770, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
     { x: 2620, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
-    { x: 1478, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." },
+    { x: 1680, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
   ];
 
   function momentsWatch() {

@@ -588,7 +588,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (the 8 km trail · the Greenway Master Plan).
 - ✅ New Round 111 test suite (23 checks — seven-point trailhead band, verified story, walk button, crest & blazes rendered, passport growth, corridor regressions) plus regressions on suites 91–110: all green.
 
-## 🌙 Round 112 — Uptown After Dark, Part 2: Marquee Chase Lights & Bitsy Ranges Wider 🎬🐈 (latest)
+## 🌙 Round 112 — Uptown After Dark, Part 2: Marquee Chase Lights & Bitsy Ranges Wider 🎬🐈
 
 **The night gets a cinema marquee, and the town's hidden life gets three more moments and two more cat sightings:**
 
@@ -596,6 +596,17 @@ Progress auto-saves in your browser (localStorage).
 - 🦸 **Three new hidden moments** — a longbox comic blows out of **Carry-On** and lands face-up at your feet; at night the **Princess Twin marquee** moment and a quiet one at the **Triad plinth** ("the whole street keeps a light on for Triad").
 - 🐈 **Bitsy ranges wider** — an orange blur chases the **ION** at the platform edge (x≈2880), and the trail's unofficial supervisor sunbathes on a **Laurel Trail rock** (x≈5050).
 - ✅ New Round 112 test suite (15 checks — marquee DOM/CSS, night toggle, three moments polled through night-toast queues, two Bitsy sightings, corridor + passport regressions) plus regressions on suites 91–111: all green.
+
+## 🗺️ Round 113 — King St N Geography Realignment: The Corridor Now Matches the Real Street 📍 (latest)
+
+**Every King St N storefront, sign and moment was audited against real map data (OSM geocoding) and reordered into TRUE street order — the corridor west end is now King St N's north end, running south:**
+
+- 📍 **Street order, verified** — walking west→east you now pass, in real north→south order: Morty's Pub (1085) · MacGregor Public School (1122) · Ethel's Lounge (1160) · Tim Hortons (1245) · 1858 Caesar Bar (1315) · Midnight Run Café (1370) · The Roost (1405) · Huether Hotel (1460) · The Jazz Room (1505) · the boutique row (1565) · Daldongnae Korean BBQ (1635) · Princess Twin Cinemas (1680) · Old Firehall Dessert Café (1710) · Poppy's Bagel & Bakery (1740) · Carry-On Comics (1770) · Seven Shores Community Café (1800) · Watami Sushi (1830) · King St. Café (1855) — then the King St S row (Starbucks, Words Worth, Abe Erb) and the Public Square district follow in correct southbound order.
+- 🏷️ **Real addresses on the labels** — Watami "— 14 King St N", Daldongnae "— 51 King St N", Seven Shores "— 10 Regina St N", the Huether "— 59 King St N".
+- 🎨 **The facades follow** — the whole King St N facade band was reordered to match (Morty's/MacGregor at the north end, the dense restaurant row at the south end), including the wrapped tower, café heritage storefronts, Poppy's and Caesar blades, the Daldongnae front, Ethel's neon and the MacGregor gate.
+- 🎭 **Moments & quests moved with their buildings** — the mom-at-the-café moments, the croissant NPC (now "at 10 Regina St N"), the Uptown Times news rack (1600), the plaque watch and the dog-walk anchor all relocated to their new home streets; holiday garlands and wreaths were repositioned onto the new tenant bands.
+- 🧭 **In-game stylization** — the game corridor compresses a few blocks of King St N for playability; relative order, addresses and neighbors are the real ones.
+- ✅ All 22 regression suites (91–112) re-pointed to the new coordinates and re-run: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
