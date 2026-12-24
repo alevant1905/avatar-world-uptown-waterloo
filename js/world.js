@@ -2635,6 +2635,72 @@
     }
   }
 
+  /* round 79: drag-to-move — press your avatar and slide it along the street.
+     The natural way to stroll on a phone: works with mouse and touch, out on
+     King St and inside rooms. Grab anywhere near the avatar; the camera and
+     the walk cycle follow your finger. */
+  let drag = null;
+  function svgScale(svg, vbW) {
+    const r = svg.getBoundingClientRect();
+    return r.width > 0 ? vbW / r.width : 1;
+  }
+  function hitAvatar(e, mode) {
+    const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const px = mode === "world" ? player.x : inside.px;
+    const feet = mode === "world" ? FEET : IFEET;
+    const lx = (e.clientX - r.left) * svgScale(svg, mode === "world" ? VIEW : 780);
+    const ly = (e.clientY - r.top) * (640 / r.height);
+    let ax = lx;
+    if (mode === "world") {
+      const vb = (svg.getAttribute("viewBox") || "0 0 1386 640").split(/[\s,]+/).map(Number);
+      ax = vb[0] + lx; /* translate through the camera */
+    }
+    return Math.abs(ax - px) < 85 && ly > feet - 265 && ly < feet + 20;
+  }
+  function startDrag(e, mode) {
+    drag = { mode, startClientX: e.clientX, startPX: mode === "world" ? player.x : inside.px, lastClientX: e.clientX, moved: false };
+    try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { /* jsdom / older browsers */ }
+    if (e.preventDefault) e.preventDefault();
+    const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    if (svg) svg.style.cursor = "grabbing";
+  }
+  function dragMove(e) {
+    if (!drag) return;
+    const mode = drag.mode;
+    const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    const dx = (e.clientX - drag.startClientX) * svgScale(svg, mode === "world" ? VIEW : 780);
+    if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
+    if (mode === "world") {
+      const nx = Math.max(60, Math.min(W - 60, drag.startPX + dx));
+      if (nx !== player.x) { if (dx > 0.5) player.dir = 1; else if (dx < -0.5) player.dir = -1; player.x = nx; }
+    } else if (inside) {
+      const nx = Math.max(46, Math.min(734, drag.startPX + dx));
+      if (nx !== inside.px) { if (dx > 0.5) inside.dir = 1; else if (dx < -0.5) inside.dir = -1; inside.px = nx; }
+    }
+  }
+  function dragEnd() {
+    if (drag && drag.moved) {
+      const st = GameAPI.state;
+      if (!st.done.dragStroll) {
+        st.done.dragStroll = true; GameAPI.save();
+        addCoins(2); sfx.buy();
+        toast("👟 Smooth moves! Pressing your avatar and dragging is the fastest way to stroll Uptown — +2 🪙 for a first-timer.");
+      }
+    }
+    drag = null;
+    const svg = $("#world-svg");
+    if (svg) svg.style.cursor = "";
+    const isvg = $("#inside-svg");
+    if (isvg) isvg.style.cursor = "";
+  }
+  function onAvatarPointerDown(e) {
+    if (!modeOn || drag || !$("#modal").hidden) return;
+    const mode = inside ? "inside" : "world";
+    if (hitAvatar(e, mode)) startDrag(e, mode);
+  }
+
   let promptFor = null;
   function frame(t) {
     const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
@@ -2644,7 +2710,7 @@
       return;
     }
     const speed = 280;
-    let moving = false;
+    let moving = !!(drag && drag.moved);
     if (keys.left) { player.x -= speed * dt; player.dir = -1; moving = true; }
     if (keys.right) { player.x += speed * dt; player.dir = 1; moving = true; }
     player.x = Math.max(60, Math.min(W - 60, player.x));
@@ -3196,7 +3262,7 @@
 
   function frameInside(dt) {
     const speed = 280;
-    let moving = false;
+    let moving = !!(drag && drag.moved);
     if (keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
     if (keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     inside.px = Math.max(46, Math.min(734, inside.px));
@@ -6924,7 +6990,7 @@
         showModal(`<div class="trophy"><div class="cup">🍁</div>
           <h2>Welcome to Uptown Waterloo!</h2>
           <p>You're standing at the front door of <b>85 Albert St</b>! Stroll east down the street into Uptown: King Street shops, the Public Square fountain and ION train, the farmers' market, and Waterloo Park's Silver Lake, Grist Mill and Eby Farm.</p>
-          <p>Play the mini-games to earn coins 🪙, then spend them at the Willis Way Wears boutique on the <b>Uptown Collection</b>. Walk with ← →, and press <b>E</b> near spots and locals to interact. Home is always here for you. 🏠</p>
+          <p>Play the mini-games to earn coins 🪙, then spend them at the Willis Way Wears boutique on the <b>Uptown Collection</b>. Stroll with ← → — or press your avatar and drag it anywhere, the easy way on a phone 📱. Press <b>E</b> near spots and locals to interact. Home is always here for you. 🏠</p>
           <button class="big-btn" id="rok">Let's go!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
@@ -6937,6 +7003,19 @@
         ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => el.addEventListener(ev, () => (keys[key] = false)));
       };
       if (!window.__uptownHold) { window.__uptownHold = true; hold($("#t-left"), "left"); hold($("#t-right"), "right"); }
+      /* round 79: drag-to-move wiring — press the avatar, slide, release */
+      if (!window.__uptownDrag) {
+        window.__uptownDrag = true;
+        $("#world-svg").addEventListener("pointerdown", onAvatarPointerDown);
+        $("#inside-svg").addEventListener("pointerdown", onAvatarPointerDown);
+        window.addEventListener("pointermove", dragMove);
+        window.addEventListener("pointerup", dragEnd);
+        window.addEventListener("pointercancel", dragEnd);
+        $("#world-svg").addEventListener("pointermove", (e) => {
+          if (drag || e.pointerType === "touch") return;
+          $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
+        });
+      }
       $("#t-use").addEventListener("click", () => { if ($("#modal").hidden) interact(); });
       mmMarker = $("#mm-marker");
       if (!window.__uptownWired) {

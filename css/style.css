@@ -203,6 +203,8 @@ body.photo .stage-card { max-width: 560px; }
   box-shadow: 0 10px 30px rgba(150,100,180,.18);
 }
 #world-svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+/* round 79: drag-to-move — the avatar is grabbable; keep the browser from hijacking the gesture */
+#world-svg, #inside-svg { touch-action: none; }
 #world-svg .char { animation: none; }
 #player-bob.walk { animation: walkbob .38s ease-in-out infinite; transform-box: fill-box; }
 @keyframes walkbob {

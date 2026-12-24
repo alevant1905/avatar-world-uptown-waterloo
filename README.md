@@ -385,7 +385,18 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 78 — Real Facades: King Street Built Like the Real Street 🏛️ (latest)
+## 🎨 Round 79 — Drag-to-Move: Press Your Avatar, Stroll Uptown 👟📱 (latest)
+
+**The avatar is now grabbable — press it and slide it anywhere, the way the best mobile avatar games feel:**
+
+- 👆 **Press & drag**: put your finger (or mouse) on your avatar and slide — it strolls along the street with you, facing the way you drag, walk cycle bobbing the whole way. A generous grab zone means you never have to pixel-hunt on a phone.
+- 🏠 **Works indoors too**: drag your avatar around any interior — 85 Albert's halls, the café, the cinema lobby — the room scrolls as you go.
+- 🎬 **Polite about it**: dragging is ignored while a modal is open, the camera keeps following, the puppy still trots behind, and street moments (pigeons, hidden moments, district checks) still trigger as you pass.
+- 🪙 **First-timer bonus**: your first successful drag earns +2 🪙 and a “Smooth moves!” toast; the welcome modal now teaches the move (“press your avatar and drag it anywhere, the easy way on a phone”).
+- 🖱️ **Desktop niceties**: the cursor turns into a grab hand over the avatar and a grabbing fist while you slide; touch gestures can no longer be hijacked by the browser (touch-action locked on both scenes).
+- ✅ New test73 suite (15 checks: drag follows the finger, walk cycle, facing, clamping, modal blocking, interior dragging, bonus) — full 73-suite regression green.
+
+## 🎨 Round 78 — Real Facades: King Street Built Like the Real Street 🏛️
 
 **Every King St building is now drawn from the real architecture of Uptown Waterloo — straight from the city's own heritage designation documents:**
 
