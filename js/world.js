@@ -2121,8 +2121,15 @@
       [1471, 256, 22, 90], [1514, 256, 22, 90], [1557, 256, 22, 90], [1458, 461, 46, 83],
       [1613, 461, 42, 83],
       [1731, 286, 22, 90], [1774, 286, 22, 90], [1817, 286, 22, 90], [1718, 461, 46, 83],
-      [1104, 356, 30, 86], [1156, 356, 30, 86], [1876, 422, 38, 106], [1950, 422, 38, 106]]
+      [1104, 356, 30, 86], [1156, 356, 30, 86], [1876, 422, 38, 106], [1950, 422, 38, 106],
+      /* round 86: the Carnegie Library glows too — tripartite storeys + tall first-floor windows (Albert district, world = local) */
+      [684, 360, 24, 50], [756, 360, 24, 50], [828, 360, 24, 50], [672, 452, 26, 72], [838, 452, 24, 72]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#ffe9a0" opacity=".8"/>`).join("");
+    /* round 86: Carnegie entrance lantern glow, lit door panes and the warm stained-glass window */
+    const carnegieNight = `<circle cx="768" cy="498" r="46" fill="url(#lampglow)"/>
+      <rect x="753" y="469" width="12" height="18" rx="2" fill="#ffe9a0" opacity=".85"/>
+      <rect x="771" y="469" width="12" height="18" rx="2" fill="#ffe9a0" opacity=".85"/>
+      <rect x="816" y="464" width="18" height="54" rx="6" fill="#ffd166" opacity=".5"/>`;
     const homeWins = [[62, 400, 40, 52], [148, 400, 40, 52], [262, 400, 40, 52], [348, 400, 40, 52], [462, 400, 40, 52], [578, 400, 40, 52]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffe9a0" opacity=".85"/>`).join("");
     const porchGlow = `<circle cx="540" cy="${FEET - 100}" r="52" fill="url(#lampglow)"/>`;
@@ -2164,7 +2171,7 @@
     <g fill="#fff" class="cstar"><circle cx="520" cy="70" r="2.2"/><circle cx="600" cy="108" r="2.6"/><circle cx="688" cy="92" r="2"/><circle cx="760" cy="140" r="2.4"/><circle cx="1980" cy="60" r="2.2"/><circle cx="2060" cy="96" r="2.6"/><circle cx="2150" cy="84" r="2"/><circle cx="2210" cy="128" r="2.4"/><circle cx="2300" cy="118" r="2"/><circle cx="4700" cy="80" r="2.2"/><circle cx="4780" cy="112" r="2.6"/><circle cx="4860" cy="92" r="2"/><circle cx="4930" cy="132" r="2.4"/></g>
     <circle cx="330" cy="92" r="58" fill="url(#moonglow)"/>
     <circle cx="330" cy="92" r="34" fill="#fdf6d8"/><circle cx="318" cy="82" r="6" fill="#e8dfb8"/><circle cx="344" cy="102" r="8" fill="#e8dfb8"/>
-    ${beams}${shopWins}${homeWins}
+    ${beams}${shopWins}${homeWins}${carnegieNight}
     <g class="silhouettes"><circle cx="82" cy="418" r="9" fill="#1b2440" opacity=".8"/><rect x="70" y="428" width="24" height="24" rx="8" fill="#1b2440" opacity=".8"/><circle cx="482" cy="418" r="9" fill="#1b2440" opacity=".8"/><rect x="470" y="428" width="24" height="24" rx="8" fill="#1b2440" opacity=".8"/></g>
     ${porchGlow}${lamps}
     ${stageGlow}${jazz}${jazzSign}${notes}
@@ -2190,6 +2197,16 @@
       return `<path d="M${x - 12} ${y0} L${cx} ${y0 - 64} L${x + w + 12} ${y0}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     }).join("");
     const gazeboSnow = `<path d="M738 468 L790 428 L842 468" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    /* round 86: Winterloo claims the Carnegie Library — roof ridge, pediment, chimney cap, window sills, front steps and corner drifts */
+    const carnegieSnow = `<path d="M668 302 H868" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M722 316 L768 286 L814 316" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="835" y="262" width="28" height="7" rx="3" fill="#fff"/>
+      <rect x="678" y="405" width="36" height="6" rx="3" fill="#fff"/>
+      <rect x="750" y="405" width="36" height="6" rx="3" fill="#fff"/>
+      <rect x="822" y="405" width="36" height="6" rx="3" fill="#fff"/>
+      ${[0, 1, 2, 3].map((i) => `<path d="M${744 - i * 6} ${533 + i * 7} h${48 + i * 12}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`).join("")}
+      <ellipse cx="654" cy="558" rx="22" ry="7" fill="#fff"/>
+      <ellipse cx="882" cy="558" rx="22" ry="7" fill="#fff"/>`;
     const treeSpots = [[225, .75], [425, .75], [668, .9], [3520, 1.1], [3880, .9], [4140, 1], [4440, 1.15]];
     const treeSnow = treeSpots.map(([x, s]) => {
       const cy = FEET - 60 - 40 * s;
@@ -2242,7 +2259,7 @@
     return `
     <rect width="${W}" height="640" fill="#dfeaf7" opacity=".28"/>
     <path d="${drift} L${W} 600 L0 600 Z" fill="#fff" opacity=".92"/>
-    ${roofs}${houseSnow}${gazeboSnow}${treeSnow}${stallSnow}
+    ${roofs}${houseSnow}${gazeboSnow}${carnegieSnow}${treeSnow}${stallSnow}
     ${lake}${snowman}${snowKing}${rink}`;
   }
 

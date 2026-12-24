@@ -385,7 +385,15 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🏛️ Round 85 — The Real Carnegie Library Comes to Albert St (1903–1905) 📚🧱 (latest)
+## ❄️🌙 Round 86 — Winterloo & Nightfall Dress the Carnegie Library ⛄✨ (latest)
+
+**The new landmark now lives through every season and hour, just like the rest of Uptown:**
+
+- ⛄ **Winterloo snows the library**: a cap on the metal roof ridge, snow along the pediment rake, a cap on the north chimney, drifts on every second-storey window sill, snow edges on all four front steps, and deep drifts banked against both corners of the building.
+- 🌙 **Nightfall lights it up**: the three tripartite windows and both tall first-floor windows glow warm, the entrance gains a lantern glow with lit door panes, and the stained-glass window east of the door shines gold — the library reads as the warm heart of Albert St after dark.
+- ✅ New test80 suite (10 checks) — full 81-suite regression green.
+
+## 🏛️ Round 85 — The Real Carnegie Library Comes to Albert St (1903–1905) 📚🧱
 
 **Albert Street now has its most famous historic building — the actual Carnegie Library of Waterloo, researched via Historic Places, the Waterloo heritage register and Waterloo Public Library history:**
 
