@@ -28,6 +28,7 @@
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
+    { id: "carnegie", x: 765, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
@@ -1166,6 +1167,182 @@
         } },
       { x: 726, emoji: "📚", label: "Borrow from the classroom library", fn: () => {
           toast("📚 The classroom library: adventure, graphic novels, and a dog-eared copy of a book about the War of 1812 — Waterloo County's best-kept chapter.");
+        } },
+    ];
+  }
+
+  /* ---------------- Carnegie Library — 40 Albert St (round 100) ---------------- */
+  function openCarnegie() {
+    showModal(`<div class="result"><div class="big-emoji">🏛️📚</div>
+      <h2>Carnegie Library — 40 Albert St</h2>
+      <p class="mini-sub">Opened to the public <b>November 1, 1905</b> with Andrew Carnegie's $10,000 grant — asked for by Mayor David Bean. Red pressed brick from Milton, sandstone from the Credit River Valley, Classical Revival by architect Charles Moogk: Waterloo's only historic public building with a virtually unchanged façade. The cornerstone (laid Nov 12, 1903) still reads "Carnegie" and "1903." It stood behind Carnegie Green for 61 years as the public library — today it's Habitat for Humanity Canada's head office. Step back into its 1905 reading room.</p>
+      <button class="big-btn" id="in-carnegie">🚪 Step into the 1905 reading room</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="carnegie-story">📜 The full Carnegie story</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="carnegie-today">🏢 What 40 Albert St is today</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Admire the façade</button></div>`);
+    $("#in-carnegie").addEventListener("click", () => enterInterior("carnegie"));
+    $("#carnegie-story").addEventListener("click", openCarnegieStory);
+    $("#carnegie-today").addEventListener("click", openCarnegieToday);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openCarnegieStory() {
+    showModal(`<div class="result">
+      <h2>📜 The Carnegie Story</h2>
+      <p class="mini-sub">40 Albert St · Waterloo's gift from a Pittsburgh philanthropist</p>
+      <p>🪙 <b>The grant</b> — Mayor David Bean asked Andrew Carnegie for $10,000 to build a free public library for Waterloo. Carnegie, who funded thousands across the British Empire, said yes.</p>
+      <p>🧱 <b>The building</b> — cornerstone laid <b>Nov 12, 1903</b>, bearing "Carnegie" and "1903"; doors opened <b>Nov 1, 1905</b>. Red pressed brick from Milton, sandstone from the Credit River Valley, Classical Revival design by architect Charles Moogk — deep eaves on rafters with a dentil cornice, a metal roof, a north chimney, and the entrance lifted well above street level on front steps.</p>
+      <p>🪟 <b>The details</b> — a stained-glass window east of the door, a bronze honour roll on the south façade, symmetric tripartite windows, and central-bay pilasters with capitals. The façade is virtually unchanged — the only historic public building in Waterloo like it.</p>
+      <p>📖 <b>61 years as your library</b> — 1905 to 1966, when the new library opened at 35 Albert St. Then a police detachment — and since 1990, Habitat for Humanity Canada's head office. Its first children's story hour was in 1922.</p>
+      <button class="big-btn" id="rok">A gift worth keeping.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openCarnegieToday() {
+    showModal(`<div class="result">
+      <h2>🏢 40 Albert St Today</h2>
+      <p class="mini-sub">The Carnegie now · same brick, new mission</p>
+      <p>🏗️ <b>Habitat for Humanity Canada</b> has called 40 Albert St home since 1990 — from a public library to a police detachment to building houses for families across Canada. The mission changed; the red Milton brick didn't.</p>
+      <p>⛄ <b>Carnegie Green</b> — the park in front carries the gazebo where the Snow King reigns every Winterloo, and where the neighbourhood band rehearses because the green echoes so beautifully down Albert Street.</p>
+      <p>📚 <b>The real library</b> — Waterloo Public Library is up the street at 35 Albert St (cards free for Waterloo Region residents, borrow up to 150 items, fines gone for good).</p>
+      <p class="tiny">The 1905 reading room inside the game is a historic interpretation — oak desks, green banker's lamps, the card catalogue and the stained glass, just as Charles Moogk designed them.</p>
+      <button class="big-btn" id="rok">Back to the porch at number 85.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function carnegieSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#8a7a5e" : "#e8dcc2";
+    const wains = night ? "#4a3c28" : "#6b4f33";
+    const wood = night ? "#3d2c1e" : "#6b4f33";
+    const woodDk = night ? "#2e2116" : "#4f3a26";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="380" width="780" height="90" fill="${wains}" opacity=".25"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#5a4632"}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.2)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="${night ? "#ffd98a" : "#5d4433"}">📚 CARNEGIE LIBRARY</text>
+    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${night ? "#d8c8a8" : "#6b5636"}">40 ALBERT ST · WATERLOO · OPENED NOVEMBER 1, 1905 · A GIFT TO THE CITY</text>
+    <!-- door back onto Albert St -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">ALBERT ST</text>
+    <!-- 1905 reading desks with green banker's lamps -->
+    <g>
+      <rect x="130" y="420" width="130" height="14" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
+      <rect x="138" y="434" width="10" height="66" fill="${woodDk}"/><rect x="242" y="434" width="10" height="66" fill="${woodDk}"/>
+      <g transform="translate(170 410)"><path d="M-14 0 q14 -12 28 0 l-4 6 h-20 Z" fill="#1f6f54" stroke="#15543f" stroke-width="1.6"/><rect x="-2" y="4" width="4" height="8" fill="#c9a227"/><ellipse cx="0" cy="14" rx="8" ry="2.5" fill="#c9a227"/></g>
+      <g transform="translate(226 410)"><path d="M-14 0 q14 -12 28 0 l-4 6 h-20 Z" fill="#1f6f54" stroke="#15543f" stroke-width="1.6"/><rect x="-2" y="4" width="4" height="8" fill="#c9a227"/><ellipse cx="0" cy="14" rx="8" ry="2.5" fill="#c9a227"/></g>
+      <rect x="186" y="404" width="26" height="16" rx="2" fill="#f2ead6" stroke="#d9c4a4" stroke-width="1.4"/><path d="M199 404 v16" stroke="#d9c4a4" stroke-width="1.2"/>
+      <text x="195" y="520" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${night ? "#ffd98a" : "#5d4433"}">THE READING ROOM · 1905</text>
+      <text x="195" y="534" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${night ? "#d8c8a8" : "#6b5636"}">oak desks · green glass lamps · silence like snowfall</text>
+    </g>
+    <!-- card catalogue -->
+    <g>
+      <rect x="288" y="360" width="84" height="140" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      ${Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (_, c) => `<rect x="${294 + c * 25}" y="${368 + r * 33}" width="22" height="28" rx="2" fill="${woodDk}" stroke="${wood}" stroke-width="1.2"/><circle cx="${305 + c * 25}" cy="${382 + r * 33}" r="2" fill="#c9a227"/>`).join("")).join("")}
+      <text x="330" y="350" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${night ? "#ffd98a" : "#5d4433"}">CARD CATALOGUE</text>
+      <text x="330" y="516" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">every book in Waterloo, on index cards</text>
+    </g>
+    <!-- the stained-glass window, east of the door -->
+    <g>
+      <rect x="398" y="300" width="74" height="160" rx="6" fill="${sandstoneCol(night)}" stroke="${woodDk}" stroke-width="3"/>
+      <path d="M408 452 V356 A27 27 0 0 1 462 356 V452 Z" fill="#31456e" stroke="${sandstoneCol(night)}" stroke-width="3"/>
+      <path d="M435 330 V452 M408 386 H462 M408 420 H462" stroke="${sandstoneCol(night)}" stroke-width="2"/>
+      <path d="M412 340 A23 23 0 0 1 430 330 L430 380 H412 Z" fill="#d52b1e" opacity=".85"/>
+      <path d="M440 330 A23 23 0 0 1 458 340 V380 H440 Z" fill="#ffd166" opacity=".85"/>
+      <rect x="412" y="392" width="20" height="24" fill="#4361ee" opacity=".8"/><rect x="438" y="392" width="20" height="24" fill="#06d6a0" opacity=".75"/>
+      <rect x="412" y="426" width="20" height="22" fill="#ffd166" opacity=".8"/><rect x="438" y="426" width="20" height="22" fill="#d52b1e" opacity=".8"/>
+      <text x="435" y="480" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="${night ? "#ffd98a" : "#5d4433"}">THE STAINED GLASS</text>
+      <text x="435" y="494" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">east of the door, as Moogk designed it</text>
+    </g>
+    <!-- bronze honour roll -->
+    <g>
+      <rect x="500" y="330" width="64" height="110" rx="3" fill="#7a5c3a" stroke="#5d4433" stroke-width="2.5"/>
+      <text x="532" y="350" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#f2e2c4">HONOUR ROLL</text>
+      <path d="M508 358 h48" stroke="#f2e2c4" stroke-width="1" opacity=".6"/>
+      ${Array.from({ length: 7 }, (_, i) => `<rect x="508" y="${366 + i * 10}" width="48" height="3" rx="1.5" fill="#e8dcc8" opacity=".55"/>`).join("")}
+      <text x="532" y="436" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#e8dcc8">IN MEMORIAM · WWI</text>
+      <text x="532" y="458" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">the bronze roll on the south façade</text>
+    </g>
+    <!-- story hour corner, est. 1922 -->
+    <g>
+      <rect x="580" y="440" width="86" height="60" rx="8" fill="#7a1f2b"/>
+      <rect x="576" y="478" width="94" height="18" rx="8" fill="#8f2836"/>
+      ${[[590, "#4361ee"], [606, "#06d6a0"], [622, "#ffd166"], [638, "#f0705a"]].map(([bx, c]) => `<rect x="${bx}" y="424" width="12" height="16" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`).join("")}
+      <text x="623" y="416" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="${night ? "#ffd98a" : "#5d4433"}">STORY HOUR · EST. 1922</text>
+      <text x="623" y="516" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">Waterloo's families borrowed here first</text>
+    </g>
+    <!-- today's plaque: Habitat for Humanity -->
+    <g>
+      <rect x="678" y="330" width="86" height="120" rx="5" fill="${night ? "#e5dade" : "#fffdf5"}" stroke="${wood}" stroke-width="3"/>
+      <text x="721" y="350" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.6" fill="${night ? "#5d4433" : "#7a1f2b"}">40 ALBERT ST TODAY</text>
+      <path d="M686 356 h70" stroke="${wood}" stroke-width="1" opacity=".5"/>
+      <text x="721" y="372" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#4a3c28" : "#5d4433"}">🏗️ Habitat for Humanity</text>
+      <text x="721" y="382" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#4a3c28" : "#5d4433"}">Canada head office</text>
+      <text x="721" y="392" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#4a3c28" : "#5d4433"}">since 1990</text>
+      <text x="721" y="408" text-anchor="middle" font-family="Arial" font-size="5.6" fill="${night ? "#6b5636" : "#8a6a48"}">police detachment 1966–1990</text>
+      <text x="721" y="418" text-anchor="middle" font-family="Arial" font-size="5.6" fill="${night ? "#6b5636" : "#8a6a48"}">public library 1905–1966</text>
+      <text x="721" y="434" text-anchor="middle" font-size="10">🏛️</text>
+    </g>
+    <!-- window onto Carnegie Green -->
+    <g>
+      <rect x="668" y="150" width="96" height="130" rx="6" fill="${sandstoneCol(night)}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="676" y="158" width="80" height="114" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
+      <circle cx="700" cy="182" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
+      <path d="M676 240 q26 -12 80 -6 v38 h-80 Z" fill="#5f9e54"/>
+      <path d="M716 226 l14 -10 l14 10 Z" fill="#8a5a44"/><rect x="718" y="226" width="24" height="14" fill="#fff" opacity=".85"/>
+      <path d="M716 240 v-14 M744 240 v-14" stroke="#fff" stroke-width="2"/>
+      <path d="M716 212 v14" stroke="#ffd166" stroke-width="2"/>
+      <path d="M716 158 v114 M676 216 h80" stroke="${sandstoneCol(night)}" stroke-width="3"/>
+      ${ifWeatherBits(678, 162, 76, 100)}
+      <text x="716" y="296" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${night ? "#d8c8a8" : "#6b5636"}">Carnegie Green &amp; the gazebo</text>
+    </g>`;
+  }
+
+  function sandstoneCol(night) { return night ? "#cfc3a4" : "#e9dfc6"; }
+
+  function carnegieHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto Albert St"),
+      { x: 180, emoji: "🕯️", label: "Take a seat at the 1905 reading desk", fn: () => {
+          if (!st.done.carnegieDesks) { st.done.carnegieDesks = true; GameAPI.save(); addCoins(1); }
+          toast("🕯️ Oak desks, green glass banker's lamps, and a silence like snowfall — this is how 40 Albert St felt in 1905. You borrow nothing and read everything. +1 🪙");
+          beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
+        } },
+      { x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
+          if (!st.done.carnegieCards) { st.done.carnegieCards = true; GameAPI.save(); addCoins(1); }
+          toast("🗂️ Every book in Waterloo on index cards — pull a drawer, read the card, find the shelf. No screens, no fines, just the small brass handles. +1 🪙");
+        } },
+      { x: 420, emoji: "🪟", label: "Study the stained glass", fn: () => {
+          if (!st.done.carnegieGlass) { st.done.carnegieGlass = true; GameAPI.save(); addCoins(1); }
+          toast("🪟 The stained-glass window east of the door — red, gold, blue and green, exactly where Charles Moogk designed it. At dusk it throws colour across the reading room floor. +1 🪙");
+        } },
+      { x: 520, emoji: "🎖️", label: "Read the honour roll", fn: () => {
+          if (!st.done.carnegieRoll) { st.done.carnegieRoll = true; GameAPI.save(); addCoins(1); }
+          toast("🎖️ The bronze honour roll on the south façade: IN MEMORIAM. Waterloo names its fallen here, every day, in the library it built for them. +1 🪙");
+        } },
+      { x: 615, emoji: "📖", label: "Join the story hour", fn: () => {
+          if (!st.done.carnegieStories) { st.done.carnegieStories = true; GameAPI.save(); addCoins(1); }
+          toast("📖 Story hour — the first one was back in 1922. Little chairs, big picture books, and the whole family library of Waterloo singing along. +1 🪙");
+        } },
+      { x: 700, emoji: "🏗️", label: "Read today's plaque", fn: () => {
+          if (!st.done.carnegieToday) { st.done.carnegieToday = true; GameAPI.save(); addCoins(1); }
+          toast("🏗️ Public library 1905–1966 · police detachment 1966–1990 · Habitat for Humanity Canada since 1990. Same red Milton brick, ever-changing mission. +1 🪙");
+        } },
+      { x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
+          toast("⛄ Carnegie Green outside: the gazebo, the picnic lawns, and every Winterloo the Snow King reigning beside a 1905 library. Number 85's porch is a short stroll up Albert.");
+          beep(330, 0.08, "sine");
         } },
     ];
   }
@@ -5009,7 +5186,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -5476,6 +5653,8 @@
     "🎯 Abe Erb runs trivia every Thursday at 8 pm and happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps. Games room: pool, darts, foosball, cornhole, crokinole and more.",
     "🍗 Morty's Pub at 272 King St N has served Waterloo's best wings since 1981 — twelve house sauces, and the famous Monday & Thursday wing specials from noon.",
     "🛋️ When Morty's moved to 272 King St N on July 27, 2000, movers weren't in the budget — so family, friends, staff and customers carried the tables and chairs ~300 steps up the street. The community moved the pub.",
+    "📚 The Carnegie at 40 Albert St served as Waterloo's public library for 61 years — 1905 to 1966 — before becoming a police detachment and, since 1990, the head office of Habitat for Humanity Canada.",
+    "⛄ Every Winterloo the Snow King reigns over Carnegie Green — right beside the 1905 Carnegie Library, where the gazebo echoes a band's sound check down Albert Street.",
   ];
 
   function ifMarkers(list) {
@@ -7934,6 +8113,7 @@
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
     abeerb: { svg: abeErbSvg, hotspots: abeErbHotspots },
     mortys: { svg: mortysSvg, hotspots: mortysHotspots },
+    carnegie: { svg: carnegieSvg, hotspots: carnegieHotspots },
   };
 
   function openPub() {

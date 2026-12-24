@@ -435,7 +435,7 @@ Progress auto-saves in your browser (localStorage).
 - 🛋️ **Inside the lounge** — tap wall with the six house brews and a flight paddle, the sleek-yet-cosy booth, the games corner (pool table + dartboard), the kitchen pass with The Big Abe on the grill, the trivia/happy-hour chalkboard and a window onto King St S — five coin interactions plus two new Uptown facts.
 - ✅ New Round 98 test suite (40 checks — prompts, full menu with real prices, Abe story & hours, rooftop sign, interior, all interactions, Starbucks/fountain/City Hall/Ethel's/Midnight Run/Old Firehall regressions) plus regressions on suites 91–97: all green.
 
-## 🍗 Round 99 — Morty's Pub: Waterloo's Best Wings Since 1981 🔥🍻 (latest)
+## 🍗 Round 99 — Morty's Pub: Waterloo's Best Wings Since 1981 🔥🍻
 
 **The user asked for Morty's and their delicious wings — and Morty's delivers, verified against mortys.com, Google (4.2★, 2,412 reviews), Yelp and Explore Waterloo Region:**
 
@@ -445,6 +445,16 @@ Progress auto-saves in your browser (localStorage).
 - 🪧 **Street presence** — 272 King St N is the real **north end** of King Street N, so Morty's takes the north end of the game's King St N corridor (by the welcome sign), with a third tenant band — **MORTY'S PUB · 272 KING ST N** — on the west-end heritage block, and the BIA kiosk's walking guide now leads its north-end list with "Morty's Pub 272 (famous wings since 1981)". Two new Uptown facts join the community board.
 - 🍺 **Inside the pub** — wing pass with the fryer and the sauce toss, the 12-sauce wall, sports TVs and taps, Mom's chilli on the family table, the eat-in specials chalkboard and the patio window — five coin interactions.
 - ✅ New Round 99 test suite (37 checks — prompts, full menu & sauces & specials, the 1981/2000 story, tenant band, kiosk listing, interior, all interactions, King St N corridor regressions) plus regressions on suites 91–98: all green.
+
+## 🏛️ Round 100 — The Carnegie Library Opens Its Doors 💯📜 (latest)
+
+**A milestone round: the 1905 Carnegie Library — already drawn on Albert Street since Round 85 and already carrying three Uptown facts — becomes visitable. Verified against the game's own Round 85 heritage research and the City of Waterloo's records:**
+
+- 🏛️ **40 Albert St, 1905** — opened to the public **November 1, 1905** with Andrew Carnegie's **$10,000 grant**, asked for by **Mayor David Bean**. Cornerstone laid **Nov 12, 1903** bearing "Carnegie" and "1903". Red pressed brick from Milton, sandstone from the Credit River Valley, Classical Revival by architect **Charles Moogk** — deep eaves on rafters with a dentil cornice, metal roof, north chimney, entrance lifted on front steps, stained glass east of the door, bronze honour roll on the south façade. Waterloo's only historic public building with a virtually unchanged façade.
+- 📖 **61 years as Waterloo's library** — 1905 to 1966 (then the new library at 35 Albert St), a police detachment after, and **Habitat for Humanity Canada's head office since 1990**. Its first children's story hour: **1922**.
+- 🕯️ **Step into the 1905 reading room** — a historic interpretation: oak reading desks with green glass banker's lamps, the **card catalogue** (every book in Waterloo on index cards), the **stained-glass window** in Moogk's red/gold/blue/green, the **honour roll** (IN MEMORIAM), a **story-hour corner** for the 1922 tradition, a three-era plaque (library 1905–1966 · police 1966–1990 · Habitat since 1990) and a window onto **Carnegie Green** and its gazebo — six coin interactions plus a view of the Snow King's kingdom.
+- 📍 **Placement** — right at the building's front steps (x=765), between the bench/mailbox finds and the Winterloo Snow King quest spot at the gazebo — all regressions verified intact, including the real Waterloo Public Library up the street at 624 (35 Albert St).
+- ✅ New Round 100 test suite (39 checks — prompts, full story & today modals, façade details, interior, all interactions, Albert St neighbour regressions) plus regressions on suites 91–99: all green. **One hundred rounds of Uptown Waterloo.** 🍁
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
