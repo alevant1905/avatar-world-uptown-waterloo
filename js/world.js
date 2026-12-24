@@ -37,7 +37,7 @@
     { id: "triad", x: 2620, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
     { id: "laureltrail", x: 4545, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
     { id: "oldfirehall", x: 1710, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
-    { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
+    { id: "abeerb", x: 1895, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 1085, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
     { id: "carnegie", x: 765, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
     { id: "seven",    x: 1800, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
@@ -57,10 +57,10 @@
     { id: "farm",     x: 4260, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
     { id: "dogpark", x: 3880,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
     { id: "books",    x: 2280,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
-    { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
+    { id: "cityhall", x: 2130,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
     { id: "timhortons", x: 1245, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
-    { id: "starbucks", x: 1932, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
-    { id: "wordsworth", x: 1996, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
+    { id: "starbucks", x: 2225, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "wordsworth", x: 2170, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
     { id: "princesstwin", x: 1680, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
     { id: "kiosk",     x: 956,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
@@ -3924,8 +3924,8 @@
       <rect x="${fx + 1.5}" y="240" width="34" height="8" fill="#d52b1e"/>
       <circle cx="${fx + 18.5}" cy="254" r="4" fill="#d52b1e" opacity=".8"/>`;
     return `
-    <g>
-      <!-- Waterloo City Hall — 100 Regina St S ("City Centre") -->
+    <g transform="translate(190 0)">
+      <!-- Waterloo City Hall — 100 Regina St S ("City Centre") — round 115: moved to its true spot on the King St S row -->
       <rect x="950" y="300" width="170" height="260" fill="#cdd3da"/>
       <rect x="946" y="292" width="178" height="10" rx="3" fill="#aab2bd"/>
       <rect x="950" y="306" width="170" height="26" fill="#37474f"/>
@@ -3939,12 +3939,16 @@
       <circle cx="986" cy="522" r="2" fill="#ffd166"/>
       <rect x="958" y="556" width="38" height="4" rx="2" fill="#aab2bd"/>
       ${flagCA(968)}${flagON(1102)}
+      </g>
+      <g transform="translate(38 0)">
       <!-- Cenotaph at Peace Grove, near City Hall -->
       <rect x="1098" y="536" width="52" height="24" rx="3" fill="#b9b2c6"/>
       <path d="M1108 536 L1112 486 L1136 486 L1140 536 Z" fill="#9aa2b5"/>
       <rect x="1110" y="478" width="28" height="9" rx="2" fill="#b9b2c6"/>
       <text x="1124" y="514" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#414a5c">CENOTAPH</text>
       <circle cx="1116" cy="526" r="3" fill="#d52b1e"/><circle cx="1124" cy="529" r="3" fill="#d52b1e"/><circle cx="1132" cy="526" r="3" fill="#d52b1e"/>
+      </g>
+      <g transform="translate(-190 0)">
       <!-- Seagram Lofts -->
       <rect x="1150" y="160" width="160" height="400" fill="#9c6b4f"/>
       <rect x="1146" y="152" width="168" height="10" rx="3" fill="#7d5238"/>
@@ -3956,6 +3960,7 @@
       <rect x="1150" y="168" width="160" height="20" fill="#5d3a28"/>
       <text x="1230" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd9a0">SEAGRAM LOFTS</text>
       ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => `<rect x="${1162 + c * 36}" y="${198 + r * 62}" width="26" height="42" rx="2" fill="#41586e" stroke="#e0d3bd" stroke-width="2"/><path d="M${1175 + c * 36} ${198 + r * 62} V${240 + r * 62}" stroke="#e0d3bd" stroke-width="1.4"/>`).join("")).join("")}
+      </g>
       <!-- Clay & Glass Gallery — 25 Caroline St N -->
       <rect x="1320" y="360" width="140" height="200" fill="#8a6a48"/>
       <rect x="1316" y="352" width="148" height="12" rx="3" fill="#6b4f33"/>
@@ -4949,8 +4954,8 @@
     <rect x="960" y="536" width="890" height="6" fill="#d4c3a4"/>
     ${squareBackRow()}
     ${starbucksStore()}
-    <!-- round 101: Words Worth Books blade sign — 96 King St S, next door to Starbucks (95) -->
-    <g>
+    <!-- round 101 + round 115: Words Worth Books blade sign — 96 King St S, across from Starbucks (95), at the south end of the King St S row -->
+    <g transform="translate(155 0)">
       <rect x="1096" y="372" width="16" height="3.5" fill="#46586a"/>
       <rect x="1100" y="368" width="32" height="70" rx="3" fill="#3e2f23" stroke="#c9a227" stroke-width="1.6"/>
       <text x="1116" y="384" text-anchor="middle" font-size="11">📚</text>
@@ -5054,10 +5059,10 @@
     ${pigeon(1500, "pig-square")}
     ${bin(990)}${bin(1826)}
     <text x="1246" y="${FEET - 52}" font-size="13">☕</text>
-    ${sign(880, "WILLIS WAY")}
-    <text x="880" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6a52">REGINA ST ↔ CAROLINE ST</text>
-    <!-- round 89: King St changes name here — north end toward the Huether, south end toward downtown -->
-    <text x="880" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5a4636" stroke="#fff" stroke-width="2.5" paint-order="stroke">← KING ST N · KING ST S →</text>
+    ${sign(970, "WILLIS WAY")}
+    <text x="970" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6a52">REGINA ST ↔ CAROLINE ST</text>
+    <!-- round 89 + round 115: King St changes name here at the true N/S divide — north end toward the Huether, south end down the King St S row -->
+    <text x="970" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5a4636" stroke="#fff" stroke-width="2.5" paint-order="stroke">← KING ST N · KING ST S →</text>
     <g transform="translate(1380 ${FEET})"> <!-- Chapter & Verse books kiosk -->
       <rect x="-46" y="-62" width="92" height="62" rx="6" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
       <rect x="-52" y="-90" width="104" height="26" rx="6" fill="#5a5e7a" stroke="#494d63" stroke-width="2"/>
@@ -8804,42 +8809,28 @@
   /* exterior: Starbucks storefront — 95 King St S, corner of King & Willis Way */
   function starbucksStore() {
     return `
-    <g> <!-- Starbucks — 95 King St S, King & Willis Way -->
-      <rect x="968" y="360" width="128" height="200" fill="#f2efe4" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
-      <rect x="968" y="544" width="128" height="16" fill="#ddd6c2"/>
-      <path d="M968 552 h128" stroke="rgba(0,0,0,.1)" stroke-width="1.5"/>
-      <rect x="964" y="352" width="136" height="12" rx="3" fill="#00704A"/>
-      <rect x="963" y="349" width="138" height="4" rx="2" fill="#fff"/>
-      <rect x="974" y="370" width="116" height="30" rx="4" fill="#00704A"/>
-      <circle cx="990" cy="385" r="11" fill="#fff"/>
-      <circle cx="990" cy="385" r="7.5" fill="#00704A"/>
-      <circle cx="990" cy="385" r="4.5" fill="#fff"/>
-      <circle cx="990" cy="385" r="2" fill="#00704A"/>
-      <text x="1046" y="390" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#fff">STARBUCKS</text>
-      <rect x="978" y="404" width="108" height="11" rx="3" fill="#fff" stroke="#00704A" stroke-width="1.5"/>
-      <text x="1032" y="412.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#00704A">95 KING ST S · KING &amp; WILLIS WAY</text>
-      <rect x="976" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
-      <path d="M995 422 V528 M976 460 H1014" stroke="#00704A" stroke-width="1.4"/>
-      <path d="M982 516 L1002 434" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
-      <rect x="1050" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
-      <path d="M1069 422 V528 M1050 460 H1088" stroke="#00704A" stroke-width="1.4"/>
-      <path d="M1056 516 L1076 434" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
-      <!-- round 90: the real suite number as a window decal by the door -->
-      <rect x="1049" y="430" width="22" height="9" rx="2" fill="#fff" stroke="#00704A" stroke-width="1"/>
-      <text x="1060" y="436.8" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">UNIT C111</text>
-      <rect x="973" y="528" width="44" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
-      <rect x="1047" y="528" width="44" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
-      <text x="995" y="520" text-anchor="middle" font-size="12">🥐</text>
-      <text x="1069" y="520" text-anchor="middle" font-size="12">🧁</text>
-      <rect x="1018" y="422" width="28" height="138" rx="3" fill="#00704A"/>
-      <rect x="1023" y="430" width="18" height="60" rx="2" fill="#cfe8f7"/>
-      <path d="M1032 430 V490" stroke="#00704A" stroke-width="1.2"/>
-      <rect x="1025" y="434" width="14" height="7" rx="1.5" fill="#fff"/>
-      <text x="1032" y="439.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">OPEN</text>
-      <rect x="1022" y="478" width="20" height="3" rx="1.5" fill="#fff" opacity=".85"/>
-      <circle cx="1040" cy="496" r="2" fill="#ffd166"/>
-      <text x="995" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">MOBILE ORDER · WI-FI</text>
-      <text x="1069" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">OUTDOOR SEATING</text>
+    <g> <!-- Starbucks — 95 King St S · Unit C111, King & Willis Way.
+         Round 115: the real shop is a unit in the Town Square strip, not a free-standing
+         building — drawn as its sidewalk order kiosk on the King St S row, across from
+         Words Worth (96), where the 95/96 block truly sits. -->
+      <rect x="1291" y="470" width="50" height="90" rx="6" fill="#f2efe4" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+      <rect x="1287" y="456" width="58" height="15" rx="4" fill="#00704A"/>
+      <rect x="1286" y="453" width="60" height="4" rx="2" fill="#fff"/>
+      <circle cx="1299" cy="463.5" r="5" fill="#fff"/>
+      <circle cx="1299" cy="463.5" r="3.2" fill="#00704A"/>
+      <circle cx="1299" cy="463.5" r="1.6" fill="#fff"/>
+      <text x="1321" y="467" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.5" fill="#fff">STARBUCKS</text>
+      <rect x="1295" y="477" width="42" height="9" rx="2.5" fill="#fff" stroke="#00704A" stroke-width="1.2"/>
+      <text x="1316" y="483.8" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#00704A">95 KING ST S · UNIT C111</text>
+      <rect x="1297" y="491" width="38" height="40" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="1.6"/>
+      <path d="M1316 491 V531 M1297 511 H1335" stroke="#00704A" stroke-width="1.2"/>
+      <path d="M1301 527 L1311 495" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/>
+      <text x="1316" y="503" text-anchor="middle" font-size="9">🥐</text>
+      <rect x="1303" y="535" width="26" height="10" rx="2" fill="#00704A"/>
+      <text x="1316" y="542.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#fff">OPEN</text>
+      <text x="1316" y="553" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">MOBILE ORDER · WI-FI</text>
+      <rect x="1293" y="556" width="46" height="4" rx="2" fill="#ddd6c2"/>
+      <text x="1316" y="450" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">KING &amp; WILLIS WAY</text>
     </g>`;
   }
 

@@ -608,7 +608,7 @@ Progress auto-saves in your browser (localStorage).
 - 🧭 **In-game stylization** — the game corridor compresses a few blocks of King St N for playability; relative order, addresses and neighbors are the real ones.
 - ✅ All 22 regression suites (91–112) re-pointed to the new coordinates and re-run: all green.
 
-## 🍦 Round 114 — Four All Comes Home: The Scoop Shop Moves to Its Real Address 📍 (latest)
+## 🍦 Round 114 — Four All Comes Home: The Scoop Shop Moves to Its Real Address 📍
 
 **A geocoding audit caught a real mistake: the map data behind the old Four All placement was the Kitchener factory (97 King St W), not the Uptown scoop shop. The real shop is verified — and it now stands at its true home:**
 
@@ -617,6 +617,17 @@ Progress auto-saves in your browser (localStorage).
 - 🌲 **The trail end breathes** — with the shop gone, the Laurel Trail east end opens up: the Trailhead spot now owns its band cleanly from the Log Schoolhouse to open trailhead ground.
 - 🍧 **Everything inside is unchanged** — the 21 real flavours, the 4+4 Mad Cat rotation, the summer seasonal four, real hours, the Ajoa Mintah story and the Willis Way entrance detail all stay exactly as verified in round 102.
 - ✅ All 22 regression suites re-pointed and re-run: all green.
+
+## 🏛️ Round 115 — The King St S Row, Turned Right Side Up No More ☕📚 (latest)
+
+**A latitude audit of every King St S address proved the south row ran in reverse — 95/96 King St S (Starbucks, Words Worth) are at the SOUTH end of the row by Willis Way, not the north end. The row now runs in true north→south order:**
+
+- 📍 **Geocoded truth** — Abe Erb **15 King St S** (43.4645) → Cenotaph (43.4644) → Public Square (43.4642) → Four All **75 King St S** & City Hall **100 Regina St S** (43.4633) → Words Worth **96 King St S** (43.4630) → Starbucks **95 King St S** (43.4628). King St S numbers climb southbound — the opposite of King St N.
+- 🍺 **Abe Erb moves to the north end** (x=1895) with the Seagram Lofts building and its rooftop sign — right where 15 King St S truly sits, just past the King St N/S divide sign (which moved to the true divide).
+- 🏛️ **City Hall gets its building back** — the civic building (and the Peace Grove Cenotaph with its poppies) now stand at their spot (x=2130) instead of stacked behind Starbucks 270px away.
+- ☕ **Starbucks becomes what it really is** — Unit C111 in the Town Square strip, not a free-standing store: a green sidewalk order kiosk ("95 KING ST S · UNIT C111 · KING & WILLIS WAY") across from the **Words Worth** blade sign (96) at the south end of the row, exactly where the 95/96 block truly sits.
+- 🧭 **The walk now tells the truth** — south from the Huether you pass Abe Erb → the Square fountain & Cenotaph → the Four All cart → City Hall → Words Worth → Starbucks, then on down King St toward downtown.
+- ✅ All 22 regression suites re-pointed (abeerb/wordsworth/starbucks/cityhall corridors) and re-run: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
