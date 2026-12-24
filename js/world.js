@@ -466,7 +466,7 @@
   }
 
   function stellaFig(poseId, w) {
-    return `<svg viewBox="96 44 228 536" style="width:${w || 150}px;height:auto" role="img" aria-label="Stella Andonoff — long wavy brown hair, blue eyes, long dress">${buildCharacter(STELLA, poseId)}</svg>`;
+    return `<svg viewBox="96 44 228 536" style="width:${w || 150}px;height:auto" role="img" aria-label="Stella Andonoff — art teacher at KCI">${buildCharacter(STELLA, poseId)}</svg>`;
   }
 
   /* ---------------- KCI — Kitchener-Waterloo Collegiate & Vocational (round 118) ---------------- */
@@ -506,10 +506,8 @@
   function kciArtRoom() {
     const lines = [
       "🎨 Art-room rule number one: draw what you see, not what you think you see. Start with the Huether — it's kinder than it looks.",
-      "🖌️ Long dresses spin beautifully when you're twirling a brush. Practical wear, really.",
       "🇨🇦 French Immersion art is AVI1OF — on a good day the whole room thinks in two languages and paints in one.",
-      "🧠 I studied equity at OISE and psychology at McGill — art class is where every kid gets a voice. That's the whole job.",
-      "🎨 Expressive arts therapy is where paint, movement and story meet — I did that with TDSB for twelve years before KCI.",
+      "🖌️ In my room we do it all: painting, drawing, printmaking, sculpture — and the digital side, photography and graphic design.",
       "🏴‍☠️ Raider colours: red, yellow and black. Wear them to every game — and to every paint-off.",
       "🎭 Visual Arts, Drama, Media & Film, Music — four doors, one hallway, endless mess. That's the good kind.",
     ];
@@ -517,8 +515,7 @@
     closeModal();
     showModal(`<div class="result"><div style="text-align:center">${stellaFig("wave", 150)}</div>
       <h2>Stella Andonoff — Visual Arts</h2>
-      <p class="mini-sub"><b>Stella Andonoff</b> teaches <b>Visual Arts</b> — and the <b>French Immersion</b> art course (AVI1OF) — at KCI: long, a-bit-wavy <b>brown hair</b>, <b>blue eyes</b>, and a <b>long dress</b> she spins between the easels. Her room lives by the stairwell — drying racks full of Uptown sketches, a wall of Raider-red, yellow and black, and the kettle that keeps the paint from cracking. 🫖</p>
-      <p class="tiny">The real résumé behind the smock: <b>BA from McGill</b> (International Development Studies &amp; Psychology), <b>MA and BEd from OISE, University of Toronto</b> (sociology &amp; equity studies in education; social justice), and a certified <b>Expressive Arts Therapist</b> (EXAT) — she taught and practised expressive arts therapy with the <b>TDSB from 2006 to 2018</b> and has run her own private practice since 2012. Art, for her, is how every kid gets a voice. 🎨</p>
+      <p class="mini-sub"><b>Stella Andonoff</b> teaches <b>Visual Arts</b> and the <b>French Immersion</b> art course (AVI1OF) at KCI. Her room lives by the stairwell — students experiment with painting, drawing, printmaking, sculpture and digital media among drying racks full of Uptown sketches, a wall of Raider-red, yellow and black, and the kettle that keeps the paint from cracking. 🫖</p>
       <button class="big-btn" id="kci-stella-ask">🎨 Ask Stella about art</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Back</button></div>`);

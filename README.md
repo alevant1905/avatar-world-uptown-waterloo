@@ -664,7 +664,7 @@ Progress auto-saves in your browser (localStorage).
 - 🛂 **The passport grows to 47 stamps** — KCI is the 47th.
 - ✅ New test118 suite (22 checks) + passport suites re-pointed to 47 + all 22 regression suites re-run: all green.
 
-## 🎨 Round 119 — Stella Andonoff: the real teacher behind the character 🖌️ (latest)
+## 🎨 Round 119 — Stella Andonoff: the real teacher behind the character 🖌️
 
 **The art teacher is Stella Andonoff — a real teacher on the KCI staff list — and her scene now carries her real résumé, researched and verified:**
 
@@ -674,6 +674,15 @@ Progress auto-saves in your browser (localStorage).
 - 🖌️ **The KCI Arts program, upgraded to the real thing** — two streams: **studio** (drawing, painting, printmaking, sculpture) and **digital** (photography, graphic design, Photoshop, Illustrator, InDesign); co-curricular **Arts Council** ("we make the table big enough for everyone"), **After Hours** (100+ creators) and year-round **Open Studio**.
 - 🗣️ **Her new lines** — the two-language French Immersion room, equity at OISE / psychology at McGill ("art class is where every kid gets a voice"), and twelve years of expressive arts therapy before KCI. Her look is unchanged: long a-bit-wavy brown hair, blue eyes, long dress.
 - ✅ New test119 suite (14 checks) + test118 + all 22 regression suites re-run: all green (26 suites).
+
+## 🖌️ Round 120 — Stella's description: only what she teaches 🎨 (latest)
+
+**Per request, Stella Andonoff's description now says only what she teaches — no looks, no résumé:**
+
+- 🏫 **The art-room scene** is now a single teaching paragraph: she teaches **Visual Arts** and the **French Immersion** art course (**AVI1OF**) at KCI, and her room is where students experiment with painting, drawing, printmaking, sculpture and digital media. The résumé paragraph (McGill, OISE, EXAT, TDSB years) is gone from her scene; the look description (hair/eyes/dress) is gone too — her drawing itself is unchanged.
+- 🗣️ **Her lines** are teaching-only now: the two-language French Immersion room, the studio + digital media she teaches, Raider colours, and the four arts doors. The OISE/McGill and expressive-arts-therapy lines are removed.
+- 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
+- ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 
