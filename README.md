@@ -385,7 +385,19 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎬 Round 88 — The Princess Twin Can Now Be Entered From King St — Live Listings Everywhere 🍿🎟️ (latest)
+## 🧭 Round 89 — Every Building in Its Correct Location: The Geography Accuracy Pass 🗺️📍 (latest)
+
+**Every address, corner and street name now matches the real Uptown Waterloo — checked against the city directory and live geocoding:**
+
+- 🍳 **Grillies corrected to 50 King St N** — the heritage back-row band had it at 52; the real all-hours diner sits at **50**, between Hop House (49) and The Order (56).
+- 🐐 **Old Goat Books' real home on the directory kiosk** — the sidewalk kiosk now points to **8 William St E** (its post-2024-fire relocation), matching the in-game walking guide.
+- 🏛️ **The Huether marks its corner** — the 59 King St N landmark now reads "At the corner of King & Princess St" on its stonework, and a new **Princess St W** street sign stands at that corner: the street running west to Albert St, the Carnegie Library (40 Albert St) and the Original Princess cinema (6 Princess St W).
+- 🥐 **Seven Shores gets its real address** — the community-owned cafe now wears a **10 REGINA ST N** plate on its facade, with a **Regina St N** street sign at its frontage: the real cafe sits on the side street ~100 m east of King St, not on King itself. Address plates now auto-size to longer addresses.
+- 🛣️ **King St changes name at the square** — the Willis Way sign cluster now reads "← KING ST N · KING ST S →": north toward the Huether (59) and Tim Hortons (109), south toward Duke (100), Pilot (114) and downtown — just like the real King St, where Erb St splits the two.
+- 🗺️ **The street-sign line now reads like the real map** — Albert St → Princess St W → Regina St N → King St N → Charles St → Park St — with every building keeping its verified real-world address: Watami 14, Daldongnae 51, Huether 59, Tim Hortons 109, Starbucks 95 King St S (Unit C111), City Hall 100 Regina St S, the Square 75 King St S.
+- ✅ New Round 89 test suite (17 checks — address fixes, new street signs, plates, live rendering) plus a full regression across suites 75–82: 118 checks, all green.
+
+## 🎬 Round 88 — The Princess Twin Can Now Be Entered From King St — Live Listings Everywhere 🍿🎟️
 
 **Uptown's real picture house is now a proper destination — walk up, press E, and you're in the lobby:**
 

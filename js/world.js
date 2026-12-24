@@ -758,13 +758,19 @@
       return `<g>${Array.from({ length: Math.ceil(zw / 13) }, (_, i) =>
         `<path d="M${zx0 + i * 13} 459 h13 l-3 19 l-7 0 Z" fill="${i % 2 ? "#ffffff" : o.awning}"/>`).join("")}</g>`;
     }).join("") : "";
-    /* a little address plate by the entrance */
+    /* a little address plate by the entrance — sized to the address, placed
+       on whichever display window has room (round 89: Seven Shores' longer
+       "10 REGINA ST N" plate moves to the street-side window) */
     const plate = o.addr ? (() => {
-      const [zx0, zx1] = zones[zones.length - 1];
-      const zw = zx1 - zx0;
-      if (zw < 24) return "";
-      return `<rect x="${zx1 - 32}" y="466" width="30" height="11" rx="2" fill="#fffdf5" stroke="rgba(0,0,0,.2)"/>
-        <text x="${zx1 - 17}" y="474" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#5a4636">${o.addr}</text>`;
+      const pw = Math.min(44, Math.max(30, o.addr.length * 3.1));
+      const last = zones[zones.length - 1];
+      const first = zones[0];
+      const zone = (last[1] - last[0]) >= pw ? last : first;
+      const zw = zone[1] - zone[0];
+      if (zw < pw) return "";
+      const px = zone === last ? zone[1] - pw - 1 : zone[0] + 1;
+      return `<rect x="${px}" y="466" width="${pw}" height="11" rx="2" fill="#fffdf5" stroke="rgba(0,0,0,.2)"/>
+        <text x="${px + pw / 2}" y="474" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#5a4636">${o.addr}</text>`;
     })() : "";
     return `
     <g>
@@ -835,6 +841,7 @@
       <!-- stone ground floor: Cafe 1842, Lion Brewery, arched entrance -->
       <rect x="${x0}" y="444" width="${w}" height="${FEET - 444}" fill="${stone}"/>
       <text x="${cx}" y="460" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#7a6a4e">59 KING ST N · EST. 1855 · LION BREWERY EST. 1842</text>
+      <text x="${cx}" y="470" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#8a7a5e">AT THE CORNER OF KING &amp; PRINCESS ST</text>
       <path d="M${cx - 17} ${FEET} V494 A17 17 0 0 1 ${cx + 17} 494 V${FEET} Z" fill="#3c2f28"/>
       <path d="M${cx - 17} ${FEET} V494 A17 17 0 0 1 ${cx + 17} 494 V${FEET}" fill="none" stroke="#c9b896" stroke-width="5"/>
       <rect x="${cx - 4}" y="472" width="8" height="8" fill="#c9b896"/>
@@ -897,14 +904,14 @@
       ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166"))}
       ${tower}
       ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(558, 134, FEET - 414 + 34, "WHITE RABBIT PH · 47 KING ST N", "#14532d", "#fff"))}
-      ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166") + band(710, 114, FEET - 420 + 34, "GRILLIES · 52 KING ST N", "#33415c", "#fff"))}
+      ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166") + band(710, 114, FEET - 420 + 34, "GRILLIES · 50 KING ST N", "#33415c", "#fff"))}
       ${bldg(834, 132, 412, "#75604e", "#ddd0b8", band(842, 116, FEET - 412 + 13, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166") + band(842, 116, FEET - 412 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff"))}
     </g>`;
   }
 
   /* round 71: a BIA-style King St N directory kiosk on the sidewalk */
   function dirKiosk(x) {
-    const rows = ["59 HUETHER HOTEL", "35 OLD POST OFFICE", "PRINCESS TWIN · 46", "KATSUYA 23 · CHAMPA 21", "WATAMI 14 · DALDONGNAE 51", "FAILTE 85 · CAESAR BAR 90", "OLD GOAT 99 · ETHEL'S 114", "↑ PUBLIC SQUARE · ION →"];
+    const rows = ["59 HUETHER HOTEL", "35 OLD POST OFFICE", "PRINCESS TWIN · 46", "KATSUYA 23 · CHAMPA 21", "WATAMI 14 · DALDONGNAE 51", "FAILTE 85 · CAESAR BAR 90", "OLD GOAT BOOKS · 8 WILLIAM ST E", "↑ PUBLIC SQUARE · ION →"];
     const list = rows.map((r, i) => `<text x="${x + 23}" y="${492 + i * 9}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#33424e">${r}</text>`).join("");
     return `
     <g>
@@ -1705,7 +1712,7 @@
     ${timHortonsStore()}
     ${heritageStore(300, 96, 300, { wall: "#f0e6d2", trim: "#fffdf5", base: "#d9c9a8", sign: "King St. Café", signBg: "#5a4636", signFg: "#ffe9c4", door: "#8a5a44", awning: "#e5533d" })}
     ${heritageStore(405, 140, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [464], extra: `<g><rect x="409" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="435" y="350" text-anchor="middle" font-size="15">🍣</text><text x="435" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="488" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="514" y="350" text-anchor="middle" font-size="15">🍱</text><text x="514" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>` })}
-    ${heritageStore(550, 150, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", display: ["🥮", "🧁", "🥐", "🍪"] })}
+    ${heritageStore(550, 150, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
     ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], addr: "51 KING ST N", extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
     ${heritageStore(810, 150, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
     <g class="roofcat" transform="translate(885 236)">
@@ -1822,6 +1829,8 @@
     <text x="1246" y="${FEET - 52}" font-size="13">☕</text>
     ${sign(880, "WILLIS WAY")}
     <text x="880" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6a52">REGINA ST ↔ CAROLINE ST</text>
+    <!-- round 89: King St changes name here — north end toward the Huether, south end toward downtown -->
+    <text x="880" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5a4636" stroke="#fff" stroke-width="2.5" paint-order="stroke">← KING ST N · KING ST S →</text>
     <g transform="translate(1380 ${FEET})"> <!-- Chapter & Verse books kiosk -->
       <rect x="-46" y="-62" width="92" height="62" rx="6" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
       <rect x="-52" y="-90" width="104" height="26" rx="6" fill="#5a5e7a" stroke="#494d63" stroke-width="2"/>
@@ -2073,7 +2082,7 @@
       <rect x="1022" y="592" width="5" height="6" rx="2" fill="#ffd166"/>
       <ellipse cx="1046" cy="601" rx="16" ry="5" fill="#ffd166" opacity=".22"/>
     </g>`;
-    const signs = streetSign(895, "Albert St") + streetSign(1868, "King St N") + streetSign(2758, "Charles St") + streetSign(3458, "Park St");
+    const signs = streetSign(895, "Albert St") + streetSign(1040, "Princess St W") + streetSign(1490, "Regina St N") + streetSign(1868, "King St N") + streetSign(2758, "Charles St") + streetSign(3458, "Park St");
     const bike = `<g transform="translate(705 584)" stroke="#4a4a58" stroke-width="3" fill="none" stroke-linecap="round">
       <circle cx="-15" cy="-10" r="10"/><circle cx="15" cy="-10" r="10"/>
       <path d="M-15 -10 L-5 -28 L9 -28 L15 -10 M-5 -28 L0 -12 L9 -28"/>
