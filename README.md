@@ -385,7 +385,16 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## ❄️🌙 Round 86 — Winterloo & Nightfall Dress the Carnegie Library ⛄✨ (latest)
+## 📱 Round 87 — True iPhone Widescreen Fit: The View Now Breathes With Your Screen 📐✨ (latest)
+
+**No more letterbox bars or wasted pixels when the phone is held sideways:**
+
+- 📐 **Adaptive field of view**: the world SVG now measures its real on-screen box and widens or narrows its horizontal field (clamped 980–2100 world units, vertical field fixed at 640 so nothing squashes or crops). An iPhone in landscape — which is wider than the old fixed 2.17:1 scene — now sees **more of Uptown edge to edge** instead of grey bars either side; ultrawide monitors and portrait phones clamp gracefully.
+- 🔄 **Live refit**: `ResizeObserver` + `resize`/`orientationchange` listeners re-fit the moment you rotate the phone; the camera clamps and drag-to-move pointer maths follow the new field automatically.
+- 👍 **Landscape chrome slimmed**: tighter toolbar buttons, a quieter quest banner, a 12px minimap, and 46px semi-transparent thumbs in the safe-area corners — every leftover pixel goes to the street.
+- ✅ New test81 suite (10 checks — including stubbed iPhone-landscape ratios and camera clamping) — full 82-suite regression green.
+
+## ❄️🌙 Round 86 — Winterloo & Nightfall Dress the Carnegie Library ⛄✨
 
 **The new landmark now lives through every season and hour, just like the rest of Uptown:**
 

@@ -734,6 +734,28 @@ body { -webkit-tap-highlight-color: transparent; }
   #t-use { margin-left: auto; }
 }
 
+/* round 87: iPhone widescreen fit — the world SVG now adapts its field of view to
+   the real screen ratio (fitViewport in world.js), so these rules hand every leftover
+   pixel to the street: a slimmer toolbar, a quieter banner, a thinner minimap, and
+   thumbs that hover in the corners without hiding the sidewalk. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #world-mode { gap: 3px; }
+  .world-topbar .action, .world-topbar .hud-pill { padding: 4px 9px; font-size: .68rem; }
+  #quest-banner { padding: 2px 10px; font-size: .64rem; margin-top: 0; }
+  .world-card { padding: 3px; border-radius: 12px; }
+  #minimap { height: 12px; margin-top: 3px; }
+  .mm-zone { font-size: .45rem; }
+  #world-svg { display: block; }
+  .touch-controls {
+    padding: 0 max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+             max(10px, env(safe-area-inset-left));
+  }
+  .touch-controls button {
+    width: 46px; height: 46px; font-size: 1.15rem; opacity: .88;
+    box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  }
+}
+
 /* a gentle nudge (never a blocker) when the phone is held upright */
 #rotate-hint { display: none; }
 @media (orientation: portrait) and (max-width: 900px) {

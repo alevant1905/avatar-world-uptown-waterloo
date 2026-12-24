@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  const W = 5300, VIEW = 1386, FEET = 560, SCALE = 0.75; /* round 76: iPhone-sideways widescreen viewport (2.17:1) */
+  const W = 5300, VIEW = 1386, FEET = 560, SCALE = 0.75; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
   const $ = (s) => document.querySelector(s);
 
   let built = false, rafId = null, lastT = 0, modeOn = false;
@@ -2816,6 +2816,27 @@
     if (hitAvatar(e, mode)) startDrag(e, mode);
   }
 
+  /* round 87: the viewport breathes with the screen. The vertical field stays
+     640 world units (nothing squashes or crops); the horizontal field grows or
+     shrinks to match the element's real aspect ratio, clamped so an ultrawide
+     monitor doesn't zoom out to nothing and a portrait phone doesn't zoom in
+     to a brick wall. Widescreen iPhones now see MORE of Uptown edge to edge
+     instead of grey bars either side. */
+  let VIEWW = VIEW, fitDirty = true;
+  function fitViewport() {
+    const svg = $("#world-svg");
+    if (!svg) return;
+    const w = svg.clientWidth, h = svg.clientHeight;
+    if (!w || !h) return;
+    const nw = Math.max(980, Math.min(2100, Math.round(640 * (w / h))));
+    if (nw !== VIEWW) { VIEWW = nw; fitDirty = true; }
+  }
+  if (typeof window.ResizeObserver === "function") {
+    try { new ResizeObserver(() => { fitDirty = true; }).observe($("#world-svg")); } catch (e) { /* jsdom */ }
+  }
+  window.addEventListener("resize", () => { fitViewport(); fitDirty = true; });
+  window.addEventListener("orientationchange", () => { fitViewport(); fitDirty = true; });
+
   let promptFor = null;
   function frame(t) {
     const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
@@ -2830,8 +2851,9 @@
     if (keys.right) { player.x += speed * dt; player.dir = 1; moving = true; }
     player.x = Math.max(60, Math.min(W - 60, player.x));
 
-    const camX = Math.max(0, Math.min(W - VIEW, player.x - VIEW / 2));
-    $("#world-svg").setAttribute("viewBox", `${camX.toFixed(1)} 0 ${VIEW} 640`);
+    if (fitDirty) { fitViewport(); fitDirty = false; }
+    const camX = Math.max(0, Math.min(W - VIEWW, player.x - VIEWW / 2));
+    $("#world-svg").setAttribute("viewBox", `${camX.toFixed(1)} 0 ${VIEWW} 640`);
     const pf = $("#par-far");
     if (pf) pf.setAttribute("transform", `translate(${(camX * 0.5).toFixed(1)} 0)`);
     const pcEl = $("#photo-caption");
