@@ -385,7 +385,19 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 77 — The Princess Twin Plays for Real 🎬 (latest)
+## 🎨 Round 78 — Real Facades: King Street Built Like the Real Street 🏛️ (latest)
+
+**Every King St building is now drawn from the real architecture of Uptown Waterloo — straight from the city's own heritage designation documents:**
+
+- 🧱 **Heritage storefronts, not flat boxes**: the King St N row (King St. Café, Watami Sushi at 14, Seven Shores, Daldongnae at 51, Willis Way Wears) is rebuilt as two-storey commercial blocks exactly like the real ones: pilasters whose brackets rise above the roofline, a corbelled + sawtooth brick frieze, a painted cornice dividing the storeys, and a wood cornice line over the shopfront — the Italianate vernacular style the Roos Building and its neighbours are made of.
+- 🪟 **Segmental-arched windows**: second storeys get arched drip moulds with keystones, fanlight glazing, muntined sashes and stone sills — the real King St N window detail.
+- 🚪 **Recessed off-centre entrances**: glazed shopfronts with transoms above, muntined display glass, kick plates, address plates and striped awnings over the windows only — the way actual uptown storefronts are composed.
+- 🏛️ **The heritage block behind**: the back row gained faint brick courses, window sills and dentil cornices under its parapets, so the whole block reads as masonry from kerb to roofline.
+- ☕ **Brand-real storefronts**: Tim Hortons and Starbucks got muntined glazing, push-bar doors, stone base bands and crisp parapet caps; City Hall's ribbon windows gained mullions and its entrance a canopy.
+- 🌃 **Night glows realigned**: every evening-window glow now sits exactly on the new arched windows and lit shopfronts.
+- ✅ New test72 suite (18 checks) + tests 39/44/45 updated to the new facade language — full 72-suite regression green.
+
+## 🎨 Round 77 — The Princess Twin Plays for Real 🎬
 
 **The Princess Twin Cinema at 46 King St N now shows its actual showtimes — and keeps them current on their own:**
 

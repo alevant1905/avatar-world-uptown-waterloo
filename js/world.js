@@ -656,6 +656,140 @@
     ${extra}`;
   }
 
+  /* round 78: realistic heritage storefront — modelled on the real King St N
+     commercial blocks (per the city's heritage designation documents): two-storey
+     brick, a wood cornice line dividing the storeys, pilasters with brackets
+     rising above the roofline, corbelled + sawtooth brick frieze, segmental-arched
+     windows with keystones and drip moulds, recessed off-centre entrance and
+     glazed shopfronts with transoms. */
+  function heritageStore(x, w, h, o) {
+    const y0 = FEET - h;
+    const SF = FEET - 152;                 /* the storey-divider cornice line */
+    const wall = o.wall, trim = o.trim, base = o.base || trim;
+    const dark = "rgba(0,0,0,.16)";
+    /* corbelled + sawtooth frieze under the cornice */
+    let corbels = "";
+    for (let i = 0; i * 11 < w - 8; i++) corbels += `<rect x="${x + 4 + i * 11}" y="${y0 + 3}" width="5" height="7" fill="${dark}"/>`;
+    let saw = `M${x} ${y0 + 13}`;
+    for (let sx = x; sx < x + w - 10; sx += 10) saw += ` l5 -5 l5 5`;
+    /* corner pilasters — their brackets rise above the roofline, like the real blocks */
+    const pilasters = [x + 2, x + w - 8].map((px) => `
+      <rect x="${px}" y="${y0 + 12}" width="6" height="${SF - y0 - 4}" fill="${trim}" opacity=".85"/>
+      <path d="M${px} ${y0 + 12} V${SF + 8}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+      <rect x="${px - 1.5}" y="${y0 - 15}" width="9" height="8" rx="1.5" fill="${trim}"/>
+      <path d="M${px - 1.5} ${y0 - 7} h9" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>`).join("");
+    /* second-storey segmental-arched windows: drip mould, keystone, fanlight, sill */
+    let wins = o.wins;
+    if (!wins) {
+      const n = w >= 140 ? 3 : 2;
+      const gap = (w - n * 22) / (n + 1);
+      wins = Array.from({ length: n }, (_, i) => x + gap * (i + 1) + 22 * i);
+    }
+    const wy = y0 + 34, wh = Math.min(88, SF - wy - 16);
+    const upWin = (wx) => `
+      <path d="M${wx - 2} ${wy} A13 9 0 0 1 ${wx + 24} ${wy}" fill="none" stroke="${trim}" stroke-width="3"/>
+      <path d="M${wx} ${wy} A11 7 0 0 1 ${wx + 22} ${wy}" fill="#a8c6dc"/>
+      <rect x="${wx + 8}" y="${wy - 10}" width="6" height="7" rx="1" fill="${trim}"/>
+      <rect x="${wx}" y="${wy}" width="22" height="${wh}" fill="#a8c6dc" stroke="${trim}" stroke-width="2.5"/>
+      <path d="M${wx + 11} ${wy} V${wy + wh} M${wx} ${wy + wh * 0.45} H${wx + 22}" stroke="${trim}" stroke-width="1.5"/>
+      <path d="M${wx + 3} ${wy + wh - 5} L${wx + 17} ${wy + 6}" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+      <rect x="${wx - 3}" y="${wy + wh}" width="28" height="4" rx="1.5" fill="${trim}"/>`;
+    /* the shopfront: glazed display windows + a recessed off-centre entrance */
+    const doorW = w < 120 ? 32 : 42;
+    let dx, zones;
+    if (w < 120) {
+      dx = Math.round(x + w * 0.58);
+      zones = [[x + 8, Math.round(x + w * 0.52) - 2]];
+    } else {
+      dx = Math.round(x + w * 0.55 - doorW / 2);
+      zones = [[x + 8, dx - 8], [dx + doorW + 8, x + w - 8]];
+    }
+    const shopfront = zones.map(([zx0, zx1]) => {
+      const zw = zx1 - zx0;
+      if (zw < 14) return "";
+      const panes = zw > 34 ? 3 : 2;
+      let munt = "";
+      for (let i = 1; i < panes; i++) munt += `<path d="M${zx0 + (zw / panes) * i} 461 V544" stroke="${trim}" stroke-width="1.6"/>`;
+      return `
+      <rect x="${zx0}" y="461" width="${zw}" height="83" fill="#b7d4e8" stroke="${trim}" stroke-width="3"/>
+      ${munt}
+      <path d="M${zx0} 486 H${zx1}" stroke="${trim}" stroke-width="1.4"/>
+      <path d="M${zx0 + 4} 538 L${zx0 + zw * 0.4} 468" stroke="#fff" stroke-width="3.5" opacity=".2" stroke-linecap="round"/>`;
+    }).join("");
+    /* goods lined up along the bottom of the display windows */
+    const items = o.display || [];
+    let disp = "";
+    zones.forEach(([zx0, zx1], zi) => {
+      const zw = zx1 - zx0;
+      if (zw < 14) return;
+      const mine = items.slice(zi === 0 ? 0 : 2, zi === 0 ? 2 : 4);
+      /* step shrinks so every item always fits the pane */
+      const step = Math.min(17, Math.max(10, (zw - 10) / Math.max(1, mine.length)));
+      const fsize = zw >= 34 ? 13 : 10.5;
+      mine.forEach((e, i) => {
+        const ix = zx0 + 6 + i * step;
+        if (ix + fsize > zx1) return;
+        disp += `<text x="${ix}" y="537" font-size="${fsize}">${e}</text>`;
+      });
+      disp += `<rect x="${zx0 + 3}" y="539" width="${zw - 6}" height="3" rx="1.5" fill="rgba(60,40,30,.35)"/>`;
+    });
+    const door = `
+      <rect x="${dx - 5}" y="461" width="5" height="83" fill="rgba(0,0,0,.25)"/>
+      <rect x="${dx + doorW}" y="461" width="5" height="83" fill="rgba(0,0,0,.25)"/>
+      <rect x="${dx}" y="461" width="${doorW}" height="83" rx="2" fill="${o.door}"/>
+      <rect x="${dx + 4}" y="466" width="${doorW - 8}" height="34" rx="2" fill="#cfe8f7"/>
+      <path d="M${dx + doorW / 2} 466 V500" stroke="${o.door}" stroke-width="1.5"/>
+      <path d="M${dx + doorW - 10} 496 h6" stroke="#fff" stroke-width="2.5" opacity=".8" stroke-linecap="round"/>
+      <rect x="${dx + 4}" y="524" width="${doorW - 8}" height="14" rx="2" fill="rgba(0,0,0,.22)"/>
+      <rect x="${dx - 4}" y="544" width="${doorW + 8}" height="5" rx="2" fill="rgba(0,0,0,.18)"/>`;
+    /* the fascia sign band + transom */
+    const fs = Math.min(15, Math.max(8, (w - 26) / (Math.max(6, o.sign.length) * 0.58)));
+    const fascia = `
+      <rect x="${x + 4}" y="416" width="${w - 8}" height="30" rx="3" fill="${o.signBg}" stroke="${trim}" stroke-width="1.5"/>
+      <text x="${x + w / 2}" y="${o.sub ? 429 : 435.5}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="${fs.toFixed(1)}" fill="${o.signFg}">${o.sign}</text>
+      ${o.sub ? `<text x="${x + w / 2}" y="441.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="${o.signFg}" opacity=".85">${o.sub}</text>` : ""}
+      <rect x="${x + 8}" y="448" width="${w - 16}" height="11" fill="#b7d4e8" stroke="${trim}" stroke-width="2"/>
+      ${Array.from({ length: Math.floor((w - 16) / 12) }, (_, i) => `<path d="M${x + 14 + i * 12} 448 V459" stroke="${trim}" stroke-width="1.2"/>`).join("")}`;
+    /* striped awnings over the display windows only (never over the door) */
+    const awning = o.awning ? zones.map(([zx0, zx1]) => {
+      const zw = zx1 - zx0;
+      if (zw < 14) return "";
+      return `<g>${Array.from({ length: Math.ceil(zw / 13) }, (_, i) =>
+        `<path d="M${zx0 + i * 13} 459 h13 l-3 19 l-7 0 Z" fill="${i % 2 ? "#ffffff" : o.awning}"/>`).join("")}</g>`;
+    }).join("") : "";
+    /* a little address plate by the entrance */
+    const plate = o.addr ? (() => {
+      const [zx0, zx1] = zones[zones.length - 1];
+      const zw = zx1 - zx0;
+      if (zw < 24) return "";
+      return `<rect x="${zx1 - 32}" y="466" width="30" height="11" rx="2" fill="#fffdf5" stroke="rgba(0,0,0,.2)"/>
+        <text x="${zx1 - 17}" y="474" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#5a4636">${o.addr}</text>`;
+    })() : "";
+    return `
+    <g>
+      <rect x="${x - 4}" y="${y0 - 8}" width="${w + 8}" height="10" rx="2" fill="${trim}"/>
+      <rect x="${x - 5}" y="${y0 - 11}" width="${w + 10}" height="4" rx="2" fill="rgba(255,255,255,.5)"/>
+      ${corbels}
+      <path d="${saw}" stroke="${dark}" stroke-width="1.6" fill="none"/>
+      <rect x="${x - 5}" y="${y0 + 14}" width="${w + 10}" height="7" rx="2" fill="${trim}"/>
+      <rect x="${x - 5}" y="${y0 + 21}" width="${w + 10}" height="3" fill="rgba(0,0,0,.14)"/>
+      <rect x="${x}" y="${y0 + 23}" width="${w}" height="${SF - y0 - 23}" fill="${wall}"/>
+      ${pilasters}
+      ${wins.map(upWin).join("")}
+      <rect x="${x - 6}" y="${SF}" width="${w + 12}" height="7" rx="2" fill="${trim}"/>
+      <rect x="${x - 6}" y="${SF + 7}" width="${w + 12}" height="3" fill="rgba(0,0,0,.18)"/>
+      ${fascia}
+      ${shopfront}
+      ${disp}
+      ${door}
+      ${plate}
+      ${awning}
+      <rect x="${x + 4}" y="544" width="${w - 8}" height="16" fill="${base}"/>
+      <path d="M${x + 4} 552 H${x + w - 4}" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>
+      ${o.extra || ""}
+    </g>`;
+  }
+
   /* round 71: the real King Street — Huether Hotel, 59 King St N.
      A four-storey Second Empire landmark in buff brick: mansard slate
      roof with dormers, corbelled brickwork, arched stone entrance and
@@ -722,18 +856,28 @@
       <text x="${x + w / 2}" y="${y + 12}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="${fg}">${t}</text>`;
     const bldg = (x, w, h, c, trim, signs) => {
       const top = FEET - h;
+      /* round 78: faint brick courses so the heritage block reads as masonry */
+      let brickLines = "";
+      for (let yy = top + 16; yy < FEET - 60; yy += 8) brickLines += `<path d="M${x} ${yy} H${x + w}" stroke="rgba(0,0,0,.07)" stroke-width="1"/>`;
       let win = "";
       const rows = Math.max(2, Math.floor((h - 130) / 52));
       for (let r = 0; r < rows; r++) {
         const wy = top + 58 + r * 52;
         for (let i = 0; i < Math.floor(w / 42); i++) {
-          win += `<rect x="${x + 16 + i * 42}" y="${wy}" width="18" height="30" rx="8" fill="#9db8cf" stroke="${trim}" stroke-width="2"/>`;
+          win += `<rect x="${x + 16 + i * 42}" y="${wy}" width="18" height="30" rx="8" fill="#9db8cf" stroke="${trim}" stroke-width="2"/>
+            <rect x="${x + 13 + i * 42}" y="${wy + 30}" width="24" height="3.5" rx="1.5" fill="${trim}"/>`;
         }
       }
+      /* dentil cornice under the parapet cap */
+      let dentils = "";
+      for (let dx = x + 3; dx < x + w - 5; dx += 10) dentils += `<rect x="${dx}" y="${top + 3}" width="4.5" height="4.5" fill="rgba(0,0,0,.2)"/>`;
       return `
       <rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${c}"/>
+      ${brickLines}
       <rect x="${x - 4}" y="${top - 8}" width="${w + 8}" height="10" rx="2" fill="${trim}"/>
-      <rect x="${x - 4}" y="${top + 4}" width="${w + 8}" height="4" fill="rgba(0,0,0,.18)"/>
+      <rect x="${x - 5}" y="${top - 11}" width="${w + 10}" height="4" rx="2" fill="rgba(255,255,255,.45)"/>
+      ${dentils}
+      <rect x="${x - 4}" y="${top + 8}" width="${w + 8}" height="4" fill="rgba(0,0,0,.18)"/>
       ${win}${signs}`;
     };
     const tower = `
@@ -798,9 +942,13 @@
       <rect x="950" y="306" width="170" height="26" fill="#37474f"/>
       <text x="1035" y="317" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">WATERLOO CITY HALL</text>
       <text x="1035" y="328" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#cfd8e3">100 REGINA ST S · CITY CENTRE</text>
-      ${[0, 1, 2].map((r) => `<rect x="962" y="${344 + r * 34}" width="146" height="20" rx="3" fill="#9db8cf" stroke="#e8edf2" stroke-width="2"/>`).join("")}
+      ${[0, 1, 2].map((r) => `<rect x="962" y="${344 + r * 34}" width="146" height="20" rx="3" fill="#9db8cf" stroke="#e8edf2" stroke-width="2"/>${[1, 2, 3, 4, 5, 6, 7].map((c) => `<path d="M${(962 + c * 18.25).toFixed(1)} ${344 + r * 34} V${364 + r * 34}" stroke="#e8edf2" stroke-width="1.2"/>`).join("")}`).join("")}
       <rect x="950" y="444" width="170" height="5" fill="#aab2bd"/>
       <rect x="962" y="480" width="30" height="80" rx="3" fill="#8fa3b8"/>
+      <rect x="956" y="472" width="42" height="8" rx="2" fill="#546e7a"/>
+      <path d="M977 480 V560" stroke="#e8edf2" stroke-width="1.4"/>
+      <circle cx="986" cy="522" r="2" fill="#ffd166"/>
+      <rect x="958" y="556" width="38" height="4" rx="2" fill="#aab2bd"/>
       ${flagCA(968)}${flagON(1102)}
       <!-- Cenotaph at Peace Grove, near City Hall -->
       <rect x="1098" y="536" width="52" height="24" rx="3" fill="#b9b2c6"/>
@@ -1462,11 +1610,11 @@
     ${kingBackRow()}
     ${huetherHotel()}
     ${timHortonsStore()}
-    ${shopBuilding(300, 96, 300, "#f3e0c8", "King St. Café", "#e5533d", "", [])}
-    ${shopBuilding(405, 140, 300, "#22304f", "Watami Sushi", "#c0392b", `<g><rect x="417" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="443" y="350" text-anchor="middle" font-size="15">🍣</text><text x="443" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="477" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="503" y="350" text-anchor="middle" font-size="15">🍱</text><text x="503" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>`, [])}
-    ${shopBuilding(550, 150, 340, "#e4eede", "Seven Shores", "#588157", `<text x="625" y="300" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a6e5a">COMMUNITY OWNED · EST. 2007</text>`, ["🥮", "🧁", "🥐", "🍪"])}
-    ${shopBuilding(705, 100, 310, "#7c2d2d", "Daldongnae", null, `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>`, [])}
-    ${shopBuilding(810, 150, 310, "#e8d9f5", "Willis Way Wears", "#7b2cbf", "", ["👕", "🧣", "👒", "🧤"])}
+    ${heritageStore(300, 96, 300, { wall: "#f0e6d2", trim: "#fffdf5", base: "#d9c9a8", sign: "King St. Café", signBg: "#5a4636", signFg: "#ffe9c4", door: "#8a5a44", awning: "#e5533d" })}
+    ${heritageStore(405, 140, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [464], extra: `<g><rect x="409" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="435" y="350" text-anchor="middle" font-size="15">🍣</text><text x="435" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text><rect x="488" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#22304f" stroke-width="2.5"/><text x="514" y="350" text-anchor="middle" font-size="15">🍱</text><text x="514" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#22304f">SUSHI · SAKE</text></g>` })}
+    ${heritageStore(550, 150, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", display: ["🥮", "🧁", "🥐", "🍪"] })}
+    ${heritageStore(705, 100, 310, { wall: "#8a3a3a", trim: "#4a2622", base: "#5d2a26", sign: "Daldongnae", signBg: "#2b1d1a", signFg: "#ffd166", door: "#4a332c", wins: [], extra: `<g><rect x="717" y="326" width="86" height="46" rx="5" fill="#2b1d1a" stroke="#e8a13c" stroke-width="2.5"/><ellipse cx="760" cy="344" rx="26" ry="9" fill="#4a332c"/><path d="M738 344 h44 M742 340 l36 8 M742 348 l36 -8" stroke="#e8a13c" stroke-width="1.4" opacity=".8"/><text x="760" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">KOREAN BBQ · 51 KING ST N</text><circle class="bbq-puff" cx="750" cy="320" r="3" fill="rgba(255,255,255,.5)"/><circle class="bbq-puff s2" cx="768" cy="314" r="2.6" fill="rgba(255,255,255,.5)"/></g>` })}
+    ${heritageStore(810, 150, 310, { wall: "#e8d9f5", trim: "#fffdf5", base: "#cbb8dd", sign: "Willis Way Wears", signBg: "#7b2cbf", signFg: "#ffffff", door: "#5a189a", awning: "#7b2cbf", display: ["👕", "🧣", "👒", "🧤"], addr: "53 KING ST N" })}
     <g class="roofcat" transform="translate(885 236)">
       <path class="cat-tail" d="M-14 -6 q-10 -4 -8 -16" stroke="#3a3a45" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <ellipse cx="0" cy="-7" rx="12" ry="7" fill="#3a3a45"/>
@@ -1874,7 +2022,14 @@
       .map((x) => `<circle cx="${x}" cy="${FEET - 178}" r="54" fill="url(#lampglow)"/>`).join("");
     const beams = [[120, "#ff6fa5"], [340, "#4cc9f0"], [540, "#ffd166"], [760, "#9a68e0"], [980, "#06d6a0"], [1300, "#ef476f"], [2100, "#ffd166"], [2400, "#4cc9f0"], [3000, "#ef476f"], [3300, "#4cc9f0"], [3900, "#ffd166"], [4200, "#9a68e0"]]
       .map(([bx, c]) => `<polygon points="${bx - 18},${FEET} ${bx + 18},${FEET} ${bx + 40},170 ${bx + 8},170" fill="${c}" opacity=".16"/>`).join("");
-    const shopWins = [[958, 314, 60, 106], [1050, 314, 60, 106], [1188, 344, 69, 96], [1296, 344, 69, 96], [1448, 304, 54, 109], [1529, 304, 54, 109], [1658, 334, 60, 99], [1750, 334, 60, 99], [1104, 356, 30, 86], [1156, 356, 30, 86], [1876, 422, 38, 106], [1950, 422, 38, 106]]
+    /* round 78: glows realigned to the heritage facades — upper arched windows + lit shopfronts (world coords = local + 900) */
+    const shopWins = [[958, 314, 60, 106], [1050, 314, 60, 106],
+      [1217, 296, 22, 88], [1257, 296, 22, 88], [1208, 461, 40, 83],
+      [1364, 296, 22, 86], [1313, 461, 40, 83],
+      [1471, 256, 22, 90], [1514, 256, 22, 90], [1557, 256, 22, 90], [1458, 461, 46, 83],
+      [1613, 461, 42, 83],
+      [1731, 286, 22, 90], [1774, 286, 22, 90], [1817, 286, 22, 90], [1718, 461, 46, 83],
+      [1104, 356, 30, 86], [1156, 356, 30, 86], [1876, 422, 38, 106], [1950, 422, 38, 106]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#ffe9a0" opacity=".8"/>`).join("");
     const homeWins = [[62, 400, 40, 52], [148, 400, 40, 52], [262, 400, 40, 52], [348, 400, 40, 52], [462, 400, 40, 52], [578, 400, 40, 52]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffe9a0" opacity=".85"/>`).join("");
@@ -4894,17 +5049,24 @@
     return `
     <g> <!-- Tim Hortons — 109 King St North -->
       <rect x="198" y="290" width="94" height="270" fill="#f7f3e8" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+      <rect x="198" y="544" width="94" height="16" fill="#e0d9c6"/>
+      <path d="M198 552 h94" stroke="rgba(0,0,0,.1)" stroke-width="1.5"/>
       <rect x="194" y="282" width="102" height="12" rx="3" fill="#DA291C"/>
+      <rect x="193" y="279" width="104" height="4" rx="2" fill="#fff"/>
       <rect x="202" y="300" width="86" height="26" rx="4" fill="#DA291C"/>
       <text x="245" y="317" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#fff">TIM HORTONS</text>
       <rect x="204" y="332" width="82" height="12" rx="3" fill="#fff" stroke="#DA291C" stroke-width="1.5"/>
       <text x="245" y="341" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#DA291C">109 KING ST N · DRIVE THRU</text>
       <rect x="204" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
+      <path d="M219 356 V442 M204 385 H234" stroke="#DA291C" stroke-width="1.4"/>
       <rect x="256" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
+      <path d="M271 356 V442 M256 385 H286" stroke="#DA291C" stroke-width="1.4"/>
       <text x="219" y="434" text-anchor="middle" font-size="13">🍩</text>
       <text x="271" y="434" text-anchor="middle" font-size="13">☕</text>
       <rect x="232" y="452" width="26" height="108" rx="3" fill="#DA291C"/>
       <rect x="237" y="460" width="16" height="52" rx="2" fill="#cfe8f7"/>
+      <path d="M245 460 V512" stroke="#DA291C" stroke-width="1.2"/>
+      <rect x="236" y="496" width="18" height="3" rx="1.5" fill="#fff" opacity=".85"/>
       <circle cx="253" cy="516" r="2" fill="#ffd166"/>
       <text x="219" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">FREE WI-FI</text>
       <text x="271" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">MOBILE ORDER</text>
@@ -4916,7 +5078,10 @@
     return `
     <g> <!-- Starbucks — 95 King St S, King & Willis Way -->
       <rect x="968" y="360" width="128" height="200" fill="#f2efe4" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+      <rect x="968" y="544" width="128" height="16" fill="#ddd6c2"/>
+      <path d="M968 552 h128" stroke="rgba(0,0,0,.1)" stroke-width="1.5"/>
       <rect x="964" y="352" width="136" height="12" rx="3" fill="#00704A"/>
+      <rect x="963" y="349" width="138" height="4" rx="2" fill="#fff"/>
       <rect x="974" y="370" width="116" height="30" rx="4" fill="#00704A"/>
       <circle cx="990" cy="385" r="11" fill="#fff"/>
       <circle cx="990" cy="385" r="7.5" fill="#00704A"/>
@@ -4926,11 +5091,15 @@
       <rect x="978" y="404" width="108" height="11" rx="3" fill="#fff" stroke="#00704A" stroke-width="1.5"/>
       <text x="1032" y="412.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#00704A">95 KING ST S · KING &amp; WILLIS WAY</text>
       <rect x="976" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
+      <path d="M995 422 V528 M976 460 H1014" stroke="#00704A" stroke-width="1.4"/>
       <rect x="1050" y="422" width="38" height="106" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="2"/>
+      <path d="M1069 422 V528 M1050 460 H1088" stroke="#00704A" stroke-width="1.4"/>
       <text x="995" y="520" text-anchor="middle" font-size="12">🥐</text>
       <text x="1069" y="520" text-anchor="middle" font-size="12">🧁</text>
       <rect x="1018" y="422" width="28" height="138" rx="3" fill="#00704A"/>
       <rect x="1023" y="430" width="18" height="60" rx="2" fill="#cfe8f7"/>
+      <path d="M1032 430 V490" stroke="#00704A" stroke-width="1.2"/>
+      <rect x="1022" y="478" width="20" height="3" rx="1.5" fill="#fff" opacity=".85"/>
       <circle cx="1040" cy="496" r="2" fill="#ffd166"/>
       <text x="995" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">MOBILE ORDER · WI-FI</text>
       <text x="1069" y="542" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">OUTDOOR SEATING</text>
