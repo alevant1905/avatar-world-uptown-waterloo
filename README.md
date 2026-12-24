@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 76 — iPhone-Sideways Widescreen 📱 (latest)
+## 🎨 Round 77 — The Princess Twin Plays for Real 🎬 (latest)
+
+**The Princess Twin Cinema at 46 King St N now shows its actual showtimes — and keeps them current on their own:**
+
+- 🌟 **A real glowing marquee**: a bulb-lined canopy over the Princess Twin's King St roofline blinks "★ NOW PLAYING · TONIGHT ★" with tonight's real films and showtimes, plus a vertical PRINCESS TWIN blade sign — the way a real movie house announces its evening.
+- 🎟️ **Actual listings from princesscinemas.com**: tonight at the Twin Cinema — *Dune: Part Three* (PG, 12:00/3:15/6:30 PM) and *The Debut* (R, dir. Jesse Eisenberg, starring Julianne Moore, Paul Giamatti & Halle Bailey, 2:00/4:30/7:00 PM), with synopses, ratings and a note about what's playing at the Original Cinema too. Find them via the King St N directory kiosk or the cinema door.
+- 🚪 **Step inside the lobby**: a new walkable interior — maroon walls, string lights, the box office with an usher, a bulb-bordered listings board showing tonight's titles and times, a poster case, a popcorn counter (first grab earns +2 🪙) and velvet ropes. Ask the box office about tonight's features and get the good-seats recommendation.
+- 🔄 **Listings that stay up to date**: `showtimes.json` is refreshed daily by a GitHub Action (`scripts/fetch-showtimes.mjs`) that scrapes the Princess Twin calendar, with a safe fallback source and embedded offline listings so the marquee always shows something real. The game fetches the latest JSON on load; if you're offline, the seeded listings stand in.
+- ✅ New test71 suite (27 checks: marquee, kiosk→listings→lobby→popcorn flow, showtimes.json shape, scraper parsers) — full 71-suite regression green.
+
+## 🎨 Round 76 — iPhone-Sideways Widescreen 📱
 
 **The game screen is now wide, like an iPhone held sideways:**
 

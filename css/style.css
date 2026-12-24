@@ -683,3 +683,7 @@ body.photo .stage-card { max-width: 560px; }
    (the 780-wide rooms letterbox centred inside the wide screen) */
 #inside { background: radial-gradient(ellipse at center, #2b2440 0%, #191426 100%); }
 #inside-svg { filter: drop-shadow(0 0 18px rgba(0,0,0,.45)); }
+
+/* round 77: Princess Twin marquee bulbs */
+.marquee-bulb { animation: bulbBlink 1.5s ease-in-out infinite; }
+@keyframes bulbBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }

@@ -1,0 +1,31 @@
+name: Refresh Princess Twin showtimes
+
+on:
+  schedule:
+    - cron: "30 9 * * *"   # daily ~4:30am Eastern
+  workflow_dispatch: {}    # lets you hit "Run workflow" by hand
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scrape princesscinemas.com
+        run: node scripts/fetch-showtimes.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "uptown-showtimes-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet showtimes.json; then
+            git add showtimes.json
+            git commit -m "chore: refresh Princess Twin showtimes ($(date -u +%F))"
+            git push
+          else
+            echo "no change"
+          fi
