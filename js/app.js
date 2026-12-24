@@ -50,6 +50,7 @@ const DEFAULT_STATE = {
   houseFloor: "main", // round 66: main | two | three | base
   houseRoom: null,    // round 66: current room on the upper floors
   giftDay: "",   // daily gift box at 85 Albert St
+  wplBag: [],    // round 92: Waterloo Public Library borrowing bag
 };
 
 let state = { ...DEFAULT_STATE };
@@ -310,7 +311,7 @@ function buildTabs() {
 /* ---------- actions ---------- */
 function randomize() {
   const pick = (n) => Math.floor(Math.random() * n);
-  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ };
+  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ, wplBag: state.wplBag };
   state = {
     ...DEFAULT_STATE,
     ...econ,
@@ -335,7 +336,7 @@ function randomize() {
 }
 
 function resetLook() {
-  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ };
+  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ, wplBag: state.wplBag };
   state = { ...DEFAULT_STATE, ...econ };
   save(); renderStage(); buildPanel();
 }

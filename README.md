@@ -377,7 +377,18 @@ Progress auto-saves in your browser (localStorage).
 
 **🔔✨ New street moments** — the ION doors ding with a proud mayoral-style explanation, and a deer considers the picnics at the edge of Waterloo Park.
 
-## 🍽️ Round 91 — Every Menu Verified Against the Real Establishment 📜✅ (latest)
+## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖 (latest)
+
+**Uptown's real main library joins Albert Street — with its true relative position, its real hours, and a detailed enterable interior:**
+
+- 📍 **On the street** — a wayfinding pylon (📚 WATERLOO PUBLIC LIBRARY · 35 ALBERT ST) rises on the sidewalk exactly where 35 Albert really sits: between number 85 and the Carnegie at 40 Albert (geocoded from wpl.ca/Nominatim). The Albert St sidewalk was tidied to make room — the Willis Wheels kiosk shifted east toward its rental spot, the bike rack moved to the Carnegie Green lawn — and the little free-library box, mailbox and bench keep their test-pinned places.
+- 🪪 **The free library card ceremony** — Waterloo Region residents get a card **free**, with reciprocal borrowing across Kitchener, Cambridge, Guelph, Hamilton & Brant; up to **150 items** at a time — books to ice skates — and the library is **permanently fine-free** (wpl.ca).
+- 📖 **Borrow books & CDs for real** — books from the stacks and CDs/DVDs/vinyl from the AV wall go into a borrowing bag with a real **3-week due date**, renewable like the real loan periods; FastReads run 7 days. The bag modal tracks every loan.
+- 🏛️ **The detailed interior** — the **public pay phone in the Albert Street entryway** (yes, the real library has one), the **BLOOM ceramic-flowers art installation**, an hours poster with the real schedule (**Mon–Thu 9:30–9, Fri & Sat 9:30–5:30, Sun 1–4 · 519-886-1310**), the **Ellis W. Little Local History Room** (maps & city directories), a children's corner stocked with books in **Chinese, French, Amharic, Portuguese, Russian, Spanish & Ukrainian**, **Cool Things to Borrow** cubbies (skates, basketballs, museum passes), **free public computers**, the **lend-a-cable station** (USB-C/Micro-B/Lightning), a **light therapy lamp**, a bookable **study room** notice, and a **book sale** where 1 🪙 buys a book and the proceeds fund programs.
+- 🏷️ **Stylized placement, honestly labelled** — the Albert Street block is fully built out, so the library takes its true relative position on the street with sidewalk presence and the detail lives inside, the same pattern as the splash pad and the Four All on Laurel Trail.
+- ✅ New Round 92 test suite (46 checks — spot & prompts, card ceremony, borrowing, bag, interior features, book sale, hours) plus regressions on suites 16/23/29/31/46/65/72/75/82/91: all green.
+
+## 🍽️ Round 91 — Every Menu Verified Against the Real Establishment 📜✅
 
 **Every restaurant and cafe menu in the game was checked line-by-line against the real places' current menus:**
 

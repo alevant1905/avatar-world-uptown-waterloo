@@ -15,6 +15,7 @@
 
   const SPOTS = [
     { id: "home",     x: 540,  icon: "🏠", label: "Home — 85 Albert St", game: "home" },
+    { id: "wpl",      x: 624,  icon: "📚", label: "Waterloo Public Library — 35 Albert St", game: "library" },
     { id: "bike",     x: 690,  icon: "🚲", label: "Willis Wheels — Bike Rental", game: "bike" },
     { id: "bus",      x: 1050, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
     { id: "cafe",     x: 1280, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
@@ -443,6 +444,339 @@
             toast(l[gardenI % l.length]); gardenI++;
           }
           beep(392, 0.08, "sine"); beep(330, 0.1, "sine", 0.05, 0.1);
+        } },
+    ];
+  }
+
+  /* ---------------- Waterloo Public Library — 35 Albert St (round 92) ---------------- */
+  const WPL_BOOKS = [
+    "a mystery that starts at the ION station",
+    "a cookbook of Waterloo Region family recipes",
+    "a graphic novel about a raccoon mayor",
+    "a biography of Abraham Erb, mill-builder and founder",
+    "a poetry chapbook about the Grand River",
+    "a dragon story with a dog on the cover",
+    "a cold-climate balcony gardening guide",
+    "a history of the old Waterloo Square Mall",
+    "a spy thriller set in a public library",
+    "a picture book about a heron on Herbertville Creek",
+  ];
+  const WPL_AV = [
+    "a live jazz album recorded downtown",
+    "the newest graphic novel on DVD",
+    "a vinyl reissue of a Canadian classic",
+    "a kids' sing-along CD",
+    "a documentary about the ION line",
+    "an audiobook on CD of an Uptown mystery",
+  ];
+
+  function wplDue() {
+    return new Date(Date.now() + 21 * 86400000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+
+  function wplCardCeremony() {
+    const st = GameAPI.state;
+    st.done.wplCard = true; GameAPI.save();
+    sfx.trophy();
+    showModal(`<div class="result"><div class="big-emoji">🪪✨</div>
+      <h2>You're a library card holder!</h2>
+      <p>Your card is <b>FREE</b> for Waterloo Region residents — and cards from Kitchener, Cambridge, Guelph, Hamilton and Brant borrow here too.</p>
+      <p>You can take out <b>up to 150 items</b> — books to ice skates — and the library is <b>permanently fine-free</b>.</p>
+      <button class="big-btn" id="wpl-go">🚪 Now step inside</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Maybe later</button></div>`);
+    $("#wpl-go").addEventListener("click", () => enterInterior("library"));
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function wplBagModal() {
+    const st = GameAPI.state;
+    const bag = st.wplBag || [];
+    const rows = bag.length
+      ? bag.map((b) => `<p>📖 <b>${b.t}</b> — due <b>${b.due}</b> (3-week loan)</p>`).join("")
+      : `<p class="mini-sub">Nothing out yet — the stacks, the CD wall and the children's corner are all waiting.</p>`;
+    showModal(`<div class="result"><h2>🎒 Your borrowing bag</h2>
+      <p class="mini-sub">${bag.length} of up to 150 items out · fine-free · renew at any desk or online</p>
+      ${rows}
+      <p class="tiny">Books 3 weeks (renewable) · CDs/DVDs/vinyl 3 weeks · FastReads 7 days · Cool Things not renewable.</p>
+      <button class="big-btn" id="rok">Back to the lobby</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function wplHoursModal() {
+    showModal(`<div class="result"><h2>🕘 Waterloo Public Library — main branch</h2>
+      <p class="mini-sub">35 Albert St, Waterloo · 519-886-1310</p>
+      <p>🕘 <b>Mon–Thu</b> 9:30 am – 9 pm · <b>Fri &amp; Sat</b> 9:30 am – 5:30 pm · <b>Sun</b> 1 – 4 pm</p>
+      <p>🪪 Cards <b>free</b> for Waterloo Region residents — reciprocal borrowing with Kitchener, Cambridge, Guelph, Hamilton &amp; Brant. Non-residents: $20 / 6 months or $35 / year.</p>
+      <p>📚 Up to <b>150 items</b> at a time · permanently <b>fine-free</b> · books &amp; AV 3 weeks · FastReads 7 days.</p>
+      <p>♿ Wheelchair accessible · free Wi-Fi · paid parking nearby · free public computers · VHS-to-digital converter &amp; photo scanner on site.</p>
+      <button class="big-btn" id="rok">See you at the library!</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openLibrary() {
+    const st = GameAPI.state;
+    const bagN = (st.wplBag || []).length;
+    showModal(`<div class="result"><div class="big-emoji">📚🏛️</div>
+      <h2>Waterloo Public Library — 35 Albert St</h2>
+      <p class="mini-sub">Uptown's main library, right here on Albert Street between number 85 and the Carnegie. Cards are <b>free</b> for Waterloo Region residents, you can borrow <b>up to 150 items</b> — books to ice skates — and fines are <b>gone for good</b>. Open Mon–Thu 9:30–9, Fri &amp; Sat 9:30–5:30, Sun 1–4.</p>
+      <button class="big-btn" id="wpl-card">${st.done.wplCard ? `🎒 Your borrowing bag (${bagN})` : "🪪 Get your FREE library card"}</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="wpl-sale">🏷️ Book sale table — 1 🪙 a book</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="wpl-in">🚪 Step inside the library</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="wpl-hours">🕘 Hours, phone &amp; fine print</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#wpl-card").addEventListener("click", () => { GameAPI.state.done.wplCard ? wplBagModal() : wplCardCeremony(); });
+    $("#wpl-sale").addEventListener("click", () => {
+      if (GameAPI.state.coins >= 1) {
+        spend(1); markDone("wplSale"); sfx.buy();
+        toast("🏷️ One good book for 1 🪙 — every book-sale dollar funds library programs. The sale shelf restocks weekly.");
+      } else {
+        toast("🏷️ The book sale takes coins: 1 🪙 buys a good book and the proceeds fund every program. Come back with coin!");
+      }
+    });
+    $("#wpl-in").addEventListener("click", () => enterInterior("library"));
+    $("#wpl-hours").addEventListener("click", wplHoursModal);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function librarySvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#3b4150" : "#f0efe6";
+    const wallDk = night ? "#333947" : "#e3e1d3";
+    const floorC = night ? "#4b4752" : "#ddd6c8";
+    const wood = night ? "#5a4a3a" : "#8a6a48";
+    const woodDk = night ? "#463a2e" : "#6b4f33";
+    const spine = ["#e5533d", "#4361ee", "#06d6a0", "#ffd166", "#9a68e0", "#ef476f", "#4cc9f0", "#e8a13c"];
+    const shelf = (sx, w, label) => {
+      let s = `<rect x="${sx}" y="252" width="${w}" height="308" rx="5" fill="${wood}" stroke="${woodDk}" stroke-width="3.5"/>`;
+      for (let row = 0; row < 4; row++) {
+        const by = 322 + row * 60;
+        s += `<rect x="${sx + 6}" y="${by}" width="${w - 12}" height="6" rx="3" fill="${woodDk}"/>`;
+        for (let i = 0; i < Math.floor((w - 16) / 13); i++) {
+          const bh = 34 + ((i * 5 + row * 7) % 12);
+          s += `<rect x="${sx + 10 + i * 13}" y="${by - bh}" width="10" height="${bh}" rx="1.5" fill="${spine[(i + row * 3) % spine.length]}"/>`;
+        }
+      }
+      s += `<rect x="${sx - 4}" y="228" width="${w + 8}" height="18" rx="4" fill="#1f6f54"/><text x="${sx + w / 2}" y="241" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fff">${label}</text>`;
+      return s;
+    };
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="396" width="780" height="74" fill="${wallDk}"/>
+    <rect y="470" width="780" height="170" fill="${floorC}"/>
+    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M260 470 v170 M390 470 v170 M520 470 v170 M650 470 v170" stroke="rgba(90,80,60,.16)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
+    <text x="390" y="52" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="27" fill="${night ? "#f2e2c4" : "#2e4a3c"}">📚 WATERLOO PUBLIC LIBRARY</text>
+    <text x="390" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="${night ? "#c9b896" : "#5d7266"}">35 ALBERT ST · MAIN LIBRARY · FREE WI-FI · FINE-FREE</text>
+    <!-- entrance: glass doors onto Albert St + hours poster -->
+    <rect x="46" y="148" width="76" height="412" rx="5" fill="#1f6f54"/>
+    <rect x="53" y="156" width="62" height="240" rx="3" fill="#cfe8f7"/>
+    <path d="M84 156 V396" stroke="#1f6f54" stroke-width="3"/>
+    ${ifWeatherBits(55, 160, 58, 232)}
+    <rect x="53" y="402" width="62" height="152" rx="3" fill="#2a8a68"/>
+    <rect x="59" y="330" width="7" height="44" rx="3.5" fill="#ffd166"/>
+    <rect x="102" y="330" width="7" height="44" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="136" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#1f6f54">35 ALBERT ST</text>
+    <g>
+      <rect x="130" y="160" width="46" height="112" rx="4" fill="#fffdf5" stroke="#c9c2b2" stroke-width="2"/>
+      <text x="153" y="176" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#2e4a3c">HOURS</text>
+      <text x="153" y="192" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">Mon–Thu 9:30–9</text>
+      <text x="153" y="204" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">Fri·Sat 9:30–5:30</text>
+      <text x="153" y="216" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">Sun 1–4</text>
+      <text x="153" y="232" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#8a8a96">519-886-1310</text>
+      <text x="153" y="244" text-anchor="middle" font-size="10">♿</text>
+    </g>
+    <!-- the public pay phone in the entryway -->
+    <g>
+      <rect x="182" y="180" width="30" height="56" rx="5" fill="#5a6273" stroke="#454c59" stroke-width="2"/>
+      <rect x="187" y="188" width="20" height="14" rx="2" fill="#2b303b"/>
+      <path d="M186 210 h22 M186 216 h22 M186 222 h14" stroke="#9aa3b2" stroke-width="2"/>
+      <path d="M197 236 q-6 10 0 16 q6 6 0 14" stroke="#454c59" stroke-width="2.5" fill="none"/>
+      <rect x="192" y="266" width="10" height="14" rx="3" fill="#5a6273"/>
+      <text x="197" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#5a6273">PAY PHONE</text>
+    </g>
+    <!-- BLOOM: ceramic-flowers art installation -->
+    <g>
+      <rect x="178" y="300" width="42" height="84" rx="5" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#c96a4b" stroke-width="3"/>
+      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${186 + i * 7} 372 V${338 - (i % 3) * 8}" stroke="#5fae54" stroke-width="2"/><circle cx="${186 + i * 7}" cy="${334 - (i % 3) * 8}" r="5" fill="${spine[i]}"/><circle cx="${186 + i * 7}" cy="${334 - (i % 3) * 8}" r="1.8" fill="#ffd166"/>`).join("")}
+      <text x="199" y="396" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#c96a4b">BLOOM</text>
+    </g>
+    <!-- library card desk -->
+    <g>
+      <rect x="232" y="168" width="106" height="46" rx="6" fill="#1f6f54"/>
+      <text x="285" y="187" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">FREE LIBRARY CARDS</text>
+      <text x="285" y="203" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">UP TO 150 ITEMS · FINE-FREE</text>
+      <g><!-- librarian -->
+        <circle cx="262" cy="392" r="13" fill="#e8b88a"/>
+        <path d="M249 388 q13 -12 26 0 l-3 -8 q-10 -6 -20 0 Z" fill="#4a3320"/>
+        <path d="M248 430 q14 -26 28 0 Z" fill="#1f6f54"/>
+        <circle cx="257" cy="392" r="1.6" fill="#2b2d42"/><circle cx="267" cy="392" r="1.6" fill="#2b2d42"/>
+        <path d="M257 400 q5 4 10 0" stroke="#2b2d42" stroke-width="1.6" fill="none"/>
+      </g>
+      <rect x="228" y="430" width="114" height="14" rx="4" fill="${night ? "#6b5642" : "#a9825e"}"/>
+      <rect x="232" y="444" width="106" height="88" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="244" y="414" width="26" height="16" rx="2" fill="#fff" stroke="#c9c2b2" stroke-width="1.5"/>
+      <text x="257" y="425" text-anchor="middle" font-size="8">🪪</text>
+      <rect x="286" y="416" width="30" height="14" rx="2" fill="#e5533d"/><rect x="288" y="410" width="26" height="8" rx="2" fill="#ffd166"/>
+      <!-- Cool Things cubbies in front of the desk -->
+      <g>
+        <rect x="238" y="534" width="24" height="24" rx="4" fill="#e8a13c"/><text x="250" y="551" text-anchor="middle" font-size="11">🏀</text>
+        <rect x="266" y="534" width="24" height="24" rx="4" fill="#4cc9f0"/><text x="278" y="551" text-anchor="middle" font-size="11">🛼</text>
+        <rect x="294" y="534" width="24" height="24" rx="4" fill="#06d6a0"/><text x="306" y="551" text-anchor="middle" font-size="11">🎫</text>
+        <text x="285" y="530" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#5d7266">COOL THINGS TO BORROW</text>
+      </g>
+    </g>
+    ${shelf(352, 62, "FICTION")}
+    ${shelf(424, 62, "GRAPHIC NOVELS")}
+    <g><!-- FastReads tag on the second stack -->
+      <rect x="430" y="540" width="50" height="16" rx="3" fill="#e5533d"/>
+      <text x="455" y="551" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#fff">FASTREADS · 7 DAYS</text>
+    </g>
+    <!-- CD / DVD / vinyl wall -->
+    <g>
+      <rect x="496" y="168" width="88" height="22" rx="5" fill="#1f6f54"/>
+      <text x="540" y="183" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">CDs · DVDs · VINYL</text>
+      ${[0, 1, 2].map((row) => {
+        let s = `<rect x="498" y="${200 + row * 40}" width="84" height="30" rx="3" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#c9c2b2" stroke-width="2"/>`;
+        for (let i = 0; i < 7; i++) s += `<rect x="${503 + i * 11}" y="${204 + row * 40}" width="8" height="22" rx="1.5" fill="${spine[(i + row * 2) % spine.length]}" opacity=".9"/>`;
+        return s;
+      }).join("")}
+      <text x="540" y="336" text-anchor="middle" font-family="Arial" font-size="6.5" fill="${night ? "#c9b896" : "#5d7266"}">DAISY BOOKS &amp; READERS TOO · 3-WEEK LOANS</text>
+      <g><!-- vinyl crate -->
+        <rect x="506" y="486" width="68" height="74" rx="5" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+        ${[0, 1, 2, 3, 4].map((i) => `<circle cx="${518 + i * 11}" cy="492" r="13" fill="${i % 2 ? "#2b2d42" : "#4361ee"}" stroke="#111" stroke-width="1.5"/><circle cx="${518 + i * 11}" cy="492" r="3.4" fill="#ffd166"/>`).join("")}
+        <text x="540" y="536" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">VINYL</text>
+      </g>
+    </g>
+    <!-- children's corner -->
+    <g>
+      ${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${588 + i * 16} 150 l8 12 l-16 0 Z" fill="${spine[i]}"/>`).join("")}
+      <path d="M584 150 h100" stroke="#c9c2b2" stroke-width="2"/>
+      <rect x="592" y="170" width="84" height="20" rx="4" fill="#e8a13c"/>
+      <text x="634" y="184" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#4a3320">CHILDREN'S</text>
+      <text x="634" y="202" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#c9b896" : "#8a7a5a"}">KIDS' BOOKS IN MANY LANGUAGES</text>
+      <rect x="590" y="430" width="72" height="130" rx="5" fill="${night ? "#6b5642" : "#c9a86a"}" stroke="${woodDk}" stroke-width="3"/>
+      ${[0, 1].map((row) => [0, 1, 2].map((i) => `<rect x="${598 + i * 22}" y="${444 + row * 56}" width="18" height="24" rx="2" fill="${spine[(i + row * 3 + 2) % spine.length]}"/><text x="${607 + i * 22}" y="${460 + row * 56}" text-anchor="middle" font-size="9">${["🦊", "🚀", "🐶", "🌲", "🐝", "🚂"][(i + row * 3) % 6]}</text>`).join("")).join("")}
+      <ellipse cx="632" cy="576" rx="46" ry="11" fill="#e8a13c" opacity=".45"/>
+      <rect x="600" y="548" width="14" height="14" rx="2" fill="#e5533d"/><text x="607" y="559" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">A</text>
+      <rect x="616" y="548" width="14" height="14" rx="2" fill="#4361ee"/><text x="623" y="559" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">B</text>
+      <rect x="632" y="548" width="14" height="14" rx="2" fill="#06d6a0"/><text x="639" y="559" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">C</text>
+    </g>
+    <!-- Ellis W. Little Local History Room -->
+    <g>
+      <rect x="676" y="168" width="96" height="20" rx="4" fill="#7a5c3a" stroke="#5d4433" stroke-width="1.5"/>
+      <text x="724" y="181.5" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#f2e2c4">ELLIS W. LITTLE HISTORY ROOM</text>
+      <rect x="678" y="258" width="92" height="130" rx="5" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
+      <rect x="684" y="264" width="80" height="84" fill="#cfe8f7" opacity=".55"/>
+      <path d="M684 306 h80" stroke="${woodDk}" stroke-width="2.5"/>
+      <circle cx="700" cy="286" r="9" fill="#e8dcc8" stroke="#8a6a48" stroke-width="2"/><path d="M695 286 h10 M700 281 v10" stroke="#8a6a48" stroke-width="1.2"/>
+      <rect x="714" y="276" width="20" height="20" fill="#dce8d9" stroke="#8a6a48" stroke-width="2"/><path d="M714 286 l20 -8" stroke="#5fae54" stroke-width="1.6"/>
+      <rect x="690" y="316" width="12" height="26" fill="#e5533d"/><rect x="704" y="316" width="12" height="26" fill="#4361ee"/><rect x="718" y="316" width="12" height="26" fill="#5fae54"/><rect x="732" y="316" width="12" height="26" fill="#ffd166"/>
+      <text x="724" y="362" text-anchor="middle" font-family="Arial" font-size="6" fill="#f2e2c4">MAPS · CITY DIRECTORIES · PHOTOS</text>
+      <!-- reading table beneath -->
+      <rect x="686" y="470" width="76" height="10" rx="3" fill="${night ? "#6b5642" : "#a9825e"}"/>
+      <rect x="692" y="480" width="7" height="56" fill="${woodDk}"/><rect x="749" y="480" width="7" height="56" fill="${woodDk}"/>
+      <path d="M706 466 l10 -8 l10 8 l10 -8 l10 8" stroke="#fffdf5" stroke-width="3" fill="none"/>
+    </g>
+    <!-- free public computers + lend-a-cable + light therapy lamp -->
+    <g>
+      <rect x="742" y="300" width="34" height="60" rx="4" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#c9c2b2" stroke-width="2"/>
+      ${[0, 1, 2].map((i) => `<path d="M${749 + i * 10} 310 q-4 12 2 20" stroke="${["#4361ee", "#06d6a0", "#e5533d"][i]}" stroke-width="2.5" fill="none"/><rect x="${747 + i * 10}" y="330" width="6" height="7" rx="1.5" fill="${["#4361ee", "#06d6a0", "#e5533d"][i]}"/>`).join("")}
+      <text x="759" y="352" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#5d7266">LEND-A-CABLE</text>
+      <rect x="738" y="440" width="42" height="10" rx="3" fill="${night ? "#6b5642" : "#a9825e"}"/>
+      <rect x="742" y="450" width="6" height="86" fill="${woodDk}"/><rect x="770" y="450" width="6" height="86" fill="${woodDk}"/>
+      <rect x="746" y="398" width="32" height="26" rx="3" fill="#2b303b"/><rect x="749" y="401" width="26" height="18" rx="2" fill="#4cc9f0" opacity=".8"/>
+      <rect x="756" y="424" width="12" height="6" fill="#2b303b"/><rect x="748" y="430" width="28" height="5" rx="2" fill="#454c59"/>
+      <g><!-- light therapy lamp -->
+        <rect x="734" y="380" width="4" height="60" fill="#5a6273"/>
+        <rect x="726" y="366" width="20" height="16" rx="4" fill="#fff3d6" stroke="#e8a13c" stroke-width="2"/>
+        <circle cx="736" cy="374" r="14" fill="#ffe9a0" opacity=".28"/>
+      </g>
+    </g>
+    <!-- study-room notice by the door side -->
+    <g>
+      <rect x="128" y="292" width="46" height="58" rx="4" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#1f6f54" stroke-width="2.5"/>
+      <text x="151" y="308" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#1f6f54">STUDY ROOM</text>
+      <text x="151" y="320" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#4a4a58">books at the</text>
+      <text x="151" y="330" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#4a4a58">desk · up to 6</text>
+      <text x="151" y="344" text-anchor="middle" font-size="9">📅</text>
+    </g>`;
+  }
+
+  function libraryHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto Albert St"),
+      { x: 152, emoji: "☎️", label: "Ring the lobby pay phone", fn: () => {
+          beep(660, 0.07, "square"); beep(660, 0.07, "square", 0.16, 0.24);
+          if (!st.done.wplPhone) {
+            st.done.wplPhone = true; GameAPI.save();
+            addCoins(1);
+            toast("☎️ A real public pay phone in the Albert Street entryway — you let it ring twice out of respect, then hang up gently. +1 🪙");
+          } else {
+            toast("☎️ The pay phone rings twice for nobody. Some things are worth keeping.");
+          }
+        } },
+      { x: 245, emoji: "🪪", label: st.done.wplCard ? "Show your library card" : "Get a FREE library card", fn: () => {
+          st.done.wplCard ? wplBagModal() : wplCardCeremony();
+        } },
+      { x: 355, emoji: "📖", label: "Borrow a book — 3 weeks", fn: () => {
+          if (!st.done.wplCard) {
+            toast("📖 Shelves full of books — but first, a FREE library card at the desk! Loans run 3 weeks and renewals are easy.");
+            beep(440, 0.06);
+            return;
+          }
+          st.wplBag = st.wplBag || [];
+          if (st.wplBag.length >= 10) {
+            toast("🎒 Your bag is stuffed! Real WPL lends up to 150 items — books to ice skates — so consider this a compliment.");
+            return;
+          }
+          const t = WPL_BOOKS[gardenI % WPL_BOOKS.length]; gardenI++;
+          const due = wplDue();
+          st.wplBag.push({ t, due });
+          GameAPI.save();
+          if (!st.done.wplBook) { st.done.wplBook = true; addCoins(2); }
+          toast(`📖 Borrowed: ${t} — due ${due}, 3 weeks, renewable at any desk or online.`);
+          beep(523, 0.07); beep(659, 0.09, "sine", 0.05, 0.1);
+        } },
+      { x: 470, emoji: "💿", label: "Borrow a CD, DVD or vinyl", fn: () => {
+          if (!st.done.wplCard) {
+            toast("💿 The AV wall lends CDs, DVDs, vinyl — even Daisy books &amp; readers for blind and low-vision patrons. A free card unlocks it all.");
+            beep(440, 0.06);
+            return;
+          }
+          st.wplBag = st.wplBag || [];
+          if (st.wplBag.length >= 10) {
+            toast("🎒 Ten items out already! (Up to 150 in real life — but one bag at a time keeps the stroll honest.)");
+            return;
+          }
+          const t = WPL_AV[gardenI % WPL_AV.length]; gardenI++;
+          const due = wplDue();
+          st.wplBag.push({ t, due });
+          GameAPI.save();
+          if (!st.done.wplAv) { st.done.wplAv = true; addCoins(1); }
+          toast(`💿 Borrowed: ${t} — a 3-week loan, same as books.`);
+          beep(587, 0.07); beep(740, 0.09, "sine", 0.05, 0.1);
+        } },
+      { x: 570, emoji: "🧸", label: "Story time in the children's corner", fn: () => {
+          const langs = ["English", "French", "Spanish", "Chinese", "Portuguese", "Russian", "Ukrainian", "Amharic"];
+          if (!st.done.wplKids) { st.done.wplKids = true; GameAPI.save(); addCoins(1); }
+          toast(`🧸 Story time! Today's board book gets read in ${langs[gardenI % langs.length]} — the kids' shelf stocks all of them, plus magnet tiles, blocks and one very serious stuffed bear.`);
+          gardenI++;
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.05, 0.09);
+        } },
+      { x: 665, emoji: "🗺️", label: "Peek into the local history room", fn: () => {
+          if (!st.done.wplHist) { st.done.wplHist = true; GameAPI.save(); addCoins(1); }
+          toast("🗺️ The Ellis W. Little Local History Room: maps of Waterloo County, city directories older than your grandparents, and photos of Uptown before it was Uptown. Shh — reverently.");
+        } },
+      { x: 725, emoji: "🖥️", label: "Free computer & lend-a-cable", fn: () => {
+          if (!st.done.wplPc) { st.done.wplPc = true; GameAPI.save(); addCoins(1); }
+          toast("🖥️ Free public computers — no fee, ever — plus the lend-a-cable station: USB-C, Micro-B and Lightning cables to borrow. The light therapy lamp glows for grey winter days.");
         } },
     ];
   }
@@ -1747,7 +2081,7 @@
     ${seams(0, 900)}
     ${crosswalk(826)}${manhole(200)}
     ${mailbox(652, "85")}
-    ${rack(722)}${bin(352)}
+    ${rack(796)}${bin(352)}
     <g transform="translate(566 ${FEET})"> <!-- little library box -->
       <rect x="-14" y="-42" width="28" height="42" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="3"/>
       <rect x="-10" y="-36" width="20" height="15" rx="2" fill="#cfe8f7"/>
@@ -1755,7 +2089,18 @@
       <rect x="-10" y="-16" width="20" height="11" rx="2" fill="#f2ead8"/>
       <text x="0" y="-8" text-anchor="middle" font-size="5.5" fill="#7a5c3e">FREE BOOKS</text>
     </g>
-    <g transform="translate(625 ${FEET})"> <!-- Willis Wheels bike rental -->
+    <g transform="translate(604 ${FEET})"> <!-- Waterloo Public Library wayfinding pylon — 35 Albert St -->
+      <ellipse cx="0" cy="1" rx="12" ry="3" fill="rgba(0,0,0,.12)"/>
+      <rect x="-2.5" y="-96" width="5" height="96" fill="#4a4a58"/>
+      <rect x="-13" y="-104" width="26" height="52" rx="4" fill="#1f6f54" stroke="#124a37" stroke-width="2"/>
+      <text x="0" y="-90" text-anchor="middle" font-size="11">📚</text>
+      <text x="0" y="-81" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#fff">WATERLOO</text>
+      <text x="0" y="-75" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#fff">PUBLIC</text>
+      <text x="0" y="-69" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#fff">LIBRARY</text>
+      <rect x="-11" y="-64" width="22" height="9" rx="2" fill="#ffd166"/>
+      <text x="0" y="-57.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4" fill="#4a3320">35 ALBERT ST</text>
+    </g>
+    <g transform="translate(668 ${FEET})"> <!-- Willis Wheels bike rental -->
       <rect x="-42" y="-74" width="84" height="18" rx="5" fill="#4361ee"/>
       <text x="0" y="-61" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#fff">🚲 WILLIS WHEELS</text>
       <rect x="-38" y="-56" width="4" height="56" fill="#4a4a58"/><rect x="34" y="-56" width="4" height="56" fill="#4a4a58"/>
@@ -3026,7 +3371,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin") })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -3477,6 +3822,8 @@
     "💚 The Starbucks at 95 King St S sits at the corner of King & Willis Way — the directory calls it 'King St. & Willis Way', right near The Waterloo Bell, with outdoor seating, free Wi-Fi and mobile order & pay.",
     "🎬 The Princess Twin at 46 King St N is Uptown's independent picture house — a real neighbourhood cinema worth the walk down King Street, double features and all.",
     "🧭 The BIA directory kiosk on King St N points the way to the real street's neighbours — Pur & Simple, Champa, Katsuya, Failte Irish Pub, Old Goat Books, the Huether, and all the way to Public Square and the ION.",
+    "📚 Waterloo Public Library at 35 Albert St: cards are FREE for Waterloo Region residents, you can borrow up to 150 items — books to ice skates — and it's permanently fine-free. Mon–Thu 9:30–9, Fri & Sat 9:30–5:30, Sun 1–4.",
+    "📚 Inside the main library: free public computers, a bookable study room, study carrels, the Ellis W. Little Local History Room, a book sale that funds programs, a VHS-to-digital converter, a photo scanner, and a light therapy lamp for grey winter days.",
   ];
 
   function ifMarkers(list) {
@@ -5925,6 +6272,7 @@
     timhortons: { svg: timhortonsSvg, hotspots: timhortonsHotspots },
     starbucks: { svg: starbucksSvg, hotspots: starbucksHotspots },
     princessTwin: { svg: princessTwinSvg, hotspots: princessTwinHotspots },
+    library: { svg: librarySvg, hotspots: libraryHotspots },
   };
 
   function openPub() {
