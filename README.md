@@ -377,7 +377,7 @@ Progress auto-saves in your browser (localStorage).
 
 **🔔✨ New street moments** — the ION doors ding with a proud mayoral-style explanation, and a deer considers the picnics at the edge of Waterloo Park.
 
-## 🍺🏫 Round 93 — Ethel's Lounge & MacGregor Public School 🎶📜 (latest)
+## 🍺🏫 Round 93 — Ethel's Lounge & MacGregor Public School 🎶📜
 
 **Two more real Uptown landmarks join the King Street corridor — verified against ethelslounge.com and mcg.wrdsb.ca:**
 
@@ -385,6 +385,15 @@ Progress auto-saves in your browser (localStorage).
 - 🏫 **MacGregor Public School — 32 Central St** — brick pillars, iron gates and a sign at the corner of **King & Central**, where the school has stood since **1820, on Abraham Erb's original farm** (Jonathan Good, first teacher; the log schoolhouse still stands in Waterloo Park as a historic landmark). Inside the classroom: the blackboard (7×8=56, a Grist Mill field-trip doodle), the school-hours sign (8:30–2:50, break 10:30, lunch 1:10), a **French immersion** corner with a proud fleur-de-lis, desks for the school's ~510 students in grades 6–8, the PA announcements board (WRDSB · 519-885-6200) and an "EST. 1820" plaque.
 - 📍 **Placement, honestly** — King Street is fully built out, so both take their true relative positions on the King St N corridor: Ethel's at the north end of the numbered row (past Gold Crown 71, the game's ascending-address edge) and MacGregor's gates at the corridor's King-&-Central corner, next to Starbucks at 95 King St S.
 - ✅ New Round 93 test suite (52 checks — prompts, real menu & specials, trivia/hours, neon, both interiors, interactions, night glow) plus regressions on suites 27/28/32/33/35/67/91/92: all green.
+
+## 🛖 Round 94 — The 1820 Log Schoolhouse Comes to Waterloo Park 📜🕯️ (latest)
+
+**Waterloo's first school — and Ontario's oldest standing schoolhouse — is now a visitable landmark in the park, verified against the City of Waterloo museum, Historic Waterloo and the heritage register:**
+
+- 🛖 **On the ground, in the park** — the log schoolhouse stands at the east end of Waterloo Park (just past the Eby Farm barn): hand-hewn squared logs with **V-notched corners** (locked together without a single nail), lime chinking between the courses, a gable roof, an "EST. 1820" board, and the **two Indigenous grindstones** that stand in front of the real building. Beside it, the interpretive marker carries the **blue-and-gold Ontario Heritage plaque**. The park bench moved lakeside to make room.
+- 📜 **Two hundred years of history** — built in **1820** by Pennsylvania German settlers on land conveyed by **Abraham Erb** (five acres, one rood, 25 perches) at **King & Central**, right where MacGregor stands; **Jonathan Good**, first teacher; winter-only terms taught by farmer-teachers. Outgrew by **1842**, it moved to Greenbush (now Kitchener) and became the home of **Levi Carroll** — born enslaved in Maryland, self-emancipated in **1843** via the Underground Railroad; wife Lucretia and son Charles joined him, and the house sheltered friends seeking temporary freedom. Saved from rot by MPP and park commissioner **Isaac E. Bowman**, it moved to Waterloo Park in **1894**; the last class of 1842 reunited beside it in 1895 with teacher Benjamin Burkholder. Restored by Laurel Vocational students in 1971–72, designated under the Heritage Act on **April 23, 2012**, and opened for Doors Open Waterloo Region in 2012–13.
+- 🚪 **Step inside the one-room school** — log walls with V-notch corners and chinking seams, a cast-iron stove, the **A B C blackboard** (schoolbooks were scarce — lessons went on the board, sometimes in German), a window onto farmland toward King & Central, **one-room desks** for the children who walked up to five miles, the **Levi Carroll** memorial panel, and the heritage plaque on its stand. Five coin-earning interactions, plus two new Uptown facts on the community board.
+- ✅ New Round 94 test suite (35 checks — prompts, both story modals, park presence, interior, all interactions, neighbouring spots) plus regressions on suites 91/92/93: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

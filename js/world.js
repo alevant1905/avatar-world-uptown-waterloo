@@ -22,6 +22,7 @@
     { id: "boutique", x: 1720, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
     { id: "ethels", x: 1775, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
     { id: "macgregor", x: 1845, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
+    { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
     { id: "seven",    x: 1540, icon: "🥐", label: "Seven Shores — Community Cafe", game: "seven" },
     { id: "watami",   x: 1360, icon: "🍣", label: "Watami Sushi — King St.", game: "watami" },
     { id: "daldongnae", x: 1650, icon: "🥓", label: "Daldongnae Korean BBQ — King St.", game: "daldongnae" },
@@ -1159,6 +1160,184 @@
         } },
       { x: 726, emoji: "📚", label: "Borrow from the classroom library", fn: () => {
           toast("📚 The classroom library: adventure, graphic novels, and a dog-eared copy of a book about the War of 1812 — Waterloo County's best-kept chapter.");
+        } },
+    ];
+  }
+
+  /* ---------------- 1820 Log Schoolhouse — Waterloo Park (round 94) ---------------- */
+  function openLogSchool() {
+    showModal(`<div class="result"><div class="big-emoji">🛖📜</div>
+      <h2>1820 Log Schoolhouse — Waterloo Park</h2>
+      <p class="mini-sub">Waterloo's first school and Ontario's oldest standing schoolhouse — hand-hewn squared logs, V-notched corners, lime chinking, not a nail in sight. Built in 1820 by Pennsylvania German settlers on land donated by Abraham Erb at the corner of King & Central, right where MacGregor stands today. The park's own heritage landmark, a short stroll past the picnic tables.</p>
+      <button class="big-btn" id="in-logschool">🚪 Step inside the one-room school</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="log-history">📜 How it came to the park</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="log-carroll">🕯️ The story of Levi Carroll</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just reading the marker</button></div>`);
+    $("#in-logschool").addEventListener("click", () => enterInterior("logschool"));
+    $("#log-history").addEventListener("click", openLogHistory);
+    $("#log-carroll").addEventListener("click", openLogCarroll);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openLogHistory() {
+    showModal(`<div class="result">
+      <h2>📜 From King & Central to the Park</h2>
+      <p class="mini-sub">Two hundred years, two moves and one very determined park commissioner</p>
+      <p>🪵 <b>1820</b> — Abraham Erb conveys five acres, one rood and 25 perches on the south side of Church Street (today's Central St), west of King St, as a common school district. The log schoolhouse goes up; Jonathan Good is the first teacher. School meets in winter months — the teachers are farmers themselves.</p>
+      <p>🏛️ <b>1842</b> — the log school is too small for the growing village, so a stone Central School replaces it. Benjamin Burkholder, the last teacher in the log building, moves across to the new school. The old log building is moved to Greenbush (now Kitchener), beside where K-W Collegiate stands now.</p>
+      <p>🌲 <b>1894</b> — Isaac E. Bowman — MPP, park commissioner and descendant of Abraham Erb — campaigns to save the rotting building. The town buys it and moves it to Waterloo Park the year the park opens. In 1895 the last class of 1842 reunites beside it, with Benjamin Burkholder (number 14, centre of the photograph) as a featured speaker.</p>
+      <p>🔨 <b>1971–72</b> — students of Laurel Vocational School restore the building; in 1995 they write and perform a play called 'A Schoolhouse of Yesteryear'.</p>
+      <p>🪧 <b>2012</b> — designated under Part IV of the Ontario Heritage Act (April 23, 2012). It opens to the public for Doors Open Waterloo Region in 2012 and 2013 — the oldest standing schoolhouse in Ontario, finally getting visitors.</p>
+      <button class="big-btn" id="rok">Two hundred years.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openLogCarroll() {
+    showModal(`<div class="result">
+      <h2>🕯️ Levi Carroll — Freedom Seeker</h2>
+      <p class="mini-sub">The log schoolhouse's second life — and why it stands in the park as a tribute to education and Black resilience</p>
+      <p>🔗 <b>1843</b> — Levi Carroll, born into enslavement in Maryland, makes himself free and crosses into Canada via the Underground Railroad. The log schoolhouse at Greenbush becomes his home.</p>
+      <p>👨‍👩‍👦 <b>Family</b> — his wife Lucretia and young son Charles join him. He later marries Margaret, and the little log house becomes home to her children too.</p>
+      <p>🏠 <b>1860</b> — Levi buys the King Street land that includes the schoolhouse, where he has now lived some 17 years. It serves as a place for friends seeking temporary shelter — a quiet station on the road to freedom.</p>
+      <p>📜 <b>1891–94</b> — Levi sells the land to the school board but lives in the log house two more years. In 1894 the building is moved to Waterloo Park, where it stands today: a tribute to the legacy of education, and to the people who found freedom here.</p>
+      <button class="big-btn" id="rok">Remembered.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function logSchoolSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const logA = night ? "#7a5c34" : "#a9825e";
+    const logB = night ? "#6b4f2c" : "#9a7550";
+    const seam = night ? "#4a3620" : "#7a5c3e";
+    const chink = night ? "#9a8a68" : "#e3d7bd";
+    const floor = night ? "#4a3624" : "#8a6a48";
+    const floorLn = night ? "#3a2a1c" : "#6e5233";
+    const logs = Array.from({ length: 6 }, (_, i) => {
+      const y = i * 78;
+      return `<rect x="-16" y="${y}" width="812" height="70" rx="22" fill="${i % 2 ? logB : logA}" stroke="${seam}" stroke-width="2"/>
+        <path d="M-16 ${y + 71} h812" stroke="${chink}" stroke-width="5" opacity=".5"/>
+        <path d="M-16 ${y + 10} l18 25 l-18 25 Z" fill="${seam}" opacity=".85"/>
+        <path d="M796 ${y + 10} l-18 25 l18 25 Z" fill="${seam}" opacity=".85"/>
+        <path d="M80 ${y + 22} q110 9 220 0 M430 ${y + 46} q130 -10 260 0" stroke="${seam}" stroke-width="1.5" fill="none" opacity=".45"/>`;
+    }).join("");
+    return `
+    <rect width="780" height="470" fill="${logA}"/>
+    ${logs}
+    <text x="390" y="44" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="#f7edd8">🛖 1820 LOG SCHOOLHOUSE · WATERLOO PARK</text>
+    <text x="390" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#e8dcc0">WATERLOO'S FIRST SCHOOL · ONTARIO'S OLDEST STANDING SCHOOLHOUSE · HERITAGE DESIGNATED 2012</text>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 514 h780 M0 558 h780 M0 602 h780 M95 470 v170 M250 470 v170 M400 470 v170 M550 470 v170 M700 470 v170" stroke="${floorLn}" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <!-- door back into Waterloo Park -->
+    <rect x="46" y="150" width="76" height="410" rx="5" fill="#5d3823"/>
+    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
+    <path d="M84 158 V394" stroke="#5d3823" stroke-width="3"/>
+    ${ifWeatherBits(55, 162, 58, 228)}
+    <rect x="53" y="400" width="62" height="154" rx="3" fill="#6e4a2e"/>
+    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
+    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#5d3823">WATERLOO PARK</text>
+    <!-- the cast-iron stove -->
+    <g>
+      <rect x="176" y="120" width="10" height="216" fill="#2b2d31"/>
+      <rect x="146" y="330" width="70" height="10" rx="5" fill="#3a3d44"/>
+      <rect x="146" y="336" width="70" height="140" rx="10" fill="#2b2d31"/>
+      <rect x="156" y="356" width="50" height="52" rx="6" fill="#17181c"/>
+      <rect x="163" y="366" width="36" height="32" rx="4" fill="#e5533d"/>
+      <path d="M163 398 h36" stroke="#ffd166" stroke-width="3"/>
+      <rect x="152" y="476" width="12" height="26" fill="#2b2d31"/><rect x="208" y="476" width="12" height="26" fill="#2b2d31"/>
+    </g>
+    <!-- the blackboard -->
+    <g>
+      <rect x="245" y="170" width="130" height="170" rx="8" fill="#7a5c48" stroke="#5d452c" stroke-width="3"/>
+      <rect x="253" y="178" width="114" height="146" rx="4" fill="#2b3a2e"/>
+      <text x="310" y="206" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#f2ead6">A B C</text>
+      <text x="310" y="228" text-anchor="middle" font-family="Arial" font-size="9" fill="#ffd166">WATERLOO'S</text>
+      <text x="310" y="240" text-anchor="middle" font-family="Arial" font-size="9" fill="#ffd166">FIRST SCHOOL</text>
+      <path d="M265 252 h90" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
+      <text x="310" y="270" text-anchor="middle" font-family="Arial" font-size="8" fill="#f2ead6">est. 1820 · winter terms</text>
+      <text x="310" y="284" text-anchor="middle" font-family="Arial" font-size="8" fill="#4cc9f0">first teacher: Jonathan Good</text>
+      <text x="310" y="300" text-anchor="middle" font-size="11">🪵</text>
+      <rect x="253" y="328" width="114" height="8" rx="3" fill="#5d452c"/>
+      <rect x="262" y="330" width="26" height="4" rx="2" fill="#f2ead6"/><rect x="296" y="330" width="18" height="4" rx="2" fill="#ffd166"/>
+    </g>
+    <!-- window onto the park -->
+    <g>
+      <rect x="415" y="160" width="92" height="150" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
+      <rect x="423" y="168" width="76" height="134" rx="3" fill="#cfe8f7"/>
+      <circle cx="446" cy="196" r="10" fill="#ffd166" opacity=".9"/>
+      <path d="M423 262 q20 -14 40 -4 q22 -12 36 2 v42 h-76 Z" fill="#8fd07c"/>
+      <path d="M423 290 q30 -8 76 0 v12 h-76 Z" fill="#7fc8e8"/>
+      <path d="M461 168 v134 M423 235 h76" stroke="#f2ead6" stroke-width="3"/>
+      ${ifWeatherBits(425, 172, 72, 120)}
+    </g>
+    <!-- the Levi Carroll panel -->
+    <g>
+      <rect x="600" y="170" width="100" height="140" rx="6" fill="#5d452c" stroke="#4a3620" stroke-width="3"/>
+      <rect x="608" y="178" width="84" height="96" rx="4" fill="#f2ead6"/>
+      <circle cx="650" cy="212" r="16" fill="#8a5a44"/>
+      <path d="M634 210 q16 -14 32 0 l-3 -10 q-13 -8 -26 0 Z" fill="#2b2118"/>
+      <path d="M636 262 q14 -22 28 0 Z" fill="#4361ee"/>
+      <text x="650" y="290" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f2ead6">LEVI CARROLL</text>
+      <text x="650" y="302" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">FREEDOM SEEKER · 1843</text>
+    </g>
+    <!-- one-room desks -->
+    <g>
+      ${[490, 560].map((dx) => `<g>
+        <rect x="${dx}" y="430" width="62" height="9" rx="3" fill="#a9825e" stroke="#7a5c3e" stroke-width="1.6"/>
+        <rect x="${dx + 4}" y="439" width="8" height="66" fill="#7a5c48"/>
+        <rect x="${dx + 50}" y="439" width="8" height="66" fill="#7a5c48"/>
+        <rect x="${dx - 8}" y="470" width="30" height="7" rx="3" fill="#8a6a48"/>
+        <rect x="${dx - 6}" y="477" width="6" height="28" fill="#6e5233"/>
+        <rect x="${dx + 14}" y="477" width="6" height="28" fill="#6e5233"/>
+        <rect x="${dx + 40}" y="418" width="13" height="12" rx="2" fill="#2b2d31"/>
+        <path d="M${dx + 12} 424 h16 M${dx + 12} 428 h12" stroke="#f2ead6" stroke-width="1.6"/>
+      </g>`).join("")}
+    </g>
+    <!-- the heritage plaque on its stand -->
+    <g>
+      <path d="M712 540 L726 434 M752 540 L738 434" stroke="#6e5233" stroke-width="6"/>
+      <rect x="704" y="420" width="56" height="70" rx="6" fill="#8a6a48" stroke="#5d452c" stroke-width="3"/>
+      <rect x="710" y="428" width="44" height="54" rx="4" fill="#1d3557"/>
+      <text x="732" y="444" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ONTARIO</text>
+      <text x="732" y="454" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">HERITAGE</text>
+      <text x="732" y="468" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2ead6">LOG SCHOOL</text>
+      <text x="732" y="476" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2ead6">HOUSE · 1820</text>
+    </g>`;
+  }
+
+  function logSchoolHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back into Waterloo Park"),
+      { x: 175, emoji: "🪵", label: "Touch the hand-hewn logs", fn: () => {
+          if (!st.done.logschoolLogs) { st.done.logschoolLogs = true; GameAPI.save(); addCoins(1); }
+          toast("🪵 Hand-hewn squared logs, V-notched at the corners so they lock without a single nail — gaps stuffed with wood shims and chinked with lime mortar. Two centuries of weather, still standing. +1 🪙");
+          beep(196, 0.09, "sine"); beep(262, 0.07, "sine", 0.06, 0.09);
+        } },
+      { x: 310, emoji: "🖍️", label: "Read the blackboard", fn: () => {
+          if (!st.done.logschoolBoard) { st.done.logschoolBoard = true; GameAPI.save(); addCoins(1); }
+          toast("🖍️ 'A B C — est. 1820.' Schoolbooks were scarce, so lessons went on the board — sometimes in German, the settlers' own tongue. Jonathan Good, the first teacher, started right here. +1 🪙");
+        } },
+      { x: 460, emoji: "🪟", label: "Peek out the window", fn: () => {
+          toast("🪟 From this window you'd see open farmland toward King & Central — less than a mile to the stone school that became MacGregor. Silver Lake glitters the other way.");
+          beep(523, 0.06, "triangle");
+        } },
+      { x: 560, emoji: "🪑", label: "Sit at a one-room desk", fn: () => {
+          if (!st.done.logschoolDesk) { st.done.logschoolDesk = true; GameAPI.save(); addCoins(1); }
+          toast("🪑 You slide onto a one-room desk. For 23 years Waterloo's schoolchildren sat here — some walking up to five miles from the farms, winter-only terms, hornbook and all. +1 🪙");
+        } },
+      { x: 660, emoji: "🕯️", label: "Read the Levi Carroll panel", fn: () => {
+          if (!st.done.logschoolCarroll) { st.done.logschoolCarroll = true; GameAPI.save(); addCoins(1); }
+          toast("🕯️ Levi Carroll was born enslaved in Maryland and made himself free in 1843, crossing into Canada via the Underground Railroad. The log schoolhouse became his home — and a place where friends seeking shelter could stay. +1 🪙");
+          beep(330, 0.08, "sine"); beep(392, 0.1, "sine", 0.06, 0.09);
+        } },
+      { x: 730, emoji: "🪧", label: "Read the heritage plaque", fn: () => {
+          if (!st.done.logschoolPlaque) { st.done.logschoolPlaque = true; GameAPI.save(); addCoins(1); }
+          toast("🪧 The blue-and-gold Ontario plaque: designated under the Heritage Act on April 23, 2012 — the oldest standing schoolhouse in Ontario, saved from rot by one determined park commissioner. +1 🪙");
         } },
     ];
   }
@@ -2812,7 +2991,7 @@
         <path d="M-4 -26 q4 -8 8 0" stroke="#e5533d" stroke-width="3" fill="none"/>
       </g>
     </g>
-    ${tree(2620, FEET - 60, 1.1)}${tree(2980, FEET - 60, .9)}${tree(3240, FEET - 60, 1)}${tree(3540, FEET - 60, 1.15)}
+    ${tree(2620, FEET - 60, 1.1)}${tree(2980, FEET - 60, .9)}${tree(3240, FEET - 60, 1)}${tree(3466, FEET - 60, 1.15)}
     <!-- lake life -->
     <!-- splash pad -->
     <g transform="translate(2565 ${FEET})">
@@ -2829,7 +3008,7 @@
       <path d="M2596 540 q-4 -22 2 -34 M2604 540 q2 -18 -2 -30 M2612 540 q4 -20 0 -32"/>
     </g>
     ${catNap(3170, 0.9)}
-    ${bench(3490)}
+    ${bench(2800)}
     <!-- picnic table -->
     <g transform="translate(3205 ${FEET})">
       <rect x="-34" y="-26" width="68" height="7" rx="3" fill="#a9825e"/>
@@ -2857,7 +3036,43 @@
       <ellipse cx="34" cy="-6" rx="9" ry="3.5" fill="#e5533d"/>
       <path d="M-40 -4 q3 -4 6 0 M-28 -8 q3 -4 6 0" stroke="#b07f4f" stroke-width="2.5" fill="none"/>
     </g>
-    <g fill="#f4978e"><circle cx="2760" cy="602" r="5"/><circle cx="3180" cy="596" r="5"/></g>`;
+    <g fill="#f4978e"><circle cx="2760" cy="602" r="5"/><circle cx="3180" cy="596" r="5"/></g>
+    <!-- round 94: 1820 log schoolhouse — Waterloo's first school, heritage landmark -->
+    <g transform="translate(3540 ${FEET})">
+      <!-- interpretive marker with the blue & gold Ontario plaque -->
+      <g transform="translate(-96 0)">
+        <rect x="-3" y="-40" width="6" height="40" fill="#7a5c48"/>
+        <rect x="-27" y="-68" width="54" height="32" rx="4" fill="#6e5233" stroke="#4a3620" stroke-width="2"/>
+        <text x="0" y="-58" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#f2ead6">1820 LOG</text>
+        <text x="0" y="-50" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#f2ead6">SCHOOLHOUSE</text>
+        <rect x="-21" y="-45" width="42" height="8" rx="2" fill="#1d3557" stroke="#ffd166" stroke-width="1"/>
+        <text x="0" y="-39" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.2" fill="#ffd166">ONTARIO HERITAGE</text>
+      </g>
+      <!-- hand-hewn squared logs: V-notched ends, lime chinking -->
+      ${[0, 1, 2, 3].map((i) => {
+        const y = -58 + i * 14.5;
+        return `<g>
+          <rect x="-66" y="${y}" width="132" height="13.5" rx="6" fill="${i % 2 ? "#9a7550" : "#a9825e"}" stroke="#7a5c3e" stroke-width="1"/>
+          ${i < 3 ? `<path d="M-66 ${y + 14} h132" stroke="#e3d7bd" stroke-width="1.6" opacity=".75"/>` : ""}
+          <path d="M-66 ${y} l8 6.75 l-8 6.75 Z" fill="#5d452c"/>
+          <path d="M66 ${y} l-8 6.75 l8 6.75 Z" fill="#5d452c"/>
+        </g>`;
+      }).join("")}
+      <!-- gable roof -->
+      <path d="M-76 -56 L0 -98 L76 -56 Z" fill="#8a6a48" stroke="#5d452c" stroke-width="3"/>
+      <path d="M-56 -67 L0 -98 L56 -67" fill="none" stroke="#6e5233" stroke-width="2" opacity=".7"/>
+      <!-- EST. 1820 board, door & window -->
+      <rect x="-60" y="-50" width="42" height="15" rx="3" fill="#f2ead6" stroke="#7a5c48" stroke-width="1.6"/>
+      <text x="-39" y="-40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7" fill="#5d452c">EST. 1820</text>
+      <rect x="-12" y="-40" width="26" height="40" rx="3" fill="#5d3823" stroke="#4a2e1c" stroke-width="1.6"/>
+      <circle cx="9" cy="-20" r="1.8" fill="#ffd166"/>
+      <rect x="24" y="-44" width="26" height="24" rx="3" fill="#cfe8f7" stroke="#f2ead6" stroke-width="2.5"/>
+      <path d="M37 -44 v24 M24 -32 h26" stroke="#f2ead6" stroke-width="1.6"/>
+      <!-- the Indigenous grindstones that stand in front of the real building -->
+      <ellipse cx="-38" cy="-2" rx="12" ry="4.5" fill="#9aa0a8" stroke="#6e747c" stroke-width="1.8"/>
+      <ellipse cx="-38" cy="-3" rx="4" ry="1.6" fill="#6e747c"/>
+      <ellipse cx="28" cy="-1" rx="9" ry="3.6" fill="#8b9099" stroke="#6e747c" stroke-width="1.8"/>
+    </g>`;
 
     /* --- district 5: Laurel Trail (east end) --- */
     let laurel = `
@@ -3781,7 +3996,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -4236,6 +4451,8 @@
     "📚 Inside the main library: free public computers, a bookable study room, study carrels, the Ellis W. Little Local History Room, a book sale that funds programs, a VHS-to-digital converter, a photo scanner, and a light therapy lamp for grey winter days.",
     "🍺 Ethel's Lounge at 114 King St N has been legendary since 1994 — its neon sign with the tipped martini glass was rescued from Ethel's, a Detroit R&B & soul club. Wings are brined, smoked and grilled, never fried, and Sunday trivia starts at 7 pm.",
     "🏫 MacGregor Public School (32 Central St, grades 6–8, French immersion) began on Abraham Erb's farm at King & Central: Erb built a log schoolhouse there in 1820 and Jonathan Good was the first teacher. The log school still stands in Waterloo Park as a historic landmark.",
+    "🛖 The 1820 Log Schoolhouse in Waterloo Park is the oldest standing schoolhouse in Ontario — hand-hewn squared logs with V-notched corners, chinked with lime mortar, not a nail in sight. It stood at King & Central until 1842, when the stone Central School replaced it.",
+    "🕯️ Between school and the park, the log schoolhouse was the home of Levi Carroll — born enslaved in Maryland, self-emancipated in 1843 via the Underground Railroad. Isaac E. Bowman campaigned to save it and the town moved it to the park in 1894. Today it stands as a tribute to education and Black resilience.",
   ];
 
   function ifMarkers(list) {
@@ -6687,6 +6904,7 @@
     library: { svg: librarySvg, hotspots: libraryHotspots },
     ethels: { svg: ethelsSvg, hotspots: ethelsHotspots },
     macgregor: { svg: macGregorSvg, hotspots: macGregorHotspots },
+    logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
   };
 
   function openPub() {
