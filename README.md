@@ -543,7 +543,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (the marinating story · Kepler & the asymmetry).
 - ✅ New Round 107 test suite (28 checks — spot & story, meaning, ringing, seven-point Square band, corridor regressions, facts) plus regressions on suites 91–106: all green.
 
-## 🕯️ Round 108 — Triad: The Missing Bronze · A Memorial at the Parkade 💔🕯️ (latest)
+## 🕯️ Round 108 — Triad: The Missing Bronze · A Memorial at the Parkade 💔🕯️
 
 **Uptown's real current-events moment, handled with the respect it deserves — the true story of Ann Roberts' stolen Triad, verified against CityNews, CBC and the City of Waterloo's news of November 2026:**
 
@@ -554,6 +554,16 @@ Progress auto-saves in your browser (localStorage).
 - 🕯️ **Leave a candle** — a quiet interaction button: the first candle earns +2 🪙 ("tonight the whole square hopes it finds its way home"); every candle after flickers gently, no coins. No jokes — the theft is real, recent, and unresolved.
 - 📌 Two new Uptown facts join the community board (the first commission · the theft & the tip line).
 - ✅ New Round 108 test suite (27 checks — spot & story, meaning/artist/family/city, candles, seven-point Parkade band, corridor regressions, facts) plus regressions on suites 91–107: all green.
+
+## 🛂 Round 109 — Uptown Passport: A Stamp at Every Spot 🛂🗺️ (latest)
+
+**The whole uptown becomes a stamp rally — every one of the game's 44 spots is now a passport stamp, and the collection lives in the Trophy Cabinet:**
+
+- 🛂 **Stamp as you go** — press E at any spot and your passport is stamped: a little chime and a toast — "🛂 Passport stamped — 7/44: 🔔 The Waterloo Bell…". Revisit a spot and the stamp never doubles.
+- 🗺️ **The cabinet grows a passport section** — the 🏆 Trophy Cabinet now opens onto the full **Uptown Passport**: stamped spots show their real icon and name (1858 Caesar Bar, the Waterloo Bell, the Triad memorial…), unvisited ones stay locked behind "??? — keep exploring Uptown", with a live **Stamps: n/44** counter.
+- 🔢 **Dynamic by design** — the stamp list is generated from the spot table itself, so every future spot automatically joins the passport; no hand-maintained checklist to fall out of date.
+- 🏆 **An eleventh trophy** — complete all 44 stamps and the **Uptown Passport** trophy fires with confetti and the ceremony: "UPTOWN PASSPORT — COMPLETE!… from the Carnegie Library to the missing plinth at the Parkade. Cafés, landmarks, parks and public art: you've been everywhere, and the whole uptown knows it."
+- ✅ New Round 109 test suite (28 checks — first stamp & no double-stamps, an eight-stop tour, the cabinet section, the 44/44 completion ceremony, corridor regressions, wiring) plus regressions on suites 91–108: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

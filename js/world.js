@@ -345,7 +345,34 @@
     { key: "collection", icon: "👒", n: "Uptown Collection", d: "Own the full Willis Way Wears collection." },
     { key: "holidayHero", icon: "🎄", n: "Holiday Hero", d: "Wrap gifts at the Winter Market and light the tree at number 85." },
     { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 20 of Uptown's hidden street moments." },
+    { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
   ];
+
+  /* ---------------- round 109: Uptown Passport — a stamp at every spot ---------------- */
+  const SPOT_IDS = SPOTS.map((s) => s.id).filter(Boolean);
+  const SPOT_ID_SET = new Set(SPOT_IDS);
+  function stampPassport(spot) {
+    const st = GameAPI.state;
+    if (!st.passport) st.passport = [];
+    if (st.passport.includes(spot.id)) return;
+    st.passport.push(spot.id);
+    GameAPI.save();
+    const total = SPOT_IDS.length;
+    if (st.passport.length >= total) {
+      if (!st.done.passport) {
+        st.done.passport = true; GameAPI.save();
+        confetti(); sfx.trophy();
+        showModal(`<div class="trophy"><div class="cup">🛂</div>
+          <h2>UPTOWN PASSPORT — COMPLETE!</h2>
+          <p>Every stamp in Uptown Waterloo — all ${total} of them, from the Carnegie Library to the missing plinth at the Parkade. Cafés, landmarks, parks and public art: you've been everywhere, and the whole uptown knows it.</p>
+          <button class="big-btn" id="rok">Stamp it officially 🛂</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      }
+      return;
+    }
+    toast(`🛂 Passport stamped — ${st.passport.length}/${total}: ${spot.icon} ${spot.label}`);
+    beep(523, 0.1, "sine"); beep(659, 0.12, "sine", 0.07);
+  }
 
   function openTrophies() {
     const st = GameAPI.state;
@@ -353,6 +380,11 @@
     showModal(`<h2>🏆 Trophy Cabinet</h2>
       <p class="mini-sub">Shelf earned: ${n}/${TROPHY_SHELF.length} — every spot tells a Uptown story.</p>
       ${TROPHY_SHELF.map((t) => `<div class="trophy-row ${st.done[t.key] ? "earned" : ""}">${st.done[t.key] ? t.icon : "🔒"} <b>${st.done[t.key] ? t.n : "???"}</b><span>${st.done[t.key] ? t.d : "Keep exploring to earn this one."}</span></div>`).join("")}
+      <h2 style="margin-top:14px">🛂 Uptown Passport</h2>
+      <p class="mini-sub">Stamps: ${(st.passport || []).length}/${SPOT_IDS.length} — press E at every spot on the street to collect them all.</p>
+      ${SPOTS.map((s) => (st.passport || []).includes(s.id)
+        ? `<div class="trophy-row earned">${s.icon} <b>${s.label}</b></div>`
+        : `<div class="trophy-row">🔒 <b>??? — keep exploring Uptown</b></div>`).join("")}
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Back to the street</button>`);
     $("#rok").addEventListener("click", closeModal);
@@ -6091,6 +6123,7 @@
     }
     if (busRide) return;
     ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad })[near.o.game]();
+    if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
