@@ -516,7 +516,7 @@ Progress auto-saves in your browser (localStorage).
 - 📌 Two new Uptown facts join the community board (oven-to-table & the 3 AM weekend window · the daily feature rotation + The Mama).
 - ✅ New Round 105 test suite (41 checks — spot & intro modal, bagel board, late nights, six-point tenant band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–104: all green.
 
-## 🍹 Round 106 — 1858 Caesar Bar, 90 King St N 🇨🇦🍹 (latest)
+## 🍹 Round 106 — 1858 Caesar Bar, 90 King St N 🇨🇦🍹
 
 **Canada's #1 Caesar Bar joins Uptown — the real 48-signature menu, the $120 Big One, twice-daily happy hour prices, trivia nights and Leafs game nights, all verified against 1858.ca and the bar's current listings:**
 
@@ -529,6 +529,19 @@ Progress auto-saves in your browser (localStorage).
 - 🏪 **The enterable interior** — seven stations, seven coins: the **build-your-own bar** (rims, garnish skewers), the **signature wall**, **The Big One** under its sparkler, the **kitchen pass**, the **happy hour board**, the **events board**, and the **retail shelf**.
 - 📌 Two new Uptown facts join the community board (The Big One · the 48 signatures & the Walkers).
 - ✅ New Round 106 test suite (41 checks — spot & intro, full menu, happy hour/events, five-point gateway band, seven interior hotspots, facts, corridor regressions) plus regressions on suites 91–105: all green.
+
+## 🔔 Round 107 — The Waterloo Bell, Bell for Kepler · Public Square 🗿🪐 (latest)
+
+**Uptown's real public-art landmark becomes ringable — the whole true story of Royden Rabinowitch's corten-steel Bell, verified against the City of Waterloo's public-art registry and the artist's own words:**
+
+- 📍 **On the square** — the Bell spot (🔔 x≈2430) sits exactly where the real Bell stands: Waterloo Public Square, the corner of **King Street South & Willis Way** (75 King St S), in the gap between the busker (2355) and the ION memory game (2555) — a ≈100px window with no NPC interference. The little decorative bell was rebuilt as the real thing: **10 feet of corten steel, asymmetric** — head, body and legs slightly out of balance — with barrel-stave seams, hoop bands and a "BELL FOR KEPLER · RABINOWITCH · 2009" plaque.
+- 🗿 **The real story** — 6,750 pounds cut, rolled, fitted and welded over **30 days by Double R Steel** for sculptor **Royden Rabinowitch O.C.** (Officer of the Order of Canada; Governor General's Award in Visual and Media Arts, 2012).
+- 🧪 **It marinated at IQC** — before its permanent home, the sculpture oxidized and "marinated" in the intellectual ferment of the **Institute for Quantum Computing** at the University of Waterloo until the end of May 2009.
+- 🪐 **Bell for Kepler** — a tribute to agricultural traditions, faith and knowledge: the balance between faith and science in our modern world, as **Johannes Kepler** kept it — and coincidentally, the Kepler space telescope launched the very week of Rabinowitch's IQC lecture.
+- 🛢️ **Barrels & balance** — the parts refer to barrel staves and hoops, domestic/agricultural/industrial Waterloo artefacts; the asymmetry is "like humans or communities in motion… finding a new balance and movement forward." Bells gather civic and faith communities to celebrate, inform, debate — or sound the alarm.
+- 🔔 **Ring it** — a Ring the Bell button answers with a three-note peal and +2 🪙 the first time ("the call to gather rolls across Public Square"), and a sympathetic BRRRONG ever after.
+- 📌 Two new Uptown facts join the community board (the marinating story · Kepler & the asymmetry).
+- ✅ New Round 107 test suite (28 checks — spot & story, meaning, ringing, seven-point Square band, corridor regressions, facts) plus regressions on suites 91–106: all green.
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

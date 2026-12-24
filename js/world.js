@@ -28,6 +28,7 @@
     { id: "carryon", x: 1210, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1597, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
     { id: "caesar1858", x: 890, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
+    { id: "bell", x: 2430, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
     { id: "oldfirehall", x: 1320, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
     { id: "abeerb", x: 2060, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
     { id: "mortys", x: 930, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
@@ -2120,6 +2121,34 @@
     ];
   }
 
+  /* ---------------- The Waterloo Bell — Bell for Kepler (round 107) ---------------- */
+  function openBell() {
+    showModal(`<div class="result"><div class="big-emoji">🔔</div>
+      <h2>The Waterloo Bell — Bell for Kepler</h2>
+      <p class="mini-sub">Public art at Waterloo Public Square · the corner of King Street South &amp; Willis Way · installed May 2009</p>
+      <p>🗿 <b>The Bell</b> — 10 feet of <b>corten steel</b>, 6,750 pounds, cut, rolled, fitted and welded over 30 days by Double R Steel for internationally renowned sculptor <b>Royden Rabinowitch O.C.</b> (Officer of the Order of Canada; Governor General's Award in Visual and Media Arts, 2012).</p>
+      <p>🧪 <b>It marinated at IQC</b> — before its permanent home, the 10-foot sculpture oxidized and "marinated" in the intellectual ferment of the <b>Institute for Quantum Computing</b> at the University of Waterloo until the end of May 2009.</p>
+      <p>🪐 <b>Bell for Kepler</b> — a tribute to agricultural traditions, faith and knowledge: the balance between faith and science in our modern world, as <b>Johannes Kepler</b> — mathematician, astronomer and astrologer of the 17th-century scientific revolution — kept it. Coincidence or not, the Kepler space telescope launched the very week of Rabinowitch's IQC lecture.</p>
+      <p>🛢️ <b>Barrel staves &amp; hoops</b> — the parts refer to the shapes of barrel staves and hoops: barrels are domestic, agricultural, industrial and commercial Waterloo artefacts. And the Bell is <b>asymmetric</b> — head, body and legs slightly out of balance, "like humans or communities in motion," accommodating something new and finding a new balance and movement forward.</p>
+      <p>🔔 <b>A call to gather</b> — humans have used bells to gather civic and faith communities to celebrate, inform and debate, or to sound the alarm. The Waterloo Bell is the square's call to gather, celebrate and commune as citizens.</p>
+      <button class="big-btn" id="bell-ring">🔔 Ring the Bell</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Leave it ringing</button>
+      <p class="tiny">Corten steel · Royden Rabinowitch · 2009 · City of Waterloo public art · King &amp; Willis Way, 75 King St S.</p></div>`);
+    $("#bell-ring").addEventListener("click", () => {
+      const stt = GameAPI.state;
+      if (!stt.done.bellRing) {
+        stt.done.bellRing = true; GameAPI.save(); addCoins(2);
+        toast("🔔 You ring the Waterloo Bell — the call to gather rolls across Public Square. Buskers look up, the rink skips a beat, and somewhere a telescope keeps orbiting. +2 🪙");
+      } else {
+        toast("🔔 BRRRONG! The asymmetric Bell hums — head, body and legs all finding their balance again. The square answers.");
+      }
+      beep(196, 0.25, "sine"); beep(294, 0.2, "sine", 0.05, 0.3); beep(392, 0.18, "sine", 0.1, 0.25);
+      heartBurst(2430, 430);
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   /* ---------------- Morty's Pub — 272 King St N (round 99) ---------------- */
   function openMortys() {
     showModal(`<div class="result"><div class="big-emoji">🍗🍺</div>
@@ -3846,11 +3875,21 @@
           <rect x="${r % 2 ? 1722 : 1790}" y="${oy + 16}" width="34" height="15" rx="5" fill="${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"][r]}"/>
           <circle cx="${r % 2 ? 1730 : 1798}" cy="${oy + 33}" r="4" fill="#2b2d42"/><circle cx="${r % 2 ? 1748 : 1816}" cy="${oy + 33}" r="4" fill="#2b2d42"/>`;
       }).join("")}
-      <!-- The Waterloo Bell — public art on the square -->
-      <rect x="1516" y="518" width="28" height="42" rx="3" fill="#7a5c48"/>
-      <path d="M1522 518 Q1530 486 1538 518 Z" fill="#b08d3e"/>
-      <rect x="1528" y="480" width="4" height="10" fill="#8a6d2f"/>
-      <text x="1530" y="550" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#f2ead6">WATERLOO BELL</text>
+      <!-- round 107: The Waterloo Bell — Bell for Kepler (Royden Rabinowitch, 2009).
+           10 feet of corten steel, 6,750 lbs, asymmetric: head, body and legs slightly
+           out of balance "like humans or communities in motion"; barrel-stave seams and
+           hoop bands — domestic, agricultural, industrial Waterloo artefacts. -->
+      <g>
+        <rect x="1496" y="550" width="68" height="10" rx="2" fill="#7a5c48" stroke="#5d4433" stroke-width="1.5"/>
+        <path d="M1508 504 h46 v44 h-46 Z" fill="#9c5a33" stroke="#6e3f22" stroke-width="2"/>
+        <path d="M1512 460 h38 v44 h-38 Z" fill="#a5623a" stroke="#6e3f22" stroke-width="2"/>
+        <path d="M1516 430 h30 v30 h-30 Z" fill="#b06a3e" stroke="#6e3f22" stroke-width="2"/>
+        <path d="M1510 500 h50 v6 h-50 Z" fill="#6e4a2a"/><path d="M1508 456 h46 v6 h-46 Z" fill="#6e4a2a"/>
+        <path d="M1518 504 v44 M1530 504 v44 M1542 504 v44 M1522 460 v44 M1534 460 v44 M1526 430 v30 M1536 430 v30" stroke="#6e3f22" stroke-width="1.2" opacity=".75"/>
+        <path d="M1520 432 Q1531 418 1542 432" fill="none" stroke="#6e4a2a" stroke-width="2.5"/>
+        <ellipse cx="1531" cy="548" rx="23" ry="4.5" fill="#3d2417"/>
+        <text x="1530" y="558" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#f2ead6">🔔 BELL FOR KEPLER · RABINOWITCH · 2009</text>
+      </g>
     </g>`;
   }
 
@@ -6000,7 +6039,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858 })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -6439,6 +6478,8 @@
     "🥯 Poppy's feature-bagel board changes daily — dill/cheddar/asiago Monday, pretzel Tuesday, apple pie Thursday, jalapeño cheddar Friday — and The Mama pairs any bagel with any schmear.",
     "🍹 The Big One at 1858 Caesar Bar (90 King St N) is a $120 mountain of pub fare — snow crab legs, lobster tail, chicken wings, a giant pretzel and meat skewers — 45 minutes to assemble, served in a souvenir mug with a sparkler lit and AC/DC's Thunderstruck blasting.",
     "🍹 1858 Caesar Bar pours 48 Signature Caesars — or Build Your Own, down to the rim, the garnish skewer and every flavour in between. Home of Canada's national cocktail, owned by Piper & Libby Walker since October 2025.",
+    "🔔 The Waterloo Bell — Bell for Kepler is 10 feet of corten steel (6,750 lbs) by Royden Rabinowitch O.C., built by Double R Steel over 30 days — and it 'marinated' at the Institute for Quantum Computing until May 2009 before finding its home at King & Willis Way.",
+    "🔔 Bell for Kepler honours Johannes Kepler's balance of faith and science, and its asymmetric head, body and legs are 'like humans or communities in motion' — barrel staves and hoops for a Waterloo built on barrels.",
     "💿 Lost Vessel at 13 King St N is vintage AND vinyl — secondhand threads and records under one roof.",
     "🐐 Old Goat Books relocated to 8 William Street East after the 2024 fire — the densely-packed shelves, the buy/sell/trade flow and the hunt all carried on.",
     "📚 The Carnegie Library at 40 Albert St opened on November 1, 1905 — Andrew Carnegie's $10,000 grant, requested by Mayor David Bean. Its cornerstone still reads 'Carnegie' and '1903'.",
