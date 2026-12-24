@@ -385,7 +385,17 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 82 — Real History & Real Landmarks: The Huether and the Princess Tell the Truth 🏛️🎬 (latest)
+## 🎨 Round 83 — The Real King St Roster: Every Business on the Directory Is Real 🧭🗺️ (latest)
+
+**The BIA directory kiosk now lists Uptown Waterloo's actual businesses, verified against the Uptown Waterloo BIA and current local directories:**
+
+- 🧭 **Corrected the roster**: Grillies is at **50** (open 24/7, not 52), and the real **Prohibition Warehouse** takes the 56 spot. Huether/Café 1842, Poppy's Bagel 35, Old Firehall 35, Snow Day Bingsu 57, Midnight Run 84, Ajisen Ramen 15 and Tim Hortons 109 all join the King St N line.
+- 🍺 **New King St S line**: Abe Erb 15 (the pub named for Waterloo's founder), Famoso, Rosie's Burgers, Crystal Palace 16, Café 22, Empress of India 34, McCabe's Irish Pub 44, Beertown & Piper Arms & Nougat Bakery 75, Fuwa Fuwa 80, The Bingsu 92, Duke of Wellington 100, Pilot Coffee 114, Starbucks 95, Cinnaholic & Hanoi Viet 130, Bauer Bakery 187.
+- ☕ **Starbucks** now carries its real suite number — **95 King St S, Unit C111** — on the store, the menu and the kiosk.
+- 💡 **New street trivia**: the Abe Erb ↔ Grist Mill connection, Poppy's Bagel baking the very bagels Seven Shores toasts for the Bagelwich, and Pilot Coffee's house-roasted beans.
+- ✅ New test77 suite (14 checks) — full 78-suite regression green.
+
+## 🎨 Round 82 — Real History & Real Landmarks: The Huether and the Princess Tell the Truth 🏛️🎬
 
 **Two Uptown institutions now carry their actual, verified history — researched from heritage registers and the businesses themselves:**
 

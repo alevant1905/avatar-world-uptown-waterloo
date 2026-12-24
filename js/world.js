@@ -3219,6 +3219,9 @@
     "📌 Uptown's farmers' market is a beloved weekly hangout for locals.",
     "🍣 Watami Sushi on King St N rolls its hand rolls right at the bar — the 'Watami on King' roll is named for the street it lives on.",
     "🥓 At Daldongnae the grill is built into the table: every BBQ comes with steamed egg, corn cheese, lettuce, five sides and soybean stew.",
+    "🍺 Abe Erb, the pub on King St S, is named for Abraham Erb — builder of the Grist Mill and founder of Waterloo. The mill ground the grain; the pub raises a pint to it.",
+    "🥯 Poppy's Bagel & Bakery on King St N bakes the very bagels Seven Shores toasts for the Bagelwich — Uptown feeding Uptown.",
+    "☕ Pilot Coffee Roasters on King St S roasts its own beans — the Pilot Cold Brew is the locals' standing iced order.",
     "🍦 Four All Ice Cream stirs its pints in the Waterloo Region — 21 flavours on the board, from Birthday Cake to Hokey Pokey.",
     "🥐 Seven Shores has been community-owned since 2007 — the whole cafe belongs to everyone who sips from it.",
     "🏨 The Huether Hotel's Lion Brewery started in 1842 — one of the oldest breweries in Canada. The hotel was renamed Huether in 1987, and the Adlys family has owned it since 1953.",
@@ -4952,9 +4955,10 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END: Old Goat Books 99 · Ethel's Lounge 114 · Gold Crown Brewery 71 · The Order 56 · Grillies 52 · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> · Old Post Office 35 · Kindred Spirit 34 · Katsuya 23 · Champa 21</p>
-      <p class="tiny">CENTRE: Watami 14 · Daldongnae 51 · Failte Irish 85 · Caesar Bar 90 · Lost Vessel 13 · Pur & Simple 2</p>
-      <p class="tiny">SOUTH: Huether Hotel 59 (est. 1855) · Tim Hortons 109 · Starbucks 95 King St S · Waterloo Public Square · ION →</p>
+      <p class="tiny">NORTH END (King St N): Ethel's Lounge 114 · Old Goat Books 99 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109</p>
+      <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Failte Irish 85 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
+      <p class="tiny">KING ST S: Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
+      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
       <div style="height:8px"></div>
@@ -5378,7 +5382,7 @@
 
   function openStarbucks() {
     showModal(`<div class="result"><div class="big-emoji">🥤💚</div>
-      <h2>Starbucks — 95 King Street South</h2>
+      <h2>Starbucks — 95 King Street South · Unit C111</h2>
       <p class="mini-sub">The Uptown Waterloo store at the corner of King St &amp; Willis Way — right by The Waterloo Bell on Public Square. Mobile order &amp; pay, free Wi-Fi and outdoor seating.</p>
       <button class="big-btn" id="in-sbux">🚪 Step inside</button>
       <div style="height:8px"></div>
@@ -5393,14 +5397,14 @@
   function openSbuxMenu() {
     showModal(`<div class="result">
       <h2>💚 Starbucks Menu</h2>
-      <p class="mini-sub">95 King St S · King &amp; Willis Way · Uptown Waterloo</p>
+      <p class="mini-sub">95 King St S, Unit C111 · King &amp; Willis Way · Uptown Waterloo</p>
       <p>☕ <b>Brewed Coffee · Caffè Americano</b> — the classic hot cups of the day.</p>
       <p>🥛 <b>Caffè Latte · Flat White · Cappuccino</b> — espresso with steamed milk, your way.</p>
       <p>🍺 <b>Nitro Cold Brew</b> — cascading, creamy, on tap. Also: Cold Brew &amp; Iced Coffee.</p>
       <p>🥐 <b>Oven-warmed food &amp; bakery</b> — breakfast sandwiches, croissants, muffins and treats.</p>
       <p class="tiny">Redeem Rewards · Mobile Order &amp; Pay · MOP ASAP + Scheduled Ordering.</p>
       <p class="tiny">Free Wi-Fi · Outdoor seating on the square side.</p>
-      <p class="tiny">95 King St S — near The Waterloo Bell.</p>
+      <p class="tiny">95 King St S, Unit C111 — near The Waterloo Bell.</p>
       <button class="big-btn" id="rok">One Flat White, please.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }
