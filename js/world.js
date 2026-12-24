@@ -38,6 +38,7 @@
     { id: "cityhall", x: 2120,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
     { id: "timhortons", x: 1145, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
     { id: "starbucks", x: 1932, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "kiosk",     x: 956,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
     { id: "cgarden",  x: 3350,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
   ];
 
@@ -278,6 +279,8 @@
     { x: 3800, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
     { x: 4050, emoji: "🌾", text: "That's the Abraham Erb Grist Mill, one of the oldest buildings in Waterloo. Waterloo was settled by Abraham Erb back in 1806!" },
     { x: 1200, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
+    { x: 800,  emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
+    { x: 3680, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
   ];
 
   /* round 69: daily routines — every local patrols their patch of Uptown.
@@ -290,6 +293,8 @@
     { min: 3760, max: 3840, speed: 19 }, // 🦆 lake loop walker
     { min: 4010, max: 4090, speed: 16 }, // 🌾 mill historic-society regular
     { min: 1160, max: 1240, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
+    { min: 770,  max: 860,  speed: 15 }, // 🎧 the band's practice loop down Albert St
+    { min: 3640, max: 3730, speed: 34 }, // 🏃 the Silver Lake morning jogger
   ];
   const npcWalk = NPCS.map((n, i) => ({ x: n.x, dir: i % 2 ? -1 : 1, ...NPC_ROUTINES[i] }));
   function npcRoutine(dt) {
@@ -1868,7 +1873,7 @@
       .map((x) => `<circle cx="${x}" cy="${FEET - 178}" r="54" fill="url(#lampglow)"/>`).join("");
     const beams = [[120, "#ff6fa5"], [340, "#4cc9f0"], [540, "#ffd166"], [760, "#9a68e0"], [980, "#06d6a0"], [1300, "#ef476f"], [2100, "#ffd166"], [2400, "#4cc9f0"], [3000, "#ef476f"], [3300, "#4cc9f0"], [3900, "#ffd166"], [4200, "#9a68e0"]]
       .map(([bx, c]) => `<polygon points="${bx - 18},${FEET} ${bx + 18},${FEET} ${bx + 40},170 ${bx + 8},170" fill="${c}" opacity=".16"/>`).join("");
-    const shopWins = [[958, 314, 60, 106], [1050, 314, 60, 106], [1188, 344, 69, 96], [1296, 344, 69, 96], [1448, 304, 54, 109], [1529, 304, 54, 109], [1658, 334, 60, 99], [1750, 334, 60, 99]]
+    const shopWins = [[958, 314, 60, 106], [1050, 314, 60, 106], [1188, 344, 69, 96], [1296, 344, 69, 96], [1448, 304, 54, 109], [1529, 304, 54, 109], [1658, 334, 60, 99], [1750, 334, 60, 99], [1104, 356, 30, 86], [1156, 356, 30, 86], [1876, 422, 38, 106], [1950, 422, 38, 106]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#ffe9a0" opacity=".8"/>`).join("");
     const homeWins = [[62, 400, 40, 52], [148, 400, 40, 52], [262, 400, 40, 52], [348, 400, 40, 52], [462, 400, 40, 52], [578, 400, 40, 52]]
       .map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffe9a0" opacity=".85"/>`).join("");
@@ -2560,7 +2565,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide })[near.o.game]();
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
@@ -2999,6 +3004,8 @@
     "🕊️ The Waterloo Cenotaph at Peace Grove honours the 14 men of Waterloo who died in the First World War — re-dedicated near City Hall on May 26, 1993.",
     "☕ Tim Hortons at 109 King St N brews its coffee fresh every 20 minutes and bakes Timbits all day long — drive-thru, mobile order, delivery and free Wi-Fi, 5 AM to 11 PM daily.",
     "💚 The Starbucks at 95 King St S sits at the corner of King & Willis Way — the directory calls it 'King St. & Willis Way', right near The Waterloo Bell, with outdoor seating, free Wi-Fi and mobile order & pay.",
+    "🎬 The Princess Twin at 46 King St N is Uptown's independent picture house — a real neighbourhood cinema worth the walk down King Street, double features and all.",
+    "🧭 The BIA directory kiosk on King St N points the way to the real street's neighbours — Pur & Simple, Champa, Katsuya, Failte Irish Pub, Old Goat Books, the Huether, and all the way to Public Square and the ION.",
   ];
 
   function ifMarkers(list) {
@@ -4611,6 +4618,56 @@
         beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
       }),
     ];
+  }
+
+  /* ---------------- round 74: the BIA directory kiosk & Princess Twin cinema ---------------- */
+
+  function openKioskGuide() {
+    const st = GameAPI.state;
+    const first = !st.done.kioskGuide;
+    if (first) { st.done.kioskGuide = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+    showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
+      <h2>King St N Directory — Walking Guide</h2>
+      <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
+      <p class="tiny">NORTH END: Old Goat Books 99 · Ethel's Lounge 114 · Gold Crown Brewery 71 · The Order 56 · Grillies 52 · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> · Old Post Office 35 · Kindred Spirit 34 · Katsuya 23 · Champa 21</p>
+      <p class="tiny">CENTRE: Watami 14 · Daldongnae 51 · Failte Irish 85 · Caesar Bar 90 · Lost Vessel 13 · Pur & Simple 2</p>
+      <p class="tiny">SOUTH: Huether Hotel 59 (est. 1855) · Tim Hortons 109 · Starbucks 95 King St S · Waterloo Public Square · ION →</p>
+      ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
+      <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Stroll it later.</button></div>`);
+    $("#pt-twin").addEventListener("click", openPrincessTwin);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openPrincessTwin() {
+    const st = GameAPI.state;
+    showModal(`<div class="result"><div class="big-emoji">🎬🍿</div>
+      <h2>Princess Twin Cinemas — 46 King St N</h2>
+      <p class="mini-sub">Uptown's independent picture house since long before streaming. Two screens, one popcorn machine that has seen things, and a marquee that still blinks for every showtime.</p>
+      <p>🎞️ <b>Tonight:</b> Classic Double Feature — two silver-age favourites and a between-films intermission. Yes, an intermission.</p>
+      <p>🌤️ <b>Matinees:</b> family morning shows with bottomless popcorn refills.</p>
+      <p>🎟️ <b>Box office:</b> cash, card, and one very knowing look from the projectionist.</p>
+      ${st.done.cinemaTicket ? '<p class="tiny">Your stub is in the souvenir box. The projectionist nods respectfully.</p>' : ''}
+      <button class="big-btn" id="pt-book">🎟️ Book two tickets</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Save it for a rainy King St walk</button></div>`);
+    $("#pt-book").addEventListener("click", () => {
+      if (!st.done.cinemaTicket) {
+        st.done.cinemaTicket = true; GameAPI.save();
+        addCoins(2); sfx.buy();
+        showModal(`<div class="result"><div class="big-emoji">🎟️✨</div>
+          <h2>Two tickets, please!</h2>
+          <p>The box office slides two stubs across the counter. Row F, centre — the good seats. Somewhere upstairs, the projector whirs awake and the marquee blinks: <b>SHOWTIME</b>.</p>
+          <p class="payout">+2 🪙 — found in an old coat pocket, plus the projectionist's nod.</p>
+          <button class="big-btn" id="rok">See you at row F.</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } else {
+        toast("🎟️ 'Two again?' The box office raises an eyebrow. Row F is yours forever.");
+        closeModal();
+      }
+    });
+    $("#rok").addEventListener("click", closeModal);
   }
 
   /* ---------------- round 73: Tim Hortons (109 King St N) & Starbucks (95 King St S) ---------------- */

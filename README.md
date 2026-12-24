@@ -385,7 +385,19 @@ Progress auto-saves in your browser (localStorage).
 
 **🎣 Rare catches at Silver Lake** — perfect fishing runs now rotate through a pool of rare 'catches': a rainbow trout, a baguette-long pike, a 1974 teacup, and one size-11 boot. Skunk runs get their own sympathetic line too.
 
-## 🎨 Round 73 — Tim Hortons & Starbucks on King St ☕🥤 (latest)
+## 🎨 Round 74 — Uptown Comes Alive 🧭🎧🏃 (latest)
+
+**The streets got busier, the kiosk got brains, and a marquee started blinking:**
+
+- 🧭 **The BIA directory kiosk on King St N is now interactive** (walk up at the Huether's corner and press E): a full **King St N walking guide** with the real street's neighbours numbered north-to-south — Old Goat Books 99, Ethel's 114, Gold Crown 71, Princess Twin 46, Katsuya 23, Champa 21, Watami 14, Daldongnae 51, Failte 85, the Huether 59, all the way down to Starbucks 95 King St S, the Square and the ION. First read is worth +2 🪙.
+- 🎬 **Princess Twin Cinemas — 46 King St N**: from the kiosk, check what's on at Uptown's independent picture house — classic double features with an actual intermission, family matinees, and a box office that remembers you. Book two tickets for +2 🪙 (row F, centre, forever).
+- 🎧 **A new local on Albert St**: a music student on the practice loop who plays the Busker Carnival on the Square — number 85's porch is the band's unofficial sound check.
+- 🏃 **A new local on the Silver Lake loop**: the morning jogger. Best 2K in Waterloo, herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down.
+- 🌃 **Night falls brighter on King St**: Tim Hortons' and Starbucks' windows now glow after dark with the rest of the shop row.
+- 📌 Two new Uptown facts (the Princess Twin and the BIA kiosk's real directory). Uptown now has **nine wandering locals**, each patrolling their own patch.
+- ✅ New test68 suite (18 checks) + test12/test43 updated for the bigger crowd — full 69-suite regression green.
+
+## 🎨 Round 73 — Tim Hortons & Starbucks on King St ☕🥤
 
 **The two coffee counters of Uptown Waterloo, at their real addresses, walk-in interiors included:**
 
