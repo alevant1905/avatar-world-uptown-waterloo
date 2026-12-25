@@ -3563,7 +3563,7 @@
   function openMortys() {
     showModal(`<div class="result"><div class="big-emoji">🍗🍺</div>
       <h2>Morty's Pub — 272 King St N</h2>
-      <p class="mini-sub">Serving Waterloo's best wings and community <b>since 1981</b> — Morty Taylor opened the doors on the corner of King Street & University Avenue with 76 seats, and it became the comfortable local hangout it always is. On July 27, 2000 the pub moved to 272 King St N — movers weren't in the budget, so the day before, family, friends, staff and loyal customers grabbed tables and chairs and <b>walked them ~300 steps up the street</b>. Three decades on: still independent, still family-owned, still tens of millions of wings deep. 4.2★ from 2,400+ neighbours, sports on the TVs and a patio out back.</p>
+      <p class="mini-sub">Serving Waterloo's best wings and community <b>since 1981</b> — Morty Taylor opened the doors on the corner of King Street & University Avenue with 76 seats, and it became the comfortable local hangout it always is. On July 27, 2000 the pub moved to 272 King St N — movers weren't in the budget, so the day before, family, friends, staff and loyal customers grabbed tables and chairs and <b>walked them ~300 steps up the street</b>. Three decades on: still independent, still family-owned, still tens of millions of wings deep. 4.2★ from 2,400+ neighbours, sports on the TVs and a patio out back. Step inside and you'll find the real room: a winding, cramped layout, vintage beer signs and sports jerseys on the walls, posters beside the televisions, and secluded booths where the regulars have been eating wings since the tables walked up the street in 2000.</p>
       <button class="big-btn" id="in-mortys">🚪 Step into the pub</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="morty-menu">🍗 The famous wings &amp; the menu</button>
@@ -3581,12 +3581,13 @@
     showModal(`<div class="result">
       <h2>🍗 Morty's — The Famous Wings</h2>
       <p class="mini-sub">272 King St N · breaded or unbreaded · your choice of 12 wing sauces</p>
-      <p>🍗 <b>Famous Chicken Wings from $15.99</b> — the wings Waterloo asks about: big, juicy, seasoned perfectly, drenched in just the right amount of sauce. Six to a pound, and yes — you can split a pound unevenly across flavours. The 12: Mild, Medium, Spicy, <b>Honey Garlic</b>, <b>Sweet Chili Thai</b>, BBQ, <b>Dry Cajun</b>, Wet Cajun and more of the house favourites.</p>
+      <p>🍗 <b>Famous Chicken Wings from $15.99</b> — the wings Waterloo asks about: big (six to a pound), juicy, seasoned perfectly, drenched in just the right amount of sauce — breaded or unbreaded, and yes, you can split a pound unevenly across flavours. Sizes: <b>Small (6) $15.99 · Medium (12) $28.99 · Large (18) $38.99 · Party Pack (25) $51.99</b>. Dippings: ranch, blue cheese or dill.</p>
+      <p>🌶️ <b>The twelve house sauces</b> — Mild · Medium · <b>Hot</b> · <b>Suicide</b> · BBQ · <b>Honey Garlic</b> · Honey Mustard · <b>Sweet Thai Chili</b> · Chipotle · Butter Hot · Salt &amp; Pepper Dry · Cajun Wet. Anything on the menu can be tossed in any sauce — the fingers, the buffalo salads &amp; wraps included.</p>
       <p>🔥 <b>Wing nights</b> — the eat-in specials start at noon: <b>Monday &amp; Thursday: Wing Special</b> · Tuesday: Nacho Special · Wednesday: Foot-Long Dog · Sunday: Burger Special.</p>
       <p>🍔 <b>The 10 oz house-made burgers</b> (brioche, house salad) — The Morty Burger $19.99 (one of KW's best-kept secrets) · Cheddar $21.49 · Cheddar &amp; Bacon $22.99 · The Deluxe $23.99 (bacon, cheddar, sautéed onions &amp; mushrooms).</p>
       <p>🥨 <b>Pub favourites</b> — Mom's Home-made Chilli $18.99 (with cheesy garlic bread &amp; chips) · Morty's Classic Panzerotti $12.99 · Fish &amp; Chips $23.99 (10 oz battered haddock) · All Dressed Fries $14.99 · Spinach Dip $16.99 · Traditional Poutine $12.99 · Buffalo Chicken Fingers $20.99 (tossed in any wing sauce).</p>
       <p class="tiny">Take-out via mortys.com (better value than the apps) or phone 519-886-0440 · beer cans &amp; alcohol to go with food, 19+ · Good Friday: the iconic battered-haddock fish &amp; chips, take-out only, by pre-order.</p>
-      <button class="big-btn" id="rok">Honey Garlic + Dry Cajun, split down the middle.</button></div>`);
+      <button class="big-btn" id="rok">Honey Garlic + Suicide, split down the middle. (You’ve been warned.)</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }
 
@@ -3601,6 +3602,58 @@
       <p class="tiny">(519) 886-0440 · mortys.com · jay@mortys.com · $25 &amp; $50 gift cards · wheelchair accessible.</p>
       <button class="big-btn" id="rok">Feel at home.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* round 134: the booth ordering flow — sizes, the real twelve sauces, dig in */
+  const MORTY_SAUCES = [["mild", "Mild"], ["medium", "Medium"], ["hot", "Hot"], ["suicide", "Suicide"], ["bbq", "BBQ"], ["honeygarlic", "Honey Garlic"], ["honeymustard", "Honey Mustard"], ["sweetthaichili", "Sweet Thai Chili"], ["chipotle", "Chipotle"], ["butterhot", "Butter Hot"], ["saltpepper", "Salt & Pepper Dry"], ["cajunwet", "Cajun Wet"]];
+  const MORTY_SIZES = [["small", "Small", 6, "$15.99"], ["medium", "Medium", 12, "$28.99"], ["large", "Large", 18, "$38.99"], ["party", "Party Pack", 25, "$51.99"]];
+  const mortyOrder = { size: null, sauce: null };
+  function mortyOrderSizes() {
+    showModal(`<div class="result"><div class="big-emoji">🍗📋</div>
+      <h2>What size, friend?</h2>
+      <p class="mini-sub">Breaded or unbreaded · six to a pound · dippings: ranch, blue cheese or dill · fries upgradeable to poutine (+$3.99)</p>
+      ${MORTY_SIZES.map(([id, n, pcs, price]) => `<div style="height:8px"></div><button class="big-btn" id="ws-${id}">${n} — ${pcs} pieces · ${price}</button>`).join("")}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="morty-back">← Back to the booth</button></div>`);
+    MORTY_SIZES.forEach(([id, n, pcs, price]) => { $("#ws-" + id).addEventListener("click", () => { mortyOrder.size = { n, pcs, price }; mortyOrderSauces(); }); });
+    $("#morty-back").addEventListener("click", () => { closeModal(); toast("📋 The menu is patient. The booth keeps your place."); });
+  }
+  function mortyOrderSauces() {
+    const s = mortyOrder.size;
+    showModal(`<div class="result"><div class="big-emoji">🌶️🍗</div>
+      <h2>${s.n} — ${s.pcs} pieces · ${s.price}</h2>
+      <p class="mini-sub">The twelve house sauces — pick your toss. Ask for a split; the kitchen doesn't judge.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${MORTY_SAUCES.map(([id, n]) => `<button class="big-btn" id="sauce-${id}" style="flex:1 1 44%;font-size:12px">${n}</button>`).join("")}
+      </div>
+      <div style="height:10px"></div>
+      <button class="big-btn" id="morty-back">← Back</button></div>`);
+    MORTY_SAUCES.forEach(([id, n]) => { $("#sauce-" + id).addEventListener("click", () => { mortyOrder.sauce = n; mortyConfirm(); }); });
+    $("#morty-back").addEventListener("click", mortyOrderSizes);
+  }
+  function mortyConfirm() {
+    const { size, sauce } = mortyOrder;
+    showModal(`<div class="result"><div class="big-emoji">🍗🔥</div>
+      <h2>Order up!</h2>
+      <p>${size.n} wings (${size.pcs} pieces, ${size.price}) — tossed in <b>${sauce}</b>. Ranch, blue cheese or dill on the side, and yes — the fries upgrade to poutine for +$3.99.</p>
+      <button class="big-btn" id="morty-eat">😋 Dig in</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="morty-back">← Change the order</button></div>`);
+    $("#morty-eat").addEventListener("click", mortyEat);
+    $("#morty-back").addEventListener("click", mortyOrderSauces);
+  }
+  function mortyEat() {
+    const stt = GameAPI.state;
+    const { size, sauce } = mortyOrder;
+    const first = !stt.done.mortyFeast;
+    if (first) { stt.done.mortyFeast = true; GameAPI.save(); addCoins(5); sfx.trophy(); }
+    heartBurst(inside.px, IFEET - 120);
+    showModal(`<div class="result"><div class="big-emoji">🍗😋</div>
+      <h2>Six to a pound</h2>
+      <p>You tackle the ${size.n.toLowerCase()} order — ${size.pcs} big wings drenched in ${sauce}, napkins at the ready, sauce on the knuckles. ${sauce === "Suicide" ? "Your face files a formal complaint; the wings do not care." : "The booth absorbs the evidence without comment."}</p>
+      ${first ? `<p class="payout">+5 🪙 — your first feast at Morty's is on the house.</p>` : ""}
+      <button class="big-btn" id="morty-done">🛋️ Back to the booth</button></div>`);
+    $("#morty-done").addEventListener("click", () => { toast("🍗 You pat your stomach. The TVs are still buzzing. Perfect."); closeModal(); });
   }
 
   function mortysSvg() {
@@ -3637,14 +3690,28 @@
       <text x="200" y="470" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">breaded or unbreaded · six to a pound</text>
       <text x="200" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">🔥 wing special Mon &amp; Thu, from noon</text>
     </g>
-    <!-- the 12-sauce wall -->
+    <!-- the 12-sauce wall — the real twelve, three rows of four -->
     <g>
-      <rect x="292" y="290" width="128" height="140" rx="6" fill="${woodDk}" stroke="${wood}" stroke-width="2.5"/>
-      <text x="356" y="308" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE 12 SAUCES</text>
-      ${[[306, "#e5533d", "MILD"], [330, "#c1442e", "MEDIUM"], [354, "#8f2836", "SPICY"], [378, "#d9a23b", "HONEY GARLIC"], [402, "#e5793d", "SWEET CHILI THAI"], [306, "#7a4a34", "BBQ"], [330, "#b3763f", "DRY CAJUN"], [354, "#96562e", "WET CAJUN"]].map(([sx, c, label]) => `<g><rect x="${sx}" y="318" width="18" height="26" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="${sx + 5}" y="312" width="8" height="8" rx="2" fill="#2b2d31"/><text x="${sx + 9}" y="354" text-anchor="middle" font-family="Arial" font-size="4" fill="#e8c9a0">${label}</text></g>`).join("")}
-      <text x="356" y="372" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">+ four more house favourites</text>
-      <text x="356" y="384" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">split any pound across flavours — no judgement</text>
-      <text x="356" y="412" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">ranch · blue cheese · dill</text>
+      <rect x="284" y="282" width="144" height="150" rx="6" fill="${woodDk}" stroke="${wood}" stroke-width="2.5"/>
+      <text x="356" y="296" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE 12 SAUCES</text>
+      ${[[305, 304, "#e5533d", "MILD"], [332, 304, "#c1442e", "MEDIUM"], [359, 304, "#8f2836", "HOT"], [386, 304, "#6e1220", "SUICIDE"], [305, 336, "#7a4a34", "BBQ"], [332, 336, "#d9a23b", "HONEY GARLIC"], [359, 336, "#e0b84e", "HONEY MUSTARD"], [386, 336, "#e5793d", "SWEET THAI CHILI"], [305, 368, "#a5552e", "CHIPOTLE"], [332, 368, "#e8a33d", "BUTTER HOT"], [359, 368, "#8b8f94", "SALT &amp; PEPPER"], [386, 368, "#96562e", "CAJUN WET"]].map(([sx, sy, c, label]) => `<g><rect x="${sx}" y="${sy}" width="20" height="20" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="${sx + 6}" y="${sy - 5}" width="8" height="6" rx="2" fill="#2b2d31"/><text x="${sx + 10}" y="${sy + 25}" text-anchor="middle" font-family="Arial" font-size="4" fill="#e8c9a0">${label}</text></g>`).join("")}
+      <text x="356" y="408" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">split any pound across flavours — no judgement</text>
+      <text x="356" y="422" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">dippings: ranch · blue cheese · dill</text>
+    </g>
+    <!-- round 134: the real decor — vintage beer signs, sports jerseys, posters by the TVs -->
+    <g>
+      <rect x="140" y="104" width="60" height="42" rx="4" fill="#1d2433" stroke="#c9a227" stroke-width="2"/>
+      <text x="170" y="122" text-anchor="middle" font-size="12">🍺</text>
+      <text x="170" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">DRAFT</text>
+      <rect x="212" y="104" width="60" height="42" rx="4" fill="#1d2433" stroke="#c9a227" stroke-width="2"/>
+      <text x="242" y="122" text-anchor="middle" font-size="12">🍻</text>
+      <text x="242" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#ffd166">COLD &amp; LOCAL</text>
+      <g><rect x="150" y="164" width="42" height="50" rx="3" fill="#2b3a4a" stroke="${wood}" stroke-width="2"/><path d="M158 172 h26 l8 10 v6 h-6 v22 h-30 v-22 h-6 v-6 Z" fill="#e5533d" opacity=".9"/><text x="171" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">7</text></g>
+      <g><rect x="204" y="164" width="42" height="50" rx="3" fill="#3a2b4a" stroke="${wood}" stroke-width="2"/><path d="M212 172 h26 l8 10 v6 h-6 v22 h-30 v-22 h-6 v-6 Z" fill="#4361ee" opacity=".9"/><text x="225" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">99</text></g>
+      <rect x="292" y="104" width="128" height="52" rx="4" fill="#f2ead6" stroke="${woodDk}" stroke-width="3"/>
+      <text x="356" y="124" text-anchor="middle" font-size="14">🍗</text>
+      <text x="356" y="140" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#6e3434">WINGS SINCE 1981</text>
+      <text x="356" y="150" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#8a5a44">six to a pound · twelve sauces</text>
     </g>
     <!-- bar + sports TVs -->
     <g>
@@ -3667,6 +3734,18 @@
       <rect x="598" y="482" width="9" height="20" fill="${woodDk}"/><rect x="643" y="482" width="9" height="20" fill="${woodDk}"/>
       <g transform="translate(625 424)"><ellipse rx="16" ry="6" fill="#f2ead6" stroke="#d9c4a4" stroke-width="2"/><path d="M-8 -2 q8 -6 16 0" fill="#b3271e" opacity=".8"/><text x="0" y="16" text-anchor="middle" font-family="Arial" font-size="5" fill="#e8c9a0">Mom's chilli</text></g>
       <text x="625" y="520" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">panzerotti $12.99 · spinach dip $16.99</text>
+    </g>
+    <!-- round 134: the booth — where you sit, order and eat the famous wings -->
+    <g>
+      <rect x="292" y="436" width="128" height="34" rx="8" fill="#7a2f2f" stroke="${woodDk}" stroke-width="3"/>
+      <path d="M300 444 h112 M300 456 h112" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+      <rect x="292" y="470" width="128" height="24" rx="7" fill="#8f3a3a" stroke="${woodDk}" stroke-width="2.5"/>
+      <rect x="296" y="494" width="120" height="12" rx="4" fill="${woodDk}"/>
+      <rect x="304" y="506" width="104" height="14" rx="4" fill="#5d4433" stroke="${woodDk}" stroke-width="2"/>
+      <rect x="348" y="520" width="16" height="26" fill="${woodDk}"/>
+      <ellipse cx="356" cy="548" rx="26" ry="6" fill="rgba(0,0,0,.18)"/>
+      <text x="356" y="562" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">the booth · order, sit &amp; eat</text>
+      ${st.done.mortyFeast ? `<g><ellipse cx="356" cy="506" rx="22" ry="7" fill="#f2ead6" stroke="#d9c4a4" stroke-width="2"/><path d="M344 502 q6 -6 12 0 q6 -6 12 0" fill="#e5533d" opacity=".9"/><circle cx="350" cy="504" r="4" fill="#b3763f"/><circle cx="362" cy="504" r="4" fill="#c98d5a"/><text x="356" y="492" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#ffd166">six to a pound · your sauce</text></g>` : `<text x="356" y="492" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#e8c9a0" opacity=".85">empty basket — your order awaits</text>`}
     </g>
     <!-- eat-in specials chalkboard -->
     <g>
@@ -3706,7 +3785,32 @@
         } },
       { x: 290, emoji: "🌶️", label: "Read the 12-sauce wall", fn: () => {
           if (!st.done.mortySauces) { st.done.mortySauces = true; GameAPI.save(); addCoins(1); }
-          toast("🌶️ Mild, Medium, Spicy, Honey Garlic, Sweet Chili Thai, BBQ, Dry Cajun, Wet Cajun — twelve sauces, and the kitchen lets you split a pound unevenly. Dry Cajun for the win. +1 🪙");
+          toast("🌶️ The real twelve: Mild, Medium, Hot, Suicide, BBQ, Honey Garlic, Honey Mustard, Sweet Thai Chili, Chipotle, Butter Hot, Salt & Pepper Dry, Cajun Wet — and the kitchen lets you split a pound unevenly. +1 🪙");
+        } },
+      { x: 356, emoji: "🛋️", label: "Slide into the booth", fn: () => {
+          if (!st.done.mortyBooth) {
+            st.done.mortyBooth = true; st.pose = "sit"; GameAPI.save();
+            addCoins(2); sfx.buy();
+            showModal(`<div class="result"><div class="big-emoji">🛋️🍗</div>
+              <h2>The booth</h2>
+              <p>You slide into the corner booth — the secluded, atmospheric one where regulars have been sitting since the tables walked 300 steps up King Street in 2000. Vintage beer signs and sports jerseys on the walls, a game on the TVs, and the fryer singing in the back. Morty's would call it home; you're calling it lunch.</p>
+              <p class="payout">+2 🪙 — the booth was yours the moment you sat down.</p>
+              <button class="big-btn" id="morty-order">🍗 Order the famous wings</button>
+              <div style="height:8px"></div>
+              <button class="big-btn" id="morty-stand">🧍 Stand up &amp; soak it in</button></div>`);
+            $("#morty-order").addEventListener("click", mortyOrderSizes);
+            $("#morty-stand").addEventListener("click", () => { GameAPI.state.pose = "stand"; GameAPI.save(); toast("🧍 You stand up and stretch — the booth keeps your place."); closeModal(); });
+          } else {
+            st.pose = "sit"; GameAPI.save();
+            showModal(`<div class="result"><div class="big-emoji">🛋️🍗</div>
+              <h2>The booth — your corner</h2>
+              <p>${st.done.mortyFeast ? "The plate is scraped clean and the napkins say thank you." : "The basket is still empty. The twelve sauces are watching."}</p>
+              <button class="big-btn" id="morty-order">🍗 Order the famous wings</button>
+              <div style="height:8px"></div>
+              <button class="big-btn" id="morty-stand">🧍 Stand up</button></div>`);
+            $("#morty-order").addEventListener("click", mortyOrderSizes);
+            $("#morty-stand").addEventListener("click", () => { GameAPI.state.pose = "stand"; GameAPI.save(); toast("🧍 Up and stretching — King St N is calling."); closeModal(); });
+          }
         } },
       { x: 445, emoji: "📺", label: "Grab a seat for the game", fn: () => {
           if (!st.done.mortyBar) { st.done.mortyBar = true; GameAPI.save(); addCoins(1); }

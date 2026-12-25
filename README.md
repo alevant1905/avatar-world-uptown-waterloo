@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🏨 Round 133 — Interior realism pass: the Huether's real name game — Rebscher 1842, Ewald House, Hotel Kent, and the $1-a-night golden age (latest)
+## 🍗 Round 134 — Morty's Pub: sit in a booth, order the famous wings from the real twelve sauces, and eat them (latest)
+
+**Uptown's wing institution is now a full dine-in experience — the real room, the real menu, and a booth that's yours:**
+
+- 🛋️ **The real room** — per reviews of the actual pub: a **winding, cramped layout**, **vintage beer signs & framed sports jerseys** on the walls, **posters beside the televisions**, and a proper **corner booth** with a high back where you can actually sit down (your avatar takes the sit pose). The hub describes the real room now too.
+- 🌶️ **The real twelve sauces** — the sauce wall previously listed invented names (and had an overlap bug); it now shows all twelve verified from mortys.com in three neat rows: **Mild · Medium · Hot · Suicide · BBQ · Honey Garlic · Honey Mustard · Sweet Thai Chili · Chipotle · Butter Hot · Salt & Pepper Dry · Cajun Wet** — with the real dippings (ranch, blue cheese, dill).
+- 🍗 **Order & eat** — a full booth flow: pick a **real size** (Small 6 · $15.99 / Medium 12 · $28.99 / Large 18 · $38.99 / Party Pack 25 · $51.99), pick your **sauce toss**, confirm, then **dig in** — six to a pound, sauce on the knuckles, +5 🪙 for the first feast. Come back and the booth table carries **your wing plate** instead of the empty basket.
+- ✅ New test134 suite (21 checks) + test99 re-pointed to the real sauce names + full battery re-run: all green (**40 suites**).
+
+## 🏨 Round 133 — Interior realism pass: the Huether's real name game — Rebscher 1842, Ewald House, Hotel Kent, and the $1-a-night golden age
 
 **Uptown's oldest landmark now tells its full verified story — from brewer's land to heritage building — in the hub, the clerk's story and on two new lobby plaques:**
 
