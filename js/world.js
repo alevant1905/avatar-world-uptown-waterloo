@@ -9241,6 +9241,25 @@
       <text x="247" y="528" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.5" fill="#e8c66a">CAFÉ</text>
       <text x="247" y="536" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6" fill="#e8c66a">1842</text>
       <text x="247" y="574" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#6b2d3a">espresso &amp; pastries</text>
+    </g>
+    <!-- round 133: the real name-change lineage + the 1880s golden age, on the lobby walls -->
+    <g>
+      <rect x="152" y="30" width="176" height="104" rx="6" fill="#5d4433" stroke="#c9a227" stroke-width="2.5"/>
+      <text x="240" y="48" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c66a">THE HUETHER THROUGH THE YEARS</text>
+      <text x="240" y="62" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1842 · REBSCHER'S BREWERY ON SNIDER LAND</text>
+      <text x="240" y="74" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1855 · FIRST HOTEL · 1870 MAIN BUILDING</text>
+      <text x="240" y="86" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1911 EWALD HOUSE · 1934 HOTEL KENT</text>
+      <text x="240" y="98" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1987 HUETHER AGAIN · HERITAGE 1988</text>
+      <text x="240" y="122" text-anchor="middle" font-size="10">🏛️</text>
+    </g>
+    <g>
+      <rect x="622" y="30" width="148" height="104" rx="6" fill="#5d4433" stroke="#c9a227" stroke-width="2.5"/>
+      <text x="696" y="48" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c66a">THE GOLDEN AGE · 1880s</text>
+      <text x="696" y="62" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">40 WELL-LIT ROOMS</text>
+      <text x="696" y="74" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">SEVEN PARLOURS · $1 A NIGHT</text>
+      <text x="696" y="86" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">MANSARD ROOF · IRON CRESTING</text>
+      <text x="696" y="98" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">BALCONIES OVER KING &amp; PRINCESS</text>
+      <text x="696" y="122" text-anchor="middle" font-size="10">🛏️</text>
     </g>`;
   }
 
@@ -9266,6 +9285,10 @@
       { x: 183, emoji: "☎️", label: "Call home from the red phone box", fn: () => {
           toast("☎️ Ring-ring... “Hello? It's me — down in Uptown Waterloo, having the best day!”");
           beep(440, 0.1, "square", 0.03); beep(440, 0.1, "square", 0.03, 0.18);
+        } },
+      { x: 140, emoji: "📜", label: "Read the years plaque", fn: () => {
+          toast("📜 The plaque: Rebscher's 1842 brewery on Snider land, the Huethers' Lion Brewery, Ewald House, Hotel Kent — and the Huether name back in 1987, heritage-designated in 1988.");
+          beep(523, 0.06, "triangle");
         } },
       { x: 247, emoji: "☕", label: "Read the Café 1842 board", fn: openCafe1842 },
       { x: 290, emoji: "🔑", label: "Ask about Room 1906", fn: () => {
@@ -10805,6 +10828,7 @@
     showModal(`<div class="result"><div class="big-emoji">🏨🍁</div>
       <h2>The Huether Hotel</h2>
       <p class="mini-sub">59 King Street North, at the corner of King & Princess — built 1855 with additions in 1870 and 1880, on the site of Waterloo's first brewery (est. 1842, the Lion Brewery). Today it's a whole village under one historic roof: Café 1842 for espresso and fresh-baked pastries, the Lion Brewery Restaurant pouring 10 house-crafted brews, the Jazz Room for live music, a pool hall and a rooftop patio over King Street — plus that vaulted stone cavern in the basement.</p>
+      <p class="tiny">📜 The name game: brewer <b>Wilhelm Rebscher</b> bought the land from <b>Elias Snider</b> in <b>1842</b> and ran Waterloo's first brewery here until 1856; <b>Adam &amp; Christopher Huether</b>, fresh from Germany, took over and renamed it the <b>Lion Brewery</b>. In the 1880s the hotel kept <b>40 well-lighted rooms and seven parlours — $1 a night</b>. Christopher died in 1898; <b>Theresa Kuntz</b> bought it at auction, it became the <b>Ewald House</b> (1911) and then Albert Snyder's <b>Hotel Kent</b> (1934), until the <b>Adlys family</b> restored her in 1953 and the Huether name came back in 1987 — heritage-designated in 1988. ☎ (519) 886-3350.</p>
       <button class="big-btn" id="in-hotel">🚪 Step into the lobby</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="hotel-breakfast">🥞 Breakfast at the Huether</button>
@@ -10841,7 +10865,7 @@
         sfx.buy();
         showModal(`<div class="result"><div class="big-emoji">🏨📜</div>
           <h2>Over a century of King Street</h2>
-          <p>The desk clerk leans in: "1842 — brewer Wilhelm Rebscher builds Waterloo's first brewery on this land. The Huether family takes over and names it the Lion Brewery. 1855 — the hotel rises; 1870 and 1880 — the additions, the buff brick and that Victorian façade with its mansard roof and dormers. 1953 — the Adlys family restores her to her original glory. Every brick has a story."</p>
+          <p>The desk clerk leans in: "1842 — brewer Wilhelm Rebscher builds Waterloo's first brewery on this land. The Huether family takes over and names it the Lion Brewery. 1855 — the hotel rises; 1870 and 1880 — the additions, the buff brick and that Victorian façade with its mansard roof and dormers. 1953 — the Adlys family restores her to her original glory. And the name game never stopped — Ewald House in 1911, Hotel Kent in 1934, Huether again in 1987. In the 1880s she kept 40 well-lighted rooms and seven parlours, a dollar a night. Every brick has a story."</p>
           <p class="payout">+2 🪙 — the clerk's grandfather used to say stories pay their own way.</p>
           <button class="big-btn" id="rok">Fascinating!</button></div>`);
         $("#rok").addEventListener("click", closeModal);

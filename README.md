@@ -684,7 +684,15 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🚊 Round 132 — Interior realism pass, civic batch: the ION's real Waterloo Public Square station & City Hall's real building story (latest)
+## 🏨 Round 133 — Interior realism pass: the Huether's real name game — Rebscher 1842, Ewald House, Hotel Kent, and the $1-a-night golden age (latest)
+
+**Uptown's oldest landmark now tells its full verified story — from brewer's land to heritage building — in the hub, the clerk's story and on two new lobby plaques:**
+
+- 📜 **The real name game** — brewer **Wilhelm Rebscher bought the land from Elias Snider in 1842** and ran Waterloo's first brewery there until 1856; **Adam & Christopher Huether**, fresh from Germany, took over and renamed it the **Lion Brewery**. After Christopher died in 1898, **Theresa Kuntz** bought it at auction; it became the **Ewald House (1911)**, then Albert Snyder's **Hotel Kent (1934)**, until the **Adlys family** restored her in 1953 and the Huether name came back in **1987** — **heritage-designated in 1988**. The hub, the desk clerk's story and a new read-able years plaque all carry the lineage now, plus the hotel's real phone **(519) 886-3350**.
+- 🛏️ **The 1880s golden age** — a second new lobby plaque recalls the hotel's glory years: **40 well-lighted rooms, seven parlours, $1 a night**, the mansard roof & iron cresting, and the balconies over King & Princess.
+- ✅ New test133 suite (17 checks) + full battery re-run: all green (**39 suites**).
+
+## 🚊 Round 132 — Interior realism pass, civic batch: the ION's real Waterloo Public Square station & City Hall's real building story
 
 **The civic corner of Uptown now tells its true story — the light rail's real station facts and the real 150-year City Hall saga, on the walls and in the hub:**
 
