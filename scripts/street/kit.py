@@ -10,6 +10,7 @@ TILT = math.radians(13)       # the camera looks down a little, so the sidewalk 
 BASE = 538                    # screen y of the foot of the facades (y = 0, z = 0)
 NIGHT = False
 WINTER = False
+JIT = .0005
 R = random.Random(7)
 
 
@@ -168,6 +169,7 @@ def brick(c1="#8f4a35", c2="#6d3526", mortar="#a89a88", w=0.24, h=0.082, wear=0.
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", streak, 0.52), 1.5 * wear, True), col, lin("#d8cdbb" if not painted else shade(c1, 0.6)))
         fine = s.noise(55, 3)
         col = s.mix(0.22, col, s.ramp(fine, [(0.3, "#5a4a40"), (0.7, "#ffffff")]), "MULTIPLY")
+        if not painted: col = s.n("HueSaturation", Saturation=0.84, Value=0.97, Color=col).outputs[0]
         h1 = s.math("SUBTRACT", s.math("MULTIPLY", fine, 0.35), b.outputs[1])
         return s.out(s.pbr(col, 0.88 if not painted else 0.6, s.bump(h1, 0.55, 0.012), spec=0.25))
     return cached(("brick", c1, c2, mortar, w, h, wear, painted), f)
@@ -409,7 +411,7 @@ class Batch:
     def box(s, mat, x0, x1, y0, y1, z0, z1, skip=""):
         p = s.poly
         s.i = (s.i + 1) % 9        # faces lying in exactly the same plane render black, so nudge each box a hair
-        y0 -= s.i * .0005; z1 += s.i * .0003
+        y0 -= s.i * JIT; z1 += s.i * JIT * .6
         if "f" not in skip: p(mat, [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)])
         if "b" not in skip: p(mat, [(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)])
         if "l" not in skip: p(mat, [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)])

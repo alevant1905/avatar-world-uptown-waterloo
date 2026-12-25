@@ -63,10 +63,10 @@ l rung!</h2>
       const films = princessData.today.twin.films || [];
       if (films.length) lines = films.slice(0, 3).map((f) => (f.title || "").toUpperCase() + "  " + (f.times || []).map((t) => t.replace(":00", "")).join(" · "));
     } catch (e) { /* fallback line stands */ }
-    const step = 34 / lines.length;
+    const step = 30 / lines.length;
     return `<g font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-weight="bold" fill="#23181a">${lines.map((l, i) => {
-      const size = Math.min(step * 0.84, 208 / (l.length * 0.5));
-      return `<text x="5985.5" y="${(368 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
+      const size = Math.min(step * 0.84, 122 / (l.length * 0.5));
+      return `<text x="6445" y="${(397 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
     }).join("")}</g>`;
   }
 
@@ -76,7 +76,7 @@ l rung!</h2>
     if (first) { st.done.kioskGuide = true; GameAPI.save(); addCoins(2); sfx.buy(); }
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
-      <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
+      <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. This is the even-numbered side of King; take any zebra crossing for the odd numbers, like the Huether (59), the Old Post Office (35), the Public Square and the ION.</p>
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Plutus Greek 247 (scratch-made Greek food, same plaza by Central St) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> (renovated 2026 — rocker seats, 26-ft screens) & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Lee &amp; Me Boutique 75 (entrance via Willis Way) · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
@@ -153,123 +153,6 @@ l rung!</h2>
       }
     });
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  /* the lobby interior — listings board, posters, popcorn, velvet ropes */
-  function princessTwinSvg() {
-    let boardLines = "";
-    try {
-      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
-      films.slice(0, 2).forEach((f, i) => {
-        const y = 216 + i * 58;
-        boardLines += `<text x="252" y="${y}" font-family="Arial" font-weight="bold" font-size="10" fill="#ffd166">${f.title}</text>`;
-        boardLines += `<text x="252" y="${y + 15}" font-family="Arial" font-size="8.5" fill="#fff">🕐 ${(f.times || []).join("  ·  ")}</text>`;
-        if (f.rating) boardLines += `<text x="452" y="${y}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9" fill="#ef8fa3">${f.rating}</text>`;
-      });
-    } catch (e) { boardLines = ""; }
-    let bulbs = "";
-    for (let i = 0; i < 9; i++) bulbs += `<circle class="marquee-bulb" cx="${246 + i * 26}" cy="150" r="2.2" fill="#ffe9a0" style="animation-delay:${(-(i * 0.2)).toFixed(2)}s"/>`;
-    let carpet = "";
-    for (let i = 0; i < 8; i++) carpet += `<path d="M${60 + i * 95} 560 L${110 + i * 95} 470" stroke="rgba(255,209,102,.14)" stroke-width="3"/>`;
-    /* round 88: the poster cases turn nightly with the REAL listings — titles,
-       ratings and showtimes are generated from princessData (live from
-       showtimes.json, offline fallback embedded), never hardcoded. */
-    let posterHTML = "";
-    try {
-      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
-      const emo = (t) => (/dune|desert|sand|arrakeen/i.test(t) ? "🏜️" : /muppet|christmas|carol/i.test(t) ? "🎭" : /debut|musical|stage|theatre/i.test(t) ? "🎭" : "🎬");
-      const f0 = films[0], f1 = films[1];
-      posterHTML = `
-      <rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/>
-      <rect x="496" y="172" width="100" height="120" rx="4" fill="url(#posterGrad)"/>
-      <defs><linearGradient id="posterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a3e"/><stop offset="1" stop-color="#5a3a1e"/></linearGradient></defs>
-      ${f0
-        ? `<text x="546" y="224" text-anchor="middle" font-size="28">${emo(f0.title || "")}</text>
-      <text x="546" y="252" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff" textLength="92" lengthAdjust="spacingAndGlyphs">${(f0.title || "TONIGHT").toUpperCase()}</text>
-      <text x="546" y="268" text-anchor="middle" font-family="Arial" font-size="6" fill="#ffe9a0" textLength="92" lengthAdjust="spacingAndGlyphs">${(f0.times || []).slice(0, 3).join(" · ")}</text>
-      ${f0.rating ? `<text x="546" y="282" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">RATED ${f0.rating}</text>` : ""}`
-        : `<text x="546" y="240" text-anchor="middle" font-size="28">🎬</text>`}
-      <text x="546" y="308" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">TONIGHT</text>
-      <text x="546" y="322" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2d9c8">THE TWIN · 46 KING ST N</text>
-      <rect x="620" y="180" width="90" height="130" rx="6" fill="#1e3d2f" stroke="#7a5c48" stroke-width="4"/>
-      ${f1
-        ? `<text x="665" y="228" text-anchor="middle" font-size="22">${emo(f1.title || "")}</text>
-      <text x="665" y="258" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166" textLength="82" lengthAdjust="spacingAndGlyphs">${(f1.title || "").toUpperCase()}</text>
-      <text x="665" y="274" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2d9c8" textLength="82" lengthAdjust="spacingAndGlyphs">${(f1.times || []).slice(0, 2).join(" · ")}</text>`
-        : `<text x="665" y="238" text-anchor="middle" font-size="20">🎟️</text>
-      <text x="665" y="264" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffd166">SEE THE BOARD</text>`}
-      <text x="665" y="322" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">${f1 ? "ALSO TONIGHT" : "LISTINGS BOARD →"}</text>`;
-    } catch (e) {
-      posterHTML = `<rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/><text x="546" y="250" text-anchor="middle" font-size="28">🎬</text><text x="546" y="300" text-anchor="middle" font-family="Arial" font-size="8" fill="#ffd166">TONIGHT</text>`;
-    }
-    return `
-    <rect width="780" height="470" fill="#4a2230"/>
-    <rect width="780" height="24" fill="#2b1d3a"/>
-    <rect y="470" width="780" height="170" fill="#5a1f2d"/>
-    ${carpet}
-    <path d="M0 464 H780" stroke="#ffd166" stroke-width="3" opacity=".5"/>
-    <text x="390" y="64" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="#ffd166">🎬 PRINCESS TWIN</text>
-    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#f2d9c8">46 KING ST N · THE TWIN SINCE JAN 2005 · ORIGINAL PRINCESS EST. 1985</text>
-    <!-- ceiling string lights -->
-    <path d="M20 108 Q390 138 760 108" stroke="#7a5c48" stroke-width="2" fill="none"/>
-    ${Array.from({ length: 13 }, (_, i) => `<circle cx="${40 + i * 58}" cy="${112 + Math.sin((i / 12) * Math.PI) * 24}" r="3" fill="#ffe9a0" opacity=".9"/>`).join("")}
-    <!-- door -->
-    <rect x="48" y="330" width="56" height="230" rx="6" fill="#7a1f2b" stroke="#ffd166" stroke-width="3"/>
-    <rect x="56" y="348" width="40" height="90" rx="4" fill="#2b1d3a"/>
-    <circle cx="94" cy="452" r="3.5" fill="#ffd166"/>
-    <!-- box office -->
-    <g>
-      <rect x="122" y="300" width="100" height="260" rx="8" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
-      <rect x="132" y="330" width="80" height="70" rx="6" fill="#cfe8f7" stroke="#5d4433" stroke-width="3"/>
-      <circle cx="172" cy="368" r="11" fill="#f2c39b"/>
-      <path d="M158 396 q0 -16 14 -16 q14 0 14 16 Z" fill="#2b3a67"/>
-      <rect x="136" y="270" width="72" height="22" rx="6" fill="#2b1d3a" stroke="#ffd166" stroke-width="2"/>
-      <text x="172" y="285" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">BOX OFFICE</text>
-      <rect x="140" y="420" width="64" height="30" rx="5" fill="#5d4433"/>
-      <text x="172" y="439" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2d9c8">CASH · CARD</text>
-    </g>
-    <!-- listings board -->
-    <g>
-      <rect x="240" y="144" width="224" height="190" rx="10" fill="#2b1d3a" stroke="#ffd166" stroke-width="3"/>
-      ${bulbs}
-      <text x="352" y="176" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#ffd166">TONIGHT · TWIN CINEMA</text>
-      <path d="M252 188 H452" stroke="#ffd166" stroke-width="1.5" opacity=".6"/>
-      ${boardLines}
-      <text x="352" y="322" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#c9a227">live from princesscinemas.com</text>
-    </g>
-    <!-- round 88: Theatre 1 doors under the board — peep at tonight's feature -->
-    <g>
-      <rect x="318" y="336" width="84" height="16" rx="3" fill="#2b1d3a" stroke="#ffd166" stroke-width="1.5"/>
-      <text x="360" y="347.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THEATRE 1</text>
-      <rect x="322" y="356" width="76" height="114" fill="#3a1420" stroke="#ffd166" stroke-width="2"/>
-      <rect x="327" y="362" width="30" height="102" rx="3" fill="#5a1f2d" stroke="#c9a227" stroke-width="1.5"/>
-      <rect x="363" y="362" width="30" height="102" rx="3" fill="#5a1f2d" stroke="#c9a227" stroke-width="1.5"/>
-      <circle cx="354" cy="416" r="2.6" fill="#ffd166"/><circle cx="366" cy="416" r="2.6" fill="#ffd166"/>
-      <text x="360" y="392" text-anchor="middle" font-size="11">🤫</text>
-      <rect x="336" y="470" width="48" height="5" fill="#b0233a"/>
-    </g>
-    <!-- poster case — turns nightly with the real listings (round 88) -->
-    ${posterHTML}
-    <!-- round 82: the Odeon Gallery plaque — monthly exhibits by local artists -->
-    <rect x="490" y="338" width="82" height="14" rx="3" fill="#2b1d3a" stroke="#7a5c48" stroke-width="1.5"/>
-    <text x="531" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ODEON GALLERY</text>
-    <!-- popcorn counter -->
-    <g>
-      <rect x="540" y="470" width="200" height="90" fill="#7a1f2b" stroke="#5d1f28" stroke-width="3"/>
-      <rect x="534" y="462" width="212" height="12" rx="5" fill="#ffd166" opacity=".9"/>
-      <rect x="560" y="360" width="90" height="100" rx="6" fill="#3a3a45"/>
-      <rect x="568" y="370" width="74" height="60" rx="4" fill="#fff8e8" opacity=".92"/>
-      ${Array.from({ length: 12 }, (_, i) => `<circle cx="${578 + (i % 4) * 18}" cy="${384 + Math.floor(i / 4) * 16}" r="6" fill="#ffe9a0"/>`).join("")}
-      <rect x="576" y="344" width="58" height="14" rx="4" fill="#7a1f2b"/>
-      <text x="605" y="354" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">POPCORN</text>
-      <rect x="668" y="420" width="56" height="42" rx="6" fill="#c9a227"/>
-      <text x="696" y="438" text-anchor="middle" font-size="14">🧈</text>
-      <text x="696" y="456" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5d4433">BUTTER</text>
-      <text x="640" y="530" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#ffd166">the machine has seen things</text>
-    </g>
-    <!-- velvet ropes -->
-    ${[300, 380, 460].map((rx) => `<g><rect x="${rx}" y="500" width="6" height="60" rx="3" fill="#c9a227"/><circle cx="${rx + 3}" cy="498" r="5" fill="#ffd166"/></g>`).join("")}
-    <path d="M303 508 Q340 522 383 508 M383 508 Q420 522 463 508" stroke="#b0233a" stroke-width="5" fill="none"/>`;
   }
 
   function princessTwinHotspots() {
@@ -387,99 +270,6 @@ l rung!</h2>
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function timhortonsSvg() {
-    const st = GameAPI.state;
-    return `
-    <rect width="780" height="440" fill="#fdf6ec"/>
-    <rect width="780" height="26" fill="#DA291C"/>
-    <rect y="440" width="780" height="120" fill="#e8e0d0"/>
-    <path d="M0 470 H780 M0 505 H780 M0 540 H780" stroke="rgba(90,80,60,.14)" stroke-width="2"/>
-    <path d="M120 440 L100 560 M300 440 L290 560 M480 440 L470 560 M660 440 L650 560" stroke="rgba(90,80,60,.10)" stroke-width="2"/>
-    <!-- door -->
-    <rect x="48" y="150" width="56" height="410" rx="6" fill="#DA291C"/>
-    <rect x="56" y="170" width="40" height="180" rx="4" fill="#cfe8f7"/>
-    <circle cx="94" cy="400" r="4" fill="#ffd166"/>
-    <text x="76" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#DA291C">KING ST N</text>
-    <!-- window with the street outside -->
-    <rect x="116" y="150" width="134" height="170" rx="8" fill="#cfe8f7" stroke="#DA291C" stroke-width="5"/>
-    <path d="M183 150 V320 M116 235 H250" stroke="#DA291C" stroke-width="3"/>
-    ${ifWeatherBits(120, 154, 126, 162)}
-    <text x="183" y="342" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#8a6a52">KING ST N · 5 AM – 11 PM</text>
-    <!-- little table + chairs by the window -->
-    <g>
-      <ellipse cx="170" cy="470" rx="44" ry="10" fill="#fff" stroke="#d9c4a4" stroke-width="3"/>
-      <rect x="167" y="474" width="6" height="56" fill="#7a5c48"/>
-      <rect x="116" y="440" width="22" height="52" rx="5" fill="#DA291C"/>
-      <rect x="202" y="440" width="22" height="52" rx="5" fill="#DA291C"/>
-      <text x="170" y="466" text-anchor="middle" font-size="12">☕</text>
-    </g>
-    <!-- soup pot -->
-    <g>
-      <rect x="270" y="470" width="58" height="60" rx="6" fill="#8a6a48"/>
-      <ellipse cx="299" cy="470" rx="32" ry="9" fill="#5d4433"/>
-      <ellipse cx="299" cy="468" rx="24" ry="6" fill="#e8a13c"/>
-      <path d="M292 452 q-3 -8 2 -14 M304 452 q3 -8 -2 -14" stroke="#c9c2b2" stroke-width="2.5" fill="none"/>
-      <text x="299" y="506" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">SOUP</text>
-    </g>
-    <!-- breakfast cart -->
-    <g>
-      <rect x="345" y="452" width="110" height="78" rx="8" fill="#DA291C"/>
-      <rect x="341" y="444" width="118" height="12" rx="5" fill="#fff" stroke="#DA291C" stroke-width="2"/>
-      <text x="400" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">BREAKFAST WRAPS</text>
-      <text x="400" y="502" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd8d3">FRESHLY CRACKED CANADIAN EGGS 'TIL 4PM</text>
-      <text x="400" y="470" text-anchor="middle" font-size="14">🌯</text>
-    </g>
-    <!-- Iced Capp swirl machine -->
-    <g>
-      <rect x="468" y="330" width="64" height="110" rx="8" fill="#3a3a45"/>
-      <rect x="476" y="340" width="48" height="44" rx="5" fill="#cfe8f7"/>
-      <path d="M484 376 q8 -14 16 0 q8 -14 16 0" stroke="#8a5a44" stroke-width="4" fill="none"/>
-      <rect x="488" y="392" width="24" height="30" rx="4" fill="#fff"/>
-      <text x="500" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#DA291C">ICED CAPP</text>
-    </g>
-    <!-- wall badge -->
-    <g>
-      <ellipse cx="620" cy="96" rx="120" ry="34" fill="#DA291C"/>
-      <text x="620" y="92" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="20" fill="#fff">Tim Hortons</text>
-      <text x="620" y="112" text-anchor="middle" font-family="Arial" font-size="8" fill="#ffd8d3">109 KING ST N · UPTOWN WATERLOO</text>
-    </g>
-    <!-- menu board -->
-    <g>
-      <rect x="440" y="140" width="310" height="150" rx="8" fill="#2b2118" stroke="#c9a227" stroke-width="3"/>
-      <text x="595" y="164" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166">MENU</text>
-      <text x="456" y="186" font-family="Arial" font-size="9.5" fill="#fff">Brewed Coffee · 100% Arabica, fresh every 20 min</text>
-      <text x="738" y="186" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$1.83</text>
-      <text x="456" y="206" font-family="Arial" font-size="9.5" fill="#fff">Original Iced Capp</text>
-      <text x="738" y="206" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$3.99</text>
-      <text x="456" y="226" font-family="Arial" font-size="9.5" fill="#fff">Farmer's Breakfast Wrap w/ Sausage</text>
-      <text x="738" y="226" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">from $4.29</text>
-      <text x="456" y="246" font-family="Arial" font-size="9.5" fill="#fff">Dozen Donuts · 10 Assorted Timbits</text>
-      <text x="738" y="246" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$14.49</text>
-      <text x="456" y="266" font-family="Arial" font-size="9.5" fill="#fff">Chicken Noodle · Cream of Broccoli · Chili</text>
-      <text x="738" y="266" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">+ wedges</text>
-      <text x="456" y="283" font-family="Arial" font-size="8" fill="#c9b896">Hash browns · Quenchers · hot chocolate · tea</text>
-    </g>
-    <!-- counter with donut case, register, timbits box -->
-    <g>
-      <rect x="530" y="430" width="250" height="130" fill="#DA291C"/>
-      <rect x="524" y="422" width="256" height="12" rx="5" fill="#fdf6ec" stroke="#d9c4a4" stroke-width="2"/>
-      <rect x="552" y="376" width="120" height="46" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <circle cx="576" cy="399" r="9" fill="#e8a13c"/><circle cx="576" cy="399" r="3.5" fill="#fff"/>
-      <circle cx="602" cy="399" r="9" fill="#7a4b2a"/><circle cx="602" cy="399" r="3.5" fill="#fff"/>
-      <circle cx="628" cy="399" r="9" fill="#ef8fa3"/><circle cx="628" cy="399" r="3.5" fill="#fff"/>
-      <circle cx="654" cy="399" r="9" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><circle cx="654" cy="399" r="3.5" fill="#fff"/>
-      <rect x="696" y="384" width="56" height="38" rx="5" fill="#3a3a45"/>
-      <rect x="702" y="390" width="44" height="16" rx="3" fill="#cfe8f7"/>
-      <text x="724" y="374" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">TIMBITS</text>
-      <rect x="712" y="352" width="24" height="20" rx="3" fill="#ffd166" stroke="#c9a227" stroke-width="2"/>
-      <!-- barista -->
-      <circle cx="630" cy="452" r="13" fill="#f2c39b"/>
-      <path d="M613 486 q0 -22 17 -22 q17 0 17 22 Z" fill="#DA291C"/>
-      <path d="M618 444 q12 -10 24 0 l-2 -8 q-10 -7 -20 0 Z" fill="#DA291C"/>
-      <text x="630" y="502" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#ffd8d3">“Welcome to Tim's!”</text>
-    </g>`;
-  }
-
   function timhortonsHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -547,73 +337,3 @@ l rung!</h2>
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function starbucksSvg() {
-    return `
-    <rect width="780" height="440" fill="#f4f1e6"/>
-    <rect width="780" height="26" fill="#00704A"/>
-    <rect y="440" width="780" height="120" fill="#c9a87c"/>
-    <path d="M0 472 H780 M0 506 H780 M0 540 H780" stroke="rgba(90,60,30,.18)" stroke-width="2"/>
-    <path d="M130 440 V560 M330 440 V560 M530 440 V560 M730 440 V560" stroke="rgba(90,60,30,.12)" stroke-width="2"/>
-    <!-- door -->
-    <rect x="48" y="150" width="56" height="410" rx="6" fill="#00704A"/>
-    <rect x="56" y="170" width="40" height="180" rx="4" fill="#cfe8f7"/>
-    <circle cx="94" cy="400" r="4" fill="#ffd166"/>
-    <text x="76" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#00704A">KING &amp; WILLIS</text>
-    <!-- window with booth bench below -->
-    <rect x="116" y="150" width="134" height="170" rx="8" fill="#cfe8f7" stroke="#00704A" stroke-width="5"/>
-    <path d="M183 150 V320 M116 235 H250" stroke="#00704A" stroke-width="3"/>
-    ${ifWeatherBits(120, 154, 126, 162)}
-    <g>
-      <rect x="112" y="392" width="142" height="34" rx="6" fill="#7a4b2a"/>
-      <rect x="112" y="360" width="142" height="12" rx="5" fill="#8a5a44"/>
-      <rect x="118" y="426" width="10" height="40" fill="#5d3a28"/>
-      <rect x="238" y="426" width="10" height="40" fill="#5d3a28"/>
-      <text x="183" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#8a6a52">PEOPLE-WATCHING BOOTH</text>
-    </g>
-    <!-- siren logo on the wall -->
-    <g>
-      <circle cx="330" cy="110" r="34" fill="#00704A"/>
-      <circle cx="330" cy="110" r="26" fill="#fff"/>
-      <circle cx="330" cy="110" r="19" fill="#00704A"/>
-      <circle cx="330" cy="110" r="12" fill="#fff"/>
-      <circle cx="330" cy="110" r="6" fill="#00704A"/>
-      <text x="330" y="164" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#00704A">STARBUCKS</text>
-      <text x="330" y="180" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#8a6a52">95 KING ST S · KING &amp; WILLIS WAY</text>
-    </g>
-    <!-- rewards poster -->
-    <g>
-      <rect x="270" y="230" width="120" height="70" rx="6" fill="#fffdf5" stroke="#00704A" stroke-width="3"/>
-      <text x="330" y="252" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#00704A">⭐ REDEEM REWARDS</text>
-      <text x="330" y="268" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#5a6273">Stars for every sip.</text>
-      <text x="330" y="282" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#5a6273">Freebrew on us someday.</text>
-    </g>
-    <!-- menu board -->
-    <g>
-      <rect x="400" y="100" width="350" height="150" rx="8" fill="#1e3d2f" stroke="#c9a227" stroke-width="3"/>
-      <text x="575" y="124" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166">DRINKS &amp; BITES</text>
-      <text x="416" y="148" font-family="Arial" font-size="9.5" fill="#fff">Caffè Latte · Flat White · Cappuccino</text>
-      <text x="416" y="168" font-family="Arial" font-size="9.5" fill="#fff">Brewed Coffee · Caffè Americano</text>
-      <text x="416" y="188" font-family="Arial" font-size="9.5" fill="#fff">Nitro Cold Brew · Cold Brew · Iced Coffee</text>
-      <text x="416" y="208" font-family="Arial" font-size="9.5" fill="#fff">Oven-warmed food · croissants · muffins</text>
-      <text x="416" y="230" font-family="Arial" font-size="8" fill="#c9dcc9">Redeem Rewards · Mobile Order &amp; Pay · Wi-Fi</text>
-    </g>
-    <!-- Nitro tap tower -->
-    <g>
-      <rect x="330" y="330" width="44" height="100" rx="6" fill="#3a3a45"/>
-      <rect x="344" y="342" width="16" height="26" rx="4" fill="#00704A"/>
-      <path d="M352 368 V382" stroke="#c9a227" stroke-width="3"/>
-      <rect x="342" y="382" width="20" height="30" rx="3" fill="#4a332c"/>
-      <rect x="342" y="382" width="20" height="8" rx="3" fill="#f5e9d5"/>
-      <text x="352" y="424" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">NITRO</text>
-    </g>
-    <!-- pastry case -->
-    <g>
-      <rect x="420" y="352" width="110" height="50" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <text x="446" y="386" text-anchor="middle" font-size="16">🥐</text>
-      <text x="476" y="386" text-anchor="middle" font-size="16">🧁</text>
-      <text x="506" y="386" text-anchor="middle" font-size="16">🍪</text>
-      <text x="475" y="344" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#00704A">BAKERY CASE</text>
-    </g>
-    <!-- mobile order shelf -->
-    <g>
-      <rect x="690" y="300" width="80" height="120" rx="6" fill="#

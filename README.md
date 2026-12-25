@@ -685,7 +685,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🏙️ Round 144 — The realistic street (latest)
+## 🗺️ Round 145 — The real Uptown: true buildings, true places, real rooms (latest)
+
+- 🏛️ **Buildings modelled from photographs** — the Old Post Office and its clock tower, the Huether's three bays and mansard, Roost's green-trimmed stucco, the Italianate row at 15–25 King St N, Molson's Bank, the Carnegie, the library, the Button Factory, the Seagram Lofts and about thirty more. 85 Albert St is now the real 1916 Craftsman house. `scripts/street/SOURCES.md` lists what each one is based on, and which are still stand-ins.
+- 🧭 **Everything in its place** — the street is one loop: Albert St heading north, down the east side of King St, along Regina St, back up the west side of King St, and home through Waterloo Park and the Laurel Trail. Every building stands beside its real neighbours.
+- 🚸 **Cross the road** — zebra crossings at University, Central, Princess, Dupont, Erb and Willis Way take you to the other side of King St, and the trail comes back out at Erb & Albert.
+- 🛋️ **Every room is a real 3D room** — 36 shops and public places, every floor of 85 Albert St, the backyard and the ION. They fill the whole screen, and somebody is working behind most counters. Look out of a King St door and you see what really stands across the road, in the street's own weather and season. Your wall colours, floors and furniture still work.
+- 📏 **People are a little smaller** next to buildings and in rooms, so both read at their real size.
+- 🛠️ **Changing things** — positions live in `scripts/street/layout.py`, buildings in `uptown.py`, rooms in `rooms.py`. Then `python scripts/street/street.py bake day 18` or `python scripts/street/rooms.py seven`.
+
+## 🏙️ Round 144 — The realistic street
 
 - 🧱 **Every building is now a 3D model** — brick, stone, clapboard, slate and glass, lit by a real sun and baked to pictures in `art/`. Looks follow the notes already in this README; where nothing was recorded, the design is a plausible Uptown storefront, not a copy of the real one.
 - 📏 **Real proportions** — people now fit through the doors. The street grew from 5,300 to 15,600 px so every business has its own storefront, and you walk faster the longer you hold the key.

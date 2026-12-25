@@ -214,7 +214,8 @@ body.photo .stage-card { max-width: 560px; }
   background: var(--card); border-radius: 22px; padding: 10px;
   box-shadow: 0 10px 30px rgba(150,100,180,.18);
 }
-#world-svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+#world-svg { width: 100%; height: auto; display: block; border-radius: 14px; transition: opacity .24s ease; }
+#world-svg.crossing { opacity: 0; }
 /* round 79: drag-to-move — the avatar is grabbable; keep the browser from hijacking the gesture */
 #world-svg, #inside-svg { touch-action: none; }
 #world-svg .char { animation: none; }
@@ -231,8 +232,8 @@ body.photo .stage-card { max-width: 560px; }
 #if-bob.walk { animation: walkbob .38s ease-in-out infinite; transform-box: fill-box; }
 .wheel { animation: wheelSpin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes wheelSpin { to { transform: rotate(360deg); } }
-.ion-scenery { animation: ionScroll 1.4s linear infinite; }
-@keyframes ionScroll { to { transform: translateX(-780px); } }
+.ion-town { animation: ionScroll 9s linear infinite; }
+@keyframes ionScroll { to { transform: translateX(-1872px); } }
 #prompt {
   position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 8;
   background: rgba(43,42,62,.92); color: #fff; border-radius: 999px;
@@ -811,7 +812,9 @@ body { -webkit-tap-highlight-color: transparent; }
 .skater.s2 { animation-duration: 9s; animation-delay: -3s; }
 @keyframes glide { from { transform: translateX(-34px); } to { transform: translateX(38px); } }
 #dog-g .dog-in, #player-g, .npc { pointer-events: none; }
-.room-shade, .tint-gold, .tint-dawn, .rain-dim { mix-blend-mode: multiply; pointer-events: none; }
+.room-night, .home-paint, .tint-gold, .tint-dawn, .rain-dim { mix-blend-mode: multiply; pointer-events: none; }
+.home-shell { isolation: isolate; }
+.room-pic.dusk { filter: brightness(.45) saturate(.8); }
 /* blending costs a little on every frame, so unused tints leave the page */
 #sky-tint:not(.golden) .tint-gold, #sky-tint:not(.dawn) .tint-dawn { display: none; }
 #world-svg.is-night #player-umb { filter: brightness(.55); }

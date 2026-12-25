@@ -14,7 +14,7 @@
   const $ = (s) => document.querySelector(s);
   const NS = "http://www.w3.org/2000/svg";
   /* constants mirrored from world.js (stable across rounds) */
-  const SCALE = 0.29, ROOM_SCALE = 0.75, FEET = 560, IFEET = 560;
+  const SCALE = 0.26, ROOM_SCALE = 0.52, FEET = 560, IFEET = 560;
   const LOOK_FIELDS = ["skin", "hairStyle", "hairColor", "eyes", "brows", "mouth", "blush", "lip", "top", "topColor", "bottom", "bottomColor", "shoes", "shoeColor", "extra"];
   const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const PEER_PREFIX = "uwt-mp-";

@@ -96,11 +96,11 @@
 
   /* Bitsy sightings & the puppy outing side-quest */
   const BITSY_SPOTS = [
-    { x: 5140, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
-    { x: 13640, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
+    { x: 4722, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
+    { x: 26470, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
     /* round 112: Bitsy ranges wider */
-    { x: 10830, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
-    { x: 15340, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
+    { x: 16090, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
+    { x: 28850, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
   ];
 
   function critterWatch() {
@@ -119,25 +119,25 @@
 
   function dogWatch() {
     const st = GameAPI.state;
-    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 12230) < 70) {
+    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 25215) < 70) {
       st.done.dogBall = true; GameAPI.save();
       toast("🎾 The pup spots a splash-pad tennis ball by the fountain and retrieves it like a champion. It presents it, dripping, for inspection.");
       heartBurst(dogX, FEET - 80);
       beep(700, 0.05, "sine"); beep(880, 0.07, "sine", 0.04, 0.07);
     }
-    if (st.pet && !st.done.dogLake && Math.abs(player.x - 12950) < 80) {
+    if (st.pet && !st.done.dogLake && Math.abs(player.x - 25890) < 80) {
       st.done.dogLake = true; GameAPI.save();
       toast("🐶 The pup sniffs up a driftwood stick by Silver Lake — officially the best stick in the Waterloo Region!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
     }
     if (!st.dogQ || !st.pet) return;
-    if (st.dogQ === 1 && Math.abs(player.x - 9865) < 90) {
+    if (st.dogQ === 1 && Math.abs(player.x - 14620) < 90) {
       st.dogQ = 2; GameAPI.save(); updateQuestUI();
       toast("🎷 The busker plays a special jingle — the pup's tail goes WWOOOSH! Next stop: Seven Shores!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
-    } else if (st.dogQ === 2 && Math.abs(player.x - 6735) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
+    } else if (st.dogQ === 2 && Math.abs(player.x - 7209) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
       st.dogQ = 3; st.buns++; GameAPI.save(); updateQuestUI(); updateHUD();
       toast("🥐 The Seven Shores staff adores the pup — a sticky bun, on the house! Head home to show the neighbour!");
       heartBurst(dogX, FEET - 80);
@@ -168,12 +168,14 @@
   }
 
   const DISTRICTS = [
-    ["Albert St.", 0, 2300],
-    ["King Street", 2300, 7445],
-    ["Public Square", 7445, 10900],
-    ["Farmers' Market", 10900, 12120],
-    ["Waterloo Park", 12120, 14500],
-    ["Laurel Trail", 14500, 15601],
+    ["Albert St.", 0, 3170],
+    ["King Street", 3170, 13320], /* the east side, with Regina St */
+    ["Public Square", 13320, 14900],
+    ["Farmers' Market", 14900, 15400],
+    ["Public Square", 15400, 16110], /* the ION stop */
+    ["King Street", 16110, 23340], /* the west side */
+    ["Waterloo Park", 23340, 28000],
+    ["Laurel Trail", 28000, 29121],
   ];
 
   function checkDistrict() {
@@ -199,7 +201,7 @@
   function jazzWatch() {
     const st = GameAPI.state;
     if (!st.night || st.done.jazzNight) return;
-    if (player.x <= 7445 || player.x >= 10900) return;
+    if (player.x <= 13320 || player.x >= 16110) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return; // never stomp another toast
     st.done.jazzNight = true; GameAPI.save();
@@ -209,10 +211,10 @@
 
   /* rainy-day puddle hopping */
   const PUDDLES = [
-    { x: 240, key: "pud1", line: "💦 SPLASH! You hop the Albert St. puddle — boots first, giggle second." },
-    { x: 2720, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
-    { x: 8180, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
-    { x: 13800, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
+    { x: 480, key: "pud1", line: "💦 SPLASH! You hop the Albert St. puddle — boots first, giggle second." },
+    { x: 4000, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
+    { x: 14080, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
+    { x: 24740, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
   ];
 
   function puddleWatch() {
@@ -235,7 +237,7 @@
   function owlWatch() {
     const st = GameAPI.state;
     if (!st.night || st.done.owlNight) return;
-    if (Math.abs(player.x - 13440) > 90) return;
+    if (Math.abs(player.x - 26297) > 90) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.owlNight = true; GameAPI.save();
@@ -247,7 +249,7 @@
   function winterWatch() {
     const st = GameAPI.state;
     if (!st.winter || st.done.snowAngel) return;
-    if (Math.abs(player.x - 2150) > 60) return;
+    if (Math.abs(player.x - 1330) > 60) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.snowAngel = true; GameAPI.save();
@@ -261,7 +263,7 @@
   function plaqueWatch() {
     const st = GameAPI.state;
     if (st.done.plaqueHuether) return;
-    if (Math.abs(player.x - 4960) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
+    if (Math.abs(player.x - 20485) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.plaqueHuether = true; GameAPI.save();
@@ -274,7 +276,7 @@
   function busWatch() {
     const st = GameAPI.state;
     if (st.done.busAnn) return;
-    if (Math.abs(player.x - 2660) > 45) return;
+    if (Math.abs(player.x - 3350) > 45) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.busAnn = true; GameAPI.save();
@@ -302,59 +304,59 @@
 
   /* little one-time moments hiding around town */
   const MOMENTS = [
-    { x: 560, key: "momDandelion", text: "💨 You blow a dandelion clock on Albert Street and the seeds ride the breeze toward Carnegie Green. Make a wish!" },
-    { x: 1813, key: "momKite", cond: (st) => !st.winter, text: "🪁 A kite dances over Carnegie Green and the gazebo crowd applauds every loop. A free summer show!" },
-    { x: 2195, key: "momBook", text: "📗 A library book tumbles out of a bag near the gazebo — 'The Story of Waterloo, Grade 3.' Someone's homework is due!" },
-    { x: 2275, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
-    { x: 911, key: "momPorch", cond: (st) => st.night, text: "🏡 The porch light at number 85 is on just for you. Home is the coziest word in Uptown." },
-    { x: 2150, key: "momGazeboStars", cond: (st) => st.winter && st.night, text: "⭐ Snow hush, warm stars — the Carnegie Green gazebo sparkles like a Winterloo snow globe." },
-    { x: 5660, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
-    { x: 6128, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
-    { x: 8290, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
-    { x: 9865, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
-    { x: 10240, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
-    { x: 760, key: "momYellowDoor", text: "🚪 Someone on Albert repainted their front door sunshine yellow over the weekend. The whole street agreed it was the right call before a single word was said." },
-    { x: 12800, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
-    { x: 10900, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
-    { x: 690, key: "momFrontYard", text: "🌼 The front garden at number 83 is in full bloom — tulips straight as soldiers. The neighbours water each other's plants when away. That's the Uptown way." },
-    { x: 14590, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
-    { x: 15090, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
-    { x: 6867, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
-    { x: 8705, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
-    { x: 6303, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
-    { x: 12931, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
-    { x: 11300, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
-    { x: 13620, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
-    { x: 13990, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
-    { x: 15480, key: "momTrailEnd", text: "🌲 Mile marker: the east end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
-    { x: 5076, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
-    { x: 9335, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
-    { x: 13798, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
-    { x: 14770, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
-    { x: 1098, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
-    { x: 5565, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
-    { x: 13062, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
-    { x: 11078, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
-    { x: 7581, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
-    { x: 3140, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
-    { x: 10420, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
-    { x: 15330, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
-    { x: 2161, key: "momPicnic", cond: (st) => !st.winter, text: "🧺 A picnic blanket spreads out by the Carnegie Green gazebo — sandwiches, lemonade, and a very official referee dog." },
-    { x: 11364, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
-    { x: 5833, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
-    { x: 10070, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
-    { x: 14262, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
-    { x: 10989, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
-    { x: 14126, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
-    { x: 14941, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
+    { x: 2350, key: "momDandelion", text: "💨 You blow a dandelion clock on Albert Street and the seeds ride the breeze toward Carnegie Green. Make a wish!" },
+    { x: 1180, key: "momKite", cond: (st) => !st.winter, text: "🪁 A kite dances over Carnegie Green and the gazebo crowd applauds every loop. A free summer show!" },
+    { x: 1390, key: "momBook", text: "📗 A library book tumbles out of a bag near the gazebo — 'The Story of Waterloo, Grade 3.' Someone's homework is due!" },
+    { x: 3215, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
+    { x: 1898, key: "momPorch", cond: (st) => st.night, text: "🏡 The porch light at number 85 is on just for you. Home is the coziest word in Uptown." },
+    { x: 1330, key: "momGazeboStars", cond: (st) => st.winter && st.night, text: "⭐ Snow hush, warm stars — the Carnegie Green gazebo sparkles like a Winterloo snow globe." },
+    { x: 5690, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
+    { x: 18910, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
+    { x: 14190, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
+    { x: 14620, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
+    { x: 15490, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
+    { x: 1560, key: "momYellowDoor", text: "🚪 Someone on Albert repainted their front door sunshine yellow over the weekend. The whole street agreed it was the right call before a single word was said." },
+    { x: 24610, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
+    { x: 14990, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
+    { x: 1690, key: "momFrontYard", text: "🌼 The front garden at number 81 is in full bloom — tulips straight as soldiers. The neighbours water each other's plants when away. That's the Uptown way." },
+    { x: 28115, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
+    { x: 28425, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
+    { x: 7750, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
+    { x: 8350, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
+    { x: 18630, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
+    { x: 25830, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
+    { x: 15200, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
+    { x: 26430, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
+    { x: 24320, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
+    { x: 28960, key: "momTrailEnd", text: "🌲 Mile marker: the far end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
+    { x: 20657, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
+    { x: 14420, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
+    { x: 24750, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
+    { x: 10915, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
+    { x: 1794, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
+    { x: 13120, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
+    { x: 26020, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
+    { x: 28660, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
+    { x: 14100, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
+    { x: 3970, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
+    { x: 15580, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
+    { x: 28760, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
+    { x: 1350, key: "momPicnic", cond: (st) => !st.winter, text: "🧺 A picnic blanket spreads out by the Carnegie Green gazebo — sandwiches, lemonade, and a very official referee dog." },
+    { x: 15300, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
+    { x: 17710, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
+    { x: 15780, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
+    { x: 24180, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
+    { x: 15070, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
+    { x: 24460, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
+    { x: 28330, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
     /* round 112: three more hiding around town */
-    { x: 6537, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
-    { x: 10420, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
-    { x: 5984, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
+    { x: 6782, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
+    { x: 15670, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
+    { x: 6445, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
     /* round 139: three more hiding in the quiet stretches of the walk */
-    { x: 2620, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
-    { x: 10161, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
-    { x: 12010, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
+    { x: 3310, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
+    { x: 14290, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
+    { x: 23850, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
   ];
 
   function momentsWatch() {
@@ -611,7 +613,7 @@
     if (!el) return;
     const st = GameAPI.state;
     const targets = questSpots().map((q) => q.x);
-    if (st.qIdx === 0 && st.qStep === 2) targets.push(911); /* bring Bitsy home */
+    if (st.qIdx === 0 && st.qStep === 2) targets.push(1898); /* bring Bitsy home */
     if (!targets.length) { el.hidden = true; return; }
     let tx = targets[0];
     for (const x of targets) if (Math.abs(x - player.x) < Math.abs(tx - player.x)) tx = x;
@@ -690,8 +692,21 @@
     modalCleanup = () => window.removeEventListener("keydown", onChooserKey, true);
   }
 
+  /* round 145: walk over a zebra crossing and come out on the other side of the street */
+  function crossStreet(to) {
+    const veil = $("#world-svg"), st = GameAPI.state;
+    beep(660, 0.05, "square", 0.03); beep(660, 0.05, "square", 0.03, 0.12);
+    veil.classList.add("crossing");
+    setTimeout(() => {
+      player.x = to; dogX = to - 62 * player.dir;
+      if (st.pet) placeDog();
+      veil.classList.remove("crossing");
+    }, 260);
+  }
+
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
+    if (spot.game === "cross") { crossStreet(spot.to); return; }
     const table = ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
     const open = table[spot.game] || (() => {});
     open();

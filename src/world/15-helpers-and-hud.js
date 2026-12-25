@@ -1,28 +1,8 @@
-00704A"/>
-      ${[0, 1, 2].map((r) => `<rect x="698" y="${312 + r * 34}" width="64" height="24" rx="4" fill="#fffdf5"/><text x="730" y="${328 + r * 34}" text-anchor="middle" font-family="Arial" font-size="7" fill="#00704A">${["📱 ORDER AHEAD", "⏰ MOP ASAP", "🗓️ SCHEDULED"][r]}</text>`).join("")}
-    </g>
-    <!-- green counter with wood top, espresso machine -->
-    <g>
-      <rect x="560" y="430" width="220" height="130" fill="#00704A"/>
-      <rect x="554" y="422" width="226" height="12" rx="5" fill="#8a5a44" stroke="#5d3a28" stroke-width="2"/>
-      <rect x="600" y="340" width="90" height="82" rx="7" fill="#3a3a45"/>
-      <rect x="610" y="350" width="70" height="24" rx="4" fill="#cfe8f7"/>
-      <circle cx="622" cy="392" r="5" fill="#c9a227"/><circle cx="640" cy="392" r="5" fill="#c9a227"/>
-      <path d="M622 397 V406 M640 397 V406" stroke="#8a8a95" stroke-width="3"/>
-      <text x="645" y="334" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#00704A">ESPRESSO BAR</text>
-      <!-- barista -->
-      <circle cx="720" cy="452" r="13" fill="#f2c39b"/>
-      <path d="M703 486 q0 -22 17 -22 q17 0 17 22 Z" fill="#1e3d2f"/>
-      <path d="M708 444 q12 -10 24 0 l-2 -8 q-10 -7 -20 0 Z" fill="#00704A"/>
-      <text x="720" y="502" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#c9dcc9">“Flat white, extra hot!”</text>
-    </g>`;
-  }
-
   function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [
-      ifDoor("Step back onto Public Square"),
+      ifDoor("Step back onto King St S"),
       spot(183, "🪑", "Take the window booth", () => {
         toast("🪑 The booth by the window: perfect for people-watching King & Willis Way — the Waterloo Bell rings softly across the square.");
         beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
@@ -62,8 +42,8 @@
 
   /* ----- prompt 7: King Street North, its own wide outdoor scene -----
      Walking right walks south: the highest street numbers come first.
-     It shows the same pictures as the main street, from Morty's to Watami. */
-  const KING_N_X0 = 2560, KING_N_X1 = 7030;
+     It shows the same pictures as the main street: the east side of King, from Morty's to Erb St. */
+  const KING_N_X0 = 3300, KING_N_X1 = 8870;
 
   function kingNorthSvg() {
     const st = GameAPI.state, w = KING_N_X1 - KING_N_X0, m = st.skyMode || "day";
@@ -85,44 +65,44 @@
   const INTERIORS = {
     kingNorth: { width: KING_N_X1 - KING_N_X0, svg: kingNorthSvg, hotspots: kingNorthHotspots },
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
-    seven: { svg: sevenInteriorSvg, hotspots: sevenHotspots },
-    shop: { svg: shopInteriorSvg, hotspots: shopHotspots },
-    hotel: { svg: hotelInteriorSvg, hotspots: hotelHotspots },
-    mill: { svg: millInteriorSvg, hotspots: millHotspots },
+    seven: { svg: () => bakedRoom("seven"), hotspots: sevenHotspots },
+    shop: { svg: () => bakedRoom("shop"), hotspots: shopHotspots },
+    hotel: { svg: () => bakedRoom("hotel"), hotspots: hotelHotspots },
+    mill: { svg: () => bakedRoom("mill"), hotspots: millHotspots },
     ion: { svg: ionInteriorSvg, hotspots: ionHotspots },
     backyard: { svg: backyardSvg, hotspots: backyardHotspots },
-    books: { svg: bookstoreSvg, hotspots: bookstoreHotspots },
-    watami: { svg: watamiInteriorSvg, hotspots: watamiHotspots },
-    daldongnae: { svg: daldongnaeInteriorSvg, hotspots: daldongnaeHotspots },
-    fourall: { svg: fourallInteriorSvg, hotspots: fourallHotspots },
-    cityhall: { svg: cityhallSvg, hotspots: cityhallHotspots },
-    timhortons: { svg: timhortonsSvg, hotspots: timhortonsHotspots },
-    starbucks: { svg: starbucksSvg, hotspots: starbucksHotspots },
-    princessTwin: { svg: princessTwinSvg, hotspots: princessTwinHotspots },
-    library: { svg: librarySvg, hotspots: libraryHotspots },
-    ethels: { svg: ethelsSvg, hotspots: ethelsHotspots },
-    macgregor: { svg: macGregorSvg, hotspots: macGregorHotspots },
-    logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
-    roost: { svg: roostSvg, hotspots: roostHotspots },
-    rebel: { svg: rebelSvg, hotspots: rebelHotspots },
-    secondcup: { svg: secondcupSvg, hotspots: secondcupHotspots },
-    madras: { svg: madrasSvg, hotspots: madrasHotspots },
-    crown: { svg: crownSvg, hotspots: crownHotspots },
-    rosies: { svg: rosiesSvg, hotspots: rosiesHotspots },
-    plutus: { svg: plutusSvg, hotspots: plutusHotspots },
-    longhaul: { svg: longHaulSvg, hotspots: longHaulHotspots },
-    loloan: { svg: loloanSvg, hotspots: loloanHotspots },
-    leeandme: { svg: leeAndMeSvg, hotspots: leeAndMeHotspots },
-    jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
-    midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
-    oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
-    abeerb: { svg: abeErbSvg, hotspots: abeErbHotspots },
-    mortys: { svg: mortysSvg, hotspots: mortysHotspots },
-    carnegie: { svg: carnegieSvg, hotspots: carnegieHotspots },
-    wordsworth: { svg: wordsWorthSvg, hotspots: wordsWorthHotspots },
-    carryon: { svg: carryOnSvg, hotspots: carryOnHotspots },
-    poppy: { svg: poppySvg, hotspots: poppyHotspots },
-    caesar1858: { svg: caesarSvg, hotspots: caesarHotspots },
+    books: { svg: () => bakedRoom("books"), hotspots: bookstoreHotspots },
+    watami: { svg: () => bakedRoom("watami"), hotspots: watamiHotspots },
+    daldongnae: { svg: () => bakedRoom("daldongnae"), hotspots: daldongnaeHotspots },
+    fourall: { svg: () => bakedRoom("fourall"), hotspots: fourallHotspots },
+    cityhall: { svg: () => bakedRoom("cityhall"), hotspots: cityhallHotspots },
+    timhortons: { svg: () => bakedRoom("timhortons"), hotspots: timhortonsHotspots },
+    starbucks: { svg: () => bakedRoom("starbucks"), hotspots: starbucksHotspots },
+    princessTwin: { svg: () => bakedRoom("princessTwin"), hotspots: princessTwinHotspots },
+    library: { svg: () => bakedRoom("library"), hotspots: libraryHotspots },
+    ethels: { svg: () => bakedRoom("ethels"), hotspots: ethelsHotspots },
+    macgregor: { svg: () => bakedRoom("macgregor"), hotspots: macGregorHotspots },
+    logschool: { svg: () => bakedRoom("logschool"), hotspots: logSchoolHotspots },
+    roost: { svg: () => bakedRoom("roost"), hotspots: roostHotspots },
+    rebel: { svg: () => bakedRoom("rebel"), hotspots: rebelHotspots },
+    secondcup: { svg: () => bakedRoom("secondcup"), hotspots: secondcupHotspots },
+    madras: { svg: () => bakedRoom("madras"), hotspots: madrasHotspots },
+    crown: { svg: () => bakedRoom("crown"), hotspots: crownHotspots },
+    rosies: { svg: () => bakedRoom("rosies"), hotspots: rosiesHotspots },
+    plutus: { svg: () => bakedRoom("plutus"), hotspots: plutusHotspots },
+    longhaul: { svg: () => bakedRoom("longhaul"), hotspots: longHaulHotspots },
+    loloan: { svg: () => bakedRoom("loloan"), hotspots: loloanHotspots },
+    leeandme: { svg: () => bakedRoom("leeandme"), hotspots: leeAndMeHotspots },
+    jazzroom: { svg: () => bakedRoom("jazzroom"), hotspots: jazzRoomHotspots },
+    midnightrun: { svg: () => bakedRoom("midnightrun"), hotspots: midnightRunHotspots },
+    oldfirehall: { svg: () => bakedRoom("oldfirehall"), hotspots: oldFirehallHotspots },
+    abeerb: { svg: () => bakedRoom("abeerb"), hotspots: abeErbHotspots },
+    mortys: { svg: () => bakedRoom("mortys"), hotspots: mortysHotspots },
+    carnegie: { svg: () => bakedRoom("carnegie"), hotspots: carnegieHotspots },
+    wordsworth: { svg: () => bakedRoom("wordsworth"), hotspots: wordsWorthHotspots },
+    carryon: { svg: () => bakedRoom("carryon"), hotspots: carryOnHotspots },
+    poppy: { svg: () => bakedRoom("poppy"), hotspots: poppyHotspots },
+    caesar1858: { svg: () => bakedRoom("caesar1858"), hotspots: caesarHotspots },
   };
 
   function openPub() {
@@ -683,90 +663,6 @@
       $("#rok").addEventListener("click", closeModal);
     };
     draw(null);
-  }
-
-  /* ----- inside: Watami Sushi — 14 King St N ----- */
-  function watamiInteriorSvg() {
-    const st = GameAPI.state;
-    let floorPat = "";
-    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#8a5a44" stroke-width="4" opacity=".4"/>`;
-    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#8a5a44" stroke-width="2.5" opacity=".3"/>`;
-    return `
-    <rect width="780" height="470" fill="#31456e"/>
-    <path d="M60 0 v470 M180 0 v470 M300 0 v470 M420 0 v470 M540 0 v470 M660 0 v470" stroke="#2a3c60" stroke-width="3" opacity=".5"/>
-    <rect y="470" width="780" height="170" fill="#b98a5e"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#fdf6ec">🍣 WATAMI SUSHI</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#ffd166">14 KING ST N · SUSHI · SAKE</text>
-    <g> <!-- noren over the door -->
-      <rect x="38" y="186" width="96" height="6" rx="3" fill="#8a5a44"/>
-      <rect x="42" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
-      <rect x="73" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
-      <rect x="104" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
-      <text x="86" y="240" text-anchor="middle" font-size="15" fill="#fdf6ec">🍣</text>
-    </g>
-    <g> <!-- red lantern -->
-      <circle cx="190" cy="92" r="36" fill="#ffd166" opacity=".14"/>
-      <path d="M190 36 v18" stroke="#8a5a44" stroke-width="3"/>
-      <ellipse cx="190" cy="82" rx="20" ry="26" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/>
-      <rect x="182" y="52" width="16" height="6" rx="2" fill="#ffd166"/>
-      <rect x="182" y="106" width="16" height="6" rx="2" fill="#ffd166"/>
-      <text x="190" y="88" text-anchor="middle" font-size="12" fill="#ffd166">寿</text>
-    </g>
-    <g> <!-- enso wall art -->
-      <circle cx="190" cy="290" r="38" fill="none" stroke="#fdf6ec" stroke-width="4" opacity=".5" stroke-dasharray="180 44" stroke-linecap="round" transform="rotate(-40 190 290)"/>
-      <text x="190" y="298" text-anchor="middle" font-size="20" fill="#fdf6ec" opacity=".85">すし</text>
-    </g>
-    <g> <!-- menu board -->
-      <rect x="300" y="96" width="240" height="150" rx="8" fill="#1a2438" stroke="#8a5a44" stroke-width="5"/>
-      <text x="420" y="122" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#ffd166">WATAMI ROLL MENU</text>
-      <text x="316" y="146" font-family="Courier New" font-size="10.5" fill="#fdf6ec">California Roll ........ 10</text>
-      <text x="316" y="164" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Rice Paper·Jade·Futo ... 12</text>
-      <text x="316" y="182" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Mango Tango ............ 16</text>
-      <text x="316" y="200" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Ginger Wasabi .......... 18</text>
-      <text x="316" y="218" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Specialty rolls ........ 19</text>
-      <text x="316" y="236" font-family="Courier New" font-size="9.5" fill="#e8a13c">Bento 14+ · Salmon Don 27 · Cheesecake 8</text>
-    </g>
-    <g> <!-- sake shelf -->
-      <rect x="576" y="150" width="160" height="8" rx="3" fill="#8a5a44"/>
-      <rect x="588" y="112" width="16" height="38" rx="3" fill="#2e5e4e"/>
-      <rect x="612" y="104" width="16" height="46" rx="3" fill="#fdf6ec"/>
-      <rect x="636" y="112" width="16" height="38" rx="3" fill="#a02c2c"/>
-      <rect x="588" y="106" width="16" height="8" rx="2" fill="#ffd166"/>
-      <rect x="612" y="98" width="16" height="8" rx="2" fill="#c0392b"/>
-      <rect x="636" y="106" width="16" height="8" rx="2" fill="#ffd166"/>
-      <text x="694" y="136" font-size="10" fill="#ffd166">sake</text>
-    </g>
-    <g> <!-- chef behind the bar -->
-      <circle cx="460" cy="316" r="16" fill="#f0c8a0"/>
-      <path d="M444 306 q16 -14 32 0 l-2 -10 q-14 -10 -28 0 Z" fill="#fdf6ec"/>
-      <rect x="442" y="332" width="36" height="52" rx="8" fill="#fdf6ec"/>
-      <path d="M452 340 v30 M468 340 v30" stroke="#d9c4a4" stroke-width="2"/>
-      <circle cx="454" cy="314" r="2" fill="#2b2d42"/><circle cx="466" cy="314" r="2" fill="#2b2d42"/>
-      <path d="M454 324 q6 5 12 0" stroke="#2b2d42" stroke-width="2" fill="none"/>
-    </g>
-    <g> <!-- rice tub + steam -->
-      <ellipse cx="345" cy="374" rx="24" ry="8" fill="#8a5a44"/>
-      <path d="M321 374 q24 14 48 0 l-4 -16 q-20 -8 -40 0 Z" fill="#a06a48"/>
-      <ellipse cx="345" cy="358" rx="18" ry="6" fill="#fdf6ec"/>
-      <path d="M336 348 q3 -8 -2 -14 M352 348 q3 -8 -2 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>
-    </g>
-    <g> <!-- display case on the counter -->
-      <rect x="545" y="330" width="155" height="50" rx="6" fill="#cfe8f7" opacity=".55" stroke="#fdf6ec" stroke-width="3"/>
-      <text x="575" y="364" text-anchor="middle" font-size="17">🍣</text>
-      <text x="610" y="364" text-anchor="middle" font-size="17">🍤</text>
-      <text x="645" y="364" text-anchor="middle" font-size="17">🍱</text>
-      <text x="680" y="364" text-anchor="middle" font-size="17">🍙</text>
-    </g>
-    <g> <!-- sushi bar counter -->
-      <rect x="290" y="380" width="450" height="16" rx="5" fill="#8a5a44"/>
-      <rect x="290" y="380" width="450" height="5" rx="2.5" fill="#a06a48"/>
-      <rect x="296" y="396" width="438" height="74" fill="#6e4630"/>
-      <path d="M330 396 v74 M380 396 v74 M430 396 v74 M480 396 v74 M530 396 v74 M580 396 v74 M630 396 v74 M680 396 v74" stroke="#55371f" stroke-width="2.5" opacity=".7"/>
-    </g>
-    <g> <!-- bar stools -->
-      ${[340, 430, 520, 610, 700].map((x) => `<g><ellipse cx="${x}" cy="548" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="${x - 4}" y="512" width="8" height="34" fill="#6e4630"/><ellipse cx="${x}" cy="508" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>`).join("")}
-    </g>`;
   }
 
   function watamiHotspots() {
