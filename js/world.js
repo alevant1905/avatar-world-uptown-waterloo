@@ -35,6 +35,7 @@
     { id: "crown", x: 1481, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
     { id: "rosies", x: 1927, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
     { id: "plutus", x: 1140, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
+    { id: "longhaul", x: 1872, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -1265,6 +1266,146 @@
         } },
       { x: 745, emoji: "🍢", label: "See the Plutus Souvlaki Platter", fn: () => {
           toast("🍢 The <b>Plutus Souvlaki Platter — $78.88</b>: 6 skewers, 5 house-made pita, 32 oz of tzatziki, salad or fries. “Perfect for family meals, gatherings and office lunches” — and the catering desk handles the big events, with samples and tips on how to eat it all.");
+        } },
+    ];
+  }
+
+  /* ---------------- round 128: The Long Haul Barber Co. — 26 Regina St N: traditional barbering, an experience not a chore ---------------- */
+  function openLongHaul() {
+    showModal(`<div class="result"><div class="big-emoji">💈✂️</div>
+      <h2>The Long Haul Barber Co.</h2>
+      <p class="mini-sub"><b>26 Regina St N, Uptown Waterloo</b> — the traditional barbershop a short walk from Seven Shores Coffee, established <b>2026</b>. It's the shop from barber <b>Frank Rimer</b>: twenty years behind the chair, working and teaching in shops across the globe, a decade running a business in England, editorials for <b>Vogue</b> and recognition from <b>GQ</b>, collaborations with <b>Wahl</b>, and a former educator &amp; Barber of the Year judge at Salon International. Open <b>Wed–Fri 9–7, Sat 9–4</b> (Sun–Tue closed), rated <b>5.0★</b>. “An experience, not a chore.” ☎ 519-746-8767</p>
+      <button class="big-btn" id="in-longhaul">💈 Take a seat</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="longhaul-menu">✂️ Services &amp; house rules</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="lok">Just window-shopping</button></div>`);
+    $("#in-longhaul").addEventListener("click", () => enterInterior("longhaul"));
+    $("#longhaul-menu").addEventListener("click", () => { closeModal(); longHaulMenuModal(); });
+    $("#lok").addEventListener("click", closeModal);
+  }
+
+  function longHaulMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">✂️🪒</div>
+      <h2>The Long Haul — services &amp; house rules</h2>
+      <p class="tiny"><b>TRADITIONAL CUTS</b> — same chair, same hands, every time. Frank takes the time to understand what you want out of a cut before the clippers start. <b>CLASSIC SHAVES</b> — including the <b>luxury face shave</b> the reviews keep raving about: “It was healing. My mind is blown… I walked in looking like a wild animal and left feeling like a brand new man.” And the <b>hot towel &amp; neck shave</b> that comes with it. <b>Beard trims</b>, too.</p>
+      <p class="tiny"><b>PRICES?</b> The shop doesn't publish a list — “Not the cheapest barber in town, but for the premium service provided, I feel it is worth every penny.” Book a chair through the online “Take A Seat” booking, or just walk in when chairs are open — appointments are guaranteed if you pre-book.</p>
+      <p class="tiny"><b>HOUSE RULES:</b> walk-ins welcome · appointments guaranteed · clean hair for your appointment (hygiene matters here) · <b>complimentary espresso and soft drinks with any service</b> · a 6-hour courtesy notice for cancellations (late cancels &amp; no-shows are charged in full) · cash and card both accepted · phones on silent, so every patron gets the full experience.</p>
+      <p class="tiny"><b>THE SHELF:</b> a short selection of grooming goods Frank uses behind the chairs and trusts enough to put on the shelf — <b>Captain Fawcett</b> pomades &amp; tonics (in store only: “Not available online”), In Store Oil Can Grooming's “A Road Less Travelled” coming soon, and the <b>Mercantile</b> — hand-curated pre-loved garments and accessories, from jackets to knives: “Items in it for the long haul. Stocked in store only. No carts, no online shop. If you see something you like, please come in.”</p>
+      <p class="tiny">💈 Parking front and rear of the building, free street parking nearby. Traditional cuts · classic shaves · honest goods · uptown waterloo · established 2026. @thelonghaulbarberco 🪒</p>
+      <button class="big-btn" id="lok">Back</button></div>`);
+    $("#lok").addEventListener("click", () => { closeModal(); openLongHaul(); });
+  }
+
+  function longHaulSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#20241f" : "#f3efe4";
+    const floor = night ? "#241d16" : "#7a5236";
+    const ink = night ? "#f2ead6" : "#17301f";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${ink}">✂️ THE LONG HAUL BARBER CO.</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#8a6a3a">26 REGINA ST N · AN EXPERIENCE, NOT A CHORE · EST. 2026</text>
+    <!-- the chair & the mirror -->
+    <g>
+      <rect x="64" y="100" width="156" height="196" rx="10" fill="#b9c8d6" stroke="#8a6a3a" stroke-width="4"/>
+      <path d="M80 120 l40 40 M150 250 l50 -50" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="76" y="300" width="132" height="10" rx="3" fill="#8a6a3a"/>
+      <text x="106" y="296" font-size="10">🧴</text><text x="142" y="296" font-size="10">🪮</text><text x="176" y="296" font-size="10">🧴</text>
+      <rect x="104" y="356" width="84" height="26" rx="8" fill="#5d3a2a" stroke="#3a2418" stroke-width="2.5"/>
+      <rect x="96" y="330" width="16" height="52" rx="7" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
+      <rect x="180" y="330" width="16" height="52" rx="7" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
+      <rect x="112" y="382" width="68" height="12" rx="5" fill="#4a2e20"/>
+      <rect x="138" y="394" width="16" height="52" fill="#8a8a99"/>
+      <ellipse cx="146" cy="452" rx="44" ry="10" fill="#3a3a45"/>
+      <rect x="118" y="440" width="56" height="10" rx="4" fill="#4a2e20"/>
+      <text x="146" y="352" text-anchor="middle" font-size="13">🧑</text>
+      <text x="216" y="340" font-size="15">🧔</text>
+      <text x="60" y="360" font-size="12">✂️</text>
+      <text x="146" y="500" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#e8c872">THE CHAIR</text>
+      <text x="146" y="512" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">same chair, same hands, every time</text>
+    </g>
+    <!-- the shelf: Captain Fawcett & the mercantile -->
+    <g>
+      <rect x="262" y="330" width="140" height="180" rx="6" fill="#5d452c" stroke="#3a2a1e" stroke-width="3"/>
+      <path d="M262 388 h140 M262 446 h140" stroke="#3a2a1e" stroke-width="3"/>
+      <circle cx="292" cy="368" r="11" fill="#17301f" stroke="#e8c872" stroke-width="1.6"/><text x="292" y="372" text-anchor="middle" font-size="8">CF</text>
+      <circle cx="330" cy="368" r="11" fill="#7a1f2b" stroke="#e8c872" stroke-width="1.6"/><text x="330" y="372" text-anchor="middle" font-size="7">🪒</text>
+      <circle cx="368" cy="368" r="11" fill="#0d5eaf" stroke="#e8c872" stroke-width="1.6"/><text x="368" y="372" text-anchor="middle" font-size="8">✂️</text>
+      <text x="332" y="420" text-anchor="middle" font-size="12">🧥</text>
+      <text x="300" y="420" font-size="10">👔</text>
+      <text x="362" y="420" font-size="10">🗡️</text>
+      <text x="332" y="478" text-anchor="middle" font-size="11">🧴</text>
+      <text x="300" y="478" font-size="9">🪮</text>
+      <text x="360" y="478" font-size="9">📦</text>
+      <text x="332" y="528" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">CAPTAIN FAWCETT · IN STORE ONLY</text>
+      <text x="332" y="540" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">no carts, no online shop — if you see it, come in</text>
+    </g>
+    <!-- the espresso corner -->
+    <g>
+      <rect x="432" y="380" width="120" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="446" y="392" width="56" height="52" rx="5" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
+      <rect x="456" y="400" width="36" height="18" rx="3" fill="#8a8a99"/>
+      <text x="474" y="436" text-anchor="middle" font-size="11">☕</text>
+      <text x="524" y="416" text-anchor="middle" font-size="14">🥤</text>
+      <text x="524" y="440" text-anchor="middle" font-size="11">☕</text>
+      <rect x="444" y="456" width="96" height="24" rx="5" fill="#17301f"/>
+      <text x="492" y="472" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e8c872">ON THE HOUSE</text>
+      <text x="492" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">complimentary espresso &amp; soft drinks</text>
+      <text x="492" y="508" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">with any service</text>
+      <text x="452" y="372" font-size="12">♨️</text>
+    </g>
+    <!-- the shave station -->
+    <g>
+      <rect x="582" y="380" width="96" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="594" y="392" width="72" height="46" rx="5" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
+      <text x="630" y="422" text-anchor="middle" font-size="14">🧖</text>
+      <text x="630" y="458" text-anchor="middle" font-size="12">🪒</text>
+      <rect x="592" y="468" width="76" height="24" rx="5" fill="#7a1f2b"/>
+      <text x="630" y="484" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.8" fill="#f2ead6">LUXURY FACE SHAVE</text>
+      <text x="630" y="510" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">hot towel &amp; neck shave</text>
+      <text x="630" y="520" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">“it was healing”</text>
+    </g>
+    <!-- house rules board -->
+    <g>
+      <rect x="694" y="120" width="74" height="180" rx="6" fill="#17301f" stroke="#e8c872" stroke-width="2.5"/>
+      <text x="731" y="140" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c872">HOUSE RULES</text>
+      ${["walk-ins welcome", "appointments guaranteed", "clean hair, please", "phones on silent", "cash &amp; card", "6-hr cancel notice"].map((r, i) => `<text x="731" y="${158 + i * 22}" text-anchor="middle" font-family="Arial" font-size="6" fill="#f2ead6">${r}</text>`).join("")}
+      <text x="731" y="292" text-anchor="middle" font-size="10">💈</text>
+    </g>
+    <!-- the experience poster -->
+    <g>
+      <rect x="262" y="120" width="150" height="64" rx="6" fill="#17301f" stroke="#e8c872" stroke-width="2.5"/>
+      <text x="337" y="144" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#f2ead6">AN EXPERIENCE,</text>
+      <text x="337" y="158" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#e8c872">NOT A CHORE</text>
+      <text x="337" y="174" text-anchor="middle" font-family="Arial" font-size="6" fill="#bcd9c4">take a break from the day · frank rimer, 20 yrs ✂️</text>
+    </g>`;
+  }
+
+  function longHaulHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back toward Seven Shores"),
+      { x: 190, emoji: "💈", label: "Take the chair", fn: () => {
+          if (!st.done.longhaulCut) { st.done.longhaulCut = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
+          toast("💈 You take the chair. <b>Frank</b> — twenty years behind the chair, from Vogue editorials to Salon International — takes the time to understand what you want out of the cut, then the clippers hum and the cape snaps shut. Traditional cut, classic shop. +2 🪙");
+        } },
+      { x: 320, emoji: "🧴", label: "Browse the shelf", fn: () => {
+          toast("🧴 The shelf: <b>Captain Fawcett</b> pomades and tonics — in store only, “not available online” — plus the Mercantile's hand-curated pre-loved garments, from jackets to knives. “Items in it for the long haul. No carts, no online shop. If you see something you like, please come in.”");
+        } },
+      { x: 450, emoji: "☕", label: "Pour an espresso", fn: () => {
+          if (!st.done.longhaulEspresso) { st.done.longhaulEspresso = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
+          toast("☕ An espresso — <b>complimentary with any service</b>, and soft drinks too. That's the house rule: come in, take a break from the day, recharge yourself, and let them take care of the rest. +1 🪙");
+        } },
+      { x: 560, emoji: "🪒", label: "Book the luxury face shave", fn: () => {
+          toast("🪒 The <b>luxury face shave</b>: hot towel, neck shave, straight razor — “It was healing. My mind is blown… months of stress had melted away.” Reviewers also swear by the hot towel &amp; neck shave that comes with the cut. Worth every penny, they say.");
+        } },
+      { x: 690, emoji: "📜", label: "Read the house rules", fn: () => {
+          toast("📜 The house rules, by the door: walk-ins welcome, appointments guaranteed, clean hair for your appointment (hygiene matters here), phones on silent so everyone gets the full experience, cash and card both accepted — and a 6-hour courtesy notice for cancellations. Tips: cash is king.");
         } },
     ];
   }
@@ -5840,6 +5981,21 @@
     <g transform="translate(107 0)">${timHortonsStore()}</g>
     ${heritageStore(895, 100, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [900], extra: `<g><rect x="924" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="950" y="350" text-anchor="middle" font-size="15">🍣</text><text x="950" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text></g>` })}
     ${heritageStore(820, 100, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
+    <!-- round 128: The Long Haul Barber Co. blade — 26 Regina St N, a short walk from Seven Shores; traditional cuts & classic shaves, est. 2026 -->
+    <g transform="translate(972 0)">
+      <rect x="-10" y="350" width="18" height="3.5" fill="#46586a"/>
+      <rect x="-16" y="344" width="34" height="88" rx="3" fill="#17301f" stroke="#e8c872" stroke-width="1.6"/>
+      <rect x="-13" y="352" width="6" height="72" rx="3" fill="#f2ead6" stroke="#b89b5e" stroke-width=".8"/>
+      <path d="M-13 360 l6 -7 M-13 372 l6 -7 M-13 384 l6 -7 M-13 396 l6 -7 M-13 408 l6 -7 M-13 420 l6 -7" stroke="#c1272d" stroke-width="2.2"/>
+      <text x="5" y="362" text-anchor="middle" font-size="9">🪒</text>
+      <text x="5" y="375" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.4" fill="#f2ead6">THE LONG HAUL</text>
+      <text x="5" y="385" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5" fill="#e8c872">BARBER CO.</text>
+      <path d="M-3 392 h16" stroke="#e8c872" stroke-width="1" opacity=".7"/>
+      <text x="5" y="401" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#f2ead6">26 REGINA ST N</text>
+      <text x="5" y="410" text-anchor="middle" font-family="Arial" font-size="4.3" fill="#bcd9c4">JUST OFF KING · EST. 2026</text>
+      <text x="5" y="419" text-anchor="middle" font-family="Arial" font-size="4.3" fill="#e8c872">FRANK RIMER · 20 YRS</text>
+      <text x="5" y="428" text-anchor="middle" font-family="Arial" font-size="4.3" fill="#f2ead6">WALK-INS WELCOME</text>
+    </g>
     <!-- round 105: Poppy's Bagel & Bakery blade sign — 35 King St N, by the Old
          Firehall / Old Post Office block (round 113: its real 35 King St N number) -->
     <g transform="translate(126 0)">
@@ -7274,7 +7430,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9555,7 +9711,7 @@
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Plutus Greek 247 (scratch-made Greek food, same plaza by Central St) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
-      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
+      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · The Long Haul Barber Co. 26 Regina St N (traditional cuts &amp; classic shaves, est. 2026) · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
       <div style="height:8px"></div>
@@ -10253,6 +10409,7 @@
     crown: { svg: crownSvg, hotspots: crownHotspots },
     rosies: { svg: rosiesSvg, hotspots: rosiesHotspots },
     plutus: { svg: plutusSvg, hotspots: plutusHotspots },
+    longhaul: { svg: longHaulSvg, hotspots: longHaulHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },

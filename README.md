@@ -684,7 +684,18 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🥙 Round 127 — Plutus Greek, 247 King St N Unit 1A: scratch-made Greek food in the north-end plaza (latest)
+## 💈 Round 128 — The Long Haul Barber Co., 26 Regina St N: traditional barbering, “an experience, not a chore” (latest)
+
+**Uptown's new barbershop joins the Regina side of the seam — with Frank Rimer's real story, his real house rules and his real shelf:**
+
+- 📍 **The real shop, verified** — The Long Haul Barber Co., **26 Regina St N** (thelonghaulbarberco.com, Google, Uptown Waterloo BIA): established **2026**, a **short walk from Seven Shores Coffee** (their own words), so it hangs right beside Seven Shores (10 Regina St N) at the King St S seam. Its green-and-gold blade with a red barber-pole stripe — *THE LONG HAUL BARBER CO. · 26 REGINA ST N · FRANK RIMER · 20 YRS · WALK-INS WELCOME* — now stands at the corner. Open **Wed–Fri 9–7, Sat 9–4** (Sun–Tue closed), rated a perfect **5.0★**.
+- ✂️ **The real barber** — **Frank Rimer**: twenty years behind the chair, working and teaching in shops across the globe, a decade running a business in England, editorials for **Vogue** and recognition from **GQ**, collaborations with **Wahl**, and a former educator & Barber of the Year judge at Salon International. “Come in, take a break from the day, recharge yourself, and let us take care of the rest.”
+- 🪒 **The services & the honest pricing** — traditional cuts (“same chair, same hands, every time”), classic shaves including the **luxury face shave** reviewers call “healing… months of stress had melted away,” the **hot towel & neck shave**, and beard trims. No published price list — “Not the cheapest barber in town, but for the premium service provided, I feel it is worth every penny.” Book via “Take A Seat” or walk in.
+- 📜 **The house rules** — walk-ins welcome · appointments guaranteed · clean hair, please · **complimentary espresso & soft drinks with any service** · 6-hour cancellation notice · cash & card · phones on silent. Plus the shelf: **Captain Fawcett** (in store only — “no carts, no online shop”), In Store Oil Can's “A Road Less Travelled” coming soon, and the **Mercantile** of hand-curated pre-loved garments — “items in it for the long haul.”
+- 🛂 **The passport grows to 54 stamps** — Long Haul is the 54th; the kiosk's AROUND TOWN line now lists it beside Seven Shores.
+- ✅ New test128 suite (24 checks) + passport suites re-pointed to 54 + full battery re-run: all green (**34 suites**).
+
+## 🥙 Round 127 — Plutus Greek, 247 King St N Unit 1A: scratch-made Greek food in the north-end plaza
 
 **Uptown's Greek kitchen joins the King St N corridor — with its real story, its real standards and its real menu:**
 
