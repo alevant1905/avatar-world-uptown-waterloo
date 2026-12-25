@@ -684,7 +684,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🎬 Round 137 — The rec room, movie-night ready: a projector screen, the wall clock, the film poster, string lights, the snack fridge & the board-game crates (latest)
+## 🎬 Round 138 — Princess Twin, renovated for real: rocker seats & 26-foot screens from the October 2, 2026 refurbishment (latest)
+
+**Uptown's picture house now carries the cinema's actual 2026 news, verified against princesscinemas.com and local coverage:**
+
+- 🛋️ **The real renovation story** — the hub now announces that the Twin's refurbishment was **complete on October 2, 2026**: brand-new **rocker-style seats** with more legroom and side aisles, **26-foot screens** and **7.1 sound** — plus the cinema's real **4.7★** from hundreds of reviews.
+- 🪑 **The true origin** — the Twin's history is now exact: it was **converted from the Alan Rigby House of Furniture** (the old stadium-seating line is gone), screening since January 2005 — and the Theatre 1 peep repeats the renovation facts so the seat talk follows you into the auditorium.
+- 🧭 **The kiosk knows too** — the BIA directory's King St N line now flags **Princess Twin 46 (renovated 2026 — rocker seats, 26-ft screens)**.
+- 🎞️ Live showtimes were already wired to princesscinemas.com and stay untouched — the listings keep updating themselves.
+- ✅ New test138 suite (12 checks) + full battery re-run: all green (**44 suites**).
+
+## 🎬 Round 137 — The rec room, movie-night ready: a projector screen, the wall clock, the film poster, string lights, the snack fridge & the board-game crates
 
 **The basement rec room at 85 Albert St gets the full upgrade — movie night in progress, for real:**
 
