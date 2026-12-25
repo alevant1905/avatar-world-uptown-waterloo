@@ -675,7 +675,7 @@ Progress auto-saves in your browser (localStorage).
 - 🗣️ **Her new lines** — the two-language French Immersion room, equity at OISE / psychology at McGill ("art class is where every kid gets a voice"), and twelve years of expressive arts therapy before KCI. Her look is unchanged: long a-bit-wavy brown hair, blue eyes, long dress.
 - ✅ New test119 suite (14 checks) + test118 + all 22 regression suites re-run: all green (26 suites).
 
-## 🖌️ Round 120 — Stella's description: only what she teaches 🎨 (latest)
+## 🖌️ Round 120 — Stella's description: only what she teaches 🎨
 
 **Per request, Stella Andonoff's description now says only what she teaches — no looks, no résumé:**
 
@@ -683,6 +683,17 @@ Progress auto-saves in your browser (localStorage).
 - 🗣️ **Her lines** are teaching-only now: the two-language French Immersion room, the studio + digital media she teaches, Raider colours, and the four arts doors. The OISE/McGill and expressive-arts-therapy lines are removed.
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
+
+## 💿 Round 121 — Rebel Rebel Vinyl & Vintage: go inside and listen 🎧 (latest)
+
+**The real record store of Uptown Waterloo joins King St N at its true number — 78 King St N, between 84/85 and the Huether (59) — and you can now walk in and put a record on:**
+
+- 💿 **The real shop, verified** — Rebel Rebel Vinyl & Vintage, 78 King St N (Uptown Waterloo BIA, Google, Record Store Day Canada): crates of **vinyl**, CDs & DVDs, and **vintage fashion**; a **Record Store Day Canada** pledge store; rated **4.9★**; hours **Mon–Tue 12–6 · Wed–Sat 12–7 · Sun 12–5** (they even opened Tuesdays).
+- 🎧 **Inside, you can listen** — the **listening station** drops the needle and plays a wax groove (WebAudio riffs, no files); **dig in the crates** and pull a gem — Guaraldi, Fleetwood Mac, Joni Mitchell, Rush, Dead Kennedys, Dolly Parton, Daft Punk — each with its own little riff, +2 🪙 on the first dig.
+- 🆕 **The shop floor** — new-arrivals board (the sacred Halloween shelf: Vince Guaraldi's *Great Pumpkin*; Portland punk classics; jazz 45s), the **vintage rack**, and the crew who know every crate by heart.
+- 🏪 **The facade** — dark storefront with the gold-and-pink REBEL REBEL sign, record-bin windows full of coloured spines, 🎧📻👗 on the sidewalk — standing at its true slot between the Roost and the Huether.
+- 🛂 **The passport grows to 48 stamps** — Rebel Rebel is the 48th.
+- ✅ New test121 suite (18 checks) + passport suites re-pointed to 48 + full battery re-run: all green (27 suites).
 
 ## 📚 Round 92 — Waterloo Public Library, 35 Albert St 🏛️📖
 

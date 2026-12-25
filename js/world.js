@@ -29,6 +29,7 @@
     { id: "macgregor", x: 1122, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
     { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
     { id: "roost", x: 1405, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
+    { id: "rebel", x: 1420, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -521,6 +522,125 @@
       <button class="big-btn" id="rok">Back</button></div>`);
     $("#kci-stella-ask").addEventListener("click", () => { toast(lines[li % lines.length]); li++; closeModal(); openKci(); });
     $("#rok").addEventListener("click", () => { closeModal(); openKci(); });
+  }
+
+  /* ---------------- Rebel Rebel Vinyl & Vintage — 78 King St N (round 121) ---------------- */
+  const REBEL_RECORDS = [
+    { t: "Jazz Samba", a: "Vince Guaraldi Trio", g: "bossa jazz", r: [392, 494, 587, 494, 659] },
+    { t: "It's the Great Pumpkin, Charlie Brown", a: "Vince Guaraldi", g: "holiday classic", r: [440, 415, 392, 330, 392] },
+    { t: "Rumours", a: "Fleetwood Mac", g: "rock", r: [523, 587, 659, 784] },
+    { t: "Blue", a: "Joni Mitchell", g: "folk", r: [330, 392, 440, 494] },
+    { t: "Moving Pictures", a: "Rush", g: "prog rock", r: [294, 349, 440, 349] },
+    { t: "Fresh Fruit for Rotting Vegetables", a: "Dead Kennedys", g: "punk", r: [220, 233, 220, 196, 175] },
+    { t: "Jolene", a: "Dolly Parton", g: "country", r: [494, 440, 494, 587, 494] },
+    { t: "Random Access Memories", a: "Daft Punk", g: "electro", r: [392, 311, 392, 466] },
+  ];
+  function playRiff(r, type = "triangle") {
+    r.forEach((f, i) => { if (f) beep(f, 0.11, type, 0.05, i * 0.13); });
+  }
+
+  function openRebel() {
+    showModal(`<div class="result"><div class="big-emoji">💿👗</div>
+      <h2>Rebel Rebel Vinyl &amp; Vintage</h2>
+      <p class="mini-sub"><b>78 King St N, Uptown Waterloo</b> — the record store and vintage shop: crates of <b>vinyl</b>, CDs and DVDs, plus <b>vintage fashion</b> on the racks. A <b>Record Store Day Canada</b> pledge store, rated <b>4.9★</b> by the people who dig. Hours: <b>Mon–Tue 12–6 · Wed–Sat 12–7 · Sun 12–5</b>.</p>
+      <button class="big-btn" id="in-rebel">🚪 Step inside &amp; listen</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rebel-about">📻 About the shop</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-rebel").addEventListener("click", () => enterInterior("rebel"));
+    $("#rebel-about").addEventListener("click", () => {
+      closeModal();
+      showModal(`<div class="result"><div class="big-emoji">📻</div>
+        <h2>Why Rebels dig here</h2>
+        <p class="mini-sub">Wide bins, a cool vibe, and a selection that runs from jazz 45s to Portland punk classics. The staff are the kind who pull a record down mid-bin just because you asked. New arrivals land every week — and the Halloween shelf is sacred: <b>Vince Guaraldi's "It's the Great Pumpkin, Charlie Brown"</b>, every year.</p>
+        <p class="tiny">Vinyl + vintage + CDs &amp; DVDs under one roof at 78 King St N — a Record Store Day Canada pledge store, and one of the highest-rated record shops in the region. 🐦‍</p>
+        <button class="big-btn" id="rok">Back</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); openRebel(); });
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function rebelSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#191527" : "#241f33";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#4a3624"}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="#ffd166">💿 REBEL REBEL</text>
+    <text x="390" y="66" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ff6fa5">VINYL · VINTAGE · 78 KING ST N · UPTOWN WATERLOO</text>
+    <!-- posters -->
+    ${[[120, 120, "#ef476f", "🎷"], [250, 108, "#4cc9f0", "🎸"], [520, 112, "#06d6a0", "📻"], [650, 124, "#9a68e0", "👗"]].map(([px, py, c, e]) => `<g><rect x="${px - 26}" y="${py - 26}" width="52" height="52" rx="4" fill="${c}" opacity=".85" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py + 8}" text-anchor="middle" font-size="20">${e}</text></g>`).join("")}
+    <!-- the listening station: counter, turntable, speakers -->
+    <g>
+      <rect x="40" y="380" width="190" height="14" rx="5" fill="#7a5c3e"/>
+      <rect x="48" y="394" width="174" height="116" rx="6" fill="#5d452c" stroke="#4a3624" stroke-width="3"/>
+      <rect x="70" y="352" width="86" height="28" rx="6" fill="#2b2d42"/>
+      <circle cx="113" cy="366" r="12" fill="#101018" stroke="#ffd166" stroke-width="2"/>
+      <circle cx="113" cy="366" r="3" fill="#ff6fa5"/>
+      <path d="M150 356 l14 8" stroke="#d8d8e2" stroke-width="3" stroke-linecap="round"/>
+      <rect x="170" y="340" width="44" height="40" rx="5" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
+      <circle cx="192" cy="360" r="10" fill="#101018" stroke="#8a8a99" stroke-width="2"/>
+      <text x="135" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">LISTENING STATION</text>
+      <text x="135" y="452" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">heads down · no talking · just the groove</text>
+    </g>
+    <!-- the crates -->
+    ${[[260, "JAZZ"], [360, "ROCK & PUNK"], [460, "SOUL & FOLK"]].map(([cx, tag]) => `
+    <g>
+      <rect x="${cx - 42}" y="392" width="84" height="118" rx="6" fill="#7a5c3e" stroke="#5d4433" stroke-width="3"/>
+      <rect x="${cx - 36}" y="402" width="72" height="64" rx="3" fill="#3a2c1e"/>
+      ${Array.from({ length: 8 }, (_, i) => `<rect x="${cx - 33 + i * 9}" y="408" width="6" height="52" fill="${["#ef476f", "#4cc9f0", "#ffd166", "#06d6a0", "#9a68e0", "#f78c6b", "#5d7fe0", "#63c9b4"][i]}"/>`).join("")}
+      <rect x="${cx - 36}" y="474" width="72" height="16" rx="3" fill="#2b2d42"/>
+      <text x="${cx}" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${tag}</text>
+    </g>`).join("")}
+    <!-- vintage rack -->
+    <g>
+      <path d="M560 380 h150" stroke="#8a8a99" stroke-width="4" stroke-linecap="round"/>
+      <path d="M566 380 v130 M704 380 v130" stroke="#5a6273" stroke-width="5"/>
+      ${[[585, "#ef476f"], [620, "#4361ee"], [655, "#06d6a0"], [690, "#9a68e0"]].map(([hx, c]) => `<g><path d="M${hx} 380 q0 -8 6 -8" stroke="#8a8a99" stroke-width="2.5" fill="none"/><path d="M${hx - 12} 396 L${hx} 384 L${hx + 12} 396 L${hx + 8} 470 L${hx - 8} 470 Z" fill="${c}" opacity=".9"/></g>`).join("")}
+      <text x="635" y="500" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ff6fa5">VINTAGE RACK</text>
+    </g>
+    <!-- new arrivals board -->
+    <g>
+      <rect x="560" y="150" width="150" height="90" rx="6" fill="#101018" stroke="#ffd166" stroke-width="2.5"/>
+      <text x="635" y="170" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ffd166">NEW ARRIVALS</text>
+      <text x="635" y="186" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">Guaraldi · punk classics · jazz 45s</text>
+      <text x="635" y="198" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">used bins · CDs · DVDs</text>
+      <text x="635" y="212" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ff6fa5">RSD Canada pledge store ★4.9</text>
+      <text x="635" y="228" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">open Tue now — 12–6</text>
+    </g>
+    <text x="84" y="300" font-size="14">🚪</text>`;
+  }
+
+  function rebelHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 150, emoji: "🎧", label: "Drop the needle at the listening station", fn: () => {
+          toast("🎧 The turntable spins and the room fills with wax — heads down, no talking, just the groove.");
+          playRiff([392, 494, 587, 494, 659, 587, 494, 392]);
+          heartBurst(inside.px, IFEET - 130);
+        } },
+      { x: 320, emoji: "📦", label: "Dig in the crates", fn: () => {
+          const r = REBEL_RECORDS[Math.floor(Math.random() * REBEL_RECORDS.length)];
+          if (!st.done.rebelDig) { st.done.rebelDig = true; GameAPI.save(); addCoins(2); }
+          toast(`📦 You pull a gem from the crate: <b>${r.a} — ${r.t}</b> (${r.g}). The staff nod: good ear.`);
+          playRiff(r.r);
+        } },
+      { x: 480, emoji: "🆕", label: "Read the new-arrivals board", fn: () => {
+          if (!st.done.rebelArr) { st.done.rebelArr = true; GameAPI.save(); addCoins(1); }
+          toast("🆕 New arrivals this week: Guaraldi for the Halloween crowd, Portland punk classics, jazz 45s, used records the bins don't list — plus CDs and DVDs. +1 🪙");
+        } },
+      { x: 600, emoji: "👗", label: "Flip through the vintage rack", fn: () => {
+          toast("👗 The vintage side of the shop: denim jackets, band tees and retro dresses — Rebel Rebel has always been vinyl AND vintage.");
+        } },
+      { x: 710, emoji: "🙋", label: "Chat with the crew", fn: () => {
+          toast("🙋 “Best record store in KW” — the crew knows every crate by heart and will pull anything you ask for.");
+        } },
+    ];
   }
 
   function sperlingFig(poseId, w) {
@@ -5030,6 +5150,23 @@
          walk east and you walk south down the street. The Huether (59) anchors the
          middle of the block; Watami (14) sits down at the King St S seam. -->
     <g transform="translate(460 0)">${huetherHotel()}</g>
+    <!-- round 121: Rebel Rebel Vinyl & Vintage — 78 King St N, the record store between 84/85 and the Huether (59) -->
+    <g transform="translate(505 0)">
+      <rect x="0" y="330" width="86" height="210" fill="#23233a"/>
+      <rect x="-3" y="322" width="92" height="12" rx="3" fill="#101018"/>
+      <rect x="0" y="334" width="86" height="30" fill="#101018"/>
+      <text x="43" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ffd166">💿 REBEL REBEL</text>
+      <text x="43" y="358" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.6" fill="#ff6fa5">VINYL · VINTAGE · 78 KING ST N</text>
+      <rect x="6" y="372" width="32" height="52" rx="3" fill="#3a2c4e" stroke="#ffd166" stroke-width="1.6"/>
+      ${[[10, "#ef476f"], [16, "#4cc9f0"], [22, "#ffd166"], [28, "#06d6a0"], [34, "#9a68e0"]].map(([rx, c]) => `<rect x="${rx}" y="378" width="4" height="40" fill="${c}"/>`).join("")}
+      <rect x="48" y="372" width="32" height="52" rx="3" fill="#3a2c4e" stroke="#ffd166" stroke-width="1.6"/>
+      ${[[52, "#f78c6b"], [58, "#5d7fe0"], [64, "#ef476f"], [70, "#ffd166"], [76, "#63c9b4"]].map(([rx, c]) => `<rect x="${rx}" y="378" width="4" height="40" fill="${c}"/>`).join("")}
+      <rect x="30" y="436" width="26" height="104" rx="3" fill="#101018" stroke="#ffd166" stroke-width="1.6"/>
+      <circle cx="50" cy="490" r="2.5" fill="#ffd166"/>
+      <text x="43" y="470" text-anchor="middle" font-size="13">🎧</text>
+      <text x="12" y="536" font-size="10">👗</text>
+      <text x="70" y="536" font-size="10">📻</text>
+    </g>
     <g transform="translate(107 0)">${timHortonsStore()}</g>
     ${heritageStore(895, 100, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [900], extra: `<g><rect x="924" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="950" y="350" text-anchor="middle" font-size="15">🍣</text><text x="950" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text></g>` })}
     ${heritageStore(820, 100, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
@@ -6436,7 +6573,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9392,6 +9529,7 @@
     macgregor: { svg: macGregorSvg, hotspots: macGregorHotspots },
     logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
     roost: { svg: roostSvg, hotspots: roostHotspots },
+    rebel: { svg: rebelSvg, hotspots: rebelHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
