@@ -8788,8 +8788,8 @@
         { x: 438, emoji: "📚", label: "Athena's room", fn: () => goRoom("athena") },
         { x: 572, emoji: "🛁", label: "Family washroom — shower & oval tub", fn: () => goRoom("bath2") },
         { x: 664, emoji: "🧺", label: "Laundry closet", fn: () => goRoom("laundry") },
-        { x: 712, emoji: "⬇️", label: "Down to the main floor", fn: () => goFloor("main") },
-        { x: 756, emoji: "⬆️", label: "Up to Alex & Stella's floor", fn: () => goFloor("three") },
+        { x: 706, emoji: "⬇️", label: "Down to the main floor", fn: () => goFloor("main") },
+        { x: 744, emoji: "⬆️", label: "Up to Alex & Stella's floor", fn: () => goFloor("three") }, /* round 141: inside px clamps at 734, so the old 756 was unreachable */
       ];
     }
     if (f === "three") {
@@ -8799,6 +8799,11 @@
         { x: 158, emoji: "🛏️", label: "Our bedroom", fn: () => goRoom("bedroom") },
         { x: 298, emoji: "🖥️", label: "Alex's office", fn: () => goRoom("alex") },
         { x: 438, emoji: "💻", label: "Stella's office", fn: () => goRoom("stella") },
+        { x: 220, emoji: "📖", label: "Sink into the reading nook", fn: () => {
+          toast("📖 The landing reading nook at 85 Albert: one armchair, one lamp, one 'just one more chapter.' The runner rug keeps it official.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
         { x: 572, emoji: "🚿", label: "Our bathroom", fn: () => goRoom("bath3") },
         { x: 730, emoji: "⬇️", label: "Down to the girls' floor", fn: () => goFloor("two") },
       ];
@@ -8896,6 +8901,8 @@
     if (id === "laundry") return [
       spot(150, "🧺", "Check the laundry", "🧺 Laundry day at 85 Albert: the dryer hums a warm little tune and every towel comes out smelling like Uptown sunshine."),
       spot(410, "👕", "Fold a stack", "👕 You fold a mountain of towels into cubes so neat the family stares. Socks remain unmanaged. As intended."),
+      spot(262, "🪟", "Look out the laundry window", "🪟 From the laundry window at 85 Albert: Albert Street rooftops, a sparrow on the wire, and the whole slow afternoon of Uptown."),
+      spot(620, "🧦", "Man the drying rack", "🧦 The drying rack does its quiet work in the window light. One sock has escaped to become a legend."),
     ];
     if (id === "bedroom") return [
       spot(240, "🛏️", "Make the bed", "🛏️ The bed at 85 Albert gets the hospital-corner treatment. Sleep: officially scheduled."),
@@ -8959,6 +8966,17 @@
     ${upStairs()}
     <ellipse cx="390" cy="585" rx="180" ry="16" fill="rgba(122,92,72,.14)"/>
     <g><rect x="46" y="430" width="60" height="40" rx="6" fill="#8a5a44"/><rect x="52" y="414" width="48" height="16" rx="4" fill="#a9825e"/><circle cx="62" cy="450" r="3" fill="#ffd23e"/><circle cx="90" cy="450" r="3" fill="#ffd23e"/></g>
+    <!-- round 141: the landing gets a reading nook, a runner rug & a peace lily -->
+    <g><!-- the runner rug --><rect x="300" y="512" width="290" height="58" rx="12" fill="#b04a80" opacity=".26"/><rect x="312" y="520" width="266" height="42" rx="9" fill="none" stroke="#b04a80" stroke-width="2.5" opacity=".32"/></g>
+    <g transform="translate(190 530)"><!-- the reading nook: armchair, cushion & floor lamp -->
+      <rect x="-46" y="-46" width="92" height="46" rx="12" fill="#7a5c8a"/>
+      <rect x="-56" y="-66" width="20" height="66" rx="9" fill="#684d76"/><rect x="36" y="-66" width="20" height="66" rx="9" fill="#684d76"/>
+      <rect x="-38" y="-72" width="76" height="32" rx="10" fill="#8d6da0"/>
+      <rect x="-24" y="-58" width="34" height="22" rx="7" fill="#ffd166"/>
+      <rect x="-30" y="-50" width="22" height="8" rx="2" fill="#4361ee" transform="rotate(-6 -19 -46)"/>
+    </g>
+    <g transform="translate(272 530)"><rect x="-3" y="-96" width="6" height="96" fill="#5d4433"/><path d="M-20 -96 h40 l-8 -26 h-24 Z" fill="#ffd166"/><ellipse cx="0" cy="2" rx="16" ry="4" fill="#5d4433"/></g>
+    <g transform="translate(630 520)"><path d="M0 -10 q-16 -30 -4 -52 q10 18 8 44 q2 -34 18 -44 q6 26 -8 52 Z" fill="#5fae54"/><rect x="-16" y="-12" width="32" height="26" rx="5" fill="#c96a4b"/></g>
     <rect x="388" y="0" width="4" height="26" fill="#7a5c48"/><circle cx="390" cy="40" r="13" fill="#fff6d8" stroke="#d9c4a4" stroke-width="3"/><circle cx="390" cy="40" r="24" fill="#ffe9a0" opacity=".25"/>`;
   }
 
@@ -9049,13 +9067,23 @@
   }
 
   function laundrySvg() {
+    const st = GameAPI.state;
     return `${upShell("#f2ede2", "#dfe8ec")}
     <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#8a6a48">LAUNDRY ✦ 2ND FLOOR</text>
     <g><rect x="90" y="330" width="120" height="140" rx="10" fill="#fff" stroke="#b8c4cc" stroke-width="4"/><circle cx="150" cy="410" r="38" fill="#cfe8f7" stroke="#9aa2b5" stroke-width="5"/><path d="M126 410 q24 -18 48 0" stroke="#7fc8e8" stroke-width="4" fill="none"/><circle cx="112" cy="352" r="6" fill="#9aa2b5"/><circle cx="134" cy="352" r="6" fill="#9aa2b5"/><rect x="160" y="346" width="36" height="12" rx="4" fill="#06d6a0"/></g>
     <g><rect x="90" y="180" width="120" height="140" rx="10" fill="#fff" stroke="#b8c4cc" stroke-width="4"/><circle cx="150" cy="260" r="38" fill="#f2e2c4" stroke="#9aa2b5" stroke-width="5"/><path d="M130 250 q10 10 20 0 q10 10 20 0" stroke="#c96a4b" stroke-width="3" fill="none"/><circle cx="112" cy="202" r="6" fill="#9aa2b5"/><rect x="140" y="196" width="56" height="12" rx="4" fill="#e8a13c"/></g>
     <g><rect x="300" y="400" width="220" height="14" rx="5" fill="#c89b6c"/><rect x="312" y="414" width="10" height="56" fill="#8a6a48"/><rect x="498" y="414" width="10" height="56" fill="#8a6a48"/><rect x="320" y="376" width="56" height="14" rx="4" fill="#4cc9f0"/><rect x="324" y="364" width="48" height="12" rx="4" fill="#ef476f"/><rect x="328" y="354" width="40" height="10" rx="4" fill="#ffd166"/><rect x="420" y="370" width="70" height="20" rx="4" fill="#06d6a0" opacity=".85"/></g>
     <g><path d="M580 470 h80 l-8 -60 h-64 Z" fill="#c89b6c" stroke="#a9825e" stroke-width="3"/><path d="M584 424 h72 M588 440 h64 M592 456 h56" stroke="#a9825e" stroke-width="2.5"/><circle cx="600" cy="404" r="10" fill="#e0576e"/><circle cx="622" cy="400" r="10" fill="#4361ee"/><circle cx="644" cy="404" r="10" fill="#ffd166"/></g>
-    <rect x="560" y="180" width="130" height="8" rx="3" fill="#8a6a48"/><rect x="572" y="146" width="18" height="34" rx="4" fill="#4361ee"/><rect x="596" y="152" width="16" height="28" rx="4" fill="#06d6a0"/><rect x="618" y="148" width="18" height="32" rx="4" fill="#e5533d"/><rect x="642" y="154" width="14" height="26" rx="4" fill="#ffd166"/><text x="625" y="212" text-anchor="middle" font-size="11" fill="#8a6a48" font-family="Arial">soap &amp; sparkle</text>`;
+    <rect x="560" y="180" width="130" height="8" rx="3" fill="#8a6a48"/><rect x="572" y="146" width="18" height="34" rx="4" fill="#4361ee"/><rect x="596" y="152" width="16" height="28" rx="4" fill="#06d6a0"/><rect x="618" y="148" width="18" height="32" rx="4" fill="#e5533d"/><rect x="642" y="154" width="14" height="26" rx="4" fill="#ffd166"/><text x="625" y="212" text-anchor="middle" font-size="11" fill="#8a6a48" font-family="Arial">soap &amp; sparkle</text>
+    <!-- round 141: a window over the machines, a drying rack & a towel tower -->
+    <g><!-- the laundry window --><rect x="228" y="150" width="72" height="104" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="5"/><rect x="235" y="157" width="58" height="90" rx="4" fill="${st.night ? "#2b3a67" : "#cfe8f7"}"/>${st.night ? `<circle cx="283" cy="175" r="8" fill="#fff8d6"/>` : `<ellipse cx="255" cy="178" rx="13" ry="5" fill="#fff" opacity=".9"/>`}<path d="M264 157 v90 M235 202 h58" stroke="#fff" stroke-width="3"/><rect x="235" y="215" width="58" height="32" fill="${st.winter ? "#eef5fb" : st.night ? "#243055" : "#8fd07c"}"/></g>
+    <g transform="translate(620 470)"><!-- the drying rack does its quiet work -->
+      <path d="M-50 0 L-20 -120 M50 0 L20 -120 M-30 0 L30 -120 M30 0 L-30 -120" stroke="#9aa3b2" stroke-width="4"/>
+      <path d="M-40 -70 h80" stroke="#9aa3b2" stroke-width="3"/>
+      <rect x="-34" y="-68" width="26" height="34" rx="3" fill="#4cc9f0"/><rect x="8" y="-64" width="26" height="30" rx="3" fill="#ef476f"/>
+      <circle cx="-21" cy="-70" r="2.4" fill="#5d4433"/><circle cx="21" cy="-66" r="2.4" fill="#5d4433"/>
+    </g>
+    <g><!-- the towel tower --><rect x="530" y="452" width="46" height="12" rx="4" fill="#7fc8e8"/><rect x="534" y="440" width="42" height="12" rx="4" fill="#ffd166"/><rect x="530" y="428" width="46" height="12" rx="4" fill="#06d6a0"/></g>`;
   }
 
   function bedroom3Svg() {

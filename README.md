@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🏊 Round 140 — Pool season at 85 Albert St: summer kit by the kidney pool, a first-dip coin & the Winterloo ice quilt (latest)
+## 📖 Round 141 — The third-floor landing gets a reading nook, the laundry gets a window — and a real bug fix: Alex & Stella's floor was unreachable (latest)
+
+**Two more corners of 85 Albert St get the family touch — plus a genuine fix found by testing:**
+
+- 🛋️ **The reading nook** — Alex & Stella's landing now has a purple **armchair with a gold cushion and a book**, a **floor lamp**, a plum **runner rug**, and a **peace lily** by the stairs. A new 📖 hotspot invites you to sink in: one armchair, one lamp, one "just one more chapter."
+- 🪟 **The laundry room, upgraded** — a **window over the machines** (Albert Street rooftops by day, moon by night), a **drying rack** doing its quiet work, and a three-towel **towel tower**. Two new moments: the window view (a sparrow on the wire) and the rack (one sock has escaped to become a legend).
+- 🐛 **Real bug fix** — inside movement clamps at x=734, which made the girls' floor's "Up to Alex & Stella's floor" step (at x=756) **unreachable**: the third floor could never actually be visited. The steps are re-spaced (⬇️ 706 / ⬆️ 744) and the floor is finally reachable — which is exactly how the new landing got tested.
+- ✅ New test141 suite (9 checks, including the full climb main → girls' → Alex & Stella's floor) + full battery re-run: all green (**47 suites**).
+
+## 🏊 Round 140 — Pool season at 85 Albert St: summer kit by the kidney pool, a first-dip coin & the Winterloo ice quilt
 
 **The backyard pool — the heart of the user's yard spec — is now a living, seasonal spot:**
 
