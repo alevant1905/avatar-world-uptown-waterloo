@@ -684,7 +684,18 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 💿 Round 121 — Rebel Rebel Vinyl & Vintage: go inside and listen 🎧 (latest)
+## ❄️ Round 122 — Uptown Now: winter 2026, what's actually on 🕰️ (latest)
+
+**The game now carries the real, verified current-information layer for Uptown Waterloo this winter:**
+
+- 🎆 **New Year's Eve Celebration** — the kiosk directory (King St N BIA kiosk) gains a **❄️ Uptown Now — winter 2026** button: the real NYE lineup at the Waterloo Public Square ice rink (75 King St S) — Thursday **December 31, 6–9 p.m.**, free & family-friendly: outdoor skating, **DJ King Kadeem**, a hot-chocolate & topping station (first 100 get a complimentary hot drink) and a Fun Zone of giant inflatables (waterloo.ca).
+- ⛸️ **Skate Night Date Night** — real Wednesday-evening rink nights across January & February 2027: DJ King Kadeem with weekly playlist themes, the **Hissing Goose Coffee Roasters** food truck (first 50 complimentary), skate rentals at **McPhail's Cycle and Sport, 95 King St N** (todocanada).
+- 🧊 **Winterloo 2027** — Saturday **January 23, 2027**, uptown-wide ice-carving demos and snowy activities (todocanada).
+- 🚌 **GRT winter holiday service, Dec 21 – Jan 3** — the bus stop and ION ride now tell the truth: Christmas Day ION route **301 every 30 minutes** (not 10), last trains **Conestoga 7:10 p.m. / Fairway 7:00 p.m.**; routes 7/51/201/302 every 30 min until 6 p.m.; New Year's Eve extended service on 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 + the 302 ION bus (citynews, regionofwaterloo.ca, grt.ca).
+- 🆕 **Uptown's 2026 newcomers, as they are now** — Second Cup King St N (the chain's first Uptown location, April 2026, franchisees Anil & Minal Pablani) · Madras Social South Indian kitchen & bar (grand opening Sept 20, 2026) · Crown Bar & Social at 56 King St N (was The Drink) · TRIO (was King Street Trio) · Loloan Lobby Bar 14 Princess St W · Stacked Burger & Chicken · Jersey Mike's · Fire Wheels BBQ · Plutus Greek 247 King St N · The Long Haul Barber Co. · Lee & Me Boutique 75 King St S · Denise Boutique (Bauer Lofts) · Rosie's Burgers King St S (opened Jan 17, 2026).
+- ✅ New test122 suite (13 checks — kiosk hub, winter modal facts, bus & ION holiday lines, regressions) + full battery re-run: all green (**28 suites**).
+
+## 💿 Round 121 — Rebel Rebel Vinyl & Vintage: go inside and listen 🎧
 
 **The real record store of Uptown Waterloo joins King St N at its true number — 78 King St N, between 84/85 and the Huether (59) — and you can now walk in and put a record on:**
 

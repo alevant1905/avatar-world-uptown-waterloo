@@ -8287,6 +8287,7 @@
     showModal(`<div class="result"><div class="big-emoji">🚊💙</div>
       <h2>Ride the ION</h2>
       <p class="mini-sub">The sleek light rail glides up to Public Square Station. Hop aboard and watch Uptown glide past the windows — the ION links Waterloo Region together, quiet and smooth.</p>
+      <p class="tiny">Holiday service (Dec 21 – Jan 3): on Christmas Day, ION route 301 runs every 30 minutes instead of every 10 — the last trains leave Conestoga at 7:10 p.m. and Fairway at 7:00 p.m. Plan the evening around that, and the ding-dong will still be friendly.</p>
       <button class="big-btn" id="ion-board">Board the ION 🎫</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ion-badge">${GameAPI.state.done.ionBadge ? "🎫 Admire the conductor badge" : "🎫 Ask the conductor for a badge"}</button>
@@ -8857,9 +8858,24 @@
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
       <div style="height:8px"></div>
+      <button class="big-btn" id="kiosk-now">❄️ Uptown Now — winter 2026</button>
+      <div style="height:8px"></div>
       <button class="big-btn" id="rok">Stroll it later.</button></div>`);
     $("#pt-twin").addEventListener("click", openPrincessTwin);
+    $("#kiosk-now").addEventListener("click", uptownNow);
     $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* round 122: what's actually on in Uptown right now — verified winter 2026 info */
+  function uptownNow() {
+    showModal(`<div class="result"><div class="big-emoji">❄️🕰️</div>
+      <h2>Uptown Now — Winter 2026</h2>
+      <p class="mini-sub"><b>New Year's Eve Celebration</b> — Thursday <b>December 31, 6–9 p.m.</b> at the Waterloo Public Square ice rink (75 King St S): free &amp; family-friendly — outdoor skating under the stars, <b>DJ King Kadeem</b>, a hot-chocolate &amp; topping station (the first 100 visitors get a complimentary hot drink) and a Fun Zone with giant inflatable games.</p>
+      <p class="tiny"><b>Skate Night Date Night</b> — Wednesday evenings in January &amp; February 2027: the free rink, DJ King Kadeem with a new playlist theme each week, the <b>Hissing Goose Coffee Roasters</b> food truck (first 50 get a complimentary hot drink), and skate rentals at <b>McPhail's Cycle and Sport, 95 King St N</b>. <b>Winterloo 2027</b> — Saturday <b>January 23, 2027</b> uptown-wide: ice-carving demonstrations, snowy activities and family entertainment — then browse the King St S shops.</p>
+      <p class="tiny"><b>GRT winter holiday service, Dec 21 – Jan 3:</b> modified tables across the region. Christmas Day: ION route 301 runs every 30 minutes instead of 10 — last trains depart Conestoga at <b>7:10 p.m.</b> and Fairway at <b>7:00 p.m.</b>; routes 7, 51, 201 &amp; 302 run every 30 minutes until 6 p.m., and many routes don't run at all. New Year's Eve: extended service on 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus.</p>
+      <p class="tiny"><b>Uptown's 2026 newcomers (as they are now):</b> Second Cup on King St N — the chain's first Uptown Waterloo location, opened April 2026, run by local franchisees Anil &amp; Minal Pablani · Madras Social, a South Indian kitchen &amp; bar (grand opening September 20, 2026) · Crown Bar &amp; Social at 56 King St N (the room that was The Drink) · TRIO (the King Street Trio's next evolution) · Loloan Lobby Bar, 14 Princess St W · Stacked Burger &amp; Chicken and Jersey Mike's on King St N · Fire Wheels BBQ · Plutus Greek, 247 King St N · The Long Haul Barber Co., Regina St N (est. 2026) · Lee &amp; Me Boutique, 75 King St S (enter from Willis Way) · Denise Boutique in the Bauer Lofts · Rosie's Burgers on King St S (opened January 17, 2026).</p>
+      <button class="big-btn" id="rok">Back to the directory</button></div>`);
+    $("#rok").addEventListener("click", () => { closeModal(); openKioskGuide(); });
   }
 
   function princessListingsHTML() {
@@ -10631,6 +10647,7 @@
     showModal(`<div class="result"><div class="big-emoji">🚌</div>
       <h2>GRT Route 7 — Uptown Waterloo</h2>
       <p>The bus rumbles up to the curb on King Street. The driver gives a nod: "Heading to Waterloo Public Square — hop aboard!"</p>
+      <p class="tiny">Winter holiday service runs Dec 21 – Jan 3: on Christmas Day route 7 (with 51, 201 &amp; 302) runs every 30 minutes until 6 p.m.; New Year's Eve gets extended service. Ask the driver — he reads the schedule like sheet music.</p>
       <p class="mini-sub" style="margin-top:8px">Ride the bus across Uptown and the driver covers your fare: +6 🪙</p>
       <button class="big-btn" id="bus-board">Board the bus 🎫</button>
       <div style="height:8px"></div>
