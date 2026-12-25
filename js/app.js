@@ -6,6 +6,9 @@ const $ = (sel) => document.querySelector(sel);
 const SAVE_KEY = "avatarWorldMiniSave_v1";
 
 const DEFAULT_STATE = {
+  clockOn: false, /* prompt 8: the optional day-passes clock */
+  clockMin: 540,  /* 9:00 */
+  projects: {},   /* prompt 10: neighbourhood projects — id → coins pledged */
   skin: 1,
   hairStyle: 1,   // bob
   hairColor: 1,   // brown
@@ -338,8 +341,9 @@ function randomize() {
 }
 
 function resetLook() {
-  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ, wplBag: state.wplBag };
-  state = { ...DEFAULT_STATE, ...econ };
+  /* reset ONLY the look fields — every other field (pet, coins, quests, progress…) stays as it is */
+  const look = { skin: DEFAULT_STATE.skin, hairStyle: DEFAULT_STATE.hairStyle, hairColor: DEFAULT_STATE.hairColor, eyes: DEFAULT_STATE.eyes, brows: DEFAULT_STATE.brows, mouth: DEFAULT_STATE.mouth, blush: DEFAULT_STATE.blush, lip: DEFAULT_STATE.lip, top: DEFAULT_STATE.top, topColor: DEFAULT_STATE.topColor, bottom: DEFAULT_STATE.bottom, bottomColor: DEFAULT_STATE.bottomColor, shoes: DEFAULT_STATE.shoes, shoeColor: DEFAULT_STATE.shoeColor, extra: DEFAULT_STATE.extra, bg: DEFAULT_STATE.bg };
+  state = { ...state, ...look };
   save(); renderStage(); buildPanel();
 }
 

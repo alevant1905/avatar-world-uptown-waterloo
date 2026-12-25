@@ -45,15 +45,28 @@
       <button id="btn-studio" class="action small-action">🎨 Studio</button>
       <div id="hud-coins" class="hud-pill">🪙 10</div>
       <button id="btn-objectives" class="action small-action">📜 Objectives</button>
-      <button id="btn-trophies" class="action small-action">🏆 Trophies</button>
-      <button id="btn-shop-world" class="action small-action">🛍️ Shop</button>
-      <button id="btn-night" class="action small-action">🌙 Nighttime</button>
-      <button id="btn-season" class="action small-action">❄️ Winterloo</button>
-      <button id="btn-rain" class="action small-action">🌧️ Rainy Day</button>
-      <button id="btn-sky" class="action small-action" title="Cycle the sky mood">🌇 Golden Hour</button>
-      <button id="btn-photo" class="action small-action">📸 Photo</button>
       <button id="btn-mp" class="action small-action" title="Play with family — same screen or across devices">👥 Play Together</button>
       <span id="mp-pill" class="hud-pill" hidden></span>
+      <!-- prompt 13: town mood + extras live under More; the buttons keep their ids -->
+      <div class="more-wrap">
+        <button id="btn-more" class="action small-action" title="More — town mood and extras" aria-haspopup="true">⋯ More</button>
+        <div id="more-menu" class="more-menu" hidden>
+          <div class="more-group">
+            <div class="more-label">Town mood</div>
+            <button id="btn-night" class="action small-action">🌙 Nighttime</button>
+            <button id="btn-season" class="action small-action">❄️ Winterloo</button>
+            <button id="btn-rain" class="action small-action">🌧️ Rainy Day</button>
+            <button id="btn-sky" class="action small-action" title="Cycle the sky mood">🌇 Golden Hour</button>
+            <button id="btn-clock" class="action small-action" title="Let the day pass — click to turn the clock on or off">🕘 Clock</button>
+          </div>
+          <div class="more-group more-extras">
+            <div class="more-label">Extras</div>
+            <button id="btn-trophies" class="action small-action">🏆 Trophies</button>
+            <button id="btn-shop-world" class="action small-action">🛍️ Shop</button>
+            <button id="btn-photo-world" class="action small-action">📸 Photo</button>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="quest-banner" hidden></div>
     <ul id="objectives" hidden></ul>
@@ -70,6 +83,7 @@
       </div>
       <div id="inside" hidden><svg id="inside-svg" viewBox="0 0 780 640" role="img" aria-label="Inside a Uptown building"></svg></div>
       <div id="prompt" hidden></div>
+      <div id="quest-edge" hidden aria-hidden="true"></div>
       <div id="mp-panel" hidden>
         <div class="mp-head">👥 Play Together <button id="mp-close" aria-label="Close">✕</button></div>
         <div class="mp-row"><label for="mp-name">Your name</label><input id="mp-name" maxlength="14"></div>

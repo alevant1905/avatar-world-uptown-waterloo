@@ -1,0 +1,1467 @@
+r" class="${st.winter ? "" : "off"}">${buildWinterLayer()}</g>` +
+      `<g id="night-layer" class="${st.night ? "" : "off"}">${buildNightLayer()}</g>` +
+      `<g id="snowfall" class="${st.winter ? "" : "off"}">${snowfall()}</g>` +
+      `<g id="sky-tint" class="${st.skyMode && st.skyMode !== "day" ? st.skyMode : ""}"><defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8c3c" stop-opacity=".30"/><stop offset=".55" stop-color="#ff7850" stop-opacity=".12"/><stop offset="1" stop-color="#8c3258" stop-opacity=".17"/></linearGradient>
+        <linearGradient id="dawnGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8278dc" stop-opacity=".24"/><stop offset=".6" stop-color="#ffaac0" stop-opacity=".13"/><stop offset="1" stop-color="#ffdcB4" stop-opacity=".13"/></linearGradient>
+      </defs><rect class="tint-gold" width="${W}" height="640" fill="url(#goldGrad)"/><rect class="tint-dawn" width="${W}" height="640" fill="url(#dawnGrad)"/></g>` +
+      `<g id="rain-layer" class="${st.rain ? "" : "off"}">${buildRainLayer()}</g>` +
+      `<g class="dogpark-props" transform="translate(3910 560)"><ellipse cx="0" cy="-4" rx="13" ry="3.5" fill="#4cc9f0"/><ellipse cx="0" cy="-5.5" rx="8" ry="2" fill="#fff" opacity=".7"/><g transform="translate(34 -2) rotate(-18)"><rect x="-7" y="-2" width="14" height="4" rx="2" fill="#f4ead0"/><circle cx="-8" cy="-2" r="3" fill="#f4ead0"/><circle cx="-8" cy="2" r="3" fill="#f4ead0"/><circle cx="8" cy="-2" r="3" fill="#f4ead0"/><circle cx="8" cy="2" r="3" fill="#f4ead0"/></g></g>` +
+      (st.pet ? `<g id="dog-g" transform="translate(${dogX} ${FEET}) scale(${dogDir} 1)"><g class="dog-in">${dogSvg()}</g></g>` : "") +
+      `<g id="player-g"><ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.14)"/><g id="player-bob">${buildCharacter(st)}${umbrellaSvg(st.rain)}</g></g>`;
+    svg.querySelector("#player-bob").classList.remove("char");
+    updatePlayer();
+    updateNightUI();
+    updateSkyUI();
+    updateSeasonUI();
+    updateWeatherUI();
+    updateQuestUI();
+  }
+
+  function updateSeasonUI() {
+    const on = GameAPI.state.winter;
+    const wl = document.querySelector("#winter-layer");
+    const sf = document.querySelector("#snowfall");
+    const pt = document.querySelector("#petal-fall");
+    if (wl) wl.classList.toggle("off", !on);
+    if (sf) sf.classList.toggle("off", !on);
+    if (pt) pt.classList.toggle("off", on);
+    const b = $("#btn-season");
+    if (b) b.textContent = on ? "☀️ Summer" : "❄️ Winterloo";
+  }
+
+  function updateNightUI() {
+    const on = GameAPI.state.night;
+    const layer = document.querySelector("#night-layer");
+    if (layer) layer.classList.toggle("off", !on);
+    const rl = document.querySelector("#rain-layer");
+    if (rl) rl.classList.toggle("lightning", on && GameAPI.state.rain);
+    const mm = document.querySelector("#minimap");
+    if (mm) mm.classList.toggle("dim", on);
+    const b = $("#btn-night");
+    if (b) b.textContent = on ? "☀️ Daytime" : "🌙 Nighttime";
+  }
+
+  /* round 68: golden hour + dawn sky moods */
+  function updateSkyUI() {
+    const m = GameAPI.state.skyMode || "day";
+    const g = document.querySelector("#sky-tint");
+    if (g) { g.classList.toggle("golden", m === "golden"); g.classList.toggle("dawn", m === "dawn"); }
+    const b = $("#btn-sky");
+    if (b) b.textContent = m === "golden" ? "🌄 Dawn Sky" : m === "dawn" ? "☀️ Midday Sky" : "🌇 Golden Hour";
+  }
+
+  function updateWeatherUI() {
+    const on = GameAPI.state.rain;
+    const layer = document.querySelector("#rain-layer");
+    if (layer) layer.classList.toggle("off", !on);
+    const umb = document.querySelector("#player-umb");
+    if (umb) umb.style.display = on ? "" : "none";
+    const rl2 = document.querySelector("#rain-layer");
+    if (rl2) rl2.classList.toggle("lightning", GameAPI.state.night && on);
+    const b = $("#btn-rain");
+    if (b) b.textContent = on ? "🌤️ Clear Skies" : "🌧️ Rainy Day";
+  }
+
+  function petDog() {
+    heartBurst(dogX, FEET - 110);
+    const tail = document.querySelector("#dog-tail");
+    if (tail) { tail.classList.add("wag"); setTimeout(() => tail.classList.remove("wag"), 1300); }
+    beep(520, 0.05, "triangle"); beep(660, 0.07, "triangle", 0.04, 0.06);
+  }
+
+  function heartBurst(x, y) {
+    const svg = $(inside ? "#inside-svg" : "#world-svg");
+    if (!svg) return;
+    for (let i = 0; i < 3; i++) {
+      const h = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      h.setAttribute("x", x + (i - 1) * 20);
+      h.setAttribute("y", y);
+      h.setAttribute("class", "heart");
+      h.style.animationDelay = i * 0.15 + "s";
+      h.textContent = "💗";
+      svg.appendChild(h);
+      setTimeout(() => h.remove(), 1800);
+    }
+  }
+
+  function updatePlayer() {
+    const s = SCALE * player.dir;
+    const tx = player.x - SCALE * player.dir * 210;
+    const ty = FEET - SCALE * 590;
+    const g = document.querySelector("#player-g");
+    if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${s} ${SCALE})`);
+  }
+
+  function nearest() {
+    let best = null, bd = 1e9;
+    const spots = GameAPI.state.winter ? SPOTS.concat([RINK_SPOT, HOLIDAY_SPOT, ...WINTER_SPOTS]) : SPOTS;
+    for (const sp of spots) { const d = Math.abs(player.x - sp.x); if (d < 58 && d < bd) { bd = d; best = { kind: "spot", o: sp }; } }
+    for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58 && d < bd) { bd = d; best = { kind: "quest", o: q }; } }
+    NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46 && d < bd) { bd = d; best = { kind: "npc", o: n, i }; } });
+    for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44 && d < bd) { bd = d; best = { kind: "find", o: f }; } }
+    if (GameAPI.state.pet) {
+      const d = Math.abs(player.x - dogX);
+      if (d < 46 && d < bd) { bd = d; best = { kind: "dog" }; }
+    }
+    return best;
+  }
+
+  /* Bitsy sightings & the puppy outing side-quest */
+  const BITSY_SPOTS = [
+    { x: 1370, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
+    { x: 4070, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
+    /* round 112: Bitsy ranges wider */
+    { x: 2880, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
+    { x: 5050, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
+  ];
+
+  function critterWatch() {
+    const st = GameAPI.state;
+    let fired = false;
+    for (const b of BITSY_SPOTS) {
+      if (!st.done[b.key] && Math.abs(player.x - b.x) < 70) {
+        st.done[b.key] = true; GameAPI.save();
+        toast(b.text);
+        beep(700, 0.06, "triangle"); beep(560, 0.09, "triangle", 0.04, 0.08);
+        fired = true;
+      }
+    }
+    return fired;
+  }
+
+  function dogWatch() {
+    const st = GameAPI.state;
+    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 3465) < 70) {
+      st.done.dogBall = true; GameAPI.save();
+      toast("🎾 The pup spots a splash-pad tennis ball by the fountain and retrieves it like a champion. It presents it, dripping, for inspection.");
+      heartBurst(dogX, FEET - 80);
+      beep(700, 0.05, "sine"); beep(880, 0.07, "sine", 0.04, 0.07);
+    }
+    if (st.pet && !st.done.dogLake && Math.abs(player.x - 3700) < 80) {
+      st.done.dogLake = true; GameAPI.save();
+      toast("🐶 The pup sniffs up a driftwood stick by Silver Lake — officially the best stick in the Waterloo Region!");
+      heartBurst(dogX, FEET - 80);
+      beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+    }
+    if (!st.dogQ || !st.pet) return;
+    if (st.dogQ === 1 && Math.abs(player.x - 2355) < 90) {
+      st.dogQ = 2; GameAPI.save(); updateQuestUI();
+      toast("🎷 The busker plays a special jingle — the pup's tail goes WWOOOSH! Next stop: Seven Shores!");
+      heartBurst(dogX, FEET - 80);
+      beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+    } else if (st.dogQ === 2 && Math.abs(player.x - 1800) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
+      st.dogQ = 3; st.buns++; GameAPI.save(); updateQuestUI(); updateHUD();
+      toast("🥐 The Seven Shores staff adores the pup — a sticky bun, on the house! Head home to show the neighbour!");
+      heartBurst(dogX, FEET - 80);
+    }
+  }
+
+  function checkFashionDog() {
+    const st = GameAPI.state;
+    if (st.done.fashionDog) return;
+    if (st.tricks && st.tricks.length >= 4 && st.unlocked.includes("dogBandana")) {
+      markDone("fashionDog");
+      confetti(); sfx.trophy();
+      showModal(`<div class="trophy"><div class="cup">🐾</div>
+        <h2>FASHION DOGO!</h2>
+        <p>All four tricks <b>and</b> the red bandana? Your pup is the most well-dressed, well-behaved doggo in Waterloo Region. The neighbours stop everything for pets.</p>
+        <button class="big-btn" id="rok">Such a good doggo 🐶</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    }
+  }
+
+  /* district discovery */
+  function updatePhotoCaption() {
+    const pc = $("#photo-caption");
+    if (!pc || pc.hidden) return;
+    const d = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
+    const label = `✦ ${d[0]} · Uptown Waterloo ✦`;
+    if (pc.textContent !== label) pc.textContent = label;
+  }
+
+  const DISTRICTS = [
+    ["Albert St.", 0, 900],
+    ["King Street", 900, 1860],
+    ["Public Square", 1860, 2750],
+    ["Farmers' Market", 2750, 3450],
+    ["Waterloo Park", 3450, 4500],
+    ["Laurel Trail", 4500, 5301],
+  ];
+
+  function checkDistrict() {
+    const st = GameAPI.state;
+    const d = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
+    const key = "exp" + d[0];
+    if (st.done[key]) return;
+    st.done[key] = true; GameAPI.save();
+    toast(`🗺️ District discovered: ${d[0]}!`);
+    beep(520, 0.06); beep(660, 0.08, "sine", 0.04, 0.07);
+    if (DISTRICTS.every((dd) => st.done["exp" + dd[0]])) {
+      markDone("explore6");
+      confetti(); sfx.trophy();
+      showModal(`<div class="trophy"><div class="cup">🗺️</div>
+        <h2>UPTOWN EXPLORER!</h2>
+        <p>You've strolled every district of Uptown Waterloo — from your porch on <b>Albert St.</b> past the <b>Huether Hotel</b>, the <b>Public Square</b> fountain, the <b>Farmers' Market</b>, <b>Waterloo Park</b>'s Silver Lake and Grist Mill, all the way east to <b>Laurel Trail</b>.</p>
+        <p class="mini-sub">Not many locals can say they've seen it all. You're officially one of them. 🍁</p>
+        <button class="big-btn" id="rok">Keep exploring!</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    }
+  }
+
+  function jazzWatch() {
+    const st = GameAPI.state;
+    if (!st.night || st.done.jazzNight) return;
+    if (player.x <= 1860 || player.x >= 2750) return;
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return; // never stomp another toast
+    st.done.jazzNight = true; GameAPI.save();
+    toast("🎷 It's Jazz Fest night at Public Square — the busker's playing, the string lights are glowing, and someone saved you a front-row spot!");
+    beep(523, 0.1, "sine"); beep(659, 0.1, "sine", 0.05, 0.1); beep(784, 0.14, "sine", 0.05, 0.2);
+  }
+
+  /* rainy-day puddle hopping */
+  const PUDDLES = [
+    { x: 150, key: "pud1", line: "💦 SPLASH! You hop the Albert St. puddle — boots first, giggle second." },
+    { x: 1000, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
+    { x: 2000, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
+    { x: 3200, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
+  ];
+
+  function puddleWatch() {
+    const st = GameAPI.state;
+    if (!st.rain) return;
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return; // never stomp another toast
+    for (const p of PUDDLES) {
+      if (!st.done[p.key] && Math.abs(player.x - p.x) < 42) {
+        st.done[p.key] = true; GameAPI.save();
+        addCoins(1);
+        toast(p.line);
+        beep(700, 0.05, "sine"); beep(520, 0.08, "sine", 0.04, 0.07);
+        return;
+      }
+    }
+  }
+
+  /* night owl at the Grist Mill */
+  function owlWatch() {
+    const st = GameAPI.state;
+    if (!st.night || st.done.owlNight) return;
+    if (Math.abs(player.x - 3980) > 90) return;
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return;
+    st.done.owlNight = true; GameAPI.save();
+    toast("🦉 Hoo! An owl has moved into the Grist Mill chimney — it keeps watch over the water wheel all night long.");
+    beep(392, 0.12, "sine", 0.04); beep(330, 0.16, "sine", 0.04, 0.16);
+  }
+
+  /* winter snow angel at Carnegie Green */
+  function winterWatch() {
+    const st = GameAPI.state;
+    if (!st.winter || st.done.snowAngel) return;
+    if (Math.abs(player.x - 790) > 60) return;
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return;
+    st.done.snowAngel = true; GameAPI.save();
+    addCoins(2);
+    toast("⛄ You flop into the fresh snow and spread your arms — a perfect snow angel by the gazebo! +2 🪙 (found in an old mittens pocket)");
+    heartBurst(player.x, FEET - 100);
+    beep(659, 0.08, "sine"); beep(784, 0.1, "sine", 0.04, 0.09); beep(988, 0.12, "sine", 0.04, 0.18);
+  }
+
+  /* the Huether history plaque */
+  function plaqueWatch() {
+    const st = GameAPI.state;
+    if (st.done.plaqueHuether) return;
+    if (Math.abs(player.x - 1400) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return;
+    st.done.plaqueHuether = true; GameAPI.save();
+    addCoins(3);
+    toast("📜 Bronze plaque: 'The Huether — a King Street landmark since the early 1900s, home to hoteliers, musicians and one very good breakfast.' +3 🪙 (someone left a coin for readers)");
+    beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.04, 0.08);
+  }
+
+  /* GRT bus announcement */
+  function busWatch() {
+    const st = GameAPI.state;
+    if (st.done.busAnn) return;
+    if (Math.abs(player.x - 1050) > 45) return;
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return;
+    st.done.busAnn = true; GameAPI.save();
+    toast("📢 'Stop requested — King Street at Regina!' The GRT driver gives you a nod through the mirror. Smooth ride!");
+    beep(440, 0.1, "sine", 0.04); beep(554, 0.12, "sine", 0.04, 0.13);
+  }
+
+  /* UPTOWN LOCAL — collect the special moments */
+  const SPECIAL_MOMENTS = ["jazzNight", "owlNight", "familyPortrait", "bitsyPhoto", "roomKey", "dogLake", "pud1", "pud2", "pud3", "bitsyMural"];
+  function checkLocal() {
+    const st = GameAPI.state;
+    if (st.done.uptownLocal) return;
+    if (!SPECIAL_MOMENTS.every((k) => st.done[k])) return;
+    st.done.uptownLocal = true; GameAPI.save();
+    addCoins(10);
+    confetti(); sfx.trophy();
+    showModal(`<div class="trophy"><div class="cup">🍁💛</div>
+      <h2>UPTOWN LOCAL!</h2>
+      <p>Jazz nights, the mill owl, the family portrait, the Brass Key, Bitsy's photo call, puddle hops, the best stick in the region — you've lived the whole Uptown story.</p>
+      <p class="payout">+10 🪙 — the whole neighbourhood raises a (decaf) toast.</p>
+      <p class="tiny">You're not a visitor anymore. You're one of us. 🏡</p>
+      <button class="big-btn" id="rok">Home sweet Uptown!</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* little one-time moments hiding around town */
+  const MOMENTS = [
+    { x: 350, key: "momDandelion", text: "💨 You blow a dandelion clock on Albert Street and the seeds ride the breeze toward Carnegie Green. Make a wish!" },
+    { x: 760, key: "momKite", cond: (st) => !st.winter, text: "🪁 A kite dances over Carnegie Green and the gazebo crowd applauds every loop. A free summer show!" },
+    { x: 850, key: "momBook", text: "📗 A library book tumbles out of a bag near the gazebo — 'The Story of Waterloo, Grade 3.' Someone's homework is due!" },
+    { x: 880, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
+    { x: 540, key: "momPorch", cond: (st) => st.night, text: "🏡 The porch light at number 85 is on just for you. Home is the coziest word in Uptown." },
+    { x: 790, key: "momGazeboStars", cond: (st) => st.winter && st.night, text: "⭐ Snow hush, warm stars — the Carnegie Green gazebo sparkles like a Winterloo snow globe." },
+    { x: 1600, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
+    { x: 1700, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
+    { x: 2020, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
+    { x: 2355, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
+    { x: 2555, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
+    { x: 450, key: "momYellowDoor", text: "🚪 Someone on Albert repainted their front door sunshine yellow over the weekend. The whole street agreed it was the right call before a single word was said." },
+    { x: 3620, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
+    { x: 2760, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
+    { x: 250, key: "momFrontYard", text: "🌼 The front garden at number 83 is in full bloom — tulips straight as soldiers. The neighbours water each other's plants when away. That's the Uptown way." },
+    { x: 4550, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
+    { x: 4870, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
+    { x: 1820, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
+    { x: 2110, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
+    { x: 1730, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
+    { x: 3690, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
+    { x: 3000, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
+    { x: 4060, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
+    { x: 4260, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
+    { x: 5200, key: "momTrailEnd", text: "🌲 Mile marker: the east end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
+    { x: 1467, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
+    { x: 2200, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
+    { x: 4150, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
+    { x: 4690, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
+    { x: 600, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
+    { x: 1565, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
+    { x: 3820, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
+    { x: 2900, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
+    { x: 1900, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
+    { x: 1130, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
+    { x: 2620, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
+    { x: 5050, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
+    { x: 805, key: "momPicnic", cond: (st) => !st.winter, text: "🧺 A picnic blanket spreads out by the Carnegie Green gazebo — sandwiches, lemonade, and a very official referee dog." },
+    { x: 3045, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
+    { x: 1650, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
+    { x: 2460, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
+    { x: 4400, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
+    { x: 2830, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
+    { x: 4330, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
+    { x: 4780, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
+    /* round 112: three more hiding around town */
+    { x: 1770, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
+    { x: 2620, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
+    { x: 1680, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
+    /* round 139: three more hiding in the quiet stretches of the walk */
+    { x: 995, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
+    { x: 2510, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
+    { x: 3350, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
+  ];
+
+  function momentsWatch() {
+    const st = GameAPI.state;
+    const t = $("#toast");
+    if (t && t.classList.contains("show")) return; // never stomp another toast
+    for (const m of MOMENTS) {
+      if (st.done[m.key]) continue;
+      if (m.cond && !m.cond(st)) continue;
+      if (Math.abs(player.x - m.x) > 42) continue;
+      st.done[m.key] = true; GameAPI.save();
+      if (m.coins) addCoins(m.coins);
+      toast(m.text);
+      const momCount = Object.keys(st.done).filter((k) => k.indexOf("mom") === 0).length;
+      if (momCount >= 20 && !st.done.momentMaster) {
+        st.done.momentMaster = true; GameAPI.save(); updateHUD();
+        setTimeout(() => toast("📸 MOMENT COLLECTOR — 20 hidden moments discovered! You see Uptown like a local artist sees it."), 2000);
+      }
+      beep(659, 0.06, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.07);
+      return;
+    }
+  }
+
+  /* round 79: drag-to-move — press your avatar and slide it along the street.
+     The natural way to stroll on a phone: works with mouse and touch, out on
+     King St and inside rooms. Grab anywhere near the avatar; the camera and
+     the walk cycle follow your finger. */
+  let drag = null;
+  /* round 80: letterbox-aware mapping — the SVG scales with
+     preserveAspectRatio="xMidYMid meet", so when the element box and the
+     scene ratio differ, the content centres with bars either side. Pointer
+     maths must run through that mapping or drags drift on odd screens. */
+  function svgMap(svg) {
+    const r = svg.getBoundingClientRect();
+    const vb = (svg.getAttribute("viewBox") || "0 0 100 100").split(/[\s,]+/).map(Number);
+    const vw = vb[2] || 100, vh = vb[3] || 100;
+    if (!r.width || !r.height) return { vb, scale: 1, ox: 0, oy: 0, left: 0, top: 0 };
+    const scale = Math.min(r.width / vw, r.height / vh);
+    return { vb, scale, ox: (r.width - vw * scale) / 2, oy: (r.height - vh * scale) / 2, left: r.left, top: r.top };
+  }
+  function hitAvatar(e, mode) {
+    const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const m = svgMap(svg);
+    const px = mode === "world" ? player.x : inside.px;
+    const feet = mode === "world" ? FEET : IFEET;
+    const lx = (e.clientX - m.left - m.ox) / m.scale;
+    const ly = (e.clientY - m.top - m.oy) / m.scale;
+    let ax = (m.vb ? m.vb[0] : 0) + lx; /* translate through the camera — world view, or a wide room's scrolling viewBox */
+    return Math.abs(ax - px) < 85 && ly > feet - 265 && ly < feet + 20;
+  }
+  function startDrag(e, mode) {
+    drag = { mode, startClientX: e.clientX, startPX: mode === "world" ? player.x : inside.px, lastClientX: e.clientX, moved: false };
+    try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { /* jsdom / older browsers */ }
+    if (e.preventDefault) e.preventDefault();
+    const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    if (svg) svg.style.cursor = "grabbing";
+  }
+  function dragMove(e) {
+    if (!drag) return;
+    const mode = drag.mode;
+    const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    const dx = (e.clientX - drag.startClientX) / svgMap(svg).scale;
+    if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
+    if (mode === "world") {
+      const nx = Math.max(60, Math.min(W - 60, drag.startPX + dx));
+      if (nx !== player.x) { if (dx > 0.5) player.dir = 1; else if (dx < -0.5) player.dir = -1; player.x = nx; }
+    } else if (inside) {
+      const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
+      const nx = Math.max(46, Math.min(roomW - 46, drag.startPX + dx));
+      if (nx !== inside.px) { if (dx > 0.5) inside.dir = 1; else if (dx < -0.5) inside.dir = -1; inside.px = nx; }
+    }
+  }
+  function dragEnd() {
+    if (drag && drag.moved) {
+      const st = GameAPI.state;
+      if (!st.done.dragStroll) {
+        st.done.dragStroll = true; GameAPI.save();
+        addCoins(2); sfx.buy();
+        toast("👟 Smooth moves! Pressing your avatar and dragging is the fastest way to stroll Uptown — +2 🪙 for a first-timer.");
+      }
+    }
+    drag = null;
+    const svg = $("#world-svg");
+    if (svg) svg.style.cursor = "";
+    const isvg = $("#inside-svg");
+    if (isvg) isvg.style.cursor = "";
+  }
+  function onAvatarPointerDown(e) {
+    if (!modeOn || drag || !$("#modal").hidden) return;
+    const mode = inside ? "inside" : "world";
+    if (hitAvatar(e, mode)) startDrag(e, mode);
+  }
+
+  /* round 87: the viewport breathes with the screen. The vertical field stays
+     640 world units (nothing squashes or crops); the horizontal field grows or
+     shrinks to match the element's real aspect ratio, clamped so an ultrawide
+     monitor doesn't zoom out to nothing and a portrait phone doesn't zoom in
+     to a brick wall. Widescreen iPhones now see MORE of Uptown edge to edge
+     instead of grey bars either side. */
+  let VIEWW = VIEW, fitDirty = true;
+  function fitViewport() {
+    const svg = $("#world-svg");
+    if (!svg) return;
+    const w = svg.clientWidth, h = svg.clientHeight;
+    if (!w || !h) return;
+    const nw = Math.max(980, Math.min(2100, Math.round(640 * (w / h))));
+    if (nw !== VIEWW) { VIEWW = nw; fitDirty = true; }
+  }
+  if (typeof window.ResizeObserver === "function") {
+    try { new ResizeObserver(() => { fitDirty = true; }).observe($("#world-svg")); } catch (e) { /* jsdom */ }
+  }
+  window.addEventListener("resize", () => { fitViewport(); fitDirty = true; });
+  window.addEventListener("orientationchange", () => { fitViewport(); fitDirty = true; });
+
+  let promptFor = null;
+  /* ----- prompt 8: the day passes — one game day in 12 real minutes -----
+     dawn 6–8, day 8–18, golden 18–20, night 20–6. Paused while a modal is open. */
+  let clockLastPhase = null, clockSaveAt = 0;
+  function clockPhase(min) {
+    if (min >= 360 && min < 480) return "dawn";
+    if (min >= 480 && min < 1080) return "day";
+    if (min >= 1080 && min < 1200) return "golden";
+    return "night";
+  }
+  function updateClockLabel() {
+    const el = $("#btn-clock");
+    if (!el) return;
+    const st = GameAPI.state;
+    if (!st.clockOn) { el.textContent = "🕘"; el.title = "Let the day pass — click to turn the clock on"; return; }
+    const h24 = Math.floor(st.clockMin / 60) % 24, m = Math.floor(st.clockMin % 60);
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    el.textContent = `🕘 ${h12}:${String(m).padStart(2, "0")} ${h24 < 12 ? "am" : "pm"}`;
+    el.title = "Click to turn the clock off";
+  }
+  function clockTick(dt, t) {
+    const st = GameAPI.state;
+    if (!st.clockOn || !$("#modal").hidden) return;
+    st.clockMin = (st.clockMin + dt * 2) % 1440; /* 1440 minutes in 720 seconds */
+    const ph = clockPhase(st.clockMin);
+    if (ph !== clockLastPhase) {
+      clockLastPhase = ph;
+      st.night = ph === "night";
+      if (ph !== "night") st.skyMode = ph;
+      updateNightUI(); updateSkyUI();
+    }
+    if (t - clockSaveAt > 10000) { clockSaveAt = t; GameAPI.save(); } /* save at most every 10 s */
+    updateClockLabel();
+  }
+
+  function frame(t) {
+    const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
+    clockTick(dt, t);
+    if (inside) {
+      frameInside(dt);
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
+    const speed = 280;
+    let moving = !!(drag && drag.moved);
+    if (keys.left) { player.x -= speed * dt; player.dir = -1; moving = true; }
+    if (keys.right) { player.x += speed * dt; player.dir = 1; moving = true; }
+    player.x = Math.max(60, Math.min(W - 60, player.x));
+
+    if (fitDirty) { fitViewport(); fitDirty = false; }
+    const camX = Math.max(0, Math.min(W - VIEWW, player.x - VIEWW / 2));
+    $("#world-svg").setAttribute("viewBox", `${camX.toFixed(1)} 0 ${VIEWW} 640`);
+    const pf = $("#par-far");
+    if (pf) pf.setAttribute("transform", `translate(${(camX * 0.5).toFixed(1)} 0)`);
+    const pcEl = $("#photo-caption");
+    if (pcEl && !pcEl.hidden) updatePhotoCaption();
+    const pm = $("#par-mid");
+    if (pm) pm.setAttribute("transform", `translate(${(camX * 0.75).toFixed(1)} 0)`);
+
+    const bob = document.querySelector("#player-bob");
+    if (bob) bob.classList.toggle("walk", moving);
+    updatePlayer();
+    npcRoutine(dt);
+
+    // puppy follows behind
+    const dogEl = document.querySelector("#dog-g");
+    if (dogEl && GameAPI.state.pet) {
+      const target = player.x - 80 * player.dir;
+      const dx = target - dogX;
+      dogX += dx * Math.min(1, dt * 2.4);
+      if (Math.abs(dx) > 6) dogDir = dx > 0 ? 1 : -1;
+      dogEl.setAttribute("transform", `translate(${dogX.toFixed(1)} ${FEET}) scale(${dogDir} 1)`);
+    }
+    if (mmMarker) mmMarker.style.left = ((player.x / W) * 100).toFixed(2) + "%";
+    /* prompt 5: bob the neighbour arrow, and point toward any quest target off screen */
+    const nb = document.getElementById("qm-neighbour");
+    if (nb && nb.style.display !== "none") nb.setAttribute("transform", `translate(0 ${(Math.sin(t * 0.004) * 7).toFixed(1)})`);
+    questEdgeArrow(camX);
+    checkDistrict();
+    critterWatch();
+    pigeonWatch();
+    jazzWatch();
+    puddleWatch();
+    owlWatch();
+    winterWatch();
+    plaqueWatch();
+    busWatch();
+    checkLocal();
+    momentsWatch();
+    dogWatch();
+
+    const near = nearest();
+    const allNear = nearbyAll();
+    const pr = $("#prompt");
+    let label = null;
+    if (allNear.length >= 2) label = `${entryLabel(allNear[0])} + ${allNear.length - 1} more — press E`;
+    else if (near) label = near.kind === "spot" || near.kind === "quest" || near.kind === "find"
+      ? `${near.o.icon} ${near.o.label} — press E`
+      : near.kind === "npc"
+        ? `${near.o.emoji} ${near.o.name ? "Talk to " + near.o.name : "Talk"} — press E`
+        : "🐶 Pet the pup — press E";
+    if (label !== promptFor) {
+      promptFor = label;
+      if (label) { pr.textContent = label; pr.hidden = false; } else { pr.hidden = true; }
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  /* prompt 5: a small arrow at the screen edge pointing toward the nearest
+     quest target, hidden while the target is in view */
+  function questEdgeArrow(camX) {
+    const el = $("#quest-edge");
+    if (!el) return;
+    const st = GameAPI.state;
+    const targets = questSpots().map((q) => q.x);
+    if (st.qIdx === 0 && st.qStep === 2) targets.push(540); /* bring Bitsy home */
+    if (!targets.length) { el.hidden = true; return; }
+    let tx = targets[0];
+    for (const x of targets) if (Math.abs(x - player.x) < Math.abs(tx - player.x)) tx = x;
+    if (tx >= camX - 30 && tx <= camX + VIEWW + 30) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = tx > player.x ? "▶" : "◀";
+    el.style.left = tx > player.x ? "auto" : "10px";
+    el.style.right = tx > player.x ? "10px" : "auto";
+  }
+
+  function interact() {
+    if (railRide) return;
+    if (inside) {
+      let best = null, bd = 52;
+      for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
+      if (best) { sfx.hit(); best.fn(); }
+      return;
+    }
+    const allNear = nearbyAll();
+    if (allNear.length >= 2 && !busRide) { openChooser(allNear); return; }
+    const near = nearest();
+    if (!near || busRide) return;
+    if (near.kind === "dog") { petDog(); return; }
+    doEntry(near);
+  }
+
+  /* do what E would have done for one nearby entry */
+  function doEntry(e) {
+    if (e.kind === "quest") { handleQuest(e.o.qid); return; }
+    if (e.kind === "find") { doFind(e.o); return; }
+    if (e.kind === "npc") { talkToNpc(e.i); return; }
+    openSpot(e.o);
+  }
+
+  function talkToNpc(i) {
+    const d = npcDialog(i);
+    showModal(`<div class="dlg"><div class="dlg-face">${d.emoji}</div><p>${d.text}</p>${d.action ? `<button class="big-btn" id="dlg-action">${d.action.label}</button>` : ""}${d.gift ? `<button class="big-btn" id="dlg-gift">${d.gift.label}</button>` : ""}</div>`);
+    if (d.action) $("#dlg-action").addEventListener("click", d.action.fn);
+    if (d.gift) $("#dlg-gift").addEventListener("click", d.gift.fn);
+  }
+
+  /* every spot, quest, npc and find within the same distances nearest() uses,
+     nearest first, in { kind, o, i } format. The dog is left out. */
+  function nearbyAll() {
+    const out = [];
+    const spots = GameAPI.state.winter ? SPOTS.concat([RINK_SPOT, HOLIDAY_SPOT, ...WINTER_SPOTS]) : SPOTS;
+    for (const sp of spots) { const d = Math.abs(player.x - sp.x); if (d < 58) out.push({ kind: "spot", o: sp, d }); }
+    for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
+    NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
+    for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
+    out.sort((a, b) => a.d - b.d);
+    return out;
+  }
+
+  function entryLabel(e) {
+    if (e.kind === "npc") return `${e.o.emoji} ${e.o.name ? "Talk to " + e.o.name : "Talk"}`;
+    return `${e.o.icon} ${e.o.label}`;
+  }
+
+  /* two or more things within reach: let the player choose */
+  function openChooser(all) {
+    const entries = all.slice().sort((a, b) => (a.kind === "quest" ? 0 : 1) - (b.kind === "quest" ? 0 : 1)).slice(0, 6);
+    sfx.hit();
+    showModal(`<div class="chooser"><h3>What's here?</h3>` + entries.map((e, k) => `<button class="big-btn chooser-btn" data-k="${k}">${entryLabel(e)}</button>`).join("") + `</div>`);
+    const btns = Array.from(document.querySelectorAll("#modal .chooser-btn"));
+    btns.forEach((b, k) => b.addEventListener("click", () => { closeModal(); doEntry(entries[k]); }));
+    if (btns[0]) btns[0].focus();
+    const onChooserKey = (ev) => {
+      if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(ev.key)) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const cur = btns.indexOf(document.activeElement);
+      const step = (ev.key === "ArrowDown" || ev.key === "ArrowRight") ? 1 : btns.length - 1;
+      btns[(Math.max(0, cur) + step) % btns.length].focus();
+    };
+    window.addEventListener("keydown", onChooserKey, true);
+    modalCleanup = () => window.removeEventListener("keydown", onChooserKey, true);
+  }
+
+  /* open a street door and stamp the passport, exactly as before */
+  function openSpot(spot) {
+    const table = ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 200); } });
+    const open = table[spot.game] || (() => {});
+    open();
+    if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
+  }
+
+  /* ---------------- room decorating: 85 Albert St ---------------- */
+  const WALLS = [
+    { n: "Sunny Cream", c: "#fff3d6", a: "#ffe1a0", pat: "plain" },
+    { n: "Blush Rose", c: "#ffe4ec", a: "#f6bccd", pat: "dots" },
+    { n: "Morning Sky", c: "#e3f2fd", a: "#bcd9ea", pat: "dots" },
+    { n: "Maple Mint", c: "#e0f5e9", a: "#a9dcbf", pat: "plain" },
+    { n: "Lavender", c: "#f0e8fa", a: "#d3b8ee", pat: "dots" },
+    { n: "Blue Stripes", c: "#eaf3fb", a: "#c3ddf2", pat: "stripes" },
+  ];
+  const FLOORS = [
+    { n: "Warm Wood", c: "#d9a066", a: "#b07f4f", pat: "wood" },
+    { n: "Cool Tile", c: "#d8dce6", a: "#b8bfcc", pat: "tile" },
+    { n: "Red Carpet", c: "#c0453a", a: "#a53a31", pat: "plain" },
+    { n: "Checkerboard", c: "#f2ead8", a: "#9a94a8", pat: "checker" },
+  ];
+  const DECO_ITEMS = [
+    { id: "sofa", icon: "🛋️", n: "Sofa" },
+    { id: "rug", icon: "🟥", n: "Rug" },
+    { id: "tv", icon: "📺", n: "TV" },
+    { id: "lamp", icon: "💡", n: "Lamp" },
+    { id: "plant", icon: "🪴", n: "Plant" },
+    { id: "art", icon: "🖼️", n: "Wall Art" },
+    { id: "records", icon: "📀", n: "Record Player" },
+    { id: "fishtank", icon: "🐠", n: "Fish Tank" },
+  ];
+
+  function roomSVG(r) {
+    const wall = WALLS[r.wall] || WALLS[0];
+    const floor = FLOORS[r.floor] || FLOORS[0];
+    let wallPat = "";
+    if (wall.pat === "dots") {
+      for (let y = 20; y < 180; y += 34) for (let x = 16; x < 390; x += 34)
+        wallPat += `<circle cx="${x}" cy="${y}" r="4" fill="${wall.a}" opacity=".6"/>`;
+    } else if (wall.pat === "stripes") {
+      for (let x = 10; x < 400; x += 28) wallPat += `<rect x="${x}" y="0" width="12" height="190" fill="${wall.a}" opacity=".5"/>`;
+    }
+    let floorPat = "";
+    if (floor.pat === "wood") {
+      for (let x = 0; x < 400; x += 50) floorPat += `<path d="M${x} 190 v90" stroke="${floor.a}" stroke-width="3" opacity=".7"/>`;
+      floorPat += `<path d="M0 220 h400 M0 250 h400" stroke="${floor.a}" stroke-width="2" opacity=".5"/>`;
+    } else if (floor.pat === "tile") {
+      for (let x = 0; x < 400; x += 40) floorPat += `<path d="M${x} 190 v90" stroke="${floor.a}" stroke-width="2.5"/>`;
+      floorPat += `<path d="M0 235 h400" stroke="${floor.a}" stroke-width="2.5"/>`;
+    } else if (floor.pat === "checker") {
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 10; x++)
+        if ((x + y) % 2) floorPat += `<rect x="${x * 40}" y="${190 + y * 30}" width="40" height="30" fill="${floor.a}" opacity=".45"/>`;
+    }
+    const has = (id) => (r.items || []).includes(id);
+    let fu = "";
+    if (has("rug")) fu += `<ellipse cx="215" cy="252" rx="100" ry="20" fill="#e8a13c" opacity=".85"/><ellipse cx="215" cy="252" rx="70" ry="13" fill="none" stroke="#c96a4b" stroke-width="4"/>`;
+    if (has("sofa")) fu += `
+      <rect x="42" y="170" width="136" height="44" rx="12" fill="#4cc9f0"/>
+      <rect x="36" y="200" width="148" height="34" rx="12" fill="#3aa8d0"/>
+      <rect x="30" y="188" width="18" height="46" rx="9" fill="#2f93b8"/>
+      <rect x="172" y="188" width="18" height="46" rx="9" fill="#2f93b8"/>
+      <path d="M110 200 v34" stroke="#2f93b8" stroke-width="3"/>
+      <rect x="46" y="234" width="8" height="12" fill="#7a5c48"/><rect x="166" y="234" width="8" height="12" fill="#7a5c48"/>`;
+    if (has("tv")) fu += `
+      <rect x="282" y="146" width="76" height="50" rx="5" fill="#2b2d42"/>
+      <rect x="288" y="152" width="64" height="38" rx="3" fill="#4cc9f0"/>
+      <path d="M296 176 q10 -12 20 0 q10 -12 20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+      <rect x="314" y="196" width="12" height="10" fill="#2b2d42"/>
+      <rect x="298" y="206" width="44" height="6" rx="3" fill="#2b2d42"/>`;
+    if (has("lamp")) fu += `
+      <circle cx="205" cy="140" r="26" fill="#ffe9a0" opacity=".35"/>
+      <path d="M191 128 L219 128 L213 152 L197 152 Z" fill="#ffd166"/>
+      <rect x="203" y="152" width="4" height="92" fill="#4a4a58"/>
+      <ellipse cx="205" cy="246" rx="16" ry="5" fill="#4a4a58"/>`;
+    if (has("plant")) fu += `
+      <path d="M352 224 h32 l-5 26 h-22 Z" fill="#c96a4b"/>
+      <ellipse cx="368" cy="212" rx="10" ry="16" fill="#5fae54"/>
+      <ellipse cx="356" cy="216" rx="8" ry="12" fill="#6dbb60" transform="rotate(-24 356 216)"/>
+      <ellipse cx="380" cy="216" rx="8" ry="12" fill="#6dbb60" transform="rotate(24 380 216)"/>`;
+    if (has("art")) fu += `
+      <rect x="58" y="42" width="64" height="52" rx="4" fill="#7a5c48"/>
+      <rect x="64" y="48" width="52" height="40" rx="2" fill="#fffdf5"/>
+      <text x="90" y="77" text-anchor="middle" font-size="24">🍁</text>`;
+    if (has("records")) fu += `
+      <rect x="238" y="218" width="46" height="26" rx="4" fill="#8a5a44"/>
+      <circle cx="252" cy="226" r="8" fill="#2b2d42"/><circle cx="252" cy="226" r="2.5" fill="#ef476f"/>
+      <rect x="268" y="210" width="3" height="12" fill="#4a4a58"/><circle cx="270" cy="209" r="3" fill="#4361ee"/>`;
+    if (has("fishtank")) fu += `
+      <rect x="120" y="240" width="40" height="26" rx="4" fill="#7fc8e8" opacity=".85" stroke="#4a4a58" stroke-width="2"/>
+      <path d="M128 252 q6 -6 12 0 q-6 6 -12 0 Z" fill="#ef476f"/><circle cx="150" cy="246" r="2" fill="#fff"/>
+      <path d="M126 262 h28" stroke="#5fae54" stroke-width="3"/>`;
+    return `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="190" fill="${wall.c}"/>${wallPat}
+      <rect y="190" width="400" height="90" fill="${floor.c}"/>${floorPat}
+      <rect y="186" width="400" height="6" fill="rgba(0,0,0,.12)"/>
+      <rect x="168" y="26" width="114" height="100" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="5"/>
+      <rect x="176" y="34" width="98" height="84" fill="#cfe8f7"/>
+      <rect x="176" y="96" width="98" height="22" fill="#8fd07c"/>
+      <rect x="186" y="72" width="30" height="26" fill="#f2e2c4"/><path d="M184 72 L201 58 L218 72 Z" fill="#8a5a44"/>
+      <rect x="232" y="76" width="28" height="22" fill="#dce8d9"/><path d="M230 76 L246 64 L262 76 Z" fill="#6b6f8f"/>
+      <circle cx="252" cy="48" r="9" fill="#ffd166"/>
+      <path d="M225 34 v84 M176 76 h98" stroke="#fff" stroke-width="4"/>
+      ${fu}
+    </svg>`;
+  }
+
+  function openDecorate() {
+    const st = GameAPI.state;
+    if (!st.room) st.room = { wall: 0, floor: 0, items: [] };
+    showModal(`<div class="result">
+      <h2>🛋️ Decorate your room — 85 Albert St</h2>
+      <div id="deco-preview">${roomSVG(st.room)}</div>
+      <h3>Wallpaper</h3>
+      <div class="swatch-row" id="deco-walls">${WALLS.map((wl, i) => `<button class="swatch ${st.room.wall === i ? "on" : ""}" data-i="${i}" style="background:${wl.c}" title="${wl.n}"></button>`).join("")}</div>
+      <h3>Floor</h3>
+      <div class="swatch-row" id="deco-floors">${FLOORS.map((fl, i) => `<button class="swatch ${st.room.floor === i ? "on" : ""}" data-i="${i}" style="background:${fl.c}" title="${fl.n}"></button>`).join("")}</div>
+      <h3>Furniture</h3>
+      <div class="grid" id="deco-items">${DECO_ITEMS.map((it) => `<button class="tile ${st.room.items.includes(it.id) ? "on" : ""}" data-id="${it.id}"><span style="font-size:1.5rem">${it.icon}</span><span>${it.n}</span></button>`).join("")}</div>
+      <button class="big-btn" id="deco-done">Perfect — save &amp; close</button></div>`);
+    const preview = $("#deco-preview");
+    const refresh = () => {
+      preview.innerHTML = roomSVG(st.room);
+      $("#deco-walls").querySelectorAll(".swatch").forEach((b) => b.classList.toggle("on", +b.dataset.i === st.room.wall));
+      $("#deco-floors").querySelectorAll(".swatch").forEach((b) => b.classList.toggle("on", +b.dataset.i === st.room.floor));
+      $("#deco-items").querySelectorAll(".tile").forEach((b) => b.classList.toggle("on", st.room.items.includes(b.dataset.id)));
+    };
+    $("#deco-walls").querySelectorAll(".swatch").forEach((b) => b.addEventListener("click", () => {
+      st.room.wall = +b.dataset.i; GameAPI.save(); markDone("deco"); beep(520, 0.07); refresh();
+    }));
+    $("#deco-floors").querySelectorAll(".swatch").forEach((b) => b.addEventListener("click", () => {
+      st.room.floor = +b.dataset.i; GameAPI.save(); markDone("deco"); beep(440, 0.07); refresh();
+    }));
+    $("#deco-items").querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.id;
+      const i = st.room.items.indexOf(id);
+      if (i >= 0) st.room.items.splice(i, 1); else st.room.items.push(id);
+      GameAPI.save(); markDone("deco"); beep(600, 0.07); refresh();
+    }));
+    $("#deco-done").addEventListener("click", () => {
+      closeModal();
+      toast("Cozy! Your room at 85 Albert St looks amazing 🛋️💛");
+    });
+  }
+
+  /* ---------------- puppy trick training ---------------- */
+  const TRICKS = [
+    { id: "sit", name: "Sit", emoji: "🐶", howto: "Toss the treat up — tap while the marker is in the golden zone and the pup settles down.", result: "Bottom meets grass. Textbook sit!" },
+    { id: "spin", name: "Spin", emoji: "🌀", howto: "Lure with a treat in slow circles — tap in the zone to keep the spin going without a wobble.", result: "One, two, three — full spin cycle, not a wobble in sight!" },
+    { id: "five", name: "High Five", emoji: "✋", howto: "Raise your hand and wait — tap right in the zone for the perfect high five.", result: "Smack! A high five the whole street could hear." },
+    { id: "paw", name: "Shake Paw", emoji: "🐾", howto: "Offer your hand — tap in the zone and the pup offers a dainty paw shake.", result: "A polite paw shake fit for the Mayor of Uptown." },
+    { id: "roll", name: "Roll Over", emoji: "🔄", howto: "Lure the pup in a full loop with a treat — tap in the zone to keep it rolling right over.", result: "Full loop! The pup rolls across the lawn like a golden croissant." },
+    { id: "bow", name: "Play Bow", emoji: "🎀", howto: "Front paws down, tail wagging — tap right in the zone on the count of three.", result: "A theatre-kid bow, nose to the ground, tail at full wag. The street applauds." },
+  ];
+
+  function openTricks() {
+    const st = GameAPI.state;
+    const learned = st.tricks || [];
+    showModal(`<div class="result"><div class="big-emoji">🎾🐶</div>
+      <h2>Trick training with the pup!</h2>
+      <p class="mini-sub">Pick a trick, then tap the golden zone on the timing bar to land it. Learned: ${learned.length}/${TRICKS.length}.${learned.length >= 4 ? " A dashing red collar honours a trick-star pup!" : " Learn all four for a surprise…"}</p>
+      ${TRICKS.map((t) => `<button class="big-btn trick-btn" data-id="${t.id}" ${learned.includes(t.id) ? "disabled" : ""}>${learned.includes(t.id) ? "✅" : t.emoji} Teach “${t.name}”</button>`).join("")}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">That's enough for now</button></div>`);
+    document.querySelectorAll(".trick-btn").forEach((b) => b.addEventListener("click", () => teachTrick(b.dataset.id)));
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function teachTrick(id) {
+    const t = TRICKS.find((x) => x.id === id);
+    playTiming({
+      emoji: t.emoji, title: `Teach “${t.name}”`,
+      howto: t.howto, verb: "Go",
+      rounds: 3, per: 1, bonus: 2, speed: 1.4,
+      flag: "trick_" + id,
+      resultEmoji: t.emoji,
+      onDone: () => learnTrick(t),
+    });
+  }
+
+  function learnTrick(t) {
+    const st = GameAPI.state;
+    st.tricks = st.tricks || [];
+    if (!st.tricks.includes(t.id)) st.tricks.push(t.id);
+    GameAPI.save(); updateHUD();
+    toast(`${t.emoji} “${t.name}” learned! ${t.result} Good doggo! ❤️`);
+    heartBurst(inside ? inside.px : dogX, FEET - 90);
+    beep(523, 0.07, "triangle"); beep(659, 0.07, "triangle", 0.04, 0.08); beep(784, 0.1, "triangle", 0.04, 0.16);
+    if (st.tricks.length >= 4 && !st.done.dogtricks) {
+      markDone("dogtricks");
+      confetti(); sfx.trophy();
+      if (window.UptownWorld && window.UptownWorld.refresh) window.UptownWorld.refresh();
+      showModal(`<div class="trophy"><div class="cup">🏆</div>
+        <h2>Good Doggo!</h2>
+        <p>All four tricks learned — Sit, Spin, High Five and Shake Paw! To celebrate, the pup gets a dashing <b>red collar</b> with a golden tag.</p>
+        <p class="mini-sub">Objective complete: 🐶 Teach the pup all four tricks.</p>
+        <button class="big-btn" id="rok">What a good doggo! 🐶</button></div>`);
+      $("#rok").addEventListener("click", () => { closeModal(); checkFashionDog(); });
+    }
+  }
+
+  /* ---------------- home: 85 Albert St ---------------- */
+  function openHome() {
+    showModal(`<div class="result"><div class="big-emoji">🏠💛</div>
+      <h2>Welcome home — 85 Albert St!</h2>
+      <p class="mini-sub">The porch light is on, the flower pots are watered, and your look is saved. This is the best porch on Albert Street.</p>
+      <button class="big-btn" id="in-home">🚪 Step inside our house</button>
+      <button class="big-btn" id="home-deco">🛋️ Decorate our room</button>
+      <button class="big-btn" id="home-portrait">${GameAPI.state.done.familyPortrait ? "🖼️ Admire the family portrait" : "🖼️ Hang a family portrait"}</button>
+      <button class="big-btn" id="home-pots">🌷 Water the porch flower pots</button>
+      <button class="big-btn" id="home-bake">🥮 Bake sticky buns in our kitchen</button>
+      <button class="big-btn" id="home-gift">🎁 Open today's gift box</button>
+      <button class="big-btn" id="home-garden">🥕 Tend the garden patch</button>
+      <button class="big-btn" id="home-party">🎂 Throw a birthday party</button>
+      ${GameAPI.state.pet && (GameAPI.state.tricks || []).length >= 4 ? `<button class="big-btn" id="home-showcase">🌟 Show off the pup's tricks</button>` : ""}
+      ${GameAPI.state.pet ? `<button class="big-btn" id="home-trick">🎾 Teach the pup a trick</button>` : ""}
+      <button class="big-btn" id="home-nap">😴 Take a nap</button>
+      <button class="big-btn" id="home-studio">🎨 Visit the Studio</button>
+      <p style="font-size:.75rem;color:#9a83a8;margin-top:10px">Progress saves automatically — home is always here when you get back.</p></div>`);
+    $("#in-home").addEventListener("click", () => enterInterior("home"));
+    $("#home-deco").addEventListener("click", openDecorate);
+    $("#home-portrait").addEventListener("click", () => {
+      const st = GameAPI.state;
+      if (!st.done.familyPortrait) {
+        st.done.familyPortrait = true; GameAPI.save();
+        heartBurst(player.x, FEET - 130);
+        addCoins(5);
+        sfx.buy();
+        showModal(`<div class="result"><div class="big-emoji">🖼️💛</div>
+          <h2>A portrait for the wall!</h2>
+          <p>You hang a framed portrait by the staircase — you and your pup, grinning like the best day ever. Step inside and it's waiting on the wall above the bookshelf.</p>
+          <p class="payout">+5 🪙 — the neighbour insisted on paying for the golden frame.</p>
+          <button class="big-btn" id="rok">Family! 🐶</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } else {
+        toast("🖼️ The portrait by the staircase still makes you smile. Family.");
+        closeModal();
+      }
+    });
+    $("#home-pots").addEventListener("click", () => {
+      const st = GameAPI.state;
+      if (!st.done.porchPots) {
+        st.done.porchPots = true; GameAPI.save();
+        addCoins(1);
+        heartBurst(player.x, FEET - 120);
+        toast("🌷 The porch pots at number 85 drink up: geraniums, already. The neighbour peeks out: 'Best watering on the street!' +1 🪙.");
+        closeModal();
+      } else {
+        toast("🌷 The porch pots are happy and watered. Geraniums appreciate consistency.");
+        closeModal();
+      }
+    });
+    $("#home-bake").addEventListener("click", () => openBake(0));
+    $("#home-gift").addEventListener("click", () => {
+      const st = GameAPI.state;
+      const today = new Date().toDateString();
+      if (st.giftDay === today) {
+        toast("🎁 The gift box refills at midnight — come back tomorrow for today's surprise!");
+        closeModal();
+        return;
+      }
+      st.giftDay = today;
+      const bonus = Math.floor(Math.random() * 3);
+      st.done.giftBox = true; GameAPI.save();
+      addCoins(2 + bonus);
+      sfx.buy();
+      showModal(`<div class="result"><div class="big-emoji">🎁✨</div>
+        <h2>A gift, just for you!</h2>
+        <p>A little box on the porch step with a note in looping handwriting: <i>"For the best porch on Albert Street — the neighbours."</i> Inside: <b>${2 + bonus} 🪙</b> and a warm hug in gift-box form.</p>
+        <button class="big-btn" id="rok">Thank you! 💛</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    });
+    $("#home-garden").addEventListener("click", () => {
+      const st = GameAPI.state;
+      if (!st.done.garden) {
+        st.done.garden = true; GameAPI.save();
+        addCoins(2);
+        heartBurst(player.x, FEET - 120);
+        toast("🥕 You till the backyard patch at number 85 and plant the neighbour's seed swap: carrots, beans and a sunflower row. They'll 'call you when they're ready.' +2 🪙 for the starter kit!");
+        closeModal();
+      } else {
+        const lines = [
+          "🥕 The carrot row is looking serious, and the sunflowers are already taller than you.",
+          "🥕 'Rain helps,' the neighbour says. Today's weather: approved.",
+          "🥕 A worm inspects the patch and gives it a thumbs up. (In worm.)",
+          "🥕 The beans are climbing the trellis — Uptown Waterloo's first vertical farm!",
+        ];
+        toast(lines[gardenI % lines.length]); gardenI++;
+        closeModal();
+      }
+    });
+    if (GameAPI.state.pet && (GameAPI.state.tricks || []).length >= 4) $("#home-showcase").addEventListener("click", () => {
+      const st = GameAPI.state;
+      if (!st.done.showcase) {
+        st.done.showcase = true; GameAPI.save();
+        addCoins(4);
+        confetti(); sfx.trophy();
+        showModal(`<div class="trophy"><div class="cup">🌟🐶</div>
+          <h2>TRICK SHOWCASE!</h2>
+          <p>You line up the whole street on the porch at number 85: sit, spin, high five, shake — the pup performs it all without a single treat. The neighbours are on their feet.</p>
+          <p class="payout">+4 🪙 — collections passed hat in hand. Encore at Seven Shores tomorrow!</p>
+          <button class="big-btn" id="rok">What. A. Doggo. 🐶</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } else {
+        toast("🌟 The pup rehearses its porch routine for an imaginary crowd. Standing ovation (in bark).");
+        closeModal();
+      }
+    });
+    $("#home-party").addEventListener("click", () => {
+      const st = GameAPI.state;
+      if (!st.done.party) {
+        st.done.party = true; GameAPI.save();
+        addCoins(3);
+        confetti(); sfx.trophy();
+        showModal(`<div class="result"><div class="big-emoji">🎂🎉</div>
+          <h2>It's your party at number 85!</h2>
+          <p>Cake from the Seven Shores bake case, lemonade from the fridge, and the whole street over for porch cards. The neighbour brought a mystery dessert. It's perfect.</p>
+          <p class="payout">+3 🪙 — the street chip in on party supplies, plus tip.</p>
+          <button class="big-btn" id="rok">Many happy returns! 🎈</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } else {
+        toast("🎂 The party bunting is still up on the porch. Birthdays are a state of mind!");
+        closeModal();
+      }
+    });
+    if (GameAPI.state.pet) $("#home-trick").addEventListener("click", openTricks);
+    $("#home-nap").addEventListener("click", () => {
+      heartBurst(player.x, FEET - 130);
+      beep(392, 0.12); beep(330, 0.16, "sine", 0.04, 0.12);
+      toast("You feel rested! 💛");
+      closeModal();
+    });
+    $("#home-studio").addEventListener("click", () => {
+      closeModal();
+      if (window.__enterStudio) window.__enterStudio();
+    });
+  }
+
+  function openBake(step) {
+    const st = GameAPI.state;
+    if (step === 0) {
+      showModal(`<div class="result"><div class="big-emoji">🥣🥮</div>
+        <h2>Sticky bun kitchen — 85 Albert St</h2>
+        <p class="mini-sub">Warm kitchen, big bowl, and the sticky bun recipe the neighbour gave us. Three steps: mix, bake, glaze!</p>
+        <button class="big-btn" id="bake-1">🥣 Step 1 — Mix the dough</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Maybe later</button></div>`);
+      $("#bake-1").addEventListener("click", () => openBake(1));
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
+    if (step === 1) {
+      showModal(`<div class="result"><div class="big-emoji">🌾🔥</div>
+        <h2>Step 2 — Into the oven!</h2>
+        <p class="mini-sub">The dough rose perfectly — you can see it through the oven door. Preheat to 180°C and slide the tray in.</p>
+        <button class="big-btn" id="bake-2">🔥 Bake the buns</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Maybe later</button></div>`);
+      $("#bake-2").addEventListener("click", () => openBake(2));
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
+    st.buns++;
+    const first = !st.done.baker;
+    if (first) st.done.baker = true;
+    GameAPI.save();
+    updateHUD();
+    sfx.hit();
+    heartBurst(player.x, FEET - 130);
+    if (first) addCoins(3);
+    showModal(`<div class="result"><div class="big-emoji">🥮💛</div>
+      <h2>Fresh sticky buns!</h2>
+      <p>Cinnamon swirls, gooey caramel glaze, still warm. You box one up for the neighbour — they always return the favour with garden vegetables.</p>
+      <p class="payout">${first ? "Baker badge earned: +3 🪙 — word travels fast on Albert Street!" : "Sticky bun count: " + st.buns + " — the smell alone brings everyone to the porch."}</p>
+      <button class="big-btn" id="rok">Delicious! 😋</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* ---------------- fishing at Silver Lake ---------------- */
+  function openFishing() {
+    playTiming({
+      emoji: "🎣", title: "Fishing at Silver Lake", verb: "Reel",
+      howto: GameAPI.state.winter
+        ? "You've cracked a hole in the winter ice — patient fishing, Uptown style! Press Reel when the bobber dips into the green zone. Three casts."
+        : "A silver lake, a patient line, and the boardwalk creaking softly. Press Reel when the bobber dips into the green zone — three casts, and the perch bite!",
+      rounds: 3, per: 1, bonus: 3, speed: 1.8, flag: "fishing", resultEmoji: "🐟",
+      onDone: (hits) => {
+        const rares = [
+          "🐠 A RAINBOW TROUT! The whole dock cheers — +3 🪙 bonus catch!",
+          "🐟 A northern pike long as a baguette! The dock whistle goes wild — +3 🪙 bonus catch!",
+          "🫖 You reel in a 1974 teacup. The lake files no charges — +3 🪙 for the dock museum.",
+          "🥾 An ol' boot, size 11. Somebody's lost foot is finally at peace — +3 🪙 for the find.",
+        ];
+        if (hits === 3) { addCoins(3); toast(rares[rareI % rares.length]); rareI++; }
+        else if (hits === 0) toast("🎣 Not one nibble — the fish are on tea break. The boardwalk creaks supportively.");
+      },
+    });
+  }
+
+  /* ---------------- Willis Wheels bike rental ---------------- */
+  function openBike() {
+    playTiming({
+      emoji: "🚲", title: "Cruising with Willis Wheels", verb: "Pedal",
+      howto: "Saddle up on Albert Street! Pedal in rhythm and cruise the whole uptown loop — past the gazebo, down King Street, and home again. Four pedals, smooth strokes, no wobbles.",
+      rounds: 4, per: 1, bonus: 4, speed: 2.2, flag: "bikeRide", resultEmoji: "🚴",
+    });
+  }
+
+  /* ---------------- Seven Shores barista shift ---------------- */
+  /* prompt 9: the barista shift is a memory game — each customer shows an order,
+     hides it, and the player taps the items back in order from a tray of eight. */
+  const SHIFT_TRAY = [
+    { e: "🥐", n: "cardamom bun" }, { e: "☕", n: "latte" }, { e: "🥯", n: "bagel" },
+    { e: "🧋", n: "bubble tea" }, { e: "🥮", n: "sticky bun" }, { e: "🍵", n: "matcha" },
+    { e: "🥪", n: "panini" }, { e: "🍪", n: "cookie" },
+  ];
+  const SHIFT_LENS = [2, 3, 3, 4, 5];
+
+  function openShift() {
+    let cust = 0, order = [], pos = 0, served = 0, streak = 0, retried = false, closed = false;
+    let revealTimer = null, nextTimer = null, patienceRAF = null, patienceStart = 0;
+
+    const stopTimers = () => {
+      closed = true;
+      clearTimeout(revealTimer); clearTimeout(nextTimer);
+      if (patienceRAF) cancelAnimationFrame(patienceRAF);
+      patienceRAF = null;
+    };
+    modalCleanup = stopTimers;
+
+    showModal(`<div class="shift-game">
+      <h2>💼 Barista Shift — Seven Shores</h2>
+      <p class="mini-sub">Customer <b id="sg-cust">1</b> of 5 · watch the order, then tap it back in order. Two coins an order — five in a row earns four more.</p>
+      <div id="sg-order" class="sg-order"></div>
+      <div id="sg-status" class="sg-status"></div>
+      <div id="sg-tray" class="sg-tray" hidden></div>
+      <div id="sg-pwrap" class="sg-patience" hidden><div id="sg-pbar"></div></div>
+      <button class="big-btn small" id="sg-retry" hidden>🔁 Sorry, could you say that again?</button>
+    </div>`);
+    const orderEl = $("#sg-order"), statusEl = $("#sg-status"), trayEl = $("#sg-tray"),
+          pwrap = $("#sg-pwrap"), pbar = $("#sg-pbar"), retryBtn = $("#sg-retry"), custEl = $("#sg-cust");
+
+    trayEl.innerHTML = SHIFT_TRAY.map((t, i) => `<button class="big-btn small sg-tap" data-i="${i}">${t.e} ${t.n}</button>`).join("");
+    trayEl.querySelectorAll(".sg-tap").forEach((b) => b.addEventListener("click", () => tap(+b.dataset.i)));
+    retryBtn.addEventListener("click", () => {
+      if (retried || closed) return;
+      retried = true;
+      stopPatience();
+      showOrder(true);
+    });
+
+    function showOrder(again) {
+      custEl.textContent = cust + 1;
+      orderEl.innerHTML = order.map((i) => `<span class="sg-item">${SHIFT_TRAY[i].e}</span>`).join("");
+      statusEl.textContent = again ? "One more look — then it's tap time!" : "Memorise it!";
+      retryBtn.hidden = true; trayEl.hidden = true; pwrap.hidden = true;
+      revealTimer = setTimeout(() => {
+        if (closed) return;
+        orderEl.innerHTML = "";
+        statusEl.textContent = "Now tap the order — in order!";
+        retryBtn.hidden = retried;
+        trayEl.hidden = false; pwrap.hidden = false;
+        startPatience();
+      }, SHIFT_LENS[cust] * 700);
+    }
+
+    function startPatience() {
+      patienceStart = performance.now();
+      const tick = (now) => {
+        if (closed) return;
+        const left = 12 - (now - patienceStart) / 1000;
+        pbar.style.width = Math.max(0, (left / 12) * 100).toFixed(1) + "%";
+        if (left <= 0) { failOrder("⏰ Time ran out — the order went cold!"); return; }
+        patienceRAF = requestAnimationFrame(tick);
+      };
+      patienceRAF = requestAnimationFrame(tick);
+    }
+    function stopPatience() {
+      if (patienceRAF) cancelAnimationFrame(patienceRAF);
+      patienceRAF = null;
+    }
+
+    function tap(i) {
+      if (closed || trayEl.hidden) return;
+      if (i !== order[pos]) { failOrder("❌ Not quite — that order ends here, but the shift goes on!"); return; }
+      pos++;
+      if (pos >= order.length) {
+        stopPatience();
+        served++; streak++;
+        statusEl.textContent = "✅ Perfect order! +2 🪙";
+        sfx.buy();
+        trayEl.hidden = true; retryBtn.hidden = true;
+        nextTimer = setTimeout(nextCustomer, 900);
+      } else {
+        statusEl.textContent = `${pos} of ${order.length} — keep going!`;
+      }
+    }
+
+    function failOrder(msg) {
+      stopPatience();
+      streak = 0;
+      statusEl.textContent = msg;
+      trayEl.hidden = true; retryBtn.hidden = true;
+      nextTimer = setTimeout(nextCustomer, 1100);
+    }
+
+    function nextCustomer() {
+      if (closed) return;
+      cust++;
+      if (cust >= SHIFT_LENS.length) { finish(); return; }
+      newOrder();
+      showOrder(false);
+    }
+
+    function finish() {
+      stopTimers();
+      const bonus = streak === 5 ? 4 : 0;
+      const total = served * 2 + bonus;
+      markDone("shift");
+      if (total > 0) addCoins(total);
+      if (bonus) { confetti(); sfx.trophy(); }
+      showModal(`<div class="result"><div class="big-emoji">☕💛</div>
+        <h2>Shift done!</h2>
+        <p class="mini-sub">${served} of 5 orders served perfectly${bonus ? " — and five in a row! Four extra coins." : "."}</p>
+        <p class="payout">+${total} 🪙 — the regulars approve.</p>
+        <button class="big-btn" id="rok">Thanks — see you tomorrow!</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    }
+
+    function newOrder() {
+      order = [];
+      for (let i = 0; i < SHIFT_LENS[cust]; i++) order.push(Math.floor(Math.random() * SHIFT_TRAY.length));
+      pos = 0;
+    }
+
+    newOrder();
+    showOrder(false);
+  }
+
+  /* ---------------- prompt 10: neighbourhood projects ---------------- */
+  /* One array holds every project: id, board picture + sentence, cost, and the
+     townspeople (NPCS index) who gets a new line once it is fully funded. */
+  const PROJECTS = [
+    { id: "lights", emoji: "✨", name: "Lights over King Street", cost: 40,
+      sentence: "Warm string lights across King Street — uptown dusk, just a little prettier.",
+      npc: 6, line: "✨ Did YOU hang those lights? King Street at dusk looks like a jewellery box. Every shopkeeper keeps stopping to stare." },
+    { id: "fridge", emoji: "🥕", name: "Community fridge at the garden", cost: 60,
+      sentence: "A community fridge by the garden — extra groceries always find a new home.",
+      npc: 3, line: "🥕 The community fridge is stocked and proud — garden veg and cafe leftovers. Uptown feeding uptown!" },
+    { id: "trees", emoji: "🌳", name: "Trees along the square", cost: 80,
+      sentence: "Young maples along Waterloo Public Square — shade for the next generation.",
+      npc: 2, line: "🌳 The new saplings on the square are already shading the benches. Planting trees is the kindest thing a town does." },
+    { id: "mural", emoji: "🎨", name: "New mural panel on Laurel Trail", cost: 100,
+      sentence: "A fresh panel on the Laurel Trail wall, painted by neighbourhood kids.",
+      npc: 5, line: "🎨 A brand-new panel joined the Laurel mural — the kids who painted it haven't stopped talking about it. Go see it!" },
+    { id: "bandstand", emoji: "🎺", name: "Bandstand at Public Square", cost: 150,
+      sentence: "A little bandstand on the square, built for busker nights and band debuts.",
+      npc: 7, line: "🎺 Our band has a booking at the new bandstand — first gig on the new stage! Busker Carnival just moved over." },
+  ];
+
+  function openProjects() {
+    const st = GameAPI.state;
+    const row = (p) => {
+      const given = st.projects[p.id] || 0;
+      const need = Math.max(0, p.cost - given);
+      const funded = need === 0;
+      const pct = Math.min(100, (given / p.cost) * 100);
+      return `<div class="proj-row${funded ? " funded" : ""}">
+        <div class="proj-head"><span class="proj-emoji">${p.emoji}</span> <b>${p.name}</b>${funded ? " ✅" : ""}</div>
+        <p class="mini-sub">${p.sentence}</p>
+        <div class="proj-bar"><div class="proj-fill" style="width:${pct.toFixed(1)}%"></div></div>
+        <div class="proj-meta">${funded ? "Fully funded — thank you!" : `${given} of ${p.cost} 🪙 pledged`}</div>
+        ${funded ? "" : `<div class="proj-btns">
+          <button class="big-btn small proj-give" data-id="${p.id}" data-amt="5" ${st.coins < 5 ? "disabled" : ""}>+5 🪙</button>
+          <button class="big-btn small proj-give" data-id="${p.id}" data-amt="20" ${st.coins < 20 ? "disabled" : ""}>+20 🪙</button>
+          <button class="big-btn small proj-give" data-id="${p.id}" data-amt="0" ${st.coins < 1 ? "disabled" : ""}>All I can 💛</button>
+        </div>`}
+      </div>`;
+    };
+    showModal(`<div class="projects-board">
+      <h2>🏗️ Neighbourhood Projects</h2>
+      <p class="mini-sub">Pledge coins to make Uptown better. Every finished project stays — forever, and for everyone.</p>
+      ${PROJECTS.map(row).join("")}
+      <div style="height:10px"></div>
+      <button class="big-btn" id="proj-done">Back to the City Hall steps</button>
+    </div>`);
+    $("#proj-done").addEventListener("click", closeModal);
+    document.querySelectorAll(".proj-give").forEach((b) =>
+      b.addEventListener("click", () => pledgeProject(b.dataset.id, +b.dataset.amt)));
+  }
+
+  function pledgeProject(id, amt) {
+    const st = GameAPI.state;
+    const p = PROJECTS.find((x) => x.id === id);
+    if (!p) return;
+    const given = st.projects[id] || 0;
+    const need = p.cost - given;
+    /* never take more than is still needed, and never more than the player has */
+    const take = Math.min(amt === 0 ? st.coins : amt, need, st.coins);
+    if (take <= 0) return;
+    st.projects[id] = given + take;
+    spend(take);
+    if (given + take >= p.cost) {
+      confetti(); sfx.trophy();
+      toast(`${p.emoji} ${p.name} is funded — Uptown says thank you!`);
+    } else {
+      toast(`💛 +${take} 🪙 pledged to ${p.name} — ${need - take} 🪙 to go.`);
+    }
+    buildScene();
+    openProjects(); /* re-render the board with the new progress */
+  }
+
+  /* ---------------- prompt 12: Marlowe, the optional local-model neighbour ---------------- */
+  /* Settings live in their own localStorage key — never in the game save.
+     The model can only talk: no coins, no quests, no state changes. */
+  const MARLOWE_KEY = "marloweSettings_v1";
+  const MARLOWE_FALLBACK = [
+    "Ah, a fellow fountain-watcher! The herons come right to the edge if you're quiet enough.",
+    "I've sat on this bench longer than I care to count — best seat in Uptown, and I'm not taking applications.",
+    "People-watching is my favourite sport. Nobody wins, everybody scores.",
+    "The fountain sounds different in every season. I wouldn't trade this bench for any theatre.",
+    "I used to rush everywhere. Then I found this bench, and the rushing forgot where it left off.",
+    "Ask me anything — though my advice is usually 'take the scenic route'.",
+    "The pigeons and I have an understanding: crumbs for conversation, and they never overshare.",
+    "Stay a while. The good conversations always start with 'do you live here too?'",
+  ];
+  let marloweHistory = []; /* session only — never saved, never in GameAPI.state */
+  let marloweTimer = null;
+
+  function marloweLoad() {
+    try { const raw = localStorage.getItem(MARLOWE_KEY); if (raw) return Object.assign({ on: false, address: "http://localhost:1234/v1", model: "" }, JSON.parse(raw)); } catch (e) {}
+    return { on: false, address: "http://localhost:1234/v1", model: "" };
+  }
+  function marloweStore(cfg) {
+    try { localStorage.setItem(MARLOWE_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  async function marloweAsk(cfg) {
+    const st = GameAPI.state;
+    const banner = questBannerText() || "no quest running right now";
+    const near = SPOTS.map((s) => ({ s, d: Math.abs(s.x - player.x) })).sort((a, b) => a.d - b.d)
+      .slice(0, 5).map((o) => o.s.label).join(", ");
+    const timeOfDay = st.night ? "night"
+      : st.clockOn ? (st.clockMin < 720 ? "morning" : st.clockMin < 1080 ? "daytime" : "evening")
+      : "daytime";
+    const system = "You are Marlowe, a friendly fictional neighbour who spends the day on a bench by the fountain at Waterloo Public Square in the game Avatar Uptown Waterloo. You love people-watching and gentle small talk. "
+      + "It is " + (st.winter ? "winter" : "summer") + (st.rain ? " and raining" : "") + ", " + timeOfDay + ". "
+      + "Current quest banner: " + banner + ". "
+      + "Nearest spots: " + near + ". "
+      + "Answer in at most 2 sentences. Do not state facts about real businesses that are not listed here. If unsure, say so.";
+    const body = { messages: [{ role: "system", content: system }, ...marloweHistory.slice(-6)], stream: false, max_tokens: 400 };
+    if (cfg.model) body.model = cfg.model;
+    const ctrl = new AbortController();
+    marloweTimer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const res = await fetch(cfg.address.replace(/\/+$/, "") + "/chat/completions", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body), signal: ctrl.signal,
+      });
+      clearTimeout(marloweTimer); marloweTimer = null;
+      if (!res.ok) throw new Error("http " + res.status);
+      const data = await res.json();
+      let text = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+      text = String(text).replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+      if (!text) throw new Error("empty reply");
+      return text;
+    } catch (e) {
+      clearTimeout(marloweTimer); marloweTimer = null;
+      return MARLOWE_FALLBACK[Math.floor(Math.random() * MARLOWE_FALLBACK.length)];
+    }
+  }
+
+  function openMarloweSettings() {
+    const cfg = marloweLoad();
+    showModal(`<div class="result marlowe-cfg">
+      <h2>🤖 Marlowe's settings</h2>
+      <p class="mini-sub">Marlowe can talk through a local model on your computer — any OpenAI-compatible server. Off by default; then Marlowe just chats in writing.</p>
+      <label class="mrow"><input type="checkbox" id="ml-on"> <span>Turn the local model on</span></label>
+      <label class="mrow"><span>Server address</span> <input type="text" id="ml-addr" placeholder="http://localhost:1234/v1"></label>
+      <label class="mrow"><span>Model name</span> <input type="text" id="ml-model" placeholder="(the server's default)"></label>
+      <button class="big-btn small" id="ml-test">🔌 Test the connection</button>
+      <div id="ml-test-out" class="mini-sub"></div>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="ml-done">Done</button></div>`);
+    const onEl = $("#ml-on"), addrEl = $("#ml-addr"), modelEl = $("#ml-model");
+    onEl.checked = cfg.on; addrEl.value = cfg.address; modelEl.value = cfg.model || "";
+    const readCfg = () => ({ on: onEl.checked, address: addrEl.value.trim() || "http://localhost:1234/v1", model: modelEl.value.trim() });
+    $("#ml-test").addEventListener("click", async () => {
+      const out = $("#ml-test-out");
+      out.textContent = "Testing…";
+      const cfg2 = readCfg();
+      const ctrl = new AbortController();
+      if (marloweTimer) clearTimeout(marloweTimer);
+      marloweTimer = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        const res = await fetch(cfg2.address.replace(/\/+$/, "") + "/chat/completions", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: [{ role: "user", content: "ping" }], stream: false, max_tokens: 5 }),
+          signal: ctrl.signal,
+        });
+        clearTimeout(marloweTimer); marloweTimer = null;
+        out.textContent = res.ok ? "✅ Connected — the server answered." : "❌ The server answered with " + res.status + ".";
+      } catch (e) {
+        clearTimeout(marloweTimer); marloweTimer = null;
+        out.textContent = "❌ No answer from the server. Check the address and that it allows cross-origin requests.";
+      }
+    });
+    $("#ml-done").addEventListener("click", () => { marloweStore(readCfg()); openMarlowe(); });
+    modalCleanup = () => { if (marloweTimer) { clearTimeout(marloweTimer); marloweTimer = null; } };
+  }
+
+  function openMarlowe() {
+    const cfg = marloweLoad();
+    showModal(`<div class="result marlowe-talk">
+      <h2>🪑 Marlowe</h2>
+      <p class="mini-sub" id="ml-label">${cfg.on ? "🤖 running on a local model" : "A fountain-side regular — say hello"}</p>
+      <div id="ml-log" class="ml-log"></div>
+      <div class="ml-input-row">
+        <input type="text" id="ml-say" placeholder="Say something to Marlowe…" maxlength="200">
+        <button class="big-btn small" id="ml-send">Send</button>
+      </div>
+      <div style="height:8px"></div>
+      <button class="big-btn small" id="ml-cfg">⚙️ Marlowe's settings</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Leave Marlowe to the fountain</button></div>`);
+    const log = $("#ml-log");
+    /* textContent only — never innerHTML for anything Marlowe or the model says */
+    const addLine = (who, text) => {
+      const d = document.createElement("div"); d.className = "ml-line " + who;
+      const b = document.createElement("b"); b.textContent = who === "me" ? "You: " : "Marlowe: ";
+      const s = document.createElement("span"); s.textContent = text;
+      d.appendChild(b); d.appendChild(s); log.appendChild(d); log.scrollTop = log.scrollHeight;
+      return s;
+    };
+    if (!marloweHistory.length) {
+      const hello = MARLOWE_FALLBACK[Math.floor(Math.random() * MARLOWE_FALLBACK.length)];
+      addLine("him", hello);
+      marloweHistory.push({ role: "assistant", content: hello });
+    } else {
+      marloweHistory.slice(-6).forEach((m) => addLine(m.role === "user" ? "me" : "him", m.content));
+    }
+    let busy = false;
+    const send = async () => {
+      const input = $("#ml-say");
+      const text = input.value.trim();
+      if (!text || busy) return;
+      input.value = "";
+      busy = true;
+      addLine("me", text);
+      marloweHistory.push({ role: "user", content: text });
+      const cfg2 = marloweLoad();
+      const slot = addLine("him", "…");
+      const line = cfg2.on ? await marloweAsk(cfg2) : MARLOWE_FALLBACK[Math.floor(Math.random() * MARLOWE_FALLBACK.length)];
+      slot.textContent = line;
+      marloweHistory.push({ role: "assistant", content: line });
+      busy = false;
+    };
+    $("#ml-send").addEventListener("click", send);
+    $("#ml-say").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); send(); } });
+    $("#ml-cfg").addEventListener("click", openMarloweSettings);
+    $("#rok").addEventListener("click", closeModal);
+    modalCleanup = () => { if (marloweTimer) { clearTimeout(marloweTimer); marloweTimer = null; } };
+  }
+
+  /* ---------------- interiors: step inside the buildings ---------------- */
+  let inside = null; // { id, px, dir, hotspots }
+  const IFEET = 560;
+  let factI = 0;
+
+  const UPTOWN_FACTS = [
+    "📌 Seven Shores has been community-owned since 2007 — the cafe belongs to the neighbourhood!",
+    "📌 The ION is one of the longest light-rail transit lines in North America.",
+    "📌 The Huether Hotel on King Street is one of Waterloo's oldest buildings.",
+    "📌 The Grist Mill in Waterloo Park is a 1997 replica of Abraham Erb's 1816 mill — Waterloo's first industry.",
+    "📌 Uptown's farmers' market is a beloved weekly hangout for locals.",
+    "🍣 Watami Sushi on King St N rolls its hand rolls right at the bar — the 'Watami on King' roll is named for the street it lives on.",
+    "🥓 At Daldongnae the grill is built into the table: every BBQ comes with steamed egg, corn cheese, lettuce, five sides and soybean stew.",
+    "🍺 Abe Erb, the pub on King St S, is named for Abraham Erb — builder of the Grist Mill and founder of Waterloo. The mill ground the grain; the pub raises a pint to it.",
+    "🥯 Poppy's Bagel & Bakery on King St N bakes the very bagels Seven Shores toasts for the Bagelwich — Uptown feeding Uptown.",
+    "☕ Pilot Coffee Roasters on King St S roasts its own beans — the Pilot Cold Brew is the locals' standing iced order.",
+    "📚 Words Worth Books has been Uptown's independent bookshop since 1984 — ask them for the hard-to-find and the out-of-print.",
+    "📚 Words Worth Books opened in 1984 and moved one door down within its first year — 96 King St S has been home for 42 years, through e-readers, Amazon, the pandemic and the ION construction.",
+    "📚 In 2011 the Words Worth staff bought the store: David Worsley & Mandy Brouse — who'd joined in 1999 and 2005 — took over from founders Tricia Siemens & Chuck Erion. Uptown's bookshop is women-owned.",
+    "🦸 Carry-On Comics & Books has been on King St N since 1980 — nearly half a century of graphic novels, across from Poppy's.",
+    "🦸 Carry-On's shop dog Bella is 'the only thing here that isn't for sale' — on Thursdays she lies in front of the fan and waits patiently for rubs, pats and cuddles.",
+    "🦸 E
