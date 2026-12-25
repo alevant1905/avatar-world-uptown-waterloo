@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🛁 Round 142 — Our bathroom grows up: the good-towel stool, the leaf print, the quietly excellent toilet & a bath mat (latest)
+## 🧸 Round 143 — The girls' floor landing: a toy basket, a mid-game chess table, floor cushions & a recently emptied backpack (latest)
+
+**Emy, Vilda & Athena's landing now feels like a landing where girls actually live:**
+
+- 🧸 **Raid the toy basket** — a woven basket with a bouncy ball, two blocks, and a stuffed dragon who has seen things. New 🧸 hotspot.
+- ♟️ **Chess challenge** — a low table with a board mid-game: three moves in, someone declares a "tactical retreat," and the dragon takes the winning square. New ♟️ hotspot.
+- 🛋️ **Cozy corners** — two floor cushions (green & gold) and a red backpack leaning by the laundry door, recently emptied.
+- ✅ New test143 suite (6 checks) + full battery re-run: all green (**49 suites**). With Rounds 141–143, every floor of 85 Albert St — main, girls', ours, basement, backyard — now has its own personality.
+
+## 🛁 Round 142 — Our bathroom grows up: the good-towel stool, the leaf print, the quietly excellent toilet & a bath mat
 
 **Alex & Stella's bathroom — the last thin room in the house — gets the family treatment:**
 

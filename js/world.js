@@ -8786,6 +8786,16 @@
         { x: 158, emoji: "🎨", label: "Emy's room", fn: () => goRoom("emy") },
         { x: 298, emoji: "🎵", label: "Vilda's room", fn: () => goRoom("vilda") },
         { x: 438, emoji: "📚", label: "Athena's room", fn: () => goRoom("athena") },
+        { x: 230, emoji: "🧸", label: "Raid the toy basket", fn: () => {
+          toast("🧸 The toy basket on the girls' floor landing: one bouncy ball, two blocks, and a stuffed dragon who has seen things.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+        { x: 380, emoji: "♟️", label: "Chess challenge", fn: () => {
+          toast("♟️ Chess challenge on the landing! Three moves in, someone declares a 'tactical retreat.' The dragon takes the winning square.");
+          heartBurst(inside.px, IFEET - 120);
+          beep(440, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.05, 0.07);
+        } },
         { x: 572, emoji: "🛁", label: "Family washroom — shower & oval tub", fn: () => goRoom("bath2") },
         { x: 664, emoji: "🧺", label: "Laundry closet", fn: () => goRoom("laundry") },
         { x: 706, emoji: "⬇️", label: "Down to the main floor", fn: () => goFloor("main") },
@@ -8952,6 +8962,25 @@
     ${upStairs()}
     <ellipse cx="390" cy="585" rx="180" ry="16" fill="rgba(176,74,128,.12)"/>
     <ellipse cx="390" cy="585" rx="130" ry="11" fill="none" stroke="rgba(176,74,128,.25)" stroke-width="3"/>
+    <!-- round 143: the girls' landing gets a toy basket, a chess table, cushions & a backpack -->
+    <g transform="translate(230 545)"><!-- the toy basket -->
+      <path d="M-30 0 h60 l-6 -34 h-48 Z" fill="#c89b6c" stroke="#a9825e" stroke-width="3"/>
+      <path d="M-28 -12 h56 M-26 -24 h52" stroke="#a9825e" stroke-width="2"/>
+      <circle cx="-14" cy="-38" r="8" fill="#e5533d"/><rect x="2" y="-44" width="12" height="12" rx="2" fill="#4361ee"/><rect x="16" y="-40" width="10" height="8" rx="2" fill="#ffd166"/>
+    </g>
+    <g transform="translate(380 545)"><!-- the chess table, mid-game -->
+      <rect x="-40" y="-34" width="80" height="10" rx="4" fill="#8a5a44"/><rect x="-34" y="-24" width="8" height="24" fill="#6b4230"/><rect x="26" y="-24" width="8" height="24" fill="#6b4230"/>
+      <rect x="-22" y="-44" width="44" height="10" rx="2" fill="#f2ead6" stroke="#5d4433" stroke-width="1.5"/>
+      ${[-18, -6, 6].map((cx) => `<rect x="${cx}" y="-42" width="6" height="4" fill="#2b2d42"/>`).join("")}
+      <circle cx="-10" cy="-48" r="3" fill="#2b2d42"/><circle cx="8" cy="-48" r="3" fill="#e5533d"/>
+    </g>
+    <g transform="translate(500 562)"><!-- floor cushions -->
+      <ellipse cx="-16" cy="-8" rx="22" ry="10" fill="#06d6a0" opacity=".85"/><ellipse cx="18" cy="-6" rx="20" ry="9" fill="#ffd166" opacity=".85"/>
+    </g>
+    <g transform="translate(630 545)"><!-- the backpack, recently emptied -->
+      <rect x="-16" y="-40" width="32" height="40" rx="8" fill="#e0576e"/><rect x="-10" y="-24" width="20" height="14" rx="4" fill="#ffd166"/>
+      <path d="M-16 -36 q-8 -14 4 -18 M16 -36 q8 -14 -4 -18" stroke="#c94358" stroke-width="3" fill="none"/>
+    </g>
     <g><path d="M52 470 q-8 -30 6 -50 q4 24 10 30 q-4 -30 12 -40 q6 26 2 44 Z" fill="#5fae54"/><rect x="48" y="466" width="36" height="24" rx="5" fill="#b04a80"/></g>
     <rect x="388" y="0" width="4" height="26" fill="#7a5c48"/><circle cx="390" cy="40" r="13" fill="#fff6d8" stroke="#d9c4a4" stroke-width="3"/><circle cx="390" cy="40" r="24" fill="#ffe9a0" opacity=".25"/>`;
   }
