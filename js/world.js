@@ -8785,6 +8785,22 @@
         { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => { toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no."); heartBurst(inside.px, IFEET - 120); } },
         { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => { toast("🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair."); beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); } },
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => { toast("🕹️ HIGH SCORE at the arcade cabinet: you. The whole family pretends to be surprised. Nobody beats you twice."); beep(700, 0.06, "square"); beep(880, 0.08, "square", 0.05, 0.07); } },
+        { x: 450, emoji: "🥤", label: "Raid the mini fridge", fn: () => {
+            const st = GameAPI.state;
+            if (!st.done.recFridge) {
+              st.done.recFridge = true; GameAPI.save();
+              addCoins(1);
+              toast("🥤 The rec-room mini fridge: sodas, juice boxes — and a shiny coin taped inside the door. +1 🪙");
+            } else {
+              const l = ["🥤 Fridge audit: three sodas, one juice box, and a mystery popsicle from summer.", "🥤 You choose a soda. The fridge door closes with a satisfying thunk.", "🥤 The fridge hums a bass line. It has opinions."];
+              toast(l[gardenI % l.length]); gardenI++;
+            }
+          } },
+        { x: 660, emoji: "🎲", label: "Call a game night", fn: () => {
+            toast("🎲 Game night called! The board-game crates come out: Monopoly ends in friendship — and one small betrayal.");
+            heartBurst(inside.px, IFEET - 120);
+            beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+          } },
         { x: 730, emoji: "⬆️", label: "Up to the main floor", fn: () => goFloor("main") },
       ];
     }
@@ -8933,7 +8949,16 @@
     <g><rect x="560" y="452" width="110" height="52" rx="18" fill="#e0576e"/><path d="M572 452 q42 -26 86 0" fill="#c94358"/></g>
     <rect x="40" y="300" width="110" height="70" rx="6" fill="#2b2d42"/><rect x="48" y="308" width="94" height="54" rx="3" fill="#31427a"/><path d="M58 344 q12 -14 24 0 q12 -14 24 0 q12 -14 24 0" stroke="#7fc8e8" stroke-width="3" fill="none" opacity=".8"/><rect x="86" y="370" width="18" height="12" fill="#1d2433"/>
     <g><rect x="40" y="420" width="150" height="50" rx="12" fill="#5a6273"/><rect x="34" y="404" width="22" height="66" rx="10" fill="#4a5263"/><rect x="174" y="404" width="22" height="66" rx="10" fill="#4a5263"/><rect x="70" y="428" width="40" height="30" rx="8" fill="#e8a13c"/><rect x="120" y="428" width="40" height="30" rx="8" fill="#06d6a0"/></g>
-    <rect x="620" y="200" width="120" height="8" rx="3" fill="#5d4433"/><rect x="632" y="172" width="12" height="28" rx="2" fill="#e5533d"/><rect x="648" y="176" width="12" height="24" rx="2" fill="#4361ee"/><rect x="664" y="170" width="12" height="30" rx="2" fill="#06d6a0"/><rect x="680" y="178" width="12" height="22" rx="2" fill="#ffd166"/><rect x="696" y="174" width="12" height="26" rx="2" fill="#9a68e0"/>
+    <rect x="620" y="200" width="120" height="8" rx="3" fill="#5d4f6b"/><rect x="632" y="172" width="12" height="28" rx="2" fill="#e5533d"/><rect x="648" y="176" width="12" height="24" rx="2" fill="#4361ee"/><rect x="664" y="170" width="12" height="30" rx="2" fill="#06d6a0"/><rect x="680" y="178" width="12" height="22" rx="2" fill="#ffd166"/><rect x="696" y="174" width="12" height="26" rx="2" fill="#9a68e0"/>
+    <!-- round 137: movie night, properly -->
+    <g><!-- the projector hung from the ceiling beam --><rect x="344" y="44" width="10" height="14" fill="#2b2d42"/><rect x="336" y="58" width="26" height="12" rx="3" fill="#2b2d42"/><circle cx="349" cy="64" r="3" fill="#4cc9f0"/><path d="M349 70 L262 124 L436 124 Z" fill="rgba(255,240,200,.09)"/></g>
+    <g><!-- the screen above the pool table --><rect x="240" y="124" width="220" height="140" rx="6" fill="#1d2433" stroke="#0f1420" stroke-width="5"/><rect x="252" y="136" width="196" height="100" rx="3" fill="#31427a"/><circle cx="300" cy="168" r="15" fill="#ffd166"/><path d="M252 236 q40 -34 80 -8 q44 -30 76 8 Z" fill="#2f6b4f"/><path d="M368 156 q6 -6 12 0 M386 164 q6 -6 12 0" stroke="#fffdf5" stroke-width="1.6" fill="none" opacity=".7"/><text x="350" y="255" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">TONIGHT: UPTOWN WATERLOO ✦ THE MOVIE</text></g>
+    <g><!-- the wall clock --><circle cx="196" cy="152" r="15" fill="#fffdf5" stroke="#5d4f6b" stroke-width="4"/><path d="M196 152 V142 M196 152 L204 156" stroke="#2b2d42" stroke-width="2.5"/><circle cx="196" cy="152" r="1.8" fill="#2b2d42"/></g>
+    <g><!-- the movie poster over the TV --><rect x="52" y="146" width="84" height="116" rx="4" fill="#fffdf5" stroke="#5d4f6b" stroke-width="3"/><circle cx="94" cy="182" r="18" fill="none" stroke="#8a7a9a" stroke-width="4"/><circle cx="94" cy="182" r="4" fill="#8a7a9a"/><path d="M94 160 v-6 M94 204 v6 M72 182 h-6 M116 182 h6" stroke="#8a7a9a" stroke-width="3"/><text x="94" y="220" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5d4f6b">NOW SHOWING</text><text x="94" y="234" text-anchor="middle" font-family="Arial" font-size="7" fill="#8a7a9a">85 ALBERT ST · HOME EDITION</text><text x="94" y="252" text-anchor="middle" font-size="10">🎬</text></g>
+    <g><!-- string lights over the door corners --><path d="M0 108 q48 16 96 0" stroke="#5d4f6b" stroke-width="2" fill="none"/><path d="M684 108 q48 16 96 0" stroke="#5d4f6b" stroke-width="2" fill="none"/>${[[24, 116, "#ffd166"], [48, 121, "#ef476f"], [72, 116, "#4cc9f0"], [708, 116, "#06d6a0"], [732, 121, "#ffd166"], [756, 116, "#9a68e0"]].map(([bx, by, bc]) => `<circle cx="${bx}" cy="${by}" r="3.5" fill="${bc}"/>`).join("")}</g>
+    <g><!-- the snack fridge between pool & arcade --><rect x="430" y="352" width="42" height="118" rx="6" fill="#dfe8ec" stroke="#9aa2b5" stroke-width="4"/><rect x="434" y="358" width="34" height="52" rx="3" fill="#cfe8f7"/>${[0, 1, 2].map((i) => `<rect x="${437 + i * 10}" y="364" width="7" height="16" rx="2" fill="${["#e5533d", "#06d6a0", "#ffd166"][i]}"/>`).join("")}<rect x="462" y="368" width="4" height="20" rx="2" fill="#9aa2b5"/><rect x="434" y="418" width="34" height="46" rx="3" fill="#cfe8f7"/><path d="M434 440 h34" stroke="#9aa2b5" stroke-width="2"/><rect x="462" y="424" width="4" height="16" rx="2" fill="#9aa2b5"/><text x="451" y="482" text-anchor="middle" font-family="Arial" font-size="6" fill="#fffdf5" opacity=".8">SODA</text></g>
+    <g><!-- board-game crates under the book shelf --><rect x="624" y="236" width="112" height="52" rx="4" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"].map((c, i) => `<rect x="${632 + i * 24}" y="${246 + (i % 2) * 6}" width="14" height="${32 - (i % 2) * 6}" rx="2" fill="${c}"/>`).join("")}<text x="680" y="302" text-anchor="middle" font-family="Arial" font-size="7" fill="#fffdf5" opacity=".85">GAME NIGHT: FRIDAY</text></g>
+    <ellipse cx="300" cy="560" rx="130" ry="14" fill="rgba(31,74,53,.12)"/>
     ${upStairs()}`;
   }
 

@@ -684,7 +684,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🌳 Round 136 — The backyard's real view: Waterloo Park beyond the fence — Silver Lake, the Manulife Clocktower & the Clay & Glass Gallery (latest)
+## 🎬 Round 137 — The rec room, movie-night ready: a projector screen, the wall clock, the film poster, string lights, the snack fridge & the board-game crates (latest)
+
+**The basement rec room at 85 Albert St gets the full upgrade — movie night in progress, for real:**
+
+- 📽️ **Movie night, properly** — a **projector hangs from the ceiling beam**, throwing a soft light cone onto a big **screen above the pool table**, where tonight's feature is *Uptown Waterloo ✦ The Movie* — sunset hills, two birds, gold title card. The **wall clock** and the **film poster over the TV** ("Now Showing: 85 Albert St · Home Edition") finish the room.
+- 🥤 **Raid the mini fridge** — a new soda fridge between the pool table and the arcade cabinet. First raid finds a **shiny coin taped inside the door** (+1 🪙); after that, the fridge audit continues (three sodas, one juice box, one mystery popsicle from summer).
+- 🎲 **Game night** — **board-game crates** under the book shelf with a *Game Night: Friday* sign; call one and Monopoly ends in friendship — and one small betrayal.
+- ✨ **String lights** over the corners finish the cozy-basement look.
+- ✅ New test137 suite (15 checks) + full battery re-run: all green (**43 suites**).
+
+## 🌳 Round 136 — The backyard's real view: Waterloo Park beyond the fence — Silver Lake, the Manulife Clocktower & the Clay & Glass Gallery
 
 **The view from your backyard at 85 Albert St is now the real Waterloo Park, painted right past the picket fence:**
 
