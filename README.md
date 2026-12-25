@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🚌 Round 139 — Three new hidden moments in the quiet stretches of the walk (latest)
+## 🏊 Round 140 — Pool season at 85 Albert St: summer kit by the kidney pool, a first-dip coin & the Winterloo ice quilt (latest)
+
+**The backyard pool — the heart of the user's yard spec — is now a living, seasonal spot:**
+
+- ☂️ **Summer kit by the water** — in summer (and out of the rain) a striped **umbrella** rises from the kidney pool, a **beach ball** floats, and a red **cooler** waits on the grass. All of it packs away when the weather turns.
+- 🪙 **First dip of the season** — the first splash finds a **shiny coin at the bottom of the ladder** (+1 🪙); repeat visits rotate through floating-on-your-back bulb counting and the neighbours' cat veto-pressing from the windowsill.
+- 🧊 **Winterloo** — flip the season and the pool **naps under an ice quilt**: the hotspot turns to 🧊 "Check on the winter pool," and the diving board just waits patiently — so does next July.
+- ✅ New test140 suite (6 checks — kit art, first dip, rotation, winter re-render) + full battery re-run: all green (**46 suites**). test136's gate & pool regressions still pass unchanged.
+
+## 🚌 Round 139 — Three new hidden moments in the quiet stretches of the walk
 
 **The stroll between the landmarks had gaps — now three more small wonders hide there:**
 

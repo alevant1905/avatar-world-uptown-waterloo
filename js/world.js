@@ -8697,6 +8697,8 @@
       <path d="M262 590 q40 -10 84 -4 M300 606 q50 -8 96 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
       <circle cx="380" cy="592" r="13" fill="none" stroke="#e5533d" stroke-width="7"/><path d="M373 585 l6 5 M387 585 l-6 5" stroke="#fff" stroke-width="3"/>
       <path d="M236 578 v-20 q0 -6 6 -6 M252 578 v-20 q0 -6 6 -6" stroke="#cfd8e3" stroke-width="4" fill="none"/><path d="M242 560 h10 M242 568 h10" stroke="#cfd8e3" stroke-width="3"/></g>
+    <!-- round 140: summer kit by the pool — umbrella, beach ball, cooler -->
+    ${!st.winter && !st.rain ? `<g><path d="M300 614 V538" stroke="#7a5c48" stroke-width="5"/><path d="M252 546 q48 -36 96 0 Z" fill="#ef476f"/><path d="M276 539 q24 -18 48 0" stroke="#fffdf5" stroke-width="5" fill="none"/><circle cx="270" cy="600" r="9" fill="#fffdf5" stroke="#d9cbb0" stroke-width="1.5"/><path d="M270 591 a9 9 0 0 1 9 9 h-9 Z" fill="#4361ee"/><path d="M270 600 h-9 a9 9 0 0 1 4 -7.8 Z" fill="#ffd166"/><rect x="192" y="600" width="32" height="22" rx="4" fill="#e5533d"/><rect x="192" y="596" width="32" height="8" rx="3" fill="#fffdf5"/><rect x="204" y="604" width="8" height="6" rx="2" fill="#ffd166"/></g>` : ""}
     <g><rect x="496" y="576" width="72" height="10" rx="5" fill="#4361ee"/><path d="M502 586 v18 M560 586 v18" stroke="#4361ee" stroke-width="5"/><path d="M568 576 l14 -22 l8 4 l-14 22 Z" fill="#4361ee"/></g>
     <g><rect x="492" y="372" width="100" height="26" rx="5" fill="#5a9e4b"/><text x="542" y="389" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" font-family="Arial">WATERLOO PARK →</text></g>
     <!-- dog house -->
@@ -8717,7 +8719,25 @@
     const st = GameAPI.state;
     return [
       { x: 100, emoji: "🚪", label: "Back inside 85 Albert St", fn: () => enterInterior("home") },
-      { x: 330, emoji: "🏊", label: "Splash in the kidney pool", fn: () => { toast("🏊 The kidney pool at 85 Albert: floating ring deployed, cannonball vetoed by the neighbours' cat. Waterloo Park sparkles just past the fence."); heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08); } },
+      { x: 330, emoji: st.winter ? "🧊" : "🏊", label: st.winter ? "Check on the winter pool" : "Splash in the kidney pool", fn: () => {
+        if (st.winter) {
+          toast("🧊 Winterloo: the kidney pool at 85 Albert naps under an ice quilt. The diving board waits patiently; so does next July.");
+          beep(330, 0.08, "sine");
+          return;
+        }
+        if (!st.done.poolDip) {
+          st.done.poolDip = true; GameAPI.save();
+          addCoins(1);
+          toast("🏊 FIRST DIP of the season in the kidney pool at 85 Albert: floating ring deployed, cannonball vetoed by the neighbours' cat, and a shiny coin at the bottom of the ladder. Waterloo Park sparkles just past the fence. +1 🪙");
+          heartBurst(inside.px, IFEET - 120);
+          beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08);
+          return;
+        }
+        const l = ["🏊 The kidney pool at 85 Albert: floating ring deployed, cannonball vetoed by the neighbours' cat. Waterloo Park sparkles just past the fence.", "🏊 You float on your back and count string-light bulbs. The fence politely blocks at seven.", "🏊 Splash warfare in the backyard: the neighbours' cat remains veto-pressing from the windowsill."];
+        toast(l[gardenI % l.length]); gardenI++;
+        heartBurst(inside.px, IFEET - 120);
+        beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08);
+      } },
       { x: 540, emoji: "🌳", label: "Through the park gate", fn: () => { toast("🌳 The back gate at 85 Albert opens straight onto Waterloo Park — Silver Lake with its ducks (or its skaters come winter), the Manulife Clocktower, the Clay & Glass Gallery and Perimeter Institute at the park's edge, trails along the creek, and the whole green heartbeat of Uptown one lawn away."); } },
       { x: 250, emoji: "🥕", label: st.done.garden ? (st.done.harvest ? "Admire the garden" : "Harvest the garden") : "Visit the garden patch", fn: () => {
         if (!st.done.garden) { toast("🥕 The patch is neat and ready — plant some seeds at home first (Tend the garden patch)!"); return; }
