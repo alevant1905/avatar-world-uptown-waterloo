@@ -8916,6 +8916,8 @@
     ];
     if (id === "bath3") return [
       spot(390, "🚿", "Our bathroom tour", "🚿 Our bathroom at 85 Albert: glass shower, big mirror, towels folded like little Uptown flags."),
+      spot(150, "💧", "Test the shower pressure", "💧 The shower at 85 Albert runs like Waterloo Park rain on a July afternoon. The squeegee lives here now; it has opinions about mirrors."),
+      spot(715, "🧺", "Stack the good towels", "🧺 The good towels live on the stool — folded into squares sharp enough to cut Uptown cake. Nobody uses the scratchy ones. Nobody."),
     ];
     return [];
   }
@@ -9121,6 +9123,11 @@
     <g><rect x="70" y="150" width="160" height="320" rx="6" fill="#d8ece4" stroke="#9fc8b4" stroke-width="4"/><rect x="78" y="158" width="64" height="304" fill="rgba(255,255,255,.5)" stroke="#9fc8b4" stroke-width="2"/><circle cx="116" cy="186" r="10" fill="#9aa2b5"/><path d="M116 196 v10" stroke="#9aa2b5" stroke-width="4"/>${Array.from({ length: 6 }, (_, i) => `<circle cx="${108 + (i % 3) * 8}" cy="${218 + Math.floor(i / 3) * 22}" r="2.5" fill="#7fc8e8" opacity=".8"/>`).join("")}</g>
     <g><rect x="330" y="360" width="120" height="16" rx="6" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><rect x="350" y="376" width="80" height="70" rx="6" fill="#eef4f0" stroke="#b8ccd8" stroke-width="3"/><ellipse cx="390" cy="360" rx="32" ry="9" fill="#dfeef5"/><circle cx="390" cy="352" r="4" fill="#9aa2b5"/><rect x="340" y="180" width="100" height="120" rx="8" fill="#cfe8f7" stroke="#9fc8b4" stroke-width="4"/><path d="M350 280 q24 -18 48 0 q20 -14 34 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>
     <g><rect x="560" y="220" width="8" height="100" rx="3" fill="#9aa2b5"/><rect x="552" y="230" width="24" height="48" rx="4" fill="#e0576e"/><rect x="552" y="282" width="24" height="34" rx="4" fill="#4cc9f0"/></g>
+    <!-- round 142: the good towels, the leaf print & the bath mat -->
+    <g><!-- the towel stool --><rect x="694" y="430" width="56" height="8" rx="3" fill="#c89b6c"/><rect x="698" y="438" width="6" height="32" fill="#8a6a48"/><rect x="740" y="438" width="6" height="32" fill="#8a6a48"/><rect x="698" y="414" width="48" height="10" rx="4" fill="#e0576e"/><rect x="700" y="402" width="44" height="10" rx="4" fill="#ffd166"/></g>
+    <g><!-- the leaf print over the towels --><rect x="690" y="180" width="64" height="84" rx="4" fill="#fffdf5" stroke="#9fc8b4" stroke-width="3"/><path d="M706 244 q16 -30 32 0" stroke="#4a7a5f" stroke-width="3" fill="none"/><circle cx="722" cy="208" r="8" fill="#ffd166"/></g>
+    <g><!-- the toilet, quietly excellent --><rect x="614" y="330" width="56" height="70" rx="6" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><rect x="636" y="342" width="12" height="6" rx="3" fill="#9aa2b5"/><rect x="620" y="400" width="44" height="52" rx="10" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><ellipse cx="642" cy="404" rx="24" ry="8" fill="#dfeef5" stroke="#b8ccd8" stroke-width="2"/></g>
+    <rect x="84" y="482" width="132" height="22" rx="11" fill="#bcd9ea" opacity=".7"/>
     <g><path d="M560 470 q-6 -24 6 -40 q4 20 8 26 q-2 -24 10 -32 q6 22 2 38 Z" fill="#5fae54"/><rect x="556" y="466" width="32" height="22" rx="5" fill="#c96a4b"/></g>`;
   }
 

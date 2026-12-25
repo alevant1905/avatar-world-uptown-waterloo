@@ -684,7 +684,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 📖 Round 141 — The third-floor landing gets a reading nook, the laundry gets a window — and a real bug fix: Alex & Stella's floor was unreachable (latest)
+## 🛁 Round 142 — Our bathroom grows up: the good-towel stool, the leaf print, the quietly excellent toilet & a bath mat (latest)
+
+**Alex & Stella's bathroom — the last thin room in the house — gets the family treatment:**
+
+- 🧺 **The good towels** — a wooden **towel stool** by the door stacks the good ones in red and gold; the scratchy ones go unused, as nature intended. New 🧺 hotspot: *Stack the good towels*.
+- 🌿 **The leaf print** — a framed botanical print hangs over the stool, because every Uptown bathroom deserves one piece of calm.
+- 🚽 **The quietly excellent toilet** — yes, our bathroom finally has one, rendered with the same care as the oval tub downstairs.
+- 💧 **Shower pressure** — a new hotspot by the glass shower: it runs like Waterloo Park rain on a July afternoon, and the squeegee has opinions about mirrors. Plus a soft **bath mat** in front of the glass.
+- ✅ New test142 suite (6 checks, full climb main → girls' → our floor → bathroom) + full battery re-run: all green (**48 suites**).
+
+## 📖 Round 141 — The third-floor landing gets a reading nook, the laundry gets a window — and a real bug fix: Alex & Stella's floor was unreachable
 
 **Two more corners of 85 Albert St get the family touch — plus a genuine fix found by testing:**
 
