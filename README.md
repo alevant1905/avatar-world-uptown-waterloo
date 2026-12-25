@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🌾 Round 131 — Interior realism pass: the Grist Mill's real 200-year story & Four All's real identity (latest)
+## 🚊 Round 132 — Interior realism pass, civic batch: the ION's real Waterloo Public Square station & City Hall's real building story (latest)
+
+**The civic corner of Uptown now tells its true story — the light rail's real station facts and the real 150-year City Hall saga, on the walls and in the hub:**
+
+- 🚊 **ION — the real Waterloo Public Square station** — the platform interior and hub now carry the verified facts: the station **opened in 2019**, in the rail corridor at **King St at the north end of the Square**; Uptown runs **one-way** — this platform is **northbound only**, and the southbound stop is **Willis Way station**, about **200 metres** away on Caroline St; the station's feature wall is **dark & light blue glass tiles**; GRT buses **5, 7 & 16** connect; and it's a short walk to the Shops at Waterloo Town Square, **Perimeter Institute**, the **Balsillie School** and the Public Library. The interior subtitle now reads **WATERLOO PUBLIC SQUARE STATION · NORTHBOUND · OPENED 2019**.
+- 🏛️ **Waterloo City Hall — the real building story** — the hub and the chamber walls now tell it: the **City Centre at 100 Regina Street South**, **council chambers on the 3rd floor**, council meets **most Mondays** and **every meeting is open to everyone** (gallery seating, free parking); service counters **Mon–Fri 8:30–4:30** (☎ **519-886-1550**), the secure drop box on the **William Street** side, gender-neutral public washrooms **8 a.m.–10 p.m.** And the building itself: **City Hall went up in 1987**, gained its **green roof in 2005** — and the first Victorian town hall, designed in **1873** by village architect **David W. Gingrich** for **$10,000**, served Waterloo for **95 years** on the site where **Marsland Centre** now stands. Two new gold-trimmed plaques inside the chamber carry the facts, and the plaque/gallery hotspot toasts echo them.
+- 🛂 Passport unchanged this round (no new spots — an interiors pass).
+- ✅ New test132 suite (26 checks) + full battery re-run: all green (**38 suites**).
+
+## 🌾 Round 131 — Interior realism pass: the Grist Mill's real 200-year story & Four All's real identity
 
 **An audit of all 40 interiors found the mill and the scoop shop were the two most under-researched — both now carry verified real-world detail, and every stray “1806” in the game is corrected:**
 

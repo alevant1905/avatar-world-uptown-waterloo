@@ -9436,7 +9436,7 @@
     <rect x="292" y="130" width="196" height="160" rx="12" fill="none" stroke="#c3cadb" stroke-width="7"/>
     <rect x="528" y="130" width="196" height="160" rx="12" fill="none" stroke="#c3cadb" stroke-width="7"/>
     <text x="390" y="66" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#4361ee">🚊 ION LIGHT RAIL</text>
-    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-size="12" fill="#7d8aa8">UPTOWN WATERLOO · PUBLIC SQUARE STATION</text>
+    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-size="12" fill="#7d8aa8">WATERLOO PUBLIC SQUARE STATION · NORTHBOUND · OPENED 2019</text>
     <rect x="18" y="330" width="10" height="230" rx="5" fill="#9aa2b5"/><circle cx="23" cy="322" r="10" fill="#b8bfc9"/>
     <rect x="752" y="330" width="10" height="230" rx="5" fill="#9aa2b5"/><circle cx="757" cy="322" r="10" fill="#b8bfc9"/>
     <rect x="0" y="440" width="780" height="26" rx="10" fill="#4361ee"/>
@@ -9460,7 +9460,7 @@
   function openIonRide() {
     showModal(`<div class="result"><div class="big-emoji">🚊💙</div>
       <h2>Ride the ION</h2>
-      <p class="mini-sub">The sleek light rail glides up to Public Square Station. Hop aboard and watch Uptown glide past the windows — the ION links Waterloo Region together, quiet and smooth.</p>
+      <p class="mini-sub"><b>Waterloo Public Square station</b> opened in <b>2019</b>, in the rail corridor at King St at the north end of the Square. Uptown runs one-way: north on King (this platform, northbound only), south on Caroline — the southbound stop is <b>Willis Way station</b>, about <b>200 metres</b> away. The station's feature wall is <b>dark &amp; light blue glass tiles</b>, GRT buses <b>5, 7 &amp; 16</b> connect, and it's a short walk to the Shops at Waterloo Town Square, Perimeter Institute, the Balsillie School and the Public Library.</p>
       <p class="tiny">Holiday service (Dec 21 – Jan 3): on Christmas Day, ION route 301 runs every 30 minutes instead of every 10 — the last trains leave Conestoga at 7:10 p.m. and Fairway at 7:00 p.m. Plan the evening around that, and the ding-dong will still be friendly.</p>
       <button class="big-btn" id="ion-board">Board the ION 🎫</button>
       <div style="height:8px"></div>
@@ -9763,7 +9763,8 @@
     const st = GameAPI.state;
     showModal(`<div class="result"><div class="big-emoji">🏛️🍁</div>
       <h2>Waterloo City Hall — 100 Regina St S</h2>
-      <p class="mini-sub">The City Centre: council chambers above, service counters below, and the Cenotaph at Peace Grove just around the corner. Across the square, the ION glides into Waterloo Public Square Station.</p>
+      <p class="mini-sub">The <b>City Centre</b> at <b>100 Regina Street South</b>: the <b>council chambers are on the 3rd floor</b> and council meets <b>most Mondays</b> — every meeting is open to everyone, with gallery seating and free parking. Service counters run <b>Mon–Fri 8:30–4:30</b> (☎ 519-886-1550), the secure drop box waits on the William Street side, and the gender-neutral public washrooms stay open <b>8 a.m.–10 p.m.</b> seven days a week.</p>
+      <p class="tiny">🏛️ The building: City Hall went up in <b>1987</b> and gained its <b>green roof in 2005</b> — the first Victorian town hall, designed in 1873 by village architect David W. Gingrich for $10,000, served Waterloo for 95 years on the site where <b>Marsland Centre</b> now stands. Free 2-hour parking in the City Centre Lot; the ION's Waterloo Public Square station is 300 m away.</p>
       <button class="big-btn" id="in-ch">🚪 Step into the council chamber</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ch-agenda">🗳️ Peek at tonight's agenda</button>
@@ -9859,7 +9860,26 @@
     <rect x="622" y="376" width="136" height="10" rx="3" fill="#7a5c48"/>
     <rect x="612" y="392" width="156" height="12" rx="4" fill="#5d4433"/>
     <rect x="620" y="404" width="10" height="116" fill="#4a3626"/>
-    <rect x="752" y="404" width="10" height="116" fill="#4a3626"/>`;
+    <rect x="752" y="404" width="10" height="116" fill="#4a3626"/>
+    <!-- round 132: the real City Hall facts, on the walls -->
+    <g>
+      <rect x="44" y="48" width="204" height="112" rx="6" fill="#37474f" stroke="#c9a227" stroke-width="2.5"/>
+      <text x="146" y="68" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#ffd166">COUNCIL CHAMBERS · 3RD FLOOR</text>
+      <text x="146" y="84" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">COUNCIL MEETS MOST MONDAYS</text>
+      <text x="146" y="96" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">MEETINGS OPEN TO EVERYONE</text>
+      <text x="146" y="108" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">GALLERY SEATING · FREE PARKING</text>
+      <text x="146" y="120" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">SERVICE COUNTERS ☎ 519-886-1550</text>
+      <text x="146" y="140" text-anchor="middle" font-size="10">🏛️</text>
+    </g>
+    <g>
+      <rect x="532" y="48" width="204" height="112" rx="6" fill="#37474f" stroke="#c9a227" stroke-width="2.5"/>
+      <text x="634" y="68" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#ffd166">THE BUILDING</text>
+      <text x="634" y="84" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">CITY HALL BUILT 1987</text>
+      <text x="634" y="96" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">GREEN ROOF SINCE 2005</text>
+      <text x="634" y="108" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">FIRST TOWN HALL · 1873 VICTORIAN</text>
+      <text x="634" y="120" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">WHERE MARSLAND CENTRE STANDS NOW</text>
+      <text x="634" y="140" text-anchor="middle" font-size="10">🍁</text>
+    </g>`;
   }
 
   function cityhallHotspots() {
@@ -9868,7 +9888,7 @@
     return [
       ifDoor("Step back onto Public Square"),
       spot(145, "📋", "Read the service-counter plaque", () => {
-        toast("📋 City Hall plaque: service counters open Monday to Friday, 8:30 to 4:30 — and the drop box on the William Street side never sleeps.");
+        toast("📋 The plaque: service counters open Monday to Friday, 8:30 to 4:30 — customer service ☎ 519-886-1550 — and the secure drop box on the William Street side never sleeps.");
         beep(500, 0.06);
       }),
       spot(190, "🎙️", "Speak from the podium", () => {
@@ -9899,7 +9919,7 @@
         heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
       }),
       spot(690, "🪑", "Take a seat in the public gallery", () => {
-        toast("🪑 The public gallery: where Uptown watches council sweat the small stuff — like whether the fountain jets go up to eleven.");
+        toast("🪑 The public gallery: council meets here most Mondays, and every meeting is open to everyone — come watch Uptown sweat the small stuff.");
         beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
       }),
     ];
