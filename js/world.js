@@ -37,6 +37,7 @@
     { id: "plutus", x: 1140, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
     { id: "longhaul", x: 1872, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
     { id: "loloan", x: 930, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
+    { id: "leeandme", x: 2148, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -1536,6 +1537,138 @@
       { x: 695, emoji: "🦪", label: "Check Oyster Sunday", fn: () => {
           if (!st.done.loloanOyster) { st.done.loloanOyster = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
           toast("🦪 <b>Oyster Sunday — $75</b>: a dozen oysters with a selection of nam jims and toppings, plus a bottle of prosecco. And Monday to Thursday, the <b>Early Bird</b> three-course prix fixe runs 5–6 p.m. for $63. “Because Sundays are better with oysters and bubbly.” +1 🪙");
+        } },
+    ];
+  }
+
+  function openLeeAndMe() {
+    showModal(`<div class="result"><div class="big-emoji">🛍️💗</div>
+      <h2>Lee &amp; Me Boutique</h2>
+      <p class="mini-sub"><b>75 King St South, Waterloo</b> — the Shops at Waterloo Town Square plaza, with the <b>entrance via Willis Way</b> (the same building as the Four All Ice Cream cart and the Public Square banner at King &amp; Willis Way). A female-owned boutique, and the <b>baby sister of Denise Boutique</b>: Lee's dad opened the first Denise in Bloor West Village back in 1990, Lee spent ten years managing Fairweather, Dalmy's &amp; Winners stores, opened the third Denise at Toronto Eaton Centre in the mid-90s, and helped grow Denise into its largest store at Mapleview Mall in Burlington.</p>
+      <p class="tiny">Lee &amp; Me opened in <b>October 2020, right in the middle of the pandemic</b> — the boutique and the online shop launching the same month. The Burlington “Studio” relaunched in early March 2024 and Hamilton (154 James St N) followed in late March — “we basically opened two boutiques in one month.” <b>Waterloo is the third location</b>, opened October 2026. 🎉</p>
+      <p class="tiny">🕐 <b>Tue–Sat 10–5 · Sun 12–4 · closed Mondays</b> ☎ (905) 639-2936 · leeandme.ca · IG @leeandmeboutique</p>
+      <button class="big-btn" id="in-leeandme">🛍️ Step inside the boutique</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="leeandme-menu">👗 The collections &amp; the 50+ brands</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="leok">Just window-shopping</button></div>`);
+    $("#in-leeandme").addEventListener("click", () => enterInterior("leeandme"));
+    $("#leeandme-menu").addEventListener("click", () => { closeModal(); leeAndMeMenuModal(); });
+    $("#leok").addEventListener("click", closeModal);
+  }
+
+  function leeAndMeMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">👗🛍️</div>
+      <h2>Lee &amp; Me — collections &amp; brands</h2>
+      <p class="tiny"><b>WHAT'S ON THE RACKS:</b> tops · sweaters · denim · trousers · dresses · outerwear · shoes · bags — plus <b>Pilgrim jewellery</b> at the counter. A curated collection drawn from <b>50+ brands</b>, with <b>new stock arriving almost weekly</b>.</p>
+      <p class="tiny"><b>THE BRANDS:</b> <b>Free People</b> (bohemian romance) · <b>Gentle Fawn</b> (Vancouver-made, everyday luxe) · <b>Dolce Vita</b> (shoes &amp; accessories) · <b>Pixie Mood</b> (vegan-leather bags) · <b>Z Supply</b> (buttery-soft basics &amp; lounge) — and dozens more, curated by Lee.</p>
+      <p class="tiny">💻 <b>Online, 24/7</b> at leeandme.ca — the boutique that never closes, with free shipping on orders $200+. The real shop doesn't publish apparel prices, so the racks here keep the prices a secret too — just like uptown, you have to pop in to see the tags. 🏷️</p>
+      <button class="big-btn" id="leok2">Back</button></div>`);
+    $("#leok2").addEventListener("click", () => { closeModal(); openLeeAndMe(); });
+  }
+
+  function leeAndMeSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#2b1a24" : "#f9edf2";
+    const floor = night ? "#241a17" : "#a06a45";
+    const ink = night ? "#f6e8ee" : "#7a2547";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${ink}">🛍️ LEE &amp; ME BOUTIQUE</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#b04a80">75 KING ST S · SHOPS AT WATERLOO TOWN SQUARE · ENTRANCE VIA WILLIS WAY</text>
+    <!-- the Denise-family poster -->
+    <g>
+      <rect x="40" y="110" width="150" height="76" rx="6" fill="#7a2547" stroke="#e8c872" stroke-width="2.5"/>
+      <text x="115" y="132" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#f6e8ee">BABY SISTER OF DENISE BOUTIQUE</text>
+      <text x="115" y="146" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c872">DAD'S FIRST DENISE · 1990</text>
+      <text x="115" y="162" text-anchor="middle" font-family="Arial" font-size="6" fill="#f0c9d8">Lee &amp; Me opened October 2020, mid-pandemic</text>
+      <text x="115" y="172" text-anchor="middle" font-family="Arial" font-size="6" fill="#f0c9d8">Waterloo · Burlington · Hamilton — 3 locations</text>
+    </g>
+    <!-- the denim wall -->
+    <g>
+      <rect x="134" y="110" width="112" height="200" rx="6" fill="#33507a" stroke="#22375a" stroke-width="3"/>
+      <path d="M134 176 h112 M134 242 h112" stroke="#22375a" stroke-width="3"/>
+      ${[142, 170, 198].map((bx) => `<rect x="${bx}" y="126" width="22" height="42" rx="3" fill="#5b83b8"/><rect x="${bx}" y="192" width="22" height="42" rx="3" fill="#4a6f9e"/><rect x="${bx}" y="258" width="22" height="42" rx="3" fill="#6b93c4"/>`).join("")}
+      <text x="190" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#b04a80">THE DENIM WALL</text>
+      <text x="190" y="342" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9a6a80">jeans &amp; trousers, every wash</text>
+    </g>
+    <!-- the clothing racks -->
+    <g>
+      <rect x="262" y="352" width="6" height="112" fill="#8a8a99"/>
+      <rect x="376" y="352" width="6" height="112" fill="#8a8a99"/>
+      <rect x="256" y="346" width="130" height="7" rx="3" fill="#8a8a99"/>
+      ${[276, 296, 316, 336, 356].map((hx, i) => {
+        const cols = ["#e05780", "#b04a80", "#7a5ea8", "#e08a57", "#5e9aa8"];
+        return `<path d="M${hx} 353 h8 l6 44 h-20 Z" fill="${cols[i]}"/><circle cx="${hx + 4}" cy="349" r="2.5" fill="#8a8a99"/>`;
+      }).join("")}
+      <text x="321" y="486" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">50+ BRANDS ON THE RACKS</text>
+      <text x="321" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">Free People · Gentle Fawn · Dolce Vita · Pixie Mood · Z Supply</text>
+    </g>
+    <!-- the Pilgrim jewellery counter & checkout -->
+    <g>
+      <rect x="404" y="380" width="96" height="120" rx="6" fill="#5d3a4a" stroke="#3f2532" stroke-width="3"/>
+      <rect x="398" y="372" width="108" height="12" rx="4" fill="#e8c872"/>
+      <text x="452" y="410" text-anchor="middle" font-size="13">💎</text>
+      <text x="426" y="434" font-size="10">📿</text>
+      <text x="468" y="434" font-size="10">💍</text>
+      <rect x="414" y="444" width="76" height="22" rx="5" fill="#7a2547"/>
+      <text x="452" y="459" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.8" fill="#f6e8ee">PILGRIM JEWELLERY</text>
+      <text x="452" y="486" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">earrings, necklaces &amp; the checkout</text>
+      <text x="452" y="498" text-anchor="middle" font-size="11">🧾</text>
+    </g>
+    <!-- the fitting rooms -->
+    <g>
+      <rect x="520" y="120" width="84" height="230" rx="6" fill="#5d3a4a" stroke="#3f2532" stroke-width="3"/>
+      <rect x="528" y="132" width="32" height="206" rx="3" fill="#e9d7de"/>
+      <rect x="564" y="132" width="32" height="206" rx="3" fill="#e9d7de"/>
+      <path d="M532 136 q6 100 0 198 M544 136 q-6 100 0 198 M556 136 q6 100 0 198" stroke="#d8b8c4" stroke-width="2" fill="none"/>
+      <path d="M568 136 q6 100 0 198 M580 136 q-6 100 0 198 M592 136 q6 100 0 198" stroke="#d8b8c4" stroke-width="2" fill="none"/>
+      <circle cx="556" cy="240" r="2.5" fill="#8a6a48"/><circle cx="568" cy="240" r="2.5" fill="#8a6a48"/>
+      <text x="562" y="368" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#b04a80">FITTING ROOMS</text>
+      <text x="562" y="380" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9a6a80">see how it moves 👗</text>
+    </g>
+    <!-- the new-stock crate -->
+    <g>
+      <rect x="648" y="404" width="84" height="66" rx="4" fill="#8a6a48" stroke="#5d452c" stroke-width="3"/>
+      <path d="M648 426 h84 M648 448 h84" stroke="#5d452c" stroke-width="2"/>
+      <text x="690" y="398" text-anchor="middle" font-size="12">📦</text>
+      <text x="690" y="490" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">NEW STOCK WEEKLY</text>
+      <text x="690" y="502" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">online 24/7 · free shipping $200+</text>
+    </g>
+    <!-- the boutique pennants -->
+    <path d="M200 84 Q390 108 580 84" stroke="#d8b8c4" stroke-width="2.5" fill="none"/>
+    ${Array.from({ length: 9 }, (_, i) => {
+      const t = i / 8, px = 200 + t * 380, py = 84 + Math.sin(Math.PI * t) * 18;
+      const cols = ["#e05780", "#e8c872", "#b04a80", "#7a5ea8", "#5e9aa8"];
+      return `<path d="M${px} ${py} l8 0 l-4 13 Z" fill="${cols[i % 5]}"/>`;
+    }).join("")}
+    <text x="390" y="560" text-anchor="middle" font-family="Arial" font-size="7" fill="${night ? "#c9a8b8" : "#7a5236"}">🛍️ female-owned · curated by Lee · “the baby sister of @deniseboutique”</text>`;
+  }
+
+  function leeAndMeHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto Willis Way"),
+      { x: 190, emoji: "👖", label: "Browse the denim wall", fn: () => {
+          if (!st.done.leeandmeDenim) { st.done.leeandmeDenim = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
+          toast("👖 The denim wall: jeans &amp; trousers in every wash — the everyday staple that anchors the whole collection. Flip through the folds, find your rise, and check the racks for what it pairs with. +2 🪙");
+        } },
+      { x: 320, emoji: "👗", label: "Flip through the racks", fn: () => {
+          toast("👗 Tops, sweaters, dresses, outerwear, shoes &amp; bags — a curated collection from <b>50+ brands</b>: <b>Free People</b>, <b>Gentle Fawn</b>, <b>Dolce Vita</b>, <b>Pixie Mood</b> and <b>Z Supply</b>, with new stock arriving almost weekly.");
+        } },
+      { x: 450, emoji: "💎", label: "Try some Pilgrim jewellery", fn: () => {
+          if (!st.done.leeandmeJewellery) { st.done.leeandmeJewellery = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
+          toast("💎 <b>Pilgrim jewellery</b> at the counter — delicate gold-tone chains, stacking rings and the little statement earrings everyone in uptown is wearing. And right here: the checkout, where Lee wraps every bag by hand. +1 🪙");
+        } },
+      { x: 560, emoji: "👗", label: "Peek in the fitting room", fn: () => {
+          toast("👗 Two fitting rooms with soft curtains and a full-length mirror — the real test of any piece: how it moves when you do. “Buy it if it makes you happy; leave it if it doesn't.”");
+        } },
+      { x: 690, emoji: "📦", label: "Check the new-stock crate", fn: () => {
+          toast("📦 Fresh drops almost every week — that's the Lee &amp; Me rhythm: new stock lands, the regulars come browsing, and the online shop at leeandme.ca keeps selling 24/7 (free shipping on $200+). Waterloo is the third location after Burlington &amp; Hamilton.");
         } },
     ];
   }
@@ -6359,6 +6492,18 @@
         <path d="M-42 362 V398 M-21 352 V406 M0 346 V410 M21 352 V406 M42 362 V398" stroke="#8a6a48" stroke-width="2" opacity=".75"/>
       </g>
     </g>
+    <!-- round 130: Lee & Me Boutique blade sign — 75 King St S, Shops at Waterloo Town Square (entrance via Willis Way) -->
+    <g transform="translate(1238 0)">
+      <rect x="-10" y="366" width="18" height="3.5" fill="#46586a"/>
+      <rect x="-17" y="360" width="34" height="88" rx="3" fill="#fff0f3" stroke="#e05780" stroke-width="1.6"/>
+      <text x="0" y="377" text-anchor="middle" font-size="10">🛍️</text>
+      <text x="0" y="390" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#b04a80">LEE &amp; ME</text>
+      <text x="0" y="400" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.2" fill="#e05780">BOUTIQUE</text>
+      <path d="M-11 414 h22" stroke="#e05780" stroke-width="1" opacity=".7"/>
+      <text x="0" y="423" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.4" fill="#b04a80">75 KING ST S</text>
+      <text x="0" y="432" text-anchor="middle" font-family="Arial" font-size="4.2" fill="#e05780">VIA WILLIS WAY</text>
+      <text x="0" y="441" text-anchor="middle" font-family="Arial" font-size="4.2" fill="#e05780">50+ BRANDS</text>
+    </g>
     <!-- round 110: Public Square ambience — the interactive ground jets on the plaza
          pavement, event string lights over the east plaza, and flower planters. -->
     <g> <!-- ground jets east of the fountain — the Square's interactive pavement feature -->
@@ -7584,7 +7729,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9864,7 +10009,7 @@
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Plutus Greek 247 (scratch-made Greek food, same plaza by Central St) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
-      <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
+      <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Lee &amp; Me Boutique 75 (entrance via Willis Way) · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Loloan Lobby Bar 14 Princess St W (Southeast Asian lobby bar, the Marsland building) · Seven Shores 10 Regina St N · The Long Haul Barber Co. 26 Regina St N (traditional cuts &amp; classic shaves, est. 2026) · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
@@ -10565,6 +10710,7 @@
     plutus: { svg: plutusSvg, hotspots: plutusHotspots },
     longhaul: { svg: longHaulSvg, hotspots: longHaulHotspots },
     loloan: { svg: loloanSvg, hotspots: loloanHotspots },
+    leeandme: { svg: leeAndMeSvg, hotspots: leeAndMeHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },

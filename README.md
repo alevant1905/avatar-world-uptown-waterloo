@@ -684,7 +684,19 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🍸 Round 129 — Loloan Lobby Bar, 14 Princess St W Suite 509: Southeast Asian lobby bar in the Marsland building (latest)
+## 🛍️ Round 130 — Lee & Me Boutique, 75 King St S (entrance via Willis Way): the Denise-family boutique at Waterloo Town Square (latest)
+
+**Uptown's newest boutique joins the Public Square plaza — with the real Denise family story, the real brand list and weekly new stock:**
+
+- 📍 **The real spot, verified** — Lee & Me Boutique, **75 King St South** (leeandme.ca): the **Shops at Waterloo Town Square** plaza, **entrance via Willis Way** — the same building as the Four All Ice Cream cart and the Public Square banner at King & Willis Way. A rose-on-cream blade sign goes up on the plaza: *LEE & ME · BOUTIQUE · 75 KING ST S · VIA WILLIS WAY · 50+ BRANDS*.
+- 👨‍👩‍👧 **The real family story** — **the baby sister of Denise Boutique**: Lee's dad opened the first Denise in **Bloor West Village in 1990**; Lee spent **ten years managing Fairweather, Dalmy's & Winners** stores, opened the third Denise at **Toronto Eaton Centre** in the mid-90s, and helped grow Denise into its largest store at **Mapleview Mall, Burlington**.
+- 🗓️ **The real timeline** — Lee & Me opened in **October 2020, mid-pandemic** (the boutique and the online shop launching the same month); the Burlington “Studio” relaunched **early March 2024** and Hamilton (**154 James St N**) followed **late March 2024** — “we basically opened two boutiques in one month.” **Waterloo is the third location**, opened **October 2026**.
+- 👗 **The real collection** — tops, sweaters, denim, trousers, dresses, outerwear, shoes & bags, plus **Pilgrim jewellery** at the counter; a curated collection from **50+ brands** including **Free People, Gentle Fawn, Dolce Vita, Pixie Mood & Z Supply**; **new stock arrives almost weekly**; online **24/7** with free shipping on orders **$200+**. Hours **Tue–Sat 10–5 · Sun 12–4 · closed Mondays** · ☎ (905) 639-2936 · IG @leeandmeboutique.
+- 🏪 **Inside the boutique** — the denim wall, the rolling racks, the Pilgrim jewellery counter & checkout, two fitting rooms with soft curtains, the weekly new-stock crate, a Denise-family poster and boutique pennants — and the BIA kiosk now lists the boutique beside the other 75 King St S shops.
+- 🛂 **The passport grows to 56 stamps** — Lee & Me is the 56th.
+- ✅ New test130 suite (26 checks) + passport suites re-pointed to 56 + full battery re-run: all green (**36 suites**).
+
+## 🍸 Round 129 — Loloan Lobby Bar, 14 Princess St W Suite 509: Southeast Asian lobby bar in the Marsland building
 
 **Uptown's upscale cocktail lounge joins the map — with its real Bali tribute, its real hotel-bar cocktail menu and its real dining menus:**
 
