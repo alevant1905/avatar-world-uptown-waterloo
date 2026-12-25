@@ -36,6 +36,7 @@
     { id: "rosies", x: 1927, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
     { id: "plutus", x: 1140, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
     { id: "longhaul", x: 1872, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
+    { id: "loloan", x: 930, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -1406,6 +1407,135 @@
         } },
       { x: 690, emoji: "📜", label: "Read the house rules", fn: () => {
           toast("📜 The house rules, by the door: walk-ins welcome, appointments guaranteed, clean hair for your appointment (hygiene matters here), phones on silent so everyone gets the full experience, cash and card both accepted — and a 6-hour courtesy notice for cancellations. Tips: cash is king.");
+        } },
+    ];
+  }
+
+  /* ---------------- round 129: Loloan Lobby Bar — 14 Princess St W, Suite 509: Southeast Asian lobby bar in the Marsland building ---------------- */
+  function openLoloan() {
+    showModal(`<div class="result"><div class="big-emoji">🍸🌺</div>
+      <h2>Loloan Lobby Bar</h2>
+      <p class="mini-sub"><b>14 Princess St W, Suite 509, Waterloo</b> — the upscale Southeast Asian lobby bar in <b>the Marsland building</b>: the seven-storey former bowling alley next to the MacGregor Albert heritage district. A tribute to the original Loloan built in <b>Petitenget, Bali in 2004</b>, and inspired by the iconic lobby bars of Southeast Asia — Indonesian, Thai &amp; Filipino cuisine with classical refinement, from the team behind <b>Bhima's Warung</b>: GM &amp; head chef <b>Paul Boehmer</b> (Langdon Hall &amp; Three Small Rooms apprenticeships, five years running a fine-dining restaurant in Bali) with chef <b>Jon Rennie</b> and certified sommelier <b>Wes Klassen</b>. Bar from 5 p.m. (till 1 a.m. Fri &amp; Sat); dinner from 5 p.m. ☎ 519-883-1010</p>
+      <button class="big-btn" id="in-loloan">🍸 Step inside &amp; take a seat</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="loloan-menu">📜 The real drink &amp; dining menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="lok2">Just window-shopping</button></div>`);
+    $("#in-loloan").addEventListener("click", () => enterInterior("loloan"));
+    $("#loloan-menu").addEventListener("click", () => { closeModal(); loloanMenuModal(); });
+    $("#lok2").addEventListener("click", closeModal);
+  }
+
+  function loloanMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">📜🍸</div>
+      <h2>Loloan — the real menus</h2>
+      <p class="tiny"><b>SIGNATURE COCKTAILS</b> — each one a postcard from a hotel bar: <b>Ingat Loloan Bali $18</b> (gin, wildflower honey, fresh kunyit, mint, tamarind &amp; grapefruit — remembering the original Loloan in Petitenget) · <b>Pho Thoi Trang $18</b> (The Metropole Hotel, Hanoi — bourbon, pho spices, lime nam plaa, Thai basil, bird's eye chili) · <b>Mona Lisa $20</b> (The Bamboo Bar, Mandarin Oriental, Bangkok — good scotch, sloe gin, roselle mead) · <b>Bo.lan Hattan $18</b> (Thai style whiskey, chili salt, green mango, pandan water) · <b>Code 55 and 2 Bulat Majestic Hotel KL $20</b> (“A long story, ask your bartender” — beer, lemonade, gin &amp; whisky) · <b>Butterfly Pea Flower Martini $18</b> (Siam Kempinski, Bangkok — it turns from blue to violet with the lychee sidecar) · <b>Pegu Club Strand Hotel Yangon $16</b> (created for the British officers of Burma — elephant gin, orange curaçao) · <b>Straits Sling $16</b> &amp; <b>Under Bridge $16</b> (The Press Club, Hanoi).</p>
+      <p class="tiny"><b>CLASSICS — $16:</b> Daiquiri · Toronto (rye &amp; Fernet-Branca) · Last Word · Mexican Razor Blade · Paloma · Pisco Sour · Mai Tai · Clover Club · Bee's Knees · Bijou · Corpse Reviver No. 2 · Moscow Mule · Gimlet · Salty Dog · Presidente · Mary Pickford · Jungle Bird · Charlie Chaplin · Pimm's Cup · Sidecar · Bloody Mary · East India · Widow's Kiss · Rob Roy · Whisky Sour · Boulevardier · Air Mail — plus an extensive whiskey, tequila &amp; mezcal list and a wine list.</p>
+      <p class="tiny"><b>DINE:</b> <b>Early Bird</b> — three-course prix fixe Mon–Thu, 5–6 p.m., <b>$63</b> · <b>Weekend Tasting</b> — the chef's menu · <b>Oyster Sunday</b> — a dozen oysters with nam jims &amp; toppings plus a bottle of prosecco, <b>$75</b> · À la carte appetisers: <b>Ngo Hiang</b> (pork fried bean curd rolls, sambal kecap) · <b>Chạo Tôm</b> (grilled minced shrimp on sugarcane, nước chấm) · <b>Okoy</b> (pumpkin, carrot &amp; onion rice-flour fritters, crushed peanuts, pinakurat) · <b>Sop Kambing</b> (Sulu-Sabah dark toasted coconut goat soup) · mains like <b>Ikan Bakar</b> (fish in aromatic spice paste, grilled in banana leaf, sambal tomat) · dessert: the chef's creation.</p>
+      <p class="tiny">🌺 The room: elegant booths and button-tufted banquettes with a window over the kitchen — and the <b>Map Room</b> upstairs for private parties. Parking: free at the Marsland Centre (BMO building), or the Waterloo Public Library after 5 p.m. on weekdays and all day on weekends. loloanlobbybar.com ☎ 519-883-1010 🍸</p>
+      <button class="big-btn" id="lok2">Back</button></div>`);
+    $("#lok2").addEventListener("click", () => { closeModal(); openLoloan(); });
+  }
+
+  function loloanSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#14231d" : "#e9f0e9";
+    const floor = night ? "#1d1712" : "#6d4c33";
+    const ink = night ? "#f2ead6" : "#12352b";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${ink}">🍸 LOLOAN LOBBY BAR</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#2a6b57">14 PRINCESS ST W · SUITE 509 · SOUTHEAST ASIAN INSPIRED · THE MARSLAND BUILDING</text>
+    <!-- the signature menu board -->
+    <g>
+      <rect x="250" y="84" width="280" height="150" rx="8" fill="#12352b" stroke="#e8c872" stroke-width="2.5"/>
+      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#e8c872">SIGNATURES · POSTCARDS FROM HOTEL BARS</text>
+      ${[["Ingat Loloan Bali — gin, kunyit, tamarind", "$18"], ["Pho Thoi Trang — Metropole, Hanoi", "$18"], ["Mona Lisa — Bamboo Bar, Bangkok", "$20"], ["Butterfly Pea Flower Martini — Siam", "$18"], ["Pegu Club — Strand Hotel, Yangon", "$16"], ["Straits Sling / Under Bridge, Hanoi", "$16"], ["Classics — Daiquiri to Boulevardier", "$16"]].map(([n, p], i) => `<text x="264" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#f2ead6">${n}</text><text x="516" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#e8c872">${p}</text>`).join("")}
+      <text x="390" y="228" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#a8dadc">plus an extensive whiskey, tequila &amp; mezcal list</text>
+    </g>
+    <!-- the bar counter -->
+    <g>
+      <rect x="40" y="382" width="220" height="14" rx="5" fill="#3d2f24"/>
+      <rect x="48" y="396" width="204" height="114" rx="6" fill="#2b211a" stroke="#1f1712" stroke-width="3"/>
+      <rect x="60" y="330" width="180" height="52" rx="5" fill="#3d2f24" stroke="#e8c872" stroke-width="1.6"/>
+      ${[[76, "🍸"], [104, "🥃"], [132, "🍾"], [160, "🍶"], [188, "🥂"], [216, "🍹"]].map(([bx, e]) => `<text x="${bx}" y="362" text-anchor="middle" font-size="13">${e}</text>`).join("")}
+      <rect x="120" y="416" width="60" height="10" rx="3" fill="#e8c872" opacity=".8"/>
+      <text x="150" y="448" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#e8c872">THE LOBBY BAR</text>
+      <text x="150" y="460" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">“let us make you a delicious signature”</text>
+      <text x="270" y="420" font-size="14">🧑\u00a0🍸</text>
+      <circle cx="80" cy="530" r="13" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
+      <circle cx="150" cy="536" r="13" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
+      <circle cx="220" cy="530" r="13" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
+      <rect x="77" y="543" width="6" height="20" fill="#3a2418"/><rect x="147" y="549" width="6" height="20" fill="#3a2418"/><rect x="217" y="543" width="6" height="20" fill="#3a2418"/>
+    </g>
+    <!-- the banquette booths -->
+    <g>
+      <rect x="300" y="330" width="150" height="64" rx="10" fill="#7a1f2b" stroke="#571420" stroke-width="3"/>
+      ${[316, 346, 376, 406].map((bx) => `<circle cx="${bx}" cy="352" r="4" fill="#571420"/>`).join("")}
+      <rect x="310" y="394" width="130" height="26" rx="8" fill="#9a2f3d"/>
+      <rect x="294" y="368" width="14" height="44" rx="6" fill="#571420"/>
+      <rect x="442" y="368" width="14" height="44" rx="6" fill="#571420"/>
+      <circle cx="375" cy="452" r="19" fill="#3d2f24"/>
+      <rect x="371" y="471" width="8" height="22" fill="#2b211a"/>
+      <text x="375" y="458" text-anchor="middle" font-size="11">🥂</text>
+      <text x="375" y="516" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">BOOTHS &amp; TUFTED BANQUETTES</text>
+      <text x="375" y="528" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">seats around 40 · the Map Room upstairs for private parties</text>
+    </g>
+    <!-- the kitchen window -->
+    <g>
+      <rect x="490" y="330" width="120" height="80" rx="6" fill="#2b2d42" stroke="#e8c872" stroke-width="2"/>
+      <rect x="500" y="340" width="100" height="44" rx="4" fill="#3a2f28"/>
+      <text x="550" y="368" text-anchor="middle" font-size="15">🍳</text>
+      <text x="550" y="398" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">a window over the kitchen</text>
+      <text x="550" y="430" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c872">IKAN BAKAR · NGO HIANG</text>
+      <text x="550" y="442" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">fish in banana leaf · bean-curd rolls · chạo tôm</text>
+      <text x="550" y="470" text-anchor="middle" font-size="12">🌶️</text>
+    </g>
+    <!-- oyster sunday & the chef's dessert -->
+    <g>
+      <rect x="640" y="330" width="110" height="140" rx="6" fill="#2b211a" stroke="#1f1712" stroke-width="3"/>
+      <text x="695" y="368" text-anchor="middle" font-size="16">🦪</text>
+      <text x="695" y="392" text-anchor="middle" font-size="13">🍾</text>
+      <rect x="652" y="404" width="86" height="24" rx="5" fill="#12352b"/>
+      <text x="695" y="420" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e8c872">OYSTER SUNDAY $75</text>
+      <text x="695" y="446" text-anchor="middle" font-family="Arial" font-size="6.3" fill="#9fc3cd">a dozen oysters, nam jims</text>
+      <text x="695" y="456" text-anchor="middle" font-family="Arial" font-size="6.3" fill="#9fc3cd">+ prosecco · Early Bird $63</text>
+      <text x="695" y="482" text-anchor="middle" font-size="11">🍮</text>
+    </g>
+    <!-- the Bali tribute poster -->
+    <g>
+      <rect x="60" y="120" width="150" height="70" rx="6" fill="#12352b" stroke="#e8c872" stroke-width="2.5"/>
+      <text x="135" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f2ead6">REMEMBERING THE ORIGINAL</text>
+      <text x="135" y="155" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">LOLOAN · PETITENGET, BALI</text>
+      <text x="135" y="168" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#f2ead6">BUILT IN 2004</text>
+      <text x="135" y="182" text-anchor="middle" font-family="Arial" font-size="6" fill="#a8dadc">“ingat” means take care 🌺</text>
+    </g>`;
+  }
+
+  function loloanHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto Princess St W"),
+      { x: 190, emoji: "🍸", label: "Order at the lobby bar", fn: () => {
+          if (!st.done.loloanDrink) { st.done.loloanDrink = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
+          toast("🍸 You order the <b>Ingat Loloan Bali — $18</b>: gin, wildflower honey, fresh kunyit, mint, tamarind and grapefruit — remembering the original Loloan built in Petitenget in 2004. “Ingat” means take care. +2 🪙");
+        } },
+      { x: 320, emoji: "📜", label: "Read the signature board", fn: () => {
+          toast("📜 The signatures are postcards from hotel bars: <b>Pho Thoi Trang $18</b> (The Metropole, Hanoi — bourbon, pho spices, nam plaa, Thai basil, bird's eye chili) · <b>Mona Lisa $20</b> (The Bamboo Bar, Bangkok) · <b>Pegu Club $16</b> (Strand Hotel, Yangon — created for the British officers of Burma) · and the Butterfly Pea Flower Martini that turns blue to violet with the lychee sidecar.");
+        } },
+      { x: 450, emoji: "🛋️", label: "Take a booth", fn: () => {
+          toast("🛋️ Elegant booths and button-tufted banquettes, seats around 40 — with a well-placed window over the kitchen, and the <b>Map Room</b> upstairs for private parties (reservations &amp; menu consultation in advance). Dinner from 5 p.m.; the bar runs till 1 a.m. Friday &amp; Saturday.");
+        } },
+      { x: 560, emoji: "🍳", label: "Watch the kitchen pass", fn: () => {
+          toast("🍳 Through the window: <b>Ikan Bakar</b> — fish marinated in aromatic spice paste, grilled in banana leaf, jasmine rice and sambal tomat — plus ngo hiang, chạo tôm on sugarcane, okoy fritters and the dark toasted-coconut Sop Kambing. Heat and flavour in equal parts, the way the warungs do it.");
+        } },
+      { x: 695, emoji: "🦪", label: "Check Oyster Sunday", fn: () => {
+          if (!st.done.loloanOyster) { st.done.loloanOyster = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
+          toast("🦪 <b>Oyster Sunday — $75</b>: a dozen oysters with a selection of nam jims and toppings, plus a bottle of prosecco. And Monday to Thursday, the <b>Early Bird</b> three-course prix fixe runs 5–6 p.m. for $63. “Because Sundays are better with oysters and bubbly.” +1 🪙");
         } },
     ];
   }
@@ -5913,6 +6043,30 @@
     <rect x="0" y="592" width="960" height="48" fill="#9a94a8"/>
     <path d="M0 616 L960 616" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>
     ${kingBackRow()}
+    <!-- round 129: the Marsland building — 14 Princess St W: the seven-storey former bowling alley next to the MacGregor Albert heritage district, home of Loloan Lobby Bar (Suite 509) -->
+    <g transform="translate(6 0)">
+      <rect x="0" y="200" width="48" height="360" fill="#6d5844"/>
+      <rect x="-2" y="192" width="52" height="10" rx="2" fill="#4a3a2c"/>
+      ${[0, 1, 2, 3, 4, 5].map((f) => [5, 19, 33].map((wx, c) => `<rect x="${wx}" y="${212 + f * 44}" width="10" height="26" rx="1.5" fill="${(f + c) % 3 === 0 ? "#ffd97a" : "#2b2d42"}" opacity="${(f + c) % 3 === 0 ? "0.95" : "0.85"}"/>`).join("")).join("")}
+      <rect x="0" y="490" width="48" height="70" fill="#3d2f24"/>
+      <rect x="4" y="498" width="18" height="30" rx="2" fill="#cfe8f7" opacity=".85"/>
+      <rect x="26" y="498" width="18" height="30" rx="2" fill="#cfe8f7" opacity=".85"/>
+      <rect x="19" y="530" width="10" height="30" rx="2" fill="#1f1a14"/>
+      <circle cx="27" cy="545" r="1.2" fill="#e8c872"/>
+      <text x="24" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#e8dcc0">14 PRINCESS ST W</text>
+      <!-- the Loloan blade on the tower face -->
+      <rect x="10" y="340" width="28" height="112" rx="3" fill="#12352b" stroke="#e8c872" stroke-width="1.6"/>
+      <text x="24" y="358" text-anchor="middle" font-size="10">🍸</text>
+      <text x="24" y="372" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6" fill="#e8c872">LOLOAN</text>
+      <text x="24" y="382" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="4.8" fill="#f2ead6">LOBBY BAR</text>
+      <path d="M14 390 h20" stroke="#e8c872" stroke-width="1" opacity=".7"/>
+      <text x="24" y="400" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.4" fill="#f2ead6">14 PRINCESS ST W</text>
+      <text x="24" y="409" text-anchor="middle" font-family="Arial" font-size="4.2" fill="#a8dadc">SUITE 509 · MARSLAND</text>
+      <text x="24" y="418" text-anchor="middle" font-family="Arial" font-size="4.2" fill="#e8c872">SOUTHEAST ASIAN</text>
+      <text x="24" y="427" text-anchor="middle" font-family="Arial" font-size="4.2" fill="#f2ead6">COCKTAILS · DINING</text>
+      <text x="24" y="436" text-anchor="middle" font-family="Arial" font-size="4.2" fill="#a8dadc">BAR TILL 1 AM FRI &amp; SAT</text>
+      <text x="24" y="447" text-anchor="middle" font-size="7">🌺</text>
+    </g>
     <!-- round 113: every storefront now stands at its real spot along King St N —
          walk east and you walk south down the street. The Huether (59) anchors the
          middle of the block; Watami (14) sits down at the King St S seam. -->
@@ -7430,7 +7584,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9711,7 +9865,7 @@
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Plutus Greek 247 (scratch-made Greek food, same plaza by Central St) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
-      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · The Long Haul Barber Co. 26 Regina St N (traditional cuts &amp; classic shaves, est. 2026) · Carnegie Library 40 Albert St (1905)</p>
+      <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Loloan Lobby Bar 14 Princess St W (Southeast Asian lobby bar, the Marsland building) · Seven Shores 10 Regina St N · The Long Haul Barber Co. 26 Regina St N (traditional cuts &amp; classic shaves, est. 2026) · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
       <div style="height:8px"></div>
@@ -10410,6 +10564,7 @@
     rosies: { svg: rosiesSvg, hotspots: rosiesHotspots },
     plutus: { svg: plutusSvg, hotspots: plutusHotspots },
     longhaul: { svg: longHaulSvg, hotspots: longHaulHotspots },
+    loloan: { svg: loloanSvg, hotspots: loloanHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },

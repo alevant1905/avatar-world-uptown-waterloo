@@ -684,7 +684,18 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 💈 Round 128 — The Long Haul Barber Co., 26 Regina St N: traditional barbering, “an experience, not a chore” (latest)
+## 🍸 Round 129 — Loloan Lobby Bar, 14 Princess St W Suite 509: Southeast Asian lobby bar in the Marsland building (latest)
+
+**Uptown's upscale cocktail lounge joins the map — with its real Bali tribute, its real hotel-bar cocktail menu and its real dining menus:**
+
+- 📍 **The real room, verified** — Loloan Lobby Bar, **14 Princess St W, Suite 509** (loloanlobbybar.com, Explore Waterloo, eatdrink.ca): it lives in **the Marsland building** — the seven-storey former bowling alley next to the MacGregor Albert heritage district (City of Waterloo Uptown Public Realm Strategy) — so the game raises a proper **seven-storey tower with lit windows** at the Albert/King seam, blade reading *LOLOAN LOBBY BAR · 14 PRINCESS ST W · SUITE 509 · SOUTHEAST ASIAN · BAR TILL 1 AM FRI & SAT*. A tribute to the original Loloan built in **Petitenget, Bali in 2004**, inspired by the iconic lobby bars of Southeast Asia.
+- 🍸 **The real signature menu — postcards from hotel bars** — **Ingat Loloan Bali $18** (gin, wildflower honey, fresh kunyit, mint, tamarind, grapefruit — “ingat” means take care) · **Pho Thoi Trang $18** (The Metropole Hotel, Hanoi — bourbon, pho spices, lime nam plaa, Thai basil, bird's eye chili) · **Mona Lisa $20** (The Bamboo Bar, Mandarin Oriental, Bangkok) · **Bo.lan Hattan $18** · **Code 55 and 2 Bulat Majestic Hotel KL $20** (“A long story, ask your bartender”) · **Butterfly Pea Flower Martini $18** (Siam Kempinski — blue to violet with the lychee sidecar) · **Pegu Club Strand Hotel Yangon $16** (created for the British officers of Burma) · **Straits Sling $16** & **Under Bridge $16** (The Press Club, Hanoi) — plus 27 classics at $16 and an extensive whiskey, tequila & mezcal list.
+- 🍽️ **The real dining menus** — **Early Bird** three-course prix fixe Mon–Thu 5–6 p.m. **$63** · **Weekend Tasting** · **Oyster Sunday $75** (a dozen oysters, nam jims & prosecco) · à la carte **Ngo Hiang**, **Chạo Tôm** on sugarcane, **Okoy** fritters, **Sop Kambing** (Sulu-Sabah coconut goat soup), mains like **Ikan Bakar** in banana leaf, and the chef's dessert.
+- 🏛️ **The real people & the room** — GM/head chef **Paul Boehmer** (Langdon Hall & Three Small Rooms apprenticeships, Bhima's Warung 1994, five years in Bali), chef **Jon Rennie**, certified sommelier **Wes Klassen**; elegant booths & tufted banquettes for ~40, a window over the kitchen, and the **Map Room** upstairs for private parties. Parking tip straight from their site: free at the Marsland Centre (BMO) or the Public Library after 5 p.m.
+- 🛂 **The passport grows to 55 stamps** — Loloan is the 55th; the kiosk's AROUND TOWN line now pairs it with the Purrk Cat Café on Princess St.
+- ✅ New test129 suite (24 checks) + passport suites re-pointed to 55 + full battery re-run: all green (**35 suites**).
+
+## 💈 Round 128 — The Long Haul Barber Co., 26 Regina St N: traditional barbering, “an experience, not a chore”
 
 **Uptown's new barbershop joins the Regina side of the seam — with Frank Rimer's real story, his real house rules and his real shelf:**
 
