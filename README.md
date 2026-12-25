@@ -684,7 +684,18 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## ❄️ Round 122 — Uptown Now: winter 2026, what's actually on 🕰️ (latest)
+## ☕ Round 123 — Second Cup Café, 255 King St N: Uptown's first, with the real menu (latest)
+
+**One of Uptown's verified 2026 newcomers is now a place you can walk into — and order at:**
+
+- 📍 **The real shop, verified** — Second Cup Café, **255 King St N, Unit 1** (secondcup.com, Google, The Record, localopenings.ca): the chain's **first Uptown Waterloo location**, opened **April 2, 2026**, owned & operated by local franchisees **Anil & Minal Pablani** — open **every day 7 a.m.–9 p.m.**, rated **4.6★**. It stands at the north-end gateway of King St N, just past Morty's 272, with a dark-espresso facade, gold-trimmed windows and a 255 King St N · Unit 1 sign.
+- 📜 **The real menu, prices included** — Caffe Latte $5.75 · Cappuccino $5.75 · Flat White $5.75 · Americano $4.65 · Espresso $3.45 · **Vanilla Bean Latte $6.55** (pure Madagascar vanilla) · Caramel Corretto $6.55 · Moccaccino $6.15 · **Cinnamon Toast Latte $7.05** & Iced Eggnog Latte $7.05 (holiday) · London Fog $5.95 · Chai Latte $6.45 · Matcha Tea Latte $6.45 · Hot Chocolates $5.45 · **Flash Cold Brew $5.35** (brewed directly over ice) · Frappés $6.75–6.95 · **FroCho® $6.95** · Brewed Coffee $3.25 (Fairly Traded, 99% Rainforest Alliance) · food: Turkey & Swiss on Ciabatta $10.55, Maple Bacon Bagel Breakfast Sandwich $9.35, Cake Slice of the Day $9.45 and more.
+- 🕰️ **The brand story** — Second Cup began in **August 1975** as a mall kiosk selling six coffee blends; 130+ cafés within five years; **50 years of Canadian coffee** in 2025; now 155 cafés in 13 countries. The grand-opening trivia lives in the menu modal: April 2, 2026, 11 a.m., discounts all day, the **first 50 customers 1–2 p.m. got a complimentary coffee**, with MP Bardish Chagger, Mayor Dorothy McCabe and Councillor Julie Wright in attendance.
+- 🏠 **Inside** — the espresso bar (order a Vanilla Bean Latte, +2 🪙), the pastry case, a menu board with real prices (+1 🪙), the **cozy corner** — "a second home" — and the **Join the Club** poster (+1 🪙).
+- 🛂 **The passport grows to 49 stamps** — Second Cup is the 49th; the King St N kiosk directory now lists it at the north end, and the **Uptown Now** winter guide already knew about it.
+- ✅ New test123 suite (26 checks) + passport suites re-pointed to 49 + full battery re-run: all green (**29 suites**).
+
+## ❄️ Round 122 — Uptown Now: winter 2026, what's actually on 🕰️
 
 **The game now carries the real, verified current-information layer for Uptown Waterloo this winter:**
 

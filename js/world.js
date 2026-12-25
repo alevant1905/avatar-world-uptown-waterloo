@@ -30,6 +30,7 @@
     { id: "logschool", x: 4440, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
     { id: "roost", x: 1405, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
     { id: "rebel", x: 1420, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
+    { id: "secondcup", x: 1104, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -639,6 +640,140 @@
         } },
       { x: 710, emoji: "🙋", label: "Chat with the crew", fn: () => {
           toast("🙋 “Best record store in KW” — the crew knows every crate by heart and will pull anything you ask for.");
+        } },
+    ];
+  }
+
+  /* ---------------- round 123: Second Cup Café — 255 King St N, Uptown's first (opened April 2, 2026) ---------------- */
+  function openSecondCup() {
+    showModal(`<div class="result"><div class="big-emoji">☕🕰️</div>
+      <h2>Second Cup Café</h2>
+      <p class="mini-sub"><b>255 King St N, Unit 1, Uptown Waterloo</b> — the coffee chain's <b>first Uptown Waterloo location</b>, opened <b>April 2, 2026</b> and owned &amp; operated by local franchisees <b>Anil &amp; Minal Pablani</b>. Open <b>every day 7 a.m.–9 p.m.</b>, rated <b>4.6★</b> — and Second Cup itself has been brewing since <b>1975</b>, when it started as a shopping-mall kiosk selling six blends of coffee beans.</p>
+      <button class="big-btn" id="in-secondcup">🚪 Step inside &amp; order</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="secondcup-menu">📜 The real menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-secondcup").addEventListener("click", () => enterInterior("secondcup"));
+    $("#secondcup-menu").addEventListener("click", () => { closeModal(); secondcupMenuModal(); });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function secondcupMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">📜☕</div>
+      <h2>Second Cup — the real menu</h2>
+      <p class="tiny"><b>LATTES &amp; ESPRESSO:</b> Caffe Latte $5.75 · Cappuccino $5.75 · Flat White $5.75 (8 oz) · Americano $4.65 · Espresso $3.45 · <b>Vanilla Bean Latte $6.55</b> (pure Madagascar vanilla) · Caramel Corretto $6.55 · Moccaccino $6.15 (whipped cream) · <b>Cinnamon Toast Latte $7.05</b> (caramelized sugar &amp; sweet cinnamon, caramel snowflake drizzle — a holiday favourite) · Iced Eggnog Latte $7.05.</p>
+      <p class="tiny"><b>TEA &amp; HOT CHOCOLATE:</b> London Fog $5.95 · Chai Latte $6.45 (Bandung-region black tea, high cinnamon &amp; cardamom) · Honey Vanilla Tea Latte $6.55 · Matcha Tea Latte $6.45 (Japanese-style matcha + Chinese Sencha, with honey) · Classic / White / Vanilla Bean Hot Chocolate $5.45 (all with whipped cream).</p>
+      <p class="tiny"><b>COLD &amp; BLENDED:</b> <b>Flash Cold Brew $5.35</b> — brewed directly over ice, smoother than iced coffee · Mocca &amp; Vanilla Bean Flash Cold Brew $5.75 · Oatmilk Mocca Flash Cold Brew $5.95 · Iced Latte $5.75 · Iced Vanilla Bean Latte $6.55 · Iced Caramel Corretto $6.55 · Iced Cinnamon Toast Latte $7.05 · Espresso Frappé $6.75 · Caramel / Mocca / Vanilla Bean Frappé $6.95 · <b>FroCho® $6.95</b> (their exclusive cocoa-and-vanilla blend) · White Chocolate Mint FroCho (holiday) · Matcha Tea Frappé $6.95.</p>
+      <p class="tiny"><b>BREWED &amp; TEA:</b> Brewed Coffee $3.25 — Fairly Traded, 99% Rainforest Alliance Certified™ · Medium Coffee $3.45 (today's feature dark roast) · Brewed Tea $3.35 — whole leaf, from an Ethical Tea Partnership member.</p>
+      <p class="tiny"><b>FOOD:</b> Turkey &amp; Swiss on Ciabatta with pesto mayo $10.55 · Ham &amp; Cheese Melt with honey mustard $9.35 · Classic 3 Cheese Melt with mayonnaise &amp; sun-dried tomatoes $8.85 · Maple Bacon Bagel Breakfast Sandwich $9.35 · Egg &amp; Sausage Breakfast Sandwich $6.75 · Bar-Brownie $5.55 · Cake Slice of the Day $9.45 — plus scones, muffins, croissants, cookies, banana loaf, bagels with cream cheese and egg breakfasts on naan or an English muffin (some items vary by location).</p>
+      <p class="tiny">☕ The story: Second Cup opened in <b>August 1975</b> as a mall kiosk selling six blends of coffee beans; within five years there were 130+ cafés across Canada, and in 2025 the brand celebrated <b>50 years of Canadian coffee</b> — now 155 cafés in 13 countries. At the Uptown Waterloo grand opening (<b>April 2, 2026, 11 a.m.</b>) there were discounts all day and the first 50 customers between 1–2 p.m. got a complimentary coffee, with MP Bardish Chagger, Mayor Dorothy McCabe and Councillor Julie Wright in attendance. 💛</p>
+      <button class="big-btn" id="rok">Back</button></div>`);
+    $("#rok").addEventListener("click", () => { closeModal(); openSecondCup(); });
+  }
+
+  function secondcupSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#2a211b" : "#f5ead6";
+    const floor = night ? "#3a2a1e" : "#8a5a3c";
+    const ink = night ? "#f2e8d5" : "#3a2a20";
+    const rows = [
+      ["Vanilla Bean Latte — Madagascar vanilla", "$6.55"],
+      ["Caramel Corretto", "$6.55"],
+      ["Cappuccino · Caffe Latte · Flat White", "$5.75"],
+      ["London Fog · Matcha Tea Latte", "$5.95"],
+      ["Flash Cold Brew — brewed over ice", "$5.35"],
+      ["FroCho® · Frappés", "$6.95"],
+      ["Brewed Coffee — Fairly Traded", "$3.25"],
+    ];
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="${ink}">☕ SECOND CUP CAFÉ</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#c9a227">255 KING ST N · UNIT 1 · UPTOWN WATERLOO · BREWED SINCE 1975</text>
+    <!-- the menu board -->
+    <g>
+      <rect x="252" y="84" width="276" height="152" rx="8" fill="#171310" stroke="#c9a227" stroke-width="2.5"/>
+      <text x="390" y="103" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#f2e8d5">MENU · REAL PRICES</text>
+      ${rows.map(([n, p], i) => `<text x="266" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#e8dcc0">${n}</text><text x="514" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
+    </g>
+    <!-- the espresso bar -->
+    <g>
+      <rect x="40" y="382" width="210" height="14" rx="5" fill="#5d452c"/>
+      <rect x="48" y="396" width="194" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="66" y="330" width="96" height="52" rx="6" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
+      <rect x="76" y="340" width="20" height="14" rx="3" fill="#8a8a99"/>
+      <rect x="104" y="340" width="20" height="14" rx="3" fill="#8a8a99"/>
+      <path d="M86 354 v10 M114 354 v10" stroke="#d8d8e2" stroke-width="3" stroke-linecap="round"/>
+      <path d="M148 342 q14 -6 12 12" stroke="#8a8a99" stroke-width="2.5" fill="none"/>
+      <rect x="176" y="338" width="30" height="44" rx="4" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
+      <circle cx="191" cy="332" r="10" fill="#5d452c" stroke="#46586a" stroke-width="2"/>
+      ${[[214, "#f2e8d5"], [226, "#f2e8d5"], [238, "#ffd166"]].map(([cx2, c]) => `<rect x="${cx2}" y="368" width="10" height="14" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join("")}
+      <text x="145" y="442" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">ESPRESSO BAR</text>
+      <text x="145" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">“the owner is very friendly” — every review, basically</text>
+      <text x="60" y="316" font-size="16">🧑</text>
+    </g>
+    <!-- the pastry case -->
+    <g>
+      <rect x="290" y="360" width="160" height="150" rx="6" fill="rgba(157,184,207,.28)" stroke="#c9a227" stroke-width="2.5"/>
+      <path d="M290 412 h160 M290 462 h160" stroke="#c9a227" stroke-width="1.6" opacity=".7"/>
+      <text x="310" y="404" font-size="16">🥐</text><text x="345" y="404" font-size="16">🧁</text><text x="380" y="404" font-size="16">🍪</text><text x="415" y="404" font-size="16">🍌</text>
+      <text x="310" y="454" font-size="15">🥯</text><text x="345" y="454" font-size="15">🍰</text><text x="380" y="454" font-size="15">🥪</text><text x="415" y="454" font-size="15">🍫</text>
+      <rect x="304" y="486" width="132" height="18" rx="4" fill="#171310"/>
+      <text x="370" y="499" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">BAKES · SCONES · CAKE SLICE $9.45</text>
+    </g>
+    <!-- the window & the cozy corner -->
+    <g>
+      <rect x="560" y="110" width="176" height="150" rx="8" fill="${night ? "#1a2440" : "#bfe0f5"}" stroke="#5d452c" stroke-width="4"/>
+      <path d="M648 110 v150 M560 185 h176" stroke="#5d452c" stroke-width="3"/>
+      ${night
+        ? `<circle cx="700" cy="140" r="12" fill="#f6f2e6"/><circle cx="590" cy="150" r="1.6" fill="#fff"/><circle cx="620" cy="132" r="1.4" fill="#fff"/><circle cx="676" cy="168" r="1.4" fill="#fff"/>`
+        : `<circle cx="700" cy="142" r="14" fill="#ffd166" opacity=".9"/><path d="M575 235 h60 l14 -18 h44 l12 18 h50" stroke="#7fa8c9" stroke-width="5" fill="none" opacity=".7"/>`}
+      <text x="648" y="250" text-anchor="middle" font-family="Arial" font-size="7" fill="${night ? "#9fc3cd" : "#3e6a8a"}">KING STREET, FROM UNIT 1</text>
+      <rect x="486" y="420" width="104" height="92" rx="14" fill="#7b2cbf" stroke="#5a189a" stroke-width="3"/>
+      <rect x="496" y="436" width="84" height="40" rx="10" fill="#9d4edd"/>
+      <rect x="478" y="470" width="16" height="42" rx="7" fill="#5a189a"/>
+      <rect x="582" y="470" width="16" height="42" rx="7" fill="#5a189a"/>
+      <circle cx="622" cy="470" r="22" fill="#5d452c"/>
+      <rect x="618" y="492" width="8" height="26" fill="#4a3624"/>
+      <text x="622" y="452" text-anchor="middle" font-size="13">☕</text>
+      <path d="M470 350 v70" stroke="#46586a" stroke-width="3"/><path d="M452 350 h36 l-8 -18 h-20 Z" fill="#ffd166"/>
+      <text x="538" y="540" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#f2e8d5">THE COZY CORNER — A SECOND HOME</text>
+    </g>
+    <!-- the club poster -->
+    <g>
+      <rect x="628" y="290" width="112" height="64" rx="6" fill="#ffd166" stroke="#c9a227" stroke-width="2.5"/>
+      <text x="684" y="312" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#3a2a20">JOIN THE CLUB 💛</text>
+      <text x="684" y="326" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#5d452c">member offers &amp;</text>
+      <text x="684" y="336" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#5d452c">exclusive contests</text>
+      <text x="684" y="348" text-anchor="middle" font-family="Arial" font-size="6" fill="#5d452c">155 cafés · 13 countries</text>
+    </g>`;
+  }
+
+  function secondcupHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 170, emoji: "☕", label: "Order at the espresso bar", fn: () => {
+          if (!st.done.secondcupOrder) { st.done.secondcupOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+          toast("☕ You order a <b>Vanilla Bean Latte</b> — pure Madagascar vanilla, creamy and smooth. The call button dings and the staff hand it over with a muffin-level smile. +2 🪙");
+        } },
+      { x: 320, emoji: "🥐", label: "Check the pastry case", fn: () => {
+          toast("🥐 The case: scones, muffins, croissants, cookies and banana loaf — plus breakfast sandwiches on naan or an English muffin, and the Cake Slice of the Day at $9.45.");
+        } },
+      { x: 430, emoji: "📜", label: "Read the menu board", fn: () => {
+          if (!st.done.secondcupMenu) { st.done.secondcupMenu = true; GameAPI.save(); addCoins(1); }
+          toast("📜 Real prices on the board: Espresso $3.45 · Brewed Coffee $3.25 (Fairly Traded, 99% Rainforest Alliance) · Cappuccino $5.75 · Flash Cold Brew $5.35 · FroCho $6.95. +1 🪙");
+        } },
+      { x: 550, emoji: "🛋️", label: "Sink into the cozy corner", fn: () => {
+          toast("🛋️ You settle into the purple armchair with your latte. Second Cup cafés are meant to be a <b>second home</b> — and this one is built for the daily rhythm of Uptown: morning coffee, afternoon meet-up, evening study spot.");
+        } },
+      { x: 680, emoji: "💛", label: "Join the Club", fn: () => {
+          if (!st.done.secondcupClub) { st.done.secondcupClub = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+          toast("💛 You join the Club — member offers and exclusive contests, plus the occasional complimentary coffee on grand-opening days. +1 🪙");
         } },
     ];
   }
@@ -5167,6 +5302,25 @@
       <text x="12" y="536" font-size="10">👗</text>
       <text x="70" y="536" font-size="10">📻</text>
     </g>
+    <!-- round 123: Second Cup Café — 255 King St N, Unit 1: Uptown Waterloo's first Second Cup, opened April 2, 2026 -->
+    <g transform="translate(168 0)">
+      <rect x="0" y="330" width="80" height="230" fill="#2b2320"/>
+      <rect x="-3" y="322" width="86" height="12" rx="3" fill="#171310"/>
+      <rect x="0" y="334" width="80" height="34" fill="#171310"/>
+      <text x="40" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#f2e8d5">SECOND CUP</text>
+      <text x="40" y="358" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#c9a227">255 KING ST N · UNIT 1</text>
+      <rect x="4" y="376" width="30" height="56" rx="3" fill="#3a2f28" stroke="#c9a227" stroke-width="1.4"/>
+      <text x="19" y="402" text-anchor="middle" font-size="14">☕</text>
+      <text x="19" y="424" text-anchor="middle" font-size="9">🥐</text>
+      <rect x="46" y="376" width="30" height="56" rx="3" fill="#3a2f28" stroke="#c9a227" stroke-width="1.4"/>
+      <text x="61" y="402" text-anchor="middle" font-size="14">🍵</text>
+      <text x="61" y="424" text-anchor="middle" font-size="9">🧁</text>
+      <rect x="27" y="444" width="26" height="116" rx="3" fill="#171310" stroke="#c9a227" stroke-width="1.4"/>
+      <circle cx="48" cy="502" r="2.4" fill="#c9a227"/>
+      <text x="40" y="476" text-anchor="middle" font-size="11">☕</text>
+      <text x="8" y="536" font-size="9">🪑</text>
+      <text x="62" y="536" font-size="9">💛</text>
+    </g>
     <g transform="translate(107 0)">${timHortonsStore()}</g>
     ${heritageStore(895, 100, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [900], extra: `<g><rect x="924" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="950" y="350" text-anchor="middle" font-size="15">🍣</text><text x="950" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text></g>` })}
     ${heritageStore(820, 100, 340, { wall: "#e4eede", trim: "#fffdf5", base: "#c2d4bc", sign: "Seven Shores", signBg: "#588157", signFg: "#ffffff", sub: "COMMUNITY OWNED · EST. 2007", door: "#3f5d40", awning: "#588157", addr: "10 REGINA ST N", display: ["🥮", "🧁", "🥐", "🍪"] })}
@@ -6573,7 +6727,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -8851,7 +9005,7 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END (King St N): Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
+      <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
@@ -9546,6 +9700,7 @@
     logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
     roost: { svg: roostSvg, hotspots: roostHotspots },
     rebel: { svg: rebelSvg, hotspots: rebelHotspots },
+    secondcup: { svg: secondcupSvg, hotspots: secondcupHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
