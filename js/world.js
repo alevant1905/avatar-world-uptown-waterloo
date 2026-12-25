@@ -33,6 +33,7 @@
     { id: "secondcup", x: 1104, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
     { id: "madras", x: 1978, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
     { id: "crown", x: 1481, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
+    { id: "rosies", x: 1927, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -1010,6 +1011,130 @@
         } },
       { x: 690, emoji: "🛗", label: "Peek at the Empire Lounge", fn: () => {
           toast("🛗 Upstairs waits the Empire Lounge — more seating, big TVs, and a quieter corner of the same night. The rebrand's biggest upgrade, according to the people who were there on opening weekend.");
+        } },
+    ];
+  }
+
+  /* ---------------- round 126: Rosie's Burgers — 15 King St S, Unit 5, the smash-burger shop (opened Jan 17, 2026) ---------------- */
+  function openRosies() {
+    showModal(`<div class="result"><div class="big-emoji">🍔🍟</div>
+      <h2>Rosie's Burgers</h2>
+      <p class="mini-sub"><b>15 King St S, Unit 5, Uptown Waterloo</b> — the neighbourhood smash-burger shop: handcrafted smashed burgers, golden crinkle fries, poutine, onion rings and handspun shakes. Grand opening <b>Saturday, January 17, 2026</b> — the brand's <b>12th location</b> (113+ more in development), from Happy Belly Food Group. Rosie's was founded in <b>2020 by brothers Daniel &amp; Dustin Gelman</b> and named after their grandmother — "the classics were made classic for a reason." Open daily <b>11 a.m.–9 p.m.</b>, Fri &amp; Sat till <b>2 a.m.</b> Rated <b>4.6★</b>. ☎ 519-747-5555.</p>
+      <button class="big-btn" id="in-rosies">🚪 Step inside &amp; order</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rosies-menu">📜 The real menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-rosies").addEventListener("click", () => enterInterior("rosies"));
+    $("#rosies-menu").addEventListener("click", () => { closeModal(); rosiesMenuModal(); });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function rosiesMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">📜🍔</div>
+      <h2>Rosie's — the real menu</h2>
+      <p class="tiny"><b>BURGERS</b> (each also sold as a single): <b>The Rosie $13.00</b> (single $9.00) · <b>The BBQ $13.00</b> (single $9.00) · <b>The Classic $13.00</b> (single $9.00) · <b>The Party $13.00</b> (single $9.00) — and yes, there's a veggie smashburger too, the reviewers swear by it.</p>
+      <p class="tiny"><b>CHICKEN:</b> The Original Chicken Sando $12.00 · The Spicy Chicken Sando $12.00 · Popcorn Chicken $10.00 (the "sleeper hit" of the reviews — real cuts of chicken, just the right heat).</p>
+      <p class="tiny"><b>DIPS — $0.99 each:</b> Rosie's Sauce · Sweet &amp; Spicy · Buttermilk Ranch · Honey Mustard · BBQ Sauce · Gravy.</p>
+      <p class="tiny"><b>SIDES:</b> Fries $6.00 (crinkle-cut, crispy outside, soft inside) · Rings $7.00 · Half &amp; Half $7.00 · Poutine $9.00 (good cheese curds, good gravy).</p>
+      <p class="tiny"><b>SWEETS:</b> Dad's Banana Pudding — small $7.00, large $13.00 · Rosie's Chocolate Chip Cookie $3.00 (with a sneaky bit of salt that pops the chocolate) · Handspun Shakes $7.00 — strawberry is the classic.</p>
+      <p class="tiny">🍔 The story: Rosie's is named after the Gelman brothers' grandmother, a woman with an incredible ability for making anyone feel at home — "It's always family first." No fuss, no muss: fresh, honest ingredients that speak for themselves, and catering for offices, birthdays and weddings. rosiesburgers.ca ☎ 519-747-5555 🍟</p>
+      <button class="big-btn" id="rok">Back</button></div>`);
+    $("#rok").addEventListener("click", () => { closeModal(); openRosies(); });
+  }
+
+  function rosiesSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#2e1f24" : "#fdf1e3";
+    const floor = night ? "#33241a" : "#8a5a3c";
+    const ink = night ? "#fdeedd" : "#7a1f1f";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${ink}">🍔 ROSIE'S BURGERS</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#c8402e">15 KING ST S · UNIT 5 · JUST THE CLASSICS · UPTOWN WATERLOO</text>
+    <!-- the menu board -->
+    <g>
+      <rect x="250" y="84" width="280" height="150" rx="8" fill="#7a1f1f" stroke="#ffd166" stroke-width="2.5"/>
+      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">MENU · JUST THE CLASSICS</text>
+      ${[["The Rosie · The BBQ · The Classic · The Party", "$13.00"], ["Singles of all four", "$9.00"], ["Chicken Sando (original or spicy)", "$12.00"], ["Popcorn Chicken — the sleeper hit", "$10.00"], ["Crinkle Fries · Rings · Half &amp; Half", "$6–7"], ["Poutine · Dad's Banana Pudding", "$9.00"], ["Handspun Shakes · Cookie $3.00", "$7.00"]].map(([n, p], i) => `<text x="264" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#fdeedd">${n}</text><text x="516" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
+    </g>
+    <!-- the smash griddle -->
+    <g>
+      <rect x="40" y="382" width="200" height="14" rx="5" fill="#5d452c"/>
+      <rect x="48" y="396" width="184" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="70" y="344" width="110" height="30" rx="6" fill="#2b2d42" stroke="#8a8a99" stroke-width="2.5"/>
+      ${[[86, "🍔"], [124, "🍔"], [160, "🍔"]].map(([bx, e]) => `<text x="${bx}" y="366" text-anchor="middle" font-size="13">${e}</text>`).join("")}
+      <path d="M186 336 l18 -12" stroke="#d8d8e2" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="208" cy="320" r="6" fill="#8a8a99"/>
+      <text x="140" y="442" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE SMASH GRIDDLE</text>
+      <text x="140" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">patties pressed thin · laced onto the heat · no fuss, no muss</text>
+      <text x="60" y="316" font-size="16">🧑</text>
+    </g>
+    <!-- the fry station -->
+    <g>
+      <rect x="280" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="292" y="392" width="60" height="70" rx="4" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
+      <path d="M300 402 h44 M300 414 h44 M300 426 h44 M300 438 h44 M300 450 h44" stroke="#ffd166" stroke-width="2" opacity=".8"/>
+      <rect x="364" y="392" width="54" height="70" rx="4" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
+      <text x="391" y="432" text-anchor="middle" font-size="16">🍟</text>
+      <text x="355" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">CRINKLE · REGULAR · RINGS</text>
+      <text x="355" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">half &amp; half is the correct answer</text>
+    </g>
+    <!-- the shake & sweets counter -->
+    <g>
+      <rect x="470" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <text x="505" y="430" text-anchor="middle" font-size="20">🥤</text>
+      <text x="560" y="424" text-anchor="middle" font-size="15">🍌</text>
+      <text x="600" y="432" text-anchor="middle" font-size="15">🍪</text>
+      <rect x="484" y="452" width="122" height="26" rx="5" fill="#7a1f1f"/>
+      <text x="545" y="469" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">HANDSPUN SHAKES $7.00</text>
+      <text x="545" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">Dad's banana pudding · cookie with sneaky salt</text>
+    </g>
+    <!-- the cozy booths -->
+    <g>
+      <rect x="650" y="330" width="100" height="60" rx="10" fill="#c8402e" stroke="#8f2a1e" stroke-width="3"/>
+      <rect x="660" y="344" width="80" height="28" rx="8" fill="#e05a48"/>
+      <rect x="644" y="368" width="14" height="40" rx="6" fill="#8f2a1e"/>
+      <rect x="742" y="368" width="14" height="40" rx="6" fill="#8f2a1e"/>
+      <circle cx="700" cy="440" r="20" fill="#5d452c"/>
+      <rect x="696" y="460" width="8" height="24" fill="#4a3624"/>
+      <text x="700" y="446" text-anchor="middle" font-size="12">🍔</text>
+      <text x="700" y="540" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fdeedd">THE COZY BOOTHS</text>
+      <text x="700" y="552" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">small room, big flavours — family first</text>
+    </g>
+    <!-- the family-first poster -->
+    <g>
+      <rect x="60" y="120" width="130" height="64" rx="6" fill="#ffd166" stroke="#c8402e" stroke-width="2.5"/>
+      <text x="125" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#7a1f1f">IT'S ALWAYS</text>
+      <text x="125" y="156" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#7a1f1f">FAMILY FIRST</text>
+      <text x="125" y="172" text-anchor="middle" font-family="Arial" font-size="6" fill="#8f2a1e">named after grandma Rosie 💛</text>
+    </g>`;
+  }
+
+  function rosiesHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St S"),
+      { x: 180, emoji: "🍔", label: "Order at the smash griddle", fn: () => {
+          if (!st.done.rosiesOrder) { st.done.rosiesOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+          toast("🍔 You order <b>The Rosie</b> — $13.00, or $9.00 as a single — handcrafted, smashed thin, laced onto the heat. The griddle hisses: classics were made classic for a reason. +2 🪙");
+        } },
+      { x: 310, emoji: "🍟", label: "Watch the fry station", fn: () => {
+          toast("🍟 Crinkle-cut fries $6.00 — crispy outside, soft inside — plus rings $7.00, poutine $9.00 with good cheese curds and gravy, and half &amp; half $7.00, which is the correct answer.");
+        } },
+      { x: 440, emoji: "🥤", label: "Get a handspun shake", fn: () => {
+          if (!st.done.rosiesShake) { st.done.rosiesShake = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+          toast("🥤 A <b>handspun shake</b>, $7.00 — strawberry is the classic, but the chocolate chip cookie ($3.00, with its sneaky bit of salt) is calling too. +1 🪙");
+        } },
+      { x: 560, emoji: "🍌", label: "Read the sweets board", fn: () => {
+          toast("🍌 Dad's Banana Pudding — small $7.00, large $13.00 — and the popcorn chicken $10.00 that reviewers call the sleeper hit: real cuts of chicken, just the right heat.");
+        } },
+      { x: 690, emoji: "🛋️", label: "Take a booth", fn: () => {
+          toast("🛋️ The room is small and the booths are cozy — the reviewers say best to take out, but the smash burgers are worth the wait. And yes: the veggie smashburger is real. Family first.");
         } },
     ];
   }
@@ -5709,6 +5834,18 @@
       <text x="8" y="536" font-size="9">🪔</text>
       <text x="64" y="536" font-size="9">🍹</text>
     </g>
+    <!-- round 126: Rosie's Burgers blade sign — 15 King St S, Unit 5, the smash-burger shop that opened January 17, 2026 -->
+    <g transform="translate(1005 0)">
+      <rect x="-10" y="366" width="18" height="3.5" fill="#46586a"/>
+      <rect x="-16" y="360" width="36" height="88" rx="3" fill="#c8402e" stroke="#ffd166" stroke-width="1.6"/>
+      <text x="2" y="377" text-anchor="middle" font-size="10">🍔</text>
+      <text x="2" y="390" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7" fill="#fff">ROSIE'S</text>
+      <text x="2" y="400" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.2" fill="#ffd166">BURGERS</text>
+      <path d="M-11 414 h24" stroke="#ffd166" stroke-width="1" opacity=".7"/>
+      <text x="2" y="423" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#fff">15 KING ST S</text>
+      <text x="2" y="432" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">SMASH BURGERS</text>
+      <text x="2" y="441" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">UNIT 5</text>
+    </g>
     ${starbucksStore()}
     <!-- round 101 + round 115: Words Worth Books blade sign — 96 King St S, across from Starbucks (95), at the south end of the King St S row -->
     <g transform="translate(155 0)">
@@ -6994,7 +7131,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9274,7 +9411,7 @@
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
-      <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
+      <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
@@ -9971,6 +10108,7 @@
     secondcup: { svg: secondcupSvg, hotspots: secondcupHotspots },
     madras: { svg: madrasSvg, hotspots: madrasHotspots },
     crown: { svg: crownSvg, hotspots: crownHotspots },
+    rosies: { svg: rosiesSvg, hotspots: rosiesHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },

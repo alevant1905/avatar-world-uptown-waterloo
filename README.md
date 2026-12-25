@@ -684,7 +684,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 👑 Round 125 — Crown Bar & Social, 56 King St N: where Waterloo comes alive (latest)
+## 🍔 Round 126 — Rosie's Burgers, 15 King St S Unit 5: the smash-burger shop that opened January 17, 2026 (latest)
+
+**Uptown's newest burger joint is now a place you can walk into — with its real story and the full real menu:**
+
+- 📍 **The real spot, verified** — Rosie's Burgers, **15 King St S, Unit 5** (rosiesburgers.ca, the Uptown Waterloo BIA, Happy Belly Food Group's press release): **grand opening Saturday, January 17, 2026**, the brand's **12th location** (113+ in development). Founded in **2020 by brothers Daniel & Dustin Gelman** and named after their grandmother — *"It's always family first."* Rated **4.6★**; open daily 11 a.m.–9 p.m., Fri & Sat till 2 a.m. Its red-and-gold blade sign — *ROSIE'S BURGERS · 15 KING ST S · SMASH BURGERS · UNIT 5* — now stands right beside Madras Social on the King St S side of the square.
+- 🍔 **The real menu, section by section** — the four signature burgers, **The Rosie / The BBQ / The Classic / The Party**, all **$13.00** (singles **$9.00**), plus the **veggie smashburger** the reviewers keep confirming · **Original & Spicy Chicken Sando $12.00** and the **Popcorn Chicken $10.00** "sleeper hit" · **dips $0.99 each** — Rosie's Sauce, Sweet & Spicy, Buttermilk Ranch, Honey Mustard, BBQ, Gravy · crinkle-cut **Fries $6.00**, Onion Rings $7.00, **Half & Half $7.00**, **Poutine $9.00** · sweets — **Dad's Banana Pudding** ($7.00 small / $13.00 large), the chocolate-chip cookie with its *"sneaky bit of salt"* $3.00, and **Handspun Shakes $7.00** (strawberry classic). Catering for offices, birthdays & weddings.
+- 🍳 **Inside** — the **smash griddle** at the front (order The Rosie, +2 🪙, then a single for +2 more), the fry station (crinkle-cut fries, half & half poutine, +1 🪙), the **handspun shake machine** (+1 🪙), the sweets board (banana pudding, cookie & popcorn chicken), the cozy booths, and the **"family first" poster** by the door — because it's a family name, not just a sign.
+- 🛂 **The passport grows to 52 stamps** — Rosie's is the 52nd; the kiosk's KING ST S line now reads *Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026)*.
+- ✅ New test126 suite (24 checks) + passport suites re-pointed to 52 + full battery re-run: all green (**32 suites**).
+
+## 👑 Round 125 — Crown Bar & Social, 56 King St N: where Waterloo comes alive
 
 **Uptown's student-nightlife room joins King St N — with its real name, its real story and its real drink menu:**
 
