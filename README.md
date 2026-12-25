@@ -684,7 +684,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🎷 Round 135 — The Jazz Room: the real room — pressed tin, stained oak, backlit stained glass, terrazzo floors & the 1953 five-cent beer (latest)
+## 🌳 Round 136 — The backyard's real view: Waterloo Park beyond the fence — Silver Lake, the Manulife Clocktower & the Clay & Glass Gallery (latest)
+
+**The view from your backyard at 85 Albert St is now the real Waterloo Park, painted right past the picket fence:**
+
+- 🦆 **Silver Lake, one lawn away** — the lake now sits beyond the fence with its **ducks by day** and its **skaters when Winterloo sets in** (the ice even turns), plus the shimmer on the water and a little "SILVER LAKE" marker — all of it changing with the season, night and day.
+- 🕰️ **The Manulife Clocktower** — Uptown's landmark stands at the park's edge: brick shaft, gold finial, roof, and a clock face whose windows light up at night.
+- 🔬 **Perimeter Institute** and 🏺 **the Clay & Glass Gallery** — two real landmarks at the park's edge, drawn to sit behind the treeline you can now see stretching across the horizon.
+- 🚪 **Through the gate** — the back gate's toast tells the real story now: Silver Lake with its ducks (or its skaters come winter), the Clocktower, the Clay & Glass Gallery and Perimeter Institute, trails along the creek, and the whole green heartbeat of Uptown one lawn away. The kidney pool's toast ties the yard to the park too.
+- ✅ New test136 suite (13 checks) + full battery re-run: all green (**42 suites**).
+
+## 🎷 Round 135 — The Jazz Room: the real room — pressed tin, stained oak, backlit stained glass, terrazzo floors & the 1953 five-cent beer
 
 **Uptown's premiere listening room now looks and reads like the actual room inside the Huether, with the real show structure:**
 

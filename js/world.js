@@ -8611,6 +8611,37 @@
     <rect width="780" height="470" fill="${night ? "#2b3a67" : st.rain ? "#93a7bc" : "#bfe3f7"}"/>
     ${night ? `<circle cx="680" cy="80" r="26" fill="#fff8d6"/><circle cx="120" cy="60" r="2" fill="#fff"/><circle cx="300" cy="40" r="2" fill="#fff"/><circle cx="500" cy="90" r="2" fill="#fff"/>`
       : `<circle cx="690" cy="76" r="34" fill="#ffd166"/><g fill="#fff" opacity=".9"><ellipse cx="180" cy="80" rx="44" ry="15"/><ellipse cx="420" cy="56" rx="34" ry="12"/></g>`}
+    <!-- round 136: the real Waterloo Park beyond the fence — clocktower, Silver Lake, treeline, Perimeter & the Clay & Glass Gallery -->
+    <g>
+      <path d="M170 430 v-64 q30 -34 62 -6 q26 -40 60 -10 q30 -36 64 -4 q26 -30 58 -2 q34 -38 66 -6 q28 -30 60 0 q30 -34 62 -4 q26 -28 58 2 q30 -30 60 -2 v94 Z" fill="${night ? "#2e4a38" : st.winter ? "#a8c4b4" : "#6fae62"}"/>
+      <ellipse cx="290" cy="398" rx="96" ry="16" fill="${night ? "#3a5a80" : st.winter ? "#dcecf5" : "#7fc8e8"}"/>
+      <path d="M222 396 q30 -6 60 0 M290 402 q34 -6 66 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".65"/>
+      ${st.winter
+        ? `<g><circle cx="262" cy="392" r="3.4" fill="#e0576e"/><path d="M262 395 v6 M258 401 l4 -2 M266 401 l-4 -2" stroke="#5d4433" stroke-width="1.6" fill="none"/><circle cx="322" cy="396" r="3.4" fill="#4361ee"/><path d="M322 399 v6 M318 405 l4 -2 M326 405 l-4 -2" stroke="#5d4433" stroke-width="1.6" fill="none"/></g>`
+        : `<circle cx="258" cy="390" r="4" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="262" cy="388" r="2.6" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="326" cy="392" r="4" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="330" cy="390" r="2.6" fill="${night ? "#2b3a55" : "#5d4433"}"/>`}
+      <text x="290" y="378" text-anchor="middle" font-family="Arial" font-size="6.4" font-weight="bold" fill="#fffdf5" opacity=".92">SILVER LAKE</text>
+      <g>
+        <rect x="520" y="212" width="46" height="160" fill="${night ? "#7a4230" : "#a5552e"}" stroke="${night ? "#5d3226" : "#8a4525"}" stroke-width="3"/>
+        <rect x="528" y="252" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/><rect x="550" y="252" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/>
+        <rect x="528" y="300" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/><rect x="550" y="300" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/>
+        <path d="M514 212 L543 168 L572 212 Z" fill="${night ? "#4a3626" : "#6b4230"}"/>
+        <rect x="541" y="150" width="4" height="20" fill="#c9a227"/><circle cx="543" cy="146" r="4" fill="#ffd166"/>
+        <circle cx="543" cy="234" r="15" fill="#fffdf5" stroke="#5d4433" stroke-width="3"/>
+        <path d="M543 234 L543 224 M543 234 L550 238" stroke="#5d4433" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g>
+        <rect x="400" y="368" width="86" height="40" rx="3" fill="${night ? "#4a4258" : "#d9c8a8"}" stroke="${night ? "#3a3448" : "#b8a888"}" stroke-width="2.5"/>
+        ${[0, 1, 2, 3].map((i) => `<rect x="${408 + i * 20}" y="374" width="12" height="10" fill="${night ? "#ffe9a0" : "#8fb8d8"}" opacity=".9"/>`).join("")}
+        <text x="443" y="398" text-anchor="middle" font-family="Arial" font-size="6" font-weight="bold" fill="${night ? "#ffe9a0" : "#5d4433"}">PERIMETER INSTITUTE</text>
+      </g>
+      <g>
+        <rect x="610" y="376" width="80" height="32" rx="3" fill="${night ? "#3f4a58" : "#b8ccd8"}" stroke="${night ? "#333d4a" : "#9db8d2"}" stroke-width="2.5"/>
+        <rect x="618" y="382" width="64" height="12" fill="${night ? "#ffd166" : "#7fc8e8"}" opacity=".8"/>
+        <text x="650" y="403" text-anchor="middle" font-family="Arial" font-size="5.6" font-weight="bold" fill="${night ? "#cfe3f5" : "#2b3a4a"}">CLAY &amp; GLASS GALLERY</text>
+      </g>
+      <g><rect x="208" y="380" width="10" height="50" fill="#6b4230"/><circle cx="213" cy="366" r="24" fill="${night ? "#33543f" : st.winter ? "#cfe0d4" : "#4f9e4f"}"/><circle cx="196" cy="378" r="16" fill="${night ? "#2e4a38" : st.winter ? "#bcd4c4" : "#5fae54"}"/></g>
+      <g><rect x="722" y="386" width="9" height="44" fill="#6b4230"/><circle cx="726" cy="372" r="20" fill="${night ? "#33543f" : st.winter ? "#cfe0d4" : "#4f9e4f"}"/></g>
+    </g>
     <rect y="430" width="780" height="210" fill="${night ? "#4e7a52" : st.winter ? "#e9f2f7" : "#8fd07c"}"/>
     <path d="M0 430 h780" stroke="rgba(0,0,0,.15)" stroke-width="6"/>
     <!-- house side wall + back door -->
@@ -8683,7 +8714,7 @@
     return [
       { x: 100, emoji: "🚪", label: "Back inside 85 Albert St", fn: () => enterInterior("home") },
       { x: 330, emoji: "🏊", label: "Splash in the kidney pool", fn: () => { toast("🏊 The kidney pool at 85 Albert: floating ring deployed, cannonball vetoed by the neighbours' cat. Waterloo Park sparkles just past the fence."); heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08); } },
-      { x: 540, emoji: "🌳", label: "Through the park gate", fn: () => { toast("🌳 The back gate at 85 Albert opens straight onto Waterloo Park — trails, the lake, and the whole green heartbeat of Uptown, one lawn away."); } },
+      { x: 540, emoji: "🌳", label: "Through the park gate", fn: () => { toast("🌳 The back gate at 85 Albert opens straight onto Waterloo Park — Silver Lake with its ducks (or its skaters come winter), the Manulife Clocktower, the Clay & Glass Gallery and Perimeter Institute at the park's edge, trails along the creek, and the whole green heartbeat of Uptown one lawn away."); } },
       { x: 250, emoji: "🥕", label: st.done.garden ? (st.done.harvest ? "Admire the garden" : "Harvest the garden") : "Visit the garden patch", fn: () => {
         if (!st.done.garden) { toast("🥕 The patch is neat and ready — plant some seeds at home first (Tend the garden patch)!"); return; }
         if (!st.done.harvest) {
