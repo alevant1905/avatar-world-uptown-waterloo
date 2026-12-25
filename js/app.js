@@ -76,7 +76,11 @@ const POSES = [
 ];
 
 /* ---------- character assembly ---------- */
-function buildCharacter(s, poseId = "stand") {
+/* grown: natural proportions for the world (smaller head, longer body). The Studio keeps the big, editable face. */
+const BODY_EXTRAS = ["necklace", "fairyWings", "backpack", "tote", "scarf", "floralScarf", "festBadge"];
+const GROWN_HEAD = 'transform="translate(210 214) scale(.66) translate(-210 -262)"';
+const GROWN_BODY = 'transform="translate(210 590) scale(.88 1.14) translate(-210 -590)"';
+function buildCharacter(s, poseId = "stand", grown = false) {
   const pose = POSES.find((p) => p.id === poseId) || POSES[0];
   const skin = SKINS[s.skin].c;
   const hair = HAIR_COLORS[s.hairColor];
@@ -105,9 +109,17 @@ function buildCharacter(s, poseId = "stand") {
     ? MIRROR(shoeTpl.replaceAll("{{S}}", OUTFIT_COLORS[s.shoeColor].c))
     : "";
 
+  const head = grown ? GROWN_HEAD : "", body = grown ? GROWN_BODY : "";
+  let bodyExtra = "", headExtra = extra.fn();
+  if (grown && BODY_EXTRAS.includes(s.extra)) {
+    bodyExtra = headExtra; headExtra = "";
+    /* the floral scarf comes with earrings: those stay on the ears */
+    if (s.extra === "floralScarf") bodyExtra = bodyExtra.replace(/<circle[^>]*cy="201"[^>]*\/>/g, (m) => { headExtra += m; return ""; });
+  }
   return `
   <g class="char"${pose.tilt ? ` transform="rotate(${pose.tilt} 210 420)"` : ""}>
-    ${style.back ? `<g>${fill(style.back)}</g>` : ""}
+    ${style.back ? `<g ${head}>${fill(style.back)}</g>` : ""}
+    <g ${body}>
     <!-- legs -->
     <path d="M186 412 L182 552" stroke="${skin}" stroke-width="32" stroke-linecap="round"/>
     <path d="M234 412 L238 552" stroke="${skin}" stroke-width="32" stroke-linecap="round"/>
@@ -126,7 +138,10 @@ function buildCharacter(s, poseId = "stand") {
     ${!dress && bottom ? bottom.fn(OUTFIT_COLORS[s.bottomColor].c) : ""}
     ${top.fn(OUTFIT_COLORS[s.topColor].c)}
     <path d="M246 278 Q268 320 266 360 Q264 396 248 410 Q262 380 262 340 Q262 300 246 278 Z" fill="rgba(0,0,0,.08)"/>
+    ${bodyExtra}
+    </g>
     <!-- head -->
+    <g ${head}>
     <circle cx="131" cy="190" r="13" fill="${skin}"/>
     <circle cx="289" cy="190" r="13" fill="${skin}"/>
     <circle cx="131" cy="190" r="6" fill="rgba(0,0,0,.06)"/>
@@ -142,7 +157,8 @@ function buildCharacter(s, poseId = "stand") {
     </g>
     ${style.front ? `<g>${fill(style.front)}</g>` : ""}
     ${style.front ? `<path d="M152 118 Q184 92 228 96" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none" stroke-linecap="round"/>` : ""}
-    ${extra.fn()}
+    ${headExtra}
+    </g>
   </g>`;
 }
 

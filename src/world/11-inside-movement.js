@@ -53,9 +53,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     "⛄ Every Winterloo the Snow King reigns over Carnegie Green — right beside the 1905 Carnegie Library, where the gazebo echoes a band's sound check down Albert Street.",
   ];
 
-  function ifMarkers(list) {
+  function ifMarkers(list, y = 265) {
     return list.map((h) =>
-      `<g class="qmarker" transform="translate(${h.x} 265)"><circle r="17" fill="#fff" stroke="#e0b7cf" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">${h.emoji}</text></g>`).join("");
+      `<g transform="translate(${h.x} ${y})"><g class="qmarker"><circle r="17" fill="#fff" stroke="#e0b7cf" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">${h.emoji}</text></g></g>`).join("");
   }
 
   function ifDoor(exitLabel = "Step outside") {
@@ -76,23 +76,37 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   }
 
   function updateInsidePlayer() {
-    const s = SCALE * inside.dir;
-    const tx = inside.px - SCALE * inside.dir * 210;
-    const ty = IFEET - SCALE * 590;
+    const k = inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
+    const s = k * inside.dir;
+    const tx = inside.px - k * inside.dir * 210;
+    const ty = IFEET - k * 590;
     const g = document.querySelector("#if-player");
-    if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${s} ${SCALE})`);
+    if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${s} ${k})`);
   }
 
+  /* the last label must not follow you through a door */
+  function clearPrompt() { promptFor = null; $("#prompt").hidden = true; }
+
+  let wideView = 0;
   function frameInside(dt) {
-    const speed = 280;
+    const speed = inside.id === "kingNorth" ? walkSpeed(dt) : 280;
     let moving = !!(drag && drag.moved);
     if (keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
     if (keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
     inside.px = Math.max(46, Math.min(roomW - 46, inside.px));
     if (roomW > 780) { /* wide room: scroll the viewBox so the player stays centred */
-      const camX = Math.max(0, Math.min(roomW - 780, inside.px - 390));
-      $("#inside-svg").setAttribute("viewBox", `${camX.toFixed(1)} 0 780 640`);
+      if (fitDirty || !wideView) { /* fill the window, whatever its shape */
+        const el = $("#inside-svg");
+        wideView = Math.max(780, Math.min(2100, Math.round(640 * (el.clientWidth || 780) / (el.clientHeight || 640))));
+        fitDirty = false;
+      }
+      const vw = Math.min(wideView, roomW), camX = Math.max(0, Math.min(roomW - vw, inside.px - vw / 2));
+      $("#inside-svg").setAttribute("viewBox", `${camX.toFixed(1)} 0 ${vw} 640`);
+      if (inside.id === "kingNorth") {
+        syncArt($("#inside-svg .art-strip"), KING_N_X0 + camX, KING_N_X0 + camX + vw);
+        $("#inside-svg .kn-sky").setAttribute("transform", `translate(${camX.toFixed(1)} 0)`);
+      }
     }
     const bob = document.querySelector("#if-bob");
     if (bob) bob.classList.toggle("walk", moving);
@@ -110,16 +124,31 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   /* prompt 7: where a shop room on King Street North returns to when you step out */
   let kingNorthAt = null;
 
+  /* plaster grain, floor sheen, soft corners and lamplight, baked by scripts/street/room.py */
+  function roomShade() {
+    return `<image class="room-shade" href="art/room-${GameAPI.state.night ? "night" : "day"}.webp" width="780" height="640" preserveAspectRatio="none"/>`;
+  }
+
+  function drawRoom() {
+    const { id, hotspots } = inside, outdoors = id === "kingNorth", roomW = INTERIORS[id].width || 780;
+    $("#inside-svg").innerHTML = INTERIORS[id].svg() + (outdoors ? "" : interiorLight(roomW) + roomShade()) + (roomW > 780 ? "" : interiorDepth()) + ifMarkers(hotspots, outdoors ? 300 : 265) +
+      `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.13)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    lightFigures();
+  }
+  /* night, snow and sky switches also apply while you stand on King Street North */
+  function refreshStreetScene() {
+    if (inside && inside.id === "kingNorth") rerenderInside();
+  }
+
   function enterInterior(id, atX) {
     if (busRide || !INTERIORS[id]) return;
     closeModal();
-    const roomW = INTERIORS[id].width || 780;
     inside = { id, px: atX != null ? atX : 150, dir: 1, hotspots: INTERIORS[id].hotspots() };
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
-    $("#inside-svg").innerHTML = `${INTERIORS[id].svg()}${interiorLight(roomW)}${roomW > 780 ? "" : interiorDepth()}${ifMarkers(inside.hotspots)}<g id="if-player"><ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.13)"/><g id="if-bob">${buildCharacter(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    drawRoom();
     $("#inside").hidden = false;
     updateInsidePlayer();
-    promptFor = null;
+    clearPrompt();
     beep(440, 0.06, "triangle"); beep(560, 0.08, "triangle", 0.04, 0.07);
   }
 
@@ -128,7 +157,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     $("#inside-svg").innerHTML = "";
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
     inside = null;
-    promptFor = null;
+    clearPrompt();
+    wideView = 0; fitDirty = true;
     /* prompt 7: leaving a King St N shop's room returns you to that shop on King Street North */
     if (kingNorthAt != null) { const x = kingNorthAt; kingNorthAt = null; enterInterior("kingNorth", x); return; }
     beep(560, 0.06, "triangle"); beep(440, 0.08, "triangle", 0.04, 0.07);
@@ -138,11 +168,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function rerenderInside() {
     if (!inside) return;
     inside.hotspots = INTERIORS[inside.id].hotspots();
-    const roomW = INTERIORS[inside.id].width || 780;
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
-    $("#inside-svg").innerHTML = `${INTERIORS[inside.id].svg()}${interiorLight(roomW)}${roomW > 780 ? "" : interiorDepth()}${ifMarkers(inside.hotspots)}<g id="if-player"><ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.13)"/><g id="if-bob">${buildCharacter(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    drawRoom();
     updateInsidePlayer();
-    promptFor = null;
+    clearPrompt();
   }
 
   /* warm overhead light + soft floor falloff for every interior */

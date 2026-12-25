@@ -56,80 +56,18 @@ l rung!</h2>
       .catch(() => { /* offline: the embedded listings stay on the marquee */ });
   }
 
-  /* round 88: the Princess Twin's street entrance — a bulb-lined vestibule that
-     projects from the heritage block right under the big marquee, with a live
-     lightbox over the doors showing tonight's first feature. Walk up on King St
-     and press E to step straight into the lobby. */
-  function princessEntrance() {
-    let lightbox = "SEE YOU AT THE BOX OFFICE";
-    try {
-      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
-      if (films.length && films[0].title) lightbox = films[0].title.toUpperCase();
-    } catch (e) { /* default line stands */ }
-    let bulbs = "";
-    for (let i = 0; i < 6; i++) bulbs += `<circle class="marquee-bulb" cx="${545 + i * 12}" cy="413" r="1.6" fill="#ffe9a0" style="animation-delay:${(-(i * 0.24)).toFixed(2)}s"/>`;
-    return `
-    <g> <!-- Princess Twin street entrance — 46 King St N -->
-      <rect x="543" y="404" width="70" height="156" fill="#4a1622" stroke="#2b1d3a" stroke-width="2"/>
-      <rect x="543" y="404" width="8" height="156" fill="#7a1f2b"/>
-      <rect x="605" y="404" width="8" height="156" fill="#7a1f2b"/>
-      <!-- live lightbox over the doors: tonight's first feature -->
-      <rect x="553" y="350" width="50" height="34" rx="4" fill="#2b1d3a" stroke="#ffd166" stroke-width="2"/>
-      <text x="578" y="361" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#ffd166">TONIGHT ON SCREEN</text>
-      <text x="578" y="375" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#fff" textLength="44" lengthAdjust="spacingAndGlyphs">${lightbox}</text>
-      <!-- bulb-lined canopy -->
-      <rect x="536" y="388" width="84" height="22" rx="4" fill="#7a1f2b" stroke="#ffd166" stroke-width="2"/>
-      <text x="578" y="397.5" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.5" fill="#ffd166">PRINCESS TWIN</text>
-      <text x="578" y="406" text-anchor="middle" font-family="Arial" font-size="5" fill="#ffe9a0">46 KING ST N</text>
-      ${bulbs}
-      <!-- glass double doors -->
-      <rect x="556" y="420" width="44" height="140" fill="#2b1d3a" stroke="#ffd166" stroke-width="2"/>
-      <rect x="560" y="426" width="16" height="96" rx="2" fill="#31456e" opacity=".9"/>
-      <rect x="580" y="426" width="16" height="96" rx="2" fill="#31456e" opacity=".9"/>
-      <path d="M568 426 V522 M588 426 V522" stroke="#ffd166" stroke-width="1" opacity=".5"/>
-      <rect x="573" y="474" width="3" height="22" rx="1.5" fill="#ffd166"/>
-      <rect x="580" y="474" width="3" height="22" rx="1.5" fill="#ffd166"/>
-      <text x="578" y="464" text-anchor="middle" font-size="9">🎬</text>
-      <rect x="560" y="530" width="36" height="26" fill="#3a2430"/>
-      <!-- red carpet + stanchions on the sidewalk -->
-      <rect x="560" y="556" width="36" height="4" fill="#b0233a"/>
-      <rect x="546" y="540" width="4" height="20" rx="2" fill="#c9a227"/><circle cx="548" cy="538" r="3.2" fill="#ffd166"/>
-      <rect x="606" y="540" width="4" height="20" rx="2" fill="#c9a227"/><circle cx="608" cy="538" r="3.2" fill="#ffd166"/>
-    </g>`;
-  }
-
   /* the glowing king-street marquee over the Princess Twin's roofline */
   function princessMarquee() {
-    let line = "SEE YOU AT THE BOX OFFICE";
+    let lines = ["SEE YOU AT", "THE BOX OFFICE"];
     try {
       const films = princessData.today.twin.films || [];
-      if (films.length) line = films.map((f) => (f.title || "").toUpperCase() + " " + (f.times || []).map((t) => t.replace(":00", "")).join("·")).join("  ★  ");
+      if (films.length) lines = films.slice(0, 3).map((f) => (f.title || "").toUpperCase() + "  " + (f.times || []).map((t) => t.replace(":00", "")).join(" · "));
     } catch (e) { /* fallback line stands */ }
-    let bulbs = "";
-    for (let i = 0; i < 12; i++) {
-      const bx = 548 + i * 14.5;
-      bulbs += `<circle class="marquee-bulb" cx="${bx.toFixed(1)}" cy="188" r="1.8" fill="#ffe9a0" style="animation-delay:${(-(i * 0.25)).toFixed(2)}s"/>`;
-      bulbs += `<circle class="marquee-bulb" cx="${bx.toFixed(1)}" cy="218" r="1.8" fill="#ffe9a0" style="animation-delay:${(-(i * 0.25 + 0.12)).toFixed(2)}s"/>`;
-    }
-    return `
-    <g> <!-- Princess Twin marquee — 46 King St N -->
-      <rect x="560" y="218" width="6" height="16" fill="#2b1d3a"/>
-      <rect x="684" y="218" width="6" height="16" fill="#2b1d3a"/>
-      <rect x="540" y="186" width="172" height="34" rx="7" fill="#2b1d3a" stroke="#ffd166" stroke-width="2.5"/>
-      ${bulbs}
-      <text x="626" y="198" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">★ NOW PLAYING · TONIGHT ★</text>
-      <text x="626" y="211" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#fff" textLength="160" lengthAdjust="spacingAndGlyphs">${line}</text>
-      <g transform="translate(703 320) rotate(-90)">
-        <rect x="-9" y="-62" width="18" height="124" rx="5" fill="#7a1f2b" stroke="#ffd166" stroke-width="2"/>
-        <text x="0" y="-30" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#ffd166">P</text>
-        <text x="0" y="-17" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#ffd166">R</text>
-        <text x="0" y="-4" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#ffd166">I</text>
-        <text x="0" y="9" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#ffd166">N</text>
-        <text x="0" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#ffd166">C</text>
-        <text x="0" y="35" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#ffd166">E</text>
-        <text x="0" y="52" text-anchor="middle" font-size="10">🎬</text>
-      </g>
-    </g>`;
+    const step = 34 / lines.length;
+    return `<g font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-weight="bold" fill="#23181a">${lines.map((l, i) => {
+      const size = Math.min(step * 0.84, 208 / (l.length * 0.5));
+      return `<text x="5985.5" y="${(368 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
+    }).join("")}</g>`;
   }
 
   function openKioskGuide() {
@@ -418,79 +356,6 @@ l rung!</h2>
   loadShowtimes();
 
   /* ---------------- round 73: Tim Hortons (109 King St N) & Starbucks (95 King St S) ---------------- */
-
-  /* exterior: Tim Hortons storefront — 109 King St N, King St N east block */
-  function timHortonsStore() {
-    return `
-    <g> <!-- Tim Hortons — 109 King St North -->
-      <rect x="198" y="290" width="94" height="270" fill="#f7f3e8" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
-      <rect x="198" y="544" width="94" height="16" fill="#e0d9c6"/>
-      <path d="M198 552 h94" stroke="rgba(0,0,0,.1)" stroke-width="1.5"/>
-      <rect x="194" y="282" width="102" height="12" rx="3" fill="#DA291C"/>
-      <rect x="193" y="279" width="104" height="4" rx="2" fill="#fff"/>
-      <!-- round 90: the real brand header — red band, white roundel with the
-           steaming cup, and the wordmark beside it, like the King St sign -->
-      <rect x="200" y="296" width="90" height="36" rx="5" fill="#DA291C"/>
-      <rect x="202.5" y="298.5" width="85" height="31" rx="4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
-      <circle cx="214" cy="314" r="9.5" fill="#fff"/>
-      <path d="M209 310 h10 l-1.5 9 h-7 Z" fill="#DA291C"/>
-      <path d="M219 312 q4.5 0.5 4.5 3.5 q0 3 -4.5 3.5" stroke="#DA291C" stroke-width="1.6" fill="none"/>
-      <path d="M211.5 307.5 q1 -1.5 0 -3 M215.5 307.5 q1 -1.5 0 -3" stroke="#DA291C" stroke-width="1.2" fill="none"/>
-      <rect x="207.5" y="319.5" width="13" height="1.8" rx="0.9" fill="#DA291C"/>
-      <text x="256" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10.5" fill="#fff">TIM HORTONS</text>
-      <rect x="204" y="336" width="82" height="12" rx="3" fill="#fff" stroke="#DA291C" stroke-width="1.5"/>
-      <text x="245" y="345" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.5" fill="#DA291C">109 KING ST N · DRIVE THRU</text>
-      <rect x="204" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
-      <path d="M219 356 V442 M204 385 H234" stroke="#DA291C" stroke-width="1.4"/>
-      <path d="M208 430 L226 366" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
-      <rect x="256" y="356" width="30" height="86" rx="3" fill="#cfe8f7" stroke="#DA291C" stroke-width="2"/>
-      <path d="M271 356 V442 M256 385 H286" stroke="#DA291C" stroke-width="1.4"/>
-      <path d="M260 430 L278 366" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
-      <rect x="201" y="442" width="36" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
-      <rect x="253" y="442" width="36" height="4" rx="1.5" fill="#fff" stroke="rgba(0,0,0,.12)"/>
-      <text x="219" y="434" text-anchor="middle" font-size="13">🍩</text>
-      <text x="271" y="434" text-anchor="middle" font-size="13">☕</text>
-      <rect x="232" y="452" width="26" height="108" rx="3" fill="#DA291C"/>
-      <rect x="237" y="460" width="16" height="52" rx="2" fill="#cfe8f7"/>
-      <path d="M245 460 V512" stroke="#DA291C" stroke-width="1.2"/>
-      <rect x="239" y="463" width="12" height="6" rx="1.5" fill="#fff"/>
-      <text x="245" y="467.8" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4" fill="#DA291C">OPEN</text>
-      <rect x="236" y="496" width="18" height="3" rx="1.5" fill="#fff" opacity=".85"/>
-      <circle cx="253" cy="516" r="2" fill="#ffd166"/>
-      <text x="219" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">FREE WI-FI</text>
-      <text x="271" y="466" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#DA291C">MOBILE ORDER</text>
-      <text x="214" y="555" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#8a6a52">5 AM – 11 PM</text>
-      <text x="276" y="555" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#8a6a52">EVERY DAY</text>
-    </g>`;
-  }
-
-  /* exterior: Starbucks storefront — 95 King St S, corner of King & Willis Way */
-  function starbucksStore() {
-    return `
-    <g> <!-- Starbucks — 95 King St S · Unit C111, King & Willis Way.
-         Round 115: the real shop is a unit in the Town Square strip, not a free-standing
-         building — drawn as its sidewalk order kiosk on the King St S row, across from
-         Words Worth (96), where the 95/96 block truly sits. -->
-      <rect x="1291" y="470" width="50" height="90" rx="6" fill="#f2efe4" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
-      <rect x="1287" y="456" width="58" height="15" rx="4" fill="#00704A"/>
-      <rect x="1286" y="453" width="60" height="4" rx="2" fill="#fff"/>
-      <circle cx="1299" cy="463.5" r="5" fill="#fff"/>
-      <circle cx="1299" cy="463.5" r="3.2" fill="#00704A"/>
-      <circle cx="1299" cy="463.5" r="1.6" fill="#fff"/>
-      <text x="1321" y="467" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.5" fill="#fff">STARBUCKS</text>
-      <rect x="1295" y="477" width="42" height="9" rx="2.5" fill="#fff" stroke="#00704A" stroke-width="1.2"/>
-      <text x="1316" y="483.8" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#00704A">95 KING ST S · UNIT C111</text>
-      <rect x="1297" y="491" width="38" height="40" rx="3" fill="#cfe8f7" stroke="#00704A" stroke-width="1.6"/>
-      <path d="M1316 491 V531 M1297 511 H1335" stroke="#00704A" stroke-width="1.2"/>
-      <path d="M1301 527 L1311 495" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/>
-      <text x="1316" y="503" text-anchor="middle" font-size="9">🥐</text>
-      <rect x="1303" y="535" width="26" height="10" rx="2" fill="#00704A"/>
-      <text x="1316" y="542.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#fff">OPEN</text>
-      <text x="1316" y="553" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">MOBILE ORDER · WI-FI</text>
-      <rect x="1293" y="556" width="46" height="4" rx="2" fill="#ddd6c2"/>
-      <text x="1316" y="450" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.5" fill="#00704A">KING &amp; WILLIS WAY</text>
-    </g>`;
-  }
 
   function openTimHortons() {
     showModal(`<div class="result"><div class="big-emoji">🍩☕</div>
