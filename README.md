@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🍗 Round 134 — Morty's Pub: sit in a booth, order the famous wings from the real twelve sauces, and eat them (latest)
+## 🎷 Round 135 — The Jazz Room: the real room — pressed tin, stained oak, backlit stained glass, terrazzo floors & the 1953 five-cent beer (latest)
+
+**Uptown's premiere listening room now looks and reads like the actual room inside the Huether, with the real show structure:**
+
+- 🏛️ **The real room, verified from the Huether's own venue pages** — the interior now carries the **pressed-tin ceiling**, the **dark stained oak panelling**, a row of **backlit stained-glass panels over the stage**, and a speckled **restored terrazzo floor**. The listening-room toast tells the room's best story: when **John Adlys bought the hotel in 1953, a 7-oz beer was 5 cents — he had to sell 40 to make two dollars**.
+- 🎹 **The stage's real secret** — the custom stage was **engineered around one permanent fixture: a full-size black grand piano**. The piano hotspot now plays a longer six-note run, and the stage toast tells the engineering story.
+- 🎟️ **The real show structure** — **doors open 6:30 pm, shows 8–10:30 pm Fri & Sat: two 1-hour sets with a half-hour intermission, no reserved seating (arrive early), limited card-only door sales**. And the society's real booking pattern: **Fridays feature the local scene; Saturdays bring players in from Vancouver, Toronto and New York City** — the dual mandate of supporting local musicians and inviting talent from elsewhere.
+- ✅ New test135 suite (16 checks) + test96 regression green + full battery re-run: all green (**41 suites**).
+
+## 🍗 Round 134 — Morty's Pub: sit in a booth, order the famous wings from the real twelve sauces, and eat them
 
 **Uptown's wing institution is now a full dine-in experience — the real room, the real menu, and a booth that's yours:**
 

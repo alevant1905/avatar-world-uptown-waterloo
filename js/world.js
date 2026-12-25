@@ -4307,7 +4307,7 @@
   function openJazzRoom() {
     showModal(`<div class="result"><div class="big-emoji">🎷✨</div>
       <h2>The Jazz Room — inside the Huether Hotel</h2>
-      <p class="mini-sub">59 King Street North, at the corner of King & Princess St — live jazz in Uptown Waterloo since 2011, presented by the volunteer-run Grand River Jazz Society. An exceptional stage, superb acoustics and an intimate listening room: one of Canada's premier live jazz venues. Friday & Saturday nights 8–10:30 pm, Soul/R&B on select Thursdays, and special Sunday matinees. Enter through the King Street doors closest to Princess Street and the 1842 Café.</p>
+      <p class="mini-sub">59 King Street North, at the corner of King & Princess St — live jazz in Uptown Waterloo since 2011, presented by the volunteer-run Grand River Jazz Society. An exceptional stage, superb acoustics and an intimate listening room: one of Canada's premier live jazz venues. Fridays feature the local scene; Saturdays bring players in from Vancouver, Toronto and New York City — the society's dual mandate is to support exceptional local musicians and invite talent from elsewhere. Friday & Saturday nights 8–10:30 pm, Soul/R&B on select Thursdays, and special Sunday matinees. Enter through the King Street doors closest to Princess Street and the 1842 Café.</p>
       <button class="big-btn" id="in-jazzroom">🚪 Step into the listening room</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="jazz-whats-on">📻 Season 16 — what's on</button>
@@ -4331,7 +4331,7 @@
       <p>🎹 <b>Fri Dec 11</b> — Rob Fekete Quintet, album release! The Canadian jazz pianist (36 years on stage, U of T Master of Music) with two self-titled releases.</p>
       <p>🎺 <b>Sat Dec 12</b> — Tom Reynolds Trio, grown out of Sunday services at St. Andrew's United Church in Toronto.</p>
       <p>🎄 <b>Fri Dec 18</b> — Tom Nagy's Christmas Spectacular — <b>sold out</b>, year after year.</p>
-      <p class="tiny">Season runs September–June · shows 8–10:30 pm Fri & Sat · Soul/R&B on select Thursdays · Sunday matinees · Season 16 Jazz Passes available · a registered charity — kwjazzroom.com · (519) 497-2786.</p>
+      <p class="tiny">Season runs September–June · doors open 6:30 pm, shows 8–10:30 pm Fri & Sat — two 1-hour sets with a half-hour intermission · no reserved seating, so arrive early for bigger shows · limited door sales, card only · Soul/R&B on select Thursdays · Sunday matinees · Season 16 Jazz Passes available · a registered charity — kwjazzroom.com · (519) 497-2786.</p>
       <button class="big-btn" id="rok">See you on a Friday.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }
@@ -4357,11 +4357,17 @@
     return `
     <rect width="780" height="470" fill="${wall}"/>
     <rect y="380" width="780" height="90" fill="${night ? "#241a2e" : "#3a2c48"}"/>
+    <!-- round 135: the dark stained oak panelling -->
+    ${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 48 + 6}" y="386" width="36" height="78" rx="3" fill="none" stroke="rgba(255,209,102,.12)" stroke-width="2"/>`).join("")}
     <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#5d452c"}"/>
     <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
+    <!-- round 135: the restored terrazzo floor — speckles everywhere -->
+    ${Array.from({ length: 36 }, (_, i) => `<circle cx="${(i * 97) % 780}" cy="${486 + (i * 53) % 150}" r="${i % 3 ? 2 : 3}" fill="${["#8a6d2f", "#7a5c48", "#d8cbe8", "#4a3624"][i % 4]}" opacity=".25"/>`).join("")}
     <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
     <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="${gold}">🎷 THE JAZZ ROOM</text>
     <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#d8cbe8">LIVE JAZZ IN UPTOWN WATERLOO · INSIDE THE HUETHER HOTEL · 59 KING ST N · SINCE 2011</text>
+    <!-- round 135: the pressed-tin ceiling -->
+    ${Array.from({ length: 19 }, (_, i) => `<g><rect x="${i * 42}" y="4" width="38" height="30" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,209,102,.25)" stroke-width="1.5"/><circle cx="${i * 42 + 19}" cy="19" r="8" fill="none" stroke="rgba(255,209,102,.3)" stroke-width="1.2"/><circle cx="${i * 42 + 19}" cy="19" r="3" fill="rgba(255,209,102,.2)"/></g>`).join("")}
     <!-- door back to the Huether lobby -->
     <rect x="46" y="150" width="76" height="410" rx="5" fill="#46301f"/>
     <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
@@ -4373,6 +4379,11 @@
     <!-- spotlights over the stage -->
     <path d="M200 96 L150 380 L290 380 Z" fill="${gold}" opacity=".10"/>
     <path d="M320 96 L270 380 L400 380 Z" fill="#fff" opacity=".07"/>
+    <!-- round 135: the backlit stained-glass panels over the stage -->
+    <g>
+      <rect x="158" y="106" width="234" height="50" rx="6" fill="#17181c" stroke="#4a3624" stroke-width="3"/>
+      ${[[170, "#e5533d"], [214, "#d9a23b"], [258, "#4361ee"], [302, "#06d6a0"], [346, "#9a68e0"]].map(([gx, gc]) => `<path d="M${gx} 150 v-24 q14 -14 28 0 v24 Z" fill="${gc}" opacity=".7"/><path d="M${gx} 150 v-24 q14 -14 28 0" fill="none" stroke="#17181c" stroke-width="2"/>`).join("")}
+    </g>
     <!-- the stage: grand piano, drum kit, mic -->
     <g>
       <rect x="140" y="380" width="270" height="26" rx="5" fill="${wood}" stroke="#4a3624" stroke-width="3"/>
@@ -4458,12 +4469,12 @@
       ifDoor("Back to the Huether lobby"),
       { x: 220, emoji: "🎹", label: "Sit at the grand piano", fn: () => {
           if (!st.done.jazzPiano) { st.done.jazzPiano = true; GameAPI.save(); addCoins(1); }
-          toast("🎹 The grand piano from Jazz Jam night is still warm. You play eight bars of a Real Book standard; somewhere, a trumpet player would approve. +1 🪙");
-          beep(262, 0.08, "triangle"); beep(330, 0.08, "triangle", 0.06, 0.08); beep(392, 0.1, "triangle", 0.12, 0.1);
+          toast("🎹 The full-size black grand piano — the stage's permanent fixture — is still warm. You play eight bars of a Real Book standard under the pressed-tin ceiling; the dark stained oak sends it back twice. +1 🪙");
+          beep(262, 0.08, "triangle"); beep(330, 0.08, "triangle", 0.06, 0.08); beep(392, 0.1, "triangle", 0.12, 0.1); beep(440, 0.08, "triangle", 0.04, 0.2); beep(494, 0.1, "triangle", 0.05, 0.28); beep(523, 0.16, "triangle", 0.06, 0.36);
         } },
       { x: 320, emoji: "🥁", label: "Peer at the stage setup", fn: () => {
           if (!st.done.jazzStage) { st.done.jazzStage = true; GameAPI.save(); addCoins(1); }
-          toast("🥁 Drum kit, combo amps, the mic ready for the quintet — an exceptional stage with superb acoustics and professional sound engineering behind every show. +1 🪙");
+          toast("🥁 The custom stage was engineered around one permanent fixture: a full-size black grand piano. Add the drum kit, combo amps and the mic ready for the quintet — an exceptional stage with superb acoustics and professional sound engineering behind every show. +1 🪙");
         } },
       { x: 500, emoji: "📻", label: "Read the Season 16 poster board", fn: () => {
           if (!st.done.jazzMarquee) { st.done.jazzMarquee = true; GameAPI.save(); addCoins(1); }
@@ -4475,7 +4486,7 @@
           beep(392, 0.07, "triangle"); beep(523, 0.09, "triangle", 0.05, 0.08);
         } },
       { x: 560, emoji: "🪑", label: "Sink into the listening room", fn: () => {
-          toast("🪑 You settle into the intimate listening room — the room where Waterloo Region comes to hear some of Canada's finest jazz players, from local legends to visitors from New York City.");
+          toast("🪑 You settle into the intimate listening room — dark stained oak panelling, a pressed-tin ceiling, the backlit stained-glass oak bar and restored terrazzo floors underfoot. When John Adlys bought the hotel in 1953 a 7-oz beer was 5 cents — he had to sell 40 to make two dollars. One of the oldest rooms in the Huether, and Waterloo Region still fills it to hear some of Canada's finest jazz.");
           beep(440, 0.06, "sine");
         } },
       { x: 675, emoji: "📜", label: "Read the Grand River Jazz Society placard", fn: () => {
