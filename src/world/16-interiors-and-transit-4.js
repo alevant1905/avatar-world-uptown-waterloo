@@ -292,21 +292,7 @@
   let busRide = null;
 
   function busSvg() {
-    return `
-    <ellipse cx="0" cy="633" rx="82" ry="5" fill="rgba(0,0,0,.16)"/>
-    <rect x="-78" y="558" width="156" height="62" rx="14" fill="#e8edf5" stroke="#b9c2d4" stroke-width="3"/>
-    <rect x="-78" y="588" width="156" height="12" fill="#4361ee"/>
-    <rect x="-70" y="566" width="26" height="17" rx="4" fill="#bcd9ea"/>
-    <rect x="-38" y="566" width="26" height="17" rx="4" fill="#bcd9ea"/>
-    <rect x="12" y="566" width="26" height="17" rx="4" fill="#bcd9ea"/>
-    <rect x="44" y="566" width="26" height="17" rx="4" fill="#bcd9ea"/>
-    <rect x="-8" y="564" width="18" height="54" rx="4" fill="#9fb4d4" stroke="#7d94bd" stroke-width="2"/>
-    <text x="-55" y="583" font-family="Arial" font-weight="bold" font-size="11" fill="#2b3a67">GRT</text>
-    <text x="22" y="608" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">ROUTE 7 · UPTOWN</text>
-    <rect x="71" y="600" width="7" height="7" rx="2" fill="#ffe9a0"/>
-    <rect x="-78" y="600" width="6" height="7" rx="2" fill="#e5533d"/>
-    <circle cx="-48" cy="622" r="11" fill="#33303e"/><circle cx="-48" cy="622" r="5" fill="#8a8a99"/>
-    <circle cx="48" cy="622" r="11" fill="#33303e"/><circle cx="48" cy="622" r="5" fill="#8a8a99"/>`;
+    return sprite("bus", -470, 456, 760, 200);
   }
 
   function openBus() {
@@ -340,14 +326,15 @@
     closeModal();
     const svg = $("#world-svg");
     const startX = player.x;
-    const endX = 2050; // Waterloo Public Square
-    const dur = 5200;
+    const endX = 7520; // Waterloo Public Square
+    const dur = 6800;
     const t0 = performance.now();
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
     g.setAttribute("id", "grt-bus");
     g.innerHTML = busSvg();
     svg.appendChild(g);
     busRide = { g };
+    $("#player-g").style.display = "none"; /* you are on board */
     beep(330, 0.14, "square", 0.05);
     beep(262, 0.2, "square", 0.05, 0.16);
     toast("Wheee — Route 7 to Public Square! 🚌");
@@ -364,6 +351,7 @@
       } else {
         g.remove();
         busRide = null;
+        $("#player-g").style.display = "";
         addCoins(6);
         markDone("bus");
         sfx.hit();
@@ -878,6 +866,7 @@
       window.removeEventListener("keyup", onKeyUp);
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
+    figure, lightFigures, /* multiplayer.js draws visitors with the same light */
     _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; } },
   };
 })();

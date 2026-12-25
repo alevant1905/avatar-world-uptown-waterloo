@@ -5,7 +5,8 @@ Create your character in the Studio, then stroll through a side-scrolling tribut
 to the neighbourhood — Public Square, King Street shops, the farmers' market,
 the ION station, and Waterloo Park with Silver Lake, the Grist Mill and Eby Farm.
 
-**All artwork and code in this project are original** (hand-drawn SVG shapes);
+**All artwork and code in this project are original** (a 3D model of the street, baked to
+pictures, plus hand-drawn SVG shapes);
 real place names are used only as factual references.
 
 ## How to play
@@ -684,7 +685,15 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🧸 Round 143 — The girls' floor landing: a toy basket, a mid-game chess table, floor cushions & a recently emptied backpack (latest)
+## 🏙️ Round 144 — The realistic street (latest)
+
+- 🧱 **Every building is now a 3D model** — brick, stone, clapboard, slate and glass, lit by a real sun and baked to pictures in `art/`. Looks follow the notes already in this README; where nothing was recorded, the design is a plausible Uptown storefront, not a copy of the real one.
+- 📏 **Real proportions** — people now fit through the doors. The street grew from 5,300 to 15,600 px so every business has its own storefront, and you walk faster the longer you hold the key.
+- 🌙❄️ **Four baked moods** — day, night with lit windows and street lamps, winter with snow on every ledge, and winter night.
+- 🚗 **Traffic, drifting clouds, falling water, soft shadows** and light on every person.
+- 🛠️ **Changing a building** — edit `scripts/street/street.py`, then `pip install bpy pillow` and `python scripts/street/street.py bake day 4` (mood, then tile numbers; a tile is 1,040 px wide). The game itself still needs no install.
+
+## 🧸 Round 143 — The girls' floor landing: a toy basket, a mid-game chess table, floor cushions & a recently emptied backpack
 
 **Emy, Vilda & Athena's landing now feels like a landing where girls actually live:**
 

@@ -20,7 +20,7 @@
           const p = POSES[Math.floor(Math.random() * POSES.length)];
           st.pose = p.id; GameAPI.save();
           const bob = document.querySelector("#if-bob");
-          if (bob) bob.innerHTML = buildCharacter(st, p.id);
+          if (bob) { bob.innerHTML = figure(st, p.id); lightFigures(); }
           toast(`${p.icon} Strike a pose — ${p.n}! Looking sharp in Willis Way Wears!`);
           heartBurst(inside.px, IFEET - 130);
           beep(600, 0.06); beep(720, 0.08, "sine", 0.04, 0.07);

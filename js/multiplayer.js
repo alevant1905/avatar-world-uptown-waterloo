@@ -14,7 +14,7 @@
   const $ = (s) => document.querySelector(s);
   const NS = "http://www.w3.org/2000/svg";
   /* constants mirrored from world.js (stable across rounds) */
-  const SCALE = 0.75, FEET = 560, IFEET = 560;
+  const SCALE = 0.29, ROOM_SCALE = 0.75, FEET = 560, IFEET = 560;
   const LOOK_FIELDS = ["skin", "hairStyle", "hairColor", "eyes", "brows", "mouth", "blush", "lip", "top", "topColor", "bottom", "bottomColor", "shoes", "shoeColor", "extra"];
   const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const PEER_PREFIX = "uwt-mp-";
@@ -141,10 +141,11 @@
 
   function buildSprite(p) {
     if (typeof buildCharacter !== "function") return;
+    const W = window.UptownWorld;
     const g = svgEl("g", { class: "mp-player", "data-id": p.id });
     g.innerHTML =
       `<ellipse cx="210" cy="592" rx="84" ry="12" fill="rgba(0,0,0,.12)"/>` +
-      `<g class="mp-in">${buildCharacter(p.look, p.pose)}</g>` +
+      `<g class="mp-in">${W && W.figure ? W.figure(p.look, p.pose) : buildCharacter(p.look, p.pose, true)}</g>` +
       `<g class="mp-tag" transform="translate(210 74)">` +
       `<rect x="-74" y="-27" width="148" height="30" rx="13" fill="rgba(43,42,62,.88)"/>` +
       `<text y="-6" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#fff">${escapeXml(p.name)}</text></g>` +
@@ -152,6 +153,7 @@
     p.el = g;
     layerFor(p.ins).appendChild(g);
     place(p);
+    if (W && W.lightFigures) W.lightFigures();
   }
 
   /* the world svg gets rebuilt on refresh/season changes — re-attach when wiped */
@@ -167,10 +169,15 @@
     if (!p.el) return;
     const layer = layerFor(p.ins);
     if (p.el.parentNode !== layer) layer.appendChild(p.el);
-    const s = SCALE * p.dir;
-    const ty = (p.ins ? IFEET : FEET) - SCALE * 590;
-    const tx = p.x - SCALE * p.dir * 210;
-    p.el.setAttribute("transform", `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s.toFixed(2)} ${SCALE})`);
+    const k = p.ins && p.ins !== "kingNorth" ? ROOM_SCALE : SCALE; /* people are smaller on the street */
+    const ty = (p.ins ? IFEET : FEET) - k * 590;
+    const tx = p.x - k * p.dir * 210;
+    p.el.setAttribute("transform", `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${(k * p.dir).toFixed(2)} ${k})`);
+    /* names and bubbles stay the same readable size everywhere */
+    const up = (ROOM_SCALE / k).toFixed(2);
+    const tag = p.el.querySelector(".mp-tag"), bub = p.el.querySelector(".mp-bubble");
+    if (tag) tag.setAttribute("transform", `translate(210 84) scale(${up})`);
+    if (bub) bub.setAttribute("transform", `translate(210 ${up > 1 ? -20 : 22}) scale(${up})`);
   }
 
   function showBubble(bubbleEl, text, ms, fontPx) {
@@ -194,7 +201,7 @@
     if (meBubble && meBubble.el && meBubble.el.isConnected) return meBubble.el;
     const pg = $("#player-g");
     if (!pg) return null;
-    const b = svgEl("g", { class: "mp-bubble", transform: "translate(210 30)", style: "display:none" });
+    const b = svgEl("g", { class: "mp-bubble", transform: `translate(210 60) scale(${(ROOM_SCALE / SCALE).toFixed(2)})`, style: "display:none" });
     b.innerHTML = BUBBLE_INNER;
     pg.appendChild(b);
     meBubble = { el: b };

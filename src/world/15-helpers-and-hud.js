@@ -62,83 +62,28 @@
 
   /* ----- prompt 7: King Street North, its own wide outdoor scene -----
      Walking right walks south: the highest street numbers come first.
-     3350 wide, not 3000: 18 real King St N businesses × 170-wide facades
-     plus the way back need the extra room to space evenly without overlap. */
-  const KING_N_COLOURS = [
-    { wall: "#e8d8c3", trim: "#8a5a44", sign: "#2f4858", door: "#6d4c3d" },
-    { wall: "#d9e2e8", trim: "#54677a", sign: "#7a3b2e", door: "#4a5568" },
-    { wall: "#e6dcc8", trim: "#7d6b4f", sign: "#3e5641", door: "#5e503f" },
-    { wall: "#ead9d9", trim: "#8a5560", sign: "#54478a", door: "#6d5a7a" },
-  ];
-
-  function kingNorthSpots() {
-    return SPOTS
-      .filter((sp) => sp.label.includes("King St N") && sp.id !== "kiosk")
-      .map((sp) => ({ sp, n: +((sp.label.match(/(\d+)\s+King St N/) || [0, 0])[1]) }))
-      .filter((e) => e.n > 0)
-      .sort((a, b) => b.n - a.n)
-      .map((e) => e.sp);
-  }
-
-  /* ONE facade drawer: 170 wide, door, window and a readable sign with just the business name */
-  function storefront(x, spot, c) {
-    const st = GameAPI.state;
-    const name = spot.label.split("—")[0].trim();
-    const win = st.night ? "#ffd97a" : "#bcd6e8";
-    let s = `<g transform="translate(${x} 0)">`;
-    s += `<rect x="0" y="170" width="170" height="390" fill="${c.wall}" stroke="${c.trim}" stroke-width="2"/>`;
-    s += `<rect x="-6" y="156" width="182" height="16" rx="3" fill="${c.trim}"/>`;
-    if (st.winter) s += `<rect x="-8" y="146" width="186" height="12" rx="6" fill="#f4f8fb"/>`;
-    s += `<rect x="8" y="190" width="154" height="36" rx="6" fill="${c.sign}"/>`;
-    s += `<text x="85" y="214" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="${name.length > 20 ? 10 : name.length > 14 ? 11.5 : 13}" fill="#fff">${name}</text>`;
-    s += `<rect x="14" y="248" width="88" height="130" rx="4" fill="${win}" stroke="${c.trim}" stroke-width="3"/>`;
-    s += `<line x1="58" y1="248" x2="58" y2="378" stroke="${c.trim}" stroke-width="2.5"/>`;
-    if (st.night) s += `<circle cx="36" cy="352" r="7" fill="rgba(255,214,120,.5)"/><circle cx="80" cy="352" r="7" fill="rgba(255,214,120,.5)"/>`;
-    s += `<rect x="114" y="430" width="44" height="130" rx="3" fill="${c.door}" stroke="${c.trim}" stroke-width="3"/>`;
-    s += `<rect x="120" y="440" width="32" height="46" rx="2" fill="${st.night ? "#ffe9b0" : "#dcecf5"}"/>`;
-    s += `<circle cx="122" cy="502" r="3" fill="#ffd166"/>`;
-    s += `<rect x="10" y="396" width="90" height="10" rx="4" fill="${c.trim}" opacity=".55"/>`;
-    s += `</g>`;
-    return s;
-  }
+     It shows the same pictures as the main street, from Morty's to Watami. */
+  const KING_N_X0 = 2560, KING_N_X1 = 7030;
 
   function kingNorthSvg() {
-    const st = GameAPI.state;
-    const shops = kingNorthSpots();
-    let s = `<defs>
-      <linearGradient id="knDaySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aed7f0"/><stop offset="1" stop-color="#eaf5fb"/></linearGradient>
-      <linearGradient id="knNightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2440"/><stop offset="1" stop-color="#3a4668"/></linearGradient>
-    </defs>
-    <rect width="3350" height="640" fill="url(#${st.night ? "knNightSky" : "knDaySky"})"/>`;
-    if (st.night) for (let i = 0; i < 45; i++)
-      s += `<circle cx="${(i * 173 + 60) % 3350}" cy="${(i * 67 + 30) % 130}" r="${i % 3 ? 1.4 : 2.2}" fill="#fff" opacity=".8"/>`;
-    if (!st.night && !st.winter) for (let i = 0; i < 7; i++)
-      s += `<ellipse cx="${240 + i * 520}" cy="${70 + (i % 3) * 34}" rx="64" ry="17" fill="#fff" opacity=".75"/>`;
-    /* sidewalk and road */
-    s += `<rect x="0" y="560" width="3350" height="36" fill="#c9c2b4"/>`;
-    s += `<rect x="0" y="590" width="3350" height="4" fill="#a9a294"/>`;
-    s += `<rect x="0" y="596" width="3350" height="44" fill="#565a63"/>`;
-    for (let i = 0; i < 33; i++) s += `<rect x="${i * 104 + 20}" y="616" width="46" height="5" rx="2" fill="#e8e2d2" opacity=".8"/>`;
-    if (st.winter) s += `<rect x="0" y="556" width="3350" height="8" rx="4" fill="#f4f8fb"/>`;
-    /* the row of storefronts, highest number first */
-    shops.forEach((sp, i) => { s += storefront(150 + i * 177, sp, KING_N_COLOURS[i % KING_N_COLOURS.length]); });
-    /* a lamp between the end and the first shop */
-    s += `<g><rect x="96" y="380" width="6" height="180" fill="#3d4351"/><circle cx="99" cy="372" r="10" fill="${st.night ? "#ffe9a0" : "#d8dce2"}"/>${st.night ? `<circle cx="99" cy="372" r="20" fill="#ffe9a0" opacity=".3"/>` : ""}</g>`;
-    return s;
+    const st = GameAPI.state, w = KING_N_X1 - KING_N_X0, m = st.skyMode || "day";
+    const sky = st.night ? "night" : st.rain ? "grey" : m !== "day" ? m : st.winter ? "winter" : "day";
+    return `<g class="kn-sky"><rect width="${SCREEN_W}" height="640" fill="url(#sky-${sky})"/>${st.night ? "" : `<image href="art/clouds.webp" y="6" width="${CLOUD_W}" height="400"/>`}${sprite("skyline", 0, 158, SKYLINE_W, 319)}${sprite("skyline", SKYLINE_W, 158, SKYLINE_W, 319)}</g>
+      ${artStrip(KING_N_X0, KING_N_X1)}<g transform="translate(${-KING_N_X0} 0)">${princessMarquee()}</g>
+      ${st.night ? "" : `<rect class="${m === "golden" ? "tint-gold" : "tint-dawn"}" width="${w}" height="640" fill="url(#${m === "golden" ? "goldGrad" : "dawnGrad"})" opacity="${m === "day" ? 0 : 1}"/>`}`;
   }
 
   function kingNorthHotspots() {
-    const shops = kingNorthSpots();
-    const hs = [{ x: 46, emoji: "⬅️", label: "Back to the main street", fn: () => { kingNorthAt = null; exitInterior(); } }];
-    shops.forEach((sp, i) => {
-      const cx = 150 + i * 177 + 85;
-      hs.push({ x: cx, emoji: sp.icon, label: sp.label, fn: () => { kingNorthAt = cx; openSpot(sp); } });
+    const hs = [{ x: 60, emoji: "⬅️", label: "Back to the main street", fn: () => { kingNorthAt = null; exitInterior(); } }];
+    SPOTS.filter((sp) => sp.id && sp.id !== "bus" && sp.x > KING_N_X0 && sp.x < KING_N_X1).forEach((sp) => {
+      const x = sp.x - KING_N_X0;
+      hs.push({ x, emoji: sp.icon, label: sp.label, fn: () => { kingNorthAt = x; openSpot(sp); } });
     });
     return hs;
   }
 
   const INTERIORS = {
-    kingNorth: { width: 3350, svg: kingNorthSvg, hotspots: kingNorthHotspots },
+    kingNorth: { width: KING_N_X1 - KING_N_X0, svg: kingNorthSvg, hotspots: kingNorthHotspots },
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
     seven: { svg: sevenInteriorSvg, hotspots: sevenHotspots },
     shop: { svg: shopInteriorSvg, hotspots: shopHotspots },
