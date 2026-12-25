@@ -684,7 +684,18 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🍔 Round 126 — Rosie's Burgers, 15 King St S Unit 5: the smash-burger shop that opened January 17, 2026 (latest)
+## 🥙 Round 127 — Plutus Greek, 247 King St N Unit 1A: scratch-made Greek food in the north-end plaza (latest)
+
+**Uptown's Greek kitchen joins the King St N corridor — with its real story, its real standards and its real menu:**
+
+- 📍 **The real spot, verified** — Plutus Greek, **247 King St N, Unit 1A** (plutusgreek.com, Google, localopenings.ca): the scratch-made Greek kitchen in the **north-end plaza by Central St**, right beside Second Cup (255) — walk order preserved: 272 Morty's → 255 Second Cup → **247 Plutus** → 114 Ethel's. Its blue-and-white blade — *PLUTUS GREEK · 247 KING ST N · UNIT 1A · MADE FROM SCRATCH* — hangs at the plaza's east end. Open **daily 10 a.m.–2 a.m.** (Fri & Sat till 3 a.m.), rated **4.6★**.
+- 🏛️ **Named for the god of abundance** — Plutus is the Greek god of wealth, and the philosophy is on the wall: *"The food you eat today is an investment in tomorrow."* The pita is made to order with **only four simple ingredients** (no fillers, no preservatives, no shortcuts), the spanakopita is **hand-folded every morning**, the tzatziki is kept intentionally **mild and low-garlic** (the garlic sauce is there for a stronger finish), the fryer runs **sunflower oil** changed more often than typical, and the spicy garlic mayo is **roasted ghost peppers infused into oil**. Halal meats, vegetarian items handled separately, small batches all day.
+- 🥙 **The whole real menu, section by section** — Greek Plates (with rice, lemon potatoes, Greek salad & scratch tzatziki): **Spanakopita Plate $18.88** · Lemon Oregano Chicken Leg Plate $18.88 · **Gyro Plate $21.88** (house-ground beef & lamb) · **Souvlaki Plate $21.88** · Pita Wraps **$18.88** (gyro, souvlaki, spanakopita — plus the **Greek Style** versions with oregano fries inside) · Bowls $16.08–16.88 · Greek Salads $7.88/$11.88 (Kalamata, cow & goat feta, ladolemono) · **Plutus Souvlaki Platter $78.88** — 6 skewers, 5 house-made pita, 32 oz of tzatziki — plus in-house specialty juices and a catering desk for offices and weddings.
+- 🫓 **Inside** — the **pita station** (watch it made to order), the **grill** (order the Chicken Souvlaki Plate, +2 🪙), the **salads & bowls line**, the **juice counter** (try an in-house juice, +1 🪙) and the platter poster — "Perfect for family meals, gatherings and office lunches."
+- 🛂 **The passport grows to 53 stamps** — Plutus is the 53rd; the kiosk's NORTH END line now reads *Plutus Greek 247 (scratch-made Greek food, same plaza by Central St)*.
+- ✅ New test127 suite (24 checks) + passport suites re-pointed to 53 + full battery re-run: all green (**33 suites**).
+
+## 🍔 Round 126 — Rosie's Burgers, 15 King St S Unit 5: the smash-burger shop that opened January 17, 2026
 
 **Uptown's newest burger joint is now a place you can walk into — with its real story and the full real menu:**
 

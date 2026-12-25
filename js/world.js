@@ -34,6 +34,7 @@
     { id: "madras", x: 1978, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
     { id: "crown", x: 1481, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
     { id: "rosies", x: 1927, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
+    { id: "plutus", x: 1140, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -1135,6 +1136,135 @@
         } },
       { x: 690, emoji: "🛋️", label: "Take a booth", fn: () => {
           toast("🛋️ The room is small and the booths are cozy — the reviewers say best to take out, but the smash burgers are worth the wait. And yes: the veggie smashburger is real. Family first.");
+        } },
+    ];
+  }
+
+  /* ---------------- round 127: Plutus Greek — 247 King St N, Unit 1A: scratch-made Greek food in the north-end plaza ---------------- */
+  function openPlutus() {
+    showModal(`<div class="result"><div class="big-emoji">🥙🫒</div>
+      <h2>Plutus Greek</h2>
+      <p class="mini-sub"><b>247 King St N, Unit 1A, Uptown Waterloo</b> — the scratch-made Greek kitchen in the north-end plaza by Central St, right beside Second Cup (255). Open <b>every day 10 a.m.–2 a.m.</b> (Fri &amp; Sat till 3 a.m.), rated <b>4.6★</b> — plates, bowls, wraps and pita all made in small batches throughout the day, with halal meats and vegetarian items handled separately. Named for <b>Plutus, the Greek god of abundance</b>: "The food you eat today is an investment in tomorrow." plutusgreek.com ☎ 519-466-2888</p>
+      <button class="big-btn" id="in-plutus">🚪 Step inside &amp; order</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="plutus-menu">📜 The real menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="pok">Just window-shopping</button></div>`);
+    $("#in-plutus").addEventListener("click", () => enterInterior("plutus"));
+    $("#plutus-menu").addEventListener("click", () => { closeModal(); plutusMenuModal(); });
+    $("#pok").addEventListener("click", closeModal);
+  }
+
+  function plutusMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">📜🥙</div>
+      <h2>Plutus — the real menu</h2>
+      <p class="tiny"><b>GREEK PLATES</b> (all with rice, lemon potatoes, Greek salad &amp; scratch-made tzatziki): <b>Spanakopita Plate $18.88</b> (crispy, hand-folded, spinach &amp; herbs with premium cow &amp; goat feta) · <b>Lemon Oregano Chicken Leg Plate $18.88</b> · <b>Gyro Plate $21.88</b> (house-ground beef &amp; lamb, crisped fresh, with house-made garlic sauce) · <b>Souvlaki Plate $21.88</b> (grilled marinated chicken).</p>
+      <p class="tiny"><b>PITA WRAPS $18.88</b> — fresh house-made pita: Beef &amp; Lamb Gyros Pita · Chicken Souvlaki Pita · Spanakopita Pita — and the <b>Greek Style</b> versions with oregano fries wrapped inside, also $18.88.</p>
+      <p class="tiny"><b>GREEK BOWLS:</b> Gyro Bowl $16.88 · Souvlaki Bowl $16.88 · Roast Chicken Leg Bowl $16.08 · Spanakopita Bowl $16.08.</p>
+      <p class="tiny"><b>GREEK SALADS</b> (Kalamata olives, premium cow &amp; goat feta, ladolemono dressing): Small $7.88 · Full $11.88 · 1pc Chicken Souvlaki $21.88 · 2pcs $29.23.</p>
+      <p class="tiny"><b>THE PLATTER:</b> <b>Plutus Souvlaki Platter $78.88</b> — 6 skewers, 5 house-made pita, 32 oz of tzatziki, salad or fries. Perfect for family meals, gatherings and office lunches — and the catering desk does weddings too.</p>
+      <p class="tiny">🫒 The story: Plutus is the Greek god of abundance and wealth — "we believe the food you eat today is an investment in tomorrow." The pita is made to order with only four simple ingredients (no fillers, no preservatives), the spanakopita is hand-folded every morning, the tzatziki is kept intentionally mild at a low-garlic level (the garlic sauce is there if you want a stronger finish), the fryer runs sunflower oil changed more often than is typical, and the spicy garlic mayo is roasted ghost peppers infused into oil. Halal meats, clean oil practices, fresh small-batch cooking all day. plutusgreek.com ☎ 519-466-2888 🥙</p>
+      <button class="big-btn" id="pok">Back</button></div>`);
+    $("#pok").addEventListener("click", () => { closeModal(); openPlutus(); });
+  }
+
+  function plutusSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#1c2733" : "#f1faee";
+    const floor = night ? "#241d16" : "#9a6a44";
+    const ink = night ? "#f1faee" : "#0d5eaf";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${ink}">🥙 PLUTUS GREEK</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#0d5eaf">247 KING ST N · UNIT 1A · MADE FROM SCRATCH · UPTOWN WATERLOO</text>
+    <!-- the menu board -->
+    <g>
+      <rect x="250" y="84" width="280" height="150" rx="8" fill="#0d5eaf" stroke="#f1faee" stroke-width="2.5"/>
+      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">MENU · SMALL BATCH, ALL DAY</text>
+      ${[["Spanakopita Plate · Chicken Leg Plate", "$18.88"], ["Gyro Plate · Souvlaki Plate", "$21.88"], ["Pita Wraps — house-made, or Greek style", "$18.88"], ["Bowls: gyro &amp; souvlaki · chicken · spanakopita", "$16.08–16.88"], ["Greek Salads: small · full", "$7.88 · $11.88"], ["Plutus Souvlaki Platter — 6 skewers, 5 pita", "$78.88"], ["In-house specialty juices · catering", "ask"]].map(([n, p], i) => `<text x="264" y="${121 + i * 16}" font-family="Arial" font-size="7.5" fill="#f1faee">${n}</text><text x="516" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">${p}</text>`).join("")}
+      <text x="390" y="228" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#a8dadc">plates come with rice, lemon potatoes, Greek salad &amp; scratch tzatziki</text>
+    </g>
+    <!-- the pita station -->
+    <g>
+      <rect x="40" y="382" width="170" height="14" rx="5" fill="#5d452c"/>
+      <rect x="48" y="396" width="154" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <ellipse cx="125" cy="366" rx="52" ry="16" fill="#2b2d42" stroke="#8a8a99" stroke-width="2.5"/>
+      ${[[95, "🫓"], [125, "🫓"], [155, "🫓"]].map(([bx, e]) => `<text x="${bx}" y="372" text-anchor="middle" font-size="12">${e}</text>`).join("")}
+      <text x="125" y="442" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE PITA STATION</text>
+      <text x="125" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">made to order · four simple ingredients</text>
+      <text x="125" y="464" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">no fillers, no preservatives, no shortcuts</text>
+      <text x="60" y="340" font-size="15">🧑\u00a0🍳</text>
+    </g>
+    <!-- the grill -->
+    <g>
+      <rect x="240" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="252" y="392" width="56" height="76" rx="6" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
+      <path d="M262 402 h36 M262 414 h36 M262 426 h36 M262 438 h36 M262 450 h36" stroke="#e07a5f" stroke-width="2" opacity=".85"/>
+      <text x="280" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">gyro &amp; souvlaki</text>
+      <rect x="320" y="392" width="58" height="76" rx="6" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
+      <text x="349" y="424" text-anchor="middle" font-size="14">🍗</text>
+      <text x="349" y="444" text-anchor="middle" font-size="11">🥙</text>
+      <text x="315" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">lemon oregano · halal</text>
+      <text x="315" y="502" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THE GRILL</text>
+    </g>
+    <!-- the salad & bowl line -->
+    <g>
+      <rect x="420" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <rect x="432" y="392" width="126" height="34" rx="5" fill="#e9e4d4" stroke="#8a8a99" stroke-width="1.6"/>
+      <text x="452" y="414" text-anchor="middle" font-size="13">🥗</text>
+      <text x="495" y="414" text-anchor="middle" font-size="13">🫒</text>
+      <text x="538" y="414" text-anchor="middle" font-size="13">🍋</text>
+      <rect x="432" y="434" width="126" height="34" rx="5" fill="#e9e4d4" stroke="#8a8a99" stroke-width="1.6"/>
+      <text x="462" y="456" text-anchor="middle" font-size="12">🥙</text>
+      <text x="500" y="456" text-anchor="middle" font-size="12">🍛</text>
+      <text x="538" y="456" text-anchor="middle" font-size="12">🥣</text>
+      <text x="495" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">SALADS &amp; BOWLS</text>
+      <text x="495" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">ladolemono · Kalamata · cow &amp; goat feta</text>
+    </g>
+    <!-- the juice & coffee counter -->
+    <g>
+      <rect x="600" y="380" width="140" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <text x="635" y="428" text-anchor="middle" font-size="18">🧃</text>
+      <text x="672" y="428" text-anchor="middle" font-size="15">☕</text>
+      <text x="706" y="428" text-anchor="middle" font-size="13">🍊</text>
+      <rect x="614" y="448" width="112" height="26" rx="5" fill="#0d5eaf"/>
+      <text x="670" y="465" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#f1faee">IN-HOUSE SPECIALTY JUICES</text>
+      <text x="670" y="496" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">"you need to try these juices" — reviewers</text>
+    </g>
+    <!-- the platter poster -->
+    <g>
+      <rect x="60" y="120" width="150" height="70" rx="6" fill="#0d5eaf" stroke="#ffd166" stroke-width="2.5"/>
+      <text x="135" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f1faee">"THE FOOD YOU EAT TODAY</text>
+      <text x="135" y="155" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f1faee">IS AN INVESTMENT</text>
+      <text x="135" y="168" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">IN TOMORROW"</text>
+      <text x="135" y="182" text-anchor="middle" font-family="Arial" font-size="6" fill="#a8dadc">— Plutus, god of abundance 🏛️</text>
+    </g>`;
+  }
+
+  function plutusHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 190, emoji: "🫓", label: "Watch the pita made to order", fn: () => {
+          toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
+        } },
+      { x: 315, emoji: "🍗", label: "Order at the grill", fn: () => {
+          if (!st.done.plutusOrder) { st.done.plutusOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
+          toast("🥙 You order the <b>Chicken Souvlaki Plate — $21.88</b>: grilled marinated chicken over rice and lemon potatoes with Greek salad, ladolemono and scratch-made tzatziki. The gyro plate ($21.88) is house-ground beef &amp; lamb, crisped fresh. +2 🪙");
+        } },
+      { x: 495, emoji: "🥗", label: "Read the salads &amp; bowls line", fn: () => {
+          toast("🥗 Greek salads with Kalamata olives, premium cow &amp; goat feta and ladolemono — small $7.88, full $11.88 — and bowls from $16.08: gyro and souvlaki $16.88, roast chicken leg and spanakopita $16.08. The tzatziki is intentionally mild, low-garlic; the garlic sauce is right there if you want a stronger finish.");
+        } },
+      { x: 670, emoji: "🧃", label: "Try an in-house juice", fn: () => {
+          if (!st.done.plutusJuice) { st.done.plutusJuice = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
+          toast("🧃 A specialty juice made in-house — reviewers say they're unlike anything they've tried before, in a good way. The spicy garlic mayo is roasted ghost peppers infused into oil: real flavour, buildable heat. +1 🪙");
+        } },
+      { x: 745, emoji: "🍢", label: "See the Plutus Souvlaki Platter", fn: () => {
+          toast("🍢 The <b>Plutus Souvlaki Platter — $78.88</b>: 6 skewers, 5 house-made pita, 32 oz of tzatziki, salad or fries. “Perfect for family meals, gatherings and office lunches” — and the catering desk handles the big events, with samples and tips on how to eat it all.");
         } },
     ];
   }
@@ -5682,6 +5812,19 @@
       <text x="8" y="536" font-size="9">🪑</text>
       <text x="62" y="536" font-size="9">💛</text>
     </g>
+    <!-- round 127: Plutus Greek blade sign — 247 King St N, Unit 1A: scratch-made Greek food in the same plaza as Second Cup, by Central St -->
+    <g transform="translate(240 0)">
+      <rect x="-10" y="350" width="18" height="3.5" fill="#46586a"/>
+      <rect x="-16" y="344" width="34" height="88" rx="3" fill="#0d5eaf" stroke="#f1faee" stroke-width="1.6"/>
+      <text x="1" y="361" text-anchor="middle" font-size="10">🫒</text>
+      <text x="1" y="374" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.4" fill="#f1faee">PLUTUS</text>
+      <text x="1" y="384" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.6" fill="#a8dadc">GREEK FOOD</text>
+      <path d="M-11 392 h24" stroke="#f1faee" stroke-width="1" opacity=".7"/>
+      <text x="1" y="401" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#f1faee">247 KING ST N</text>
+      <text x="1" y="410" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#a8dadc">UNIT 1A · PLAZA</text>
+      <text x="1" y="419" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#ffd166">MADE FROM SCRATCH</text>
+      <text x="1" y="428" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#f1faee">PITA · SOUVLAKI · GYRO</text>
+    </g>
     <!-- round 125: Crown Bar & Social blade sign — 56 King St N, the room that was The Drink Uptown -->
     <g transform="translate(585 0)">
       <rect x="-10" y="366" width="18" height="3.5" fill="#46586a"/>
@@ -7131,7 +7274,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9409,7 +9552,7 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
+      <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Plutus Greek 247 (scratch-made Greek food, same plaza by Central St) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
@@ -10109,6 +10252,7 @@
     madras: { svg: madrasSvg, hotspots: madrasHotspots },
     crown: { svg: crownSvg, hotspots: crownHotspots },
     rosies: { svg: rosiesSvg, hotspots: rosiesHotspots },
+    plutus: { svg: plutusSvg, hotspots: plutusHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
