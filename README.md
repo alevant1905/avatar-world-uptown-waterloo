@@ -684,7 +684,17 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## ☕ Round 123 — Second Cup Café, 255 King St N: Uptown's first, with the real menu (latest)
+## 🍛 Round 124 — Madras Social, 8 Erb St W: the South Indian kitchen & bar just off King (latest)
+
+**Uptown's other genuine 2026 newcomer is now a place you can walk into — the one that brought Kerala and Tamil cooking to the neighbourhood:**
+
+- 📍 **The real room, verified** — Madras Social, **8 Erb Street West** (madrassocial.ca, Google, The Record, localopenings.ca) — just off King St where the kiosk already points at the King-&-Erb corner. **Grand opening Sunday, September 20, 2026**; rated **4.8★**; open **Tue–Sun** (lunch 11–3, dinner 5–10, Fri & Sat till midnight), **closed Mondays** — "a table you book rather than a counter you queue at." Its indigo-and-gold facade stands on the King St S side of the square, labelled *8 Erb St W · just off King St*.
+- 📜 **The whole real menu, section by section** — Rasam & Roots (Nattu Kozhi Rasam $12.00, Banana Stem Hotpot $10.50) · Madras Tapas (Mango Pickle Guac & Tapioca Chips $7.00, Rum-my Kozhi Roast $18.00, Madurai Mutton Sukka $20.00) · Main Affairs (Madras Lamb Shank $36.50, **Baked Kari Dosa Lasagne $22.00**, Lobster & Shrimp Moilee $38.50) · Pottalam Club biryani (Wedding Mutton $21.00, Ambur Chicken $19.00 — arriving on banana leaves) · Tiffin Tales (Medu Vada $9.00, KGF Thatte Idli $11.00) · Dosa District (Masala Dosa $15.00, Mysore Masala Dosa $16.50) · Benne Bistro butter dosas · The Curry Club & Beyond South · Side-Chicks (Flaky Parotta $5.00) · Sweet Social (**Filter Kaapi Tiramisu $8.50**, Tirunelveli Halwa $11.00).
+- 🪔 **Inside** — the **tava** (order a Masala Dosa with the three chutneys & sambar, +2 🪙), the tiffin board, the **banana-leaf biryani** arrival (+1 🪙), the **brass serving plates** the reviews keep raving about (and the owner who still serves tables personally), and **the bar** — because it's a kitchen *and* a bar, and "the evening is the point" (+1 🪙). Even the complimentary banana-stem soup is in there, for the patient.
+- 🛂 **The passport grows to 50 stamps** — Madras Social is the 50th, and the kiosk's CENTRE line now lists it beside Pur & Simple at the King-&-Erb corner.
+- ✅ New test124 suite (22 checks) + passport suites re-pointed to 50 + full battery re-run: all green (**30 suites**).
+
+## ☕ Round 123 — Second Cup Café, 255 King St N: Uptown's first, with the real menu
 
 **One of Uptown's verified 2026 newcomers is now a place you can walk into — and order at:**
 

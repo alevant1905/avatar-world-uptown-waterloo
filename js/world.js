@@ -31,6 +31,7 @@
     { id: "roost", x: 1405, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
     { id: "rebel", x: 1420, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
     { id: "secondcup", x: 1104, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
+    { id: "madras", x: 1978, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -774,6 +775,127 @@
       { x: 680, emoji: "💛", label: "Join the Club", fn: () => {
           if (!st.done.secondcupClub) { st.done.secondcupClub = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("💛 You join the Club — member offers and exclusive contests, plus the occasional complimentary coffee on grand-opening days. +1 🪙");
+        } },
+    ];
+  }
+
+  /* ---------------- round 124: Madras Social — 8 Erb St W, the South Indian kitchen & bar just off King ---------------- */
+  function openMadras() {
+    showModal(`<div class="result"><div class="big-emoji">🍛🍹</div>
+      <h2>Madras Social</h2>
+      <p class="mini-sub"><b>8 Erb Street West, Waterloo</b> — just off King St: a <b>South Indian kitchen &amp; bar</b> cooking <b>Kerala and Tamil</b> food as plates for the middle of the table. "Southern roots. Social plates." Grand opening <b>Sunday, September 20, 2026</b>, rated <b>4.8★</b>. Open <b>Tue–Sun</b>: lunch 11 a.m.–3 p.m., dinner 5–10 p.m. (Fri &amp; Sat till midnight) — <b>closed Mondays</b>. A table you book rather than a counter you queue at.</p>
+      <button class="big-btn" id="in-madras">🚪 Step inside &amp; order</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="madras-menu">📜 The real menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-madras").addEventListener("click", () => enterInterior("madras"));
+    $("#madras-menu").addEventListener("click", () => { closeModal(); madrasMenuModal(); });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function madrasMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">📜🍛</div>
+      <h2>Madras Social — the real menu</h2>
+      <p class="tiny"><b>RASAM &amp; ROOTS:</b> Nattu Kozhi Rasam $12.00 · Banana Stem Hotpot $10.50 · Madras Karamani Bowl $9.00 · Mango &amp; Clementine Salad $12.50.</p>
+      <p class="tiny"><b>MADRAS TAPAS:</b> Mango Pickle Guac &amp; Tapioca Chips $7.00 · Beet Poriyal Hummus &amp; Edamame Varuval $12.50 · Mangalorean Soya Chaap Arancini $13.00 · Cheesy Chicken Punugulu $13.50 · Honey Chilli Shrimp Lettuce Wrap $13.50 · Rum-my Kozhi Roast $18.00 · Madurai Mutton Sukka $20.00.</p>
+      <p class="tiny"><b>MAIN AFFAIRS (for the centre of the table):</b> Malabar Chicken Steak $28.00 · Madras Lamb Shank $36.50 · <b>Baked Kari Dosa Lasagne $22.00</b> · Lobster &amp; Shrimp Moilee $38.50 · Fish Pollichathu $27.50 · Ghee Roast Patta Paneer $23.00 · Kalan Mushroom Sambar Risotto $22.00 · Roasted Pineapple Steak $23.00.</p>
+      <p class="tiny"><b>POTTALAM CLUB (celebration rice):</b> Wedding Mutton Biryani $21.00 · Ambur Chicken Biryani $19.00 · Madurai Veg Brinji $17.00 — the biryani arrives wrapped in banana leaves.</p>
+      <p class="tiny"><b>TIFFIN TALES (breakfast classics, all day):</b> Medu Vada $9.00 · Sambar Vada $11.00 · Steamed Idli $9.00 · KGF Thatte Idli $11.00.</p>
+      <p class="tiny"><b>DOSA DISTRICT (made to tear and share — with coconut chutney, tomato chutney &amp; vegetable sambar):</b> Masala Dosa $15.00 · Mysore Masala Dosa $16.50 · Paneer Bhurji Dosa $19.50 · Pepper Chicken Dosa $19.50 · Onion Uthappam $15.00 · Madurai Kari Uthappam $18.00. <b>BENNE BISTRO (Bangalore butter dosas):</b> Benne Masala $16.00 · Benne Mysore $17.00 · Paneer Bhurji Benne $19.00.</p>
+      <p class="tiny"><b>THE CURRY CLUB (with ghee sadam):</b> Chicken Chettinad $22.00 · Uthukuli Butter Chicken $22.00 · Guntur Kara Mutton $23.00 · Malabar Veg Kurma $16.00 · Gutti Vankaya Kura $17.00. <b>BEYOND SOUTH (with ghee rice):</b> Chicken Tikka Masala $22.00 · Garlic Lamb Saag $22.50 · Paneer Tikka Lababdar $19.00 · Masala Chole $16.00.</p>
+      <p class="tiny"><b>SIDE-CHICKS:</b> Ghee Sadam $7.00 · Bisi Bele Bhath $11.00 · Garlic Naan $5.00 · Flaky Parotta $5.00 · Onion Raita $4.00 · Mango Pickle $4.00 · Tapioca Chips $5.00. <b>SWEET SOCIAL (save room — seriously):</b> Tirunelveli Halwa $11.00 · Pistachio Semiya Kunafa $10.00 · Blueberry Bliss $12.50 · <b>Filter Kaapi Tiramisu $8.50</b>.</p>
+      <p class="tiny">🪔 The room: warm lighting, elegant interiors and <b>brass serving plates</b>; vegetarian dishes are marked, and the kitchen also cooks chicken, mutton, lamb, pomfret, lobster and shrimp. The owner is known for serving tables personally — and the catering team runs a <b>live dosa counter</b> with idli burgers and medu vada bruschetta. Complimentary banana-stem soup for the patient. ☎ (548) 558-3841 · hello@madrassocial.ca 🌶️</p>
+      <button class="big-btn" id="rok">Back</button></div>`);
+    $("#rok").addEventListener("click", () => { closeModal(); openMadras(); });
+  }
+
+  function madrasSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#221832" : "#f6ead8";
+    const floor = night ? "#33241a" : "#7a4a30";
+    const ink = night ? "#f2e8d5" : "#2a1e3c";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.2)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${ink}">🍛 MADRAS SOCIAL</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#b3562e">8 ERB ST W · WATERLOO · SOUTHERN ROOTS. SOCIAL PLATES.</text>
+    <!-- the menu board -->
+    <g>
+      <rect x="240" y="84" width="300" height="150" rx="8" fill="#170f26" stroke="#ffd166" stroke-width="2.5"/>
+      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">MENU · THE REAL THING</text>
+      ${[["Masala Dosa · with the three chutneys & sambar", "$15.00"], ["Mysore Masala Dosa · the fiery one", "$16.50"], ["Medu Vada · Steamed Idli · tiffin all day", "$9.00"], ["Ambur Chicken Biryani · banana-leaf wrapped", "$19.00"], ["Wedding Mutton Biryani · celebration rice", "$21.00"], ["Rum-my Kozhi Roast · Madurai mutton sukka", "$18.00"], ["Filter Kaapi Tiramisu · save room", "$8.50"]].map(([n, p], i) => `<text x="254" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#e8dcc0">${n}</text><text x="526" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
+    </g>
+    <!-- the tava counter -->
+    <g>
+      <rect x="40" y="382" width="200" height="14" rx="5" fill="#5d452c"/>
+      <rect x="48" y="396" width="184" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <ellipse cx="120" cy="352" rx="52" ry="16" fill="#2b2d42" stroke="#8a8a99" stroke-width="2.5"/>
+      <ellipse cx="120" cy="348" rx="40" ry="11" fill="#e8b04a"/>
+      <path d="M96 344 q24 -10 48 0" stroke="#c9822e" stroke-width="2.5" fill="none"/>
+      <path d="M170 330 q16 -14 30 -2" stroke="#d8d8e2" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="188" y="336" width="26" height="46" rx="4" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
+      ${[[224, "#f2e8d5"], [236, "#ffd166"]].map(([cx2, c]) => `<rect x="${cx2}" y="368" width="10" height="14" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join("")}
+      <text x="140" y="442" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE TAVA</text>
+      <text x="140" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">dosa batter spread thin · scrape · crackle · tear &amp; share</text>
+      <text x="60" y="316" font-size="16">👨‍🍳</text>
+    </g>
+    <!-- the brass-plate tables -->
+    <g>
+      ${[[330, "🍛"], [430, "🥘"]].map(([tx, e]) => `
+      <g>
+        <circle cx="${tx}" cy="430" r="44" fill="#5d452c" stroke="#4a3624" stroke-width="3"/>
+        <ellipse cx="${tx}" cy="422" rx="26" ry="10" fill="#c9a227" stroke="#8a6d1f" stroke-width="2"/>
+        <text x="${tx}" y="428" text-anchor="middle" font-size="13">${e}</text>
+        <rect x="${tx - 4}" y="474" width="8" height="40" fill="#4a3624"/>
+        <text x="${tx}" y="540" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#f2e8d5">BRASS PLATES</text>
+      </g>`).join("")}
+    </g>
+    <!-- the bar -->
+    <g>
+      <rect x="540" y="360" width="200" height="14" rx="5" fill="#5d452c"/>
+      <rect x="548" y="374" width="184" height="136" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
+      <path d="M556 330 h168" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+      ${[572, 600, 628, 656, 684, 712].map((bx, i) => `<rect x="${bx}" y="${300 + (i % 2) * 6}" width="9" height="${30 - (i % 2) * 6}" rx="3" fill="${["#06d6a0", "#ef476f", "#ffd166", "#4cc9f0", "#9a68e0", "#f78c6b"][i]}" opacity=".9"/>`).join("")}
+      <text x="640" y="290" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">THE BAR 🍹</text>
+      <text x="640" y="442" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#ffd166">KITCHEN &amp; BAR — THE EVENING IS THE POINT</text>
+      <text x="640" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">a table you book, not a counter you queue at</text>
+    </g>
+    <!-- banana leaf & diya details -->
+    <g>
+      <ellipse cx="500" cy="180" rx="46" ry="14" fill="#3f7d3a" stroke="#2e5c2a" stroke-width="2.5" transform="rotate(-8 500 180)"/>
+      <path d="M462 186 q38 -14 76 -12" stroke="#2e5c2a" stroke-width="1.6" fill="none" transform="rotate(-8 500 180)"/>
+      <text x="500" y="216" text-anchor="middle" font-family="Arial" font-size="6.5" fill="${night ? "#9fc3cd" : "#5d4433"}">biryani lands on a banana leaf</text>
+      <path d="M120 130 q8 -14 16 0 q-8 10 -16 0" fill="#ffd166" stroke="#c9822e" stroke-width="1.5"/>
+      <ellipse cx="128" cy="146" rx="16" ry="6" fill="#b3562e"/>
+      <text x="128" y="168" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#9fc3cd" : "#5d4433"}">a diya for the evening</text>
+    </g>`;
+  }
+
+  function madrasHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto the street"),
+      { x: 170, emoji: "🍛", label: "Order at the tava", fn: () => {
+          if (!st.done.madrasDosa) { st.done.madrasDosa = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+          toast("🍛 You order a <b>Masala Dosa</b> — crisp, golden, made to tear and share, with coconut chutney, tomato chutney and vegetable sambar. The tava hisses its approval. +2 🪙");
+        } },
+      { x: 300, emoji: "🥥", label: "Read the tiffin board", fn: () => {
+          toast("🥥 Tiffin tales, welcome all day: Medu Vada $9.00, Sambar Vada $11.00, Steamed Idli $9.00 — the plate comes with two soft, fresh idlis — and the KGF Thatte Idli $11.00 for the boldly hungry.");
+        } },
+      { x: 430, emoji: "🍚", label: "See the biryani arrive", fn: () => {
+          if (!st.done.madrasBiryani) { st.done.madrasBiryani = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+          toast("🍚 The Pottalam Club biryani lands on its <b>banana leaf</b>: Ambur Chicken $19.00 or Wedding Mutton $21.00 — layered, loaded, celebration rice. +1 🪙");
+        } },
+      { x: 545, emoji: "🪔", label: "Admire the brass plates", fn: () => {
+          toast("🪔 Warm lighting, brass serving plates, and an owner who still serves tables personally — the reviews keep mentioning the smiles. The complimentary banana-stem soup is for the patient.");
+        } },
+      { x: 660, emoji: "🍹", label: "Pull up a stool at the bar", fn: () => {
+          if (!st.done.madrasBar) { st.done.madrasBar = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+          toast("🍹 Madras Social is a kitchen <b>and</b> a bar — the evening is the point. You order a cocktail and watch the tava from your stool. +1 🪙");
         } },
     ];
   }
@@ -5442,6 +5564,25 @@
     ${Array.from({ length: 10 }, (_, i) => `<path d="M${990 + i * 88} 540 L${975 + i * 88} 640" stroke="rgba(0,0,0,.06)" stroke-width="4"/>`).join("")}
     <rect x="960" y="536" width="890" height="6" fill="#d4c3a4"/>
     ${squareBackRow()}
+    <!-- round 124: Madras Social — 8 Erb St W, just off King St: the South Indian kitchen & bar that grand-opened September 20, 2026 -->
+    <g transform="translate(1040 0)">
+      <rect x="0" y="330" width="84" height="230" fill="#2a1e3c"/>
+      <rect x="-3" y="322" width="90" height="12" rx="3" fill="#170f26"/>
+      <rect x="0" y="334" width="84" height="34" fill="#170f26"/>
+      <text x="42" y="348" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">MADRAS SOCIAL</text>
+      <text x="42" y="358" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#e8b4c8">8 ERB ST W · JUST OFF KING ST</text>
+      <rect x="4" y="376" width="32" height="56" rx="3" fill="#3a2c50" stroke="#ffd166" stroke-width="1.4"/>
+      <text x="20" y="402" text-anchor="middle" font-size="14">🍛</text>
+      <text x="20" y="424" text-anchor="middle" font-size="9">🥥</text>
+      <rect x="48" y="376" width="32" height="56" rx="3" fill="#3a2c50" stroke="#ffd166" stroke-width="1.4"/>
+      <text x="64" y="402" text-anchor="middle" font-size="14">🫓</text>
+      <text x="64" y="424" text-anchor="middle" font-size="9">🌶️</text>
+      <rect x="29" y="444" width="26" height="116" rx="3" fill="#170f26" stroke="#ffd166" stroke-width="1.4"/>
+      <circle cx="50" cy="502" r="2.4" fill="#ffd166"/>
+      <text x="42" y="476" text-anchor="middle" font-size="11">🍛</text>
+      <text x="8" y="536" font-size="9">🪔</text>
+      <text x="64" y="536" font-size="9">🍹</text>
+    </g>
     ${starbucksStore()}
     <!-- round 101 + round 115: Words Worth Books blade sign — 96 King St S, across from Starbucks (95), at the south end of the King St S row -->
     <g transform="translate(155 0)">
@@ -6727,7 +6868,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9006,7 +9147,7 @@
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
-      <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb)</p>
+      <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
@@ -9701,6 +9842,7 @@
     roost: { svg: roostSvg, hotspots: roostHotspots },
     rebel: { svg: rebelSvg, hotspots: rebelHotspots },
     secondcup: { svg: secondcupSvg, hotspots: secondcupHotspots },
+    madras: { svg: madrasSvg, hotspots: madrasHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
