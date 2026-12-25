@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🛍️ Round 130 — Lee & Me Boutique, 75 King St S (entrance via Willis Way): the Denise-family boutique at Waterloo Town Square (latest)
+## 🌾 Round 131 — Interior realism pass: the Grist Mill's real 200-year story & Four All's real identity (latest)
+
+**An audit of all 40 interiors found the mill and the scoop shop were the two most under-researched — both now carry verified real-world detail, and every stray “1806” in the game is corrected:**
+
+- 🏛️ **Abraham Erb Grist Mill — corrected & completed** — the game had the mill dated “1806” (Erb's arrival year); the real story is richer and is now told everywhere it appears: Erb built Waterloo's first industry, the **1816 grist mill on King St north of the Public Square** (the site of today's Abe Erb brewpub), its **18-foot wheel on Beaver Creek — now Laurel Creek, which still flows under the Public Square**; farmers called it **“the best mill site west of the Grand River”** and traded news by the basement fireplace; **Jacob C. Snider, 1829**, ran it through **four Snider generations into the late 1920s**, then the foundations were blasted away. The building in the park is the **1997 replica on Caroline St N** by Silver Lake (Erb's 1816 mill pond): **12-foot wheel**, **1840s hand-hewn elm, cherry & maple**, field stones, basswood tables, donated materials ≈ **$50,000**, weddings, events & heritage tours. The facade sign, NPC line, street find, Uptown Now fact, hub, interior heritage boards and hotspot toasts all carry the real dates now.
+- 🍦 **Four All scoop shop — real identity inside** — the interior now carries the real **four flavour categories** (CLASSIC “Timeless. Understated. Constant.” · VEGAN “Mindful and Delightful” · CHILDHOOD “Throwback Goodness” · FOODIE “Adventures in Ice Cream”), the **“Voted Best Ice Cream in Waterloo Region — 10 Years”** badge, **housemade gluten-free cones & ice cream lattes**, and **black female-founded · Canadian-made · locally sourced · peanut-free** — alongside the real flavour wall, address plaque and toppings bar.
+- 🛂 Passport unchanged this round (no new spots — an interiors pass).
+- ✅ New test131 suite (27 checks) + full battery re-run: all green (**37 suites**).
+
+## 🛍️ Round 130 — Lee & Me Boutique, 75 King St S (entrance via Willis Way): the Denise-family boutique at Waterloo Town Square
 
 **Uptown's newest boutique joins the Public Square plaza — with the real Denise family story, the real brand list and weekly new stock:**
 

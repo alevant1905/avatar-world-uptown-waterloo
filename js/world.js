@@ -55,7 +55,7 @@
     { id: "daldongnae", x: 1635, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
     { id: "hotel",    x: 1460, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
     { id: "jazzroom", x: 1505, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
-    { id: "mill",     x: 3980, icon: "🌾", label: "Abraham Erb Grist Mill — 1806", game: "mill" },
+    { id: "mill",     x: 3980, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
     { id: "ionride",  x: 2700, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
     { id: "splash",   x: 3465, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
     { id: "fish",     x: 3560, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
@@ -236,7 +236,7 @@
     }
     if (i === 5) { // the Grist Mill historian
       const l = [
-        "🌾 The millstone grinds the way it did in 1806 — slow, patient, and it makes the best flour in the region. Probably.",
+        "🌾 The millstone grinds the way it did in 1816 — slow, patient, and it makes the best flour in the region. Probably.",
         "🏛️ Abraham Erb founded Waterloo and built this mill first. Everything else — the streets, the shops, the sticky buns — followed.",
         "⚙️ On a windy day the weather vane spins like it's showing off. Bring a coat; the creek breeze is real.",
         "📜 The mill is older than Canada itself — it watched Confederation happen and never once creaked about it.",
@@ -334,7 +334,7 @@
     { x: 2200, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
     { x: 2780, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
     { x: 3800, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
-    { x: 4050, emoji: "🌾", text: "That's the Abraham Erb Grist Mill, one of the oldest buildings in Waterloo. Waterloo was settled by Abraham Erb back in 1806!" },
+    { x: 4050, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
     { x: 1200, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
     { x: 800,  emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
     { x: 3680, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
@@ -6690,7 +6690,7 @@
       <rect x="-50" y="-160" width="30" height="34" rx="5" fill="#cfe8f7" stroke="#fff" stroke-width="3"/>
       <rect x="20" y="-160" width="30" height="34" rx="5" fill="#cfe8f7" stroke="#fff" stroke-width="3"/>
       <rect x="-56" y="-216" width="112" height="26" rx="6" fill="#fff" stroke="#c9b896" stroke-width="3"/>
-      <text x="0" y="-198" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#7a5c3e">GRIST MILL · 1806</text>
+      <text x="0" y="-198" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#7a5c3e">GRIST MILL · 1816</text>
     </g>
     <!-- Eby farm barn -->
     <g transform="translate(3360 ${FEET})">
@@ -8152,7 +8152,7 @@
     "📌 Seven Shores has been community-owned since 2007 — the cafe belongs to the neighbourhood!",
     "📌 The ION is one of the longest light-rail transit lines in North America.",
     "📌 The Huether Hotel on King Street is one of Waterloo's oldest buildings.",
-    "📌 The Grist Mill in Waterloo Park dates back to 1806 — one of the oldest buildings in the region.",
+    "📌 The Grist Mill in Waterloo Park is a 1997 replica of Abraham Erb's 1816 mill — Waterloo's first industry.",
     "📌 Uptown's farmers' market is a beloved weekly hangout for locals.",
     "🍣 Watami Sushi on King St N rolls its hand rolls right at the bar — the 'Watami on King' roll is named for the street it lives on.",
     "🥓 At Daldongnae the grill is built into the table: every BBQ comes with steamed egg, corn cheese, lettuce, five sides and soybean stew.",
@@ -9344,18 +9344,36 @@
     <path d="M250 470 q-6 -50 18 -56 q26 -4 26 28 q0 28 -44 28 Z" fill="#d9c49a" stroke="#b09a6a" stroke-width="4"/>
     <path d="M282 470 q-4 -36 14 -40 q18 -2 18 20 q0 20 -32 20 Z" fill="#cbb27f" stroke="#b09a6a" stroke-width="3"/>
     <path d="M300 240 l0 60 M292 246 l16 0 M294 254 l12 0" stroke="#7a5c48" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="430" cy="400" r="3" fill="#fff" opacity=".5"/><circle cx="452" cy="388" r="2.5" fill="#fff" opacity=".45"/><circle cx="500" cy="396" r="3" fill="#fff" opacity=".4"/>`;
+    <circle cx="430" cy="400" r="3" fill="#fff" opacity=".5"/><circle cx="452" cy="388" r="2.5" fill="#fff" opacity=".45"/><circle cx="500" cy="396" r="3" fill="#fff" opacity=".4"/>
+    <!-- round 131: the real history, on the walls -->
+    <g>
+      <rect x="44" y="44" width="240" height="96" rx="6" fill="#5d4433" stroke="#8a6a44" stroke-width="3"/>
+      <text x="164" y="62" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THE REPLICA RAISED 1997 · CAROLINE ST N</text>
+      <text x="164" y="78" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">1840s hand-hewn elm, cherry &amp; maple</text>
+      <text x="164" y="90" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">field stones · basswood tables · donated ≈ $50,000</text>
+      <text x="164" y="102" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">weddings · events · photo shoots · heritage tours</text>
+      <text x="164" y="126" text-anchor="middle" font-size="11">🌾</text>
+    </g>
+    <g>
+      <rect x="480" y="44" width="260" height="92" rx="6" fill="#5d4433" stroke="#8a6a44" stroke-width="3"/>
+      <text x="610" y="62" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THE ORIGINAL MILL · 1816</text>
+      <text x="610" y="76" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">King St, north of the Public Square</text>
+      <text x="610" y="88" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">where Abe Erb brews today</text>
+      <text x="610" y="100" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">18-ft wheel on Beaver Creek — now Laurel Creek</text>
+      <text x="610" y="118" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffd166">Snider family · four generations · 1829–late 1920s</text>
+    </g>
+    <text x="170" y="444" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5d4433">12-FT WATER WHEEL · THE ORIGINAL TURNED 18 FT</text>`;
   }
 
   function millHotspots() {
     return [
       ifDoor("Step back into Waterloo Park"),
       { x: 170, emoji: "🎡", label: "Admire the water wheel", fn: () => {
-          toast("🎡 The water wheel turns slow and steady — powered by the same creek that powered the settlement in 1806.");
+          toast("🎡 The replica's 12-foot water wheel turns slow and steady. The original mill's wheel was 18 feet — powered by Beaver Creek, now Laurel Creek, which still flows under Waterloo Public Square.");
           beep(196, 0.12, "sine"); beep(147, 0.16, "sine", 0.04, 0.14);
         } },
       { x: 470, emoji: "⚙️", label: "Watch the millstones turn", fn: () => {
-          toast("⚙️ The great stones turn — wheat in, flour out! This is how Waterloo was fed, two centuries ago.");
+          toast("⚙️ The great stones turn — wheat in, flour out! Farmers called it “the best mill site west of the Grand River”, and while their grain was ground they traded news by the basement fireplace.");
           heartBurst(inside.px, IFEET - 130);
           beep(330, 0.08, "triangle"); beep(392, 0.1, "triangle", 0.04, 0.09);
         } },
@@ -9364,16 +9382,16 @@
           if (!st.done.flourGrind) {
             st.done.flourGrind = true; GameAPI.save();
             addCoins(2);
-            toast("🌾 You turn the crank and the stones grind slow and steady — a sack of flour for the Uptown bakers! +2 🪙 (the miller insists)");
+            toast("🌾 You turn the crank and the stones grind slow and steady — a sack of flour for the Uptown bakers! The Snider family milled here for four generations, 1829 to the late 1920s. +2 🪙 (the miller insists)");
             heartBurst(inside.px, IFEET - 130);
             beep(196, 0.1, "sine"); beep(262, 0.12, "sine", 0.04, 0.12);
           } else {
-            toast("🌾 The stones turn — wheat in, flour out, just like 1806.");
+            toast("🌾 The stones turn — wheat in, flour out, just like the Snider days.");
             sfx.hit();
           }
         } },
       { x: 700, emoji: "🛢️", label: "Peek in the flour barrels", fn: () => {
-          toast("🛢️ Barrels of fresh flour for the Uptown bakers — Seven Shores always buys local!");
+          toast("🛢️ Barrels of fresh flour for the Uptown bakers — Seven Shores always buys local! Four generations of Snider flour, if you please.");
           beep(520, 0.07);
         } },
     ];
@@ -10818,7 +10836,9 @@
   function openMill() {
     showModal(`<div class="result"><div class="big-emoji">🌾🏛️</div>
       <h2>Abraham Erb Grist Mill</h2>
-      <p class="mini-sub">Built in <b>1806</b> by Abraham Erb — the founder of Waterloo — this historic grist mill ground wheat for the whole settlement. It stands in Waterloo Park as one of the oldest buildings in the region.</p>
+      <p class="mini-sub"><b>The original:</b> Waterloo's founder <b>Abraham Erb</b> — a Mennonite who arrived in 1806 — built the settlement's first industry here: a grist mill on Beaver Creek in <b>1816</b>, its <b>18-foot mill wheel</b> turning grain for farmers who drove from miles around. It was called <b>“the best mill site west of the Grand River”</b> — and while their wheat was ground, they lingered in the basement by the great fireplace, trading news and deals. The mill stood on <b>King Street, north of the Public Square</b> — the site of today's Abe Erb brewpub — and its creek, <b>Laurel Creek</b>, still flows under Waterloo Public Square.</p>
+      <p class="mini-sub"><b>The Snider years:</b> Jacob C. Snider took ownership in <b>1829</b>, and <b>four generations of the Snider family</b> ran the mill into the late 1920s — then the foundations were blasted away. A few stones and the old fireplace may still lie buried beneath the backfill.</p>
+      <p class="mini-sub"><b>The building you see:</b> a <b>replica raised in 1997</b> on the bank of Silver Lake at Caroline Street N — the lake began as Erb's 1816 mill pond. Its <b>12-foot water wheel</b> turns beside walls of <b>1840s hand-hewn elm, cherry &amp; maple</b>, field stones recovered from barns of the same era, and handmade basswood tables — donated materials valued near <b>$50,000</b>. Today the mill hosts weddings, events and photo shoots, and serves as the meeting point for guided heritage tours.</p>
       <button class="big-btn" id="in-mill">🚪 Step inside the mill</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Admire it from outside</button></div>`);
@@ -11756,7 +11776,24 @@
     <g> <!-- stools -->
       <g><ellipse cx="230" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="226" y="522" width="8" height="30" fill="#2a9d8f"/><ellipse cx="230" cy="518" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
       <g><ellipse cx="575" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="571" y="526" width="8" height="30" fill="#2a9d8f"/><ellipse cx="575" cy="522" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
-    </g>`;
+    </g>
+    <!-- round 131: the real Four All identity -->
+    <g> <!-- the four flavour categories -->
+      <rect x="40" y="482" width="164" height="118" rx="8" fill="#fff" stroke="#e05780" stroke-width="3"/>
+      <text x="122" y="498" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e05780">FOUR FLAVOUR CATEGORIES</text>
+      <text x="122" y="518" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">CLASSIC · Timeless. Understated. Constant.</text>
+      <text x="122" y="540" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">VEGAN · Mindful and Delightful</text>
+      <text x="122" y="562" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">CHILDHOOD · Throwback Goodness</text>
+      <text x="122" y="584" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">FOODIE · Adventures in Ice Cream</text>
+    </g>
+    <g> <!-- ten years best -->
+      <rect x="636" y="96" width="128" height="56" rx="8" fill="#ffd166" stroke="#c9a23c" stroke-width="3"/>
+      <text x="700" y="114" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#7a4a5e">VOTED BEST ICE CREAM</text>
+      <text x="700" y="128" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#7a4a5e">IN WATERLOO REGION</text>
+      <text x="700" y="144" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#e05780">10 YEARS ⭐</text>
+    </g>
+    <text x="390" y="610" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#7a4a5e">HOUSEMADE GLUTEN-FREE CONES · ICE CREAM LATTES</text>
+    <text x="390" y="626" text-anchor="middle" font-family="Arial" font-size="6" fill="#a06a7e">BLACK FEMALE FOUNDED · CANADIAN-MADE · LOCALLY SOURCED · PEANUT-FREE</text>`;
   }
 
   function fourallHotspots() {
