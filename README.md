@@ -684,7 +684,19 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🍛 Round 124 — Madras Social, 8 Erb St W: the South Indian kitchen & bar just off King (latest)
+## 👑 Round 125 — Crown Bar & Social, 56 King St N: where Waterloo comes alive (latest)
+
+**Uptown's student-nightlife room joins King St N — with its real name, its real story and its real drink menu:**
+
+- 📍 **The real room, verified** — Crown Bar & Social, **56 King St N, Unit 1** (crownsocial.ca, the Uptown Waterloo BIA, UW Imprint): for years it was **The Drink Uptown**; on **September 4, 2025** it reopened as The Crown and **over 2,500 students** packed the grand-opening weekend — "the student bar Waterloo has been waiting for." The renovation added more seating upstairs, bigger TVs and a larger dance floor. Its gold-and-indigo blade sign now hangs between the Huether block and the Jazz Room, and the street band was renamed from its placeholder tenant to **CROWN BAR & SOCIAL · 56 KING ST N**.
+- 🍹 **The real drink menu** — straight from Crown's May 2026 menu: **Bar Rail $5.29** (TAG vodka, Cargo rum, Barnburner rye, Ginslinger gin, Hornitos tequila) · Fireball & Jäger Bomb $3.99 · Corona/Zero $5.99 · cans $6.29 (Kokanee, Ultra, Busch) · Truly coolers $7.99/$8.59, Twisted Tea, Happy Dad, Mott's Caesar · **Slushies $5.29** ($2.99 just the slush) in eight flavours, Smirnoff included · known for the **Old Fashioned** and **Moscow Mule**, bottle service & guest list, specials from $3.99.
+- 🪩 **Two vibes, one room** — **social vibes 8–10 p.m.** (food, drinks, games, music, rotating DJs — screens and a games corner in the interior) then **club vibes till 2 a.m.** (the checkered dance floor, the lights dropping, the bigger dance floor than The Drink ever had). **Fridays & Saturdays, 8 p.m.–2 a.m., 19+.**
+- 🎧 **The lineup & the upstairs** — THE WEEKLY every Friday with DJ T-Smoove & Isaac, Saturday Social with DJ Whiteout, and the **Empire Lounge** upstairs with more seating and big TVs.
+- 🎆 **Uptown Now grew a Crown line** — NYE 2026 at Crown: Thursday December 31, doors 9 p.m., 19+, DJ Whiteout & DJ T-Smoove all night, tiered tickets — right beside the Public Square rink celebration.
+- 🛂 **The passport grows to 51 stamps** — Crown is the 51st; the kiosk's NORTH END line now reads *Crown Bar & Social 56 (was The Drink Uptown)*.
+- ✅ New test125 suite (26 checks) + passport suites re-pointed to 51 + full battery re-run: all green (**31 suites**).
+
+## 🍛 Round 124 — Madras Social, 8 Erb St W: the South Indian kitchen & bar just off King
 
 **Uptown's other genuine 2026 newcomer is now a place you can walk into — the one that brought Kerala and Tamil cooking to the neighbourhood:**
 

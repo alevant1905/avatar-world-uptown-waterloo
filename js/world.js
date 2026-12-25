@@ -32,6 +32,7 @@
     { id: "rebel", x: 1420, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
     { id: "secondcup", x: 1104, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
     { id: "madras", x: 1978, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
+    { id: "crown", x: 1481, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
     { id: "midnightrun", x: 1370, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
     { id: "carryon", x: 1770, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
     { id: "poppy", x: 1740, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
@@ -896,6 +897,119 @@
       { x: 660, emoji: "🍹", label: "Pull up a stool at the bar", fn: () => {
           if (!st.done.madrasBar) { st.done.madrasBar = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("🍹 Madras Social is a kitchen <b>and</b> a bar — the evening is the point. You order a cocktail and watch the tava from your stool. +1 🪙");
+        } },
+    ];
+  }
+
+  /* ---------------- round 125: Crown Bar & Social — 56 King St N, the room that was The Drink Uptown ---------------- */
+  function openCrown() {
+    showModal(`<div class="result"><div class="big-emoji">👑🪩</div>
+      <h2>Crown Bar &amp; Social</h2>
+      <p class="mini-sub"><b>56 King St N, Unit 1</b> — where Waterloo comes alive. For years it was <b>The Drink Uptown</b>; on <b>September 4, 2025</b> it reopened as The Crown, and <b>over 2,500 students</b> packed the grand-opening weekend. Renovated with more seating upstairs, bigger TVs and a larger dance floor. <b>Fridays &amp; Saturdays, 8 p.m.–2 a.m., 19+</b>: social vibes 8–10 (food, drinks, games, music and rotating DJs), then the lights drop and club vibes run till 2.</p>
+      <button class="big-btn" id="in-crown">🚪 Step inside</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="crown-menu">🍹 The drink menu</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    $("#in-crown").addEventListener("click", () => enterInterior("crown"));
+    $("#crown-menu").addEventListener("click", () => { closeModal(); crownMenuModal(); });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function crownMenuModal() {
+    showModal(`<div class="result"><div class="big-emoji">🍹👑</div>
+      <h2>Crown — the drink menu</h2>
+      <p class="tiny"><b>BAR RAIL $5.29:</b> TAG Premium Vodka · Cargo Panama White Rum · Barnburner Rye Whisky · Ginslinger Gin · Hornitos Reposado Tequila. <b>SHOTS $3.99:</b> Fireball · Jäger Bomb.</p>
+      <p class="tiny"><b>BOTTLED BEER 330 ML $5.99:</b> Corona · Corona Light · Corona Zero. <b>SMALL CANS 355 ML $6.29:</b> Michelob Ultra · Budweiser · Bud Light · Kokanee. <b>TALL CANS 473 ML $6.29:</b> Busch Lager · Busch Light · Busch Ice.</p>
+      <p class="tiny"><b>COOLERS:</b> Truly Mike's Hard Lemonade $7.99 (335 ml) / $8.59 (473 ml) · Twisted Tea · Happy Dad · Mott's Caesar. <b>SLUSHIES $5.29</b> ($2.99 just the slush): Cherry, Watermelon, Green Apple, Blue Raspberry — or Smirnoff in Raspberry, Lime, Blueberry, Vanilla, Pink Lemonade, Berry, Peach Lemonade &amp; Creamsicle.</p>
+      <p class="tiny">🍸 Known for the <b>Old Fashioned</b> and the <b>Moscow Mule</b>, plus bottle service &amp; guest list and drink specials from $3.99. All items subject to tax. ☎ (519) 600-2721 · crownsocial.ca. <b>NYE 2026:</b> Thursday December 31, doors 9 p.m., 19+ — DJ Whiteout &amp; DJ T-Smoove, tiered tickets.</p>
+      <button class="big-btn" id="rok">Back</button></div>`);
+    $("#rok").addEventListener("click", () => { closeModal(); openCrown(); });
+  }
+
+  function crownSvg() {
+    const st = GameAPI.state;
+    const night = st.night;
+    const wall = night ? "#171226" : "#241d3a";
+    const floor = night ? "#241a30" : "#33254a";
+    return `
+    <rect width="780" height="470" fill="${wall}"/>
+    <rect y="470" width="780" height="170" fill="${floor}"/>
+    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>
+    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.22)"/>
+    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="#ffd166">👑 CROWN BAR &amp; SOCIAL</text>
+    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#e8b4c8">56 KING ST N · WHERE WATERLOO COMES ALIVE · WAS THE DRINK UPTOWN</text>
+    <!-- the drink menu board -->
+    <g>
+      <rect x="252" y="84" width="276" height="140" rx="8" fill="#100c1e" stroke="#ffd166" stroke-width="2.5"/>
+      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">DRINK MENU · REAL PRICES</text>
+      ${[["Bar Rail — vodka, rum, rye, gin, tequila", "$5.29"], ["Fireball · Jäger Bomb", "$3.99"], ["Bottled Beer — Corona &amp; Zero", "$5.99"], ["Cans — Bud, Bud Light, Kokanee, Ultra", "$6.29"], ["Truly Coolers · Twisted Tea · Caesar", "$7.99"], ["Slushies — Cherry to Blue Raspberry", "$5.29"]].map(([n, p], i) => `<text x="266" y="${121 + i * 15.5}" font-family="Arial" font-size="7" fill="#e8dcc0">${n}</text><text x="514" y="${121 + i * 15.5}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
+    </g>
+    <!-- social vibes: screens & games -->
+    <g>
+      <rect x="48" y="120" width="120" height="70" rx="6" fill="#100c1e" stroke="#46586a" stroke-width="3"/>
+      <text x="108" y="162" text-anchor="middle" font-size="24">📺</text>
+      <rect x="60" y="210" width="96" height="10" rx="3" fill="#46586a"/>
+      <rect x="56" y="380" width="150" height="14" rx="5" fill="#4a3624"/>
+      <rect x="64" y="394" width="134" height="116" rx="6" fill="#3a2c4e" stroke="#2a1e3c" stroke-width="3"/>
+      <text x="131" y="432" text-anchor="middle" font-size="18">🎮</text>
+      <text x="131" y="456" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">GAMES &amp; SCREENS</text>
+      <text x="131" y="468" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">8–10 PM · SOCIAL VIBES</text>
+    </g>
+    <!-- the dance floor -->
+    <g>
+      ${Array.from({ length: 12 }, (_, i) => `<rect x="${240 + (i % 6) * 50}" y="${380 + Math.floor(i / 6) * 60}" width="50" height="60" fill="${(i + Math.floor(i / 6)) % 2 ? "#2a1e3c" : "#3a2c50"}" stroke="rgba(255,209,102,.25)" stroke-width="1"/>`).join("")}
+      <circle cx="390" cy="300" r="26" fill="#ffd166" opacity=".85"/>
+      ${[0, 60, 120, 180, 240, 300].map((a) => `<path d="M390 300 L${390 + 150 * Math.cos(a * Math.PI / 180)} ${300 + 150 * Math.sin(a * Math.PI / 180)}" stroke="${["#ef476f", "#4cc9f0", "#06d6a0", "#ffd166", "#9a68e0", "#f78c6b"][a / 60]}" stroke-width="5" opacity=".35"/>`).join("")}
+      <text x="390" y="540" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">THE DANCE FLOOR — 10 PM, THE LIGHTS DROP</text>
+      <text x="390" y="554" text-anchor="middle" font-family="Arial" font-size="7" fill="#9fc3cd">club vibes till 2 a.m. · larger floor than The Drink ever had</text>
+    </g>
+    <!-- the DJ booth -->
+    <g>
+      <rect x="600" y="330" width="140" height="70" rx="8" fill="#100c1e" stroke="#ffd166" stroke-width="2.5"/>
+      <circle cx="640" cy="360" r="14" fill="#2a1e3c" stroke="#8a8a99" stroke-width="2"/>
+      <circle cx="700" cy="360" r="14" fill="#2a1e3c" stroke="#8a8a99" stroke-width="2"/>
+      <path d="M640 360 h60" stroke="#ffd166" stroke-width="2"/>
+      <text x="670" y="392" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">🎧 THE DECKS</text>
+      <text x="670" y="316" text-anchor="middle" font-family="Arial" font-size="7" fill="#e8b4c8">THE WEEKLY Fri · T-Smoove &amp; Isaac</text>
+      <text x="670" y="306" text-anchor="middle" font-family="Arial" font-size="7" fill="#e8b4c8">Saturday Social · DJ Whiteout</text>
+    </g>
+    <!-- the Empire Lounge upstairs -->
+    <g>
+      <rect x="600" y="120" width="140" height="56" rx="6" fill="#1f1a33" stroke="#c9a227" stroke-width="2"/>
+      <text x="670" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">EMPIRE LOUNGE</text>
+      <text x="670" y="156" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#e8dcc0">upstairs · more seating · big TVs</text>
+      <text x="670" y="168" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">🛗</text>
+    </g>
+    <!-- bottle service shelf -->
+    <g>
+      <path d="M250 250 h130" stroke="#c9a227" stroke-width="3"/>
+      ${[262, 286, 310, 334, 358].map((bx, i) => `<rect x="${bx}" y="${228 + (i % 2) * 5}" width="10" height="${24 - (i % 2) * 5}" rx="3" fill="${["#06d6a0", "#ef476f", "#ffd166", "#4cc9f0", "#9a68e0"][i]}" opacity=".9"/>`).join("")}
+      <text x="315" y="270" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">bottle service · guest list</text>
+    </g>`;
+  }
+
+  function crownHotspots() {
+    const st = GameAPI.state;
+    return [
+      ifDoor("Step back onto King St N"),
+      { x: 180, emoji: "🍹", label: "Order at the bar rail", fn: () => {
+          if (!st.done.crownRail) { st.done.crownRail = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+          toast("🍹 You order an <b>Old Fashioned</b> — one of the two Crown is known for (the Moscow Mule is the other). Bar rail $5.29, and the root beer float is always an option. +2 🪙");
+        } },
+      { x: 330, emoji: "🪩", label: "Hit the dance floor at 10", fn: () => {
+          if (!st.done.crownDance) { st.done.crownDance = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+          toast("🪩 At 10 p.m. the lights drop and the party starts — the dance floor is bigger than The Drink ever had, and the beat is already loaded. +1 🪙");
+        } },
+      { x: 460, emoji: "📺", label: "Take in the social vibes", fn: () => {
+          toast("📺 8–10 p.m. is social vibes: food, drinks, games and music in a relaxed room, with a weekly rotating DJ setting the tone. This is the student bar Waterloo said it was waiting for.");
+        } },
+      { x: 580, emoji: "🎧", label: "Check the DJ lineup", fn: () => {
+          if (!st.done.crownDJ) { st.done.crownDJ = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+          toast("🎧 THE WEEKLY every Friday with DJ T-Smoove &amp; Isaac; Saturday Social with DJ Whiteout; and on December 31, NYE 2026 — doors 9 p.m., 19+, DJ Whiteout &amp; DJ T-Smoove all night. +1 🪙");
+        } },
+      { x: 690, emoji: "🛗", label: "Peek at the Empire Lounge", fn: () => {
+          toast("🛗 Upstairs waits the Empire Lounge — more seating, big TVs, and a quieter corner of the same night. The rebrand's biggest upgrade, according to the people who were there on opening weekend.");
         } },
     ];
   }
@@ -4425,7 +4539,7 @@
       ${bldg(-6, 150, 420, "#8f5e4a", "#e0d3bd", band(4, 134, FEET - 420 + 13, "MORTY'S PUB · 272 KING ST N", "#7a1f1f", "#ffd166") + band(4, 134, FEET - 420 + 34, "MACGREGOR · 32 CENTRAL ST", "#2e4a3c", "#fff"))}
       ${bldg(146, 144, 412, "#7d6858", "#e6dcc6", band(154, 128, FEET - 412 + 13, "ETHEL'S LOUNGE · 114 KING ST N", "#3a1f4d", "#ff9ecf") + band(154, 128, FEET - 412 + 34, "TIM HORTONS · 109 KING ST N", "#DA291C", "#fff"))}
       ${bldg(292, 136, 424, "#a0705a", "#efe3cd", band(300, 120, FEET - 424 + 13, "1858 CAESAR · 90 KING ST N", "#7a1f2b", "#ffd166") + band(300, 120, FEET - 424 + 34, "MIDNIGHT RUN · 84 KING ST N", "#1b1b2f", "#9ad1ff"))}
-      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "ROOST · 85 KING ST N", "#7a1f4e", "#ffd9e8") + band(438, 102, FEET - 410 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff") + band(438, 102, FEET - 410 + 55, "THE ORDER · 56 KING ST N", "#2f3e46", "#ffd166"))}
+      ${bldg(430, 118, 410, "#96705f", "#e8dcc2", band(438, 102, FEET - 410 + 13, "ROOST · 85 KING ST N", "#7a1f4e", "#ffd9e8") + band(438, 102, FEET - 410 + 34, "GOLD CROWN BREWERY · 71", "#8a6d1f", "#fff") + band(438, 102, FEET - 410 + 55, "CROWN BAR &amp; SOCIAL · 56 KING ST N", "#1f1a33", "#ffd166"))}
       <g transform="translate(278 0)">${tower}</g>
       ${bldg(550, 150, 414, "#6e5a50", "#d9cbb2", band(558, 134, FEET - 414 + 13, "GRILLIES · 50 KING ST N", "#33415c", "#fff") + band(558, 134, FEET - 414 + 34, "HOP HOUSE · 49 KING ST N", "#7b4a12", "#ffd166"))}
       ${bldg(702, 130, 420, "#8a6a52", "#e4d8c0", band(710, 114, FEET - 420 + 13, "PRINCESS TWIN CINEMAS · 46", "#7a1f2b", "#ffd166") + band(710, 114, FEET - 420 + 34, "WHITE RABBIT PH · 47", "#14532d", "#fff") + band(710, 114, FEET - 420 + 55, "KINDRED SPIRIT · 34 KING ST N", "#800f2f", "#ffd166"))}
@@ -5442,6 +5556,18 @@
       <text x="40" y="476" text-anchor="middle" font-size="11">☕</text>
       <text x="8" y="536" font-size="9">🪑</text>
       <text x="62" y="536" font-size="9">💛</text>
+    </g>
+    <!-- round 125: Crown Bar & Social blade sign — 56 King St N, the room that was The Drink Uptown -->
+    <g transform="translate(585 0)">
+      <rect x="-10" y="366" width="18" height="3.5" fill="#46586a"/>
+      <rect x="-16" y="360" width="34" height="88" rx="3" fill="#1f1a33" stroke="#ffd166" stroke-width="1.6"/>
+      <text x="1" y="377" text-anchor="middle" font-size="10">👑</text>
+      <text x="1" y="390" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7" fill="#ffd166">CROWN</text>
+      <text x="1" y="400" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.2" fill="#e8dcc0">BAR &amp; SOCIAL</text>
+      <path d="M-11 414 h24" stroke="#ffd166" stroke-width="1" opacity=".7"/>
+      <text x="1" y="423" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.8" fill="#f2ead6">56 KING ST N</text>
+      <text x="1" y="432" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#e8b4c8">WAS THE DRINK</text>
+      <text x="1" y="441" text-anchor="middle" font-family="Arial" font-size="4.5" fill="#e8b4c8">FRIDAYS · 8PM–2AM</text>
     </g>
     <g transform="translate(107 0)">${timHortonsStore()}</g>
     ${heritageStore(895, 100, 300, { wall: "#22304f", trim: "#46618c", base: "#16233d", sign: "Watami Sushi", signBg: "#0d1830", signFg: "#ffd9a0", door: "#c0392b", awning: "#c0392b", wins: [900], extra: `<g><rect x="924" y="330" width="52" height="40" rx="4" fill="#fdf6ec" stroke="#c0392b" stroke-width="2.5"/><text x="950" y="350" text-anchor="middle" font-size="15">🍣</text><text x="950" y="366" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#c0392b">14 KING ST N</text></g>` })}
@@ -6868,7 +6994,7 @@
       return;
     }
     if (busRide) return;
-    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
+    ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail })[near.o.game]();
     if (near.o.id && SPOT_ID_SET.has(near.o.id)) stampPassport(near.o);
   }
 
@@ -9146,7 +9272,7 @@
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
       <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
-      <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Prohibition Warehouse 56 · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
+      <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
       <p class="tiny">AROUND TOWN: Waterloo Public Square 75 King St S · ION → · Uptown Purrk Cat Café 41 Princess St E · Seven Shores 10 Regina St N · Carnegie Library 40 Albert St (1905)</p>
@@ -9166,6 +9292,7 @@
     showModal(`<div class="result"><div class="big-emoji">❄️🕰️</div>
       <h2>Uptown Now — Winter 2026</h2>
       <p class="mini-sub"><b>New Year's Eve Celebration</b> — Thursday <b>December 31, 6–9 p.m.</b> at the Waterloo Public Square ice rink (75 King St S): free &amp; family-friendly — outdoor skating under the stars, <b>DJ King Kadeem</b>, a hot-chocolate &amp; topping station (the first 100 visitors get a complimentary hot drink) and a Fun Zone with giant inflatable games.</p>
+      <p class="tiny"><b>NYE 2026 at Crown Bar &amp; Social</b> — the uptown countdown also moves to 56 King St N: Thursday <b>December 31</b>, doors <b>9 p.m.</b>, 19+ — <b>DJ Whiteout &amp; DJ T-Smoove</b> keeping the dance floor packed all night, tiered tickets (crownsocial.ca).</p>
       <p class="tiny"><b>Skate Night Date Night</b> — Wednesday evenings in January &amp; February 2027: the free rink, DJ King Kadeem with a new playlist theme each week, the <b>Hissing Goose Coffee Roasters</b> food truck (first 50 get a complimentary hot drink), and skate rentals at <b>McPhail's Cycle and Sport, 95 King St N</b>. <b>Winterloo 2027</b> — Saturday <b>January 23, 2027</b> uptown-wide: ice-carving demonstrations, snowy activities and family entertainment — then browse the King St S shops.</p>
       <p class="tiny"><b>GRT winter holiday service, Dec 21 – Jan 3:</b> modified tables across the region. Christmas Day: ION route 301 runs every 30 minutes instead of 10 — last trains depart Conestoga at <b>7:10 p.m.</b> and Fairway at <b>7:00 p.m.</b>; routes 7, 51, 201 &amp; 302 run every 30 minutes until 6 p.m., and many routes don't run at all. New Year's Eve: extended service on 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus.</p>
       <p class="tiny"><b>Uptown's 2026 newcomers (as they are now):</b> Second Cup on King St N — the chain's first Uptown Waterloo location, opened April 2026, run by local franchisees Anil &amp; Minal Pablani · Madras Social, a South Indian kitchen &amp; bar (grand opening September 20, 2026) · Crown Bar &amp; Social at 56 King St N (the room that was The Drink) · TRIO (the King Street Trio's next evolution) · Loloan Lobby Bar, 14 Princess St W · Stacked Burger &amp; Chicken and Jersey Mike's on King St N · Fire Wheels BBQ · Plutus Greek, 247 King St N · The Long Haul Barber Co., Regina St N (est. 2026) · Lee &amp; Me Boutique, 75 King St S (enter from Willis Way) · Denise Boutique in the Bauer Lofts · Rosie's Burgers on King St S (opened January 17, 2026).</p>
@@ -9843,6 +9970,7 @@
     rebel: { svg: rebelSvg, hotspots: rebelHotspots },
     secondcup: { svg: secondcupSvg, hotspots: secondcupHotspots },
     madras: { svg: madrasSvg, hotspots: madrasHotspots },
+    crown: { svg: crownSvg, hotspots: crownHotspots },
     jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
     midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
     oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
