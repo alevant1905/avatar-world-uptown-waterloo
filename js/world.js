@@ -7641,6 +7641,10 @@
     { x: 1770, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
     { x: 2620, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
     { x: 1680, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
+    /* round 139: three more hiding in the quiet stretches of the walk */
+    { x: 995, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
+    { x: 2510, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
+    { x: 3350, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
   ];
 
   function momentsWatch() {

@@ -684,7 +684,16 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🎬 Round 138 — Princess Twin, renovated for real: rocker seats & 26-foot screens from the October 2, 2026 refurbishment (latest)
+## 🚌 Round 139 — Three new hidden moments in the quiet stretches of the walk (latest)
+
+**The stroll between the landmarks had gaps — now three more small wonders hide there:**
+
+- 🚌 **The GRT shelter** (between the directory kiosk and the bus stop) — someone reads the timetable aloud like poetry; Route 7 is two minutes away.
+- ⛸️ **The Public Square rink** (winter only, between the Waterloo Bell and the ION) — a skater laces up with ceremony: double knots, standing ovation from the bench.
+- 🥨 **The park path** (between the market and Silver Lake) — a warm soft pretzel changes hands, salted and steamy, shared 50/50.
+- ✅ New test139 suite (4 checks — each moment fires on its marks, the rink is winter-gated) + full battery re-run: all green (**45 suites**). The Moment Collector trophy (20 moments) is untouched — it was already earnable, and now the town hides even more to find.
+
+## 🎬 Round 138 — Princess Twin, renovated for real: rocker seats & 26-foot screens from the October 2, 2026 refurbishment
 
 **Uptown's picture house now carries the cinema's actual 2026 news, verified against princesscinemas.com and local coverage:**
 
