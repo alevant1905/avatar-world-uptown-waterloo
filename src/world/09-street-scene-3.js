@@ -40,7 +40,7 @@ l="${roof}"/>
      They are baked from a 3D model by scripts/street/street.py, in four moods:
      day, night, winter and winternight. The game draws everything that moves or
      changes on top: people, traffic, sky, weather, quest props and showtimes. */
-  const TILE_W = 1040, TILE_N = 28, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
+  const TILE_W = 1040, TILE_N = 29, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
 
   function streetMood() {
     const st = GameAPI.state;
@@ -234,33 +234,33 @@ l="${roof}"/>
 
   function lifeLayer() {
     const st = GameAPI.state, done = st.projects || {};
-    const lake = Array.from({ length: 16 }, (_, i) => `<ellipse class="glint" cx="${25480 + (i * 137) % 560}" cy="${486 + (i * 53) % 34}" rx="${4 + i % 4 * 2}" ry=".9" style="animation-delay:-${(i * 0.41 % 3.4).toFixed(2)}s"/>`).join("");
-    const fireflies = Array.from({ length: 14 }, (_, i) => `<circle class="firefly" cx="${23820 + (i * 733) % 4900}" cy="${430 + (i * 61) % 100}" r="1.7" fill="#fff0a8" style="animation-delay:${(-(i * 0.7)).toFixed(1)}s"/>`).join("");
+    const lake = Array.from({ length: 16 }, (_, i) => `<ellipse class="glint" cx="${26520 + (i * 137) % 560}" cy="${486 + (i * 53) % 34}" rx="${4 + i % 4 * 2}" ry=".9" style="animation-delay:-${(i * 0.41 % 3.4).toFixed(2)}s"/>`).join("");
+    const fireflies = Array.from({ length: 14 }, (_, i) => `<circle class="firefly" cx="${24860 + (i * 733) % 4900}" cy="${430 + (i * 61) % 100}" r="1.7" fill="#fff0a8" style="animation-delay:${(-(i * 0.7)).toFixed(1)}s"/>`).join("");
     return `<g id="life">
       <g>${princessMarquee()}</g>
-      ${fallingWater(14108, 14272, 430, 524, 26)}
-      ${fallingWater(25183, 25201, 470, 552, 5, 2)}${fallingWater(25229, 25247, 482, 552, 5, 2)}
+      ${fallingWater(15148, 15312, 430, 524, 26)}
+      ${fallingWater(26223, 26241, 470, 552, 5, 2)}${fallingWater(26269, 26287, 482, 552, 5, 2)}
       <g class="summer-only" fill="#fff" opacity=".7">${lake}</g>
       <g class="smoke"><circle class="smoke-p" cx="2066" cy="126" r="7"/><circle class="smoke-p s2" cx="2070" cy="122" r="8"/><circle class="smoke-p s3" cx="2063" cy="120" r="6"/></g>
-      ${done.lights >= 40 ? sprite("proj-lights", 4470, 292, 760, 120) : ""}
-      ${done.trees >= 80 ? sprite("proj-trees", 11040, 246, 460, 320) : ""}
-      ${done.bandstand >= 150 ? sprite("proj-bandstand", 15860, 300, 240, 270) : ""}
-      ${done.fridge >= 60 ? sprite("proj-fridge", 15300, 400, 160, 170) : ""}
+      ${done.lights >= 40 ? sprite("proj-lights", 5510, 292, 760, 120) : ""}
+      ${done.trees >= 80 ? sprite("proj-trees", 12080, 246, 460, 320) : ""}
+      ${done.bandstand >= 150 ? sprite("proj-bandstand", 16900, 300, 240, 270) : ""}
+      ${done.fridge >= 60 ? sprite("proj-fridge", 16340, 400, 160, 170) : ""}
       ${done.mural >= 100 ? projMuralPanel() : ""}
       ${PIGEONS.map((p) => `<g id="${p.el}" class="pigeon${st.done[p.key] ? " gone" : ""}">${[-26, 0, 30].map((d, i) => sprite("pigeon", p.x + d - 20, 516 + i * 4, 40, 40)).join("")}</g>`).join("")}
-      ${standing(MARLOWE_LOOK, 14010, 562)}
-      ${balloons(28285, 452)}${standing(BALLOON_LOOK, 28260, 560, "wave")}
+      ${standing(MARLOWE_LOOK, 15050, 562)}
+      ${balloons(29325, 452)}${standing(BALLOON_LOOK, 29300, 560, "wave")}
       <g class="night-only">
         ${fireflies}
-        <g transform="translate(26297 232)"><path d="M-8 12 q-3 -16 0 -21 l3 3 q5 -2 10 0 l3 -3 q3 5 0 21 Z" fill="#4b3a2c"/><circle cx="-3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="-3.4" cy="-3" r="1.1" fill="#17110b"/><circle cx="3.4" cy="-3" r="1.1" fill="#17110b"/></g>
-        ${[[14591, 392, "♪"], [14637, 372, "♫"], [14615, 346, "♪"]].map(([x, y, n], i) => `<text class="steam-p${i % 2 ? " s2" : ""}" x="${x}" y="${y}" font-size="15" fill="#ffdf9a">${n}</text>`).join("")}
+        <g transform="translate(27337 232)"><path d="M-8 12 q-3 -16 0 -21 l3 3 q5 -2 10 0 l3 -3 q3 5 0 21 Z" fill="#4b3a2c"/><circle cx="-3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="-3.4" cy="-3" r="1.1" fill="#17110b"/><circle cx="3.4" cy="-3" r="1.1" fill="#17110b"/></g>
+        ${[[15631, 392, "♪"], [15677, 372, "♫"], [15655, 346, "♪"]].map(([x, y, n], i) => `<text class="steam-p${i % 2 ? " s2" : ""}" x="${x}" y="${y}" font-size="15" fill="#ffdf9a">${n}</text>`).join("")}
       </g>
     </g>`;
   }
 
   /* the fifth project adds a painted panel beside the mural wall */
   function projMuralPanel() {
-    return `<g transform="translate(28733 556)">
+    return `<g transform="translate(29773 556)">
       <ellipse cx="10" cy="0" rx="42" ry="5" fill="url(#figShadow)"/>
       <rect x="-31" y="-112" width="4" height="112" fill="#4a4d50"/><rect x="27" y="-112" width="4" height="112" fill="#4a4d50"/>
       <rect x="-34" y="-114" width="68" height="84" fill="#d9d0bd"/><rect x="-30" y="-110" width="60" height="76" fill="#7fb2cf"/>
@@ -276,15 +276,15 @@ l="${roof}"/>
   }
 
   /* ---------------- traffic: the lane by the curb heads west, the far lane east ---------------- */
-  const ROAD_END = 23340;
+  const ROAD_END = 24380;
   const TRAFFIC = [
-    { art: "car-silver", h: 130, x: 1500, v: -150, y: 512 }, { art: "car-red", h: 120, x: 3700, v: -132, y: 522 },
-    { art: "car-green", h: 130, x: 6100, v: -165, y: 512 }, { art: "car-black", h: 120, x: 700, v: 175, y: 554 },
-    { art: "car-blue", h: 120, x: 4600, v: 158, y: 554 },
-    { art: "car-red", h: 120, x: 10400, v: -148, y: 522 }, { art: "car-silver", h: 130, x: 14300, v: -160, y: 512 },
-    { art: "car-green", h: 130, x: 18600, v: -140, y: 512 }, { art: "car-blue", h: 120, x: 21900, v: -152, y: 522 },
-    { art: "car-black", h: 120, x: 9100, v: 168, y: 554 }, { art: "car-red", h: 120, x: 13600, v: 150, y: 554 },
-    { art: "car-silver", h: 130, x: 17700, v: 172, y: 544 }, { art: "car-green", h: 130, x: 21000, v: 160, y: 544 },
+    { art: "car-silver", h: 130, x: 1500, v: -150, y: 512 }, { art: "car-red", h: 120, x: 4740, v: -132, y: 522 },
+    { art: "car-green", h: 130, x: 7140, v: -165, y: 512 }, { art: "car-black", h: 120, x: 700, v: 175, y: 554 },
+    { art: "car-blue", h: 120, x: 5640, v: 158, y: 554 },
+    { art: "car-red", h: 120, x: 11440, v: -148, y: 522 }, { art: "car-silver", h: 130, x: 15340, v: -160, y: 512 },
+    { art: "car-green", h: 130, x: 19640, v: -140, y: 512 }, { art: "car-blue", h: 120, x: 22940, v: -152, y: 522 },
+    { art: "car-black", h: 120, x: 10140, v: 168, y: 554 }, { art: "car-red", h: 120, x: 14640, v: 150, y: 554 },
+    { art: "car-silver", h: 130, x: 18740, v: 172, y: 544 }, { art: "car-green", h: 130, x: 22040, v: 160, y: 544 },
   ];
   function trafficLayer() {
     return `<g id="traffic">${TRAFFIC.map((c) => `<g class="vehicle" style="display:none">${sprite(c.art, -135, c.y, 340, c.h)}</g>`).join("")}</g>`;
@@ -313,7 +313,7 @@ l="${roof}"/>
     if (stage >= 2) king += `${ball(499, 18)}<path d="M2134 500 L2112 486 M2166 500 L2188 484" stroke="#4d3827" stroke-width="2.4" stroke-linecap="round"/>`;
     if (stage >= 3) king += `${ball(471, 13)}<circle cx="2146" cy="468" r="1.5" fill="#1b1b1f"/><circle cx="2154" cy="468" r="1.5" fill="#1b1b1f"/><path d="M2150 472 l10 2.4 l-10 2.4 Z" fill="#d9782d"/>
       <path d="M2139 461 l-1.5 -14 l6 6 l5.5 -9 l5.5 9 l6 -6 l-1.5 14 Z" fill="#d8a93a" stroke="#9a7420" stroke-width=".8"/><path d="M2137 482 q13 7 26 0 l0 5 q-13 7 -26 0 Z" fill="#a52a2f"/><path d="M2157 486 l3 17 l6 -2 l-4 -16 Z" fill="#a52a2f"/>`;
-    return `<g class="skater">${standing(SKATER_LOOKS[0], 14146, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 14230, 561, "twirl", SCALE * 0.88)}</g><g transform="translate(-820 0)">${king}</g>`;
+    return `<g class="skater">${standing(SKATER_LOOKS[0], 15186, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 15270, 561, "twirl", SCALE * 0.88)}</g><g transform="translate(-820 0)">${king}</g>`;
   }
 
   /* snow and rain repeat every P px and are only drawn around the camera */
@@ -334,7 +334,7 @@ l="${roof}"/>
       const x = (i * 197 + 30) % WEATHER_P, y = (i * 89) % 540, l = 20 + i % 4 * 7;
       return `<line class="drop" x1="${x}" y1="${y}" x2="${x - l * 0.16}" y2="${y + l}" stroke="#dbe7f0" stroke-width="${i % 4 ? 1 : 1.6}" stroke-linecap="round" opacity="${i % 4 ? 0.34 : 0.5}" style="animation-duration:${(0.55 + (i % 5) * 0.06).toFixed(2)}s;animation-delay:${(-(((i * 53) % 10) / 10)).toFixed(1)}s"/>`;
     });
-    const puddles = PUDDLES.map((p) => p.x).concat([560, 1500, 2700, 4420, 5080, 6240, 7300, 8560, 9700, 11200, 12150, 13640, 14900, 15980, 16900, 17980, 19300, 20700, 21820, 22980, 24450, 25020, 26060, 27100, 28160, 28760])
+    const puddles = PUDDLES.map((p) => p.x).concat([560, 1500, 3740, 5460, 6120, 7280, 8340, 9600, 10740, 12240, 13190, 14680, 15940, 17020, 17940, 19020, 20340, 21740, 22860, 24020, 25490, 26060, 27100, 28140, 29200, 29800])
       .map((x, i) => `<ellipse cx="${x}" cy="${570 + i % 3 * 4}" rx="${36 + i % 4 * 9}" ry="${5 + i % 2}" fill="url(#puddle)"/><ellipse class="ripple" cx="${x + i % 5 * 4 - 8}" cy="${570 + i % 3 * 4}" rx="11" ry="2.4" fill="none" stroke="#eef5fa" stroke-width="1" style="animation-delay:${(i * 0.3 % 2).toFixed(1)}s"/>`).join("");
     return `${puddles}<g class="camlock"><rect class="rain-dim" width="${SCREEN_W}" height="640" fill="#b3bec8"/><rect class="rain-dim" y="538" width="${SCREEN_W}" height="102" fill="#b9c2ca"/></g>${drops}<g class="camlock"><rect class="flash" width="${SCREEN_W}" height="640" fill="#eaf2ff" opacity="0"/></g>`;
   }

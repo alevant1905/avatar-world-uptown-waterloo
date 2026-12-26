@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  const W = 29120, VIEW = 1386, FEET = 560; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
+  const W = 30160, VIEW = 1386, FEET = 560; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
   /* people are drawn to match the doors on the street, and larger inside a room */
   const SCALE = 0.26, ROOM_SCALE = 0.52;
   const $ = (s) => document.querySelector(s);
@@ -19,97 +19,98 @@
     { id: "home",     x: 1898,  icon: "🏠", label: "Home — 85 Albert St", game: "home" },
     { id: "wpl",      x: 325,  icon: "📚", label: "Waterloo Public Library — 35 Albert St", game: "library" },
     { id: "bike",     x: 650,  icon: "🚲", label: "Willis Wheels — Bike Rental", game: "bike" },
-    { id: "bus",      x: 3350, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
+    { id: "bus",      x: 4390, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
     /* round 145: the street is one true loop (see scripts/street/layout.py): Albert St heading north, down the
        east side of King St, Regina St, then back up the west side of King St and home through Waterloo Park.
        Every building stands beside its real neighbours. */
-    { id: "cafe",     x: 8350, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
-    { id: "boutique", x: 13120, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
-    { id: "ethels", x: 4320, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
-    { id: "macgregor", x: 22510, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
-    { id: "logschool", x: 23990, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
-    { id: "roost", x: 21530, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
-    { id: "rebel", x: 5160, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
-    { id: "secondcup", x: 23080, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
-    { id: "madras", x: 17200, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
-    { id: "crown", x: 5560, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
-    { id: "rosies", x: 16468, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
-    { id: "plutus", x: 22870, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
-    { id: "longhaul", x: 7462, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
-    { id: "loloan", x: 20205, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
-    { id: "leeandme", x: 13394, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
-    { id: "midnightrun", x: 4855, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
-    { id: "carryon", x: 6782, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
-    { id: "poppy", x: 19140, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
-    { id: "caesar1858", x: 4684, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
-    { id: "bell", x: 14780, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
-    { id: "triad", x: 15670, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
-    { id: "laureltrail", x: 28090, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
-    { id: "oldfirehall", x: 18730, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
-    { id: "abeerb", x: 16232, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
-    { id: "mortys", x: 3770, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
+    { id: "cafe",     x: 9390, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
+    { id: "boutique", x: 14160, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
+    { id: "ethels", x: 5360, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
+    { id: "macgregor", x: 23550, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
+    { id: "logschool", x: 25030, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
+    { id: "roost", x: 22570, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
+    { id: "rebel", x: 6200, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
+    { id: "secondcup", x: 24120, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
+    { id: "madras", x: 18240, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
+    { id: "crown", x: 6600, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
+    { id: "rosies", x: 17508, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
+    { id: "plutus", x: 23910, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
+    { id: "longhaul", x: 8502, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
+    { id: "loloan", x: 21245, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
+    { id: "leeandme", x: 14434, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
+    { id: "midnightrun", x: 5895, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
+    { id: "carryon", x: 7822, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
+    { id: "poppy", x: 20180, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
+    { id: "caesar1858", x: 5724, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
+    { id: "bell", x: 15820, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
+    { id: "triad", x: 16710, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
+    { id: "laureltrail", x: 29130, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
+    { id: "oldfirehall", x: 19770, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
+    { id: "abeerb", x: 17272, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
+    { id: "mortys", x: 4810, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
     { id: "carnegie", x: 950, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
-    { id: "laurier", x: 2540, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
-    { id: "seven",    x: 7209, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
-    { id: "watami",   x: 8125, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
-    { id: "daldongnae", x: 19735, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
-    { id: "hotel",    x: 20597, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
-    { id: "jazzroom", x: 20951, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
-    { id: "mill",     x: 26297, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
-    { id: "ionride",  x: 15850, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
-    { id: "splash",   x: 25215, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
-    { id: "fish",     x: 25640, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
-    { id: "icecream", x: 13786, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
-    { id: "mural",    x: 28520, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
-    { id: "busker",   x: 14620, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
-    { id: "ion",      x: 15490, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
-    { id: "market",   x: 15150, icon: "🍅", label: "Farmers' Market Scavenger Hunt", game: "market" },
-    { id: "farm",     x: 24320, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
-    { id: "dogpark", x: 24920,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
-    { id: "books",    x: 14460,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
-    { id: "cityhall", x: 11695,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
-    { x: 14010, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
-    { id: "timhortons", x: 22055, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
-    { id: "starbucks", x: 12865, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
-    { id: "wordsworth", x: 10575, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
-    { id: "princesstwin", x: 6445, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
-    { id: "kiosk",     x: 3495,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
-    { id: "cgarden",  x: 23730,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
-    { id: "kci",      x: 12280,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
+    { id: "dawb", x: 3030, icon: "🎓", label: "Laurier — Dr. Alvin Woods Building (DAWB)", game: "dawb" },
+    { id: "laurier", x: 3580, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
+    { id: "seven",    x: 8249, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
+    { id: "watami",   x: 9165, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
+    { id: "daldongnae", x: 20775, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
+    { id: "hotel",    x: 21637, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
+    { id: "jazzroom", x: 21991, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
+    { id: "mill",     x: 27337, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
+    { id: "ionride",  x: 16890, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
+    { id: "splash",   x: 26255, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
+    { id: "fish",     x: 26680, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
+    { id: "icecream", x: 14826, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
+    { id: "mural",    x: 29560, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
+    { id: "busker",   x: 15660, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
+    { id: "ion",      x: 16530, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
+    { id: "market",   x: 16190, icon: "🍅", label: "Farmers' Market Scavenger Hunt", game: "market" },
+    { id: "farm",     x: 25360, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
+    { id: "dogpark", x: 25960,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
+    { id: "books",    x: 15500,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
+    { id: "cityhall", x: 12735,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
+    { x: 15050, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
+    { id: "timhortons", x: 23095, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
+    { id: "starbucks", x: 13905, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "wordsworth", x: 11615, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
+    { id: "princesstwin", x: 7485, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
+    { id: "kiosk",     x: 4535,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
+    { id: "cgarden",  x: 24770,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
+    { id: "kci",      x: 13320,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
     /* prompt 7: the corner that leads to the King Street North scene (no id — not a passport door) */
-    { x: 3158, icon: "🧭", label: "King Street North — turn the corner", game: "kingnorth" },
+    { x: 4198, icon: "🧭", label: "King Street North — turn the corner", game: "kingnorth" },
     /* round 145: the street loops, so both sides of King St are here. Each real cross street has a zebra
        crossing to the other side, and the Laurel Trail comes back out at Erb & Albert (no ids: not doors) */
-    { x: 3215, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 23295 },
-    { x: 23295, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 3215 },
-    { x: 4090, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 22230 },
-    { x: 22230, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 4090 },
-    { x: 6000, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 20380 },
-    { x: 20380, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 6000 },
-    { x: 7034, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 18630 },
-    { x: 18630, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 7034 },
-    { x: 8915, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 17045 },
-    { x: 17045, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 8915 },
-    { x: 10685, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 13275 },
-    { x: 13275, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 10685 },
-    { x: 74, icon: "🥾", label: "Erb & Albert — cut through to the Laurel Trail", game: "cross", to: 29030 },
-    { x: 29030, icon: "🏠", label: "The trail loops home — Erb & Albert", game: "cross", to: 74 },
+    { x: 4255, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 24335 },
+    { x: 24335, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 4255 },
+    { x: 5130, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 23270 },
+    { x: 23270, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 5130 },
+    { x: 7040, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 21420 },
+    { x: 21420, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 7040 },
+    { x: 8074, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 19670 },
+    { x: 19670, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 8074 },
+    { x: 9955, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 18085 },
+    { x: 18085, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 9955 },
+    { x: 11725, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 14315 },
+    { x: 14315, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 11725 },
+    { x: 74, icon: "🥾", label: "Erb & Albert — cut through to the Laurel Trail", game: "cross", to: 30070 },
+    { x: 30070, icon: "🏠", label: "The trail loops home — Erb & Albert", game: "cross", to: 74 },
   ];
 
-  const RINK_SPOT = { id: "rink", x: 14190, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
+  const RINK_SPOT = { id: "rink", x: 15230, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
   const WINTER_SPOTS = [
-    { id: "snowcone", x: 4218, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
-    { id: "sled", x: 23545, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
+    { id: "snowcone", x: 5258, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
+    { id: "sled", x: 24585, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
   ];
-  const HOLIDAY_SPOT = { id: "holidayMarket", x: 14352, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
+  const HOLIDAY_SPOT = { id: "holidayMarket", x: 15392, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
 
   /* ---------------- quest system ---------------- */
   function questSpots() {
     const st = GameAPI.state, out = [];
-    if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 14920, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
+    if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 15960, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
     if (st.qIdx === 1) {
-      if (!st.qPages.includes("ion")) out.push({ x: 15418, icon: "🎵", label: "A music page!", qid: "page-ion", mid: "qm-ion" });
-      if (!st.qPages.includes("mill")) out.push({ x: 26456, icon: "🎵", label: "A music page!", qid: "page-mill", mid: "qm-mill" });
+      if (!st.qPages.includes("ion")) out.push({ x: 16458, icon: "🎵", label: "A music page!", qid: "page-ion", mid: "qm-ion" });
+      if (!st.qPages.includes("mill")) out.push({ x: 27496, icon: "🎵", label: "A music page!", qid: "page-mill", mid: "qm-mill" });
       if (!st.qPages.includes("home")) out.push({ x: 2070, icon: "🎵", label: "A music page!", qid: "page-home", mid: "qm-home" });
     }
     if (st.qIdx === 2 && st.winter && st.qSnow < 3) out.push({ x: 1330, icon: "⛄", label: "Build the Snow King", qid: "snow", mid: "qm-snow" });
@@ -118,7 +119,7 @@
 
   function questMarkers() {
     const m = (id, x, e, cy = 440) => `<g id="${id}" class="qmarker" style="display:none"><circle cx="${x}" cy="${cy}" r="25" fill="rgba(255,255,255,.82)" stroke="#ffd166" stroke-width="3"/><text x="${x}" y="${cy + 10}" text-anchor="middle" font-size="26">${e}</text></g>`;
-    return m("qm-cat", 14920, "🐈") + m("qm-ion", 15418, "🎵") + m("qm-mill", 26456, "🎵") +
+    return m("qm-cat", 15960, "🐈") + m("qm-ion", 16458, "🎵") + m("qm-mill", 27496, "🎵") +
       m("qm-home", 2070, "🎵") + m("qm-snow", 1330, "⛄", 330) +
       /* prompt 5: a gently bobbing arrow over the neighbour until quest 1 starts */
       `<g id="qm-neighbour" style="display:none"><text x="1640" y="${FEET - 176}" text-anchor="middle" font-size="26">👇</text></g>`;
@@ -367,6 +368,12 @@
   /* round 117: Dr. Erin Sperling — drawn from her photo: long dark hair with a
      soft part, warm open smile, rosy cheeks, charcoal coat, lavender floral
      scarf and small stud earrings. */
+  /* Sylvia Hoang, program assistant in Laurier's Department of Communication Studies. A plain, friendly
+     figure in Laurier purple, not a portrait: change the numbers here to change how Sylvia looks */
+  const SYLVIA = { skin: 1, hairStyle: 11, hairColor: 1, eyes: 0, brows: 0, mouth: 0, blush: true,
+    top: "jacket", topColor: 6, bottom: "jeans", bottomColor: 8, shoes: "flats", shoeColor: 10, extra: "none", bg: 0 };
+  const STUDENT = { skin: 3, hairStyle: 8, hairColor: 0, eyes: 0, brows: 0, mouth: 0, blush: false,
+    top: "hoodie", topColor: 6, bottom: "jeans", bottomColor: 5, shoes: "sneakers", shoeColor: 7, extra: "backpack", bg: 0 };
   const SPERLING = { skin: 1, hairStyle: 2, hairColor: 0, eyes: 0, brows: 0, mouth: 1, blush: true,
     top: "jacket", topColor: 8, bottom: "jeans", bottomColor: 8, shoes: "boots", shoeColor: 10,
     extra: "floralScarf", bg: 0 };
@@ -379,38 +386,40 @@
 
   const NPCS = [
     { x: 1640, emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
-    { x: 7139, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
-    { x: 14360, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
-    { x: 15960, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
-    { x: 26080, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
-    { x: 26174, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
-    { x: 4440, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
+    { x: 8179, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
+    { x: 15400, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
+    { x: 17000, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
+    { x: 27120, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
+    { x: 27214, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
+    { x: 5480, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
     { x: 1440, emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
-    { x: 25780, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
-    { x: 2700, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
+    { x: 26820, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
+    { x: 3740, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
+    { x: 2745, emoji: "🎓", name: "a Laurier student", state: STUDENT, text: "I basically live in the DAWB. That's the Dr. Alvin Woods Building: five floors, opened in 1970 as the Central Teaching Building. Faculty of Arts upstairs, Hawk Shop in the concourse, and quiet study rooms from the third floor to the fifth. Looking for Communication Studies? Take the elevator to 3-134." },
   ];
 
   /* round 69: daily routines — every local patrols their patch of Uptown.
      They freeze when you're near, so a hello is never missed. */
   const NPC_ROUTINES = [
     { min: 1595, max: 1685, speed: 22 },   // 👋 the Albert St neighbour strolls the block (round 116: east of the new Laurier campus)
-    { min: 7099, max: 7174, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
-    { min: 14325, max: 14395, speed: 20 }, // 🎪 square walker
-    { min: 15910, max: 16010, speed: 17 }, // 🚊 ION platform pacing
-    { min: 26040, max: 26120, speed: 19 }, // 🦆 lake loop walker
-    { min: 26150, max: 26220, speed: 16 }, // 🌾 mill historic-society regular
-    { min: 4415, max: 4485, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
+    { min: 8139, max: 8214, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
+    { min: 15365, max: 15435, speed: 20 }, // 🎪 square walker
+    { min: 16950, max: 17050, speed: 17 }, // 🚊 ION platform pacing
+    { min: 27080, max: 27160, speed: 19 }, // 🦆 lake loop walker
+    { min: 27190, max: 27260, speed: 16 }, // 🌾 mill historic-society regular
+    { min: 5455, max: 5525, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
     { min: 1410, max: 1485,  speed: 15 }, // 🎧 the band's practice loop down Albert St
-    { min: 25670, max: 25890, speed: 34 }, // 🏃 the Silver Lake morning jogger
-    { min: 2640, max: 2750, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
+    { min: 26710, max: 26930, speed: 34 }, // 🏃 the Silver Lake morning jogger
+    { min: 3680, max: 3790, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
+    { min: 2700, max: 2790, speed: 15 },   // 🎓 a Laurier student crosses the quad by the DAWB (round 147)
   ];
   const npcWalk = NPCS.map((n, i) => ({ x: n.x, dir: i % 2 ? -1 : 1, ...NPC_ROUTINES[i] }));
 
   /* prompt 8: three townspeople with a day spot, an evening spot and an evening line */
   const EVENING_NPCS = {
     0: { x: 1680, line: "🌆 Evenings on Albert are the best — the windows glow and everybody says goodnight from their porch." },
-    2: { x: 14105, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
-    6: { x: 4986, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
+    2: { x: 15145, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
+    6: { x: 6026, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
   };
 
   function npcRoutine(dt) {

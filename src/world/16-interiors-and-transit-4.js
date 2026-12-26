@@ -145,7 +145,7 @@
     closeModal();
     const svg = $("#world-svg");
     const startX = player.x;
-    const endX = 13950; // Waterloo Public Square
+    const endX = 14990; // Waterloo Public Square
     const dur = 10500;
     const t0 = performance.now();
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");

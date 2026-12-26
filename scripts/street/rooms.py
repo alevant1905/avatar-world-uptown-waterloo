@@ -291,6 +291,95 @@ def flagstand(b, x, y, kind):
     else: b.box(bl, x + .03, x + .2, y - .11, y - .1, 1.85, 2.24); [b.box(wh, x + a, x + c, y - .115, y - .11, d, e) for a, c, d, e in ((.105, .125, 1.85, 2.24), (.03, .2, 2.03, 2.055))]; b.ball(paint("#d9b04a", .5), (x + .3, y - .1, 1.7), .07, 10, (1, .1, 1.2))
 
 
+# ================================================================ Laurier: the Dr. Alvin Woods Building
+PURPLE, GOLD = "#472a78", "#e8b53a"
+
+
+def hoodie(b, x, z, c, tc, y=None, word="LAURIER"):
+    m = fabric(c); y = y or B_ - .1; b.tube(metal("#c9ccd0", .25), (x, y, z + .3), (x, y, z + .36), .006, n=5); b.tube(metal("#c9ccd0", .25), (x - .14, y, z + .24), (x + .14, y, z + .24), .008, n=6)
+    b.poly(m, [(x - .17, y - .03, z - .28), (x + .17, y - .03, z - .28), (x + .17, y - .03, z + .16), (x + .07, y - .03, z + .25), (x - .07, y - .03, z + .25), (x - .17, y - .03, z + .16)])
+    for k in (-1, 1): q = [(x + k * .165, y - .025, z + .17), (x + k * .28, y - .025, z - .2), (x + k * .2, y - .025, z - .23), (x + k * .14, y - .025, z - .02)]; b.poly(m, q if k < 0 else q[::-1], True)
+    b.lathe(m, x, y - .02, [(.04, z + .3), (.09, z + .25), (.08, z + .18)], 14); b.box(fabric(K.shade(c, .8)), x - .1, x + .1, y - .036, y - .031, z - .2, z - .07); text(b, word, x, y - .034, z + .06, .075, plain(tc, .7), "slab", .27, .002)
+
+
+@room("dawb", light=.72, warm="#fff6e8")
+def _():
+    st = metal("#c6cacd", .22); dk = metal("#33363a", .4); pu = paint(PURPLE, .45, .05); r = Room("#ece9e2", terrazzo("#d3cec4"), panels_ceiling(), hw=5.0, h=3.25, base="#5b5e64"); b = r.b
+    window(r, -4.0, 1.3, .5, 2.6, 2, 2, "#4a4540"); door(r, 84, w=1.1, h=2.2, frame="#4a4540", label="ALBERT ST")
+    # the Faculty of Arts timeline wall
+    x0, x1 = -1.92, -.58; mx = (x0 + x1) / 2; b.box(pu, x0, x1, B_ - .03, B_, .18, 2.95); text(b, "ARTS", mx, B_ - .034, .62, .62, plain("#5a3a92", .8), "sans", 1.22, .001); b.box(plain(GOLD, .6), x0, x1, B_ - .034, B_ - .03, 2.38, 2.4)
+    text(b, "FACULTY OF ARTS", mx, B_ - .036, 2.7, .15, plain("#ffffff", .7), "sans", 1.2, .001)
+    for i in range(6): b.ball(plain(GOLD, .5), (x0 + .1, B_ - .036, 2.2 - i * .24), .022, 10, (1, .2, 1))      # the game writes the years beside these dots
+    b.box(plain(GOLD, .6), x0 + .095, x0 + .105, B_ - .033, B_ - .03, 1.0, 2.2)
+    # the Hawk Shop, Laurier's campus store: a lit front with hoodies, hats and mugs in school colours
+    x0, x1 = -.45, 1.08; mx = (x0 + x1) / 2; b.box(plain("#f3f0ea", .8), x0, x1, B_ - .02, B_, 0, 2.35); b.box(pu, x0 - .06, x1 + .06, B_ - .34, B_, 2.35, 2.72); text(b, "HAWK SHOP", mx, B_ - .347, 2.54, .2, glow("#fff3d0", 1.6), "sans", 1.2, .008)
+    [b.box(dk, a, a + .05, B_ - .34, B_, 0, 2.35) for a in (x0 - .06, x1 + .01)]; b.box(glow("#fff4e0", 3), x0 + .05, x1 - .05, B_ - .3, B_ - .1, 2.33, 2.348); light(b, "AREA", (mx, B_ - .4, 2.3), 34, "#fff1dc", 1.2, (20, 0, 0))
+    for i, (c, tc) in enumerate(((PURPLE, GOLD), ("#8b8f96", PURPLE), (GOLD, PURPLE))): hoodie(b, x0 + .3 + i * .47, 1.86, c, tc)
+    oak = wood("#b08a5e", .4)
+    for z in (.42, .9, 1.36): b.box(oak, x0 + .03, x1 - .03, B_ - .32, B_ - .02, z, z + .03)
+    for j, (z, n) in enumerate(((.45, 5), (.93, 5))):
+        for i in range(n):
+            xx = x0 + .18 + i * (x1 - x0 - .36) / (n - 1)
+            for k in range(3 + (i + j) % 2): b.box(fabric([PURPLE, GOLD, "#2b2d33", "#8b8f96", "#f3f0ea"][(i + j * 2) % 5]), xx - .11, xx + .11, B_ - .29, B_ - .06, z + k * .05, z + k * .05 + .045)
+    [b.lathe(plain([PURPLE, "#f4f1e8", GOLD, "#2b2d33"][i % 4], .3), x0 + .12 + i * .15, B_ - .17, [(.03, 1.39), (.036, 1.4), (.036, 1.49), (.03, 1.49)], 14) for i in range(10)]
+    # the elevator
+    x = px(591, B_); w = 1.02; b.box(dk, x - w / 2 - .1, x + w / 2 + .1, B_ - .03, B_, 0, 2.28); [b.box(st, x + s * w / 4 - w / 4 + .004, x + s * w / 4 + w / 4 - .004, B_ - .045, B_ - .03, .02, 2.15) for s in (-1, 1)]; b.box(plain("#121315", .3), x - .2, x + .2, B_ - .05, B_, 2.34, 2.5); text(b, "1", x - .06, B_ - .055, 2.42, .12, glow("#ff9a3a", 5), "sans", None, .001); b.poly(glow("#ff9a3a", 5), [(x + .05, B_ - .055, 2.38), (x + .13, B_ - .055, 2.38), (x + .09, B_ - .055, 2.46)])
+    b.box(st, x + w / 2 + .15, x + w / 2 + .27, B_ - .02, B_, .98, 1.3); [b.tube(glow("#ffe2a0", 2.5) if k else plain("#f4f2ec"), (x + w / 2 + .21, B_ - .03, z), (x + w / 2 + .21, B_ - .02, z), .025, n=14) for k, z in enumerate((1.07, 1.2))]
+    # the directory
+    board(b, px(735, B_), 1.78, 1.02, 1.35, "DAWB DIRECTORY", (), "white", tc=PURPLE)      # the game writes the rows; tv(b, 4.2, 2.1, 1.0, c="#4b2a86", c2="#e8b53a", label="GO HAWKS")
+    # study tables and lounge chairs
+    gp = wood("#8f8b86", .45, .14, 0); lp = plain("#1d1f22", .3)
+    for sx, y, n in ((3.55, 1.25, 1), (-4.0, 1.0, 0)):
+        if n: table(b, sx, y, w=1.5, d=.75, top=gp); [chair(b, sx + dx, y + dy, t, "#2b2d33", "#33363c", 1.0, "metal") for dx, dy, t in ((-.4, .6, 0), (.4, .6, 0), (-.4, -.62, 2), (.45, -.62, 2))]; b.box(lp, sx - .5, sx - .2, y - .05, y + .15, .74, .755); b.poly(glow("#a9c4ea", 1.2), [(sx - .5, y + .16, .76), (sx - .2, y + .16, .76), (sx - .2, y + .22, .95), (sx - .5, y + .22, .95)]); cup(b, sx + .3, y, .74, PURPLE)
+        else: [armchair(b, sx + dx, 1.6, "#26282c", .82, leg="#8f9296") for dx in (-.45, .62)]; table(b, sx + .08, .75, .32, .42, gp)
+    plant(b, 4.55, 2.45, 1.6); [panel_light(b, q, .7, 1.4, .35, 3.25, 50) for q in (-3.2, 0, 3.2)]; r.close()
+
+
+def oldradio(b, x, y, z): w = wood("#7a4a2a", .3); b.box(w, x - .17, x + .17, y - .08, y + .08, z, z + .22); b.box(fabric("#c9b48a"), x - .15, x + .03, y - .085, y - .08, z + .03, z + .19); b.tube(plain("#f3e6c0", .4), (x + .1, y - .09, z + .13), (x + .1, y - .08, z + .13), .045, n=20); [b.tube(metal("#c9a24e", .3), (x + .07 + i * .06, y - .1, z + .045), (x + .07 + i * .06, y - .08, z + .045), .015, n=10) for i in range(2)]
+
+
+def crt(b, x, y, z): b.box(wood("#6b4630", .35), x - .22, x + .22, y - .16, y + .16, z, z + .34); b.box(plain("#23262a", .4), x - .19, x + .09, y - .165, y - .16, z + .04, z + .3); b.box(glow("#9fc4cf", 1.1), x - .165, x + .065, y - .17, y - .165, z + .065, z + .275); [b.tube(metal("#c9ccd0", .25), (x + .15, y - .18, z + zz), (x + .15, y - .16, z + zz), .02, n=12) for zz in (.24, .17)]; [b.tube(metal("#c9ccd0", .2), (x, y, z + .34), (x + s * .16, y, z + .6), .004, n=5) for s in (-1, 1)]
+
+
+def typewriter(b, x, y, z):
+    m = paint("#2f5a52", .35); b.along_x(m, [(y - .16, z), (y + .14, z), (y + .14, z + .13), (y, z + .12), (y - .16, z + .04)], x - .17, x + .17); b.tube(plain("#17181a", .4), (x - .2, y + .06, z + .16), (x + .2, y + .06, z + .16), .025, n=12); b.box(plain("#f7f4ea", .8), x - .1, x + .1, y + .08, y + .085, z + .14, z + .33)
+    [b.ball(plain("#f1ede2", .4), (x - .12 + i * .04, y - .12 + j * .04, z + .07 + j * .022), .012, 6, (1, 1, .5)) for i in range(7) for j in range(3)]
+
+
+def filmcamera(b, x, y, z): k = plain("#1b1d20", .35); b.box(k, x - .1, x + .1, y - .05, y + .05, z, z + .14); b.tube(k, (x - .02, y - .13, z + .07), (x - .02, y - .05, z + .07), .045, n=18); b.tube(plain("#3a4a5a", .1, .8), (x - .02, y - .132, z + .07), (x - .02, y - .13, z + .07), .035, n=18); [b.tube(metal("#8a8f94", .3), (x - .04 + s * .07, y - .02, z + .2), (x - .04 + s * .07, y + .02, z + .2), .06, n=20) for s in (0, 1.6)]
+
+
+def dialphone(b, x, y, z, c="#a8322d"): m = paint(c, .25); b.along_x(m, [(y - .1, z), (y + .09, z), (y + .06, z + .1), (y - .02, z + .1)], x - .09, x + .09); b.tube(plain("#f1ede2", .4), (x, y - .072, z + .045), (x, y - .05, z + .06), .045, n=20); b.tube(m, (x - .1, y + .03, z + .125), (x + .1, y + .03, z + .125), .018, n=10); [b.ball(m, (x + s * .1, y + .03, z + .115), .03, 10) for s in (-1, 1)]
+
+
+@room("commstudies", light=.8, warm="#fff3e2")
+def _():
+    pu = paint(PURPLE, .5, .04); oak = wood("#b58f63", .4, .5, 2); r = Room("#efece5", fabric("#6a6d76"), panels_ceiling(), hw=4.7, h=3.1, base="#d9d5cc"); b = r.b; window(r, -3.72, 1.25, .95, 2.45, 2, 2, "#4a4540")
+    door(r, 84, w=.95, h=2.15, frame="#8a8f94", leaf=paint("#a98660", .42, .15), glassy=False, label="ELEVATOR"); b.box(pu, px(84, B_) - .17, px(84, B_) + .17, B_ + .015, B_ + .03, 1.54, 1.7); text(b, "3-134", px(84, B_), B_ + .013, 1.62, .1, plain("#ffffff", .6), "sans", None, .001)
+    # mail slots over a low cabinet
+    x = px(200, B_); w = .92; b.box(oak, x - w / 2, x + w / 2, 2.42, 2.88, 0, .92); [b.box(wood("#a57e54", .4), x + s * w / 4 - w / 4 + .02, x + s * w / 4 + w / 4 - .02, 2.405, 2.42, .08, .86) for s in (-1, 1)]; b.box(plain("#f1eee6", .4), x - w / 2 - .02, x + w / 2 + .02, 2.38, 2.9, .92, .95); b.box(plain("#4a3a2a", .8), x - w / 2, x + w / 2, 2.86, 2.88, 1.12, 1.98); rr = random.Random(5)
+    for i in range(6): b.box(oak, x - w / 2 + w * i / 5 - .008, x - w / 2 + w * i / 5 + .008, 2.6, 2.88, 1.12, 1.98)
+    for j in range(6):
+        z = 1.12 + j * .172; b.box(oak, x - w / 2, x + w / 2, 2.6, 2.88, z - .008, z + .008)
+        if j < 5: [b.box(plain(rr.choice(["#fbfaf5", "#f3e9c9", "#dfe7f2", "#e9dff2"]), .8), x - w / 2 + w * i / 5 + .02, x - w / 2 + w * (i + 1) / 5 - .02, 2.63, 2.84, z + .01, z + .01 + rr.uniform(.01, .07)) for i in range(5) if rr.random() < .8]
+    text(b, "FACULTY & STAFF MAIL", x, 2.59, 2.05, .055, plain("#3a2a20", .7), "sans", .85, .002); poster(b, x, 2.48, .8, .5, ["COMMUNICATIONS", "STUDENT", "ASSOCIATION"], PURPLE, "#ffffff", face="sans")
+    # the purple wall and the front desk
+    x0, x1 = -1.02, 1.36; mx = (x0 + x1) / 2; b.box(pu, x0, x1, B_ - .03, B_, .13, 2.95); text(b, "DEPARTMENT OF", mx, B_ - .038, 2.68, .1, plain(GOLD, .6), "sans", None, .004); text(b, "COMMUNICATION STUDIES", mx, B_ - .038, 2.44, .22, plain("#ffffff", .5), "sans", 2.15, .012); b.box(plain(GOLD, .6), mx - 1.07, mx + 1.07, B_ - .036, B_ - .03, 2.26, 2.275)
+    d0, d1 = -.88, 1.22; counter(b, d0, d1, 1.42, .68, .98, wood("#a8845c", .4, .16, 0), plain("#f4f1ea", .3)); b.box(pu, d0 + .02, d1 - .02, 1.405, 1.42, .1, .3); b.box(plain(GOLD, .6), d0 + .02, d1 - .02, 1.403, 1.42, .3, .315)
+    b.along_x(wood("#4a3020", .35), [(1.43, .98), (1.52, .98), (1.485, 1.09)], .17 - .3, .17 + .3); b.poly(plain("#f3ead2", .5), [(.17 - .285, 1.43, .985), (.17 + .285, 1.43, .985), (.17 + .285, 1.478, 1.083), (.17 - .285, 1.478, 1.083)])
+    b.box(plain("#17181a", .35), .74, 1.14, 1.82, 1.85, 1.1, 1.36); b.box(plain("#2a2c30", .4), .91, .97, 1.84, 1.88, .99, 1.14); b.box(plain("#2a2c30", .4), .82, 1.06, 1.78, 1.94, .98, .992); dialphone(b, -.62, 1.7, .98, "#2b2d33"); [b.box(plain(c, .5), -.4, -.12, 1.62, 1.86, .985 + i * .05, .99 + i * .05) for i, c in enumerate(("#8a8f94", "#fbfaf5", "#8a8f94"))]
+    b.lathe(paint(PURPLE, .3), .58, 1.62, [(.035, .98), (.038, 1.08), (.032, 1.08)], 16); [b.tube(plain(c, .5), (.58 + dx, 1.62, 1.0), (.58 + dx * 2.4, 1.62 + dy, 1.17), .005, n=5) for dx, dy, c in ((-.012, 0, "#e8b53a"), (.01, .01, "#2f6fb0"), (.0, -.01, "#c9302a"))]; b.lathe(clear(), -.78, 1.55, [(.04, .98), (.075, 1.0), (.085, 1.06), (.08, 1.06)], 20); [b.ball(plain(["#c9302a", "#e8b53a", "#3f9a5a", PURPLE][i % 4], .3), (-.78 + .035 * math.cos(i * 2.1), 1.55 + .035 * math.sin(i * 2.1), 1.02 + .012 * (i % 3)), .017, 8) for i in range(9)]
+    clock(b, 1.62, 2.72)
+    # what the department studies
+    board(b, px(632, B_), 1.72, 1.2, 1.45, "WHAT WE STUDY", (), "white", tc=PURPLE)      # the game writes the six areas, so they stay sharp
+    # a century of media, on one shelf
+    x = 3.32; w = 1.0; bk = wood("#6b4a30", .45); [b.box(bk, x + s * w / 2 - .02, x + s * w / 2 + .02, 2.5, 2.88, 0, 1.92) for s in (-1, 1)]; b.box(plain("#e4ddf0", .8), x - w / 2, x + w / 2, 2.86, 2.88, 0, 1.92); [b.box(bk, x - w / 2, x + w / 2, 2.5, 2.88, z - .03, z) for z in (.12, .58, 1.03, 1.46, 1.94)]
+    crt(b, x - .2, 2.7, .58); dialphone(b, x + .28, 2.68, .58); typewriter(b, x - .22, 2.7, 1.03); filmcamera(b, x + .26, 2.7, 1.03); oldradio(b, x - .24, 2.7, 1.46); goods(b, x + .02, x + .46, 2.6, 2.84, 1.46, "books", 7, .28); goods(b, x - .46, x + .46, 2.6, 2.84, .12, "books", 11, .3); text(b, "MEDIA THROUGH THE AGES", x, 2.49, 2.02, .06, plain(PURPLE, .6), "sans", .95, .002)
+    # somewhere to wait
+    [chair(b, q, 1.45, 0, "#2b2d33", "#4b2a78", 1.05, "metal") for q in (-3.95, -3.3)]; table(b, -3.62, .85, .3, .45, wood("#8f8b86", .45, .14, 0)); [b.box(plain(c, .5), -3.72 + i * .05, -3.52 + i * .05, .76 + i * .03, .92 + i * .03, .45 + i * .012, .462 + i * .012) for i, c in enumerate(("#c9402a", "#2f6fb0", "#e8b53a"))]; plant(b, 4.35, 2.2, 1.45); plant(b, -4.4, 2.5, 1.2, seed=3); picture(b, 4.25, 2.15, .55, .7, "#cdbfe0", seed=4)
+    [panel_light(b, q, .8, 1.3, .35, 3.1, 48) for q in (-2.8, .2, 3.1)]; r.close()
+
+
 @room("macgregor", light=.72)
 def _():
     r = Room("#e9e2cc", tiles("#b9bfb4", "#c9cfc4", .3), panels_ceiling(), hw=4.9, h=3.2, wains=paint("#8fae9a", .5), wh=1.0, base="#5d7a6a"); b = r.b; door(r, 84, w=1.0, frame="#24506b", label="KING & CENTRAL"); m = metal("#c9a24e", .25); x = px(150, B_); b.box(wood("#6b4630"), x - .12, x + .12, B_ - .05, B_, 1.55, 1.85); b.tube(m, (x, B_ - .05, 1.8), (x, B_ - .28, 1.8), .012, n=6); b.lathe(m, x, B_ - .26, [(.12, 1.48), (.1, 1.55), (.075, 1.68), (.03, 1.78), (0, 1.8)], 22)

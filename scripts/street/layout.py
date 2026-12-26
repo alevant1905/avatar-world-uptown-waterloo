@@ -1,4 +1,4 @@
-"""layout.py - dev tool. Where everything on the street stands, in world px, left to right.
+"""layout.py - dev tool. Where everything on the street stands, in 3D world px, left to right (see SHIFT for game x).
 
 The street is one long walk that loops through Uptown, so every building has its real neighbours:
   Albert St heading north, then down the EAST side of King St (the viewer faces east), along Regina St
@@ -9,9 +9,11 @@ The street is one long walk that loops through Uptown, so every building has its
 import json
 
 TILE = 1040
+SHIFT = 1040        # the 3D world's zero sits one picture in from the left: game x = world x + SHIFT. Adding DAWB pushed
+                    # Albert St to the left of zero, so nothing east of it moved in 3D and its pictures stayed as they were
 BLOCKS = [      # name, width in world px
     # --- Albert Street, west side, walking north
-    ("start", 90), ("library", 470), ("bikes", 180), ("carnegie", 420), ("green", 340), ("h81", 280), ("h85", 300), ("h87", 240), ("trees1", 70), ("science", 580), ("src", 170), ("gap0", 30), ("lane_univ_e", 90),
+    ("start", 90), ("library", 470), ("bikes", 180), ("carnegie", 420), ("green", 340), ("h81", 280), ("h85", 300), ("h87", 240), ("trees1", 70), ("dawb", 1040), ("science", 580), ("src", 170), ("gap0", 30), ("lane_univ_e", 90),
     # --- King Street, east side, walking south
     ("stop", 340), ("mortys", 340), ("gap1", 110), ("lane_central_e", 80), ("ethels", 280), ("gap2", 60), ("caesar", 280), ("midnight", 210), ("gap3", 50), ("rebel", 330), ("gap4", 50), ("crown", 340), ("n52", 230), ("lane_princess_e", 80),
     ("n50", 190), ("twin", 430), ("gap5", 24), ("carryon", 310), ("lane_dupont_e", 80), ("seven", 270), ("longhaul", 310), ("gap6", 36), ("theatre", 320), ("n14", 230), ("n10", 220), ("hotel2", 410), ("lane_erb_e", 90),
@@ -26,7 +28,7 @@ BLOCKS = [      # name, width in world px
     # --- Waterloo Park, north to south, then the Laurel Trail
     ("hill", 480), ("school", 340), ("farm", 420), ("picnic", 210), ("dogpark", 260), ("splash", 330), ("lake", 760), ("mill", 380), ("gallery", 440), ("perimeter", 480), ("lofts", 560), ("trail", 940),
 ]
-P, _x = {}, 0
+P, _x = {}, -SHIFT
 for _n, _w in BLOCKS:
     P[_n] = (_x, _w); _x += _w
 W = -(-_x // TILE) * TILE
@@ -39,7 +41,7 @@ def X(name, off=0):
 
 # door and landmark positions, as block + offset. src/world/01-core.js must agree (see DOORS below)
 DOORS = {
-    "wpl": ("library", 235), "bike": ("bikes", 90), "carnegie": ("carnegie", 210), "gazebo": ("green", 170), "home": ("h85", 118), "laurier": ("science", 150),
+    "wpl": ("library", 235), "bike": ("bikes", 90), "carnegie": ("carnegie", 210), "gazebo": ("green", 170), "home": ("h85", 118), "dawb": ("dawb", 640), "laurier": ("science", 150),
     "bus": ("stop", 90), "kiosk": ("stop", 235), "mortys": ("mortys", 170), "ethels": ("ethels", 190), "caesar1858": ("caesar", 214), "midnightrun": ("midnight", 105), "rebel": ("rebel", 150), "crown": ("crown", 170),
     "princesstwin": ("twin", 215), "carryon": ("carryon", 98), "seven": ("seven", 135), "longhaul": ("longhaul", 118), "watami": ("n14", 115), "cafe": ("n10", 110), "wordsworth": ("words", 165),
     "button": ("button", 185), "cityhall": ("cityhall", 225), "kci": ("kci", 260),
@@ -63,4 +65,5 @@ def D(name):
 
 
 if __name__ == "__main__":
-    print(json.dumps({"W": W, "tiles": W // TILE, "road": ROAD_END, "blocks": P, "doors": {k: D(k) for k in DOORS}, "cross": [(X(a) + P[a][1] // 2, X(b) + P[b][1] // 2, n) for a, b, n in CROSSINGS]}))
+    G = SHIFT        # everything printed is in game x
+    print(json.dumps({"W": W + G, "tiles": (W + G) // TILE, "road": ROAD_END + G, "blocks": {k: (x + G, w) for k, (x, w) in P.items()}, "doors": {k: D(k) + G for k in DOORS}, "cross": [(X(a) + P[a][1] // 2 + G, X(b) + P[b][1] // 2 + G, n) for a, b, n in CROSSINGS]}))

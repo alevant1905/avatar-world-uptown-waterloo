@@ -168,6 +168,105 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
     $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
   }
 
+  /* ---------------- Wilfrid Laurier University — Dr. Alvin Woods Building (round 147) ---------------- */
+  function openDawb() {
+    showModal(`<div class="result"><div class="big-emoji">🎓🏛️</div>
+      <h2>Dr. Alvin Woods Building</h2>
+      <p class="mini-sub">Everyone calls it <b>the DAWB</b>. It opened in <b>1970</b> as Laurier's Central Teaching Building, took Dr. Alvin Woods's name in <b>1996</b>, and was renovated from top to bottom in <b>2007</b>. Five floors, home of the <b>Faculty of Arts</b>.</p>
+      <button class="big-btn" id="dawb-in">🚪 Step into the lobby</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="dawb-cs">🛗 Up to Communication Studies, 3-134</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just passing by</button></div>`);
+    $("#dawb-in").addEventListener("click", () => enterInterior("dawb"));
+    $("#dawb-cs").addEventListener("click", () => enterInterior("commstudies"));
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* the first look at something in the building is worth a coin */
+  function dawbOnce(key, msg) {
+    const st = GameAPI.state;
+    if (!st.done[key]) { st.done[key] = true; GameAPI.save(); addCoins(1); msg += " +1 🪙"; }
+    toast(msg);
+  }
+
+  function dawbHotspots() {
+    return [
+      ifDoor("Step back out to Albert Street"),
+      { x: 241, emoji: "🟣", label: "Read the Faculty of Arts timeline", fn: () =>
+          dawbOnce("dawbTimeline", "🟣 1924 Waterloo College · 1960 Waterloo Lutheran University · 1970 this building opens · 1973 Wilfrid Laurier University · 2007 the DAWB, renovated.") },
+      { x: 425, emoji: "🦅", label: "Browse the Hawk Shop", fn: () =>
+          dawbOnce("dawbHawkShop", "🦅 Laurier's campus store: hoodies in purple and gold, textbooks, supplies, giftware and tech.") },
+      { x: 520, emoji: "🎒", label: "Chat with a student", fn: () =>
+          toast("🎒 \"There used to be a one-way escalator in here. The 2007 renovation took it out. Now we wait for the elevator together!\"") },
+      { x: 591, emoji: "🛗", label: "Take the elevator to the third floor", fn: () => {
+          beep(784, 0.12, "triangle"); beep(988, 0.16, "triangle", 0.05, 0.14);
+          enterInterior("commstudies");
+        } },
+      { x: 723, emoji: "🧭", label: "Check the directory", fn: () => {
+          showModal(`<div class="result"><div class="big-emoji">🧭</div>
+            <h2>DAWB directory</h2>
+            <p class="mini-sub"><b>5-106</b> Faculty of Arts and Arts academic advising<br><b>3-134</b> Department of Communication Studies<br><b>Floors 3 to 5</b> Quiet study rooms<br><b>1-102</b> Graduate Admissions<br><b>Main concourse</b> Hawk Shop</p>
+            <p class="tiny">How to read a Laurier room number: the first digit is the floor. DAWB 3-134 is on the third floor, room 134.</p>
+            <button class="big-btn" id="rok">Got it</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } },
+    ];
+  }
+
+  function commStudiesHotspots() {
+    return [
+      { x: 84, emoji: "🛗", label: "Take the elevator down to the lobby", fn: () => {
+          beep(988, 0.12, "triangle"); beep(784, 0.16, "triangle", 0.05, 0.14);
+          enterInterior("dawb", 591);
+        } },
+      { x: 176, emoji: "📬", label: "Peek at the mail slots", fn: () =>
+          dawbOnce("csMail", "📬 One slot for everyone in the department, stuffed with envelopes, journals and essays.") },
+      { x: 240, emoji: "📣", label: "Read the student association poster", fn: () =>
+          dawbOnce("csStudents", "📣 The Communications Student Association is run by students, for students in the program. New members welcome!") },
+      { x: 411, emoji: "💬", label: "Talk to Sylvia Hoang, program assistant", fn: openSylvia },
+      { x: 632, emoji: "📋", label: "See what the department studies", fn: () => {
+          showModal(`<div class="result"><div class="big-emoji">📋📡</div>
+            <h2>What we study</h2>
+            <p class="mini-sub">Communication Studies looks at where <b>language, media and culture</b> meet. It is one of the largest programs at Laurier, with six areas of strength:</p>
+            <p class="mini-sub">📻 Media and communication history<br>💭 Media and cultural theory<br>📷 Visual communication<br>🌍 Global communication<br>🎬 Cultural and creative industries<br>📱 Digital media studies</p>
+            <button class="big-btn" id="rok">Fascinating!</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } },
+      { x: 730, emoji: "📺", label: "Explore a century of media", fn: () =>
+          dawbOnce("csShelf", "📺 A wooden radio, a typewriter, a film camera, a rotary phone and a television with rabbit ears. Everything your phone does now!") },
+    ];
+  }
+
+  function openSylvia() {
+    const st = GameAPI.state;
+    const fig = `<svg viewBox="70 44 280 300" style="height:min(170px,28vh);width:auto" role="img" aria-label="Sylvia Hoang at the front desk">${buildCharacter(SYLVIA, "wave")}</svg>`;
+    const say = (title, html) => {
+      showModal(`<div class="result"><h2>${title}</h2>${html}<button class="big-btn" id="rok">Back to the desk</button></div>`);
+      $("#rok").addEventListener("click", openSylvia);
+    };
+    showModal(`<div class="result"><div style="text-align:center">${fig}</div>
+      <h2>Sylvia Hoang</h2>
+      <p class="mini-sub"><b>Program Assistant, Department of Communication Studies</b> · DAWB 3-134</p>
+      <p class="mini-sub">"Hi, welcome to Communication Studies! What can I help you with?"</p>
+      <button class="big-btn" id="syl-prog">🎓 Which programs are here?</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="syl-adv">🧭 Who do I see about advising?</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="syl-form">📄 Hand in a form</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="syl-bye">👋 Thanks, Sylvia!</button></div>`);
+    $("#syl-prog").addEventListener("click", () => say("🎓 The programs", `<p class="mini-sub">A <b>BA in Communication Studies</b>, a combined <b>BA in Cultural Studies</b>, and an <b>MA in Communication Studies</b> with a co-op option: a work term in communications as part of the degree.</p>`));
+    $("#syl-adv").addEventListener("click", () => say("🧭 Advising", `<p class="mini-sub">Undergraduate and graduate advising each have their own contact on the department's web page. For anything about an Arts degree as a whole, <b>Arts academic advising</b> is two floors up, in <b>DAWB 5-106</b>.</p>`));
+    $("#syl-form").addEventListener("click", () => {
+      closeModal();
+      if (!st.done.csForm) { markDone("csForm"); addCoins(2); }
+      sfx.coin();
+      toast("📄 Stamped, dated and in the right tray before you've put your pen away. Thank you, Sylvia!");
+    });
+    $("#syl-bye").addEventListener("click", () => { closeModal(); toast("👋 \"Have a great day!\""); });
+  }
+
   function openBookstore() {
     showModal(`<div class="result"><div class="big-emoji">📚✨</div>
       <h2>Chapter &amp; Verse Books</h2>

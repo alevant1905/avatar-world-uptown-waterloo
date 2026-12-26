@@ -66,7 +66,7 @@ l rung!</h2>
     const step = 30 / lines.length;
     return `<g font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-weight="bold" fill="#23181a">${lines.map((l, i) => {
       const size = Math.min(step * 0.84, 122 / (l.length * 0.5));
-      return `<text x="6445" y="${(397 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
+      return `<text x="7485" y="${(397 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
     }).join("")}</g>`;
   }
 

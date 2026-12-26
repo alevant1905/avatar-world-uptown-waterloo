@@ -131,8 +131,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
 
   /* the point across King Street from x, worked out from the zebra crossings on either side of it (null off King) */
   function acrossKing(x) {
-    if ((x > 7060 && x < 7680) || (x > 10700 && x < 12560)) return null; /* these front on Regina Street */
-    if (x >= 12560 && x < 13275) return 10685 - (13275 - x) * 0.27; /* 95 King St S faces Words Worth's block */
+    if ((x > 8100 && x < 8720) || (x > 11740 && x < 13600)) return null; /* these front on Regina Street */
+    if (x >= 13600 && x < 14315) return 11725 - (14315 - x) * 0.27; /* 95 King St S faces Words Worth's block */
     const c = SPOTS.filter((s) => s.game === "cross" && s.label.startsWith("Cross King")).sort((a, b) => a.x - b.x);
     for (let i = 1; i < c.length; i++) {
       const a = c[i - 1], b = c[i];
@@ -164,8 +164,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     return out;
   }
 
-  /* people at work: [x, depth, height of the counter in front of them (0 = none), depth of its front edge, look, name] */
+  /* people at work: [x, depth, height of the counter in front of them (0 = none), depth of its front edge, look: a number for a townsperson, or a full look] */
   const ROOM_STAFF = {
+    commstudies: [[411, 2.3, 0.98, 2.12, SYLVIA]], dawb: [[520, 1.9, 0, 0, STUDENT]],
     seven: [[652, 2.3, 1.05, 2.05, 21]], hotel: [[345, 2.35, 1.08, 2.15, 34]], watami: [[430, 2.5, 1.22, 2.2, 27]], daldongnae: [[598, 2.6, 0.92, 2.45, 23]], timhortons: [[596, 2.3, 1.05, 2.05, 25]],
     starbucks: [[598, 2.3, 1.05, 2.05, 28]], princessTwin: [[170, 2.1, 1.1, 1.7, 29], [667, 2.3, 1.08, 2.1, 32]], library: [[238, 2.35, 1.02, 2.15, 33]], ethels: [[532, 2.3, 1.08, 2.1, 31]], roost: [[352, 2.3, 1.1, 2.1, 24], [414, 2.35, 1.1, 2.1, 30]],
     secondcup: [[212, 2.3, 1.05, 2.05, 35]], madras: [[212, 2.45, 0.98, 2.15, 57]], crown: [[228, 2.3, 1.1, 2.1, 36]], rosies: [[238, 2.35, 1.0, 2.05, 37]], plutus: [[238, 2.3, 1.0, 2.05, 22]], loloan: [[232, 2.3, 1.1, 2.1, 38]], leeandme: [[538, 2.25, 1.0, 2.0, 39]],
@@ -175,12 +176,26 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function roomStaff(id) {
     return (ROOM_STAFF[id] || []).map(([x, depth, counter, front, look], i) => {
       const top = counter ? roomY(counter, front) : 640;
-      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing({ ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
+      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing(typeof look === "object" ? look : { ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
     }).join("");
+  }
+
+  /* sharp lettering on the back wall: x in metres from the middle, z up from the floor. [x, z, size, words, colour, anchor, widest] */
+  function wallText(rows) {
+    return `<g font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif" font-weight="600">${rows.map(([x, z, size, words, fill, anchor = "middle", widest = 999]) => {
+      const long = words.replace("&amp;", "&").length * size * 0.56 > widest ? ` textLength="${widest}" lengthAdjust="spacingAndGlyphs"` : "";
+      return `<text x="${(390 + x * 157 * roomK(2.9)).toFixed(1)}" y="${(roomY(z, 2.9) + size * 0.36).toFixed(1)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${long}>${words}</text>`;
+    }).join("")}</g>`;
   }
 
   /* the little things in a room that change */
   const ROOM_LIVE = {
+    /* the nameplate stands on the front desk, so it goes over the person behind it */
+    commstudies: () => wallText(["Media &amp; communication history", "Media &amp; cultural theory", "Visual communication", "Global communication", "Cultural &amp; creative industries", "Digital media studies"].map((t, i) => [2.067, 2.06 - i * 0.19, 7.8, t, "#3b3344", "middle", 128])) + `<g transform="translate(413 388)" text-anchor="middle" font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif"><rect x="-49" y="-11" width="98" height="21" rx="1.5" fill="#4a3020"/><rect x="-46.5" y="-9" width="93" height="17" fill="#f3ead2"/><text y="-.6" font-size="9.4" font-weight="bold" fill="#2a1a4a" textLength="80" lengthAdjust="spacingAndGlyphs">SYLVIA HOANG</text><text y="5.8" font-size="4.8" font-weight="bold" fill="#5a4a3a" textLength="56" lengthAdjust="spacingAndGlyphs">PROGRAM ASSISTANT</text></g>`,
+    /* the Faculty of Arts timeline, and who is where in the building */
+    dawb: () => wallText([[-1.25, 2.49, 7.6, "CELEBRATING 100 YEARS", "#f2c65c"],
+      ...[["1924", "Waterloo College"], ["1960", "Waterloo Lutheran University"], ["1970", "This building opens"], ["1973", "Wilfrid Laurier University"], ["1996", "Named for Dr. Alvin Woods"], ["2007", "Renovated top to bottom"]].flatMap(([y, t], i) => [[-1.74, 2.2 - i * 0.24, 9.4, y, "#f2c65c", "start"], [-1.5, 2.2 - i * 0.24, 6.6, t, "#f6f1fd", "start", 104]]),
+      ...[["Faculty of Arts", "5-106"], ["Communication Studies", "3-134"], ["Quiet study rooms", "3 to 5"], ["Graduate Admissions", "1-102"], ["Hawk Shop", "1"]].flatMap(([t, n], i) => [[2.49, 2.08 - i * 0.2, 7.4, t, "#3b3344", "start", 82], [3.41, 2.08 - i * 0.2, 7.4, n, "#472a78", "end"]])]),
     /* the grill at your table */
     daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
     /* the Uptown Collection on its shelves */
@@ -237,7 +252,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
 
   /* the ION: Uptown slides past the windows */
   function ionInteriorSvg() {
-    const mood = streetMood(), tiles = [17, 18, 19, 20], w = 468;
+    const mood = streetMood(), tiles = [18, 19, 20, 21], w = 468;
     const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
     return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomPic("ion") + roomNight();
   }
