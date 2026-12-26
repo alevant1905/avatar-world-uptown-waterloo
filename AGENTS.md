@@ -1,6 +1,6 @@
 # Rules for coding agents: Avatar Uptown Waterloo
 
-A side-scrolling browser game. Plain HTML, CSS and JavaScript, with SVG art built from template strings. No framework and no dependencies.
+A side-scrolling browser game. Plain HTML, CSS and JavaScript. The street and the rooms are baked pictures in `art/`; people and everything that changes are SVG built from template strings. No framework and no dependencies.
 
 ## Hard rules
 1. The game must run by double-clicking `index.html`. That means classic `<script>` tags only: no ES modules, no bundler, no npm packages in the game itself.
@@ -17,6 +17,8 @@ A side-scrolling browser game. Plain HTML, CSS and JavaScript, with SVG art buil
 | `js/app.js` | Studio, `DEFAULT_STATE`, save and load, `window.GameAPI` |
 | `js/world.js` | Everything in the walking world, inside one function wrapper |
 | `js/multiplayer.js` | Play Together |
+| `art/` | Baked pictures: 29 street tiles in 4 moods (`day`, `night`, `winter`, `winternight`), sky, vehicles, and `art/rooms/` for every interior. Generated, do not edit by hand |
+| `scripts/street/` | The 3D model the pictures are baked from: `layout.py` (where everything stands), `uptown.py` and `landmarks.py` (buildings), `rooms.py` (interiors), `SOURCES.md` (what they are based on). Dev tool, needs `pip install bpy pillow` |
 
 If `src/world/` exists, edit the files there and run `node scripts/build-world.mjs`. Never edit `js/world.js` by hand in that case.
 
@@ -32,7 +34,10 @@ If `src/world/` exists, edit the files there and run `node scripts/build-world.m
 - `frame(t)`: main loop. `dt` is in seconds
 
 ## Conventions
-- Street x runs from 0 to 5300. The ground is y = 560. A room is 780 wide.
+- Street x runs from 0 to 30160, one loop: Albert St, down the east side of King, Regina St, back up the west side of King, Waterloo Park. The ground is y = 560. A room is 780 wide (its picture is 1386, centred on it).
+- People are drawn at `SCALE` on the street and `ROOM_SCALE` in rooms.
+- A building is a picture. To move, add or restyle one, change `scripts/street/layout.py` or `uptown.py`, bake that tile again in all four moods, and keep its `x` in `SPOTS` over its door (`python scripts/street/layout.py` prints them). The 3D model's own zero is one tile in: game x = model x + `SHIFT`.
+- A room is a picture too. Things that change (people, listings, the player's own furniture) are drawn over it: see `bakedRoom`, `ROOM_STAFF` and `ROOM_LIVE`. If a hotspot moves, move the object in `rooms.py` and bake that room again.
 - State is `GameAPI.state`. Call `GameAPI.save()` after changing it.
 - A new state field needs a default in `DEFAULT_STATE` in `js/app.js`.
 - Animation must use elapsed time, never a fixed step per frame.

@@ -5,7 +5,8 @@ Create your character in the Studio, then stroll through a side-scrolling tribut
 to the neighbourhood — Public Square, King Street shops, the farmers' market,
 the ION station, and Waterloo Park with Silver Lake, the Grist Mill and Eby Farm.
 
-**All artwork and code in this project are original** (hand-drawn SVG shapes);
+**All artwork and code in this project are original** (a 3D model of the street, baked to
+pictures, plus hand-drawn SVG shapes);
 real place names are used only as factual references.
 
 ## How to play
@@ -684,7 +685,38 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🧸 Round 143 — The girls' floor landing: a toy basket, a mid-game chess table, floor cushions & a recently emptied backpack (latest)
+## 🎓 Round 147 — Laurier's DAWB and the Department of Communication Studies (latest)
+
+- 🏛️ **The Dr. Alvin Woods Building** stands on Albert St between number 87 and the Science Building: five storeys, five bays of slim windows between tall pale piers, and the campus's white arch beside it. Modelled from Laurier's own aerial photographs.
+- 🟣 **The lobby** — the Faculty of Arts timeline wall, the Hawk Shop, the directory, and an elevator that works.
+- 💬 **Communication Studies, DAWB 3-134** — take the elevator to the third floor and talk to **Sylvia Hoang**, program assistant, at the front desk. Mail slots, the six areas the department studies, and a shelf with a century of media.
+- 🎒 **A Laurier student** crosses the quad and knows where everything is.
+- 🧭 **The street is one picture longer** — everything past 87 Albert moved over by 1,040 px. Saved games are not affected.
+
+## 📱 Round 146 — iPhone sideways is true full screen
+
+- 🖼️ **Edge to edge** — held sideways, the street and every room now fill the whole display with you in the middle. The toolbar, quest hint, map strip and buttons float on top, clear of the notch and the home bar.
+- 📌 **It stays put** — double-tap and pinch can no longer zoom the page, text boxes no longer trigger Safari's zoom, and the page re-centres itself after you turn the phone or close the keyboard.
+- 👥 **Room code box** — the box for joining a Play Together room was only 20 px wide. You can read what you type now.
+
+## 🗺️ Round 145 — The real Uptown: true buildings, true places, real rooms
+
+- 🏛️ **Buildings modelled from photographs** — the Old Post Office and its clock tower, the Huether's three bays and mansard, Roost's green-trimmed stucco, the Italianate row at 15–25 King St N, Molson's Bank, the Carnegie, the library, the Button Factory, the Seagram Lofts and about thirty more. 85 Albert St is now the real 1916 Craftsman house. `scripts/street/SOURCES.md` lists what each one is based on, and which are still stand-ins.
+- 🧭 **Everything in its place** — the street is one loop: Albert St heading north, down the east side of King St, along Regina St, back up the west side of King St, and home through Waterloo Park and the Laurel Trail. Every building stands beside its real neighbours.
+- 🚸 **Cross the road** — zebra crossings at University, Central, Princess, Dupont, Erb and Willis Way take you to the other side of King St, and the trail comes back out at Erb & Albert.
+- 🛋️ **Every room is a real 3D room** — 36 shops and public places, every floor of 85 Albert St, the backyard and the ION. They fill the whole screen, and somebody is working behind most counters. Look out of a King St door and you see what really stands across the road, in the street's own weather and season. Your wall colours, floors and furniture still work.
+- 📏 **People are a little smaller** next to buildings and in rooms, so both read at their real size.
+- 🛠️ **Changing things** — positions live in `scripts/street/layout.py`, buildings in `uptown.py`, rooms in `rooms.py`. Then `python scripts/street/street.py bake day 18` or `python scripts/street/rooms.py seven`.
+
+## 🏙️ Round 144 — The realistic street
+
+- 🧱 **Every building is now a 3D model** — brick, stone, clapboard, slate and glass, lit by a real sun and baked to pictures in `art/`. Looks follow the notes already in this README; where nothing was recorded, the design is a plausible Uptown storefront, not a copy of the real one.
+- 📏 **Real proportions** — people now fit through the doors. The street grew from 5,300 to 15,600 px so every business has its own storefront, and you walk faster the longer you hold the key.
+- 🌙❄️ **Four baked moods** — day, night with lit windows and street lamps, winter with snow on every ledge, and winter night.
+- 🚗 **Traffic, drifting clouds, falling water, soft shadows** and light on every person.
+- 🛠️ **Changing a building** — edit `scripts/street/street.py`, then `pip install bpy pillow` and `python scripts/street/street.py bake day 4` (mood, then tile numbers; a tile is 1,040 px wide). The game itself still needs no install.
+
+## 🧸 Round 143 — The girls' floor landing: a toy basket, a mid-game chess table, floor cushions & a recently emptied backpack
 
 **Emy, Vilda & Athena's landing now feels like a landing where girls actually live:**
 
