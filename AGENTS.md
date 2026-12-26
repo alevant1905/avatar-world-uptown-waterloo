@@ -1,4 +1,4 @@
-# Rules for coding agents: Avatar Uptown Waterloo
+# Rules for coding agents: Uptown Waterloo
 
 A side-scrolling browser game. Plain HTML, CSS and JavaScript. The street and the rooms are baked pictures in `art/`; people and everything that changes are SVG built from template strings. No framework and no dependencies.
 

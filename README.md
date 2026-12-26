@@ -1,6 +1,6 @@
-# Avatar Uptown Waterloo Edition 🌈🍁
+# Uptown Waterloo 🌈🍁
 
-A fan-made, browser-based avatar-creator game set in **Uptown Waterloo, Ontario**.
+A fan-made browser game set in **Uptown Waterloo, Ontario**.
 Create your character in the Studio, then stroll through a side-scrolling tribute
 to the neighbourhood — Public Square, King Street shops, the farmers' market,
 the ION station, and Waterloo Park with Silver Lake, the Grist Mill and Eby Farm.
@@ -685,7 +685,11 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🎓 Round 147 — Laurier's DAWB and the Department of Communication Studies (latest)
+## 🌈 Round 148 — A new name: Uptown Waterloo (latest)
+
+- The game is now simply **Uptown Waterloo**, on the title page, in the browser tab and on the home screen. Saved games carry over.
+
+## 🎓 Round 147 — Laurier's DAWB and the Department of Communication Studies
 
 - 🏛️ **The Dr. Alvin Woods Building** stands on Albert St between number 87 and the Science Building: five storeys, five bays of slim windows between tall pale piers, and the campus's white arch beside it. Modelled from Laurier's own aerial photographs.
 - 🟣 **The lobby** — the Faculty of Arts timeline wall, the Hawk Shop, the directory, and an elevator that works.

@@ -1,5 +1,5 @@
 /* =========================================================
-   Avatar Uptown Waterloo Mini Studio — game logic (original project)
+   Uptown Waterloo Mini Studio — game logic (original project)
    ========================================================= */
 
 const $ = (sel) => document.querySelector(sel);

@@ -4747,7 +4747,7 @@
     const timeOfDay = st.night ? "night"
       : st.clockOn ? (st.clockMin < 720 ? "morning" : st.clockMin < 1080 ? "daytime" : "evening")
       : "daytime";
-    const system = "You are Marlowe, a friendly fictional neighbour who spends the day on a bench by the fountain at Waterloo Public Square in the game Avatar Uptown Waterloo. You love people-watching and gentle small talk. "
+    const system = "You are Marlowe, a friendly fictional neighbour who spends the day on a bench by the fountain at Waterloo Public Square in the game Uptown Waterloo. You love people-watching and gentle small talk. "
       + "It is " + (st.winter ? "winter" : "summer") + (st.rain ? " and raining" : "") + ", " + timeOfDay + ". "
       + "Current quest banner: " + banner + ". "
       + "Nearest spots: " + near + ". "

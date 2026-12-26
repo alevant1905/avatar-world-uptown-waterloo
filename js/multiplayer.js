@@ -1,5 +1,5 @@
 /* ============================================================
-   Avatar Uptown Waterloo — Multiplayer ("Play Together")
+   Uptown Waterloo — Multiplayer ("Play Together")
    Round 75. Two ways to play with others:
    · Same computer: open the page in another browser tab —
      players discover each other automatically over a

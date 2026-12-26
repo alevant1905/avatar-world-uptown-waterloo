@@ -1,4 +1,4 @@
-/* Avatar Uptown Waterloo Mini Studio — playful pastel UI */
+/* Uptown Waterloo Mini Studio — playful pastel UI */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* the hidden attribute must always win over display rules below */
 [hidden] { display: none !important; }
