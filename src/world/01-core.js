@@ -87,8 +87,107 @@
   ];
   const HOLIDAY_SPOT = { id: "holidayMarket", x: 1120, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
 
+  /* ---------------- prompt 11: quest 4 — The Missing Page (entirely fictional) ----------------
+     A page is missing from the neighbourhood scrapbook at the library. Six townspeople
+     remember it differently; two of the memories contradict. All text lives in one object. */
+  const MYSTERY = {
+    clues: {
+      library: "📚 The scrapbook's summer-picnic page is gone. Nobody checked it out. The librarian has checked behind the counter twice. Pages don't walk — but out here, they fly.",
+      paperboy: "📰 Saw a corner of white paper flutter into the alley behind the news rack Saturday. Picked it up — scrapbook stock, but the picture had blown right off it.",
+      mill: "🌾 A girl flying a kite by the creek watched something white break loose and ride the wind toward the trail. 'Kites collect things,' she said. 'This one collected.'",
+      ion: "🚊 A rider found a loose page near the platform doors and tucked it into the scrapbook herself — 'it looked lonely.' The librarian says it was already half-lost when it arrived.",
+      mural: "🎨 A kid painting the new panel swears the wind pinned a white page to the easel overnight. This one had a drawn maple leaf — no picnic photo. Different page, maybe?",
+      busker: "🎷 A loose page landed on the music stand mid-set. 'Looked like a story page,' said the busker. 'I played two whole songs before the wind came back for it.'",
+    },
+    endings: {
+      kite: { title: "🪁 The Kite's Delivery",
+        text: "The kite carried the picnic page over the trail; a kid at the mural taped it to the easel as a 'found flag,' and it rode home with a paper kite stuck to it. What this version leaves out: the stops at the ION platform and the music stand.",
+        page: "the picnic page, framed with a paper kite 🪁" },
+      wind: { title: "🌬️ The Wind's Long Errand",
+        text: "The wind carried the page all over town — alley, station, music stand, mural — and everyone along the way tucked it somewhere safe before passing it on. What this version leaves out: who set the page loose. The kite is nowhere in this telling.",
+        page: "the picnic page with a hand-drawn wind map 🌬️" },
+      joke: { title: "📖 The Scrapbook's Joke",
+        text: "Nothing was ever lost. A helper folded the picnic page into a paper boat and floated it down the creek as a prank; the boat came back water-stained, and the page went home. What this version leaves out: the blank corner and the painted leaf — those were always something else.",
+        page: "the water-stained page, framed like a relic 📖" },
+    },
+  };
+
+  /* the mystery starts once the first three quests are done (qIdx 3+) */
+  function mysteryEnsure() {
+    const st = GameAPI.state;
+    if (st.qIdx >= 3 && st.mystery && st.mystery.step === 0 && !st.mystery.guess) {
+      st.mystery.step = 1; GameAPI.save(); updateQuestUI(); updateHUD();
+    }
+  }
+  function mysteryActive() {
+    const st = GameAPI.state;
+    return !!(st.mystery && st.mystery.step >= 1 && !st.mystery.guess);
+  }
+  function mysteryClueLeft(key) {
+    return mysteryActive() && !GameAPI.state.mystery.clues.includes(key);
+  }
+  function giveClue(key, quiet) {
+    const st = GameAPI.state;
+    if (!mysteryClueLeft(key)) return false;
+    st.mystery.clues.push(key); GameAPI.save();
+    sfx.hit();
+    if (!quiet) {
+      const extra = st.mystery.clues.length === 4 ? " … Four clues now — the librarian at the library wants to hear your theory!" : "";
+      toast(MYSTERY.clues[key] + extra);
+    }
+    updateQuestUI(); updateHUD();
+    return true;
+  }
+
+  function openScrapbook() {
+    const st = GameAPI.state;
+    const clues = st.mystery.clues;
+    showModal(`<div class="result"><div class="big-emoji">📖🔍</div>
+      <h2>The neighbourhood scrapbook</h2>
+      <p class="mini-sub">${clues.length ? "Clues found, in the order you found them:" : "No clues yet. Ask around Uptown — the library, the paperboy, the Grist Mill, the ION, the mural, the busker."}</p>
+      ${clues.map((k, i) => `<p class="mini-sub"><b>${i + 1}.</b> ${MYSTERY.clues[k]}</p>`).join("")}
+      ${st.mystery.guess ? `<p class="payout">Your ending: ${MYSTERY.endings[st.mystery.guess].title} — ${MYSTERY.endings[st.mystery.guess].page} hangs at home.</p>`
+        : clues.length >= 4 ? `<p class="tiny">That's ${clues.length} clues — enough for a theory. Tell the librarian at 35 Albert St what you think happened.</p>` : ""}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Close the scrapbook</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openMysteryEndings() {
+    showModal(`<div class="result"><div class="big-emoji">📖🔍</div>
+      <h2>The Missing Page — your theory</h2>
+      <p class="mini-sub">You've gathered ${GameAPI.state.mystery.clues.length} clues. The librarian listens, then asks: "So — what do you think happened to the page?" Pick the version that fits. None is wrong.</p>
+      <button class="big-btn" id="my-e-kite">🪁 The kite carried it</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="my-e-wind">🌬️ The wind carried it all over town</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="my-e-joke">📖 It was the scrapbook's joke</button>
+      <div style="height:8px"></div>
+      <button class="big-btn small" id="rok">Not yet — more clues first</button></div>`);
+    $("#my-e-kite").addEventListener("click", () => chooseEnding("kite"));
+    $("#my-e-wind").addEventListener("click", () => chooseEnding("wind"));
+    $("#my-e-joke").addEventListener("click", () => chooseEnding("joke"));
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function chooseEnding(id) {
+    const st = GameAPI.state;
+    st.mystery.guess = id; st.mystery.step = 2; GameAPI.save();
+    markDone("mystery");
+    const e = MYSTERY.endings[id];
+    confetti(); sfx.trophy();
+    showModal(`<div class="trophy"><div class="cup">📖✨</div>
+      <h2>${e.title}</h2>
+      <p>${e.text}</p>
+      <p class="payout">A new page hangs at home — ${e.page}. Look for it on the main-floor wall at 85 Albert St.</p>
+      <button class="big-btn" id="rok">The end? 🎉</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+    updateQuestUI();
+  }
+
   /* ---------------- quest system ---------------- */
   function questSpots() {
+    mysteryEnsure();
     const st = GameAPI.state, out = [];
     if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 2760, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
     if (st.qIdx === 1) {
@@ -97,6 +196,8 @@
       if (!st.qPages.includes("home")) out.push({ x: 480, icon: "🎵", label: "A music page!", qid: "page-home", mid: "qm-home" });
     }
     if (st.qIdx === 2 && st.winter && st.qSnow < 3) out.push({ x: 790, icon: "⛄", label: "Build the Snow King", qid: "snow", mid: "qm-snow" });
+    /* prompt 11: while the mystery runs, the library is the place to bring theories */
+    if (mysteryActive()) out.push({ x: 624, icon: "📖", label: "Ask about the missing page", qid: "mystery", mid: null });
     return out;
   }
 
@@ -109,6 +210,7 @@
   }
 
   function questBannerText() {
+    mysteryEnsure();
     const st = GameAPI.state;
     if (st.qIdx === 0 && st.qStep === 0) return "👋 Your neighbour looks worried — say hello, just west of your door";
     if (st.qIdx === 0 && st.qStep === 1) return "🧶 Quest 1 · Bitsy Got Loose — find Bitsy 🐈 near the Farmers' Market";
@@ -119,10 +221,13 @@
       : "⛄ Quest 3 · The Snow King — wait for Winterloo ❄ (toggle the season!)";
     if (st.dogQ === 1) return "🐶 A Good Doggo's Day — show the pup the busker at Public Square 🎷";
     if (st.dogQ === 2) return "🐶 A Good Doggo's Day — visit Seven Shores for a pup-sized treat 🥐";
+    /* prompt 11: quest 4 — The Missing Page */
+    if (mysteryActive()) return `📖 The Missing Page — a page is gone from the neighbourhood scrapbook at the library (${st.mystery.clues.length}/6 clues) — ask around Uptown`;
     return null;
   }
 
   function updateQuestUI() {
+    mysteryEnsure();
     const st = GameAPI.state;
     const active = new Set(questSpots().map((q) => q.mid));
     for (const id of ["qm-cat", "qm-ion", "qm-mill", "qm-home", "qm-snow"]) {
@@ -286,6 +391,15 @@
       return { ...base, action: { label: "🧪 Ask about her science", fn: () => { toast(l[gardenI % l.length]); gardenI++; closeModal(); } } };
     }
     if (i === 6) { // the paperboy on King Street
+      /* prompt 11: while the mystery runs, the paperboy remembers the white corner */
+      if (mysteryClueLeft("paperboy")) {
+        return { emoji: def.emoji, text: MYSTERY.clues.paperboy, action: { label: "📰 Thanks! (and help toss papers)", fn: () => {
+          giveClue("paperboy", true);
+          playTiming({ emoji: "📰", title: "Paper Round Helper", verb: "Toss",
+            howto: "The Saturday round! Toss each Uptown Times onto the right doorstep — three deliveries, perfect arc, no wind blows.",
+            rounds: 3, per: 1, bonus: 3, speed: 1.7, flag: "papers", resultEmoji: "📰" });
+        } } };
+      }
       return { ...base, action: { label: "📰 Help toss papers", fn: () => {
         playTiming({ emoji: "📰", title: "Paper Round Helper", verb: "Toss",
           howto: "The Saturday round! Toss each Uptown Times onto the right doorstep — three deliveries, perfect arc, no wind blows.",
@@ -345,6 +459,9 @@
       }
       UptownWorld.refresh();
       updateQuestUI(); updateHUD();
+    } else if (qid === "mystery") {
+      /* prompt 11: the library is where the missing page is heard about — and where theories land */
+      openLibrary();
     }
   }
 

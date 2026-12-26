@@ -87,8 +87,107 @@
   ];
   const HOLIDAY_SPOT = { id: "holidayMarket", x: 1120, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
 
+  /* ---------------- prompt 11: quest 4 — The Missing Page (entirely fictional) ----------------
+     A page is missing from the neighbourhood scrapbook at the library. Six townspeople
+     remember it differently; two of the memories contradict. All text lives in one object. */
+  const MYSTERY = {
+    clues: {
+      library: "📚 The scrapbook's summer-picnic page is gone. Nobody checked it out. The librarian has checked behind the counter twice. Pages don't walk — but out here, they fly.",
+      paperboy: "📰 Saw a corner of white paper flutter into the alley behind the news rack Saturday. Picked it up — scrapbook stock, but the picture had blown right off it.",
+      mill: "🌾 A girl flying a kite by the creek watched something white break loose and ride the wind toward the trail. 'Kites collect things,' she said. 'This one collected.'",
+      ion: "🚊 A rider found a loose page near the platform doors and tucked it into the scrapbook herself — 'it looked lonely.' The librarian says it was already half-lost when it arrived.",
+      mural: "🎨 A kid painting the new panel swears the wind pinned a white page to the easel overnight. This one had a drawn maple leaf — no picnic photo. Different page, maybe?",
+      busker: "🎷 A loose page landed on the music stand mid-set. 'Looked like a story page,' said the busker. 'I played two whole songs before the wind came back for it.'",
+    },
+    endings: {
+      kite: { title: "🪁 The Kite's Delivery",
+        text: "The kite carried the picnic page over the trail; a kid at the mural taped it to the easel as a 'found flag,' and it rode home with a paper kite stuck to it. What this version leaves out: the stops at the ION platform and the music stand.",
+        page: "the picnic page, framed with a paper kite 🪁" },
+      wind: { title: "🌬️ The Wind's Long Errand",
+        text: "The wind carried the page all over town — alley, station, music stand, mural — and everyone along the way tucked it somewhere safe before passing it on. What this version leaves out: who set the page loose. The kite is nowhere in this telling.",
+        page: "the picnic page with a hand-drawn wind map 🌬️" },
+      joke: { title: "📖 The Scrapbook's Joke",
+        text: "Nothing was ever lost. A helper folded the picnic page into a paper boat and floated it down the creek as a prank; the boat came back water-stained, and the page went home. What this version leaves out: the blank corner and the painted leaf — those were always something else.",
+        page: "the water-stained page, framed like a relic 📖" },
+    },
+  };
+
+  /* the mystery starts once the first three quests are done (qIdx 3+) */
+  function mysteryEnsure() {
+    const st = GameAPI.state;
+    if (st.qIdx >= 3 && st.mystery && st.mystery.step === 0 && !st.mystery.guess) {
+      st.mystery.step = 1; GameAPI.save(); updateQuestUI(); updateHUD();
+    }
+  }
+  function mysteryActive() {
+    const st = GameAPI.state;
+    return !!(st.mystery && st.mystery.step >= 1 && !st.mystery.guess);
+  }
+  function mysteryClueLeft(key) {
+    return mysteryActive() && !GameAPI.state.mystery.clues.includes(key);
+  }
+  function giveClue(key, quiet) {
+    const st = GameAPI.state;
+    if (!mysteryClueLeft(key)) return false;
+    st.mystery.clues.push(key); GameAPI.save();
+    sfx.hit();
+    if (!quiet) {
+      const extra = st.mystery.clues.length === 4 ? " … Four clues now — the librarian at the library wants to hear your theory!" : "";
+      toast(MYSTERY.clues[key] + extra);
+    }
+    updateQuestUI(); updateHUD();
+    return true;
+  }
+
+  function openScrapbook() {
+    const st = GameAPI.state;
+    const clues = st.mystery.clues;
+    showModal(`<div class="result"><div class="big-emoji">📖🔍</div>
+      <h2>The neighbourhood scrapbook</h2>
+      <p class="mini-sub">${clues.length ? "Clues found, in the order you found them:" : "No clues yet. Ask around Uptown — the library, the paperboy, the Grist Mill, the ION, the mural, the busker."}</p>
+      ${clues.map((k, i) => `<p class="mini-sub"><b>${i + 1}.</b> ${MYSTERY.clues[k]}</p>`).join("")}
+      ${st.mystery.guess ? `<p class="payout">Your ending: ${MYSTERY.endings[st.mystery.guess].title} — ${MYSTERY.endings[st.mystery.guess].page} hangs at home.</p>`
+        : clues.length >= 4 ? `<p class="tiny">That's ${clues.length} clues — enough for a theory. Tell the librarian at 35 Albert St what you think happened.</p>` : ""}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Close the scrapbook</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function openMysteryEndings() {
+    showModal(`<div class="result"><div class="big-emoji">📖🔍</div>
+      <h2>The Missing Page — your theory</h2>
+      <p class="mini-sub">You've gathered ${GameAPI.state.mystery.clues.length} clues. The librarian listens, then asks: "So — what do you think happened to the page?" Pick the version that fits. None is wrong.</p>
+      <button class="big-btn" id="my-e-kite">🪁 The kite carried it</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="my-e-wind">🌬️ The wind carried it all over town</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="my-e-joke">📖 It was the scrapbook's joke</button>
+      <div style="height:8px"></div>
+      <button class="big-btn small" id="rok">Not yet — more clues first</button></div>`);
+    $("#my-e-kite").addEventListener("click", () => chooseEnding("kite"));
+    $("#my-e-wind").addEventListener("click", () => chooseEnding("wind"));
+    $("#my-e-joke").addEventListener("click", () => chooseEnding("joke"));
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  function chooseEnding(id) {
+    const st = GameAPI.state;
+    st.mystery.guess = id; st.mystery.step = 2; GameAPI.save();
+    markDone("mystery");
+    const e = MYSTERY.endings[id];
+    confetti(); sfx.trophy();
+    showModal(`<div class="trophy"><div class="cup">📖✨</div>
+      <h2>${e.title}</h2>
+      <p>${e.text}</p>
+      <p class="payout">A new page hangs at home — ${e.page}. Look for it on the main-floor wall at 85 Albert St.</p>
+      <button class="big-btn" id="rok">The end? 🎉</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+    updateQuestUI();
+  }
+
   /* ---------------- quest system ---------------- */
   function questSpots() {
+    mysteryEnsure();
     const st = GameAPI.state, out = [];
     if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 2760, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
     if (st.qIdx === 1) {
@@ -97,6 +196,8 @@
       if (!st.qPages.includes("home")) out.push({ x: 480, icon: "🎵", label: "A music page!", qid: "page-home", mid: "qm-home" });
     }
     if (st.qIdx === 2 && st.winter && st.qSnow < 3) out.push({ x: 790, icon: "⛄", label: "Build the Snow King", qid: "snow", mid: "qm-snow" });
+    /* prompt 11: while the mystery runs, the library is the place to bring theories */
+    if (mysteryActive()) out.push({ x: 624, icon: "📖", label: "Ask about the missing page", qid: "mystery", mid: null });
     return out;
   }
 
@@ -109,6 +210,7 @@
   }
 
   function questBannerText() {
+    mysteryEnsure();
     const st = GameAPI.state;
     if (st.qIdx === 0 && st.qStep === 0) return "👋 Your neighbour looks worried — say hello, just west of your door";
     if (st.qIdx === 0 && st.qStep === 1) return "🧶 Quest 1 · Bitsy Got Loose — find Bitsy 🐈 near the Farmers' Market";
@@ -119,10 +221,13 @@
       : "⛄ Quest 3 · The Snow King — wait for Winterloo ❄ (toggle the season!)";
     if (st.dogQ === 1) return "🐶 A Good Doggo's Day — show the pup the busker at Public Square 🎷";
     if (st.dogQ === 2) return "🐶 A Good Doggo's Day — visit Seven Shores for a pup-sized treat 🥐";
+    /* prompt 11: quest 4 — The Missing Page */
+    if (mysteryActive()) return `📖 The Missing Page — a page is gone from the neighbourhood scrapbook at the library (${st.mystery.clues.length}/6 clues) — ask around Uptown`;
     return null;
   }
 
   function updateQuestUI() {
+    mysteryEnsure();
     const st = GameAPI.state;
     const active = new Set(questSpots().map((q) => q.mid));
     for (const id of ["qm-cat", "qm-ion", "qm-mill", "qm-home", "qm-snow"]) {
@@ -286,6 +391,15 @@
       return { ...base, action: { label: "🧪 Ask about her science", fn: () => { toast(l[gardenI % l.length]); gardenI++; closeModal(); } } };
     }
     if (i === 6) { // the paperboy on King Street
+      /* prompt 11: while the mystery runs, the paperboy remembers the white corner */
+      if (mysteryClueLeft("paperboy")) {
+        return { emoji: def.emoji, text: MYSTERY.clues.paperboy, action: { label: "📰 Thanks! (and help toss papers)", fn: () => {
+          giveClue("paperboy", true);
+          playTiming({ emoji: "📰", title: "Paper Round Helper", verb: "Toss",
+            howto: "The Saturday round! Toss each Uptown Times onto the right doorstep — three deliveries, perfect arc, no wind blows.",
+            rounds: 3, per: 1, bonus: 3, speed: 1.7, flag: "papers", resultEmoji: "📰" });
+        } } };
+      }
       return { ...base, action: { label: "📰 Help toss papers", fn: () => {
         playTiming({ emoji: "📰", title: "Paper Round Helper", verb: "Toss",
           howto: "The Saturday round! Toss each Uptown Times onto the right doorstep — three deliveries, perfect arc, no wind blows.",
@@ -345,6 +459,9 @@
       }
       UptownWorld.refresh();
       updateQuestUI(); updateHUD();
+    } else if (qid === "mystery") {
+      /* prompt 11: the library is where the missing page is heard about — and where theories land */
+      openLibrary();
     }
   }
 
@@ -1942,6 +2059,8 @@
     showModal(`<div class="result"><div class="big-emoji">📚🏛️</div>
       <h2>Waterloo Public Library — 35 Albert St</h2>
       <p class="mini-sub">Uptown's main library, right here on Albert Street between number 85 and the Carnegie. Cards are <b>free</b> for Waterloo Region residents, you can borrow <b>up to 150 items</b> — books to ice skates — and fines are <b>gone for good</b>. Open Mon–Thu 9:30–9, Fri &amp; Sat 9:30–5:30, Sun 1–4.</p>
+      ${mysteryClueLeft("library") ? '<button class="big-btn" id="my-lib">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
+      ${mysteryActive() && st.mystery.clues.length >= 4 ? '<button class="big-btn" id="my-theory">✍️ Tell the librarian what you think happened</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="wpl-card">${st.done.wplCard ? `🎒 Your borrowing bag (${bagN})` : "🪪 Get your FREE library card"}</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="wpl-sale">🏷️ Book sale table — 1 🪙 a book</button>
@@ -1951,6 +2070,11 @@
       <button class="big-btn" id="wpl-hours">🕘 Hours, phone &amp; fine print</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Just window-shopping</button></div>`);
+    /* prompt 11: the librarian checks the shelves — and listens to theories */
+    const myLib = $("#my-lib");
+    if (myLib) myLib.addEventListener("click", () => { giveClue("library"); openLibrary(); });
+    const myTheory = $("#my-theory");
+    if (myTheory) myTheory.addEventListener("click", openMysteryEndings);
     $("#wpl-card").addEventListener("click", () => { GameAPI.state.done.wplCard ? wplBagModal() : wplCardCeremony(); });
     $("#wpl-sale").addEventListener("click", () => {
       if (GameAPI.state.coins >= 1) {
@@ -9188,6 +9312,14 @@
     <g><rect x="198" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="196" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="200" y="509" width="5" height="30" fill="#8a5a44"/><rect x="213" y="509" width="5" height="30" fill="#8a5a44"/></g>
     <g><rect x="340" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="358" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="342" y="509" width="5" height="30" fill="#8a5a44"/><rect x="355" y="509" width="5" height="30" fill="#8a5a44"/></g>
     ${st.done.familyPortrait ? `<rect x="608" y="238" width="64" height="76" rx="4" fill="#7a5c48" stroke="#e8a13c" stroke-width="3"/><rect x="614" y="244" width="52" height="64" rx="2" fill="#fffdf5"/><text x="640" y="272" text-anchor="middle" font-size="16">🧑‍🎨💛</text><text x="640" y="298" text-anchor="middle" font-size="14">🐶</text><text x="640" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#7a5c48">FAMILY</text>` : ""}
+    ${st.mystery && st.mystery.guess ? `
+    <g class="mystery-page">
+      <rect x="503" y="222" width="92" height="104" rx="4" fill="#7a5c48" stroke="#5d4433" stroke-width="3.5"/>
+      <rect x="511" y="230" width="76" height="88" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="1.5"/>
+      ${st.mystery.guess === "kite" ? `<text x="549" y="272" text-anchor="middle" font-size="24">🪁</text><path d="M549 282 q8 12 0 22" stroke="#e0576e" stroke-width="2" fill="none"/><text x="549" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a5c48">the picnic page</text>`
+        : st.mystery.guess === "wind" ? `<text x="549" y="264" text-anchor="middle" font-size="20">🌬️</text><path d="M521 276 q14 -6 28 0 q14 6 28 0 M521 288 q14 -6 28 0 q14 6 28 0 M521 300 q14 -6 28 0" stroke="#4cc9f0" stroke-width="2.5" fill="none"/><text x="549" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a5c48">wind's errand</text>`
+        : `<text x="549" y="268" text-anchor="middle" font-size="22">📖</text><ellipse cx="530" cy="286" rx="10" ry="6" fill="#7fc8e8" opacity=".5"/><ellipse cx="566" cy="294" rx="12" ry="7" fill="#7fc8e8" opacity=".45"/><text x="549" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a5c48">relic, water-stained</text>`}
+    </g>` : ""}
     <ellipse cx="545" cy="560" rx="14" ry="5" fill="#4361ee"/><ellipse cx="545" cy="557" rx="10" ry="3.5" fill="#7fc8e8"/><ellipse cx="573" cy="562" rx="12" ry="4.5" fill="#e8a13c"/><ellipse cx="573" cy="559" rx="8" ry="3" fill="#b07f4f"/>
     <rect x="138" y="290" width="10" height="14" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/>
     <g transform="translate(565 558)">
@@ -9467,6 +9599,15 @@
           toast("🧊 The fridge is stocked: lemonade, garden veg, and tomorrow's sticky bun.");
         }
       } },
+      ...(st.mystery && st.mystery.guess ? [{ x: 549, emoji: "🖼️", label: "Look at the framed scrapbook page", fn: () => {
+        const e = MYSTERY.endings[st.mystery.guess];
+        showModal(`<div class="result"><div class="big-emoji">🖼️📖</div>
+          <h2>${e.title}</h2>
+          <p>${e.text}</p>
+          <p class="payout">Framed on the main-floor wall at 85 Albert St — ${e.page}.</p>
+          <button class="big-btn" id="rok">Beautiful</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } }] : []),
       { x: 380, emoji: "🌻", label: "Step into the backyard", fn: () => enterInterior("backyard") },
       { x: 470, emoji: "🛋️", label: "Decorate our room", fn: openDecorate },
       { x: 565, emoji: "🎄", label: st.done.tree ? "Admire the tree" : "Light the Christmas tree", fn: () => {
@@ -10345,6 +10486,7 @@
       <h2>Ride the ION</h2>
       <p class="mini-sub"><b>Waterloo Public Square station</b> opened in <b>2019</b>, in the rail corridor at King St at the north end of the Square. Uptown runs one-way: north on King (this platform, northbound only), south on Caroline — the southbound stop is <b>Willis Way station</b>, about <b>200 metres</b> away. The station's feature wall is <b>dark &amp; light blue glass tiles</b>, GRT buses <b>5, 7 &amp; 16</b> connect, and it's a short walk to the Shops at Waterloo Town Square, Perimeter Institute, the Balsillie School and the Public Library.</p>
       <p class="tiny">Holiday service (Dec 21 – Jan 3): on Christmas Day, ION route 301 runs every 30 minutes instead of every 10 — the last trains leave Conestoga at 7:10 p.m. and Fairway at 7:00 p.m. Plan the evening around that, and the ding-dong will still be friendly.</p>
+      ${mysteryClueLeft("ion") ? '<button class="big-btn" id="my-ion">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="ion-board">Board the ION 🎫</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ion-badge">${GameAPI.state.done.ionBadge ? "🎫 Admire the conductor badge" : "🎫 Ask the conductor for a badge"}</button>
@@ -10352,6 +10494,9 @@
       <button class="big-btn" id="ion-announce">📢 Hear the platform announcement</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Not today</button></div>`);
+    /* prompt 11: a rider remembers tucking a loose page into the scrapbook */
+    const myIon = $("#my-ion");
+    if (myIon) myIon.addEventListener("click", () => { giveClue("ion"); openIonRide(); });
     $("#ion-board").addEventListener("click", rideIon);
     $("#ion-badge").addEventListener("click", () => {
       const st = GameAPI.state;
@@ -10537,6 +10682,7 @@
         : GameAPI.state.rain
           ? "Local artists paint a new panel every season — the rain has the colours running together into a tie-dye, and the artists love it."
           : "Local artists paint a new panel every season. Right now it's screaming “hello” in every colour imaginable."}</p>
+      ${mysteryClueLeft("mural") ? '<button class="big-btn" id="my-mural">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="mural-admire">✨ Admire it for a while</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="mural-bitsy">🐈 Sneak up on the orange cat</button>
@@ -10552,6 +10698,9 @@
       <button class="big-btn" id="mural-paint">🖌️ Grab a brush and help paint</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Walk on</button></div>`);
+    /* prompt 11: a kid painting the new panel swears the wind pinned a page to the easel */
+    const myMural = $("#my-mural");
+    if (myMural) myMural.addEventListener("click", () => { giveClue("mural"); openMural(); });
     $("#mural-admire").addEventListener("click", () => {
       heartBurst(player.x, FEET - 140);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
@@ -11824,9 +11973,13 @@
       <p class="mini-sub"><b>The original:</b> Waterloo's founder <b>Abraham Erb</b> — a Mennonite who arrived in 1806 — built the settlement's first industry here: a grist mill on Beaver Creek in <b>1816</b>, its <b>18-foot mill wheel</b> turning grain for farmers who drove from miles around. It was called <b>“the best mill site west of the Grand River”</b> — and while their wheat was ground, they lingered in the basement by the great fireplace, trading news and deals. The mill stood on <b>King Street, north of the Public Square</b> — the site of today's Abe Erb brewpub — and its creek, <b>Laurel Creek</b>, still flows under Waterloo Public Square.</p>
       <p class="mini-sub"><b>The Snider years:</b> Jacob C. Snider took ownership in <b>1829</b>, and <b>four generations of the Snider family</b> ran the mill into the late 1920s — then the foundations were blasted away. A few stones and the old fireplace may still lie buried beneath the backfill.</p>
       <p class="mini-sub"><b>The building you see:</b> a <b>replica raised in 1997</b> on the bank of Silver Lake at Caroline Street N — the lake began as Erb's 1816 mill pond. Its <b>12-foot water wheel</b> turns beside walls of <b>1840s hand-hewn elm, cherry &amp; maple</b>, field stones recovered from barns of the same era, and handmade basswood tables — donated materials valued near <b>$50,000</b>. Today the mill hosts weddings, events and photo shoots, and serves as the meeting point for guided heritage tours.</p>
+      ${mysteryClueLeft("mill") ? '<button class="big-btn" id="my-mill">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="in-mill">🚪 Step inside the mill</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Admire it from outside</button></div>`);
+    /* prompt 11: the miller remembers something white breaking loose by the creek */
+    const myMill = $("#my-mill");
+    if (myMill) myMill.addEventListener("click", () => { giveClue("mill"); openMill(); });
     $("#in-mill").addEventListener("click", () => enterInterior("mill"));
     $("#rok").addEventListener("click", closeModal);
   }
@@ -11911,6 +12064,15 @@
     if (GameAPI.state.winter) objs.splice(7, 0, ["skate", "⛸️ Land a spin at the Winterloo rink"]);
     $("#objectives").innerHTML = objs.map(([id, label]) =>
       `<li class="${st.done[id] ? "done" : ""}">${st.done[id] ? "✅" : "⬜"} ${label}</li>`).join("");
+    /* prompt 11: while the mystery runs, the scrapbook lives in the objectives panel */
+    if (st.mystery && st.mystery.step >= 1) {
+      const li = document.createElement("li");
+      li.id = "obj-scrapbook";
+      li.className = "scrapbook";
+      li.textContent = `📖 Scrapbook — ${st.mystery.clues.length}/6 clues found`;
+      li.addEventListener("click", openScrapbook);
+      $("#objectives").appendChild(li);
+    }
   }
 
   function checkTrophy() {
@@ -12910,6 +13072,18 @@
     });
   }
   function openBusker() {
+    /* prompt 11: between verses, the busker remembers a white page riding the wind */
+    if (mysteryClueLeft("busker")) {
+      showModal(`<div class="result"><div class="big-emoji">🎷💨</div>
+        <h2>The busker leans over between verses</h2>
+        <p class="mini-sub">${MYSTERY.clues.busker}</p>
+        <button class="big-btn" id="my-busker-ok">Thanks! 🎶</button></div>`);
+      $("#my-busker-ok").addEventListener("click", () => { giveClue("busker", true); closeModal(); buskerJam(); });
+      return;
+    }
+    buskerJam();
+  }
+  function buskerJam() {
     playTiming({
       emoji: "🎷", title: "Jam at Public Square", verb: "Play",
       howto: "Hit the note when the slider is over the green zone — keep the busker's tune going!",

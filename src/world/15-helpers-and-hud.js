@@ -279,9 +279,13 @@
       <p class="mini-sub"><b>The original:</b> Waterloo's founder <b>Abraham Erb</b> — a Mennonite who arrived in 1806 — built the settlement's first industry here: a grist mill on Beaver Creek in <b>1816</b>, its <b>18-foot mill wheel</b> turning grain for farmers who drove from miles around. It was called <b>“the best mill site west of the Grand River”</b> — and while their wheat was ground, they lingered in the basement by the great fireplace, trading news and deals. The mill stood on <b>King Street, north of the Public Square</b> — the site of today's Abe Erb brewpub — and its creek, <b>Laurel Creek</b>, still flows under Waterloo Public Square.</p>
       <p class="mini-sub"><b>The Snider years:</b> Jacob C. Snider took ownership in <b>1829</b>, and <b>four generations of the Snider family</b> ran the mill into the late 1920s — then the foundations were blasted away. A few stones and the old fireplace may still lie buried beneath the backfill.</p>
       <p class="mini-sub"><b>The building you see:</b> a <b>replica raised in 1997</b> on the bank of Silver Lake at Caroline Street N — the lake began as Erb's 1816 mill pond. Its <b>12-foot water wheel</b> turns beside walls of <b>1840s hand-hewn elm, cherry &amp; maple</b>, field stones recovered from barns of the same era, and handmade basswood tables — donated materials valued near <b>$50,000</b>. Today the mill hosts weddings, events and photo shoots, and serves as the meeting point for guided heritage tours.</p>
+      ${mysteryClueLeft("mill") ? '<button class="big-btn" id="my-mill">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="in-mill">🚪 Step inside the mill</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Admire it from outside</button></div>`);
+    /* prompt 11: the miller remembers something white breaking loose by the creek */
+    const myMill = $("#my-mill");
+    if (myMill) myMill.addEventListener("click", () => { giveClue("mill"); openMill(); });
     $("#in-mill").addEventListener("click", () => enterInterior("mill"));
     $("#rok").addEventListener("click", closeModal);
   }
@@ -366,6 +370,15 @@
     if (GameAPI.state.winter) objs.splice(7, 0, ["skate", "⛸️ Land a spin at the Winterloo rink"]);
     $("#objectives").innerHTML = objs.map(([id, label]) =>
       `<li class="${st.done[id] ? "done" : ""}">${st.done[id] ? "✅" : "⬜"} ${label}</li>`).join("");
+    /* prompt 11: while the mystery runs, the scrapbook lives in the objectives panel */
+    if (st.mystery && st.mystery.step >= 1) {
+      const li = document.createElement("li");
+      li.id = "obj-scrapbook";
+      li.className = "scrapbook";
+      li.textContent = `📖 Scrapbook — ${st.mystery.clues.length}/6 clues found`;
+      li.addEventListener("click", openScrapbook);
+      $("#objectives").appendChild(li);
+    }
   }
 
   function checkTrophy() {

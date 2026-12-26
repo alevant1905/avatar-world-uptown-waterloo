@@ -9,6 +9,7 @@ const DEFAULT_STATE = {
   clockOn: false, /* prompt 8: the optional day-passes clock */
   clockMin: 540,  /* 9:00 */
   projects: {},   /* prompt 10: neighbourhood projects — id → coins pledged */
+  mystery: { step: 0, clues: [], guess: null }, /* prompt 11: The Missing Page */
   skin: 1,
   hairStyle: 1,   // bob
   hairColor: 1,   // brown

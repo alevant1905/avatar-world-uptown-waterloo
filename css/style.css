@@ -206,6 +206,9 @@ body.photo .stage-card { max-width: 560px; }
 }
 #objectives li { padding: 4px 0; font-size: .95rem; }
 #objectives li.done { color: #3e9e5f; font-weight: 700; }
+/* prompt 11: the scrapbook entry is a button in disguise */
+#objectives li.scrapbook { cursor: pointer; color: #9a68e0; font-weight: 700; }
+#objectives li.scrapbook:hover { text-decoration: underline; }
 .trophy-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px dashed #e5d3e5; font-size: .9rem; flex-wrap: wrap; }
 .trophy-row span { color: #9a83a8; font-size: .78rem; flex-basis: 100%; padding-left: 26px; }
 .trophy-row:not(.earned) { opacity: .55; }

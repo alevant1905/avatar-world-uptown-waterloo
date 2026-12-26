@@ -317,6 +317,14 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     <g><rect x="198" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="196" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="200" y="509" width="5" height="30" fill="#8a5a44"/><rect x="213" y="509" width="5" height="30" fill="#8a5a44"/></g>
     <g><rect x="340" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="358" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="342" y="509" width="5" height="30" fill="#8a5a44"/><rect x="355" y="509" width="5" height="30" fill="#8a5a44"/></g>
     ${st.done.familyPortrait ? `<rect x="608" y="238" width="64" height="76" rx="4" fill="#7a5c48" stroke="#e8a13c" stroke-width="3"/><rect x="614" y="244" width="52" height="64" rx="2" fill="#fffdf5"/><text x="640" y="272" text-anchor="middle" font-size="16">🧑‍🎨💛</text><text x="640" y="298" text-anchor="middle" font-size="14">🐶</text><text x="640" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#7a5c48">FAMILY</text>` : ""}
+    ${st.mystery && st.mystery.guess ? `
+    <g class="mystery-page">
+      <rect x="503" y="222" width="92" height="104" rx="4" fill="#7a5c48" stroke="#5d4433" stroke-width="3.5"/>
+      <rect x="511" y="230" width="76" height="88" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="1.5"/>
+      ${st.mystery.guess === "kite" ? `<text x="549" y="272" text-anchor="middle" font-size="24">🪁</text><path d="M549 282 q8 12 0 22" stroke="#e0576e" stroke-width="2" fill="none"/><text x="549" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a5c48">the picnic page</text>`
+        : st.mystery.guess === "wind" ? `<text x="549" y="264" text-anchor="middle" font-size="20">🌬️</text><path d="M521 276 q14 -6 28 0 q14 6 28 0 M521 288 q14 -6 28 0 q14 6 28 0 M521 300 q14 -6 28 0" stroke="#4cc9f0" stroke-width="2.5" fill="none"/><text x="549" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a5c48">wind's errand</text>`
+        : `<text x="549" y="268" text-anchor="middle" font-size="22">📖</text><ellipse cx="530" cy="286" rx="10" ry="6" fill="#7fc8e8" opacity=".5"/><ellipse cx="566" cy="294" rx="12" ry="7" fill="#7fc8e8" opacity=".45"/><text x="549" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7a5c48">relic, water-stained</text>`}
+    </g>` : ""}
     <ellipse cx="545" cy="560" rx="14" ry="5" fill="#4361ee"/><ellipse cx="545" cy="557" rx="10" ry="3.5" fill="#7fc8e8"/><ellipse cx="573" cy="562" rx="12" ry="4.5" fill="#e8a13c"/><ellipse cx="573" cy="559" rx="8" ry="3" fill="#b07f4f"/>
     <rect x="138" y="290" width="10" height="14" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/>
     <g transform="translate(565 558)">
@@ -596,6 +604,15 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           toast("🧊 The fridge is stocked: lemonade, garden veg, and tomorrow's sticky bun.");
         }
       } },
+      ...(st.mystery && st.mystery.guess ? [{ x: 549, emoji: "🖼️", label: "Look at the framed scrapbook page", fn: () => {
+        const e = MYSTERY.endings[st.mystery.guess];
+        showModal(`<div class="result"><div class="big-emoji">🖼️📖</div>
+          <h2>${e.title}</h2>
+          <p>${e.text}</p>
+          <p class="payout">Framed on the main-floor wall at 85 Albert St — ${e.page}.</p>
+          <button class="big-btn" id="rok">Beautiful</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      } }] : []),
       { x: 380, emoji: "🌻", label: "Step into the backyard", fn: () => enterInterior("backyard") },
       { x: 470, emoji: "🛋️", label: "Decorate our room", fn: openDecorate },
       { x: 565, emoji: "🎄", label: st.done.tree ? "Admire the tree" : "Light the Christmas tree", fn: () => {

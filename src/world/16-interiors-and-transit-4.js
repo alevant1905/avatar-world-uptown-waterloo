@@ -386,6 +386,18 @@
     });
   }
   function openBusker() {
+    /* prompt 11: between verses, the busker remembers a white page riding the wind */
+    if (mysteryClueLeft("busker")) {
+      showModal(`<div class="result"><div class="big-emoji">🎷💨</div>
+        <h2>The busker leans over between verses</h2>
+        <p class="mini-sub">${MYSTERY.clues.busker}</p>
+        <button class="big-btn" id="my-busker-ok">Thanks! 🎶</button></div>`);
+      $("#my-busker-ok").addEventListener("click", () => { giveClue("busker", true); closeModal(); buskerJam(); });
+      return;
+    }
+    buskerJam();
+  }
+  function buskerJam() {
     playTiming({
       emoji: "🎷", title: "Jam at Public Square", verb: "Play",
       howto: "Hit the note when the slider is over the green zone — keep the busker's tune going!",

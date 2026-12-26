@@ -344,6 +344,7 @@
       <h2>Ride the ION</h2>
       <p class="mini-sub"><b>Waterloo Public Square station</b> opened in <b>2019</b>, in the rail corridor at King St at the north end of the Square. Uptown runs one-way: north on King (this platform, northbound only), south on Caroline — the southbound stop is <b>Willis Way station</b>, about <b>200 metres</b> away. The station's feature wall is <b>dark &amp; light blue glass tiles</b>, GRT buses <b>5, 7 &amp; 16</b> connect, and it's a short walk to the Shops at Waterloo Town Square, Perimeter Institute, the Balsillie School and the Public Library.</p>
       <p class="tiny">Holiday service (Dec 21 – Jan 3): on Christmas Day, ION route 301 runs every 30 minutes instead of every 10 — the last trains leave Conestoga at 7:10 p.m. and Fairway at 7:00 p.m. Plan the evening around that, and the ding-dong will still be friendly.</p>
+      ${mysteryClueLeft("ion") ? '<button class="big-btn" id="my-ion">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="ion-board">Board the ION 🎫</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ion-badge">${GameAPI.state.done.ionBadge ? "🎫 Admire the conductor badge" : "🎫 Ask the conductor for a badge"}</button>
@@ -351,6 +352,9 @@
       <button class="big-btn" id="ion-announce">📢 Hear the platform announcement</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Not today</button></div>`);
+    /* prompt 11: a rider remembers tucking a loose page into the scrapbook */
+    const myIon = $("#my-ion");
+    if (myIon) myIon.addEventListener("click", () => { giveClue("ion"); openIonRide(); });
     $("#ion-board").addEventListener("click", rideIon);
     $("#ion-badge").addEventListener("click", () => {
       const st = GameAPI.state;
@@ -536,6 +540,7 @@
         : GameAPI.state.rain
           ? "Local artists paint a new panel every season — the rain has the colours running together into a tie-dye, and the artists love it."
           : "Local artists paint a new panel every season. Right now it's screaming “hello” in every colour imaginable."}</p>
+      ${mysteryClueLeft("mural") ? '<button class="big-btn" id="my-mural">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="mural-admire">✨ Admire it for a while</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="mural-bitsy">🐈 Sneak up on the orange cat</button>
@@ -551,6 +556,9 @@
       <button class="big-btn" id="mural-paint">🖌️ Grab a brush and help paint</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Walk on</button></div>`);
+    /* prompt 11: a kid painting the new panel swears the wind pinned a page to the easel */
+    const myMural = $("#my-mural");
+    if (myMural) myMural.addEventListener("click", () => { giveClue("mural"); openMural(); });
     $("#mural-admire").addEventListener("click", () => {
       heartBurst(player.x, FEET - 140);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
