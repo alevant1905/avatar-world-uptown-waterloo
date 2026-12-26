@@ -88,15 +88,17 @@
         <div class="mp-head">👥 Play Together <button id="mp-close" aria-label="Close">✕</button></div>
         <div class="mp-row"><label for="mp-name">Your name</label><input id="mp-name" maxlength="14"></div>
         <div id="mp-lobby">
+          <button id="mp-public" class="big-btn">🌍 Join Uptown — no code needed</button>
+          <div class="mp-or">— or play privately —</div>
           <button id="mp-host" class="big-btn">🏠 Open a room</button>
-          <div class="mp-or">— or —</div>
           <div class="mp-row"><input id="mp-code" placeholder="Room code" maxlength="4"><button id="mp-join" class="big-btn">Join</button></div>
+          <p class="mp-hint">Meeting people? Tap <b>Join Uptown</b> — everyone lands on the same street, no code, and you can chat and say hi.</p>
           <p class="mp-hint">Same computer? Just open this page in another tab or window — you'll see each other automatically, no code needed.</p>
-          <p class="mp-hint">Different devices? Open a room and share the 4-letter code.</p>
+          <p class="mp-hint">Private family game? Open a room and share the 4-letter code.</p>
         </div>
         <div id="mp-room" hidden>
-          <p class="mp-roomline">Room code: <b id="mp-room-code"></b></p>
-          <p class="mp-hint">Share this code! Anyone with it can join from a phone, tablet or computer.</p>
+          <p class="mp-roomline">Room: <b id="mp-room-code"></b></p>
+          <p class="mp-hint" id="mp-room-hint">Share this code! Anyone with it can join from a phone, tablet or computer.</p>
           <div class="mp-row"><button id="mp-chat-toggle" class="big-btn">💬 Chat</button><button id="mp-leave" class="big-btn">Leave</button></div>
         </div>
         <p id="mp-msg" class="mp-hint"></p>

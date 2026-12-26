@@ -1143,6 +1143,13 @@ Progress auto-saves in your browser (localStorage).
 - 🛡️ Zero impact on single-player: everything degrades gracefully (no BroadcastChannel, offline PeerJS, etc.) and the world stays fully playable alone.
 - ✅ New test69 suite (16 checks: panel UI, remote sprites, name tags, position sync, emotes, chat, rebuild resilience, interior layer, leave cleanup) — full 70-suite regression green.
 
+### 🌍 The public Uptown room — play together with no code
+
+- 🌍 **“Join Uptown — no code needed”** button in the Play Together panel: everyone who taps it lands in the same shared street. Chat (💬), emotes and name tags work as usual so people can meet and say hi.
+- 🔄 **No host needed forever:** the first player there quietly hosts the room (a fixed PeerJS id). If the host leaves or closes the tab, the next player's game reopens Uptown automatically and takes over.
+- 🔒 **Private rooms still work:** “Open a room” + 4-letter code remains for family games, and same-device tabs still connect automatically with no code at all.
+- ✅ New test156 suite (host path, guest path, chat relay, emotes, position sync, host takeover) — all green.
+
 ## 🎨 Round 74 — Uptown Comes Alive 🧭🎧🏃
 
 **The streets got busier, the kiosk got brains, and a marquee started blinking:**

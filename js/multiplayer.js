@@ -4,9 +4,11 @@
    · Same computer: open the page in another browser tab —
      players discover each other automatically over a
      BroadcastChannel. No codes, no setup.
-   · Different devices: open a room and share the 4-letter
-     code. Peers connect over WebRTC (PeerJS, free public
-     signalling) — the host relays everyone's state.
+   · Different devices: tap “Join Uptown” and everyone lands
+     in the same public room — no code. The first one there
+     quietly hosts it; if the host leaves, the next player
+     takes over automatically. Private 4-letter-code rooms
+     still work too (PeerJS, free public signalling).
    All sync is cosmetic: positions, poses, looks, chat bubbles
    and emotes. The world itself stays single-player.
    ============================================================ */
@@ -313,6 +315,83 @@
     });
   }
 
+  /* ---------------- the public room: no code, everybody together ---------------- */
+  const PUBLIC_ID = PEER_PREFIX + "uptown-public";
+  let isPublic = false;
+
+  async function joinPublicRoom(attempt = 0) {
+    ensureBC();
+    if (attempt === 0) setStatus("Looking for the whole of Uptown…");
+    try { await loadPeerJS(); } catch (e) { setStatus(e.message); return; }
+    teardownPeer();
+    isPublic = true;
+    isHost = true;
+    roomCode = "UPTOWN";
+    peer = new Peer(PUBLIC_ID);
+    peer.on("open", () => {
+      setStatus("");
+      showRoomUI();
+      if (attempt === 0) toast("🌍 Welcome to Uptown! Everyone who taps Join Uptown is right here — say hi in 💬 Chat.");
+    });
+    peer.on("connection", (conn) => {
+      conns.set(conn.peer, conn);
+      conn.on("data", (d) => {
+        handle(d, "peer");
+        conns.forEach((c) => { if (c.peer !== conn.peer && c.open) { try { c.send(d); } catch (e) { /* drop */ } } });
+      });
+      conn.on("close", () => { conns.delete(conn.peer); removePlayer(conn.peer, true); });
+      conn.on("error", () => { conns.delete(conn.peer); });
+    });
+    peer.on("error", (e) => {
+      if (e.type === "unavailable-id") {
+        /* somebody is already hosting Uptown — join them instead */
+        const p = peer; peer = null; try { p.destroy(); } catch (er) { /* fine */ }
+        connectToPublicHost(attempt);
+        return;
+      }
+      if (isPublic) setStatus("😕 Public room trouble (" + (e.type || "error") + "). Same-device tabs still work — or try again.");
+    });
+  }
+
+  function connectToPublicHost(attempt = 0) {
+    isHost = false;
+    roomCode = "UPTOWN";
+    peer = new Peer();
+    const timeout = setTimeout(() => {
+      if (isPublic && (!hostConn || !hostConn.open)) takeoverPublic(attempt + 1);
+    }, 9000);
+    peer.on("open", () => {
+      hostConn = peer.connect(PUBLIC_ID, { reliable: true });
+      hostConn.on("open", () => {
+        clearTimeout(timeout);
+        setStatus("");
+        showRoomUI();
+        send({ t: "hello", look: lookOf(), pose: poseOf() });
+        sendState(true);
+        if (attempt === 0) toast("🌍 You're in Uptown! Walk up to anyone and say hi — 💬 Chat opens a window.");
+      });
+      hostConn.on("data", (d) => handle(d, "peer"));
+      hostConn.on("close", () => { clearTimeout(timeout); if (isPublic) takeoverPublic(attempt + 1); else setStatus("🔌 The room closed."); });
+      hostConn.on("error", () => { clearTimeout(timeout); if (isPublic) takeoverPublic(attempt + 1); });
+    });
+    peer.on("error", (e) => {
+      clearTimeout(timeout);
+      if (!isPublic) return;
+      if (e.type === "peer-unavailable") takeoverPublic(attempt + 1);
+      else setStatus("😕 " + (e.type || "Connection") + " problem — trying again…");
+    });
+  }
+
+  /* the host stepped out — the next player reopens Uptown */
+  function takeoverPublic(attempt) {
+    if (!isPublic) return;
+    if (attempt > 6) { setStatus("😕 Uptown is quiet right now — tap Join Uptown again in a moment."); return; }
+    setStatus("The host stepped out — reopening Uptown…");
+    const p = peer; peer = null; try { p.destroy(); } catch (er) { /* fine */ }
+    hostConn = null;
+    setTimeout(() => { if (isPublic) joinPublicRoom(attempt); }, 800 + attempt * 700);
+  }
+
   function teardownPeer() {
     conns.forEach((c) => { try { c.close(); } catch (e) { /* fine */ } });
     conns.clear();
@@ -322,6 +401,7 @@
 
   function leaveRoom() {
     send({ t: "bye" });
+    isPublic = false;
     Array.from(players.keys()).forEach((id) => removePlayer(id, false));
     teardownPeer();
     roomCode = null; isHost = false;
@@ -339,7 +419,11 @@
     if (lobby) lobby.hidden = true;
     if (room) room.hidden = false;
     const codeEl = $("#mp-room-code");
-    if (codeEl) codeEl.textContent = roomCode || "—";
+    if (codeEl) codeEl.textContent = isPublic ? "UPTOWN 🌍" : (roomCode || "—");
+    const hintEl = $("#mp-room-hint");
+    if (hintEl) hintEl.textContent = isPublic
+      ? "No code needed — everyone who taps “Join Uptown” is right here. Open 💬 Chat and say hi!"
+      : "Share this code! Anyone with it can join from a phone, tablet or computer.";
     updatePill();
   }
 
@@ -386,6 +470,8 @@
         send({ t: "hello", look: lookOf(), pose: poseOf(), __hi: true });
       });
     }
+    const pubB = $("#mp-public");
+    if (pubB) pubB.addEventListener("click", () => joinPublicRoom(0));
     const hostB = $("#mp-host"), joinB = $("#mp-join"), codeIn = $("#mp-code");
     if (hostB) hostB.addEventListener("click", () => hostRoom());
     if (joinB) joinB.addEventListener("click", () => {
@@ -448,6 +534,7 @@
     inject: (msg) => handle(msg, "test"),
     sendState,
     isHost: () => isHost,
+    isPublic: () => isPublic,
     roomCode: () => roomCode,
   };
 })();
