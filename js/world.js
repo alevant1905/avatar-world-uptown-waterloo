@@ -2265,6 +2265,18 @@
   const MORTY_SAUCES = [["mild", "Mild"], ["medium", "Medium"], ["hot", "Hot"], ["suicide", "Suicide"], ["bbq", "BBQ"], ["honeygarlic", "Honey Garlic"], ["honeymustard", "Honey Mustard"], ["sweetthaichili", "Sweet Thai Chili"], ["chipotle", "Chipotle"], ["butterhot", "Butter Hot"], ["saltpepper", "Salt & Pepper Dry"], ["cajunwet", "Cajun Wet"]];
   const MORTY_SIZES = [["small", "Small", 6, "$15.99"], ["medium", "Medium", 12, "$28.99"], ["large", "Large", 18, "$38.99"], ["party", "Party Pack", 25, "$51.99"]];
   const mortyOrder = { size: null, sauce: null };
+  /* prompt 15: the booth scene — who sits with you, and what is on the table */
+  const MORTY_CREW = [[0, "the neighbour"], [6, "the paperboy"], [7, "the band member"], [8, "the morning jogger"]];
+  let mortyMeal = null; /* { sauce, color, size, eaten } — the wings on your table, wing by wing */
+  const mortyGuests = []; /* the seeds of the friends on the far bench */
+  const MORTY_SAUCE_COLORS = { Mild: "#c9302a", Medium: "#e07a2a", Hot: "#8a3a18", Suicide: "#e0b03a", BBQ: "#5a2a18", "Honey Garlic": "#d9502a", "Honey Mustard": "#a84a1f", "Sweet Thai Chili": "#f0d9a0", Chipotle: "#7a1f1a", "Butter Hot": "#c98a2a", "Salt & Pepper Dry": "#3f6b2a", "Cajun Wet": "#b3401f" };
+  const MORTY_WING_LINES = [
+    "big, juicy, seasoned perfectly — drenched in just the right amount of sauce.",
+    "six to a pound, and the napkin stack is losing the war.",
+    "you dip, you twist, you don't make eye contact with the sauces shelf.",
+    "the booth absorbs the evidence without comment.",
+    "crumbs on the shirt, sauce on the knuckles, zero regrets.",
+  ];
   function mortyOrderSizes() {
     showModal(`<div class="result"><div class="big-emoji">🍗📋</div>
       <h2>What size, friend?</h2>
@@ -2293,28 +2305,136 @@
     showModal(`<div class="result"><div class="big-emoji">🍗🔥</div>
       <h2>Order up!</h2>
       <p>${size.n} wings (${size.pcs} pieces, ${size.price}) — tossed in <b>${sauce}</b>. Ranch, blue cheese or dill on the side, and yes — the fries upgrade to poutine for +$3.99.</p>
-      <button class="big-btn" id="morty-eat">😋 Dig in</button>
+      <button class="big-btn" id="morty-serve">🍗 Send them to my booth</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="morty-back">← Change the order</button></div>`);
-    $("#morty-eat").addEventListener("click", mortyEat);
+    $("#morty-serve").addEventListener("click", mortyServe);
     $("#morty-back").addEventListener("click", mortyOrderSauces);
   }
-  function mortyEat() {
-    const stt = GameAPI.state;
+
+  /* ---------------- the booth scene: you, your friends, the wings ---------------- */
+  function mortySitDown() {
+    const st = GameAPI.state;
+    st.pose = "sit"; inside.px = 330; GameAPI.save();
+    if (!st.done.mortyBooth) {
+      st.done.mortyBooth = true; GameAPI.save();
+      addCoins(2); sfx.buy();
+      toast("🛋️ The booth was yours the moment you sat down. +2 🪙");
+    }
+    rerenderInside();
+    mortyBoothHub();
+  }
+
+  function mortyBoothHub() {
+    const left = mortyMeal ? Math.max(0, mortyMeal.size.pcs - mortyMeal.eaten) : 0;
+    const crew = mortyGuests.map((g) => (MORTY_CREW.find((c) => c[0] === g) || [])[1]).filter(Boolean);
+    showModal(`<div class="result"><div class="big-emoji">🛋️🍗</div>
+      <h2>The booth — your corner</h2>
+      <p class="mini-sub">The secluded, atmospheric booth where regulars have been sitting since the tables walked 300 steps up King Street in 2000. Vintage beer signs and sports jerseys on the walls, a game on the TVs, and the fryer singing in the back.</p>
+      <p class="mini-sub">${mortyMeal
+        ? (left ? `On the table: <b>${left} of ${mortyMeal.size.pcs}</b> wings — <b>${mortyMeal.sauce}</b>, sauce on the knuckles.` : "On the table: the scraped-clean plate. The napkins say thank you.")
+        : "On the table: nothing yet. The twelve sauces are watching."}
+        ${crew.length ? `At the far bench: <b>${crew.join(", ")}</b>.` : "The far bench is empty."}</p>
+      ${mortyMeal && left ? `<button class="big-btn" id="morty-eat">🍗 Eat a wing (${mortyMeal.sauce})</button><div style="height:8px"></div>` : ""}
+      ${!mortyMeal ? `<button class="big-btn" id="morty-order">🍗 Order the famous wings</button><div style="height:8px"></div>` : ""}
+      <button class="big-btn" id="morty-guests">👥 ${crew.length ? "Friends at the booth" : "Invite friends to the booth"}</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="morty-look">👀 Look around the pub</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="morty-stand">🧍 Stand up &amp; soak it in</button></div>`);
+    const eat = $("#morty-eat"); if (eat) eat.addEventListener("click", mortyEatWing);
+    const ord = $("#morty-order"); if (ord) ord.addEventListener("click", mortyOrderSizes);
+    $("#morty-guests").addEventListener("click", mortyGuestModal);
+    $("#morty-look").addEventListener("click", mortyLookAround);
+    $("#morty-stand").addEventListener("click", () => { GameAPI.state.pose = "stand"; GameAPI.save(); rerenderInside(); toast("🧍 You stand up and stretch — the booth keeps your place."); closeModal(); });
+  }
+
+  function mortyGuestModal() {
+    showModal(`<div class="result"><div class="big-emoji">👥🍗</div>
+      <h2>Who's at the booth?</h2>
+      <p class="mini-sub">The far bench seats two. Wave them over — they were halfway through their coffee anyway.</p>
+      ${MORTY_CREW.map(([seed, name]) => { const on = mortyGuests.includes(seed); return `<div style="height:8px"></div><button class="big-btn" id="guest-${seed}">${on ? "✅" : "➕"} ${name}${on ? " — already seated" : ""}</button>`; }).join("")}
+      <div style="height:10px"></div>
+      <button class="big-btn" id="morty-back">← Back to the booth</button></div>`);
+    MORTY_CREW.forEach(([seed]) => {
+      $("#guest-" + seed).addEventListener("click", () => {
+        const i = mortyGuests.indexOf(seed);
+        if (i >= 0) mortyGuests.splice(i, 1);
+        else if (mortyGuests.length >= 2) { toast("👥 The far bench seats two — the rest are standing and liking it."); return; }
+        else { mortyGuests.push(seed); sfx.hit(); }
+        rerenderInside(); mortyGuestModal();
+      });
+    });
+    $("#morty-back").addEventListener("click", mortyBoothHub);
+  }
+
+  function mortyLookAround() {
+    showModal(`<div class="result"><div class="big-emoji">👀🍺</div>
+      <h2>Look around Morty's</h2>
+      <p class="mini-sub">From your booth, the whole room at a glance:</p>
+      <p>🪵 <b>Your booth</b> — vintage beer signs and sports jerseys on the walls, the neon DRAFT glowing on the left, and the secluded corner regulars have claimed since the tables walked 300 steps up King Street in 2000.</p>
+      <p>📺 <b>The TVs &amp; the specials</b> — a game on at all times, the EAT-IN SPECIALS board (Mon &amp; Thu wings, Tue nachos, Wed foot-long dog, Sun burgers), and beer singles from $3.99 at the bar.</p>
+      <p>🌶️ <b>The sauce shelf</b> — all twelve house sauces in three rows behind the counter, Mild through Cajun Wet, and the wings board overhead reading "from $15.99 · since 1981".</p>
+      <p>🍟 <b>The back</b> — the fryer singing, the kitchen passing panzerottis and the 10 oz Morty Burger out, and the patio door out back with King St N passing by.</p>
+      <button class="big-btn" id="morty-back">← Back to the booth</button></div>`);
+    $("#morty-back").addEventListener("click", mortyBoothHub);
+  }
+
+  function mortyServe() {
     const { size, sauce } = mortyOrder;
-    const first = !stt.done.mortyFeast;
-    if (first) { stt.done.mortyFeast = true; GameAPI.save(); addCoins(5); sfx.trophy(); }
+    mortyMeal = { sauce, color: MORTY_SAUCE_COLORS[sauce] || "#c9302a", size, eaten: 0 };
+    closeModal(); rerenderInside();
+    toast(`🍗 Order up — ${size.pcs} big wings tossed in ${sauce}, straight to your booth. Ranch, blue cheese and dill on the side.`);
+    beep(392, 0.07, "triangle"); beep(523, 0.09, "triangle", 0.04, 0.08);
+  }
+
+  function mortyEatWing() {
+    const st = GameAPI.state;
+    mortyMeal.eaten++;
+    rerenderInside();
+    const line = MORTY_WING_LINES[mortyMeal.eaten % MORTY_WING_LINES.length];
+    if (mortyMeal.sauce === "Suicide" && mortyMeal.eaten % 3 === 0) toast(`🍗 Wing ${mortyMeal.eaten} of ${mortyMeal.size.pcs} — ${line} Your face files a formal complaint; the wings do not care.`);
+    else toast(`🍗 Wing ${mortyMeal.eaten} of ${mortyMeal.size.pcs} — ${line}`);
     heartBurst(inside.px, IFEET - 120);
-    showModal(`<div class="result"><div class="big-emoji">🍗😋</div>
-      <h2>Six to a pound</h2>
-      <p>You tackle the ${size.n.toLowerCase()} order — ${size.pcs} big wings drenched in ${sauce}, napkins at the ready, sauce on the knuckles. ${sauce === "Suicide" ? "Your face files a formal complaint; the wings do not care." : "The booth absorbs the evidence without comment."}</p>
-      ${first ? `<p class="payout">+5 🪙 — your first feast at Morty's is on the house.</p>` : ""}
-      <button class="big-btn" id="morty-done">🛋️ Back to the booth</button></div>`);
-    $("#morty-done").addEventListener("click", () => { toast("🍗 You pat your stomach. The TVs are still buzzing. Perfect."); closeModal(); });
+    beep(330, 0.05, "triangle"); beep(392, 0.06, "triangle", 0.04, 0.06);
+    if (mortyMeal.eaten >= mortyMeal.size.pcs) {
+      if (!st.done.mortyFeast) { st.done.mortyFeast = true; GameAPI.save(); addCoins(5); }
+      setTimeout(() => { const t = $("#toast"); if (t && /🍗 Wing|🪙/.test(t.textContent)) toast("🍽️ The plate is scraped clean. The TVs are still buzzing. Perfect."); }, 900);
+    }
+    mortyBoothHub();
+  }
+
+  /* the overlay on the baked room: friends on the far bench, your wings on the table */
+  function mortysBoothArt() {
+    if (!mortyMeal && !mortyGuests.length) return "";
+    let s = "";
+    if (mortyGuests.length) {
+      s += `<g id="morty-guests">` + mortyGuests.map((seed, i) =>
+        standing({ ...npcState(seed), eyes: 0, mouth: 1 }, 450 + i * 64, 524, "sit", 0.44)).join("") + `</g>`;
+    }
+    if (mortyMeal) {
+      const left = Math.max(0, mortyMeal.size.pcs - mortyMeal.eaten);
+      s += `<g id="morty-table">
+        <rect x="360" y="424" width="14" height="4" rx="1" fill="#fffdf5"/>
+        ${mortyMeal.eaten ? `<rect x="${340 + Math.min(mortyMeal.eaten, 6) * 3}" y="428" width="10" height="4" rx="1" fill="#f3ead2" transform="rotate(${-10 - mortyMeal.eaten * 2} 345 430)"/>` : ""}
+        <ellipse cx="420" cy="426" rx="30" ry="6" fill="#fffdf5" stroke="#d9c4a4" stroke-width="1.5"/>
+        ${Array.from({ length: Math.min(left, 8) }, (_, i) => `<text x="${400 + (i % 4) * 12}" y="${422 - Math.floor(i / 4) * 9}" font-size="9">🍗</text>`).join("")}
+        ${left > 8 ? `<text x="444" y="422" font-size="7" fill="#7a5c48">+${left - 8}</text>` : ""}
+        <rect x="456" y="404" width="9" height="17" rx="2" fill="${mortyMeal.color}"/><rect x="458.5" y="399" width="4" height="6" fill="#3a3f4b"/>
+        <circle cx="472" cy="424" r="4" fill="#f6f1e4" stroke="#d9c4a4" stroke-width="1"/><circle cx="481" cy="426" r="4" fill="#eef0e9" stroke="#d9c4a4" stroke-width="1"/><circle cx="490" cy="424" r="4" fill="#e8efe0" stroke="#d9c4a4" stroke-width="1"/>
+        <rect x="496" y="410" width="8" height="13" rx="1.5" fill="#c9ccd0"/><rect x="496" y="414" width="8" height="5" fill="#b3401f"/>
+      </g>`;
+    }
+    return s;
   }
 
   function mortysHotspots() {
     const st = GameAPI.state;
+    /* seated: the booth is the whole world — order, eat, friends, stand up */
+    if (st.pose === "sit") return [
+      ifDoor("Step back onto King St N"),
+      { x: 356, emoji: "🛋️", label: "At the booth — order, eat & your friends", fn: mortyBoothHub },
+    ];
     return [
       ifDoor("Step back onto King St N"),
       { x: 170, emoji: "🍗", label: "Watch the wings get tossed", fn: () => {
@@ -2326,31 +2446,7 @@
           if (!st.done.mortySauces) { st.done.mortySauces = true; GameAPI.save(); addCoins(1); }
           toast("🌶️ The real twelve: Mild, Medium, Hot, Suicide, BBQ, Honey Garlic, Honey Mustard, Sweet Thai Chili, Chipotle, Butter Hot, Salt & Pepper Dry, Cajun Wet — and the kitchen lets you split a pound unevenly. +1 🪙");
         } },
-      { x: 356, emoji: "🛋️", label: "Slide into the booth", fn: () => {
-          if (!st.done.mortyBooth) {
-            st.done.mortyBooth = true; st.pose = "sit"; GameAPI.save();
-            addCoins(2); sfx.buy();
-            showModal(`<div class="result"><div class="big-emoji">🛋️🍗</div>
-              <h2>The booth</h2>
-              <p>You slide into the corner booth — the secluded, atmospheric one where regulars have been sitting since the tables walked 300 steps up King Street in 2000. Vintage beer signs and sports jerseys on the walls, a game on the TVs, and the fryer singing in the back. Morty's would call it home; you're calling it lunch.</p>
-              <p class="payout">+2 🪙 — the booth was yours the moment you sat down.</p>
-              <button class="big-btn" id="morty-order">🍗 Order the famous wings</button>
-              <div style="height:8px"></div>
-              <button class="big-btn" id="morty-stand">🧍 Stand up &amp; soak it in</button></div>`);
-            $("#morty-order").addEventListener("click", mortyOrderSizes);
-            $("#morty-stand").addEventListener("click", () => { GameAPI.state.pose = "stand"; GameAPI.save(); toast("🧍 You stand up and stretch — the booth keeps your place."); closeModal(); });
-          } else {
-            st.pose = "sit"; GameAPI.save();
-            showModal(`<div class="result"><div class="big-emoji">🛋️🍗</div>
-              <h2>The booth — your corner</h2>
-              <p>${st.done.mortyFeast ? "The plate is scraped clean and the napkins say thank you." : "The basket is still empty. The twelve sauces are watching."}</p>
-              <button class="big-btn" id="morty-order">🍗 Order the famous wings</button>
-              <div style="height:8px"></div>
-              <button class="big-btn" id="morty-stand">🧍 Stand up</button></div>`);
-            $("#morty-order").addEventListener("click", mortyOrderSizes);
-            $("#morty-stand").addEventListener("click", () => { GameAPI.state.pose = "stand"; GameAPI.save(); toast("🧍 Up and stretching — King St N is calling."); closeModal(); });
-          }
-        } },
+      { x: 356, emoji: "🛋️", label: "Slide into the booth", fn: mortySitDown },
       { x: 445, emoji: "📺", label: "Grab a seat for the game", fn: () => {
           if (!st.done.mortyBar) { st.done.mortyBar = true; GameAPI.save(); addCoins(1); }
           toast("📺 Sports on the TVs, beer singles from $3.99, and a loud-casual room that's good for groups. This is what a neighbourhood pub is for. +1 🪙");
@@ -5091,8 +5187,10 @@
   function frameInside(dt) {
     const speed = inside.id === "kingNorth" ? walkSpeed(dt) : 280;
     let moving = !!(drag && drag.moved);
-    if (keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
-    if (keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
+    /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
+    const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
+    if (!mortySeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
+    if (!mortySeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
     inside.px = Math.max(46, Math.min(roomW - 46, inside.px));
     if (roomW > 780) { /* wide room: scroll the viewBox so the player stays centred */
@@ -5211,6 +5309,8 @@
       ...[["Faculty of Arts", "5-106"], ["Communication Studies", "3-134"], ["Quiet study rooms", "3 to 5"], ["Graduate Admissions", "1-102"], ["Hawk Shop", "1"]].flatMap(([t, n], i) => [[2.49, 2.08 - i * 0.2, 7.4, t, "#3b3344", "start", 82], [3.41, 2.08 - i * 0.2, 7.4, n, "#472a78", "end"]])]),
     /* the grill at your table */
     daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
+    /* Morty's: the booth scene — friends on the far bench, your wings on the table */
+    mortys: () => mortysBoothArt(),
     /* the Uptown Collection on its shelves */
     shop: () => [["uptownCap", "🧢", 660, 270], ["tote", "👜", 716, 270], ["scarf", "🧣", 688, 324]].map(([id, emoji, x, y]) => GameAPI.state.unlocked.includes(id)
       ? `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="26">${emoji}</text>` : `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="22" opacity=".45">🔒</text>`).join(""),

@@ -78,8 +78,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function frameInside(dt) {
     const speed = inside.id === "kingNorth" ? walkSpeed(dt) : 280;
     let moving = !!(drag && drag.moved);
-    if (keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
-    if (keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
+    /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
+    const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
+    if (!mortySeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
+    if (!mortySeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
     inside.px = Math.max(46, Math.min(roomW - 46, inside.px));
     if (roomW > 780) { /* wide room: scroll the viewBox so the player stays centred */
@@ -198,6 +200,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       ...[["Faculty of Arts", "5-106"], ["Communication Studies", "3-134"], ["Quiet study rooms", "3 to 5"], ["Graduate Admissions", "1-102"], ["Hawk Shop", "1"]].flatMap(([t, n], i) => [[2.49, 2.08 - i * 0.2, 7.4, t, "#3b3344", "start", 82], [3.41, 2.08 - i * 0.2, 7.4, n, "#472a78", "end"]])]),
     /* the grill at your table */
     daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
+    /* Morty's: the booth scene — friends on the far bench, your wings on the table */
+    mortys: () => mortysBoothArt(),
     /* the Uptown Collection on its shelves */
     shop: () => [["uptownCap", "🧢", 660, 270], ["tote", "👜", 716, 270], ["scarf", "🧣", 688, 324]].map(([id, emoji, x, y]) => GameAPI.state.unlocked.includes(id)
       ? `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="26">${emoji}</text>` : `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="22" opacity=".45">🔒</text>`).join(""),
