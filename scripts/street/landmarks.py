@@ -83,7 +83,7 @@ def src(x0=556, w=140):
     for f in range(4):
         z = .5 + f * 2.75
         b.box(pn, 0, W, -.02, .3, z - .5, z + .45); sash(b, .12, W - .12, z + .45, z + 2.25, .1, fr, cols=3, rows=2, lit=K.NIGHT and f != 2)
-    b.box(pn, 0, .12, -.02, .3, 0, 11.2); b.box(pn, W - .12, W, -.02, .3, 0, 11.2); b.box(paint("#1d1d1f", .5, .1), -.05, W + .05, -.1, .4, 11.0, 11.6)
+    b.box(pn, -.02, .12, -.04, .32, 0, 11.05); b.box(pn, W - .12, W + .02, -.04, .32, 0, 11.05); b.box(paint("#1d1d1f", .5, .1), -.05, W + .05, -.1, .4, 11.0, 11.6)
     text(b, "RESEARCH CENTRE", W / 2, -.12, 11.3, .3, paint("#e3b11f", .35, 0), "sans", W * .88); b.flush()
 
 

@@ -96,7 +96,7 @@ def backdrop(a, b):
     for i, (x0, w) in enumerate(LANES):          # houses closing the view down each side street
         if a - 200 < x0 < b + 200:
             q = Batch((x0 - 14) / S, 10.5); w2 = (w + 28) / S; c = cols[i % 4]; q.box(brick(c, K.shade(c, .8)), 0, w2, 0, .3, 0, 4.6); q.along_y(K.shingle("#4b4a4e"), [(-.2, 4.6), (w2 + .2, 4.6), (w2 / 2, 6.0)], -.2, .3); [K.sash(q, x, x + .55, z, z + 1.1, -.02, paint("#ece6d8")) for x in (.35, w2 - .9) for z in (.9, 3.0)]; q.flush(); P.tree(x0 + w * .5, 420, "maple", 1 + i % 4, .7)
-    if a - 300 < X("n13") < b + 300: U.tower(X("conrad") + 175, 330)
+    if a - 330 < X("conrad") + 175 + 330 and X("conrad") + 175 < b + 330: U.tower(X("conrad") + 175, 330)
 
 
 # ------------------------------------------------------------------ the buildings
@@ -174,7 +174,7 @@ def kiosk(px):
 def _():
     P.traffic_light(X("lane_erb_w") + 86, 550); P.traffic_light(X("lane_univ_w") + 84, 550)
     for n, t in (("lane_willis", "Willis Way"), ("lane_erb_w", "Erb St W"), ("lane_dupont_w", "Dupont St W"), ("lane_princess_w", "Princess St W"), ("lane_central_w", "Central St"), ("lane_univ_w", "University Ave")): P.street_sign(X(n) - 6, t, 550)
-    for n, o, c in (("starbucks", 4, "#24583d"), ("shops", 4, "#7a1f2b"), ("s15", 4, "#1f4d6b"), ("bank", 402, "#24583d"), ("conrad", 2, "#7a1f2b"), ("cibc", 2, "#1f4d6b"), ("post", 300, None), ("n47", 2, "#24583d"), ("marsland", 6, "#7a1f2b"), ("huether", 300, "#1f4d6b"), ("n77", 366, "#24583d"), ("tims", 4, "#7a1f2b"), ("macgregor", 474, "#1f4d6b")): P.lamp(X(n) + o, 550, banner=c)
+    for n, o, c in (("starbucks", 4, "#24583d"), ("shops", 4, "#7a1f2b"), ("s15", 4, "#1f4d6b"), ("bank", 402, "#24583d"), ("conrad", 2, "#7a1f2b"), ("cibc", 2, "#1f4d6b"), ("post", 300, None), ("n47", 2, "#24583d"), ("marsland", 6, "#7a1f2b"), ("huether", 222, "#1f4d6b"), ("n77", 366, "#24583d"), ("tims", 4, "#7a1f2b"), ("macgregor", 474, "#1f4d6b")): P.lamp(X(n) + o, 550, banner=c)
     [bigplanter(X(n) + o, i + 20) for i, (n, o) in enumerate((("starbucks", 270), ("shops", 270), ("s15", 240), ("madras", 14), ("n13", 14), ("n21", 80), ("kraft", 14), ("n47", 238), ("huether", 24), ("n77", 14), ("plaza", 220)))]
     [treeguard(X(n) + o, 547, i % 4 + 1) for i, (n, o) in enumerate((("wears", 208), ("bank", 60), ("conrad", 150), ("n17", 150), ("n31", 12), ("n47", 120), ("dald", 14), ("n55", 214), ("huether", 415), ("n77", 230), ("tims", 252), ("plaza", 12)))]
     [bollard(X(n) + o) for n, _, w in A.LANES if n.endswith("_w") or n == "lane_willis" for o in (-22, -9, w + 9, w + 22)]; [P.bin_(X(n) + o, 548) for n, o in (("wears", 12), ("bank", 34), ("cibc", 222), ("marsland", 258), ("roost", 270))]; P.aframe(X("tims") + 214, "Coffee", "HOT & FRESH", 555); P.hydrant(X("n17") + 8, 553); P.bench(X("cibc") + 186, 549); P.bench(X("roost") + 40, 550); P.bike_rack(X("dald") + 180, 551, 2, ("#2d7f86",)); P.patio(X("n23") + 26, "#c9772d", "#f5ecd8", 551); P.tree(X("gap9") + 30, 508, "street", 3, .9); [P.bush(X("gap9") + o, 534, .34, seed=o) for o in (10, 46)]; L.cat(X("huether") + 352, 552) if not K.WINTER else None

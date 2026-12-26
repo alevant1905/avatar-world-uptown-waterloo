@@ -164,7 +164,7 @@ def carnegie(x0, w):
     for x in (cx - h, cx + h): q.poly(rb, [(x, 0, g), (x, -e, g), (x, -e, zt), (x, 0, zt)]); q.poly(rs, [(x, 0, 0), (x, -e, 0), (x, -e, g), (x, 0, g)])
     st = plaster("#c5bcad", .5); steps_up(q, st, cx - .8, cx + .8, 6, 0, g); m = metal("#2a2c2e", .4)
     for s in (-1, 1): q.box(rs, cx + s * 1.1 - .2, cx + s * 1.1 + .2, -1.15, 0, 0, 1.0); q.tube(m, (cx + s * .84, -1.4, .95), (cx + s * .84, 0, g + .95), .022, n=6); q.tube(m, (cx + s * .84, -1.4, 0), (cx + s * .84, -1.4, .95), .022, n=6)
-    text(q, "PUBLIC LIBRARY", cx, -.02, f2 + .2, .19, sm, "roman", 1.8, .015)
+    [text(q, t, cx + d, -.1, f2 + .23, .17, sm, "roman", .72, .015) for t, d in (("PUBLIC", -.82), ("LIBRARY", .82))]
     # roof: dentils, deep brown bracketed eaves, low hip
     br = paint("#4a3a33", .6); so = paint("#5f4a40", .7)
     for bb, a, c, y in ((b, -.0, W, 0), (q, cx - h, cx + h, 0)):
@@ -861,7 +861,7 @@ def huether(x0, w):
         wall(q, bb, a, c, 0, zt, ops + hs, reveal=.24)
         windows(q, hs, .24, fr, None, 1, 2, t=.045); [q.box(st, h[0] - .08, h[1] + .08, -.12, .02, h[2] - .1, h[2]) for h in hs]
         for h in hs[:2]:
-            if h[4]: [lintel(q, dk if k else bb, h[0] - .1 * k, h[1] + .1 * k, h[3] + .1 * k, .26 + .1 * k, "arch") for k in (1, 0)]; lintel(q, dk, h[0], h[1], h[3], .26, "arch")
+            if h[4]: lintel(q, dk, h[0], h[1], h[3], .26, "arch")
         if not bay: q.box(dk, cx - .1, cx + .1, -.14, 0, g + 1.5, g + 1.95)
         for h in hs[4:]: lintel(q, bb, h[0], h[1], h[3], h[4], "arch", key=st)
         for j, h in enumerate(ops):

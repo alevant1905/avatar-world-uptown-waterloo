@@ -858,9 +858,13 @@ def shell(b, mat, x0, x1, z1, deep=1.5, roof=None):
     b.poly(r, [(x0, .3, z1 - .35), (x1, .3, z1 - .35), (x1, deep, z1 - .35), (x0, deep, z1 - .35)])
 
 
+_ARCHES = [0]
+
+
 def lintel(b, mat, x0, x1, z, rise=0.0, kind="flat", y=0.0, key=None):
     """hood over a window: flat stone, brick arch, or a moulded hood"""
     if kind == "arch" or (rise and kind != "hood"):
+        _ARCHES[0] += 1; y -= .005 * (_ARCHES[0] % 3)          # arches that touch must not share a plane, or the overlap renders black
         o = arch_top(x0 - .16, x1 + .16, z - rise, rise + .2, 16); i = arch_top(x0, x1, z - rise, rise, 16)
         for a in range(len(o) - 1):
             b.poly(mat, [top_y(o[a], y - .063), top_y(o[a + 1], y - .063), top_y(i[a + 1], y - .063), top_y(i[a], y - .063)])
