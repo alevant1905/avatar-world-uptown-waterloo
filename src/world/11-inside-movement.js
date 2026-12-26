@@ -62,19 +62,6 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     return { x: 84, emoji: "🚪", label: exitLabel, fn: exitInterior };
   }
 
-  /* weather seen through interior windows */
-  function ifWeatherBits(x, y, w, h) {
-    const st = GameAPI.state;
-    let bits = "";
-    if (st.rain) for (let i = 0; i < 5; i++) {
-      const dx = x + 10 + i * (w - 18) / 5, dy = y + 6 + (i % 3) * 16;
-      bits += `<line x1="${dx}" y1="${dy}" x2="${dx - 6}" y2="${dy + 16}" stroke="#dbe9f5" stroke-width="2.5" opacity=".85"/>`;
-    }
-    if (st.winter) for (let i = 0; i < 6; i++)
-      bits += `<circle cx="${x + 8 + i * (w - 14) / 6}" cy="${y + 8 + (i % 4) * (h / 4.5)}" r="2.6" fill="#fff" opacity=".95"/>`;
-    return bits;
-  }
-
   function updateInsidePlayer() {
     const k = inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
     const s = k * inside.dir;
@@ -107,6 +94,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
         syncArt($("#inside-svg .art-strip"), KING_N_X0 + camX, KING_N_X0 + camX + vw);
         $("#inside-svg .kn-sky").setAttribute("transform", `translate(${camX.toFixed(1)} 0)`);
       }
+    } else if (fitDirty || !wideView) { /* on a wide, low screen, trim ceiling and floor so the room still reaches both edges */
+      const el = $("#inside-svg"), tall = el.clientWidth ? Math.max(490, Math.min(640, ROOM_W * el.clientHeight / el.clientWidth)) : 640;
+      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${((640 - tall) * 0.72).toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      wideView = 1; fitDirty = false;
     }
     const bob = document.querySelector("#if-bob");
     if (bob) bob.classList.toggle("walk", moving);
@@ -124,15 +115,136 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   /* prompt 7: where a shop room on King Street North returns to when you step out */
   let kingNorthAt = null;
 
-  /* plaster grain, floor sheen, soft corners and lamplight, baked by scripts/street/room.py */
-  function roomShade() {
-    return `<image class="room-shade" href="art/room-${GameAPI.state.night ? "night" : "day"}.webp" width="780" height="640" preserveAspectRatio="none"/>`;
+  /* ================= the realistic rooms =================
+     Each room is a picture in art/rooms/, baked from a 3D model by scripts/street/rooms.py. It is wider than
+     the 780 the hotspots use, so a wide screen shows the whole room. Windows and glass doors are see-through:
+     the street's own sky, weather and season are drawn behind them. Anything that changes is drawn on top. */
+  const ROOM_X = -303, ROOM_W = 1386;
+  /* the 3D camera: 157 px per metre on the player's line, 8.5 m away, eyes at 1.45 m */
+  const roomK = (depth) => 8.5 / (8.5 + depth), roomY = (z, depth) => 332.35 + (1.45 - z) * 157 * roomK(depth);
+
+  function roomPic(name) { return `<image class="room-pic" href="art/rooms/${name}.webp" x="${ROOM_X}" width="${ROOM_W}" height="640"/>`; }
+
+  /* the point across King Street from x, worked out from the zebra crossings on either side of it (null off King) */
+  function acrossKing(x) {
+    if ((x > 7060 && x < 7680) || (x > 10700 && x < 12560)) return null; /* these front on Regina Street */
+    if (x >= 12560 && x < 13275) return 10685 - (13275 - x) * 0.27; /* 95 King St S faces Words Worth's block */
+    const c = SPOTS.filter((s) => s.game === "cross" && s.label.startsWith("Cross King")).sort((a, b) => a.x - b.x);
+    for (let i = 1; i < c.length; i++) {
+      const a = c[i - 1], b = c[i];
+      if (x >= a.x && x <= b.x && a.to > b.to) return a.to + (x - a.x) / (b.x - a.x) * (b.to - a.to);
+    }
+    return null;
+  }
+
+  /* what you see through the glass */
+  function roomView(ground = true) {
+    const st = GameAPI.state, m = st.skyMode || "day", sky = st.night ? "night" : st.rain ? "grey" : m !== "day" ? m : st.winter ? "winter" : "day";
+    let bits = "";
+    if (st.rain) for (let i = 0; i < 90; i++) { const x = ROOM_X + (i * 197) % ROOM_W, y = 90 + (i * 89) % 330; bits += `<line class="drop" x1="${x}" y1="${y}" x2="${x - 3}" y2="${y + 18}" stroke="#dbe7f0" stroke-width="1.2" opacity=".6" style="animation-duration:.7s;animation-delay:-${(i * 0.13 % 0.7).toFixed(2)}s"/>`; }
+    if (st.winter) for (let i = 0; i < 90; i++) bits += `<circle class="flake" cx="${ROOM_X + (i * 173) % ROOM_W}" cy="${(i * 97) % 460}" r="${1.2 + i % 3 * 0.6}" fill="#fff" opacity=".9" style="animation-duration:${7 + i % 6}s;animation-delay:-${(i * 1.37 % 10).toFixed(1)}s"/>`;
+    return `<clipPath id="room-clip"><rect x="${ROOM_X}" width="${ROOM_W}" height="640"/></clipPath><g class="room-view" visibility="hidden" clip-path="url(#room-clip)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#sky-${sky})"/>${sprite("skyline", ROOM_X, 118, SKYLINE_W, 319)}${ground ? roomStreet() : ""}${bits}</g>`;
+  }
+
+  /* the far sidewalk: what really stands across King Street, about 25 m away, lined up with the door at x 84. Elsewhere, trees and a lawn */
+  function roomStreet() {
+    const k = 0.8, top = 392 - 560 * k, mood = streetMood(), at = acrossKing(player.x), road = { day: "#494f58", night: "#27201c", winter: "#737a84", winternight: "#2c2a30" }[mood];
+    if (at == null) {
+      const band = (y, h, fill) => `<rect x="${ROOM_X}" y="${y}" width="${ROOM_W}" height="${h}" fill="${fill}"/>`, lawn = { day: ["#8ba368", "#5f7d3e"], night: ["#1d2530", "#232b22"], winter: ["#dfe8ef", "#f3f7fa"], winternight: ["#4a5470", "#69738c"] }[mood];
+      const grass = `<linearGradient id="far-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lawn[0]}"/><stop offset="1" stop-color="${lawn[1]}"/></linearGradient>`;
+      if (player.x > ROAD_END) return grass + band(386, 254, "url(#far-lawn)"); /* in the park */
+      return grass + band(386, 40, "url(#far-lawn)") + band(424, 17, { day: "#b9b3a8", night: "#57493c", winter: "#d5dce3", winternight: "#6b6e80" }[mood]) + band(441, 3, "rgba(0,0,0,.35)") + band(443, 197, road);
+    }
+    let out = `<rect x="${ROOM_X}" y="440" width="${ROOM_W}" height="200" fill="${road}"/>`;
+    for (let i = Math.floor((at - 490) / 1040); i * 1040 < at + 1250; i++) out += `<image href="art/${mood}-${(i + TILE_N) % TILE_N}.webp" x="${(84 + (i * 1040 - at) * k).toFixed(1)}" y="${top}" width="${1040 * k + 0.6}" height="${640 * k}"/>`;
+    return out;
+  }
+
+  /* people at work: [x, depth, height of the counter in front of them (0 = none), depth of its front edge, look, name] */
+  const ROOM_STAFF = {
+    seven: [[652, 2.3, 1.05, 2.05, 21]], hotel: [[345, 2.35, 1.08, 2.15, 34]], watami: [[430, 2.5, 1.22, 2.2, 27]], daldongnae: [[598, 2.6, 0.92, 2.45, 23]], timhortons: [[596, 2.3, 1.05, 2.05, 25]],
+    starbucks: [[598, 2.3, 1.05, 2.05, 28]], princessTwin: [[170, 2.1, 1.1, 1.7, 29], [667, 2.3, 1.08, 2.1, 32]], library: [[238, 2.35, 1.02, 2.15, 33]], ethels: [[532, 2.3, 1.08, 2.1, 31]], roost: [[352, 2.3, 1.1, 2.1, 24], [414, 2.35, 1.1, 2.1, 30]],
+    secondcup: [[212, 2.3, 1.05, 2.05, 35]], madras: [[212, 2.45, 0.98, 2.15, 57]], crown: [[228, 2.3, 1.1, 2.1, 36]], rosies: [[238, 2.35, 1.0, 2.05, 37]], plutus: [[238, 2.3, 1.0, 2.05, 22]], loloan: [[232, 2.3, 1.1, 2.1, 38]], leeandme: [[538, 2.25, 1.0, 2.0, 39]],
+    midnightrun: [[290, 2.3, 1.05, 2.05, 40]], oldfirehall: [[392, 2.3, 1.05, 2.05, 41]], abeerb: [[222, 2.3, 1.1, 2.1, 42]], mortys: [[535, 2.45, 1.08, 2.3, 43]], wordsworth: [[566, 2.35, 1.0, 2.1, 44]], carryon: [[752, 2.3, 1.0, 2.05, 24]], poppy: [[560, 2.3, 1.05, 2.05, 45]],
+    caesar1858: [[300, 2.3, 1.1, 2.1, 46]], rebel: [[752, 2.3, 1.0, 2.05, 47]], shop: [[738, 2.3, 1.02, 2.05, 48]], fourall: [[566, 2.3, 1.05, 2.05, 49]], longhaul: [[246, 1.9, 0, 0, 50]], macgregor: [[330, 2.2, 0, 0, 51]], books: [[395, 1.9, 0, 0, 52]], cityhall: [[390, 2.45, 0.98, 1.95, 53]],
+  };
+  function roomStaff(id) {
+    return (ROOM_STAFF[id] || []).map(([x, depth, counter, front, look], i) => {
+      const top = counter ? roomY(counter, front) : 640;
+      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing({ ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
+    }).join("");
+  }
+
+  /* the little things in a room that change */
+  const ROOM_LIVE = {
+    /* the grill at your table */
+    daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
+    /* the Uptown Collection on its shelves */
+    shop: () => [["uptownCap", "🧢", 660, 270], ["tote", "👜", 716, 270], ["scarf", "🧣", 688, 324]].map(([id, emoji, x, y]) => GameAPI.state.unlocked.includes(id)
+      ? `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="26">${emoji}</text>` : `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="22" opacity=".45">🔒</text>`).join(""),
+    /* tonight's real listings, on the lit board and under the poster cases */
+    princessTwin: () => {
+      let films = [];
+      try { films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || []; } catch (e) { films = []; }
+      const fit = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t), line = (t, y, size, per, fill, weight) => `<text x="284" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" textLength="${Math.min(88, t.length * per).toFixed(0)}" lengthAdjust="spacingAndGlyphs">${t}</text>`;
+      return `<g font-family="Oswald, 'Arial Narrow', Arial, sans-serif" text-anchor="middle">${films.slice(0, 3).map((f, i) => line(fit(f.title || "", 24).toUpperCase(), 230 + i * 33, 10, 5.2, "#ffe2a0", "bold") + line((f.times || []).slice(0, 3).join(" · "), 241 + i * 33, 8, 4, "#fff8e6", "normal")).join("")}
+        ${films[1] ? `<text x="530" y="334" font-size="6.5" font-weight="bold" fill="#2a1a14">${fit(films[1].title || "", 12).toUpperCase()}</text>` : ""}</g>`;
+    },
+  };
+
+  /* one ordinary room: view, picture, people, moving parts */
+  function bakedRoom(id) {
+    return roomView() + roomPic(id) + roomStaff(id) + (ROOM_LIVE[id] ? ROOM_LIVE[id]() : "") + roomNight();
+  }
+  function roomNight() { return GameAPI.state.night ? `<rect class="room-night" x="${ROOM_X}" width="${ROOM_W}" height="640" fill="#e0b483" opacity=".45"/>` : ""; }
+
+  /* ----- 85 Albert St: bare white walls and four floors are separate pictures, so the paint, the floor
+     and every piece of furniture stay the player's choice ----- */
+  const HOME_WALL = [-148.5, 145.1, 928.5, 502.1]; /* the back wall on screen */
+  function homePaint(wl) {
+    const [x0, y0, x1, y1] = HOME_WALL;
+    let pat = "";
+    if (wl.pat === "dots") for (let y = y0 + 22; y < y1; y += 44) for (let x = x0 + 22; x < x1; x += 44) pat += `<circle cx="${x}" cy="${y}" r="4.6" fill="${wl.a}" opacity=".75"/>`;
+    else if (wl.pat === "stripes") for (let x = x0 + 8; x < x1; x += 38) pat += `<rect x="${x}" y="${y0}" width="17" height="${y1 - y0}" fill="${wl.a}" opacity=".6"/>`;
+    /* the front door, the window and the back door stay clear */
+    const glassy = [[84, 0.95, 0, 2.47], [505, 1.0, 0.95, 2.35], [392, 0.8, 0, 2.47]].map(([x, w, z0, z1]) => { const h = w / 2 * 157 * roomK(2.9); return `M${x - h} ${roomY(z1, 2.9).toFixed(1)}H${x + h}V${roomY(z0, 2.9).toFixed(1)}H${x - h}Z`; }).join("");
+    return `<clipPath id="home-walls"><path clip-rule="evenodd" d="M${x0} ${y0}H${x1}V${y1}H${x0}Z${glassy}M${x0} ${y0}L-1656 -379V977L${x0} ${y1}ZM${x1} ${y0}L2436 -379V977L${x1} ${y1}Z"/></clipPath>
+      <g class="home-paint" clip-path="url(#home-walls)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="${wl.c}"/>${pat}</g>`;
+  }
+  function homeFloorMainSvg() {
+    const st = GameAPI.state, r = st.room || { wall: 0, floor: 0, items: [] }, has = (id) => (r.items || []).includes(id);
+    const layer = (id) => roomPic("home-" + id);
+    return roomView() + `<g class="home-shell">${layer("f" + (FLOORS[r.floor] ? r.floor : 0))}${homePaint(WALLS[r.wall] || WALLS[0])}</g>` + (has("rug") ? layer("rug") : "") + layer("base") +
+      ["art", "records", "fishtank"].filter(has).map(layer).join("") + (st.done.familyPortrait ? layer("portrait") : "") +
+      ["lamp", "sofa"].filter(has).map(layer).join("") + layer(st.done.tree ? "treelit" : "tree") + ["plant", "tv"].filter(has).map(layer).join("") +
+      (st.pet ? `<ellipse cx="664" cy="588" rx="40" ry="10" fill="#8a4a3a"/><ellipse cx="664" cy="585" rx="33" ry="7.5" fill="#e6d3b0"/><g transform="translate(664 586) scale(.62)">${lit(dogSvg("ifdog"), [-60, -120, 130, 130])}</g>` : "") + roomNight();
+  }
+  function homeInteriorSvg() {
+    const st = GameAPI.state, f = st.houseFloor || "main";
+    if (f === "two" || f === "three") return bakedRoom(st.houseRoom || (f === "two" ? "up2" : "up3"));
+    return f === "base" ? bakedRoom("basement") : homeFloorMainSvg();
+  }
+
+  /* the yard behind the house has a picture for each mood, and the garden grows in two steps */
+  function backyardSvg() {
+    const st = GameAPI.state;
+    return roomView(false) + roomPic("backyard-" + streetMood()) + (st.done.garden ? roomPic("backyard-" + (st.done.harvest ? "harvest" : "garden")).replace('class="room-pic"', `class="room-pic${st.night ? " dusk" : ""}"`) : "");
+  }
+
+  /* the ION: Uptown slides past the windows */
+  function ionInteriorSvg() {
+    const mood = streetMood(), tiles = [17, 18, 19, 20], w = 468;
+    const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
+    return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomPic("ion") + roomNight();
   }
 
   function drawRoom() {
-    const { id, hotspots } = inside, outdoors = id === "kingNorth", roomW = INTERIORS[id].width || 780;
-    $("#inside-svg").innerHTML = INTERIORS[id].svg() + (outdoors ? "" : interiorLight(roomW) + roomShade()) + (roomW > 780 ? "" : interiorDepth()) + ifMarkers(hotspots, outdoors ? 300 : 265) +
-      `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.13)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    const { id, hotspots } = inside, outdoors = id === "kingNorth";
+    $("#inside-svg").innerHTML = INTERIORS[id].svg() + ifMarkers(hotspots, outdoors ? 300 : 126) +
+      `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.22)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    /* show the outdoors only once the room in front of it has loaded */
+    const view = $("#inside-svg .room-view"), pics = document.querySelectorAll("#inside-svg .room-pic"), show = () => view && view.setAttribute("visibility", "visible");
+    if (view && pics.length) { let left = pics.length; pics.forEach((p) => { const ok = () => { if (--left <= 0) show(); }; p.addEventListener("load", ok); p.addEventListener("error", ok); }); }
     lightFigures();
   }
   /* night, snow and sky switches also apply while you stand on King Street North */
@@ -145,6 +257,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     closeModal();
     inside = { id, px: atX != null ? atX : 150, dir: 1, hotspots: INTERIORS[id].hotspots() };
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
+    wideView = 0;
     drawRoom();
     $("#inside").hidden = false;
     updateInsidePlayer();
@@ -169,311 +282,14 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (!inside) return;
     inside.hotspots = INTERIORS[inside.id].hotspots();
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
+    wideView = 0;
     drawRoom();
     updateInsidePlayer();
     clearPrompt();
   }
 
-  /* warm overhead light + soft floor falloff for every interior */
-  function interiorLight(w = 780) {
-    const night = GameAPI.state.night;
-    return `<defs><radialGradient id="ifglow" cx="0.5" cy="0.12" r="1">
-      <stop offset="0" stop-color="${night ? "#ffd9a0" : "#fff3d6"}" stop-opacity="${night ? ".2" : ".16"}"/>
-      <stop offset="1" stop-color="#2a2140" stop-opacity="0"/>
-    </radialGradient></defs>
-    <rect width="${w}" height="640" fill="url(#ifglow)" pointer-events="none"/>`;
-  }
-
-  /* corner vignette + soft floor-contact shadows so rooms feel grounded */
-  function interiorDepth() {
-    let shadows = "";
-    for (const sx of [120, 300, 480, 660]) {
-      shadows += `<ellipse class="ifshadow" cx="${sx}" cy="558" rx="58" ry="6" fill="rgba(0,0,0,.08)"/>`;
-    }
-    return `<defs><radialGradient id="ifvig" cx="0.5" cy="0.45" r="0.85">
-      <stop offset=".62" stop-color="#2a2140" stop-opacity="0"/>
-      <stop offset="1" stop-color="#2a2140" stop-opacity=".14"/>
-    </radialGradient></defs>
-    <rect width="780" height="640" fill="url(#ifvig)" pointer-events="none"/>
-    ${shadows}
-    <g class="ceil-lamp">
-      <rect x="388.5" y="0" width="3" height="34" fill="rgba(0,0,0,.35)"/>
-      <path d="M370 46 L390 32 L410 46 Z" fill="#5a6273"/>
-      <circle cx="390" cy="52" r="7" fill="#ffe9a0"/>
-      <circle cx="390" cy="52" r="16" fill="#ffe9a0" opacity=".25"/>
-    </g>
-    <rect class="baseboard" x="0" y="544" width="780" height="12" fill="rgba(0,0,0,.07)"/>
-    <g class="wall-clock"><circle cx="668" cy="128" r="17" fill="#fffdf5" stroke="#5a6273" stroke-width="3"/><path d="M668 128 L668 117 M668 128 L676 132" stroke="#2b2d42" stroke-width="2.5" stroke-linecap="round"/><circle cx="668" cy="128" r="1.8" fill="#2b2d42"/></g>
-    <g class="wall-art"><rect x="84" y="118" width="44" height="34" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><path d="M88 146 L100 132 L108 140 L116 128 L124 146 Z" fill="#7fae92"/><circle cx="118" cy="126" r="4" fill="#ffd166"/></g>
-    <g class="wall-art"><rect x="700" y="208" width="36" height="44" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><path d="M704 244 q10 -14 14 -6 q6 -12 14 6" stroke="#4cc9f0" stroke-width="2.5" fill="none"/></g>
-    <ellipse class="rug" cx="390" cy="588" rx="170" ry="16" fill="rgba(224,87,110,.10)"/>
-    <ellipse class="rug" cx="390" cy="588" rx="118" ry="11" fill="rgba(224,87,110,.08)"/>
-    <g class="room-plant"><path d="M52 556 q-10 -22 4 -36 q2 18 8 24 q-2 -22 10 -30 q4 20 2 34 Z" fill="#5a9e4b"/><rect x="46" y="552" width="26" height="20" rx="4" fill="#c96a4b"/></g>`;
-  }
-
   /* ----- inside: 85 Albert St ----- */
-  /* round 66: multi-floor dispatcher — main / girls' floor / our floor / rec room */
-  function homeInteriorSvg() {
-    const st = GameAPI.state;
-    const f = st.houseFloor || "main";
-    if (f === "two") return st.houseRoom ? roomSvg(st.houseRoom) : up2Svg();
-    if (f === "three") return st.houseRoom ? roomSvg(st.houseRoom) : up3Svg();
-    if (f === "base") return baseSvg();
-    return homeFloorMainSvg();
-  }
-
-  function homeFloorMainSvg() {
-    const st = GameAPI.state;
-    const r = st.room || { wall: 0, floor: 0, items: [] };
-    const wl = WALLS[r.wall] || WALLS[0], fl = FLOORS[r.floor] || FLOORS[0];
-    const night = st.night;
-    let wallPat = "";
-    if (wl.pat === "dots") { for (let y = 30; y < 440; y += 56) for (let x = 30; x < 760; x += 56) wallPat += `<circle cx="${x}" cy="${y}" r="6" fill="${wl.a}" opacity=".6"/>`; }
-    else if (wl.pat === "stripes") { for (let x = 10; x < 780; x += 48) wallPat += `<rect x="${x}" y="0" width="20" height="470" fill="${wl.a}" opacity=".5"/>`; }
-    let floorPat = "";
-    if (fl.pat === "wood") { for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="${fl.a}" stroke-width="4" opacity=".7"/>`; floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="${fl.a}" stroke-width="2.5" opacity=".5"/>`; }
-    else if (fl.pat === "tile") { for (let x = 0; x < 780; x += 70) floorPat += `<path d="M${x} 470 v170" stroke="${fl.a}" stroke-width="3"/>`; floorPat += `<path d="M0 545 h780" stroke="${fl.a}" stroke-width="3"/>`; }
-    else if (fl.pat === "checker") { for (let yy = 0; yy < 3; yy++) for (let x = 0; x < 13; x++) if ((x + yy) % 2) floorPat += `<rect x="${x * 60}" y="${470 + yy * 57}" width="60" height="57" fill="${fl.a}" opacity=".45"/>`; }
-    const has = (id) => (r.items || []).includes(id);
-    let fu = "";
-    if (has("rug")) fu += `<ellipse cx="480" cy="565" rx="170" ry="30" fill="#e8a13c" opacity=".85"/><ellipse cx="480" cy="565" rx="120" ry="20" fill="none" stroke="#c96a4b" stroke-width="5"/>`;
-    if (has("sofa")) fu += `
-      <rect x="392" y="416" width="196" height="60" rx="14" fill="#4cc9f0"/>
-      <rect x="384" y="456" width="212" height="48" rx="14" fill="#3aa8d0"/>
-      <rect x="376" y="440" width="24" height="64" rx="12" fill="#2f93b8"/>
-      <rect x="580" y="440" width="24" height="64" rx="12" fill="#2f93b8"/>
-      <path d="M490 456 v48" stroke="#2f93b8" stroke-width="4"/>
-      <rect x="400" y="504" width="10" height="16" fill="#7a5c48"/><rect x="570" y="504" width="10" height="16" fill="#7a5c48"/>`;
-    if (has("tv")) fu += `
-      <rect x="610" y="330" width="120" height="80" rx="6" fill="#2b2d42"/>
-      <rect x="618" y="338" width="104" height="64" rx="3" fill="${night ? "#31427a" : "#4cc9f0"}"/>
-      <path d="M628 380 q14 -16 28 0 q14 -16 28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`;
-    if (has("lamp")) fu += `
-      <circle cx="356" cy="330" r="34" fill="#ffe9a0" opacity="${night ? ".55" : ".35"}"/>
-      <path d="M336 310 L376 310 L368 344 L344 344 Z" fill="#ffd166"/>
-      <rect x="353" y="344" width="6" height="150" fill="#4a4a58"/>
-      <ellipse cx="356" cy="496" rx="22" ry="7" fill="#4a4a58"/>`;
-    if (has("plant")) fu += `
-      <path d="M736 480 h40 l-6 32 h-28 Z" fill="#c96a4b"/>
-      <ellipse cx="756" cy="464" rx="12" ry="20" fill="#5fae54"/>
-      <ellipse cx="742" cy="470" rx="10" ry="15" fill="#6dbb60" transform="rotate(-24 742 470)"/>
-      <ellipse cx="770" cy="470" rx="10" ry="15" fill="#6dbb60" transform="rotate(24 770 470)"/>`;
-    if (has("art")) fu += `
-      <rect x="410" y="96" width="84" height="66" rx="4" fill="#7a5c48"/>
-      <rect x="417" y="103" width="70" height="52" rx="2" fill="#fffdf5"/>
-      <text x="452" y="140" text-anchor="middle" font-size="30">🍁</text>`;
-    if (has("records")) fu += `
-      <rect x="240" y="488" width="64" height="38" rx="5" fill="#8a5a44"/>
-      <circle cx="262" cy="502" r="11" fill="#2b2d42"/><circle cx="262" cy="502" r="3.5" fill="#ef476f"/>
-      <rect x="286" y="480" width="4" height="14" fill="#4a4a58"/><circle cx="288" cy="478" r="4" fill="#4361ee"/>`;
-    if (has("fishtank")) fu += `
-      <rect x="150" y="488" width="56" height="40" rx="5" fill="#7fc8e8" opacity=".85" stroke="#4a4a58" stroke-width="3"/>
-      <path d="M160 508 q8 -8 16 0 q-8 8 -16 0 Z" fill="#ef476f"/><circle cx="192" cy="498" r="3" fill="#fff"/>
-      <path d="M156 524 h44" stroke="#5fae54" stroke-width="4"/>`;
-    if (st.pet) fu += `
-      <ellipse cx="660" cy="552" rx="52" ry="14" fill="#c96a4b"/>
-      <ellipse cx="660" cy="548" rx="42" ry="10" fill="#f2e2c4"/>
-      <g transform="translate(660 548) scale(0.85)">${dogSvg("ifdog")}</g>`;
-    return `
-    <rect width="780" height="470" fill="${wl.c}"/>${wallPat}
-    <rect y="470" width="780" height="170" fill="${fl.c}"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <rect x="36" y="180" width="96" height="290" rx="10" fill="#8a5a44" stroke="#6b4230" stroke-width="6"/>
-    <rect x="52" y="198" width="64" height="110" rx="6" fill="${night ? "#ffe9a0" : "#cfe8f7"}" stroke="#6b4230" stroke-width="4"/>
-    <circle cx="118" cy="345" r="6" fill="#ffd23e"/>
-    <text x="84" y="162" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="26" fill="#7a5c48">85</text>
-    <rect x="170" y="80" width="180" height="160" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="7"/>
-    <rect x="182" y="92" width="156" height="136" fill="${night ? "#2b3a67" : st.rain ? "#93a7bc" : "#cfe8f7"}"/>
-    ${night
-      ? `<circle cx="310" cy="116" r="11" fill="#fff8d6"/><circle cx="210" cy="110" r="2" fill="#fff"/><circle cx="245" cy="128" r="2" fill="#fff"/><circle cx="275" cy="106" r="2" fill="#fff"/>`
-      : `<circle cx="310" cy="116" r="13" fill="#ffd166"/><ellipse cx="225" cy="122" rx="24" ry="9" fill="#fff" opacity=".9"/>`}
-    <rect x="182" y="186" width="156" height="42" fill="${st.winter ? "#eef5fb" : night ? "#243055" : "#8fd07c"}"/>
-    <rect x="198" y="160" width="46" height="32" fill="${night ? "#3a3550" : "#f2e2c4"}"/><path d="M195 160 L221 142 L247 160 Z" fill="${night ? "#2c2840" : "#8a5a44"}"/>
-    <rect x="268" y="164" width="48" height="28" fill="${night ? "#3a3550" : "#dce8d9"}"/><path d="M265 164 L292 146 L319 164 Z" fill="${night ? "#2c2840" : "#6b6f8f"}"/>
-    ${night ? `<rect x="206" y="168" width="13" height="11" fill="#ffe9a0"/><rect x="280" y="170" width="13" height="11" fill="#ffe9a0"/>` : ""}
-    <path d="M270 92 v136 M182 160 h156" stroke="#fff" stroke-width="5"/>
-    ${ifWeatherBits(188, 98, 144, 124)}
-    <!-- cozy details: ceiling light, curtains, clock, shelf, coat rack, stairs, bowls -->
-    <rect x="386" y="0" width="8" height="20" fill="#7a5c48"/><circle cx="390" cy="34" r="17" fill="#fff6d8" stroke="#d9c4a4" stroke-width="4"/><circle cx="390" cy="34" r="30" fill="#ffe9a0" opacity=".25"/>
-    <rect x="160" y="66" width="200" height="7" rx="3" fill="#7a5c48"/>
-    <path d="M170 73 q-12 66 -4 175 l30 0 q-10 -104 4 -175 Z" fill="#e8a13c"/><path d="M170 73 q-6 66 0 175" stroke="#c9821f" stroke-width="3" fill="none" opacity=".6"/>
-    <path d="M350 73 q12 66 4 175 l-30 0 q10 -104 -4 -175 Z" fill="#e8a13c"/><path d="M350 73 q6 66 0 175" stroke="#c9821f" stroke-width="3" fill="none" opacity=".6"/>
-    <circle cx="530" cy="130" r="24" fill="#fffdf5" stroke="#7a5c48" stroke-width="5"/><path d="M530 130 L530 114 M530 130 L541 136" stroke="#5d4433" stroke-width="3" stroke-linecap="round"/><circle cx="530" cy="130" r="2.5" fill="#5d4433"/>
-    <rect x="140" y="150" width="44" height="34" rx="3" fill="#7a5c48"/><rect x="144" y="154" width="36" height="26" rx="2" fill="#fffdf5"/><text x="162" y="172" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#7a5c48">HOME</text>
-    <rect x="148" y="300" width="8" height="170" fill="#7a5c48"/><path d="M152 310 l-16 -10 M152 310 l16 -10 M152 330 l-14 -8 M152 330 l14 -8" stroke="#7a5c48" stroke-width="5" stroke-linecap="round"/><path d="M136 300 q-4 22 6 30" stroke="#4cc9f0" stroke-width="7" fill="none"/><circle cx="168" cy="322" r="9" fill="#ef476f"/><path d="M159 320 q9 -8 18 0" stroke="#c73e52" stroke-width="3" fill="none"/>
-    <rect x="600" y="430" width="150" height="40" rx="4" fill="#7a5c48"/><rect x="606" y="424" width="138" height="8" rx="3" fill="#5d4433"/>
-    ${["#ef476f", "#ffd166", "#06d6a0", "#4cc9f0", "#9a68e0", "#e8a13c"].map((c, i) => `<rect x="${612 + i * 21}" y="436" width="16" height="30" rx="2" fill="${c}"/>`).join("")}
-    <rect x="726" y="470" width="54" height="12" rx="3" fill="#c89b6c"/><rect x="740" y="452" width="40" height="12" rx="3" fill="#c89b6c"/><rect x="754" y="434" width="26" height="12" rx="3" fill="#c89b6c"/><path d="M726 470 L780 400" stroke="#7a5c48" stroke-width="6" stroke-linecap="round"/>
-    <rect x="404" y="212" width="96" height="8" rx="3" fill="#8a5a44"/>
-    <rect x="414" y="192" width="10" height="20" rx="2" fill="#4cc9f0"/><rect x="430" y="196" width="10" height="16" rx="2" fill="#ef476f"/><circle cx="456" cy="204" r="8" fill="#ffd166"/><rect x="472" y="198" width="14" height="14" rx="3" fill="#5fae54"/>
-    <g><rect x="190" y="440" width="140" height="28" rx="4" fill="#d9d4c8"/><path d="M200 442 v24 M214 442 v24 M228 442 v24 M242 442 v24 M256 442 v24 M270 442 v24 M284 442 v24 M298 442 v24 M312 442 v24" stroke="rgba(0,0,0,.15)" stroke-width="3"/></g>
-    <rect x="140" y="376" width="12" height="16" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/>
-    <!-- round 64: dollhouse detail pass — molding, second window, gallery wall, magazine rack, doormat -->
-    <rect y="0" width="780" height="9" fill="rgba(0,0,0,.10)"/><rect y="9" width="780" height="3" fill="rgba(255,255,255,.30)"/>
-    <rect x="386" y="58" width="122" height="7" rx="3" fill="#7a5c48"/>
-    <path d="M392 65 q-8 52 -2 99 l22 0 q-8 -50 0 -99 Z" fill="#e0576e"/><path d="M502 65 q8 52 2 99 l-22 0 q8 -50 0 -99 Z" fill="#e0576e"/>
-    <rect x="398" y="70" width="98" height="94" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="5"/>
-    <rect x="404" y="76" width="86" height="82" fill="${night ? "#2b3a67" : "#cfe8f7"}"/>
-    ${night ? `<circle cx="470" cy="94" r="8" fill="#fff8d6"/>` : `<ellipse cx="430" cy="96" rx="16" ry="6" fill="#fff" opacity=".9"/>`}
-    <rect x="404" y="134" width="86" height="24" fill="${st.winter ? "#eef5fb" : "#8fd07c"}"/>
-    <path d="M447 76 v82" stroke="#fff" stroke-width="4"/>
-    <rect x="560" y="92" width="40" height="32" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><circle cx="580" cy="104" r="6" fill="#ef476f"/><path d="M566 118 q8 -10 14 -4 q6 -8 14 4" stroke="#5a9e4b" stroke-width="2.5" fill="none"/>
-    <rect x="612" y="84" width="34" height="44" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><path d="M618 120 l10 -14 l7 8 l8 -12 l9 18" fill="#4cc9f0" opacity=".7"/><circle cx="638" cy="94" r="4" fill="#ffd166"/>
-    <rect x="712" y="96" width="44" height="30" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="734" y="117" text-anchor="middle" font-size="14">🐶</text>
-    <rect x="545" y="382" width="52" height="88" rx="4" fill="#7a5c48"/><rect x="551" y="390" width="40" height="24" rx="2" fill="#5d4433"/><rect x="551" y="420" width="40" height="24" rx="2" fill="#5d4433"/>
-    ${["#ef476f", "#ffd166", "#4cc9f0"].map((c, i) => `<rect x="${553 + i * 13}" y="394" width="10" height="18" rx="1.5" fill="${c}"/>`).join("")}
-    ${["#06d6a0", "#9a68e0", "#e8a13c"].map((c, i) => `<rect x="${553 + i * 13}" y="424" width="10" height="18" rx="1.5" fill="${c}"/>`).join("")}
-    <ellipse cx="92" cy="556" rx="42" ry="9" fill="#b07f4f"/><ellipse cx="92" cy="554" rx="34" ry="7" fill="#c89b6c"/>
-    <ellipse cx="152" cy="552" rx="11" ry="5" fill="#4361ee"/><ellipse cx="168" cy="554" rx="11" ry="5" fill="#4361ee"/>
-    <rect x="366" y="516" width="12" height="16" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><circle cx="372" cy="522" r="1.5" fill="#7a5c48"/><circle cx="372" cy="528" r="1.5" fill="#7a5c48"/>
-    <!-- round 65: picture ledge above the radiator + wall vent -->
-    <rect x="196" y="298" width="136" height="6" rx="3" fill="#7a5c48"/>
-    <rect x="204" y="272" width="26" height="26" rx="2" fill="#fffdf5" stroke="#8a5a44" stroke-width="2.5"/><circle cx="217" cy="282" r="5" fill="#4cc9f0"/><path d="M208 294 l7 -8 l5 5 l6 -7 l6 10" fill="#7fae92"/>
-    <rect x="240" y="278" width="20" height="20" rx="2" fill="#fffdf5" stroke="#8a5a44" stroke-width="2.5"/><text x="250" y="293" text-anchor="middle" font-size="11">🍁</text>
-    <rect x="270" y="270" width="30" height="28" rx="2" fill="#fffdf5" stroke="#8a5a44" stroke-width="2.5"/><circle cx="285" cy="284" r="7" fill="none" stroke="#e0576e" stroke-width="2.5"/><path d="M278 290 q7 -8 14 0" stroke="#e0576e" stroke-width="2" fill="none"/>
-    <path d="M310 304 q4 18 -2 30 M318 304 q8 14 4 26" stroke="#5fae54" stroke-width="3" fill="none"/><ellipse cx="310" cy="322" rx="4" ry="7" fill="#6dbb60" transform="rotate(-18 310 322)"/><ellipse cx="320" cy="318" rx="4" ry="7" fill="#5fae54" transform="rotate(14 320 318)"/><rect x="304" y="288" width="22" height="16" rx="3" fill="#c96a4b"/>
-    <rect x="690" y="320" width="28" height="30" rx="3" fill="#d9d4c8" stroke="#b5afa6" stroke-width="2"/><path d="M694 327 h20 M694 333 h20 M694 339 h20 M694 345 h20" stroke="#a9a297" stroke-width="2.5"/>
-    <!-- round 66: open-concept kitchen run + dining nook -->
-    <rect x="186" y="336" width="158" height="22" fill="#cfe0ea"/><path d="M186 347 h158" stroke="#b8ccd8" stroke-width="2"/>
-    <rect x="186" y="358" width="158" height="12" rx="3" fill="#e8e2d4" stroke="#cfc6b0" stroke-width="1.5"/>
-    <rect x="190" y="370" width="150" height="60" fill="#8a5a44"/><path d="M228 370 v60 M266 370 v60 M304 370 v60" stroke="#6b4230" stroke-width="3"/><circle cx="222" cy="400" r="2.5" fill="#ffd23e"/><circle cx="260" cy="400" r="2.5" fill="#ffd23e"/><circle cx="298" cy="400" r="2.5" fill="#ffd23e"/>
-    <rect x="200" y="360" width="38" height="8" rx="3" fill="#b8c4cc"/><path d="M219 358 v-10 q0 -5 5 -5 h7" stroke="#9aa2b5" stroke-width="3.5" fill="none"/>
-    <rect x="278" y="359" width="50" height="10" rx="3" fill="#3a3f4b"/><circle cx="290" cy="364" r="3" fill="#e5533d"/><circle cx="304" cy="364" r="3" fill="#e5533d"/><circle cx="318" cy="364" r="3" fill="#e5533d"/>
-    <rect x="336" y="318" width="40" height="152" rx="6" fill="#dfe6ee" stroke="#b8c4cc" stroke-width="3"/><path d="M336 368 h40" stroke="#b8c4cc" stroke-width="3"/><rect x="342" y="332" width="4" height="24" rx="2" fill="#9aa2b5"/><rect x="342" y="380" width="4" height="24" rx="2" fill="#9aa2b5"/><circle cx="360" cy="344" r="3.5" fill="#ef476f"/><rect x="356" y="392" width="9" height="7" rx="2" fill="#ffd166"/>
-    <rect x="276" y="12" width="4" height="26" fill="#7a5c48"/><path d="M262 52 L294 52 L288 38 L268 38 Z" fill="#e0576e"/><circle cx="278" cy="58" r="6" fill="#ffe9a0"/><circle cx="278" cy="56" r="13" fill="#ffe9a0" opacity=".25"/>
-    <ellipse cx="280" cy="498" rx="60" ry="13" fill="#c89b6c" stroke="#a9825e" stroke-width="3"/><rect x="276" y="498" width="8" height="46" fill="#a9825e"/><ellipse cx="280" cy="546" rx="16" ry="4" fill="#8a6a48"/>
-    <ellipse cx="262" cy="492" rx="7" ry="3" fill="#fff"/><path d="M262 490 q-2 -8 2 -10 M266 490 q4 -6 1 -10" stroke="#5fae54" stroke-width="2" fill="none"/><circle cx="264" cy="479" r="3" fill="#ef476f"/><circle cx="268" cy="477" r="2.5" fill="#ffd166"/>
-    <g><rect x="198" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="196" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="200" y="509" width="5" height="30" fill="#8a5a44"/><rect x="213" y="509" width="5" height="30" fill="#8a5a44"/></g>
-    <g><rect x="340" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="358" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="342" y="509" width="5" height="30" fill="#8a5a44"/><rect x="355" y="509" width="5" height="30" fill="#8a5a44"/></g>
-    ${st.done.familyPortrait ? `<rect x="608" y="238" width="64" height="76" rx="4" fill="#7a5c48" stroke="#e8a13c" stroke-width="3"/><rect x="614" y="244" width="52" height="64" rx="2" fill="#fffdf5"/><text x="640" y="272" text-anchor="middle" font-size="16">🧑‍🎨💛</text><text x="640" y="298" text-anchor="middle" font-size="14">🐶</text><text x="640" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#7a5c48">FAMILY</text>` : ""}
-    <ellipse cx="545" cy="560" rx="14" ry="5" fill="#4361ee"/><ellipse cx="545" cy="557" rx="10" ry="3.5" fill="#7fc8e8"/><ellipse cx="573" cy="562" rx="12" ry="4.5" fill="#e8a13c"/><ellipse cx="573" cy="559" rx="8" ry="3" fill="#b07f4f"/>
-    <rect x="138" y="290" width="10" height="14" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/>
-    <g transform="translate(565 558)">
-      <rect x="-7" y="-16" width="14" height="16" rx="2" fill="#7a5c48"/>
-      <path d="M0 -158 L40 -92 L24 -92 L52 -40 L32 -40 L58 -14 L-58 -14 L-32 -40 L-52 -40 L-24 -92 L-40 -92 Z" fill="${st.winter ? "#2f6b4f" : "#3a7d5c"}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
-      ${st.done.tree ? `<circle cx="0" cy="-162" r="8" fill="#ffd166" stroke="#e8a13c" stroke-width="2"/><circle cx="-16" cy="-66" r="5" fill="#ef476f"/><circle cx="18" cy="-52" r="5" fill="#4cc9f0"/><circle cx="-32" cy="-28" r="5" fill="#ffd166"/><circle cx="34" cy="-24" r="5" fill="#9a68e0"/><circle cx="2" cy="-100" r="5" fill="#ffd166"/><path d="M-46 -24 Q0 -34 46 -24" stroke="#ffd166" stroke-width="2.5" fill="none" opacity=".8"/><rect x="-46" y="-14" width="26" height="14" rx="3" fill="#e5533d"/><path d="M-33 -14 v14 M-46 -7 h26" stroke="#ffd166" stroke-width="2.5"/><rect x="20" y="-14" width="28" height="14" rx="3" fill="#4361ee"/><path d="M34 -14 v14 M20 -7 h28" stroke="#fff" stroke-width="2.5"/>` : `<text x="0" y="-70" text-anchor="middle" font-size="12" opacity=".7">🎄</text>`}
-    </g>
-    ${fu}`;
-  }
-
   /* ----- inside: the backyard at 85 Albert St ----- */
-  function backyardSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const garden = st.done.garden;
-    const harvested = st.done.harvest;
-    let patch = "";
-    if (garden) {
-      patch = harvested
-        ? `<rect x="196" y="500" width="150" height="52" rx="8" fill="#8a5a44"/><path d="M204 508 h134 M204 524 h134 M204 540 h134" stroke="#6b4230" stroke-width="3"/>
-           ${[216, 246, 276, 306, 330].map((px) => `<path d="M${px} 500 q-3 -14 0 -20 q3 6 0 20" stroke="#5fae54" stroke-width="4" fill="none"/><circle cx="${px}" cy="478" r="5" fill="#e8a13c"/>`).join("")}`
-        : `<rect x="196" y="500" width="150" height="52" rx="8" fill="#8a5a44"/><path d="M204 508 h134 M204 524 h134 M204 540 h134" stroke="#6b4230" stroke-width="3"/>
-           ${[216, 246, 276, 306, 330].map((px) => `<path d="M${px} 500 q-2 -10 0 -14 q2 4 0 14" stroke="#6dbb60" stroke-width="3.5" fill="none"/>`).join("")}`;
-    }
-    return `
-    <rect width="780" height="470" fill="${night ? "#2b3a67" : st.rain ? "#93a7bc" : "#bfe3f7"}"/>
-    ${night ? `<circle cx="680" cy="80" r="26" fill="#fff8d6"/><circle cx="120" cy="60" r="2" fill="#fff"/><circle cx="300" cy="40" r="2" fill="#fff"/><circle cx="500" cy="90" r="2" fill="#fff"/>`
-      : `<circle cx="690" cy="76" r="34" fill="#ffd166"/><g fill="#fff" opacity=".9"><ellipse cx="180" cy="80" rx="44" ry="15"/><ellipse cx="420" cy="56" rx="34" ry="12"/></g>`}
-    <!-- round 136: the real Waterloo Park beyond the fence — clocktower, Silver Lake, treeline, Perimeter & the Clay & Glass Gallery -->
-    <g>
-      <path d="M170 430 v-64 q30 -34 62 -6 q26 -40 60 -10 q30 -36 64 -4 q26 -30 58 -2 q34 -38 66 -6 q28 -30 60 0 q30 -34 62 -4 q26 -28 58 2 q30 -30 60 -2 v94 Z" fill="${night ? "#2e4a38" : st.winter ? "#a8c4b4" : "#6fae62"}"/>
-      <ellipse cx="290" cy="398" rx="96" ry="16" fill="${night ? "#3a5a80" : st.winter ? "#dcecf5" : "#7fc8e8"}"/>
-      <path d="M222 396 q30 -6 60 0 M290 402 q34 -6 66 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".65"/>
-      ${st.winter
-        ? `<g><circle cx="262" cy="392" r="3.4" fill="#e0576e"/><path d="M262 395 v6 M258 401 l4 -2 M266 401 l-4 -2" stroke="#5d4433" stroke-width="1.6" fill="none"/><circle cx="322" cy="396" r="3.4" fill="#4361ee"/><path d="M322 399 v6 M318 405 l4 -2 M326 405 l-4 -2" stroke="#5d4433" stroke-width="1.6" fill="none"/></g>`
-        : `<circle cx="258" cy="390" r="4" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="262" cy="388" r="2.6" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="326" cy="392" r="4" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="330" cy="390" r="2.6" fill="${night ? "#2b3a55" : "#5d4433"}"/>`}
-      <text x="290" y="378" text-anchor="middle" font-family="Arial" font-size="6.4" font-weight="bold" fill="#fffdf5" opacity=".92">SILVER LAKE</text>
-      <g>
-        <rect x="520" y="212" width="46" height="160" fill="${night ? "#7a4230" : "#a5552e"}" stroke="${night ? "#5d3226" : "#8a4525"}" stroke-width="3"/>
-        <rect x="528" y="252" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/><rect x="550" y="252" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/>
-        <rect x="528" y="300" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/><rect x="550" y="300" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/>
-        <path d="M514 212 L543 168 L572 212 Z" fill="${night ? "#4a3626" : "#6b4230"}"/>
-        <rect x="541" y="150" width="4" height="20" fill="#c9a227"/><circle cx="543" cy="146" r="4" fill="#ffd166"/>
-        <circle cx="543" cy="234" r="15" fill="#fffdf5" stroke="#5d4433" stroke-width="3"/>
-        <path d="M543 234 L543 224 M543 234 L550 238" stroke="#5d4433" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-      <g>
-        <rect x="400" y="368" width="86" height="40" rx="3" fill="${night ? "#4a4258" : "#d9c8a8"}" stroke="${night ? "#3a3448" : "#b8a888"}" stroke-width="2.5"/>
-        ${[0, 1, 2, 3].map((i) => `<rect x="${408 + i * 20}" y="374" width="12" height="10" fill="${night ? "#ffe9a0" : "#8fb8d8"}" opacity=".9"/>`).join("")}
-        <text x="443" y="398" text-anchor="middle" font-family="Arial" font-size="6" font-weight="bold" fill="${night ? "#ffe9a0" : "#5d4433"}">PERIMETER INSTITUTE</text>
-      </g>
-      <g>
-        <rect x="610" y="376" width="80" height="32" rx="3" fill="${night ? "#3f4a58" : "#b8ccd8"}" stroke="${night ? "#333d4a" : "#9db8d2"}" stroke-width="2.5"/>
-        <rect x="618" y="382" width="64" height="12" fill="${night ? "#ffd166" : "#7fc8e8"}" opacity=".8"/>
-        <text x="650" y="403" text-anchor="middle" font-family="Arial" font-size="5.6" font-weight="bold" fill="${night ? "#cfe3f5" : "#2b3a4a"}">CLAY &amp; GLASS GALLERY</text>
-      </g>
-      <g><rect x="208" y="380" width="10" height="50" fill="#6b4230"/><circle cx="213" cy="366" r="24" fill="${night ? "#33543f" : st.winter ? "#cfe0d4" : "#4f9e4f"}"/><circle cx="196" cy="378" r="16" fill="${night ? "#2e4a38" : st.winter ? "#bcd4c4" : "#5fae54"}"/></g>
-      <g><rect x="722" y="386" width="9" height="44" fill="#6b4230"/><circle cx="726" cy="372" r="20" fill="${night ? "#33543f" : st.winter ? "#cfe0d4" : "#4f9e4f"}"/></g>
-    </g>
-    <rect y="430" width="780" height="210" fill="${night ? "#4e7a52" : st.winter ? "#e9f2f7" : "#8fd07c"}"/>
-    <path d="M0 430 h780" stroke="rgba(0,0,0,.15)" stroke-width="6"/>
-    <!-- house side wall + back door -->
-    <rect x="0" y="120" width="170" height="310" fill="#cfe0f0" stroke="#9db8d2" stroke-width="4"/>
-    <path d="M0 160 h170 M0 220 h170 M0 280 h170 M0 340 h170 M0 400 h170" stroke="#b8cfe4" stroke-width="3"/>
-    <rect x="52" y="240" width="76" height="190" rx="6" fill="#5a5e7a" stroke="#494d63" stroke-width="5"/>
-    <rect x="64" y="256" width="52" height="70" rx="4" fill="${night ? "#ffe9a0" : "#cfe8f7"}" stroke="#494d63" stroke-width="3"/>
-    <circle cx="116" cy="350" r="5" fill="#ffd23e"/>
-    <text x="90" y="224" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#5a5e7a">85</text>
-    <rect x="40" y="430" width="100" height="10" rx="3" fill="#b5afa6"/>
-    <!-- picket fence -->
-    ${Array.from({ length: 26 }, (_, i) => `<g><rect x="${190 + i * 23}" y="368" width="14" height="72" rx="3" fill="#f2ead8" stroke="#d9cbb0" stroke-width="2"/><path d="M${190 + i * 23} 368 L${197 + i * 23} 356 L${204 + i * 23} 368 Z" fill="#f2ead8" stroke="#d9cbb0" stroke-width="2"/></g>`).join("")}
-    <path d="M190 388 h598 M190 420 h598" stroke="#e8ddc4" stroke-width="6"/>
-    <!-- string lights from house to fence -->
-    <path d="M150 250 Q420 330 700 372" stroke="#4a4a58" stroke-width="2" fill="none"/>
-    ${Array.from({ length: 8 }, (_, i) => {
-      const t = (i + 1) / 9;
-      const lx = (1 - t) * (1 - t) * 150 + 2 * (1 - t) * t * 420 + t * t * 700;
-      const ly = (1 - t) * (1 - t) * 250 + 2 * (1 - t) * t * 330 + t * t * 372;
-      const cols = night ? ["#ffd166", "#ffe9a0", "#ffd166", "#ffe9a0"] : ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0"];
-      return `<circle class="bulb" cx="${lx.toFixed(1)}" cy="${(ly + 6).toFixed(1)}" r="4" fill="${cols[i % 4]}"${night ? ` opacity=".95"` : ""}/>`;
-    }).join("")}
-    <!-- garden patch -->
-    ${patch}
-    <rect x="190" y="486" width="162" height="10" rx="4" fill="#a9825e"/>
-    <!-- swing set -->
-    <g transform="translate(450 552)">
-      <path d="M-52 0 L-30 -110 L30 -110 L52 0" stroke="#4361ee" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M-34 -110 h68" stroke="#4361ee" stroke-width="7" stroke-linecap="round"/>
-      <path d="M-16 -110 v74 M16 -110 v74" stroke="#7a5c48" stroke-width="3.5"/>
-      <rect x="-22" y="-38" width="44" height="9" rx="4" fill="#e5533d"/>
-    </g>
-    <!-- birdbath -->
-    <g transform="translate(560 552)">
-      <rect x="-5" y="-46" width="10" height="46" fill="#cfd8e3"/>
-      <ellipse cx="0" cy="-50" rx="26" ry="8" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="3"/>
-      <ellipse cx="0" cy="-52" rx="18" ry="5" fill="#7fc8e8"/>
-      <g transform="translate(10 -60)"><ellipse cx="0" cy="0" rx="7" ry="5.5" fill="#9a68e0"/><circle cx="5" cy="-4" r="4" fill="#9a68e0"/><path d="M8.5 -4 l4 1.5 l-4 1.5 Z" fill="#e8a13c"/><circle cx="6" cy="-4.5" r="1" fill="#fff"/></g>
-    </g>
-    <!-- clothes line -->
-    <g transform="translate(650 552)">
-      <rect x="-56" y="-120" width="6" height="120" fill="#7a5c48"/><rect x="50" y="-120" width="6" height="120" fill="#7a5c48"/>
-      <path d="M-53 -116 Q0 -100 53 -116" stroke="#7a5c48" stroke-width="3" fill="none"/>
-      <rect x="-38" y="-112" width="24" height="34" rx="3" fill="#4cc9f0"/><rect x="-6" y="-108" width="24" height="40" rx="3" fill="#ffd166"/><rect x="26" y="-112" width="22" height="30" rx="3" fill="#ef476f"/>
-      <circle cx="-26" cy="-114" r="3" fill="#7a5c48"/><circle cx="6" cy="-110" r="3" fill="#7a5c48"/><circle cx="37" cy="-114" r="3" fill="#7a5c48"/>
-    </g>
-    <!-- round 66: kidney pool + waterloo park gate -->
-    <g><path d="M230 592 q14 -28 96 -30 q96 -2 132 18 q26 14 4 32 q-28 22 -124 20 q-96 -2 -112 -22 q-8 -10 4 -18 Z" fill="#7fc8e8" stroke="#4f9fc4" stroke-width="4"/>
-      <path d="M262 590 q40 -10 84 -4 M300 606 q50 -8 96 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
-      <circle cx="380" cy="592" r="13" fill="none" stroke="#e5533d" stroke-width="7"/><path d="M373 585 l6 5 M387 585 l-6 5" stroke="#fff" stroke-width="3"/>
-      <path d="M236 578 v-20 q0 -6 6 -6 M252 578 v-20 q0 -6 6 -6" stroke="#cfd8e3" stroke-width="4" fill="none"/><path d="M242 560 h10 M242 568 h10" stroke="#cfd8e3" stroke-width="3"/></g>
-    <!-- round 140: summer kit by the pool — umbrella, beach ball, cooler -->
-    ${!st.winter && !st.rain ? `<g><path d="M300 614 V538" stroke="#7a5c48" stroke-width="5"/><path d="M252 546 q48 -36 96 0 Z" fill="#ef476f"/><path d="M276 539 q24 -18 48 0" stroke="#fffdf5" stroke-width="5" fill="none"/><circle cx="270" cy="600" r="9" fill="#fffdf5" stroke="#d9cbb0" stroke-width="1.5"/><path d="M270 591 a9 9 0 0 1 9 9 h-9 Z" fill="#4361ee"/><path d="M270 600 h-9 a9 9 0 0 1 4 -7.8 Z" fill="#ffd166"/><rect x="192" y="600" width="32" height="22" rx="4" fill="#e5533d"/><rect x="192" y="596" width="32" height="8" rx="3" fill="#fffdf5"/><rect x="204" y="604" width="8" height="6" rx="2" fill="#ffd166"/></g>` : ""}
-    <g><rect x="496" y="576" width="72" height="10" rx="5" fill="#4361ee"/><path d="M502 586 v18 M560 586 v18" stroke="#4361ee" stroke-width="5"/><path d="M568 576 l14 -22 l8 4 l-14 22 Z" fill="#4361ee"/></g>
-    <g><rect x="492" y="372" width="100" height="26" rx="5" fill="#5a9e4b"/><text x="542" y="389" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" font-family="Arial">WATERLOO PARK →</text></g>
-    <!-- dog house -->
-    ${st.pet ? `<g transform="translate(730 552)">
-      <rect x="-32" y="-52" width="64" height="52" rx="6" fill="#c96a4b"/>
-      <path d="M-40 -52 L0 -84 L40 -52 Z" fill="#8a5a44"/>
-      <path d="M-14 0 v-30 q14 -12 28 0 v30 Z" fill="#5d4433"/>
-      <text x="0" y="-58" text-anchor="middle" font-size="11">🐶</text>
-    </g>` : ""}
-    <!-- flower pots + welcome mat -->
-    <g transform="translate(200 596)"><rect x="-14" y="-18" width="28" height="18" rx="3" fill="#c96a4b"/><circle cx="-7" cy="-22" r="6" fill="#ef476f"/><circle cx="7" cy="-24" r="6" fill="#ffd166"/></g>
-    <rect x="188" y="446" width="74" height="14" rx="4" fill="#b98a5a"/><text x="225" y="456.5" text-anchor="middle" font-size="8" fill="#5d4433">welcome</text>
-    ${st.rain ? `<g opacity=".8">${Array.from({ length: 14 }, (_, i) => `<line x1="${30 + i * 55}" y1="${(i * 67) % 200}" x2="${24 + i * 55}" y2="${((i * 67) % 200) + 18}" stroke="#dbe9f5" stroke-width="2.5"/>`).join("")}</g>` : ""}
-    ${st.winter ? `<path d="M0 430 h780" stroke="#fff" stroke-width="10" opacity=".7"/>${Array.from({ length: 10 }, (_, i) => `<circle cx="${60 + i * 74}" cy="${440 + (i % 3) * 14}" r="4" fill="#fff" opacity=".8"/>`).join("")}` : ""}`;
-  }
-
   function backyardHotspots() {
     const st = GameAPI.state;
     return [

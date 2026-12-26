@@ -5,114 +5,128 @@
    ========================================================= */
 
 (function () {
-  const W = 15600, VIEW = 1386, FEET = 560; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
+  const W = 29120, VIEW = 1386, FEET = 560; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
   /* people are drawn to match the doors on the street, and larger inside a room */
-  const SCALE = 0.29, ROOM_SCALE = 0.75;
+  const SCALE = 0.26, ROOM_SCALE = 0.52;
   const $ = (s) => document.querySelector(s);
 
   let built = false, rafId = null, lastT = 0, modeOn = false;
-  const player = { x: 911, dir: 1 };
+  const player = { x: 1898, dir: 1 };
   const keys = { left: false, right: false };
-  let dogX = 850, dogDir = 1, mmMarker = null;
+  let dogX = 1838, dogDir = 1, mmMarker = null;
 
   const SPOTS = [
-    { id: "home",     x: 911,  icon: "🏠", label: "Home — 85 Albert St", game: "home" },
-    { id: "wpl",      x: 1280,  icon: "📚", label: "Waterloo Public Library — 35 Albert St", game: "library" },
-    { id: "bike",     x: 1520,  icon: "🚲", label: "Willis Wheels — Bike Rental", game: "bike" },
-    { id: "bus",      x: 2660, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
-    /* round 113: King St N now reads in REAL street order — walk east and you
-       walk south: 272 Morty's & MacGregor (north end) first, then 114 Ethel's,
-       109 Tim Hortons, 90 Caesar, 84/85, the Huether (59), 51 Daldongnae,
-       46 Princess Twin, 35/32, Seven Shores (10 Regina), down to Watami 14 &
-       Ajisen 15 at the King St S / Public Square seam. */
-    { id: "cafe",     x: 7114, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
-    { id: "boutique", x: 5565, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
-    { id: "ethels", x: 3716, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
-    { id: "macgregor", x: 3462, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
-    { id: "logschool", x: 14340, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
-    { id: "roost", x: 4584, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
-    { id: "rebel", x: 4772, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
-    { id: "secondcup", x: 3050, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
-    { id: "madras", x: 7970, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
-    { id: "crown", x: 5380, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
-    { id: "rosies", x: 7750, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
-    { id: "plutus", x: 3215, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
-    { id: "longhaul", x: 7282, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
-    { id: "loloan", x: 2425, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
-    { id: "leeandme", x: 8712, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
-    { id: "midnightrun", x: 4393, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
-    { id: "carryon", x: 6537, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
-    { id: "poppy", x: 6355, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
-    { id: "caesar1858", x: 4205, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
-    { id: "bell", x: 10010, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
-    { id: "triad", x: 10420, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
-    { id: "laureltrail", x: 14565, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
-    { id: "oldfirehall", x: 6200, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
-    { id: "abeerb", x: 7550, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
-    { id: "mortys", x: 2850, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
-    { id: "carnegie", x: 1830, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
-    { id: "laurier", x: 352, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
-    { id: "seven",    x: 6735, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
-    { id: "watami",   x: 6933, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
-    { id: "daldongnae", x: 5758, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
-    { id: "hotel",    x: 5076, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
-    { id: "jazzroom", x: 5240, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
-    { id: "mill",     x: 13440, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
-    { id: "ionride",  x: 10600, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
-    { id: "splash",   x: 12230, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
-    { id: "fish",     x: 12560, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
-    { id: "icecream", x: 8532, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
-    { id: "mural",    x: 15185, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
-    { id: "busker",   x: 9865, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
-    { id: "ion",      x: 10240, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
-    { id: "market",   x: 11450, icon: "🍅", label: "Farmers' Market Scavenger Hunt", game: "market" },
-    { id: "farm",     x: 13990, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
-    { id: "dogpark", x: 13160,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
-    { id: "books",    x: 9670,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
-    { id: "cityhall", x: 8965,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
-    { x: 8140, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
-    { id: "timhortons", x: 4000, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
-    { id: "starbucks", x: 9427, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
-    { id: "wordsworth", x: 9224, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
-    { id: "princesstwin", x: 5984, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
-    { id: "kiosk",     x: 2545,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
-    { id: "cgarden",  x: 12010,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
-    { id: "kci",      x: 11078,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
+    { id: "home",     x: 1898,  icon: "🏠", label: "Home — 85 Albert St", game: "home" },
+    { id: "wpl",      x: 325,  icon: "📚", label: "Waterloo Public Library — 35 Albert St", game: "library" },
+    { id: "bike",     x: 650,  icon: "🚲", label: "Willis Wheels — Bike Rental", game: "bike" },
+    { id: "bus",      x: 3350, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
+    /* round 145: the street is one true loop (see scripts/street/layout.py): Albert St heading north, down the
+       east side of King St, Regina St, then back up the west side of King St and home through Waterloo Park.
+       Every building stands beside its real neighbours. */
+    { id: "cafe",     x: 8350, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
+    { id: "boutique", x: 13120, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
+    { id: "ethels", x: 4320, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
+    { id: "macgregor", x: 22510, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
+    { id: "logschool", x: 23990, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
+    { id: "roost", x: 21530, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
+    { id: "rebel", x: 5160, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
+    { id: "secondcup", x: 23080, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
+    { id: "madras", x: 17200, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
+    { id: "crown", x: 5560, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
+    { id: "rosies", x: 16468, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
+    { id: "plutus", x: 22870, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
+    { id: "longhaul", x: 7462, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
+    { id: "loloan", x: 20205, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
+    { id: "leeandme", x: 13394, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
+    { id: "midnightrun", x: 4855, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
+    { id: "carryon", x: 6782, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
+    { id: "poppy", x: 19140, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
+    { id: "caesar1858", x: 4684, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
+    { id: "bell", x: 14780, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
+    { id: "triad", x: 15670, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
+    { id: "laureltrail", x: 28090, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
+    { id: "oldfirehall", x: 18730, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
+    { id: "abeerb", x: 16232, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
+    { id: "mortys", x: 3770, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
+    { id: "carnegie", x: 950, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
+    { id: "laurier", x: 2540, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
+    { id: "seven",    x: 7209, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
+    { id: "watami",   x: 8125, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
+    { id: "daldongnae", x: 19735, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
+    { id: "hotel",    x: 20597, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
+    { id: "jazzroom", x: 20951, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
+    { id: "mill",     x: 26297, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
+    { id: "ionride",  x: 15850, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
+    { id: "splash",   x: 25215, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
+    { id: "fish",     x: 25640, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
+    { id: "icecream", x: 13786, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
+    { id: "mural",    x: 28520, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
+    { id: "busker",   x: 14620, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
+    { id: "ion",      x: 15490, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
+    { id: "market",   x: 15150, icon: "🍅", label: "Farmers' Market Scavenger Hunt", game: "market" },
+    { id: "farm",     x: 24320, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
+    { id: "dogpark", x: 24920,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
+    { id: "books",    x: 14460,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
+    { id: "cityhall", x: 11695,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
+    { x: 14010, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
+    { id: "timhortons", x: 22055, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
+    { id: "starbucks", x: 12865, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "wordsworth", x: 10575, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
+    { id: "princesstwin", x: 6445, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
+    { id: "kiosk",     x: 3495,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
+    { id: "cgarden",  x: 23730,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
+    { id: "kci",      x: 12280,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
     /* prompt 7: the corner that leads to the King Street North scene (no id — not a passport door) */
-    { x: 3850, icon: "🧭", label: "King Street North — turn the corner", game: "kingnorth" },
+    { x: 3158, icon: "🧭", label: "King Street North — turn the corner", game: "kingnorth" },
+    /* round 145: the street loops, so both sides of King St are here. Each real cross street has a zebra
+       crossing to the other side, and the Laurel Trail comes back out at Erb & Albert (no ids: not doors) */
+    { x: 3215, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 23295 },
+    { x: 23295, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 3215 },
+    { x: 4090, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 22230 },
+    { x: 22230, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 4090 },
+    { x: 6000, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 20380 },
+    { x: 20380, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 6000 },
+    { x: 7034, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 18630 },
+    { x: 18630, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 7034 },
+    { x: 8915, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 17045 },
+    { x: 17045, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 8915 },
+    { x: 10685, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 13275 },
+    { x: 13275, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 10685 },
+    { x: 74, icon: "🥾", label: "Erb & Albert — cut through to the Laurel Trail", game: "cross", to: 29030 },
+    { x: 29030, icon: "🏠", label: "The trail loops home — Erb & Albert", game: "cross", to: 74 },
   ];
 
-  const RINK_SPOT = { id: "rink", x: 8290, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
+  const RINK_SPOT = { id: "rink", x: 14190, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
   const WINTER_SPOTS = [
-    { id: "snowcone", x: 4298, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
-    { id: "sled", x: 11850, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
+    { id: "snowcone", x: 4218, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
+    { id: "sled", x: 23545, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
   ];
-  const HOLIDAY_SPOT = { id: "holidayMarket", x: 8462, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
+  const HOLIDAY_SPOT = { id: "holidayMarket", x: 14352, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
 
   /* ---------------- quest system ---------------- */
   function questSpots() {
     const st = GameAPI.state, out = [];
-    if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 11215, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
+    if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 14920, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
     if (st.qIdx === 1) {
-      if (!st.qPages.includes("ion")) out.push({ x: 10090, icon: "🎵", label: "A music page!", qid: "page-ion", mid: "qm-ion" });
-      if (!st.qPages.includes("mill")) out.push({ x: 13660, icon: "🎵", label: "A music page!", qid: "page-mill", mid: "qm-mill" });
-      if (!st.qPages.includes("home")) out.push({ x: 822, icon: "🎵", label: "A music page!", qid: "page-home", mid: "qm-home" });
+      if (!st.qPages.includes("ion")) out.push({ x: 15418, icon: "🎵", label: "A music page!", qid: "page-ion", mid: "qm-ion" });
+      if (!st.qPages.includes("mill")) out.push({ x: 26456, icon: "🎵", label: "A music page!", qid: "page-mill", mid: "qm-mill" });
+      if (!st.qPages.includes("home")) out.push({ x: 2070, icon: "🎵", label: "A music page!", qid: "page-home", mid: "qm-home" });
     }
-    if (st.qIdx === 2 && st.winter && st.qSnow < 3) out.push({ x: 2150, icon: "⛄", label: "Build the Snow King", qid: "snow", mid: "qm-snow" });
+    if (st.qIdx === 2 && st.winter && st.qSnow < 3) out.push({ x: 1330, icon: "⛄", label: "Build the Snow King", qid: "snow", mid: "qm-snow" });
     return out;
   }
 
   function questMarkers() {
     const m = (id, x, e, cy = 440) => `<g id="${id}" class="qmarker" style="display:none"><circle cx="${x}" cy="${cy}" r="25" fill="rgba(255,255,255,.82)" stroke="#ffd166" stroke-width="3"/><text x="${x}" y="${cy + 10}" text-anchor="middle" font-size="26">${e}</text></g>`;
-    return m("qm-cat", 11215, "🐈") + m("qm-ion", 10090, "🎵") + m("qm-mill", 13660, "🎵") +
-      m("qm-home", 822, "🎵") + m("qm-snow", 2150, "⛄", 330) +
+    return m("qm-cat", 14920, "🐈") + m("qm-ion", 15418, "🎵") + m("qm-mill", 26456, "🎵") +
+      m("qm-home", 2070, "🎵") + m("qm-snow", 1330, "⛄", 330) +
       /* prompt 5: a gently bobbing arrow over the neighbour until quest 1 starts */
-      `<g id="qm-neighbour" style="display:none"><text x="740" y="${FEET - 176}" text-anchor="middle" font-size="26">👇</text></g>`;
+      `<g id="qm-neighbour" style="display:none"><text x="1640" y="${FEET - 176}" text-anchor="middle" font-size="26">👇</text></g>`;
   }
 
   function questBannerText() {
     const st = GameAPI.state;
-    if (st.qIdx === 0 && st.qStep === 0) return "👋 Your neighbour looks worried — say hello, just west of your door";
+    if (st.qIdx === 0 && st.qStep === 0) return "👋 Your neighbour looks worried — say hello, just left of your door";
     if (st.qIdx === 0 && st.qStep === 1) return "🧶 Quest 1 · Bitsy Got Loose — find Bitsy 🐈 near the Farmers' Market";
     if (st.qIdx === 0 && st.qStep === 2) return "🧶 Quest 1 · Bitsy Got Loose — bring Bitsy home to 85 Albert St 🏠";
     if (st.qIdx === 1) return `🎵 Quest 2 · The Lost Sheet Music — pages found: ${st.qPages.length}/3 (ION station · Grist Mill · Albert St)`;
@@ -364,39 +378,39 @@
     extra: "none", eyeColor: "#4a90d9", bg: 0 };
 
   const NPCS = [
-    { x: 740, emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
-    { x: 6640, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
-    { x: 8400, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
-    { x: 10740, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
-    { x: 13030, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
-    { x: 13570, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
-    { x: 4100, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
-    { x: 2050, emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
-    { x: 12850, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
-    { x: 500, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
+    { x: 1640, emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
+    { x: 7139, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
+    { x: 14360, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
+    { x: 15960, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
+    { x: 26080, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
+    { x: 26174, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
+    { x: 4440, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
+    { x: 1440, emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
+    { x: 25780, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
+    { x: 2700, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
   ];
 
   /* round 69: daily routines — every local patrols their patch of Uptown.
      They freeze when you're near, so a hello is never missed. */
   const NPC_ROUTINES = [
-    { min: 700, max: 785, speed: 22 },   // 👋 the Albert St neighbour strolls the block (round 116: east of the new Laurier campus)
-    { min: 6600, max: 6680, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
-    { min: 8370, max: 8440, speed: 20 }, // 🎪 square walker
-    { min: 10690, max: 10790, speed: 17 }, // 🚊 ION platform pacing
-    { min: 12990, max: 13070, speed: 19 }, // 🦆 lake loop walker
-    { min: 13530, max: 13610, speed: 16 }, // 🌾 mill historic-society regular
-    { min: 4060, max: 4145, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
-    { min: 1995, max: 2085,  speed: 15 }, // 🎧 the band's practice loop down Albert St
-    { min: 12740, max: 12960, speed: 34 }, // 🏃 the Silver Lake morning jogger
-    { min: 440, max: 545, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
+    { min: 1595, max: 1685, speed: 22 },   // 👋 the Albert St neighbour strolls the block (round 116: east of the new Laurier campus)
+    { min: 7099, max: 7174, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
+    { min: 14325, max: 14395, speed: 20 }, // 🎪 square walker
+    { min: 15910, max: 16010, speed: 17 }, // 🚊 ION platform pacing
+    { min: 26040, max: 26120, speed: 19 }, // 🦆 lake loop walker
+    { min: 26150, max: 26220, speed: 16 }, // 🌾 mill historic-society regular
+    { min: 4415, max: 4485, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
+    { min: 1410, max: 1485,  speed: 15 }, // 🎧 the band's practice loop down Albert St
+    { min: 25670, max: 25890, speed: 34 }, // 🏃 the Silver Lake morning jogger
+    { min: 2640, max: 2750, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
   ];
   const npcWalk = NPCS.map((n, i) => ({ x: n.x, dir: i % 2 ? -1 : 1, ...NPC_ROUTINES[i] }));
 
   /* prompt 8: three townspeople with a day spot, an evening spot and an evening line */
   const EVENING_NPCS = {
-    0: { x: 800, line: "🌆 Evenings on Albert are the best — the windows glow and everybody says goodnight from their porch." },
-    2: { x: 8205, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
-    6: { x: 3560, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
+    0: { x: 1680, line: "🌆 Evenings on Albert are the best — the windows glow and everybody says goodnight from their porch." },
+    2: { x: 14105, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
+    6: { x: 4986, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
   };
 
   function npcRoutine(dt) {
@@ -490,7 +504,7 @@
   function openLaurier() {
     showModal(`<div class="result"><div class="big-emoji">🎓🔬</div>
       <h2>Wilfrid Laurier University</h2>
-      <p class="mini-sub">The <b>Science Building — 75 University Ave W</b>, watching over the west end of Albert St. Laurier began in 1911 as the Evangelical Lutheran Seminary of Canada → <b>Waterloo College</b> (1924) → Waterloo Lutheran University (1960) → <b>Wilfrid Laurier University</b> (1973). The Science Building opened in <b>January 1995</b> and heads the Faculty of Science.</p>
+      <p class="mini-sub">The <b>Science Building — 75 University Ave W</b>, watching over the north end of Albert St. Laurier began in 1911 as the Evangelical Lutheran Seminary of Canada → <b>Waterloo College</b> (1924) → Waterloo Lutheran University (1960) → <b>Wilfrid Laurier University</b> (1973). The Science Building opened in <b>January 1995</b> and heads the Faculty of Science.</p>
       <button class="big-btn" id="laur-sperling">🚪 Visit Dr. Sperling's office</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="laur-tour">🏛️ The atrium &amp; eleven departments</button>
@@ -623,60 +637,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function rebelSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#191527" : "#241f33";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#4a3624"}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="#ffd166">💿 REBEL REBEL</text>
-    <text x="390" y="66" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ff6fa5">VINYL · VINTAGE · 78 KING ST N · UPTOWN WATERLOO</text>
-    <!-- posters -->
-    ${[[120, 120, "#ef476f", "🎷"], [250, 108, "#4cc9f0", "🎸"], [520, 112, "#06d6a0", "📻"], [650, 124, "#9a68e0", "👗"]].map(([px, py, c, e]) => `<g><rect x="${px - 26}" y="${py - 26}" width="52" height="52" rx="4" fill="${c}" opacity=".85" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py + 8}" text-anchor="middle" font-size="20">${e}</text></g>`).join("")}
-    <!-- the listening station: counter, turntable, speakers -->
-    <g>
-      <rect x="40" y="380" width="190" height="14" rx="5" fill="#7a5c3e"/>
-      <rect x="48" y="394" width="174" height="116" rx="6" fill="#5d452c" stroke="#4a3624" stroke-width="3"/>
-      <rect x="70" y="352" width="86" height="28" rx="6" fill="#2b2d42"/>
-      <circle cx="113" cy="366" r="12" fill="#101018" stroke="#ffd166" stroke-width="2"/>
-      <circle cx="113" cy="366" r="3" fill="#ff6fa5"/>
-      <path d="M150 356 l14 8" stroke="#d8d8e2" stroke-width="3" stroke-linecap="round"/>
-      <rect x="170" y="340" width="44" height="40" rx="5" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
-      <circle cx="192" cy="360" r="10" fill="#101018" stroke="#8a8a99" stroke-width="2"/>
-      <text x="135" y="440" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">LISTENING STATION</text>
-      <text x="135" y="452" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">heads down · no talking · just the groove</text>
-    </g>
-    <!-- the crates -->
-    ${[[260, "JAZZ"], [360, "ROCK & PUNK"], [460, "SOUL & FOLK"]].map(([cx, tag]) => `
-    <g>
-      <rect x="${cx - 42}" y="392" width="84" height="118" rx="6" fill="#7a5c3e" stroke="#5d4433" stroke-width="3"/>
-      <rect x="${cx - 36}" y="402" width="72" height="64" rx="3" fill="#3a2c1e"/>
-      ${Array.from({ length: 8 }, (_, i) => `<rect x="${cx - 33 + i * 9}" y="408" width="6" height="52" fill="${["#ef476f", "#4cc9f0", "#ffd166", "#06d6a0", "#9a68e0", "#f78c6b", "#5d7fe0", "#63c9b4"][i]}"/>`).join("")}
-      <rect x="${cx - 36}" y="474" width="72" height="16" rx="3" fill="#2b2d42"/>
-      <text x="${cx}" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${tag}</text>
-    </g>`).join("")}
-    <!-- vintage rack -->
-    <g>
-      <path d="M560 380 h150" stroke="#8a8a99" stroke-width="4" stroke-linecap="round"/>
-      <path d="M566 380 v130 M704 380 v130" stroke="#5a6273" stroke-width="5"/>
-      ${[[585, "#ef476f"], [620, "#4361ee"], [655, "#06d6a0"], [690, "#9a68e0"]].map(([hx, c]) => `<g><path d="M${hx} 380 q0 -8 6 -8" stroke="#8a8a99" stroke-width="2.5" fill="none"/><path d="M${hx - 12} 396 L${hx} 384 L${hx + 12} 396 L${hx + 8} 470 L${hx - 8} 470 Z" fill="${c}" opacity=".9"/></g>`).join("")}
-      <text x="635" y="500" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ff6fa5">VINTAGE RACK</text>
-    </g>
-    <!-- new arrivals board -->
-    <g>
-      <rect x="560" y="150" width="150" height="90" rx="6" fill="#101018" stroke="#ffd166" stroke-width="2.5"/>
-      <text x="635" y="170" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#ffd166">NEW ARRIVALS</text>
-      <text x="635" y="186" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">Guaraldi · punk classics · jazz 45s</text>
-      <text x="635" y="198" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">used bins · CDs · DVDs</text>
-      <text x="635" y="212" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ff6fa5">RSD Canada pledge store ★4.9</text>
-      <text x="635" y="228" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">open Tue now — 12–6</text>
-    </g>
-    <text x="84" y="300" font-size="14">🚪</text>`;
-  }
-
   function rebelHotspots() {
     const st = GameAPI.state;
     return [
@@ -731,87 +691,6 @@
       <p class="tiny">☕ The story: Second Cup opened in <b>August 1975</b> as a mall kiosk selling six blends of coffee beans; within five years there were 130+ cafés across Canada, and in 2025 the brand celebrated <b>50 years of Canadian coffee</b> — now 155 cafés in 13 countries. At the Uptown Waterloo grand opening (<b>April 2, 2026, 11 a.m.</b>) there were discounts all day and the first 50 customers between 1–2 p.m. got a complimentary coffee, with MP Bardish Chagger, Mayor Dorothy McCabe and Councillor Julie Wright in attendance. 💛</p>
       <button class="big-btn" id="rok">Back</button></div>`);
     $("#rok").addEventListener("click", () => { closeModal(); openSecondCup(); });
-  }
-
-  function secondcupSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#2a211b" : "#f5ead6";
-    const floor = night ? "#3a2a1e" : "#8a5a3c";
-    const ink = night ? "#f2e8d5" : "#3a2a20";
-    const rows = [
-      ["Vanilla Bean Latte — Madagascar vanilla", "$6.55"],
-      ["Caramel Corretto", "$6.55"],
-      ["Cappuccino · Caffe Latte · Flat White", "$5.75"],
-      ["London Fog · Matcha Tea Latte", "$5.95"],
-      ["Flash Cold Brew — brewed over ice", "$5.35"],
-      ["FroCho® · Frappés", "$6.95"],
-      ["Brewed Coffee — Fairly Traded", "$3.25"],
-    ];
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="${ink}">☕ SECOND CUP CAFÉ</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#c9a227">255 KING ST N · UNIT 1 · UPTOWN WATERLOO · BREWED SINCE 1975</text>
-    <!-- the menu board -->
-    <g>
-      <rect x="252" y="84" width="276" height="152" rx="8" fill="#171310" stroke="#c9a227" stroke-width="2.5"/>
-      <text x="390" y="103" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#f2e8d5">MENU · REAL PRICES</text>
-      ${rows.map(([n, p], i) => `<text x="266" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#e8dcc0">${n}</text><text x="514" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
-    </g>
-    <!-- the espresso bar -->
-    <g>
-      <rect x="40" y="382" width="210" height="14" rx="5" fill="#5d452c"/>
-      <rect x="48" y="396" width="194" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="66" y="330" width="96" height="52" rx="6" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
-      <rect x="76" y="340" width="20" height="14" rx="3" fill="#8a8a99"/>
-      <rect x="104" y="340" width="20" height="14" rx="3" fill="#8a8a99"/>
-      <path d="M86 354 v10 M114 354 v10" stroke="#d8d8e2" stroke-width="3" stroke-linecap="round"/>
-      <path d="M148 342 q14 -6 12 12" stroke="#8a8a99" stroke-width="2.5" fill="none"/>
-      <rect x="176" y="338" width="30" height="44" rx="4" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
-      <circle cx="191" cy="332" r="10" fill="#5d452c" stroke="#46586a" stroke-width="2"/>
-      ${[[214, "#f2e8d5"], [226, "#f2e8d5"], [238, "#ffd166"]].map(([cx2, c]) => `<rect x="${cx2}" y="368" width="10" height="14" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join("")}
-      <text x="145" y="442" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">ESPRESSO BAR</text>
-      <text x="145" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">“the owner is very friendly” — every review, basically</text>
-      <text x="60" y="316" font-size="16">🧑</text>
-    </g>
-    <!-- the pastry case -->
-    <g>
-      <rect x="290" y="360" width="160" height="150" rx="6" fill="rgba(157,184,207,.28)" stroke="#c9a227" stroke-width="2.5"/>
-      <path d="M290 412 h160 M290 462 h160" stroke="#c9a227" stroke-width="1.6" opacity=".7"/>
-      <text x="310" y="404" font-size="16">🥐</text><text x="345" y="404" font-size="16">🧁</text><text x="380" y="404" font-size="16">🍪</text><text x="415" y="404" font-size="16">🍌</text>
-      <text x="310" y="454" font-size="15">🥯</text><text x="345" y="454" font-size="15">🍰</text><text x="380" y="454" font-size="15">🥪</text><text x="415" y="454" font-size="15">🍫</text>
-      <rect x="304" y="486" width="132" height="18" rx="4" fill="#171310"/>
-      <text x="370" y="499" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">BAKES · SCONES · CAKE SLICE $9.45</text>
-    </g>
-    <!-- the window & the cozy corner -->
-    <g>
-      <rect x="560" y="110" width="176" height="150" rx="8" fill="${night ? "#1a2440" : "#bfe0f5"}" stroke="#5d452c" stroke-width="4"/>
-      <path d="M648 110 v150 M560 185 h176" stroke="#5d452c" stroke-width="3"/>
-      ${night
-        ? `<circle cx="700" cy="140" r="12" fill="#f6f2e6"/><circle cx="590" cy="150" r="1.6" fill="#fff"/><circle cx="620" cy="132" r="1.4" fill="#fff"/><circle cx="676" cy="168" r="1.4" fill="#fff"/>`
-        : `<circle cx="700" cy="142" r="14" fill="#ffd166" opacity=".9"/><path d="M575 235 h60 l14 -18 h44 l12 18 h50" stroke="#7fa8c9" stroke-width="5" fill="none" opacity=".7"/>`}
-      <text x="648" y="250" text-anchor="middle" font-family="Arial" font-size="7" fill="${night ? "#9fc3cd" : "#3e6a8a"}">KING STREET, FROM UNIT 1</text>
-      <rect x="486" y="420" width="104" height="92" rx="14" fill="#7b2cbf" stroke="#5a189a" stroke-width="3"/>
-      <rect x="496" y="436" width="84" height="40" rx="10" fill="#9d4edd"/>
-      <rect x="478" y="470" width="16" height="42" rx="7" fill="#5a189a"/>
-      <rect x="582" y="470" width="16" height="42" rx="7" fill="#5a189a"/>
-      <circle cx="622" cy="470" r="22" fill="#5d452c"/>
-      <rect x="618" y="492" width="8" height="26" fill="#4a3624"/>
-      <text x="622" y="452" text-anchor="middle" font-size="13">☕</text>
-      <path d="M470 350 v70" stroke="#46586a" stroke-width="3"/><path d="M452 350 h36 l-8 -18 h-20 Z" fill="#ffd166"/>
-      <text x="538" y="540" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#f2e8d5">THE COZY CORNER — A SECOND HOME</text>
-    </g>
-    <!-- the club poster -->
-    <g>
-      <rect x="628" y="290" width="112" height="64" rx="6" fill="#ffd166" stroke="#c9a227" stroke-width="2.5"/>
-      <text x="684" y="312" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#3a2a20">JOIN THE CLUB 💛</text>
-      <text x="684" y="326" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#5d452c">member offers &amp;</text>
-      <text x="684" y="336" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#5d452c">exclusive contests</text>
-      <text x="684" y="348" text-anchor="middle" font-family="Arial" font-size="6" fill="#5d452c">155 cafés · 13 countries</text>
-    </g>`;
   }
 
   function secondcupHotspots() {
@@ -870,71 +749,6 @@
     $("#rok").addEventListener("click", () => { closeModal(); openMadras(); });
   }
 
-  function madrasSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#221832" : "#f6ead8";
-    const floor = night ? "#33241a" : "#7a4a30";
-    const ink = night ? "#f2e8d5" : "#2a1e3c";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.2)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${ink}">🍛 MADRAS SOCIAL</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#b3562e">8 ERB ST W · WATERLOO · SOUTHERN ROOTS. SOCIAL PLATES.</text>
-    <!-- the menu board -->
-    <g>
-      <rect x="240" y="84" width="300" height="150" rx="8" fill="#170f26" stroke="#ffd166" stroke-width="2.5"/>
-      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">MENU · THE REAL THING</text>
-      ${[["Masala Dosa · with the three chutneys & sambar", "$15.00"], ["Mysore Masala Dosa · the fiery one", "$16.50"], ["Medu Vada · Steamed Idli · tiffin all day", "$9.00"], ["Ambur Chicken Biryani · banana-leaf wrapped", "$19.00"], ["Wedding Mutton Biryani · celebration rice", "$21.00"], ["Rum-my Kozhi Roast · Madurai mutton sukka", "$18.00"], ["Filter Kaapi Tiramisu · save room", "$8.50"]].map(([n, p], i) => `<text x="254" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#e8dcc0">${n}</text><text x="526" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
-    </g>
-    <!-- the tava counter -->
-    <g>
-      <rect x="40" y="382" width="200" height="14" rx="5" fill="#5d452c"/>
-      <rect x="48" y="396" width="184" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <ellipse cx="120" cy="352" rx="52" ry="16" fill="#2b2d42" stroke="#8a8a99" stroke-width="2.5"/>
-      <ellipse cx="120" cy="348" rx="40" ry="11" fill="#e8b04a"/>
-      <path d="M96 344 q24 -10 48 0" stroke="#c9822e" stroke-width="2.5" fill="none"/>
-      <path d="M170 330 q16 -14 30 -2" stroke="#d8d8e2" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="188" y="336" width="26" height="46" rx="4" fill="#2b2d42" stroke="#46586a" stroke-width="2"/>
-      ${[[224, "#f2e8d5"], [236, "#ffd166"]].map(([cx2, c]) => `<rect x="${cx2}" y="368" width="10" height="14" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join("")}
-      <text x="140" y="442" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE TAVA</text>
-      <text x="140" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">dosa batter spread thin · scrape · crackle · tear &amp; share</text>
-      <text x="60" y="316" font-size="16">👨‍🍳</text>
-    </g>
-    <!-- the brass-plate tables -->
-    <g>
-      ${[[330, "🍛"], [430, "🥘"]].map(([tx, e]) => `
-      <g>
-        <circle cx="${tx}" cy="430" r="44" fill="#5d452c" stroke="#4a3624" stroke-width="3"/>
-        <ellipse cx="${tx}" cy="422" rx="26" ry="10" fill="#c9a227" stroke="#8a6d1f" stroke-width="2"/>
-        <text x="${tx}" y="428" text-anchor="middle" font-size="13">${e}</text>
-        <rect x="${tx - 4}" y="474" width="8" height="40" fill="#4a3624"/>
-        <text x="${tx}" y="540" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#f2e8d5">BRASS PLATES</text>
-      </g>`).join("")}
-    </g>
-    <!-- the bar -->
-    <g>
-      <rect x="540" y="360" width="200" height="14" rx="5" fill="#5d452c"/>
-      <rect x="548" y="374" width="184" height="136" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <path d="M556 330 h168" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
-      ${[572, 600, 628, 656, 684, 712].map((bx, i) => `<rect x="${bx}" y="${300 + (i % 2) * 6}" width="9" height="${30 - (i % 2) * 6}" rx="3" fill="${["#06d6a0", "#ef476f", "#ffd166", "#4cc9f0", "#9a68e0", "#f78c6b"][i]}" opacity=".9"/>`).join("")}
-      <text x="640" y="290" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">THE BAR 🍹</text>
-      <text x="640" y="442" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#ffd166">KITCHEN &amp; BAR — THE EVENING IS THE POINT</text>
-      <text x="640" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">a table you book, not a counter you queue at</text>
-    </g>
-    <!-- banana leaf & diya details -->
-    <g>
-      <ellipse cx="500" cy="180" rx="46" ry="14" fill="#3f7d3a" stroke="#2e5c2a" stroke-width="2.5" transform="rotate(-8 500 180)"/>
-      <path d="M462 186 q38 -14 76 -12" stroke="#2e5c2a" stroke-width="1.6" fill="none" transform="rotate(-8 500 180)"/>
-      <text x="500" y="216" text-anchor="middle" font-family="Arial" font-size="6.5" fill="${night ? "#9fc3cd" : "#5d4433"}">biryani lands on a banana leaf</text>
-      <path d="M120 130 q8 -14 16 0 q-8 10 -16 0" fill="#ffd166" stroke="#c9822e" stroke-width="1.5"/>
-      <ellipse cx="128" cy="146" rx="16" ry="6" fill="#b3562e"/>
-      <text x="128" y="168" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#9fc3cd" : "#5d4433"}">a diya for the evening</text>
-    </g>`;
-  }
-
   function madrasHotspots() {
     const st = GameAPI.state;
     return [
@@ -984,68 +798,6 @@
       <p class="tiny">🍸 Known for the <b>Old Fashioned</b> and the <b>Moscow Mule</b>, plus bottle service &amp; guest list and drink specials from $3.99. All items subject to tax. ☎ (519) 600-2721 · crownsocial.ca. <b>NYE 2026:</b> Thursday December 31, doors 9 p.m., 19+ — DJ Whiteout &amp; DJ T-Smoove, tiered tickets.</p>
       <button class="big-btn" id="rok">Back</button></div>`);
     $("#rok").addEventListener("click", () => { closeModal(); openCrown(); });
-  }
-
-  function crownSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#171226" : "#241d3a";
-    const floor = night ? "#241a30" : "#33254a";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.22)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="#ffd166">👑 CROWN BAR &amp; SOCIAL</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#e8b4c8">56 KING ST N · WHERE WATERLOO COMES ALIVE · WAS THE DRINK UPTOWN</text>
-    <!-- the drink menu board -->
-    <g>
-      <rect x="252" y="84" width="276" height="140" rx="8" fill="#100c1e" stroke="#ffd166" stroke-width="2.5"/>
-      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">DRINK MENU · REAL PRICES</text>
-      ${[["Bar Rail — vodka, rum, rye, gin, tequila", "$5.29"], ["Fireball · Jäger Bomb", "$3.99"], ["Bottled Beer — Corona &amp; Zero", "$5.99"], ["Cans — Bud, Bud Light, Kokanee, Ultra", "$6.29"], ["Truly Coolers · Twisted Tea · Caesar", "$7.99"], ["Slushies — Cherry to Blue Raspberry", "$5.29"]].map(([n, p], i) => `<text x="266" y="${121 + i * 15.5}" font-family="Arial" font-size="7" fill="#e8dcc0">${n}</text><text x="514" y="${121 + i * 15.5}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
-    </g>
-    <!-- social vibes: screens & games -->
-    <g>
-      <rect x="48" y="120" width="120" height="70" rx="6" fill="#100c1e" stroke="#46586a" stroke-width="3"/>
-      <text x="108" y="162" text-anchor="middle" font-size="24">📺</text>
-      <rect x="60" y="210" width="96" height="10" rx="3" fill="#46586a"/>
-      <rect x="56" y="380" width="150" height="14" rx="5" fill="#4a3624"/>
-      <rect x="64" y="394" width="134" height="116" rx="6" fill="#3a2c4e" stroke="#2a1e3c" stroke-width="3"/>
-      <text x="131" y="432" text-anchor="middle" font-size="18">🎮</text>
-      <text x="131" y="456" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">GAMES &amp; SCREENS</text>
-      <text x="131" y="468" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">8–10 PM · SOCIAL VIBES</text>
-    </g>
-    <!-- the dance floor -->
-    <g>
-      ${Array.from({ length: 12 }, (_, i) => `<rect x="${240 + (i % 6) * 50}" y="${380 + Math.floor(i / 6) * 60}" width="50" height="60" fill="${(i + Math.floor(i / 6)) % 2 ? "#2a1e3c" : "#3a2c50"}" stroke="rgba(255,209,102,.25)" stroke-width="1"/>`).join("")}
-      <circle cx="390" cy="300" r="26" fill="#ffd166" opacity=".85"/>
-      ${[0, 60, 120, 180, 240, 300].map((a) => `<path d="M390 300 L${390 + 150 * Math.cos(a * Math.PI / 180)} ${300 + 150 * Math.sin(a * Math.PI / 180)}" stroke="${["#ef476f", "#4cc9f0", "#06d6a0", "#ffd166", "#9a68e0", "#f78c6b"][a / 60]}" stroke-width="5" opacity=".35"/>`).join("")}
-      <text x="390" y="540" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">THE DANCE FLOOR — 10 PM, THE LIGHTS DROP</text>
-      <text x="390" y="554" text-anchor="middle" font-family="Arial" font-size="7" fill="#9fc3cd">club vibes till 2 a.m. · larger floor than The Drink ever had</text>
-    </g>
-    <!-- the DJ booth -->
-    <g>
-      <rect x="600" y="330" width="140" height="70" rx="8" fill="#100c1e" stroke="#ffd166" stroke-width="2.5"/>
-      <circle cx="640" cy="360" r="14" fill="#2a1e3c" stroke="#8a8a99" stroke-width="2"/>
-      <circle cx="700" cy="360" r="14" fill="#2a1e3c" stroke="#8a8a99" stroke-width="2"/>
-      <path d="M640 360 h60" stroke="#ffd166" stroke-width="2"/>
-      <text x="670" y="392" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">🎧 THE DECKS</text>
-      <text x="670" y="316" text-anchor="middle" font-family="Arial" font-size="7" fill="#e8b4c8">THE WEEKLY Fri · T-Smoove &amp; Isaac</text>
-      <text x="670" y="306" text-anchor="middle" font-family="Arial" font-size="7" fill="#e8b4c8">Saturday Social · DJ Whiteout</text>
-    </g>
-    <!-- the Empire Lounge upstairs -->
-    <g>
-      <rect x="600" y="120" width="140" height="56" rx="6" fill="#1f1a33" stroke="#c9a227" stroke-width="2"/>
-      <text x="670" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">EMPIRE LOUNGE</text>
-      <text x="670" y="156" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#e8dcc0">upstairs · more seating · big TVs</text>
-      <text x="670" y="168" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">🛗</text>
-    </g>
-    <!-- bottle service shelf -->
-    <g>
-      <path d="M250 250 h130" stroke="#c9a227" stroke-width="3"/>
-      ${[262, 286, 310, 334, 358].map((bx, i) => `<rect x="${bx}" y="${228 + (i % 2) * 5}" width="10" height="${24 - (i % 2) * 5}" rx="3" fill="${["#06d6a0", "#ef476f", "#ffd166", "#4cc9f0", "#9a68e0"][i]}" opacity=".9"/>`).join("")}
-      <text x="315" y="270" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">bottle service · guest list</text>
-    </g>`;
   }
 
   function crownHotspots() {
@@ -1101,78 +853,6 @@
     $("#rok").addEventListener("click", () => { closeModal(); openRosies(); });
   }
 
-  function rosiesSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#2e1f24" : "#fdf1e3";
-    const floor = night ? "#33241a" : "#8a5a3c";
-    const ink = night ? "#fdeedd" : "#7a1f1f";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${ink}">🍔 ROSIE'S BURGERS</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#c8402e">15 KING ST S · UNIT 5 · JUST THE CLASSICS · UPTOWN WATERLOO</text>
-    <!-- the menu board -->
-    <g>
-      <rect x="250" y="84" width="280" height="150" rx="8" fill="#7a1f1f" stroke="#ffd166" stroke-width="2.5"/>
-      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">MENU · JUST THE CLASSICS</text>
-      ${[["The Rosie · The BBQ · The Classic · The Party", "$13.00"], ["Singles of all four", "$9.00"], ["Chicken Sando (original or spicy)", "$12.00"], ["Popcorn Chicken — the sleeper hit", "$10.00"], ["Crinkle Fries · Rings · Half &amp; Half", "$6–7"], ["Poutine · Dad's Banana Pudding", "$9.00"], ["Handspun Shakes · Cookie $3.00", "$7.00"]].map(([n, p], i) => `<text x="264" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#fdeedd">${n}</text><text x="516" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">${p}</text>`).join("")}
-    </g>
-    <!-- the smash griddle -->
-    <g>
-      <rect x="40" y="382" width="200" height="14" rx="5" fill="#5d452c"/>
-      <rect x="48" y="396" width="184" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="70" y="344" width="110" height="30" rx="6" fill="#2b2d42" stroke="#8a8a99" stroke-width="2.5"/>
-      ${[[86, "🍔"], [124, "🍔"], [160, "🍔"]].map(([bx, e]) => `<text x="${bx}" y="366" text-anchor="middle" font-size="13">${e}</text>`).join("")}
-      <path d="M186 336 l18 -12" stroke="#d8d8e2" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="208" cy="320" r="6" fill="#8a8a99"/>
-      <text x="140" y="442" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE SMASH GRIDDLE</text>
-      <text x="140" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">patties pressed thin · laced onto the heat · no fuss, no muss</text>
-      <text x="60" y="316" font-size="16">🧑</text>
-    </g>
-    <!-- the fry station -->
-    <g>
-      <rect x="280" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="292" y="392" width="60" height="70" rx="4" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
-      <path d="M300 402 h44 M300 414 h44 M300 426 h44 M300 438 h44 M300 450 h44" stroke="#ffd166" stroke-width="2" opacity=".8"/>
-      <rect x="364" y="392" width="54" height="70" rx="4" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
-      <text x="391" y="432" text-anchor="middle" font-size="16">🍟</text>
-      <text x="355" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">CRINKLE · REGULAR · RINGS</text>
-      <text x="355" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">half &amp; half is the correct answer</text>
-    </g>
-    <!-- the shake & sweets counter -->
-    <g>
-      <rect x="470" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <text x="505" y="430" text-anchor="middle" font-size="20">🥤</text>
-      <text x="560" y="424" text-anchor="middle" font-size="15">🍌</text>
-      <text x="600" y="432" text-anchor="middle" font-size="15">🍪</text>
-      <rect x="484" y="452" width="122" height="26" rx="5" fill="#7a1f1f"/>
-      <text x="545" y="469" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">HANDSPUN SHAKES $7.00</text>
-      <text x="545" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">Dad's banana pudding · cookie with sneaky salt</text>
-    </g>
-    <!-- the cozy booths -->
-    <g>
-      <rect x="650" y="330" width="100" height="60" rx="10" fill="#c8402e" stroke="#8f2a1e" stroke-width="3"/>
-      <rect x="660" y="344" width="80" height="28" rx="8" fill="#e05a48"/>
-      <rect x="644" y="368" width="14" height="40" rx="6" fill="#8f2a1e"/>
-      <rect x="742" y="368" width="14" height="40" rx="6" fill="#8f2a1e"/>
-      <circle cx="700" cy="440" r="20" fill="#5d452c"/>
-      <rect x="696" y="460" width="8" height="24" fill="#4a3624"/>
-      <text x="700" y="446" text-anchor="middle" font-size="12">🍔</text>
-      <text x="700" y="540" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fdeedd">THE COZY BOOTHS</text>
-      <text x="700" y="552" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">small room, big flavours — family first</text>
-    </g>
-    <!-- the family-first poster -->
-    <g>
-      <rect x="60" y="120" width="130" height="64" rx="6" fill="#ffd166" stroke="#c8402e" stroke-width="2.5"/>
-      <text x="125" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#7a1f1f">IT'S ALWAYS</text>
-      <text x="125" y="156" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#7a1f1f">FAMILY FIRST</text>
-      <text x="125" y="172" text-anchor="middle" font-family="Arial" font-size="6" fill="#8f2a1e">named after grandma Rosie 💛</text>
-    </g>`;
-  }
-
   function rosiesHotspots() {
     const st = GameAPI.state;
     return [
@@ -1223,83 +903,6 @@
       <p class="tiny">🫒 The story: Plutus is the Greek god of abundance and wealth — "we believe the food you eat today is an investment in tomorrow." The pita is made to order with only four simple ingredients (no fillers, no preservatives), the spanakopita is hand-folded every morning, the tzatziki is kept intentionally mild at a low-garlic level (the garlic sauce is there if you want a stronger finish), the fryer runs sunflower oil changed more often than is typical, and the spicy garlic mayo is roasted ghost peppers infused into oil. Halal meats, clean oil practices, fresh small-batch cooking all day. plutusgreek.com ☎ 519-466-2888 🥙</p>
       <button class="big-btn" id="pok">Back</button></div>`);
     $("#pok").addEventListener("click", () => { closeModal(); openPlutus(); });
-  }
-
-  function plutusSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#1c2733" : "#f1faee";
-    const floor = night ? "#241d16" : "#9a6a44";
-    const ink = night ? "#f1faee" : "#0d5eaf";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${ink}">🥙 PLUTUS GREEK</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#0d5eaf">247 KING ST N · UNIT 1A · MADE FROM SCRATCH · UPTOWN WATERLOO</text>
-    <!-- the menu board -->
-    <g>
-      <rect x="250" y="84" width="280" height="150" rx="8" fill="#0d5eaf" stroke="#f1faee" stroke-width="2.5"/>
-      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">MENU · SMALL BATCH, ALL DAY</text>
-      ${[["Spanakopita Plate · Chicken Leg Plate", "$18.88"], ["Gyro Plate · Souvlaki Plate", "$21.88"], ["Pita Wraps — house-made, or Greek style", "$18.88"], ["Bowls: gyro &amp; souvlaki · chicken · spanakopita", "$16.08–16.88"], ["Greek Salads: small · full", "$7.88 · $11.88"], ["Plutus Souvlaki Platter — 6 skewers, 5 pita", "$78.88"], ["In-house specialty juices · catering", "ask"]].map(([n, p], i) => `<text x="264" y="${121 + i * 16}" font-family="Arial" font-size="7.5" fill="#f1faee">${n}</text><text x="516" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">${p}</text>`).join("")}
-      <text x="390" y="228" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#a8dadc">plates come with rice, lemon potatoes, Greek salad &amp; scratch tzatziki</text>
-    </g>
-    <!-- the pita station -->
-    <g>
-      <rect x="40" y="382" width="170" height="14" rx="5" fill="#5d452c"/>
-      <rect x="48" y="396" width="154" height="114" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <ellipse cx="125" cy="366" rx="52" ry="16" fill="#2b2d42" stroke="#8a8a99" stroke-width="2.5"/>
-      ${[[95, "🫓"], [125, "🫓"], [155, "🫓"]].map(([bx, e]) => `<text x="${bx}" y="372" text-anchor="middle" font-size="12">${e}</text>`).join("")}
-      <text x="125" y="442" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE PITA STATION</text>
-      <text x="125" y="454" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">made to order · four simple ingredients</text>
-      <text x="125" y="464" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">no fillers, no preservatives, no shortcuts</text>
-      <text x="60" y="340" font-size="15">🧑\u00a0🍳</text>
-    </g>
-    <!-- the grill -->
-    <g>
-      <rect x="240" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="252" y="392" width="56" height="76" rx="6" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
-      <path d="M262 402 h36 M262 414 h36 M262 426 h36 M262 438 h36 M262 450 h36" stroke="#e07a5f" stroke-width="2" opacity=".85"/>
-      <text x="280" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">gyro &amp; souvlaki</text>
-      <rect x="320" y="392" width="58" height="76" rx="6" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
-      <text x="349" y="424" text-anchor="middle" font-size="14">🍗</text>
-      <text x="349" y="444" text-anchor="middle" font-size="11">🥙</text>
-      <text x="315" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">lemon oregano · halal</text>
-      <text x="315" y="502" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THE GRILL</text>
-    </g>
-    <!-- the salad & bowl line -->
-    <g>
-      <rect x="420" y="380" width="150" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="432" y="392" width="126" height="34" rx="5" fill="#e9e4d4" stroke="#8a8a99" stroke-width="1.6"/>
-      <text x="452" y="414" text-anchor="middle" font-size="13">🥗</text>
-      <text x="495" y="414" text-anchor="middle" font-size="13">🫒</text>
-      <text x="538" y="414" text-anchor="middle" font-size="13">🍋</text>
-      <rect x="432" y="434" width="126" height="34" rx="5" fill="#e9e4d4" stroke="#8a8a99" stroke-width="1.6"/>
-      <text x="462" y="456" text-anchor="middle" font-size="12">🥙</text>
-      <text x="500" y="456" text-anchor="middle" font-size="12">🍛</text>
-      <text x="538" y="456" text-anchor="middle" font-size="12">🥣</text>
-      <text x="495" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">SALADS &amp; BOWLS</text>
-      <text x="495" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">ladolemono · Kalamata · cow &amp; goat feta</text>
-    </g>
-    <!-- the juice & coffee counter -->
-    <g>
-      <rect x="600" y="380" width="140" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <text x="635" y="428" text-anchor="middle" font-size="18">🧃</text>
-      <text x="672" y="428" text-anchor="middle" font-size="15">☕</text>
-      <text x="706" y="428" text-anchor="middle" font-size="13">🍊</text>
-      <rect x="614" y="448" width="112" height="26" rx="5" fill="#0d5eaf"/>
-      <text x="670" y="465" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#f1faee">IN-HOUSE SPECIALTY JUICES</text>
-      <text x="670" y="496" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">"you need to try these juices" — reviewers</text>
-    </g>
-    <!-- the platter poster -->
-    <g>
-      <rect x="60" y="120" width="150" height="70" rx="6" fill="#0d5eaf" stroke="#ffd166" stroke-width="2.5"/>
-      <text x="135" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f1faee">"THE FOOD YOU EAT TODAY</text>
-      <text x="135" y="155" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f1faee">IS AN INVESTMENT</text>
-      <text x="135" y="168" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">IN TOMORROW"</text>
-      <text x="135" y="182" text-anchor="middle" font-family="Arial" font-size="6" fill="#a8dadc">— Plutus, god of abundance 🏛️</text>
-    </g>`;
   }
 
   function plutusHotspots() {
@@ -1353,95 +956,6 @@
     $("#lok").addEventListener("click", () => { closeModal(); openLongHaul(); });
   }
 
-  function longHaulSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#20241f" : "#f3efe4";
-    const floor = night ? "#241d16" : "#7a5236";
-    const ink = night ? "#f2ead6" : "#17301f";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${ink}">✂️ THE LONG HAUL BARBER CO.</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#8a6a3a">26 REGINA ST N · AN EXPERIENCE, NOT A CHORE · EST. 2026</text>
-    <!-- the chair & the mirror -->
-    <g>
-      <rect x="64" y="100" width="156" height="196" rx="10" fill="#b9c8d6" stroke="#8a6a3a" stroke-width="4"/>
-      <path d="M80 120 l40 40 M150 250 l50 -50" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round"/>
-      <rect x="76" y="300" width="132" height="10" rx="3" fill="#8a6a3a"/>
-      <text x="106" y="296" font-size="10">🧴</text><text x="142" y="296" font-size="10">🪮</text><text x="176" y="296" font-size="10">🧴</text>
-      <rect x="104" y="356" width="84" height="26" rx="8" fill="#5d3a2a" stroke="#3a2418" stroke-width="2.5"/>
-      <rect x="96" y="330" width="16" height="52" rx="7" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
-      <rect x="180" y="330" width="16" height="52" rx="7" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
-      <rect x="112" y="382" width="68" height="12" rx="5" fill="#4a2e20"/>
-      <rect x="138" y="394" width="16" height="52" fill="#8a8a99"/>
-      <ellipse cx="146" cy="452" rx="44" ry="10" fill="#3a3a45"/>
-      <rect x="118" y="440" width="56" height="10" rx="4" fill="#4a2e20"/>
-      <text x="146" y="352" text-anchor="middle" font-size="13">🧑</text>
-      <text x="216" y="340" font-size="15">🧔</text>
-      <text x="60" y="360" font-size="12">✂️</text>
-      <text x="146" y="500" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#e8c872">THE CHAIR</text>
-      <text x="146" y="512" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">same chair, same hands, every time</text>
-    </g>
-    <!-- the shelf: Captain Fawcett & the mercantile -->
-    <g>
-      <rect x="262" y="330" width="140" height="180" rx="6" fill="#5d452c" stroke="#3a2a1e" stroke-width="3"/>
-      <path d="M262 388 h140 M262 446 h140" stroke="#3a2a1e" stroke-width="3"/>
-      <circle cx="292" cy="368" r="11" fill="#17301f" stroke="#e8c872" stroke-width="1.6"/><text x="292" y="372" text-anchor="middle" font-size="8">CF</text>
-      <circle cx="330" cy="368" r="11" fill="#7a1f2b" stroke="#e8c872" stroke-width="1.6"/><text x="330" y="372" text-anchor="middle" font-size="7">🪒</text>
-      <circle cx="368" cy="368" r="11" fill="#0d5eaf" stroke="#e8c872" stroke-width="1.6"/><text x="368" y="372" text-anchor="middle" font-size="8">✂️</text>
-      <text x="332" y="420" text-anchor="middle" font-size="12">🧥</text>
-      <text x="300" y="420" font-size="10">👔</text>
-      <text x="362" y="420" font-size="10">🗡️</text>
-      <text x="332" y="478" text-anchor="middle" font-size="11">🧴</text>
-      <text x="300" y="478" font-size="9">🪮</text>
-      <text x="360" y="478" font-size="9">📦</text>
-      <text x="332" y="528" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">CAPTAIN FAWCETT · IN STORE ONLY</text>
-      <text x="332" y="540" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">no carts, no online shop — if you see it, come in</text>
-    </g>
-    <!-- the espresso corner -->
-    <g>
-      <rect x="432" y="380" width="120" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="446" y="392" width="56" height="52" rx="5" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
-      <rect x="456" y="400" width="36" height="18" rx="3" fill="#8a8a99"/>
-      <text x="474" y="436" text-anchor="middle" font-size="11">☕</text>
-      <text x="524" y="416" text-anchor="middle" font-size="14">🥤</text>
-      <text x="524" y="440" text-anchor="middle" font-size="11">☕</text>
-      <rect x="444" y="456" width="96" height="24" rx="5" fill="#17301f"/>
-      <text x="492" y="472" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e8c872">ON THE HOUSE</text>
-      <text x="492" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">complimentary espresso &amp; soft drinks</text>
-      <text x="492" y="508" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">with any service</text>
-      <text x="452" y="372" font-size="12">♨️</text>
-    </g>
-    <!-- the shave station -->
-    <g>
-      <rect x="582" y="380" width="96" height="130" rx="6" fill="#4a3624" stroke="#3a2a1e" stroke-width="3"/>
-      <rect x="594" y="392" width="72" height="46" rx="5" fill="#2b2d42" stroke="#8a8a99" stroke-width="2"/>
-      <text x="630" y="422" text-anchor="middle" font-size="14">🧖</text>
-      <text x="630" y="458" text-anchor="middle" font-size="12">🪒</text>
-      <rect x="592" y="468" width="76" height="24" rx="5" fill="#7a1f2b"/>
-      <text x="630" y="484" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.8" fill="#f2ead6">LUXURY FACE SHAVE</text>
-      <text x="630" y="510" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">hot towel &amp; neck shave</text>
-      <text x="630" y="520" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">“it was healing”</text>
-    </g>
-    <!-- house rules board -->
-    <g>
-      <rect x="694" y="120" width="74" height="180" rx="6" fill="#17301f" stroke="#e8c872" stroke-width="2.5"/>
-      <text x="731" y="140" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c872">HOUSE RULES</text>
-      ${["walk-ins welcome", "appointments guaranteed", "clean hair, please", "phones on silent", "cash &amp; card", "6-hr cancel notice"].map((r, i) => `<text x="731" y="${158 + i * 22}" text-anchor="middle" font-family="Arial" font-size="6" fill="#f2ead6">${r}</text>`).join("")}
-      <text x="731" y="292" text-anchor="middle" font-size="10">💈</text>
-    </g>
-    <!-- the experience poster -->
-    <g>
-      <rect x="262" y="120" width="150" height="64" rx="6" fill="#17301f" stroke="#e8c872" stroke-width="2.5"/>
-      <text x="337" y="144" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#f2ead6">AN EXPERIENCE,</text>
-      <text x="337" y="158" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#e8c872">NOT A CHORE</text>
-      <text x="337" y="174" text-anchor="middle" font-family="Arial" font-size="6" fill="#bcd9c4">take a break from the day · frank rimer, 20 yrs ✂️</text>
-    </g>`;
-  }
-
   function longHaulHotspots() {
     const st = GameAPI.state;
     return [
@@ -1492,85 +1006,6 @@
     $("#lok2").addEventListener("click", () => { closeModal(); openLoloan(); });
   }
 
-  function loloanSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#14231d" : "#e9f0e9";
-    const floor = night ? "#1d1712" : "#6d4c33";
-    const ink = night ? "#f2ead6" : "#12352b";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${ink}">🍸 LOLOAN LOBBY BAR</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#2a6b57">14 PRINCESS ST W · SUITE 509 · SOUTHEAST ASIAN INSPIRED · THE MARSLAND BUILDING</text>
-    <!-- the signature menu board -->
-    <g>
-      <rect x="250" y="84" width="280" height="150" rx="8" fill="#12352b" stroke="#e8c872" stroke-width="2.5"/>
-      <text x="390" y="103" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#e8c872">SIGNATURES · POSTCARDS FROM HOTEL BARS</text>
-      ${[["Ingat Loloan Bali — gin, kunyit, tamarind", "$18"], ["Pho Thoi Trang — Metropole, Hanoi", "$18"], ["Mona Lisa — Bamboo Bar, Bangkok", "$20"], ["Butterfly Pea Flower Martini — Siam", "$18"], ["Pegu Club — Strand Hotel, Yangon", "$16"], ["Straits Sling / Under Bridge, Hanoi", "$16"], ["Classics — Daiquiri to Boulevardier", "$16"]].map(([n, p], i) => `<text x="264" y="${121 + i * 16}" font-family="Arial" font-size="7" fill="#f2ead6">${n}</text><text x="516" y="${121 + i * 16}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="7" fill="#e8c872">${p}</text>`).join("")}
-      <text x="390" y="228" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#a8dadc">plus an extensive whiskey, tequila &amp; mezcal list</text>
-    </g>
-    <!-- the bar counter -->
-    <g>
-      <rect x="40" y="382" width="220" height="14" rx="5" fill="#3d2f24"/>
-      <rect x="48" y="396" width="204" height="114" rx="6" fill="#2b211a" stroke="#1f1712" stroke-width="3"/>
-      <rect x="60" y="330" width="180" height="52" rx="5" fill="#3d2f24" stroke="#e8c872" stroke-width="1.6"/>
-      ${[[76, "🍸"], [104, "🥃"], [132, "🍾"], [160, "🍶"], [188, "🥂"], [216, "🍹"]].map(([bx, e]) => `<text x="${bx}" y="362" text-anchor="middle" font-size="13">${e}</text>`).join("")}
-      <rect x="120" y="416" width="60" height="10" rx="3" fill="#e8c872" opacity=".8"/>
-      <text x="150" y="448" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#e8c872">THE LOBBY BAR</text>
-      <text x="150" y="460" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">“let us make you a delicious signature”</text>
-      <text x="270" y="420" font-size="14">🧑\u00a0🍸</text>
-      <circle cx="80" cy="530" r="13" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
-      <circle cx="150" cy="536" r="13" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
-      <circle cx="220" cy="530" r="13" fill="#5d3a2a" stroke="#3a2418" stroke-width="2"/>
-      <rect x="77" y="543" width="6" height="20" fill="#3a2418"/><rect x="147" y="549" width="6" height="20" fill="#3a2418"/><rect x="217" y="543" width="6" height="20" fill="#3a2418"/>
-    </g>
-    <!-- the banquette booths -->
-    <g>
-      <rect x="300" y="330" width="150" height="64" rx="10" fill="#7a1f2b" stroke="#571420" stroke-width="3"/>
-      ${[316, 346, 376, 406].map((bx) => `<circle cx="${bx}" cy="352" r="4" fill="#571420"/>`).join("")}
-      <rect x="310" y="394" width="130" height="26" rx="8" fill="#9a2f3d"/>
-      <rect x="294" y="368" width="14" height="44" rx="6" fill="#571420"/>
-      <rect x="442" y="368" width="14" height="44" rx="6" fill="#571420"/>
-      <circle cx="375" cy="452" r="19" fill="#3d2f24"/>
-      <rect x="371" y="471" width="8" height="22" fill="#2b211a"/>
-      <text x="375" y="458" text-anchor="middle" font-size="11">🥂</text>
-      <text x="375" y="516" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">BOOTHS &amp; TUFTED BANQUETTES</text>
-      <text x="375" y="528" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">seats around 40 · the Map Room upstairs for private parties</text>
-    </g>
-    <!-- the kitchen window -->
-    <g>
-      <rect x="490" y="330" width="120" height="80" rx="6" fill="#2b2d42" stroke="#e8c872" stroke-width="2"/>
-      <rect x="500" y="340" width="100" height="44" rx="4" fill="#3a2f28"/>
-      <text x="550" y="368" text-anchor="middle" font-size="15">🍳</text>
-      <text x="550" y="398" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fc3cd">a window over the kitchen</text>
-      <text x="550" y="430" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c872">IKAN BAKAR · NGO HIANG</text>
-      <text x="550" y="442" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">fish in banana leaf · bean-curd rolls · chạo tôm</text>
-      <text x="550" y="470" text-anchor="middle" font-size="12">🌶️</text>
-    </g>
-    <!-- oyster sunday & the chef's dessert -->
-    <g>
-      <rect x="640" y="330" width="110" height="140" rx="6" fill="#2b211a" stroke="#1f1712" stroke-width="3"/>
-      <text x="695" y="368" text-anchor="middle" font-size="16">🦪</text>
-      <text x="695" y="392" text-anchor="middle" font-size="13">🍾</text>
-      <rect x="652" y="404" width="86" height="24" rx="5" fill="#12352b"/>
-      <text x="695" y="420" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e8c872">OYSTER SUNDAY $75</text>
-      <text x="695" y="446" text-anchor="middle" font-family="Arial" font-size="6.3" fill="#9fc3cd">a dozen oysters, nam jims</text>
-      <text x="695" y="456" text-anchor="middle" font-family="Arial" font-size="6.3" fill="#9fc3cd">+ prosecco · Early Bird $63</text>
-      <text x="695" y="482" text-anchor="middle" font-size="11">🍮</text>
-    </g>
-    <!-- the Bali tribute poster -->
-    <g>
-      <rect x="60" y="120" width="150" height="70" rx="6" fill="#12352b" stroke="#e8c872" stroke-width="2.5"/>
-      <text x="135" y="142" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f2ead6">REMEMBERING THE ORIGINAL</text>
-      <text x="135" y="155" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">LOLOAN · PETITENGET, BALI</text>
-      <text x="135" y="168" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#f2ead6">BUILT IN 2004</text>
-      <text x="135" y="182" text-anchor="middle" font-family="Arial" font-size="6" fill="#a8dadc">“ingat” means take care 🌺</text>
-    </g>`;
-  }
-
   function loloanHotspots() {
     const st = GameAPI.state;
     return [
@@ -1619,88 +1054,6 @@
       <p class="tiny">💻 <b>Online, 24/7</b> at leeandme.ca — the boutique that never closes, with free shipping on orders $200+. The real shop doesn't publish apparel prices, so the racks here keep the prices a secret too — just like uptown, you have to pop in to see the tags. 🏷️</p>
       <button class="big-btn" id="leok2">Back</button></div>`);
     $("#leok2").addEventListener("click", () => { closeModal(); openLeeAndMe(); });
-  }
-
-  function leeAndMeSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#2b1a24" : "#f9edf2";
-    const floor = night ? "#241a17" : "#a06a45";
-    const ink = night ? "#f6e8ee" : "#7a2547";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${ink}">🛍️ LEE &amp; ME BOUTIQUE</text>
-    <text x="390" y="60" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#b04a80">75 KING ST S · SHOPS AT WATERLOO TOWN SQUARE · ENTRANCE VIA WILLIS WAY</text>
-    <!-- the Denise-family poster -->
-    <g>
-      <rect x="40" y="110" width="150" height="76" rx="6" fill="#7a2547" stroke="#e8c872" stroke-width="2.5"/>
-      <text x="115" y="132" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#f6e8ee">BABY SISTER OF DENISE BOUTIQUE</text>
-      <text x="115" y="146" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c872">DAD'S FIRST DENISE · 1990</text>
-      <text x="115" y="162" text-anchor="middle" font-family="Arial" font-size="6" fill="#f0c9d8">Lee &amp; Me opened October 2020, mid-pandemic</text>
-      <text x="115" y="172" text-anchor="middle" font-family="Arial" font-size="6" fill="#f0c9d8">Waterloo · Burlington · Hamilton — 3 locations</text>
-    </g>
-    <!-- the denim wall -->
-    <g>
-      <rect x="134" y="110" width="112" height="200" rx="6" fill="#33507a" stroke="#22375a" stroke-width="3"/>
-      <path d="M134 176 h112 M134 242 h112" stroke="#22375a" stroke-width="3"/>
-      ${[142, 170, 198].map((bx) => `<rect x="${bx}" y="126" width="22" height="42" rx="3" fill="#5b83b8"/><rect x="${bx}" y="192" width="22" height="42" rx="3" fill="#4a6f9e"/><rect x="${bx}" y="258" width="22" height="42" rx="3" fill="#6b93c4"/>`).join("")}
-      <text x="190" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#b04a80">THE DENIM WALL</text>
-      <text x="190" y="342" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9a6a80">jeans &amp; trousers, every wash</text>
-    </g>
-    <!-- the clothing racks -->
-    <g>
-      <rect x="262" y="352" width="6" height="112" fill="#8a8a99"/>
-      <rect x="376" y="352" width="6" height="112" fill="#8a8a99"/>
-      <rect x="256" y="346" width="130" height="7" rx="3" fill="#8a8a99"/>
-      ${[276, 296, 316, 336, 356].map((hx, i) => {
-        const cols = ["#e05780", "#b04a80", "#7a5ea8", "#e08a57", "#5e9aa8"];
-        return `<path d="M${hx} 353 h8 l6 44 h-20 Z" fill="${cols[i]}"/><circle cx="${hx + 4}" cy="349" r="2.5" fill="#8a8a99"/>`;
-      }).join("")}
-      <text x="321" y="486" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">50+ BRANDS ON THE RACKS</text>
-      <text x="321" y="498" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">Free People · Gentle Fawn · Dolce Vita · Pixie Mood · Z Supply</text>
-    </g>
-    <!-- the Pilgrim jewellery counter & checkout -->
-    <g>
-      <rect x="404" y="380" width="96" height="120" rx="6" fill="#5d3a4a" stroke="#3f2532" stroke-width="3"/>
-      <rect x="398" y="372" width="108" height="12" rx="4" fill="#e8c872"/>
-      <text x="452" y="410" text-anchor="middle" font-size="13">💎</text>
-      <text x="426" y="434" font-size="10">📿</text>
-      <text x="468" y="434" font-size="10">💍</text>
-      <rect x="414" y="444" width="76" height="22" rx="5" fill="#7a2547"/>
-      <text x="452" y="459" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.8" fill="#f6e8ee">PILGRIM JEWELLERY</text>
-      <text x="452" y="486" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">earrings, necklaces &amp; the checkout</text>
-      <text x="452" y="498" text-anchor="middle" font-size="11">🧾</text>
-    </g>
-    <!-- the fitting rooms -->
-    <g>
-      <rect x="520" y="120" width="84" height="230" rx="6" fill="#5d3a4a" stroke="#3f2532" stroke-width="3"/>
-      <rect x="528" y="132" width="32" height="206" rx="3" fill="#e9d7de"/>
-      <rect x="564" y="132" width="32" height="206" rx="3" fill="#e9d7de"/>
-      <path d="M532 136 q6 100 0 198 M544 136 q-6 100 0 198 M556 136 q6 100 0 198" stroke="#d8b8c4" stroke-width="2" fill="none"/>
-      <path d="M568 136 q6 100 0 198 M580 136 q-6 100 0 198 M592 136 q6 100 0 198" stroke="#d8b8c4" stroke-width="2" fill="none"/>
-      <circle cx="556" cy="240" r="2.5" fill="#8a6a48"/><circle cx="568" cy="240" r="2.5" fill="#8a6a48"/>
-      <text x="562" y="368" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#b04a80">FITTING ROOMS</text>
-      <text x="562" y="380" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9a6a80">see how it moves 👗</text>
-    </g>
-    <!-- the new-stock crate -->
-    <g>
-      <rect x="648" y="404" width="84" height="66" rx="4" fill="#8a6a48" stroke="#5d452c" stroke-width="3"/>
-      <path d="M648 426 h84 M648 448 h84" stroke="#5d452c" stroke-width="2"/>
-      <text x="690" y="398" text-anchor="middle" font-size="12">📦</text>
-      <text x="690" y="490" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#e8c872">NEW STOCK WEEKLY</text>
-      <text x="690" y="502" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#9fc3cd">online 24/7 · free shipping $200+</text>
-    </g>
-    <!-- the boutique pennants -->
-    <path d="M200 84 Q390 108 580 84" stroke="#d8b8c4" stroke-width="2.5" fill="none"/>
-    ${Array.from({ length: 9 }, (_, i) => {
-      const t = i / 8, px = 200 + t * 380, py = 84 + Math.sin(Math.PI * t) * 18;
-      const cols = ["#e05780", "#e8c872", "#b04a80", "#7a5ea8", "#5e9aa8"];
-      return `<path d="M${px} ${py} l8 0 l-4 13 Z" fill="${cols[i % 5]}"/>`;
-    }).join("")}
-    <text x="390" y="560" text-anchor="middle" font-family="Arial" font-size="7" fill="${night ? "#c9a8b8" : "#7a5236"}">🛍️ female-owned · curated by Lee · “the baby sister of @deniseboutique”</text>`;
   }
 
   function leeAndMeHotspots() {
@@ -1776,64 +1129,6 @@
       <button class="big-btn" id="rok">Just window-shopping</button></div>`);
     $("#in-books").addEventListener("click", () => enterInterior("books"));
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  function bookstoreSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const cols = ["#e5533d", "#4361ee", "#06d6a0", "#ffd166", "#9a68e0", "#ef476f", "#4cc9f0", "#e8a13c"];
-    const shelf = (sx) => {
-      let s = `<rect x="${sx}" y="140" width="190" height="310" rx="6" fill="#7a5c48" stroke="#5d4433" stroke-width="4"/>`;
-      for (let row = 0; row < 4; row++) {
-        const by = 208 + row * 72;
-        s += `<rect x="${sx + 8}" y="${by}" width="174" height="8" rx="3" fill="#5d4433"/>`;
-        for (let i = 0; i < 9; i++) {
-          const bh = 40 + ((i * 7 + row * 5) % 14);
-          s += `<rect x="${sx + 14 + i * 18}" y="${by - bh}" width="13" height="${bh}" rx="2" fill="${cols[(i + row * 3) % cols.length]}"/>`;
-        }
-      }
-      return s;
-    };
-    return `
-    <rect width="780" height="470" fill="${night ? "#3a3550" : "#f5ead9"}"/>
-    <rect y="470" width="780" height="170" fill="#a9825e"/>
-    <path d="M0 530 h780 M0 590 h780" stroke="#8a6a48" stroke-width="3" opacity=".7"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <text x="390" y="58" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="30" fill="${night ? "#f2e2c4" : "#5d4433"}">📚 CHAPTER &amp; VERSE</text>
-    <text x="390" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="${night ? "#c9b896" : "#8a6a48"}">USED &amp; NEW · PUBLIC SQUARE · CAT RESIDENT</text>
-    ${shelf(50)}${shelf(270)}
-    <rect x="500" y="130" width="130" height="180" rx="8" fill="${night ? "#2b3a67" : "#cfe8f7"}" stroke="#7a5c48" stroke-width="6"/>
-    <path d="M565 130 v180 M500 220 h130" stroke="#7a5c48" stroke-width="4"/>
-    ${ifWeatherBits(506, 136, 118, 168)}
-    <g transform="translate(668 470) rotate(6)">
-      <rect x="-4" y="-330" width="8" height="330" fill="#8a6a48"/>
-      ${[0, 1, 2, 3].map((r) => `<rect x="-26" y="${-300 + r * 74}" width="52" height="6" rx="3" fill="#5d4433"/>`).join("")}
-    </g>
-    <g transform="translate(556 560)">
-      <rect x="-52" y="-64" width="104" height="64" rx="14" fill="#b04a80"/>
-      <rect x="-60" y="-88" width="24" height="60" rx="10" fill="#9a3d70"/>
-      <rect x="36" y="-88" width="24" height="60" rx="10" fill="#9a3d70"/>
-      <ellipse cx="0" cy="-70" rx="30" ry="12" fill="#f2e2c4"/>
-      <g transform="translate(-4 -80)">
-        <ellipse cx="0" cy="0" rx="16" ry="10" fill="#5a5e7a"/>
-        <circle cx="14" cy="-8" r="8" fill="#5a5e7a"/>
-        <path d="M9 -13 l2 -7 l5 5 Z M17 -14 l4 -6 l3 7 Z" fill="#5a5e7a"/>
-        <path d="M-16 0 q-10 -4 -8 -14" stroke="#5a5e7a" stroke-width="4" fill="none"/>
-        <circle cx="17" cy="-9" r="1.4" fill="#fff"/>
-      </g>
-    </g>
-    <g transform="translate(200 596)">
-      <rect x="-24" y="-10" width="48" height="10" rx="2" fill="#4361ee"/>
-      <rect x="-20" y="-20" width="40" height="10" rx="2" fill="#e5533d"/>
-      <rect x="-22" y="-30" width="44" height="10" rx="2" fill="#06d6a0"/>
-    </g>
-    <ellipse cx="390" cy="600" rx="120" ry="18" fill="#c96a4b" opacity=".5"/>
-    <!-- round 65: new-arrivals table + corner plant + reading lamp -->
-    <rect x="508" y="418" width="112" height="10" rx="4" fill="#8a6a48"/><rect x="514" y="428" width="8" height="42" fill="#6b4f33"/><rect x="606" y="428" width="8" height="42" fill="#6b4f33"/>
-    <rect x="520" y="404" width="24" height="14" rx="2" fill="#4361ee"/><rect x="522" y="394" width="20" height="10" rx="2" fill="#e5533d"/><rect x="548" y="400" width="28" height="18" rx="2" fill="#06d6a0"/><rect x="582" y="406" width="22" height="12" rx="2" fill="#ffd166"/>
-    <rect x="530" y="368" width="70" height="22" rx="4" fill="#fffdf5" stroke="#8a6a48" stroke-width="2"/><text x="565" y="383" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#5d4433">NEW ARRIVALS</text>
-    <path d="M452 470 q-8 -34 6 -56 q4 26 10 34 q-4 -34 14 -46 q6 30 2 50 q6 -20 18 -24 q-2 26 -12 42 Z" fill="#5fae54"/><rect x="448" y="466" width="40" height="26" rx="5" fill="#b04a80"/>
-    <rect x="636" y="300" width="5" height="170" fill="#5d4433"/><path d="M622 300 L656 300 L648 282 L630 282 Z" fill="#e8a13c"/><circle cx="638" cy="306" r="13" fill="#ffe9a0" opacity=".25"/>`;
   }
 
   function bookstoreHotspots() {
@@ -1967,171 +1262,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function librarySvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#3b4150" : "#f0efe6";
-    const wallDk = night ? "#333947" : "#e3e1d3";
-    const floorC = night ? "#4b4752" : "#ddd6c8";
-    const wood = night ? "#5a4a3a" : "#8a6a48";
-    const woodDk = night ? "#463a2e" : "#6b4f33";
-    const spine = ["#e5533d", "#4361ee", "#06d6a0", "#ffd166", "#9a68e0", "#ef476f", "#4cc9f0", "#e8a13c"];
-    const shelf = (sx, w, label) => {
-      let s = `<rect x="${sx}" y="252" width="${w}" height="308" rx="5" fill="${wood}" stroke="${woodDk}" stroke-width="3.5"/>`;
-      for (let row = 0; row < 4; row++) {
-        const by = 322 + row * 60;
-        s += `<rect x="${sx + 6}" y="${by}" width="${w - 12}" height="6" rx="3" fill="${woodDk}"/>`;
-        for (let i = 0; i < Math.floor((w - 16) / 13); i++) {
-          const bh = 34 + ((i * 5 + row * 7) % 12);
-          s += `<rect x="${sx + 10 + i * 13}" y="${by - bh}" width="10" height="${bh}" rx="1.5" fill="${spine[(i + row * 3) % spine.length]}"/>`;
-        }
-      }
-      s += `<rect x="${sx - 4}" y="228" width="${w + 8}" height="18" rx="4" fill="#1f6f54"/><text x="${sx + w / 2}" y="241" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fff">${label}</text>`;
-      return s;
-    };
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="396" width="780" height="74" fill="${wallDk}"/>
-    <rect y="470" width="780" height="170" fill="${floorC}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M260 470 v170 M390 470 v170 M520 470 v170 M650 470 v170" stroke="rgba(90,80,60,.16)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <text x="390" y="52" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="27" fill="${night ? "#f2e2c4" : "#2e4a3c"}">📚 WATERLOO PUBLIC LIBRARY</text>
-    <text x="390" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="${night ? "#c9b896" : "#5d7266"}">35 ALBERT ST · MAIN LIBRARY · FREE WI-FI · FINE-FREE</text>
-    <!-- entrance: glass doors onto Albert St + hours poster -->
-    <rect x="46" y="148" width="76" height="412" rx="5" fill="#1f6f54"/>
-    <rect x="53" y="156" width="62" height="240" rx="3" fill="#cfe8f7"/>
-    <path d="M84 156 V396" stroke="#1f6f54" stroke-width="3"/>
-    ${ifWeatherBits(55, 160, 58, 232)}
-    <rect x="53" y="402" width="62" height="152" rx="3" fill="#2a8a68"/>
-    <rect x="59" y="330" width="7" height="44" rx="3.5" fill="#ffd166"/>
-    <rect x="102" y="330" width="7" height="44" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="136" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#1f6f54">35 ALBERT ST</text>
-    <g>
-      <rect x="130" y="160" width="46" height="112" rx="4" fill="#fffdf5" stroke="#c9c2b2" stroke-width="2"/>
-      <text x="153" y="176" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#2e4a3c">HOURS</text>
-      <text x="153" y="192" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">Mon–Thu 9:30–9</text>
-      <text x="153" y="204" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">Fri·Sat 9:30–5:30</text>
-      <text x="153" y="216" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">Sun 1–4</text>
-      <text x="153" y="232" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#8a8a96">519-886-1310</text>
-      <text x="153" y="244" text-anchor="middle" font-size="10">♿</text>
-    </g>
-    <!-- the public pay phone in the entryway -->
-    <g>
-      <rect x="182" y="180" width="30" height="56" rx="5" fill="#5a6273" stroke="#454c59" stroke-width="2"/>
-      <rect x="187" y="188" width="20" height="14" rx="2" fill="#2b303b"/>
-      <path d="M186 210 h22 M186 216 h22 M186 222 h14" stroke="#9aa3b2" stroke-width="2"/>
-      <path d="M197 236 q-6 10 0 16 q6 6 0 14" stroke="#454c59" stroke-width="2.5" fill="none"/>
-      <rect x="192" y="266" width="10" height="14" rx="3" fill="#5a6273"/>
-      <text x="197" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#5a6273">PAY PHONE</text>
-    </g>
-    <!-- BLOOM: ceramic-flowers art installation -->
-    <g>
-      <rect x="178" y="300" width="42" height="84" rx="5" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#c96a4b" stroke-width="3"/>
-      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${186 + i * 7} 372 V${338 - (i % 3) * 8}" stroke="#5fae54" stroke-width="2"/><circle cx="${186 + i * 7}" cy="${334 - (i % 3) * 8}" r="5" fill="${spine[i]}"/><circle cx="${186 + i * 7}" cy="${334 - (i % 3) * 8}" r="1.8" fill="#ffd166"/>`).join("")}
-      <text x="199" y="396" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#c96a4b">BLOOM</text>
-    </g>
-    <!-- library card desk -->
-    <g>
-      <rect x="232" y="168" width="106" height="46" rx="6" fill="#1f6f54"/>
-      <text x="285" y="187" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">FREE LIBRARY CARDS</text>
-      <text x="285" y="203" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">UP TO 150 ITEMS · FINE-FREE</text>
-      <g><!-- librarian -->
-        <circle cx="262" cy="392" r="13" fill="#e8b88a"/>
-        <path d="M249 388 q13 -12 26 0 l-3 -8 q-10 -6 -20 0 Z" fill="#4a3320"/>
-        <path d="M248 430 q14 -26 28 0 Z" fill="#1f6f54"/>
-        <circle cx="257" cy="392" r="1.6" fill="#2b2d42"/><circle cx="267" cy="392" r="1.6" fill="#2b2d42"/>
-        <path d="M257 400 q5 4 10 0" stroke="#2b2d42" stroke-width="1.6" fill="none"/>
-      </g>
-      <rect x="228" y="430" width="114" height="14" rx="4" fill="${night ? "#6b5642" : "#a9825e"}"/>
-      <rect x="232" y="444" width="106" height="88" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="244" y="414" width="26" height="16" rx="2" fill="#fff" stroke="#c9c2b2" stroke-width="1.5"/>
-      <text x="257" y="425" text-anchor="middle" font-size="8">🪪</text>
-      <rect x="286" y="416" width="30" height="14" rx="2" fill="#e5533d"/><rect x="288" y="410" width="26" height="8" rx="2" fill="#ffd166"/>
-      <!-- Cool Things cubbies in front of the desk -->
-      <g>
-        <rect x="238" y="534" width="24" height="24" rx="4" fill="#e8a13c"/><text x="250" y="551" text-anchor="middle" font-size="11">🏀</text>
-        <rect x="266" y="534" width="24" height="24" rx="4" fill="#4cc9f0"/><text x="278" y="551" text-anchor="middle" font-size="11">🛼</text>
-        <rect x="294" y="534" width="24" height="24" rx="4" fill="#06d6a0"/><text x="306" y="551" text-anchor="middle" font-size="11">🎫</text>
-        <text x="285" y="530" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#5d7266">COOL THINGS TO BORROW</text>
-      </g>
-    </g>
-    ${shelf(352, 62, "FICTION")}
-    ${shelf(424, 62, "GRAPHIC NOVELS")}
-    <g><!-- FastReads tag on the second stack -->
-      <rect x="430" y="540" width="50" height="16" rx="3" fill="#e5533d"/>
-      <text x="455" y="551" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#fff">FASTREADS · 7 DAYS</text>
-    </g>
-    <!-- CD / DVD / vinyl wall -->
-    <g>
-      <rect x="496" y="168" width="88" height="22" rx="5" fill="#1f6f54"/>
-      <text x="540" y="183" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">CDs · DVDs · VINYL</text>
-      ${[0, 1, 2].map((row) => {
-        let s = `<rect x="498" y="${200 + row * 40}" width="84" height="30" rx="3" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#c9c2b2" stroke-width="2"/>`;
-        for (let i = 0; i < 7; i++) s += `<rect x="${503 + i * 11}" y="${204 + row * 40}" width="8" height="22" rx="1.5" fill="${spine[(i + row * 2) % spine.length]}" opacity=".9"/>`;
-        return s;
-      }).join("")}
-      <text x="540" y="336" text-anchor="middle" font-family="Arial" font-size="6.5" fill="${night ? "#c9b896" : "#5d7266"}">DAISY BOOKS &amp; READERS TOO · 3-WEEK LOANS</text>
-      <g><!-- vinyl crate -->
-        <rect x="506" y="486" width="68" height="74" rx="5" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-        ${[0, 1, 2, 3, 4].map((i) => `<circle cx="${518 + i * 11}" cy="492" r="13" fill="${i % 2 ? "#2b2d42" : "#4361ee"}" stroke="#111" stroke-width="1.5"/><circle cx="${518 + i * 11}" cy="492" r="3.4" fill="#ffd166"/>`).join("")}
-        <text x="540" y="536" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">VINYL</text>
-      </g>
-    </g>
-    <!-- children's corner -->
-    <g>
-      ${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${588 + i * 16} 150 l8 12 l-16 0 Z" fill="${spine[i]}"/>`).join("")}
-      <path d="M584 150 h100" stroke="#c9c2b2" stroke-width="2"/>
-      <rect x="592" y="170" width="84" height="20" rx="4" fill="#e8a13c"/>
-      <text x="634" y="184" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#4a3320">CHILDREN'S</text>
-      <text x="634" y="202" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#c9b896" : "#8a7a5a"}">KIDS' BOOKS IN MANY LANGUAGES</text>
-      <rect x="590" y="430" width="72" height="130" rx="5" fill="${night ? "#6b5642" : "#c9a86a"}" stroke="${woodDk}" stroke-width="3"/>
-      ${[0, 1].map((row) => [0, 1, 2].map((i) => `<rect x="${598 + i * 22}" y="${444 + row * 56}" width="18" height="24" rx="2" fill="${spine[(i + row * 3 + 2) % spine.length]}"/><text x="${607 + i * 22}" y="${460 + row * 56}" text-anchor="middle" font-size="9">${["🦊", "🚀", "🐶", "🌲", "🐝", "🚂"][(i + row * 3) % 6]}</text>`).join("")).join("")}
-      <ellipse cx="632" cy="576" rx="46" ry="11" fill="#e8a13c" opacity=".45"/>
-      <rect x="600" y="548" width="14" height="14" rx="2" fill="#e5533d"/><text x="607" y="559" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">A</text>
-      <rect x="616" y="548" width="14" height="14" rx="2" fill="#4361ee"/><text x="623" y="559" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">B</text>
-      <rect x="632" y="548" width="14" height="14" rx="2" fill="#06d6a0"/><text x="639" y="559" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">C</text>
-    </g>
-    <!-- Ellis W. Little Local History Room -->
-    <g>
-      <rect x="676" y="168" width="96" height="20" rx="4" fill="#7a5c3a" stroke="#5d4433" stroke-width="1.5"/>
-      <text x="724" y="181.5" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6.5" fill="#f2e2c4">ELLIS W. LITTLE HISTORY ROOM</text>
-      <rect x="678" y="258" width="92" height="130" rx="5" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="684" y="264" width="80" height="84" fill="#cfe8f7" opacity=".55"/>
-      <path d="M684 306 h80" stroke="${woodDk}" stroke-width="2.5"/>
-      <circle cx="700" cy="286" r="9" fill="#e8dcc8" stroke="#8a6a48" stroke-width="2"/><path d="M695 286 h10 M700 281 v10" stroke="#8a6a48" stroke-width="1.2"/>
-      <rect x="714" y="276" width="20" height="20" fill="#dce8d9" stroke="#8a6a48" stroke-width="2"/><path d="M714 286 l20 -8" stroke="#5fae54" stroke-width="1.6"/>
-      <rect x="690" y="316" width="12" height="26" fill="#e5533d"/><rect x="704" y="316" width="12" height="26" fill="#4361ee"/><rect x="718" y="316" width="12" height="26" fill="#5fae54"/><rect x="732" y="316" width="12" height="26" fill="#ffd166"/>
-      <text x="724" y="362" text-anchor="middle" font-family="Arial" font-size="6" fill="#f2e2c4">MAPS · CITY DIRECTORIES · PHOTOS</text>
-      <!-- reading table beneath -->
-      <rect x="686" y="470" width="76" height="10" rx="3" fill="${night ? "#6b5642" : "#a9825e"}"/>
-      <rect x="692" y="480" width="7" height="56" fill="${woodDk}"/><rect x="749" y="480" width="7" height="56" fill="${woodDk}"/>
-      <path d="M706 466 l10 -8 l10 8 l10 -8 l10 8" stroke="#fffdf5" stroke-width="3" fill="none"/>
-    </g>
-    <!-- free public computers + lend-a-cable + light therapy lamp -->
-    <g>
-      <rect x="742" y="300" width="34" height="60" rx="4" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#c9c2b2" stroke-width="2"/>
-      ${[0, 1, 2].map((i) => `<path d="M${749 + i * 10} 310 q-4 12 2 20" stroke="${["#4361ee", "#06d6a0", "#e5533d"][i]}" stroke-width="2.5" fill="none"/><rect x="${747 + i * 10}" y="330" width="6" height="7" rx="1.5" fill="${["#4361ee", "#06d6a0", "#e5533d"][i]}"/>`).join("")}
-      <text x="759" y="352" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#5d7266">LEND-A-CABLE</text>
-      <rect x="738" y="440" width="42" height="10" rx="3" fill="${night ? "#6b5642" : "#a9825e"}"/>
-      <rect x="742" y="450" width="6" height="86" fill="${woodDk}"/><rect x="770" y="450" width="6" height="86" fill="${woodDk}"/>
-      <rect x="746" y="398" width="32" height="26" rx="3" fill="#2b303b"/><rect x="749" y="401" width="26" height="18" rx="2" fill="#4cc9f0" opacity=".8"/>
-      <rect x="756" y="424" width="12" height="6" fill="#2b303b"/><rect x="748" y="430" width="28" height="5" rx="2" fill="#454c59"/>
-      <g><!-- light therapy lamp -->
-        <rect x="734" y="380" width="4" height="60" fill="#5a6273"/>
-        <rect x="726" y="366" width="20" height="16" rx="4" fill="#fff3d6" stroke="#e8a13c" stroke-width="2"/>
-        <circle cx="736" cy="374" r="14" fill="#ffe9a0" opacity=".28"/>
-      </g>
-    </g>
-    <!-- study-room notice by the door side -->
-    <g>
-      <rect x="128" y="292" width="46" height="58" rx="4" fill="${night ? "#2f3644" : "#fffdf5"}" stroke="#1f6f54" stroke-width="2.5"/>
-      <text x="151" y="308" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#1f6f54">STUDY ROOM</text>
-      <text x="151" y="320" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#4a4a58">books at the</text>
-      <text x="151" y="330" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#4a4a58">desk · up to 6</text>
-      <text x="151" y="344" text-anchor="middle" font-size="9">📅</text>
-    </g>`;
-  }
-
   function libraryHotspots() {
     const st = GameAPI.state;
     return [
@@ -2258,126 +1388,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function ethelsSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#6b5a2e" : "#f2d15e";
-    const wood = night ? "#5a3a26" : "#7a4a2e";
-    const woodDk = night ? "#46301f" : "#5d3823";
-    const sticker = ["#e5533d", "#4361ee", "#06d6a0", "#ffd166", "#9a68e0", "#4cc9f0"];
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#4a4550" : "#b9c4b9"}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(60,70,60,.18)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.14)"/>
-    <rect x="250" y="18" width="280" height="58" rx="10" fill="#1a1a2e" stroke="#3a3a45" stroke-width="3"/>
-    <text x="390" y="48" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="24" fill="#ff6fa5">ETHEL'S LOUNGE</text>
-    <text x="390" y="66" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#4cc9f0">114 KING ST N · LEGENDARY SINCE 1994</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="#5d3823"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="#5d3823" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="#7a4a2e"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#5d3823">KING ST N</text>
-    <!-- the daily-specials chalkboard -->
-    <g>
-      <rect x="136" y="120" width="104" height="150" rx="6" fill="#2b3a2e" stroke="#7a5c48" stroke-width="5"/>
-      <text x="188" y="144" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#f2ead6">DAILY SPECIALS</text>
-      <path d="M148 152 h80" stroke="#f2ead6" stroke-width="1.5" opacity=".6"/>
-      <text x="188" y="170" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#ffd166">MON — Burger $10</text>
-      <text x="188" y="184" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#ff9ecf">TUE — Tacos $3.33</text>
-      <text x="188" y="198" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#4cc9f0">WED — Wings $11/lb</text>
-      <text x="188" y="212" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">THU — Meatloaf $14/18</text>
-      <text x="188" y="226" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#9a68e0">FRI — Wildcard!</text>
-      <text x="188" y="240" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#e5533d">SUN — Pork $11 + trivia</text>
-      <text x="188" y="258" text-anchor="middle" font-size="11">🍺</text>
-    </g>
-    <!-- the wall of thrifted treasure: starlets, band posters, the salvaged sign -->
-    <g>
-      <rect x="256" y="116" width="52" height="64" rx="3" fill="#fffdf5" stroke="#7a5c48" stroke-width="3"/>
-      <circle cx="282" cy="138" r="12" fill="#e8b88a"/><path d="M270 134 q12 -10 24 0 l-2 -8 q-10 -6 -20 0 Z" fill="#4a3320"/><path d="M272 168 q10 -14 20 0 Z" fill="#e5533d"/>
-      <text x="282" y="176" text-anchor="middle" font-family="Arial" font-size="5" fill="#7a5c48">STARLET</text>
-      <rect x="316" y="120" width="56" height="42" rx="3" fill="#1a1a2e" stroke="#7a5c48" stroke-width="3"/>
-      <text x="344" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">THE BEE GEES</text>
-      <text x="344" y="150" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#4cc9f0">+ CAT STEVENS</text>
-      <g transform="translate(300 210) rotate(-10)">
-        <rect x="-34" y="-20" width="68" height="40" rx="6" fill="#1a1a2e" stroke="#3a3a45" stroke-width="2"/>
-        <g transform="translate(-18 0) rotate(-14)"><path d="M-6 -8 L6 -8 L0 0 Z" fill="none" stroke="#ff9ecf" stroke-width="1.6"/><path d="M0 0 V6 M-4 6 H4" stroke="#ff9ecf" stroke-width="1.6"/></g>
-        <text x="10" y="-1" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ff6fa5">ETHEL'S</text>
-        <text x="10" y="10" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#4cc9f0">DETROIT → WATERLOO</text>
-      </g>
-      <text x="316" y="252" text-anchor="middle" font-family="Arial" font-size="6" fill="#7a5c48">RESCUED FROM THE OLD R&B CLUB</text>
-    </g>
-    <!-- trivia & music board -->
-    <g>
-      <rect x="586" y="116" width="96" height="104" rx="6" fill="#2b3a2e" stroke="#7a5c48" stroke-width="4"/>
-      <text x="634" y="138" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ffd166">TRIVIA SUN 7–9</text>
-      <text x="634" y="154" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">hosted by Randy</text>
-      <path d="M598 162 h72" stroke="#f2ead6" stroke-width="1.2" opacity=".5"/>
-      <text x="634" y="178" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#ff9ecf">LIVE MUSIC WED</text>
-      <text x="634" y="194" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">7:30–10:30 · wing night</text>
-      <text x="634" y="208" text-anchor="middle" font-family="Arial" font-size="6" fill="#4cc9f0">Turk & The Hobbits: 3rd Wed</text>
-    </g>
-    <!-- three TVs, because one TV was never enough -->
-    <g>
-      ${[0, 1, 2].map((i) => `<g transform="translate(${700 + (i % 2) * 40} ${116 + Math.floor(i / 2) * 44})"><rect width="38" height="30" rx="3" fill="#2b2d42" stroke="#111" stroke-width="2"/><rect x="3" y="3" width="32" height="22" rx="2" fill="${["#4cc9f0", "#06d6a0", "#e5533d"][i]}" opacity=".75"/></g>`).join("")}
-      <text x="724" y="196" text-anchor="middle" font-family="Arial" font-size="6" fill="#7a5c48">ONE TV? OK, THREE.</text>
-    </g>
-    <!-- the wrap-around bar: bumper stickers, taps, the carved macaw -->
-    <g>
-      <rect x="356" y="266" width="216" height="74" rx="5" fill="${woodDk}"/>
-      ${[0, 1, 2].map((row) => `<rect x="364" y="${274 + row * 22}" width="200" height="5" rx="2" fill="${wood}"/>`).join("")}
-      ${Array.from({ length: 14 }, (_, i) => `<rect x="${368 + i * 14}" y="${280 + (i % 3) * 22}" width="8" height="${14 + (i % 4) * 3}" rx="2" fill="${sticker[i % sticker.length]}" opacity=".9"/>`).join("")}
-      <g transform="translate(464 246)"><!-- the carved wooden macaw over the taps -->
-        <ellipse cx="0" cy="0" rx="14" ry="9" fill="#c0392b"/>
-        <path d="M-12 2 q-12 6 -18 16 q10 -2 16 -8 Z" fill="#2a6f4e"/>
-        <circle cx="12" cy="-6" r="6" fill="#e8a13c"/>
-        <path d="M17 -6 l6 2 l-6 3 Z" fill="#4a3320"/>
-        <circle cx="13" cy="-7" r="1.2" fill="#fff"/>
-        <path d="M-2 8 q2 10 -2 16 M4 8 q4 8 2 16" stroke="#2a6f4e" stroke-width="3" fill="none"/>
-      </g>
-      <rect x="356" y="340" width="216" height="14" rx="4" fill="${night ? "#6b4a30" : "#a06a3e"}"/>
-      <rect x="360" y="354" width="208" height="96" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      ${Array.from({ length: 6 }, (_, i) => `<rect x="${368 + i * 34}" y="${378 + (i % 2) * 26}" width="28" height="18" rx="3" fill="${sticker[(i + 2) % sticker.length]}" opacity=".85" transform="rotate(${(i % 3) - 1} ${382 + i * 34} ${387 + (i % 2) * 26})"/>`).join("")}
-      <text x="464" y="372" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#f2ead6" opacity=".9">DON'T MESS WITH TEXAS · EAT BERTHA'S MUSSELS</text>
-      <g>${[0, 1, 2].map((i) => `<rect x="${420 + i * 30}" y="322" width="8" height="18" rx="2" fill="#c9c2b2"/><circle cx="${424 + i * 30}" cy="320" r="4" fill="#8a6a48"/>`).join("")}</g>
-      <g><!-- Glenn at the end of the bar -->
-        <circle cx="546" cy="306" r="12" fill="#e0a878"/>
-        <path d="M534 302 q12 -10 24 0 l-3 -7 q-9 -6 -18 0 Z" fill="#8a8a96"/>
-        <path d="M534 340 q12 -22 24 0 Z" fill="#2f3e46"/>
-        <circle cx="542" cy="306" r="1.5" fill="#2b2d42"/><circle cx="550" cy="306" r="1.5" fill="#2b2d42"/>
-        <path d="M541 313 q5 4 10 0" stroke="#2b2d42" stroke-width="1.5" fill="none"/>
-      </g>
-    </g>
-    <!-- sock-hop bar stools -->
-    <g>
-      ${[392, 442, 492, 542].map((sx) => `<rect x="${sx - 3}" y="470" width="6" height="52" fill="#c9c2b2"/><ellipse cx="${sx}" cy="524" rx="16" ry="4" fill="#9aa3b2"/><ellipse cx="${sx}" cy="468" rx="17" ry="8" fill="#c0392b"/><ellipse cx="${sx}" cy="465" rx="17" ry="7" fill="#e05a4e"/>`).join("")}
-    </g>
-    <!-- chrome & formica tables with mismatched chairs -->
-    <g>
-      ${[[622, "#7b2cbf"], [716, "#2a6f4e"]].map(([tx, cc]) => `<ellipse cx="${tx}" cy="498" rx="40" ry="12" fill="#fffdf5" stroke="#c9c2b2" stroke-width="3"/><rect x="${tx - 4}" y="504" width="8" height="44" fill="#9aa3b2"/><ellipse cx="${tx}" cy="550" rx="20" ry="5" fill="#7d8a99"/><rect x="${tx - 52}" y="470" width="20" height="44" rx="5" fill="${cc}"/><rect x="${tx + 32}" y="470" width="20" height="44" rx="5" fill="${cc === "#7b2cbf" ? "#e8a13c" : "#4361ee"}"/><text x="${tx}" y="494" text-anchor="middle" font-size="12">🍺</text>`).join("")}
-    </g>
-    <!-- the legendary photo booth -->
-    <g>
-      <rect x="676" y="228" width="92" height="180" rx="8" fill="#8f2f5e" stroke="#5d1f3e" stroke-width="4"/>
-      <rect x="684" y="236" width="76" height="30" rx="5" fill="#ffd166"/>
-      <text x="722" y="256" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#5d1f3e">PHOTO BOOTH</text>
-      <path d="M690 280 q16 12 32 0 q16 -12 32 0 V400 H690 Z" fill="#c0392b"/>
-      <path d="M690 280 q16 12 32 0 q16 -12 32 0" stroke="#8f2f5e" stroke-width="3" fill="none"/>
-      <circle cx="722" cy="330" r="16" fill="#fffdf5"/><circle cx="722" cy="330" r="10" fill="#2b2d42"/><circle cx="722" cy="330" r="4" fill="#4cc9f0"/>
-      <text x="722" y="392" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffd166">SO FREAKING COOL</text>
-      <circle cx="700" cy="270" r="4" fill="#ffe9a0"/><circle cx="744" cy="270" r="4" fill="#ffe9a0"/>
-    </g>
-    <!-- raised-patio hint by the door -->
-    <g>
-      <rect x="140" y="300" width="96" height="34" rx="5" fill="#2a6f4e"/>
-      <text x="188" y="315" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fff">RAISED PATIO →</text>
-      <text x="188" y="327" text-anchor="middle" font-family="Arial" font-size="6" fill="#c9f0d8">its own bar · uptown's best seats</text>
-    </g>`;
-  }
-
   function ethelsHotspots() {
     const st = GameAPI.state;
     return [
@@ -2455,104 +1465,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function macGregorSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#3e4a42" : "#eef0e2";
-    const wains = night ? "#33403a" : "#c8d4c2";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#4a4a52" : "#c9cfc4"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M260 470 v170 M390 470 v170 M520 470 v170 M650 470 v170" stroke="rgba(70,80,70,.16)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <text x="390" y="48" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="${night ? "#f2e2c4" : "#2e4a3c"}">🏫 MACGREGOR PUBLIC SCHOOL</text>
-    <text x="390" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="${night ? "#c9b896" : "#5d7266"}">32 CENTRAL ST · GRADES 6–8 · WATERLOO REGION DISTRICT SCHOOL BOARD</text>
-    <!-- door + school-hours sign -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="#2e4a3c"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="#2e4a3c" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="#3d5f4e"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#2e4a3c">KING &amp; CENTRAL</text>
-    <g>
-      <rect x="132" y="170" width="66" height="96" rx="5" fill="#fffdf5" stroke="#2e4a3c" stroke-width="2.5"/>
-      <text x="165" y="188" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#2e4a3c">SCHOOL HOURS</text>
-      <text x="165" y="204" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a4a58">8:30 – 2:50</text>
-      <text x="165" y="220" text-anchor="middle" font-family="Arial" font-size="6" fill="#4a4a58">break 10:30–11:10</text>
-      <text x="165" y="232" text-anchor="middle" font-family="Arial" font-size="6" fill="#4a4a58">lunch 1:10–1:50</text>
-      <text x="165" y="252" text-anchor="middle" font-size="12">🔔</text>
-    </g>
-    <!-- the blackboard -->
-    <g>
-      <rect x="216" y="120" width="180" height="150" rx="6" fill="#2b4a3a" stroke="#7a5c48" stroke-width="6"/>
-      <text x="306" y="150" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#f2ead6">WELCOME TO GRADE 6–8!</text>
-      <path d="M236 162 h140" stroke="#f2ead6" stroke-width="1.4" opacity=".5"/>
-      <text x="306" y="184" text-anchor="middle" font-family="Arial" font-size="9" fill="#ffd166">7 × 8 = 56 · Bonjour!</text>
-      <g transform="translate(258 224)"><!-- chalk doodle: the Grist Mill -->
-        <rect x="-16" y="-14" width="32" height="24" fill="none" stroke="#f2ead6" stroke-width="1.6"/>
-        <path d="M-20 -14 L0 -26 L20 -14" fill="none" stroke="#f2ead6" stroke-width="1.6"/>
-        <circle cx="0" cy="-2" r="7" fill="none" stroke="#f2ead6" stroke-width="1.4"/>
-        <text x="0" y="24" text-anchor="middle" font-family="Arial" font-size="6" fill="#f2ead6" opacity=".85">field trip: the mill!</text>
-      </g>
-      <rect x="216" y="274" width="180" height="10" rx="3" fill="#7a5c48"/>
-      <rect x="230" y="268" width="22" height="7" rx="2" fill="#f2ead6"/><rect x="262" y="269" width="14" height="5" rx="2" fill="#ffd166"/>
-    </g>
-    <!-- French immersion corner -->
-    <g>
-      <path d="M416 120 h120" stroke="#c9c2b2" stroke-width="2"/>
-      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${420 + i * 24} 120 l9 14 l-18 0 Z" fill="${["#4361ee", "#fff", "#e5533d"][i % 3]}" stroke="#c9c2b2" stroke-width="1"/>`).join("")}
-      <text x="476" y="158" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#2f5fb8">BONJOUR !</text>
-      <g transform="translate(476 190)"><!-- fleur-de-lis -->
-        <path d="M0 -14 q4 8 0 14 q-4 -6 0 -14 M-10 -6 q-2 10 6 12 q4 -8 -6 -12 M10 -6 q2 10 -6 12 q-4 -8 6 -12 M-8 10 h16 v4 h-16 Z" fill="#2f5fb8"/>
-      </g>
-      <rect x="428" y="220" width="96" height="56" rx="5" fill="${night ? "#5a4a3a" : "#c9a86a"}" stroke="#8a6a48" stroke-width="3"/>
-      ${[0, 1, 2, 3].map((i) => `<rect x="${436 + i * 22}" y="230" width="16" height="36" rx="2" fill="${["#4361ee", "#e5533d", "#06d6a0", "#ffd166"][i]}"/>`).join("")}
-      <text x="476" y="292" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#2f5fb8">FRENCH IMMERSION SHELF</text>
-    </g>
-    <!-- announcements + the PA speaker -->
-    <g>
-      <rect x="560" y="116" width="44" height="30" rx="6" fill="#5a6273" stroke="#454c59" stroke-width="2"/>
-      <path d="M566 124 h20 M566 132 h20 M566 140 h12" stroke="#2b303b" stroke-width="2.5"/>
-      <rect x="556" y="158" width="150" height="110" rx="5" fill="${night ? "#4a3f30" : "#e8dcc0"}" stroke="#8a6a48" stroke-width="3"/>
-      <rect x="566" y="168" width="60" height="42" rx="3" fill="#ffd166" transform="rotate(-3 596 189)"/>
-      <text x="596" y="186" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#4a3320" transform="rotate(-3 596 189)">BUS TRIP</text>
-      <text x="596" y="198" text-anchor="middle" font-family="Arial" font-size="6" fill="#4a3320" transform="rotate(-3 596 189)">to the GRIST MILL!</text>
-      <rect x="636" y="168" width="60" height="42" rx="3" fill="#4cc9f0" transform="rotate(2 666 189)"/>
-      <text x="666" y="186" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#123a4a" transform="rotate(2 666 189)">BOOK FAIR</text>
-      <text x="666" y="198" text-anchor="middle" font-family="Arial" font-size="6" fill="#123a4a" transform="rotate(2 666 189)">friday 1:10</text>
-      <rect x="566" y="222" width="130" height="36" rx="3" fill="#fffdf5"/>
-      <text x="631" y="238" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#4a4a58">WRDSB · mcg.wrdsb.ca</text>
-      <text x="631" y="250" text-anchor="middle" font-family="Arial" font-size="6" fill="#4a4a58">519-885-6200</text>
-    </g>
-    <!-- student desks -->
-    <g>
-      ${[[452, 470], [556, 470], [452, 540], [556, 540]].map(([dx, dy], i) => `<g>
-        <rect x="${dx}" y="${dy}" width="72" height="10" rx="3" fill="${night ? "#6b5642" : "#a9825e"}"/>
-        <rect x="${dx + 4}" y="${dy + 10}" width="6" height="30" fill="#5a6273"/><rect x="${dx + 62}" y="${dy + 10}" width="6" height="30" fill="#5a6273"/>
-        <rect x="${dx + 12}" y="${dy - 14}" width="20" height="14" rx="2" fill="${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"][i]}"/>
-        <rect x="${dx + 38}" y="${dy - 8}" width="22" height="8" rx="1.5" fill="#fffdf5" stroke="#c9c2b2" stroke-width="1"/>
-        <rect x="${dx + 78}" y="${dy - 20}" width="18" height="40" rx="5" fill="${["#7b2cbf", "#2a6f4e", "#c0392b", "#e8a13c"][i]}"/>
-      </g>`).join("")}
-      <text x="504" y="440" text-anchor="middle" font-family="Arial" font-size="6.5" fill="${night ? "#c9b896" : "#5d7266"}">510 students · grades 6, 7 &amp; 8</text>
-    </g>
-    <!-- book corner -->
-    <g>
-      <rect x="688" y="420" width="76" height="140" rx="5" fill="${night ? "#5a4a3a" : "#8a6a48"}" stroke="${night ? "#463a2e" : "#6b4f33"}" stroke-width="3"/>
-      ${[0, 1, 2].map((row) => `<rect x="694" y="${452 + row * 34}" width="64" height="5" rx="2" fill="${night ? "#463a2e" : "#6b4f33"}"/>`).join("")}
-      ${Array.from({ length: 12 }, (_, i) => `<rect x="${697 + (i % 6) * 10}" y="${436 + Math.floor(i / 6) * 34 + (i % 3)}" width="8" height="${16 + (i % 3) * 3}" rx="1.5" fill="${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"][i % 4]}"/>`).join("")}
-      <text x="726" y="414" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="${night ? "#c9b896" : "#5d7266"}">CLASSROOM LIBRARY</text>
-    </g>
-    <!-- 1820 homage plaque -->
-    <g>
-      <rect x="136" y="300" width="130" height="44" rx="5" fill="#7a5c3a" stroke="#5d4433" stroke-width="2"/>
-      <text x="201" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.5" fill="#f2e2c4">EST. 1820 — ON ABRAHAM ERB'S FARM</text>
-      <text x="201" y="332" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#e8dcc8">the log schoolhouse still stands in Waterloo Park</text>
-      <text x="201" y="341" text-anchor="middle" font-family="Arial" font-size="5" fill="#c9b896">first teacher: Jonathan Good</text>
-    </g>`;
-  }
-
   function macGregorHotspots() {
     const st = GameAPI.state;
     return [
@@ -2626,104 +1538,6 @@
       <button class="big-btn" id="rok">Back to the porch at number 85.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }
-
-  function carnegieSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#8a7a5e" : "#e8dcc2";
-    const wains = night ? "#4a3c28" : "#6b4f33";
-    const wood = night ? "#3d2c1e" : "#6b4f33";
-    const woodDk = night ? "#2e2116" : "#4f3a26";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}" opacity=".25"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#5a4632"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.2)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="${night ? "#ffd98a" : "#5d4433"}">📚 CARNEGIE LIBRARY</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${night ? "#d8c8a8" : "#6b5636"}">40 ALBERT ST · WATERLOO · OPENED NOVEMBER 1, 1905 · A GIFT TO THE CITY</text>
-    <!-- door back onto Albert St -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">ALBERT ST</text>
-    <!-- 1905 reading desks with green banker's lamps -->
-    <g>
-      <rect x="130" y="420" width="130" height="14" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
-      <rect x="138" y="434" width="10" height="66" fill="${woodDk}"/><rect x="242" y="434" width="10" height="66" fill="${woodDk}"/>
-      <g transform="translate(170 410)"><path d="M-14 0 q14 -12 28 0 l-4 6 h-20 Z" fill="#1f6f54" stroke="#15543f" stroke-width="1.6"/><rect x="-2" y="4" width="4" height="8" fill="#c9a227"/><ellipse cx="0" cy="14" rx="8" ry="2.5" fill="#c9a227"/></g>
-      <g transform="translate(226 410)"><path d="M-14 0 q14 -12 28 0 l-4 6 h-20 Z" fill="#1f6f54" stroke="#15543f" stroke-width="1.6"/><rect x="-2" y="4" width="4" height="8" fill="#c9a227"/><ellipse cx="0" cy="14" rx="8" ry="2.5" fill="#c9a227"/></g>
-      <rect x="186" y="404" width="26" height="16" rx="2" fill="#f2ead6" stroke="#d9c4a4" stroke-width="1.4"/><path d="M199 404 v16" stroke="#d9c4a4" stroke-width="1.2"/>
-      <text x="195" y="520" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${night ? "#ffd98a" : "#5d4433"}">THE READING ROOM · 1905</text>
-      <text x="195" y="534" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${night ? "#d8c8a8" : "#6b5636"}">oak desks · green glass lamps · silence like snowfall</text>
-    </g>
-    <!-- card catalogue -->
-    <g>
-      <rect x="288" y="360" width="84" height="140" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      ${Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (_, c) => `<rect x="${294 + c * 25}" y="${368 + r * 33}" width="22" height="28" rx="2" fill="${woodDk}" stroke="${wood}" stroke-width="1.2"/><circle cx="${305 + c * 25}" cy="${382 + r * 33}" r="2" fill="#c9a227"/>`).join("")).join("")}
-      <text x="330" y="350" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${night ? "#ffd98a" : "#5d4433"}">CARD CATALOGUE</text>
-      <text x="330" y="516" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">every book in Waterloo, on index cards</text>
-    </g>
-    <!-- the stained-glass window, east of the door -->
-    <g>
-      <rect x="398" y="300" width="74" height="160" rx="6" fill="${sandstoneCol(night)}" stroke="${woodDk}" stroke-width="3"/>
-      <path d="M408 452 V356 A27 27 0 0 1 462 356 V452 Z" fill="#31456e" stroke="${sandstoneCol(night)}" stroke-width="3"/>
-      <path d="M435 330 V452 M408 386 H462 M408 420 H462" stroke="${sandstoneCol(night)}" stroke-width="2"/>
-      <path d="M412 340 A23 23 0 0 1 430 330 L430 380 H412 Z" fill="#d52b1e" opacity=".85"/>
-      <path d="M440 330 A23 23 0 0 1 458 340 V380 H440 Z" fill="#ffd166" opacity=".85"/>
-      <rect x="412" y="392" width="20" height="24" fill="#4361ee" opacity=".8"/><rect x="438" y="392" width="20" height="24" fill="#06d6a0" opacity=".75"/>
-      <rect x="412" y="426" width="20" height="22" fill="#ffd166" opacity=".8"/><rect x="438" y="426" width="20" height="22" fill="#d52b1e" opacity=".8"/>
-      <text x="435" y="480" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="${night ? "#ffd98a" : "#5d4433"}">THE STAINED GLASS</text>
-      <text x="435" y="494" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">east of the door, as Moogk designed it</text>
-    </g>
-    <!-- bronze honour roll -->
-    <g>
-      <rect x="500" y="330" width="64" height="110" rx="3" fill="#7a5c3a" stroke="#5d4433" stroke-width="2.5"/>
-      <text x="532" y="350" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#f2e2c4">HONOUR ROLL</text>
-      <path d="M508 358 h48" stroke="#f2e2c4" stroke-width="1" opacity=".6"/>
-      ${Array.from({ length: 7 }, (_, i) => `<rect x="508" y="${366 + i * 10}" width="48" height="3" rx="1.5" fill="#e8dcc8" opacity=".55"/>`).join("")}
-      <text x="532" y="436" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#e8dcc8">IN MEMORIAM · WWI</text>
-      <text x="532" y="458" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">the bronze roll on the south façade</text>
-    </g>
-    <!-- story hour corner, est. 1922 -->
-    <g>
-      <rect x="580" y="440" width="86" height="60" rx="8" fill="#7a1f2b"/>
-      <rect x="576" y="478" width="94" height="18" rx="8" fill="#8f2836"/>
-      ${[[590, "#4361ee"], [606, "#06d6a0"], [622, "#ffd166"], [638, "#f0705a"]].map(([bx, c]) => `<rect x="${bx}" y="424" width="12" height="16" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`).join("")}
-      <text x="623" y="416" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="${night ? "#ffd98a" : "#5d4433"}">STORY HOUR · EST. 1922</text>
-      <text x="623" y="516" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#d8c8a8" : "#6b5636"}">Waterloo's families borrowed here first</text>
-    </g>
-    <!-- today's plaque: Habitat for Humanity -->
-    <g>
-      <rect x="678" y="330" width="86" height="120" rx="5" fill="${night ? "#e5dade" : "#fffdf5"}" stroke="${wood}" stroke-width="3"/>
-      <text x="721" y="350" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="7.6" fill="${night ? "#5d4433" : "#7a1f2b"}">40 ALBERT ST TODAY</text>
-      <path d="M686 356 h70" stroke="${wood}" stroke-width="1" opacity=".5"/>
-      <text x="721" y="372" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#4a3c28" : "#5d4433"}">🏗️ Habitat for Humanity</text>
-      <text x="721" y="382" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#4a3c28" : "#5d4433"}">Canada head office</text>
-      <text x="721" y="392" text-anchor="middle" font-family="Arial" font-size="6" fill="${night ? "#4a3c28" : "#5d4433"}">since 1990</text>
-      <text x="721" y="408" text-anchor="middle" font-family="Arial" font-size="5.6" fill="${night ? "#6b5636" : "#8a6a48"}">police detachment 1966–1990</text>
-      <text x="721" y="418" text-anchor="middle" font-family="Arial" font-size="5.6" fill="${night ? "#6b5636" : "#8a6a48"}">public library 1905–1966</text>
-      <text x="721" y="434" text-anchor="middle" font-size="10">🏛️</text>
-    </g>
-    <!-- window onto Carnegie Green -->
-    <g>
-      <rect x="668" y="150" width="96" height="130" rx="6" fill="${sandstoneCol(night)}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="676" y="158" width="80" height="114" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
-      <circle cx="700" cy="182" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
-      <path d="M676 240 q26 -12 80 -6 v38 h-80 Z" fill="#5f9e54"/>
-      <path d="M716 226 l14 -10 l14 10 Z" fill="#8a5a44"/><rect x="718" y="226" width="24" height="14" fill="#fff" opacity=".85"/>
-      <path d="M716 240 v-14 M744 240 v-14" stroke="#fff" stroke-width="2"/>
-      <path d="M716 212 v14" stroke="#ffd166" stroke-width="2"/>
-      <path d="M716 158 v114 M676 216 h80" stroke="${sandstoneCol(night)}" stroke-width="3"/>
-      ${ifWeatherBits(678, 162, 76, 100)}
-      <text x="716" y="296" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${night ? "#d8c8a8" : "#6b5636"}">Carnegie Green &amp; the gazebo</text>
-    </g>`;
-  }
-
-  function sandstoneCol(night) { return night ? "#cfc3a4" : "#e9dfc6"; }
 
   function carnegieHotspots() {
     const st = GameAPI.state;
@@ -2808,117 +1622,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function wordsWorthSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#6e5f49" : "#f0e7d2";
-    const wains = night ? "#4a3c28" : "#6b4f33";
-    const wood = night ? "#3d2c1e" : "#6b4f33";
-    const woodDk = night ? "#2e2116" : "#4f3a26";
-    const green = night ? "#24463a" : "#2f5d46";
-    const lbl = night ? "#ffd98a" : "#5d4433";
-    const sub = night ? "#d8c8a8" : "#6b5636";
-    const spine = (x, y, c) => `<rect x="${x}" y="${y}" width="12" height="38" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}" opacity=".25"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#5a4632"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.2)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="${lbl}">📚 WORDS WORTH BOOKS</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">96 KING ST S · WATERLOO · SINCE 1984 · INDEPENDENT · WOMEN-OWNED</text>
-    <!-- door back onto King St S -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST S</text>
-    <!-- 40th-anniversary poster & events, by the door -->
-    <g>
-      <rect x="140" y="128" width="70" height="120" rx="4" fill="#fffdf5" stroke="${green}" stroke-width="3"/>
-      <text x="175" y="150" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="${green}">40 YEARS</text>
-      <text x="175" y="164" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="${woodDk}">1984 · 2024</text>
-      <path d="M148 172 h54" stroke="${green}" stroke-width="1" opacity=".5"/>
-      <text x="175" y="186" text-anchor="middle" font-family="Arial" font-size="6" fill="${woodDk}">May 11, 2024 party</text>
-      <text x="175" y="196" text-anchor="middle" font-family="Arial" font-size="6" fill="${woodDk}">250+ visitors</text>
-      <text x="175" y="212" text-anchor="middle" font-size="12">🏆</text>
-      <text x="175" y="226" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#b8860b">WORDS WORTHY AWARD</text>
-      <text x="175" y="238" text-anchor="middle" font-family="Arial" font-size="5.6" fill="${woodDk}">to a Canadian author</text>
-      <text x="175" y="264" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">dozens of readings &amp; launches every year</text>
-    </g>
-    <!-- new arrivals & Canadian fiction table -->
-    <g>
-      <rect x="162" y="446" width="120" height="13" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
-      <rect x="170" y="459" width="9" height="56" fill="${woodDk}"/><rect x="267" y="459" width="9" height="56" fill="${woodDk}"/>
-      <g transform="translate(180 424) rotate(-6)"><rect width="24" height="34" rx="2" fill="#d52b1e" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M4 8 h16 M4 14 h12" stroke="#fff" stroke-width="1.4" opacity=".8"/></g>
-      <g transform="translate(210 422) rotate(4)"><rect width="24" height="34" rx="2" fill="${green}" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M4 8 h16 M4 14 h12" stroke="#fff" stroke-width="1.4" opacity=".8"/></g>
-      <g transform="translate(240 424) rotate(-3)"><rect width="24" height="34" rx="2" fill="#31456e" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M4 8 h16 M4 14 h12" stroke="#ffd166" stroke-width="1.4" opacity=".8"/></g>
-      <rect x="176" y="438" width="34" height="6" rx="1.5" fill="#7a1f2b"/><rect x="178" y="432" width="30" height="6" rx="1.5" fill="#41586e"/>
-      <text x="222" y="412" text-anchor="middle" font-size="12">🍁</text>
-      <text x="222" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">NEW ARRIVALS · CANADIAN FICTION</text>
-      <text x="222" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">the best new fiction + a carefully considered backlist</text>
-    </g>
-    <!-- the top-notch mystery section -->
-    <g>
-      <rect x="300" y="330" width="90" height="212" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      ${[0, 1, 2, 3].map((r) => ["#31456e", "#5d3a6e", "#1f4d3a", "#7a1f2b", "#41586e"].map((c, i2) => spine(308 + i2 * 16, 352 + r * 48, r % 2 ? c : ["#5d3a6e", "#31456e", "#7a1f2b", "#1f4d3a", "#41586e"][i2])).join("")).join("")}
-      ${[0, 1, 2].map((r) => `<rect x="304" y="${392 + r * 48}" width="82" height="5" fill="${woodDk}"/>`).join("")}
-      <text x="345" y="320" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="${lbl}">🕵️ MYSTERY</text>
-      <text x="345" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE TOP-NOTCH MYSTERY SECTION</text>
-      <text x="345" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">every new crime novel, shelf-ready</text>
-    </g>
-    <!-- children's reading nook -->
-    <g>
-      <ellipse cx="447" cy="565" rx="46" ry="13" fill="#e05780" opacity=".45"/>
-      <rect x="408" y="470" width="80" height="46" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="2.5"/>
-      ${["#4cc9f0", "#ffd166", "#06d6a0", "#ef476f"].map((c, i) => `<rect x="${414 + i * 18}" y="476" width="14" height="22" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`).join("")}
-      <ellipse cx="425" cy="552" rx="14" ry="8" fill="#4cc9f0"/><ellipse cx="452" cy="558" rx="14" ry="8" fill="#ffd166"/><ellipse cx="475" cy="550" rx="13" ry="8" fill="#06d6a0"/>
-      <text x="447" y="462" text-anchor="middle" font-size="12">🧸</text>
-      <text x="447" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">CHILDREN'S READING NOOK</text>
-      <text x="447" y="580" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">curated picture books &amp; YA · one more story!</text>
-    </g>
-    <!-- special orders desk: the hard-to-find & the out-of-print -->
-    <g>
-      <rect x="505" y="470" width="84" height="13" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
-      <rect x="512" y="483" width="9" height="46" fill="${woodDk}"/><rect x="573" y="483" width="9" height="46" fill="${woodDk}"/>
-      <rect x="516" y="452" width="30" height="18" rx="2" fill="#f2ead6" stroke="#d9c4a4" stroke-width="1.4"/><path d="M531 452 v18" stroke="#d9c4a4" stroke-width="1.2"/>
-      <text x="568" y="466" text-anchor="middle" font-size="13">🔎</text>
-      <rect x="546" y="502" width="28" height="16" rx="2" fill="#8a5a44" stroke="${woodDk}" stroke-width="1.6"/>
-      <text x="547" y="440" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">📦 SPECIAL ORDERS</text>
-      <text x="547" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SPECIAL ORDERS DESK</text>
-      <text x="547" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">hard-to-find &amp; out-of-print · 5M+ titles · holds for pickup</text>
-    </g>
-    <!-- book clubs corkboard -->
-    <g>
-      <rect x="600" y="300" width="64" height="124" rx="4" fill="#b98a5a" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="606" y="308" width="52" height="34" rx="2" fill="#fffdf5"/>
-      <text x="632" y="318" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#31456e">BLOMKVIST</text>
-      <text x="632" y="325" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#31456e">WANNABES</text>
-      <text x="632" y="336" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#4a3c28">2nd Thu · 7 pm</text>
-      <rect x="606" y="348" width="52" height="34" rx="2" fill="#fffdf5"/>
-      <text x="632" y="358" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#1f4d3a">SPEC-FICS</text>
-      <text x="632" y="365" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5" fill="#1f4d3a">&amp; CHILL</text>
-      <text x="632" y="376" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#4a3c28">last Wed · 7 pm</text>
-      <rect x="606" y="388" width="52" height="28" rx="2" fill="#ffd166"/>
-      <text x="632" y="399" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.4" fill="#5d4433">20% OFF</text>
-      <text x="632" y="409" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#5d4433">orders of 6+ copies</text>
-      <text x="632" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BOOK CLUBS</text>
-      <text x="632" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Blomkvist Wannabes · Spec-Fics and Chill</text>
-    </g>
-    <!-- staff picks shelf -->
-    <g>
-      <rect x="678" y="352" width="78" height="7" fill="${wood}" stroke="${woodDk}" stroke-width="1.4"/>
-      <rect x="678" y="404" width="78" height="7" fill="${wood}" stroke="${woodDk}" stroke-width="1.4"/>
-      ${["#7a1f2b", "#31456e", "#1f4d3a", "#5d3a6e", "#b8860b", "#41586e"].map((c, i) => `<rect x="${682 + i * 12}" y="322" width="9" height="30" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`).join("")}
-      ${["#1f4d3a", "#5d3a6e", "#7a1f2b", "#31456e", "#41586e", "#b8860b"].map((c, i) => `<rect x="${682 + i * 12}" y="374" width="9" height="30" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`).join("")}
-      <text x="717" y="312" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">⭐ STAFF PICKS</text>
-      <text x="717" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">STAFF PICKS &amp; REVIEWS</text>
-      <text x="717" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Chris · Alex · Sena · Jess · Sarah · Tom</text>
-    </g>`;
-  }
-
   function wordsWorthHotspots() {
     const st = GameAPI.state;
     return [
@@ -2998,107 +1701,6 @@
       <p class="tiny">(519) 886-4267 · 32 King St N, Waterloo · across from Poppy's Bagel &amp; Bakery (35 King St N).</p>
       <button class="big-btn" id="rok">See you in line — early.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  function carryOnSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#1d2547" : "#2b3a67";
-    const wall2 = night ? "#242e58" : "#354779";
-    const wood = night ? "#3d2c1e" : "#6b4f33";
-    const woodDk = night ? "#2e2116" : "#4f3a26";
-    const lbl = night ? "#ffd98a" : "#ffe9c4";
-    const sub = night ? "#c8d2ee" : "#dfe6f7";
-    const comic = (x, y, c, w = 16, h = 22) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1"/><circle cx="${x + w / 2}" cy="${y + h / 3}" r="${w / 5}" fill="#fff" opacity=".85"/>`;
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wall2}" opacity=".5"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#221c14" : "#4a3b28"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${lbl}">🦸 CARRY-ON COMICS &amp; BOOKS</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">32 KING ST N · WATERLOO · SINCE 1980 · ACROSS FROM POPPY'S</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
-    <!-- new-releases spin rack -->
-    <g>
-      <rect x="186" y="300" width="8" height="180" fill="${woodDk}"/>
-      ${[0, 1, 2, 3].map((i) => `<ellipse cx="190" cy="${320 + i * 42}" rx="34" ry="9" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>${comic(170 + (i % 2) * 14, 300 + i * 42, ["#d52b1e", "#4361ee", "#06d6a0", "#ffd166"][i], 14, 18)}`).join("")}
-      <rect x="158" y="270" width="64" height="20" rx="4" fill="#d52b1e"/>
-      <text x="190" y="284" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">NEW THIS WEEK</text>
-      <text x="190" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SPIN RACK</text>
-      <text x="190" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">every new release, Tuesday onwards</text>
-    </g>
-    <!-- long boxes of back issues -->
-    <g>
-      ${[250, 292, 334].map((bx, i) => `<rect x="${bx}" y="440" width="36" height="60" rx="3" fill="#b98a5a" stroke="#8a5a44" stroke-width="2.5"/><path d="M${bx} 452 h36" stroke="#8a5a44" stroke-width="2"/>${comic(bx + 6, 428, ["#7a1f2b", "#31456e", "#1f4d3a"][i], 10, 16)}${comic(bx + 20, 430, ["#5d3a6e", "#b8860b", "#41586e"][i], 10, 14)}`).join("")}
-      <text x="310" y="412" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">📦 LONG BOXES</text>
-      <text x="310" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BACK ISSUES · THE LONG BOXES</text>
-      <text x="310" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">flip, flip, flip — the sound of a Saturday afternoon</text>
-    </g>
-    <!-- graphic novel wall -->
-    <g>
-      <rect x="360" y="300" width="96" height="200" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      ${[0, 1, 2].map((r) => Array.from({ length: 5 }, (_, c) => comic(368 + c * 17, 316 + r * 60, ["#d52b1e", "#4361ee", "#06d6a0", "#9a68e0", "#ffd166"][(r + c) % 5], 13, 40)).join("")).join("")}
-      ${[0, 1].map((r) => `<rect x="364" y="${358 + r * 60}" width="88" height="5" fill="${woodDk}"/>`).join("")}
-      <text x="408" y="288" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">GRAPHIC NOVELS</text>
-      <text x="408" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE GRAPHIC-NOVEL WALL</text>
-      <text x="408" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">sun-faded posters guard the windows' light</text>
-    </g>
-    <!-- collectibles & POP! shelf -->
-    <g>
-      <rect x="462" y="360" width="72" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      <rect x="462" y="416" width="72" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      ${["#ef476f", "#4cc9f0", "#ffd166", "#06d6a0"].map((c, i) => `<g><rect x="${468 + i * 16}" y="336" width="12" height="24" rx="4" fill="${c}" stroke="rgba(0,0,0,.25)"/><circle cx="${474 + i * 16}" cy="330" r="6" fill="${c}" stroke="rgba(0,0,0,.25)"/></g>`).join("")}
-      ${["#9a68e0", "#f0705a", "#4361ee", "#e8a13c"].map((c, i) => `<rect x="${468 + i * 16}" y="392" width="12" height="24" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join("")}
-      <rect x="470" y="432" width="48" height="16" rx="3" fill="#ffd166"/>
-      <text x="494" y="443" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5d4433">2 FOR $20</text>
-      <text x="498" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">🎭 POP! &amp; COLLECTIBLES</text>
-      <text x="498" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">COLLECTIBLES · POP! FIGURINES</text>
-      <text x="498" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">originals $15–$17 — this week 2 for $20</text>
-    </g>
-    <!-- Bella's corner: the shop dog, not for sale -->
-    <g>
-      <ellipse cx="576" cy="520" rx="34" ry="12" fill="#c0392b" opacity=".8"/>
-      <ellipse cx="576" cy="506" rx="26" ry="12" fill="#8a5a44"/>
-      <circle cx="556" cy="492" r="11" fill="#a5713b"/>
-      <path d="M548 484 q-4 -8 2 -10 M562 482 q4 -8 -2 -10" stroke="#6b4230" stroke-width="3.5" fill="none"/>
-      <circle cx="552" cy="490" r="1.8" fill="#2b2d42"/><circle cx="560" cy="490" r="1.8" fill="#2b2d42"/>
-      <ellipse cx="556" cy="496" rx="3.5" ry="2.5" fill="#2b2d42"/>
-      <path d="M600 502 q10 -4 8 -14" stroke="#6b4230" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <g><circle cx="612" cy="452" r="14" fill="none" stroke="#9aa2b5" stroke-width="2.5"/><path d="M612 440 v-8 M612 464 v8 M600 452 h-8 M624 452 h8 M604 444 l-6 -6 M620 460 l6 6 M620 444 l6 -6 M604 460 l-6 6" stroke="#9aa2b5" stroke-width="2"/><rect x="609" y="466" width="6" height="30" fill="#9aa2b5"/></g>
-      <text x="578" y="424" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">🐶 BELLA — NOT FOR SALE</text>
-      <text x="578" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BELLA'S CORNER · BY THE FAN</text>
-      <text x="578" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Thursdays: rubs, pats and cuddles, patiently awaited</text>
-    </g>
-    <!-- Free Comic Book Day poster on the wall -->
-    <g>
-      <rect x="636" y="150" width="64" height="110" rx="4" fill="#fffdf5" stroke="#d52b1e" stroke-width="3"/>
-      <text x="668" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#d52b1e">FREE COMIC</text>
-      <text x="668" y="182" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#d52b1e">BOOK DAY</text>
-      <text x="668" y="198" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#2b3a67">FIRST SATURDAY</text>
-      <text x="668" y="208" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#2b3a67">IN MAY</text>
-      <text x="668" y="224" text-anchor="middle" font-family="Arial" font-size="5.8" fill="#4a3c28">special issues —</text>
-      <text x="668" y="233" text-anchor="middle" font-family="Arial" font-size="5.8" fill="#4a3c28">given away!</text>
-      <text x="668" y="248" text-anchor="middle" font-size="11">🦸</text>
-      <text x="668" y="284" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">the line forms early, out the door</text>
-    </g>
-    <!-- Andy's counter: no computer, just paper -->
-    <g>
-      <rect x="700" y="430" width="72" height="70" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="706" y="414" width="34" height="16" rx="2" fill="#f2ead6" stroke="#d9c4a4" stroke-width="1.4"/><path d="M723 414 v16" stroke="#d9c4a4" stroke-width="1.2"/>
-      <path d="M748 424 l14 -10" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
-      <rect x="708" y="382" width="56" height="18" rx="3" fill="#2b3a67" stroke="#ffd166" stroke-width="1.5"/>
-      <text x="736" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ORDER ANY COMIC</text>
-      <text x="736" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">ANDY'S PAPER LEDGER</text>
-      <text x="736" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">"we don't even have a computer"</text>
-    </g>`;
   }
 
   function carryOnHotspots() {
@@ -3183,125 +1785,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function poppySvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#4a3626" : "#f2e4c9";
-    const wall2 = night ? "#5a4430" : "#e8d6b6";
-    const wood = night ? "#3d2c1e" : "#8a5a44";
-    const woodDk = night ? "#2e2116" : "#5d3a2a";
-    const lbl = night ? "#ffd98a" : "#5a4636";
-    const sub = night ? "#e8d6b6" : "#7a6248";
-    const bagel = (x, y, r = 7, c = "#d9a05b", hole = wall2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${(r * 0.32).toFixed(1)}" fill="${hole}"/>`;
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wall2}" opacity=".5"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#221c14" : "#4a3b28"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="${lbl}">🥯 POPPY'S BAGEL &amp; BAKERY</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">35 KING ST N · WATERLOO · MONTREAL-STYLE · OVEN-TO-TABLE</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
-    <!-- deck oven: oven-to-table -->
-    <g>
-      <rect x="150" y="330" width="80" height="150" rx="6" fill="${night ? "#33241a" : "#6b4a35"}" stroke="${woodDk}" stroke-width="3"/>
-      <path d="M162 400 A28 28 0 0 1 218 400 V452 H162 Z" fill="${night ? "#1d130c" : "#3d2c1e"}"/>
-      <path d="M166 402 A24 24 0 0 1 214 402 V448 H166 Z" fill="#e8632a" opacity="${night ? ".9" : ".55"}"/>
-      ${bagel(180, 436, 6, "#f0b46a", night ? "#1d130c" : "#3d2c1e")}${bagel(196, 438, 6, "#f0b46a", night ? "#1d130c" : "#3d2c1e")}
-      <rect x="158" y="344" width="64" height="18" rx="3" fill="#5d3a2a"/>
-      <text x="190" y="356" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">DECK OVEN</text>
-      <text x="190" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">OVEN-TO-TABLE</text>
-      <text x="190" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">kettle-boiled, deck-baked, straight to the counter</text>
-    </g>
-    <!-- the schmear wall -->
-    <g>
-      <rect x="270" y="300" width="80" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      <rect x="270" y="356" width="80" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      ${["#fdf6ec", "#fdf6ec", "#ffd9e8", "#e8f4e0", "#fff3c4"].map((c, i) => `<g><rect x="${276 + i * 14}" y="330" width="11" height="26" rx="3" fill="${c}" stroke="rgba(0,0,0,.2)"/><rect x="${276 + i * 14}" y="326" width="11" height="5" rx="2" fill="#d52b1e"/></g>`).join("")}
-      ${["#fdf6ec", "#ffe9c4", "#e0e8f4", "#f4e0e8", "#fffdf5"].map((c, i) => `<g><rect x="${276 + i * 14}" y="386" width="11" height="26" rx="3" fill="${c}" stroke="rgba(0,0,0,.2)"/><rect x="${276 + i * 14}" y="382" width="11" height="5" rx="2" fill="#1f6f54"/></g>`).join("")}
-      <text x="310" y="288" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">🧈 THE SCHMEAR WALL</text>
-      <text x="310" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#b3567a">⭐ cinnamon brown sugar — house pride</text>
-      <text x="310" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">SCHMEAR WALL</text>
-      <text x="310" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">plain · scallion · jalapeño · cinnamon brown sugar</text>
-    </g>
-    <!-- feature-bagel chalkboard & display case -->
-    <g>
-      <rect x="368" y="120" width="80" height="112" rx="4" fill="#2b3a2e" stroke="${woodDk}" stroke-width="3"/>
-      <text x="408" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">FEATURE BAGEL</text>
-      <text x="408" y="152" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">MON dill·cheddar·asiago</text>
-      <text x="408" y="161" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">TUE pretzel</text>
-      <text x="408" y="170" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">WED onion·rosemary</text>
-      <text x="408" y="179" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">THU apple pie</text>
-      <text x="408" y="188" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">FRI jalapeño cheddar</text>
-      <text x="408" y="197" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#f2ead6">SAT·SUN baker's choice</text>
-      <text x="408" y="216" text-anchor="middle" font-size="10">🥯</text>
-      <rect x="360" y="380" width="96" height="100" rx="5" fill="#cfe8f7" opacity=".8" stroke="${woodDk}" stroke-width="3"/>
-      <path d="M360 430 h96" stroke="${woodDk}" stroke-width="2"/>
-      ${[0, 1, 2, 3].map((i) => bagel(378 + i * 20, 408, 7, ["#d9a05b", "#c98d4d", "#e0b070", "#b8834a"][i])).join("")}
-      ${[0, 1, 2, 3].map((i) => bagel(378 + i * 20, 456, 7, ["#e0b070", "#d9a05b", "#b8834a", "#c98d4d"][i])).join("")}
-      <text x="408" y="368" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE DISPLAY CASE</text>
-      <text x="408" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">FEATURE-OF-THE-DAY BOARD</text>
-      <text x="408" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">a new feature bagel chalked up every single day</text>
-    </g>
-    <!-- the sandwich counter: The Lox & Wake and Bake -->
-    <g>
-      <rect x="462" y="420" width="72" height="60" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="466" y="388" width="64" height="26" rx="3" fill="#3d2c1e" stroke="#e8a13c" stroke-width="1.4"/>
-      <text x="498" y="398" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">THE LOX</text>
-      <text x="498" y="408" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">WAKE AND BAKE</text>
-      ${bagel(482, 448, 9, "#d9a05b")}${bagel(514, 448, 9, "#d9a05b")}
-      <ellipse cx="482" cy="444" rx="7" ry="3" fill="#f08a7a"/><ellipse cx="514" cy="444" rx="7" ry="3" fill="#f6c453"/>
-      <circle cx="514" cy="441" r="3.4" fill="#fffdf5"/><circle cx="514" cy="441" r="1.6" fill="#f6a01d"/>
-      <text x="498" y="352" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">🥪 THE COUNTER</text>
-      <text x="498" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE LOX &amp; WAKE AND BAKE</text>
-      <text x="498" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">cold-smoked salmon · fried egg &amp; bacon schmear</text>
-    </g>
-    <!-- the late window: Fri & Sat 11:30 PM – 3 AM -->
-    <g>
-      <rect x="546" y="150" width="64" height="150" rx="4" fill="${night ? "#1d2547" : "#2b3a67"}" stroke="${woodDk}" stroke-width="3"/>
-      <circle cx="592" cy="182" r="11" fill="#f6f2e6"/><circle cx="588" cy="179" r="9" fill="${night ? "#1d2547" : "#2b3a67"}"/>
-      ${[[556, 170], [566, 196], [600, 210], [558, 230], [596, 246]].map(([sx, sy]) => `<circle cx="${sx}" cy="${sy}" r="1.2" fill="#fff" opacity=".9"/>`).join("")}
-      <text x="578" y="266" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">FRI &amp; SAT</text>
-      <text x="578" y="276" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">11:30 PM–3 AM</text>
-      <text x="578" y="288" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#c8d2ee">oven stays lit</text>
-      <text x="578" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE LATE WINDOW</text>
-      <text x="578" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">bagels for the night owls of King Street</text>
-    </g>
-    <!-- second counter: Conestoga Mall -->
-    <g>
-      <rect x="636" y="330" width="64" height="110" rx="4" fill="#fffdf5" stroke="#1f6f54" stroke-width="3"/>
-      <text x="668" y="352" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#1f6f54">SECOND COUNTER</text>
-      <text x="668" y="364" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#1f6f54">CONESTOGA MALL</text>
-      <text x="668" y="376" text-anchor="middle" font-family="Arial" font-size="6" fill="#5a4636">550 KING ST N</text>
-      <text x="668" y="398" text-anchor="middle" font-size="13">🛍️</text>
-      <text x="668" y="418" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#7a6248">the bagels go north, too</text>
-      <text x="668" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SECOND COUNTER</text>
-      <text x="668" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Conestoga Mall · 550 King St N · mall hours</text>
-    </g>
-    <!-- the family corner -->
-    <g>
-      <rect x="708" y="196" width="56" height="70" rx="3" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="714" y="202" width="44" height="58" rx="2" fill="#fdf6ec"/>
-      <circle cx="726" cy="220" r="6" fill="#e8b88a"/><circle cx="740" cy="218" r="7" fill="#e8b88a"/><circle cx="752" cy="222" r="5" fill="#e8b88a"/>
-      <path d="M718 248 q10 -12 20 0 q10 -12 20 0" stroke="#8a5a44" stroke-width="2.5" fill="none"/>
-      <rect x="706" y="330" width="60" height="150" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="712" y="344" width="48" height="20" rx="3" fill="#fffdf5" stroke="#b3567a" stroke-width="1.4"/>
-      <text x="736" y="352" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="5.6" fill="#b3567a">⭐ "THE KYRIE"</text>
-      <text x="736" y="360" text-anchor="middle" font-family="Arial" font-size="4.8" fill="#5a4636">TOQUE's fave</text>
-      ${bagel(724, 396, 7)}${bagel(748, 396, 7)}
-      <text x="736" y="316" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">FAMILY-RUN</text>
-      <text x="736" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE FAMILY CORNER</text>
-      <text x="736" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">The Mama: any bagel, any schmear — the way the family eats it</text>
-    </g>`;
-  }
-
   function poppyHotspots() {
     const st = GameAPI.state;
     return [
@@ -3380,118 +1863,6 @@
       <p>🇨🇦 <b>The family</b> — 1858 Caesar Bar runs Waterloo, Collingwood, Charlottetown, Sauble Beach (back in 2027) and Blue Mountain, with Newmarket coming soon. Students: $5 Caesars all day Sunday.</p>
       <button class="big-btn" id="rok">See you at happy hour.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  function caesarSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#33161f" : "#5d1a26";
-    const wall2 = night ? "#3f1c27" : "#7a2233";
-    const wood = night ? "#3d2c1e" : "#8a5a44";
-    const woodDk = night ? "#2e2116" : "#5d3a2a";
-    const lbl = night ? "#ffd98a" : "#ffe9c4";
-    const sub = night ? "#e8c8d2" : "#f2d4dc";
-    const glass = (x, y, rim, fill = "#d52b1e") => `<g><path d="M${x - 9} ${y} h18 l-3 34 h-12 Z" fill="${fill}" opacity=".85" stroke="rgba(0,0,0,.25)"/><rect x="${x - 10}" y="${y - 3}" width="20" height="4" rx="2" fill="${rim}"/></g>`;
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wall2}" opacity=".5"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#1d1114" : "#3d2417"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${lbl}">🍹 1858 CAESAR BAR</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${sub}">90 KING ST N · WATERLOO · CANADA'S #1 CAESAR BAR</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
-    <!-- build-your-own Caesar bar -->
-    <g>
-      <rect x="150" y="420" width="80" height="60" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      ${["#06d6a0", "#ffd166", "#ef476f", "#4cc9f0"].map((c, i) => `<g><rect x="${158 + i * 17}" y="398" width="12" height="20" rx="3" fill="#fdf6ec" stroke="rgba(0,0,0,.2)"/><rect x="${158 + i * 17}" y="392" width="12" height="7" rx="2" fill="${c}"/></g>`).join("")}
-      <g><path d="M190 340 l0 52" stroke="#c9a227" stroke-width="2"/><circle cx="190" cy="336" r="5" fill="#ffd166"/><rect x="182" y="348" width="16" height="5" rx="2" fill="#b8834a"/><circle cx="186" cy="360" r="4" fill="#d52b1e"/><circle cx="194" cy="362" r="3.4" fill="#f6c453"/></g>
-      ${glass(170, 300, "#06d6a0")}${glass(210, 300, "#ffd166")}
-      <text x="190" y="284" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">RIMS · GARNISH · FLAVOUR</text>
-      <text x="190" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">BUILD YOUR OWN CAESAR</text>
-      <text x="190" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">choose everything down to the rim and every garnish in between</text>
-    </g>
-    <!-- the 48-signature wall -->
-    <g>
-      <rect x="268" y="300" width="84" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      ${["#06d6a0", "#ffd166", "#ef476f", "#4cc9f0", "#9a68e0", "#f0705a", "#06d6a0", "#ffd166"].map((c, i) => glass(280 + i % 4 * 20, 258 + Math.floor(i / 4) * 56, c, ["#d52b1e", "#e8632a", "#b3271e", "#8a1f2b"][i % 4])).join("")}
-      <rect x="272" y="380" width="76" height="22" rx="3" fill="#2b1d1a" stroke="#ffd166" stroke-width="1.4"/>
-      <text x="310" y="394" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">48 SIGNATURE CAESARS</text>
-      <text x="310" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE SIGNATURE WALL</text>
-      <text x="310" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">Korean Beef · Feeling Dill · Scorpion · Lucky Irish · Smashville…</text>
-    </g>
-    <!-- The Big One -->
-    <g>
-      <path d="M378 470 h60 l-6 -70 h-48 Z" fill="#fdf6ec" stroke="#c9a227" stroke-width="3"/>
-      <path d="M438 410 q18 4 16 22 q-2 16 -20 18" fill="none" stroke="#c9a227" stroke-width="4"/>
-      <path d="M384 400 q-8 -14 4 -18 M396 396 q-6 -16 6 -18 M410 396 q6 -16 -4 -20 M422 400 q10 -12 0 -18" stroke="#d52b1e" stroke-width="3" fill="none"/>
-      <circle cx="392" cy="386" r="4" fill="#f08a7a"/><circle cx="408" cy="382" r="4" fill="#f6c453"/><circle cx="420" cy="388" r="4" fill="#b8834a"/>
-      <path d="M408 368 l0 -14 M402 358 l12 6 M414 358 l-12 6" stroke="#ffd166" stroke-width="1.6"/>
-      <text x="408" y="344" text-anchor="middle" font-size="9">✨</text>
-      <rect x="376" y="480" width="64" height="18" rx="3" fill="#2b1d1a" stroke="#ffd166" stroke-width="1.4"/>
-      <text x="408" y="492" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.6" fill="#ffd166">$120 · 45 MIN</text>
-      <text x="408" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE BIG ONE</text>
-      <text x="408" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">souvenir mug · sparkler lit · Thunderstruck blasting</text>
-    </g>
-    <!-- kitchen pass: dill fries & wings -->
-    <g>
-      <rect x="462" y="430" width="72" height="50" rx="4" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <g><rect x="470" y="404" width="26" height="26" rx="3" fill="#d52b1e"/><path d="M474 404 v-12 M480 404 v-16 M486 404 v-13 M492 404 v-15" stroke="#f6c453" stroke-width="3"/><path d="M474 396 l26 0" stroke="#06d6a0" stroke-width="2" stroke-dasharray="3 2"/></g>
-      <circle cx="512" cy="416" r="9" fill="#fdf6ec" stroke="#c9a227" stroke-width="1.6"/><circle cx="512" cy="416" r="4" fill="#f6c453"/>
-      <rect x="466" y="368" width="64" height="22" rx="3" fill="#2b1d1a" stroke="#e8a13c" stroke-width="1.4"/>
-      <text x="498" y="377" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ffd166">WING WEDNESDAY</text>
-      <text x="498" y="386" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">1 lb wings · dill fries · free glassware</text>
-      <text x="498" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE KITCHEN PASS</text>
-      <text x="498" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">famous dill fries · mozzarella ravioli · cheese balls</text>
-    </g>
-    <!-- happy hour board -->
-    <g>
-      <rect x="546" y="140" width="66" height="150" rx="4" fill="#2b3a2e" stroke="${woodDk}" stroke-width="3"/>
-      <text x="579" y="160" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#ffd166">HAPPY HOUR</text>
-      <text x="579" y="172" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#f2ead6">EVERY DAY · TWICE</text>
-      <text x="579" y="186" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">4:30–6:30 PM</text>
-      <text x="579" y="196" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">&amp; 8 PM–CLOSE</text>
-      <text x="579" y="212" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd166">$5 CAESARS · $5 SHOTS</text>
-      <text x="579" y="222" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd166">$6 PINTS · $8 MARGS</text>
-      <text x="579" y="232" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd166">½ OFF APPS</text>
-      <text x="579" y="248" text-anchor="middle" font-family="Arial" font-size="5.2" fill="#c8e6c9">double Caesar $5 — insane</text>
-      <text x="579" y="262" text-anchor="middle" font-size="9">🍹</text>
-      <text x="579" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">HAPPY HOUR BOARD</text>
-      <text x="579" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">every single day, twice a day — it's called happy hour for a reason</text>
-    </g>
-    <!-- events board -->
-    <g>
-      <rect x="636" y="320" width="66" height="120" rx="4" fill="#1a1a2e" stroke="#4cc9f0" stroke-width="2"/>
-      <text x="669" y="338" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#4cc9f0">🧠 TRIVIA WED 7PM</text>
-      <text x="669" y="348" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">secret menu · gift cards</text>
-      <text x="669" y="362" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#4cc9f0">🏒 LEAFS NIGHTS</text>
-      <text x="669" y="372" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">jersey = free VIP shot</text>
-      <text x="669" y="386" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#4cc9f0">🎧 DJ &amp; LIVE MUSIC</text>
-      <text x="669" y="396" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">9PM–12AM weekends</text>
-      <text x="669" y="410" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#ff9ecf">🎄 UPSTAIRS IN DECEMBER</text>
-      <text x="669" y="420" text-anchor="middle" font-family="Arial" font-size="5" fill="#f2ead6">holiday lounge · reserve early</text>
-      <text x="669" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE EVENTS BOARD</text>
-      <text x="669" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">trivia, Leafs nights, DJ sets — and the December upstairs lounge</text>
-    </g>
-    <!-- retail shelf: elixirs & rimmers -->
-    <g>
-      <rect x="706" y="330" width="60" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      <rect x="706" y="386" width="60" height="8" fill="${wood}" stroke="${woodDk}" stroke-width="1.6"/>
-      ${["#d52b1e", "#06d6a0", "#ffd166"].map((c, i) => `<g><rect x="${712 + i * 17}" y="352" width="12" height="34" rx="3" fill="${c}" opacity=".9" stroke="rgba(0,0,0,.25)"/><rect x="${715 + i * 17}" y="346" width="6" height="8" rx="2" fill="#2b2d42"/></g>`).join("")}
-      ${["#7a1f2b", "#2f3e46", "#588157"].map((c, i) => `<rect x="${712 + i * 17}" y="404" width="13" height="10" rx="2" fill="${c}" stroke="rgba(255,255,255,.3)"/>`).join("")}
-      <rect x="710" y="424" width="52" height="16" rx="3" fill="#ffd166"/>
-      <text x="736" y="435" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#5d4433">ELIXIRS · RIMMERS</text>
-      <text x="736" y="316" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${lbl}">TAKE 1858 HOME</text>
-      <text x="736" y="548" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${lbl}">THE RETAIL SHELF</text>
-      <text x="736" y="562" text-anchor="middle" font-family="Arial" font-size="6.2" fill="${sub}">elixirs, rimmer trays, hoodies — build Caesars at home</text>
-    </g>`;
   }
 
   function caesarHotspots() {
@@ -3710,124 +2081,6 @@
     $("#morty-done").addEventListener("click", () => { toast("🍗 You pat your stomach. The TVs are still buzzing. Perfect."); closeModal(); });
   }
 
-  function mortysSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#4a2323" : "#6e3434";
-    const wains = night ? "#331818" : "#4f2424";
-    const wood = night ? "#3d2c1e" : "#6b4f33";
-    const woodDk = night ? "#2e2116" : "#4f3a26";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#4a3a2c"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="#ffd166">🍗 MORTY'S PUB</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#e8c9a0">272 KING ST N · WATERLOO · SERVING WATERLOO'S BEST WINGS SINCE 1981</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
-    <!-- wing kitchen pass: fryer + sauce toss -->
-    <g>
-      <rect x="130" y="380" width="140" height="120" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="140" y="392" width="56" height="36" rx="4" fill="#2b2d31"/>
-      <path d="M146 400 q8 -8 16 0 q8 8 16 0 q8 -8 16 0" stroke="#ffd166" stroke-width="2" fill="none" opacity=".85"/>
-      <rect x="146" y="430" width="44" height="8" rx="3" fill="#8b9099"/>
-      <g transform="translate(232 408)"><ellipse rx="22" ry="9" fill="#8b9099" stroke="#5a6273" stroke-width="2"/><path d="M-14 -2 q14 -10 28 0" fill="#e5533d" opacity=".85"/><circle cx="-8" cy="-4" r="4" fill="#c98d5a"/><circle cx="2" cy="-6" r="4" fill="#b3763f"/><circle cx="10" cy="-3" r="4" fill="#c98d5a"/><text x="0" y="22" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd9a0">WING TOSS</text></g>
-      <text x="200" y="456" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">FAMOUS WINGS · FROM $15.99</text>
-      <text x="200" y="470" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">breaded or unbreaded · six to a pound</text>
-      <text x="200" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">🔥 wing special Mon &amp; Thu, from noon</text>
-    </g>
-    <!-- the 12-sauce wall — the real twelve, three rows of four -->
-    <g>
-      <rect x="284" y="282" width="144" height="150" rx="6" fill="${woodDk}" stroke="${wood}" stroke-width="2.5"/>
-      <text x="356" y="296" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE 12 SAUCES</text>
-      ${[[305, 304, "#e5533d", "MILD"], [332, 304, "#c1442e", "MEDIUM"], [359, 304, "#8f2836", "HOT"], [386, 304, "#6e1220", "SUICIDE"], [305, 336, "#7a4a34", "BBQ"], [332, 336, "#d9a23b", "HONEY GARLIC"], [359, 336, "#e0b84e", "HONEY MUSTARD"], [386, 336, "#e5793d", "SWEET THAI CHILI"], [305, 368, "#a5552e", "CHIPOTLE"], [332, 368, "#e8a33d", "BUTTER HOT"], [359, 368, "#8b8f94", "SALT &amp; PEPPER"], [386, 368, "#96562e", "CAJUN WET"]].map(([sx, sy, c, label]) => `<g><rect x="${sx}" y="${sy}" width="20" height="20" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="${sx + 6}" y="${sy - 5}" width="8" height="6" rx="2" fill="#2b2d31"/><text x="${sx + 10}" y="${sy + 25}" text-anchor="middle" font-family="Arial" font-size="4" fill="#e8c9a0">${label}</text></g>`).join("")}
-      <text x="356" y="408" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">split any pound across flavours — no judgement</text>
-      <text x="356" y="422" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">dippings: ranch · blue cheese · dill</text>
-    </g>
-    <!-- round 134: the real decor — vintage beer signs, sports jerseys, posters by the TVs -->
-    <g>
-      <rect x="140" y="104" width="60" height="42" rx="4" fill="#1d2433" stroke="#c9a227" stroke-width="2"/>
-      <text x="170" y="122" text-anchor="middle" font-size="12">🍺</text>
-      <text x="170" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166">DRAFT</text>
-      <rect x="212" y="104" width="60" height="42" rx="4" fill="#1d2433" stroke="#c9a227" stroke-width="2"/>
-      <text x="242" y="122" text-anchor="middle" font-size="12">🍻</text>
-      <text x="242" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.4" fill="#ffd166">COLD &amp; LOCAL</text>
-      <g><rect x="150" y="164" width="42" height="50" rx="3" fill="#2b3a4a" stroke="${wood}" stroke-width="2"/><path d="M158 172 h26 l8 10 v6 h-6 v22 h-30 v-22 h-6 v-6 Z" fill="#e5533d" opacity=".9"/><text x="171" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">7</text></g>
-      <g><rect x="204" y="164" width="42" height="50" rx="3" fill="#3a2b4a" stroke="${wood}" stroke-width="2"/><path d="M212 172 h26 l8 10 v6 h-6 v22 h-30 v-22 h-6 v-6 Z" fill="#4361ee" opacity=".9"/><text x="225" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">99</text></g>
-      <rect x="292" y="104" width="128" height="52" rx="4" fill="#f2ead6" stroke="${woodDk}" stroke-width="3"/>
-      <text x="356" y="124" text-anchor="middle" font-size="14">🍗</text>
-      <text x="356" y="140" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#6e3434">WINGS SINCE 1981</text>
-      <text x="356" y="150" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#8a5a44">six to a pound · twelve sauces</text>
-    </g>
-    <!-- bar + sports TVs -->
-    <g>
-      <rect x="440" y="390" width="130" height="110" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="448" y="180" width="52" height="34" rx="3" fill="#14161c" stroke="#2b2d31" stroke-width="3"/>
-      <rect x="452" y="184" width="44" height="26" rx="2" fill="#2e6df6" opacity="${night ? ".9" : ".7"}"/>
-      <text x="474" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#fff">⚽ GAME</text>
-      <rect x="510" y="180" width="52" height="34" rx="3" fill="#14161c" stroke="#2b2d31" stroke-width="3"/>
-      <rect x="514" y="184" width="44" height="26" rx="2" fill="#22a04a" opacity="${night ? ".9" : ".7"}"/>
-      <text x="536" y="200" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#fff">🏒 GAME</text>
-      ${[[460, "#ffd166"], [480, "#e5533d"], [500, "#4361ee"], [520, "#06d6a0"], [540, "#9a68e0"]].map(([tx, c]) => `<g><rect x="${tx - 2}" y="330" width="5" height="22" rx="2.5" fill="#c9a227"/><circle cx="${tx}" cy="328" r="4" fill="${c}"/></g>`).join("")}
-      <text x="505" y="368" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">SPORTS ON THE TVs</text>
-      <text x="505" y="424" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">taps &amp; cans to go with food · 19+</text>
-      <text x="505" y="438" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">beer singles from $3.99</text>
-    </g>
-    <!-- family tables: chilli, panzerotti, specials board -->
-    <g>
-      <rect x="590" y="430" width="70" height="44" rx="8" fill="#5d4433"/>
-      <rect x="586" y="466" width="78" height="16" rx="8" fill="#6e523d"/>
-      <rect x="598" y="482" width="9" height="20" fill="${woodDk}"/><rect x="643" y="482" width="9" height="20" fill="${woodDk}"/>
-      <g transform="translate(625 424)"><ellipse rx="16" ry="6" fill="#f2ead6" stroke="#d9c4a4" stroke-width="2"/><path d="M-8 -2 q8 -6 16 0" fill="#b3271e" opacity=".8"/><text x="0" y="16" text-anchor="middle" font-family="Arial" font-size="5" fill="#e8c9a0">Mom's chilli</text></g>
-      <text x="625" y="520" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">panzerotti $12.99 · spinach dip $16.99</text>
-    </g>
-    <!-- round 134: the booth — where you sit, order and eat the famous wings -->
-    <g>
-      <rect x="292" y="436" width="128" height="34" rx="8" fill="#7a2f2f" stroke="${woodDk}" stroke-width="3"/>
-      <path d="M300 444 h112 M300 456 h112" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
-      <rect x="292" y="470" width="128" height="24" rx="7" fill="#8f3a3a" stroke="${woodDk}" stroke-width="2.5"/>
-      <rect x="296" y="494" width="120" height="12" rx="4" fill="${woodDk}"/>
-      <rect x="304" y="506" width="104" height="14" rx="4" fill="#5d4433" stroke="${woodDk}" stroke-width="2"/>
-      <rect x="348" y="520" width="16" height="26" fill="${woodDk}"/>
-      <ellipse cx="356" cy="548" rx="26" ry="6" fill="rgba(0,0,0,.18)"/>
-      <text x="356" y="562" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8c9a0">the booth · order, sit &amp; eat</text>
-      ${st.done.mortyFeast ? `<g><ellipse cx="356" cy="506" rx="22" ry="7" fill="#f2ead6" stroke="#d9c4a4" stroke-width="2"/><path d="M344 502 q6 -6 12 0 q6 -6 12 0" fill="#e5533d" opacity=".9"/><circle cx="350" cy="504" r="4" fill="#b3763f"/><circle cx="362" cy="504" r="4" fill="#c98d5a"/><text x="356" y="492" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#ffd166">six to a pound · your sauce</text></g>` : `<text x="356" y="492" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#e8c9a0" opacity=".85">empty basket — your order awaits</text>`}
-    </g>
-    <!-- eat-in specials chalkboard -->
-    <g>
-      <rect x="648" y="150" width="104" height="170" rx="6" fill="#2b3a2e" stroke="${wood}" stroke-width="5"/>
-      <text x="700" y="174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">EAT-IN SPECIALS</text>
-      <path d="M658 182 h84" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
-      <text x="700" y="200" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#ffd166">MON &amp; THU — WINGS 🔥</text>
-      <text x="700" y="214" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">TUE — NACHOS</text>
-      <text x="700" y="228" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">WED — FOOT-LONG DOG</text>
-      <text x="700" y="242" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">SUN — BURGERS</text>
-      <path d="M658 252 h84" stroke="#f2ead6" stroke-width="1" opacity=".4"/>
-      <text x="700" y="266" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">specials start at noon</text>
-      <text x="700" y="282" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">Good Friday: fish &amp; chips 🐟</text>
-      <text x="700" y="302" text-anchor="middle" font-size="11">🍗</text>
-    </g>
-    <!-- patio window -->
-    <g>
-      <rect x="652" y="350" width="92" height="120" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
-      <rect x="660" y="358" width="76" height="104" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
-      <circle cx="686" cy="382" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
-      <path d="M660 434 q24 -12 76 -6 v34 h-76 Z" fill="#5f9e54"/>
-      <rect x="678" y="422" width="26" height="14" rx="3" fill="#8a5a44"/>
-      <path d="M698 358 v104 M660 404 h76" stroke="#f2ead6" stroke-width="3"/>
-      ${ifWeatherBits(662, 362, 72, 90)}
-      <text x="698" y="486" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#e8c9a0">the patio · open late, 7 days</text>
-    </g>`;
-  }
-
   function mortysHotspots() {
     const st = GameAPI.state;
     return [
@@ -3929,93 +2182,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function abeErbSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#1c3a2c" : "#2c5941";
-    const wains = night ? "#15291f" : "#1f4230";
-    const wood = night ? "#3d2c1e" : "#6b4f33";
-    const woodDk = night ? "#2e2116" : "#4f3a26";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#241a12" : "#3e2f22"}"/>
-    <path d="M0 520 h780 M0 570 h780 M130 470 v170 M270 470 v170 M410 470 v170 M550 470 v170 M690 470 v170" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="#ffd166">🍺 ABE ERB</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#cfe3d6">15 KING ST S · UPTOWN WATERLOO · CASUAL · CRAFTED · INTENTIONAL</text>
-    <!-- door back onto King St S -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST S</text>
-    <!-- tap wall & bar -->
-    <g>
-      <rect x="130" y="370" width="150" height="130" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="138" y="300" width="134" height="56" rx="5" fill="${woodDk}" stroke="#8b9099" stroke-width="2"/>
-      ${[[152, "ABE"], [174, "1857"], [196, "TRANS"], [218, "BUGGY"], [240, "M&N"], [260, "MALT"]].map(([tx, label]) => `<g><rect x="${tx - 3}" y="308" width="6" height="26" rx="3" fill="#c9a227"/><circle cx="${tx}" cy="306" r="5" fill="#8b9099"/><text x="${tx}" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="4.6" fill="#ffd166">${label}</text></g>`).join("")}
-      <g transform="translate(205 420)"><rect x="-42" y="-8" width="84" height="16" rx="4" fill="#a9825e" stroke="#7a5c3e" stroke-width="1.6"/>${[[-30, "#ffd166"], [-10, "#f4a259"], [10, "#8a5a44"], [30, "#3a2418"]].map(([fx2, c]) => `<rect x="${fx2 - 7}" y="-5" width="14" height="10" rx="2" fill="${c}"/>`).join("")}<text x="0" y="18" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#ffd9a0">FLIGHT SAMPLER · $13.95</text></g>
-      <text x="205" y="478" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE ABE TAPS · HOUSE BREWS</text>
-    </g>
-    <!-- sleek yet cosy lounge -->
-    <g>
-      <rect x="300" y="420" width="120" height="80" rx="12" fill="#7a1f2b"/>
-      <rect x="296" y="470" width="128" height="26" rx="10" fill="#8f2836"/>
-      <rect x="306" y="400" width="108" height="26" rx="8" fill="#8f2836"/>
-      <ellipse cx="360" cy="530" rx="34" ry="10" fill="${wood}" stroke="${woodDk}" stroke-width="2"/>
-      <rect x="356" y="530" width="8" height="26" fill="${woodDk}"/>
-      <rect x="348" y="518" width="24" height="6" rx="3" fill="#ffd166" opacity=".8"/>
-      <text x="360" y="392" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">SLEEK YET COSY</text>
-      <text x="360" y="404" text-anchor="middle" font-family="Arial" font-size="6" fill="#cfe3d6">made for relaxing, sipping & connecting</text>
-    </g>
-    <!-- games corner: pool, darts, foosball -->
-    <g>
-      <rect x="440" y="430" width="110" height="60" rx="6" fill="#1f6f54" stroke="${woodDk}" stroke-width="4"/>
-      <rect x="448" y="438" width="94" height="44" rx="3" fill="#2e8b68"/>
-      <circle cx="466" cy="452" r="4" fill="#fff"/><circle cx="486" cy="452" r="4" fill="#2b2d31"/><circle cx="506" cy="452" r="4" fill="#e5533d"/><circle cx="526" cy="452" r="4" fill="#4361ee"/><circle cx="476" cy="472" r="4" fill="#ffd166"/><circle cx="501" cy="472" r="4" fill="#1f6f54"/><circle cx="526" cy="472" r="4" fill="#fff"/>
-      <rect x="440" y="490" width="110" height="8" rx="3" fill="${woodDk}"/>
-      <g transform="translate(585 430)"><circle r="26" fill="#2b2d31" stroke="#f2ead6" stroke-width="3"/><path d="M0 -26 L0 26 M-26 0 L26 0 M-18 -18 L18 18 M18 -18 L-18 18" stroke="#f2ead6" stroke-width="1.4"/><circle r="6" fill="#e5533d"/><path d="M-2 -34 l2 -8 l2 8 Z" fill="#ffd166"/></g>
-      <text x="510" y="420" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">THE GAMES CORNER</text>
-      <text x="510" y="432" text-anchor="middle" font-family="Arial" font-size="6" fill="#cfe3d6">pool · darts · foosball · cornhole · crokinole · mini golf · video games</text>
-    </g>
-    <!-- kitchen pass -->
-    <g>
-      <rect x="600" y="380" width="120" height="120" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="610" y="392" width="100" height="40" rx="4" fill="#2b2d31"/>
-      <ellipse cx="640" cy="412" rx="16" ry="7" fill="#8a5a44"/><path d="M624 408 q16 -10 32 0" stroke="#ffd166" stroke-width="2.5" fill="none"/>
-      <ellipse cx="684" cy="412" rx="12" ry="6" fill="#c98d5a"/>
-      <text x="660" y="452" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd166">THE BIG ABE · $23.95</text>
-      <text x="660" y="464" text-anchor="middle" font-family="Arial" font-size="6" fill="#cfe3d6">double smash · bacon-onion jam · Abe sauce</text>
-      <text x="660" y="486" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">pretzels $14.95 · wings $19.95 · stout cake $12.95</text>
-    </g>
-    <!-- trivia + happy hour board -->
-    <g>
-      <rect x="648" y="150" width="104" height="160" rx="6" fill="#2b3a2e" stroke="${wood}" stroke-width="5"/>
-      <text x="700" y="174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">WHAT'S ON</text>
-      <path d="M658 182 h84" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
-      <text x="700" y="200" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">🎯 TRIVIA THURSDAYS</text>
-      <text x="700" y="214" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">8 pm · teams at the bar</text>
-      <text x="700" y="232" text-anchor="middle" font-family="Arial" font-size="7" fill="#4cc9f0">🍻 HAPPY HOUR</text>
-      <text x="700" y="246" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">weekdays 3–5 · after 9 pm</text>
-      <text x="700" y="260" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#9fd6b0">$2 off draft, cocktails, apps</text>
-      <text x="700" y="284" text-anchor="middle" font-size="11">🍺</text>
-    </g>
-    <!-- window onto King St S -->
-    <g>
-      <rect x="652" y="340" width="92" height="130" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
-      <rect x="660" y="348" width="76" height="114" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
-      <circle cx="686" cy="374" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
-      <path d="M660 432 q24 -12 76 -6 v36 h-76 Z" fill="#5f9e54"/>
-      <rect x="678" y="420" width="26" height="14" rx="3" fill="#8a5a44"/>
-      <path d="M698 348 v114 M660 402 h76" stroke="#f2ead6" stroke-width="3"/>
-      ${ifWeatherBits(662, 352, 72, 100)}
-      <text x="698" y="486" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#cfe3d6">King St S toward the square</text>
-    </g>`;
-  }
-
   function abeErbHotspots() {
     const st = GameAPI.state;
     return [
@@ -4088,94 +2254,6 @@
       <p class="tiny">Working session? Stable fast internet, plenty of outlets-hunting chairs, and a small outside patio with a European feel.</p>
       <button class="big-btn" id="rok">See you at open mic.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  function midnightRunSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#2e2420" : "#463831";
-    const wains = night ? "#241c18" : "#3a2e28";
-    const wood = night ? "#3d2c1e" : "#6b4f33";
-    const woodDk = night ? "#2e2116" : "#4f3a26";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#2c211a" : "#4a3a2c"}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="23" fill="#ffd98a">🌙 MIDNIGHT RUN CAFÉ</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#d8c8b8">84 KING ST N · UPTOWN WATERLOO · CAFE, BAKERY & LIVE MUSIC VENUE · SINCE THE BLOCK GOT COZY</text>
-    <!-- string of edison bulbs -->
-    <path d="M132 102 q128 24 258 0 q128 -24 258 0" stroke="${woodDk}" stroke-width="2" fill="none"/>
-    ${[152, 212, 272, 332, 392, 452, 512, 572, 632].map((bx, i) => `<circle cx="${bx}" cy="${110 + (i % 2) * 12}" r="4" fill="#ffd98a" opacity="${night ? ".95" : ".75"}"/>`).join("")}
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${woodDk}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${woodDk}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${wood}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${woodDk}">KING ST N</text>
-    <!-- espresso bar -->
-    <g>
-      <rect x="140" y="380" width="130" height="120" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      <rect x="150" y="330" width="64" height="50" rx="6" fill="#8b9099" stroke="#5a6273" stroke-width="2.5"/>
-      <rect x="158" y="380" width="10" height="14" fill="#5a6273"/><rect x="196" y="380" width="10" height="14" fill="#5a6273"/>
-      <circle cx="166" cy="352" r="7" fill="#2b2d31"/><circle cx="198" cy="352" r="7" fill="#2b2d31"/>
-      <rect x="224" y="352" width="14" height="28" rx="3" fill="#f2ead6"/><rect x="242" y="358" width="12" height="22" rx="3" fill="#e8dcc2"/>
-      <circle cx="280" cy="352" r="13" fill="#e8b88a"/><path d="M267 348 q13 -11 26 0 l-2 -8 q-11 -7 -22 0 Z" fill="#2b2118"/><rect x="268" y="365" width="24" height="16" rx="5" fill="#1f6f54"/>
-      <text x="205" y="420" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd98a">THE ESPRESSO BAR</text>
-    </g>
-    <!-- bagel counter -->
-    <g>
-      <rect x="292" y="400" width="110" height="100" rx="6" fill="${wood}" stroke="${woodDk}" stroke-width="3"/>
-      ${[[312, 388], [336, 384], [360, 388], [384, 384]].map(([bx, by]) => `<circle cx="${bx}" cy="${by}" r="11" fill="#d9a05b" stroke="#a9752f" stroke-width="2"/><circle cx="${bx}" cy="${by}" r="4" fill="${wall}"/>`).join("")}
-      <rect x="300" y="366" width="26" height="10" rx="3" fill="#f2ead6"/><text x="313" y="362" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#d8c8b8">cream cheese</text>
-      <path d="M348 368 q14 -8 28 0 l-4 8 h-20 Z" fill="#f0705a"/><text x="362" y="362" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#d8c8b8">smoked salmon</text>
-      <text x="347" y="430" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#ffd98a">SMOKED SALMON &amp; CREAM CHEESE</text>
-      <text x="347" y="444" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#d8c8b8">sesame · whole wheat · Montreal smoked meat</text>
-    </g>
-    <!-- pastry case -->
-    <g>
-      <rect x="424" y="330" width="104" height="170" rx="6" fill="#cfe8f7" opacity=".35" stroke="#8b9099" stroke-width="3"/>
-      <path d="M424 390 h104 M424 440 h104" stroke="#8b9099" stroke-width="2.5"/>
-      <path d="M436 388 l20 -22 l4 22 Z" fill="#ffd166" stroke="#d9a23b" stroke-width="1.6"/><text x="448" y="382" text-anchor="middle" font-family="Arial" font-size="5" fill="#7a5c3e">lemon poppy</text>
-      <circle cx="486" cy="378" r="8" fill="#7fb069"/><circle cx="504" cy="380" r="7" fill="#8bc78b"/>
-      <circle cx="440" cy="430" r="8" fill="#8a5a44"/><circle cx="458" cy="432" r="8" fill="#7a4a34"/><circle cx="476" cy="430" r="8" fill="#8a5a44"/>
-      <circle cx="444" cy="430" r="1.4" fill="#3a2418"/><circle cx="462" cy="432" r="1.4" fill="#3a2418"/><circle cx="480" cy="430" r="1.4" fill="#3a2418"/>
-      <rect x="424" y="470" width="104" height="30" rx="4" fill="${wood}"/>
-      <text x="476" y="490" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#ffd98a">MATCHA COOKIE · CHOC CHIP</text>
-    </g>
-    <!-- silent book club corner -->
-    <g>
-      <rect x="548" y="300" width="86" height="120" rx="5" fill="${woodDk}" stroke="${wood}" stroke-width="2.5"/>
-      ${[[556, "#e5533d"], [566, "#4361ee"], [576, "#06d6a0"], [586, "#ffd166"], [596, "#9a68e0"], [606, "#4cc9f0"], [616, "#f0705a"]].map(([bx, c]) => `<rect x="${bx}" y="312" width="8" height="44" rx="1.5" fill="${c}"/>`).join("")}
-      ${[[556, "#f4a259"], [568, "#588157"], [580, "#b3271e"], [592, "#274b65"], [604, "#8a6d1f"]].map(([bx, c]) => `<rect x="${bx}" y="368" width="9" height="40" rx="1.5" fill="${c}"/>`).join("")}
-      <text x="591" y="290" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd98a">SILENT BOOK CLUB</text>
-      <g><rect x="556" y="440" width="60" height="40" rx="10" fill="#7a1f2b"/><rect x="550" y="470" width="72" height="16" rx="8" fill="#8f2836"/><rect x="560" y="486" width="10" height="16" fill="${woodDk}"/><rect x="602" y="486" width="10" height="16" fill="${woodDk}"/></g>
-    </g>
-    <!-- events chalkboard -->
-    <g>
-      <rect x="648" y="150" width="104" height="150" rx="6" fill="#2b3a2e" stroke="${wood}" stroke-width="5"/>
-      <text x="700" y="174" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">THIS WEEK</text>
-      <path d="M658 182 h84" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
-      <text x="700" y="200" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">🎤 POETRY OPEN MIC</text>
-      <text x="700" y="216" text-anchor="middle" font-family="Arial" font-size="7" fill="#4cc9f0">📖 SILENT BOOK CLUB</text>
-      <text x="700" y="232" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">🎶 CHILL NIGHTS</text>
-      <text x="700" y="248" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#d8c8b8">weekends · live music venue</text>
-      <text x="700" y="272" text-anchor="middle" font-size="11">🌙</text>
-    </g>
-    <!-- window: the european feel + patio -->
-    <g>
-      <rect x="652" y="330" width="92" height="140" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
-      <rect x="660" y="338" width="76" height="124" rx="3" fill="${night ? "#26324a" : "#cfe8f7"}"/>
-      <circle cx="686" cy="366" r="9" fill="${night ? "#f2ead6" : "#ffd166"}" opacity=".9"/>
-      <path d="M660 430 q24 -12 76 -6 v38 h-76 Z" fill="#5f9e54"/>
-      <rect x="676" y="418" width="26" height="14" rx="3" fill="#8a5a44"/>
-      <path d="M698 338 v124 M660 400 h76" stroke="#f2ead6" stroke-width="3"/>
-      ${ifWeatherBits(662, 342, 72, 110)}
-      <text x="698" y="486" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#d8c8b8">the little patio · heavy chairs inside</text>
-    </g>`;
   }
 
   function midnightRunHotspots() {
@@ -4253,82 +2331,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function oldFirehallSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#b9a2ab" : "#f7e3ea";
-    const wains = night ? "#8f7580" : "#e8c3d1";
-    const counter = night ? "#7a5c68" : "#b3567a";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#d9cdd2" : "#f2e8ec"}"/>
-    ${Array.from({ length: 13 }, (_, i) => `<rect x="${i * 60}" y="${470 + (i % 2) * 0}" width="60" height="85" fill="${i % 2 ? (night ? "#c9bcc2" : "#e8d5dc") : (night ? "#e5dade" : "#fff")}" opacity=".7"/>`).join("")}
-    <path d="M0 555 h780 M0 600 h780" stroke="rgba(120,80,100,.2)" stroke-width="2"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="${night ? "#5d3a4a" : "#b3567a"}">🍨 OLD FIREHALL DESSERT CAFÉ</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="${night ? "#6e5560" : "#8a5a70"}">35 KING ST N · GELATO · ICE CREAM · GOURMET COOKIE SANDWICHES · OPENED DEC 2025</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="${counter}"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="${counter}" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="${night ? "#8f7580" : "#d98aa8"}"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="${counter}">KING ST N</text>
-    <!-- gelato display case -->
-    <g>
-      <rect x="140" y="330" width="130" height="170" rx="8" fill="#cfe8f7" opacity=".4" stroke="#8b9099" stroke-width="3.5"/>
-      ${[[160, 366, "#f4a259"], [192, 366, "#8a5a44"], [224, 366, "#7fb069"], [256, 366, "#f0705a"], [160, 402, "#ffd166"], [192, 402, "#4cc9f0"], [224, 402, "#f2ead6"], [256, 402, "#9a68e0"]].map(([gx, gy, c]) => `<ellipse cx="${gx}" cy="${gy}" rx="14" ry="7" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/><path d="M${gx - 6} ${gy - 2} q6 -6 12 0" stroke="rgba(255,255,255,.5)" stroke-width="1.5" fill="none"/>`).join("")}
-      <path d="M140 386 h130 M140 422 h130" stroke="#8b9099" stroke-width="2.5"/>
-      <rect x="140" y="452" width="130" height="48" rx="5" fill="${counter}"/>
-      <text x="205" y="472" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#fff">HANDCRAFTED GELATO</text>
-      <text x="205" y="486" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#ffe3ee">cup $6.50 · waffle cone $7.50 · Belgian $7.99</text>
-    </g>
-    <!-- gourmet cookie-sandwich wall -->
-    <g>
-      <rect x="292" y="300" width="120" height="130" rx="6" fill="${night ? "#e5dade" : "#fff"}" stroke="${counter}" stroke-width="3"/>
-      <text x="352" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="${night ? "#5d3a4a" : "#b3567a"}">COOKIE SANDWICHES · $10.99</text>
-      ${[[306, 330, "IT'S MY BIRTHDAY!!"], [306, 356, "THE TUXEDO"], [306, 382, "S'MORES · COOKIE DOUGH"], [306, 408, "VEGAN LOVER · RED VELVET"]].map(([tx, ty, label]) => `<g><circle cx="${tx + 8}" cy="${ty}" r="7" fill="#c98d5a"/><circle cx="${tx + 20}" cy="${ty}" r="7" fill="#b3763f"/><rect x="${tx + 9}" y="${ty - 2}" width="10" height="4" rx="2" fill="#f2ead6"/><text x="${tx + 34}" y="${ty + 3}" text-anchor="start" font-family="Arial" font-weight="bold" font-size="5.6" fill="#5d3a4a">${label}</text></g>`).join("")}
-      <text x="352" y="446" text-anchor="middle" font-family="Arial" font-size="6" fill="#8a5a70">make your own · or pick an OFC bakery cookie $8.99</text>
-    </g>
-    <!-- milkshake station -->
-    <g>
-      <rect x="432" y="350" width="96" height="150" rx="6" fill="${counter}"/>
-      ${[[452, "#4a2c1a"], [484, "#f497c4"]].map(([mx, c]) => `<g><rect x="${mx}" y="360" width="22" height="52" rx="5" fill="#8b9099" stroke="#5a6273" stroke-width="2"/><rect x="${mx + 4}" y="412" width="14" height="22" rx="3" fill="#f2ead6"/><path d="M${mx + 4} 412 q7 -10 14 0" fill="${c}"/><rect x="${mx + 7}" y="352" width="8" height="10" rx="2" fill="#5a6273"/></g>`).join("")}
-      <text x="480" y="452" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#fff">TALL, DARK & HANDSOME</text>
-      <text x="480" y="464" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#fff">THE UNICORN · $7.99</text>
-      <text x="480" y="482" text-anchor="middle" font-family="Arial" font-size="6" fill="#ffe3ee">Kawartha's ice cream, whipped cream, gourmet garnish</text>
-    </g>
-    <!-- toppings bar -->
-    <g>
-      <rect x="548" y="390" width="110" height="110" rx="6" fill="${night ? "#e5dade" : "#fff"}" stroke="${counter}" stroke-width="3"/>
-      ${[[562, "#ffd166", "SPRINKLES"], [584, "#d9a05b", "PEANUTS"], [606, "#b3763f", "SKOR"], [628, "#3a3d44", "OREO"], [650, "#e5533d", "SMARTIES"]].map(([tx, c, label]) => `<g><rect x="${tx}" y="410" width="18" height="30" rx="3" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/><text x="${tx + 9}" y="452" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#5d3a4a">${label}</text></g>`).join("")}
-      <text x="603" y="380" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${night ? "#5d3a4a" : "#b3567a"}">TOPPINGS · $0.89 EACH</text>
-      <text x="603" y="470" text-anchor="middle" font-family="Arial" font-size="6" fill="#8a5a70">and M&M's for the sixth bin — we promise</text>
-    </g>
-    <!-- waffle cone iron + menu board -->
-    <g>
-      <rect x="676" y="150" width="88" height="180" rx="6" fill="#2b3a2e" stroke="${counter}" stroke-width="4"/>
-      <text x="720" y="172" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#f2ead6">MENU</text>
-      <text x="720" y="190" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#ffd166">CUP $6.50 · CONE $7.50</text>
-      <text x="720" y="204" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#ffd166">BELGIAN CONE $7.99</text>
-      <text x="720" y="218" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">SANDWICHES $10.99</text>
-      <text x="720" y="232" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">SHAKES $7.99</text>
-      <text x="720" y="246" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">TOPPINGS $0.89</text>
-      <path d="M686 256 h68" stroke="#f2ead6" stroke-width="1.2" opacity=".5"/>
-      <text x="720" y="272" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">SUN 10–10 · MON–THU 10–11</text>
-      <text x="720" y="284" text-anchor="middle" font-family="Arial" font-size="6" fill="#9fd6b0">FRI–SAT 10–1 AM</text>
-      <text x="720" y="304" text-anchor="middle" font-size="11">🍦</text>
-      <g transform="translate(700 360)">
-        <rect x="-16" y="0" width="32" height="26" rx="4" fill="#8b9099" stroke="#5a6273" stroke-width="2"/>
-        <path d="M-12 6 h24 M-12 12 h24 M-12 18 h24" stroke="#5a6273" stroke-width="1.6"/>
-        ${[[-8, 34], [0, 40], [8, 34]].map(([cx2, cy2]) => `<path d="M${cx2 - 6} ${cy2} l6 16 l6 -16 Z" fill="#d9a05b" stroke="#a9752f" stroke-width="1.4"/>`).join("")}
-        <text x="0" y="64" text-anchor="middle" font-family="Arial" font-size="5.6" fill="#8a5a70">waffle cone iron</text>
-      </g>
-    </g>`;
-  }
-
   function oldFirehallHotspots() {
     const st = GameAPI.state;
     return [
@@ -4400,121 +2402,6 @@
       <p>🎧 <b>Supported</b> — each two-hour session is facilitated by a local professional musician with a sound engineer beside them. Food and bar service all afternoon, courtesy of the Huether.</p>
       <button class="big-btn" id="rok">I'll bring my horns.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  function jazzRoomSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#1c1526" : "#2c2138";
-    const wood = night ? "#46301f" : "#7a5c3e";
-    const gold = "#ffd166";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${night ? "#241a2e" : "#3a2c48"}"/>
-    <!-- round 135: the dark stained oak panelling -->
-    ${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 48 + 6}" y="386" width="36" height="78" rx="3" fill="none" stroke="rgba(255,209,102,.12)" stroke-width="2"/>`).join("")}
-    <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#5d452c"}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <!-- round 135: the restored terrazzo floor — speckles everywhere -->
-    ${Array.from({ length: 36 }, (_, i) => `<circle cx="${(i * 97) % 780}" cy="${486 + (i * 53) % 150}" r="${i % 3 ? 2 : 3}" fill="${["#8a6d2f", "#7a5c48", "#d8cbe8", "#4a3624"][i % 4]}" opacity=".25"/>`).join("")}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="${gold}">🎷 THE JAZZ ROOM</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#d8cbe8">LIVE JAZZ IN UPTOWN WATERLOO · INSIDE THE HUETHER HOTEL · 59 KING ST N · SINCE 2011</text>
-    <!-- round 135: the pressed-tin ceiling -->
-    ${Array.from({ length: 19 }, (_, i) => `<g><rect x="${i * 42}" y="4" width="38" height="30" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,209,102,.25)" stroke-width="1.5"/><circle cx="${i * 42 + 19}" cy="19" r="8" fill="none" stroke="rgba(255,209,102,.3)" stroke-width="1.2"/><circle cx="${i * 42 + 19}" cy="19" r="3" fill="rgba(255,209,102,.2)"/></g>`).join("")}
-    <!-- door back to the Huether lobby -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="#46301f"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="#46301f" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="#5d452c"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="${gold}"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#46301f">HUETHER LOBBY</text>
-    <!-- spotlights over the stage -->
-    <path d="M200 96 L150 380 L290 380 Z" fill="${gold}" opacity=".10"/>
-    <path d="M320 96 L270 380 L400 380 Z" fill="#fff" opacity=".07"/>
-    <!-- round 135: the backlit stained-glass panels over the stage -->
-    <g>
-      <rect x="158" y="106" width="234" height="50" rx="6" fill="#17181c" stroke="#4a3624" stroke-width="3"/>
-      ${[[170, "#e5533d"], [214, "#d9a23b"], [258, "#4361ee"], [302, "#06d6a0"], [346, "#9a68e0"]].map(([gx, gc]) => `<path d="M${gx} 150 v-24 q14 -14 28 0 v24 Z" fill="${gc}" opacity=".7"/><path d="M${gx} 150 v-24 q14 -14 28 0" fill="none" stroke="#17181c" stroke-width="2"/>`).join("")}
-    </g>
-    <!-- the stage: grand piano, drum kit, mic -->
-    <g>
-      <rect x="140" y="380" width="270" height="26" rx="5" fill="${wood}" stroke="#4a3624" stroke-width="3"/>
-      <path d="M150 380 q10 -8 24 -4 l96 0 q10 14 26 16 l0 10 -146 0 Z" fill="#17181c"/>
-      <path d="M174 376 l100 0 q-6 -26 -44 -30 q-40 -4 -56 30 Z" fill="#22242c" stroke="#0e0f12" stroke-width="2"/>
-      <path d="M180 372 q44 -18 90 0" stroke="#3a3d44" stroke-width="2" fill="none"/>
-      <rect x="160" y="396" width="8" height="22" fill="#0e0f12"/><rect x="252" y="396" width="8" height="22" fill="#0e0f12"/>
-      <g transform="translate(330 330)">
-        <ellipse cx="0" cy="44" rx="26" ry="8" fill="#8a6d2f"/>
-        <rect x="-24" y="20" width="48" height="24" rx="4" fill="#c9a227" stroke="#8a6d2f" stroke-width="2"/>
-        <ellipse cx="-30" cy="8" rx="14" ry="5" fill="#e5533d" stroke="#a33526" stroke-width="2"/>
-        <path d="M-30 13 V20" stroke="#5a6273" stroke-width="2"/>
-        <ellipse cx="28" cy="4" rx="12" ry="4.5" fill="#4361ee" stroke="#2f47b8" stroke-width="2"/>
-        <path d="M28 8 V20" stroke="#5a6273" stroke-width="2"/>
-      </g>
-      <g transform="translate(210 300)">
-        <path d="M0 80 V20" stroke="#5a6273" stroke-width="3"/>
-        <circle cx="0" cy="14" r="8" fill="#2b2d31" stroke="#5a6273" stroke-width="2"/>
-        <path d="M-10 80 h20" stroke="#5a6273" stroke-width="3"/>
-      </g>
-    </g>
-    <!-- the Season 16 poster board -->
-    <g>
-      <rect x="430" y="130" width="140" height="210" rx="7" fill="#16232a" stroke="${gold}" stroke-width="3"/>
-      <text x="500" y="152" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="${gold}">SEASON 16 · POSTER BOARD</text>
-      <path d="M442 160 h116" stroke="${gold}" stroke-width="1.4" opacity=".6"/>
-      <text x="500" y="178" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 4 FRI — SONJA GUSTAFSON</text>
-      <text x="500" y="193" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 5 SAT — ROY PATTERSON QUARTET</text>
-      <text x="500" y="208" text-anchor="middle" font-family="Arial" font-size="7" fill="#ff9ecf">DEC 10 THU — QUISHA WINT · SOULFUL HOLIDAY</text>
-      <text x="500" y="223" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 11 FRI — ROB FEKETE QUINTET</text>
-      <text x="500" y="238" text-anchor="middle" font-family="Arial" font-size="7" fill="#f2ead6">DEC 12 SAT — TOM REYNOLDS TRIO</text>
-      <text x="500" y="253" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">DEC 18 FRI — TOM NAGY'S CHRISTMAS</text>
-      <text x="500" y="265" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.6" fill="#e5533d">— SOLD OUT, year after year —</text>
-      <path d="M442 274 h116" stroke="${gold}" stroke-width="1" opacity=".4"/>
-      <text x="500" y="290" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#9fc3cd">poster board as of Dec 2026</text>
-      <text x="500" y="302" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#9fc3cd">kwjazzroom.com · Season 16 passes</text>
-      <text x="500" y="322" text-anchor="middle" font-size="12">🎷</text>
-    </g>
-    <!-- the free Jazz Jam board -->
-    <g>
-      <rect x="590" y="140" width="120" height="170" rx="7" fill="#2b3a2e" stroke="#7a5c48" stroke-width="4"/>
-      <text x="650" y="162" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#f2ead6">FREE JAZZ JAM</text>
-      <text x="650" y="180" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">1st & 3rd SAT · 2–4 PM</text>
-      <text x="650" y="198" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">all ages & abilities welcome</text>
-      <text x="650" y="212" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">The Real Book, Vol. 1 —</text>
-      <text x="650" y="224" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">charts in C, B♭ & E♭ on stage</text>
-      <text x="650" y="242" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4cc9f0">drum kit + grand piano provided</text>
-      <text x="650" y="256" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">bring your own instrument</text>
-      <text x="650" y="268" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#f2ead6">(drummers: bring sticks!)</text>
-      <text x="650" y="290" text-anchor="middle" font-size="11">🎺🎸🎤</text>
-    </g>
-    <!-- GRJS placard -->
-    <g>
-      <rect x="600" y="340" width="150" height="110" rx="6" fill="#f2ead6" stroke="#5d452c" stroke-width="3"/>
-      <text x="675" y="360" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#2c2138">GRAND RIVER JAZZ SOCIETY</text>
-      <text x="675" y="376" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">building community through</text>
-      <text x="675" y="387" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">excellence in jazz · since 2011</text>
-      <text x="675" y="403" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">Fri & Sat 8–10:30 pm · Soul/R&B</text>
-      <text x="675" y="414" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">select Thursdays · Sun matinees</text>
-      <text x="675" y="430" text-anchor="middle" font-family="Arial" font-size="6" fill="#7a6a4e">volunteer-run registered charity</text>
-      <text x="675" y="442" text-anchor="middle" font-family="Arial" font-size="6" fill="#7a6a4e">food & bar by the Huether</text>
-    </g>
-    <!-- listening-room chairs -->
-    <g>
-      ${[420, 470, 520, 570].map((cx2) => `<g>
-        <rect x="${cx2}" y="486" width="34" height="8" rx="3" fill="#8a6d2f"/>
-        <rect x="${cx2}" y="458" width="8" height="30" rx="3" fill="#8a6d2f"/>
-        <rect x="${cx2 + 3}" y="494" width="5" height="26" fill="#5d452c"/>
-        <rect x="${cx2 + 26}" y="494" width="5" height="26" fill="#5d452c"/>
-      </g>`).join("")}
-      ${[440, 490, 540].map((cx2) => `<g opacity=".92">
-        <rect x="${cx2}" y="540" width="34" height="8" rx="3" fill="#7a5f28"/>
-        <rect x="${cx2}" y="514" width="8" height="28" rx="3" fill="#7a5f28"/>
-        <rect x="${cx2 + 3}" y="548" width="5" height="22" fill="#4a3624"/>
-        <rect x="${cx2 + 26}" y="548" width="5" height="22" fill="#4a3624"/>
-      </g>`).join("")}
-    </g>`;
   }
 
   function jazzRoomHotspots() {
@@ -4594,102 +2481,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function roostSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const wall = night ? "#1f2f35" : "#2e4147";
-    const wains = night ? "#3a2c1e" : "#5d452c";
-    const wood = night ? "#46301f" : "#7a5c3e";
-    const gold = "#ffd166";
-    return `
-    <rect width="780" height="470" fill="${wall}"/>
-    <rect y="380" width="780" height="90" fill="${wains}"/>
-    <rect y="470" width="780" height="170" fill="${night ? "#33241a" : "#4a3624"}"/>
-    <path d="M0 520 h780 M0 570 h780 M120 470 v170 M260 470 v170 M400 470 v170 M540 470 v170 M680 470 v170" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.18)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="24" fill="${gold}">🍸 ROOST</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#cfe0e5">A PLACE TO REST · 85 KING ST N · UPTOWN WATERLOO · COCKTAIL-FORWARD PUB</text>
-    <!-- door back onto King St N -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="#3d2b56"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="#3d2b56" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="#4a3668"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="${gold}"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#3d2b56">KING ST N</text>
-    <!-- the 1871 brass plaque by the door -->
-    <g>
-      <rect x="132" y="300" width="52" height="64" rx="5" fill="#8a6d2f" stroke="#5d4a1e" stroke-width="2.5"/>
-      <text x="158" y="318" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#fff3d6">EST. 1871</text>
-      <text x="158" y="332" text-anchor="middle" font-family="Arial" font-size="6" fill="#fff3d6">BANKED HOUSE</text>
-      <text x="158" y="344" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#fff3d6">built into the</text>
-      <text x="158" y="354" text-anchor="middle" font-family="Arial" font-size="5.4" fill="#fff3d6">hillside behind</text>
-    </g>
-    <!-- the signature cocktail board -->
-    <g>
-      <rect x="196" y="140" width="112" height="190" rx="7" fill="#16232a" stroke="${gold}" stroke-width="3"/>
-      <text x="252" y="162" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="${gold}">SIGNATURE DRINKS</text>
-      <path d="M206 170 h92" stroke="${gold}" stroke-width="1.4" opacity=".6"/>
-      <text x="252" y="188" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">OLD FASHIONED — $12</text>
-      <text x="252" y="204" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">ESPRESSO MARTINI — $14</text>
-      <text x="252" y="220" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">NEGRONI — $13</text>
-      <text x="252" y="236" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">APEROL SPRITZ — $11</text>
-      <text x="252" y="252" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2ead6">WHISKEY SOUR — $13</text>
-      <path d="M206 262 h92" stroke="${gold}" stroke-width="1" opacity=".4"/>
-      <text x="252" y="278" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#9fc3cd">tonight's off-menu creations —</text>
-      <text x="252" y="290" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#9fc3cd">ask your bartender</text>
-      <text x="252" y="312" text-anchor="middle" font-size="12">🍸</text>
-    </g>
-    <!-- the bar: Jimmy & Terry behind the taps -->
-    <g>
-      <rect x="330" y="200" width="150" height="12" rx="4" fill="${wood}"/>
-      ${[[340, "#7a1f2b"], [362, "#1f6f54"], [384, "#8a6d1f"], [406, "#274b65"], [428, "#6a4c93"], [450, "#b3271e"]].map(([bx, c]) => `<rect x="${bx}" y="168" width="12" height="32" rx="3" fill="${c}" stroke="rgba(255,255,255,.3)" stroke-width="1"/><rect x="${bx + 4}" y="158" width="4" height="10" fill="${c}"/>`).join("")}
-      <rect x="330" y="380" width="150" height="120" rx="6" fill="${wood}" stroke="#4a3624" stroke-width="3"/>
-      <rect x="338" y="392" width="134" height="30" rx="4" fill="rgba(255,255,255,.08)"/>
-      <text x="398" y="412" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="${gold}">JIMMY & TERRY</text>
-      <g><circle cx="368" cy="352" r="13" fill="#e8b88a"/><path d="M355 348 q13 -11 26 0 l-2 -8 q-11 -7 -22 0 Z" fill="#4a3320"/><rect x="356" y="365" width="24" height="16" rx="5" fill="#3d2b56"/></g>
-      <g><circle cx="428" cy="352" r="13" fill="#d9a066"/><path d="M415 346 q13 -10 26 2 l-3 -9 q-10 -6 -20 1 Z" fill="#2b2118"/><rect x="416" y="365" width="24" height="16" rx="5" fill="#1f6f54"/></g>
-      <g><path d="M388 372 l14 0 l-7 10 Z" fill="#cfe8f7" stroke="#fff" stroke-width="1"/><path d="M395 382 v8 M390 390 h10" stroke="#cfe8f7" stroke-width="2"/><circle cx="395" cy="370" r="2.4" fill="#e5533d"/></g>
-    </g>
-    <!-- the history panel: 1871 → Fáilte → Dive Bar → Roost -->
-    <g>
-      <rect x="500" y="150" width="110" height="180" rx="6" fill="#f2ead6" stroke="#5d452c" stroke-width="3.5"/>
-      <text x="555" y="170" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#3d2b56">THE HOUSE ON THE HILL</text>
-      <path d="M510 178 h90" stroke="#5d452c" stroke-width="1.2" opacity=".5"/>
-      <text x="555" y="196" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a3624">1871 — built as a residence,</text>
-      <text x="555" y="207" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a3624">banked into the hillside</text>
-      <text x="555" y="224" text-anchor="middle" font-family="Arial" font-size="7" fill="#1f6f54">1998 — Fáilte Irish Pub</text>
-      <text x="555" y="235" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#4a3624">"fáilte" means welcome</text>
-      <text x="555" y="252" text-anchor="middle" font-family="Arial" font-size="7" fill="#7a1f2b">2017 — Becky's Apartment</text>
-      <text x="555" y="269" text-anchor="middle" font-family="Arial" font-size="7" fill="#274b65">2019 — Dive Bar</text>
-      <text x="555" y="286" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a6d1f">2025 — ROOST opens</text>
-      <text x="555" y="306" text-anchor="middle" font-size="11">🏠</text>
-      <text x="555" y="322" text-anchor="middle" font-family="Arial" font-size="6" fill="#4a3624">a now-rare example in Waterloo</text>
-    </g>
-    <!-- window: the banked hillside -->
-    <g>
-      <rect x="630" y="150" width="90" height="150" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
-      <rect x="638" y="158" width="74" height="134" rx="3" fill="#cfe8f7"/>
-      <path d="M638 240 q24 -44 74 -52 v104 h-74 Z" fill="#8fd07c"/>
-      <path d="M638 268 q30 -10 74 -14 v38 h-74 Z" fill="#7fc8e8" opacity=".7"/>
-      <circle cx="660" cy="184" r="9" fill="#ffd166" opacity=".9"/>
-      <path d="M675 158 v134 M638 225 h74" stroke="#f2ead6" stroke-width="3"/>
-      ${ifWeatherBits(640, 162, 70, 120)}
-      <text x="675" y="316" text-anchor="middle" font-family="Arial" font-size="6.4" fill="#cfe0e5">the hillside the house is banked into</text>
-    </g>
-    <!-- events & hours board -->
-    <g>
-      <rect x="622" y="340" width="130" height="120" rx="6" fill="#16232a" stroke="#3d5a63" stroke-width="3"/>
-      <text x="687" y="360" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="${gold}">WHAT'S ON</text>
-      <text x="687" y="378" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">TRIVIA NIGHT · 8 PM · teams of 2–6</text>
-      <text x="687" y="392" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">LIVE MUSIC THU · doors 7 pm</text>
-      <text x="687" y="406" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#f2ead6">DJ nights · movie night 3rd Thu</text>
-      <path d="M632 414 h110" stroke="${gold}" stroke-width="1" opacity=".4"/>
-      <text x="687" y="428" text-anchor="middle" font-family="Arial" font-size="6.6" fill="#9fc3cd">MON TUE THU FRI SAT · 7 PM–2 AM</text>
-      <text x="687" y="442" text-anchor="middle" font-family="Arial" font-size="6.2" fill="#9fc3cd">closed Wed & Sun · @roostuptown</text>
-    </g>`;
-  }
-
   function roostHotspots() {
     const st = GameAPI.state;
     return [
@@ -4763,108 +2554,6 @@
       <p>📜 <b>1891–94</b> — Levi sells the land to the school board but lives in the log house two more years. In 1894 the building is moved to Waterloo Park, where it stands today: a tribute to the legacy of education, and to the people who found freedom here.</p>
       <button class="big-btn" id="rok">Remembered.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  function logSchoolSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const logA = night ? "#7a5c34" : "#a9825e";
-    const logB = night ? "#6b4f2c" : "#9a7550";
-    const seam = night ? "#4a3620" : "#7a5c3e";
-    const chink = night ? "#9a8a68" : "#e3d7bd";
-    const floor = night ? "#4a3624" : "#8a6a48";
-    const floorLn = night ? "#3a2a1c" : "#6e5233";
-    const logs = Array.from({ length: 6 }, (_, i) => {
-      const y = i * 78;
-      return `<rect x="-16" y="${y}" width="812" height="70" rx="22" fill="${i % 2 ? logB : logA}" stroke="${seam}" stroke-width="2"/>
-        <path d="M-16 ${y + 71} h812" stroke="${chink}" stroke-width="5" opacity=".5"/>
-        <path d="M-16 ${y + 10} l18 25 l-18 25 Z" fill="${seam}" opacity=".85"/>
-        <path d="M796 ${y + 10} l-18 25 l18 25 Z" fill="${seam}" opacity=".85"/>
-        <path d="M80 ${y + 22} q110 9 220 0 M430 ${y + 46} q130 -10 260 0" stroke="${seam}" stroke-width="1.5" fill="none" opacity=".45"/>`;
-    }).join("");
-    return `
-    <rect width="780" height="470" fill="${logA}"/>
-    ${logs}
-    <text x="390" y="44" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="#f7edd8">🛖 1820 LOG SCHOOLHOUSE · WATERLOO PARK</text>
-    <text x="390" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#e8dcc0">WATERLOO'S FIRST SCHOOL · ONTARIO'S OLDEST STANDING SCHOOLHOUSE · HERITAGE DESIGNATED 2012</text>
-    <rect y="470" width="780" height="170" fill="${floor}"/>
-    <path d="M0 514 h780 M0 558 h780 M0 602 h780 M95 470 v170 M250 470 v170 M400 470 v170 M550 470 v170 M700 470 v170" stroke="${floorLn}" stroke-width="2.5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.16)"/>
-    <!-- door back into Waterloo Park -->
-    <rect x="46" y="150" width="76" height="410" rx="5" fill="#5d3823"/>
-    <rect x="53" y="158" width="62" height="236" rx="3" fill="#cfe8f7"/>
-    <path d="M84 158 V394" stroke="#5d3823" stroke-width="3"/>
-    ${ifWeatherBits(55, 162, 58, 228)}
-    <rect x="53" y="400" width="62" height="154" rx="3" fill="#6e4a2e"/>
-    <rect x="60" y="330" width="7" height="42" rx="3.5" fill="#ffd166"/>
-    <text x="84" y="138" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#5d3823">WATERLOO PARK</text>
-    <!-- the cast-iron stove -->
-    <g>
-      <rect x="176" y="120" width="10" height="216" fill="#2b2d31"/>
-      <rect x="146" y="330" width="70" height="10" rx="5" fill="#3a3d44"/>
-      <rect x="146" y="336" width="70" height="140" rx="10" fill="#2b2d31"/>
-      <rect x="156" y="356" width="50" height="52" rx="6" fill="#17181c"/>
-      <rect x="163" y="366" width="36" height="32" rx="4" fill="#e5533d"/>
-      <path d="M163 398 h36" stroke="#ffd166" stroke-width="3"/>
-      <rect x="152" y="476" width="12" height="26" fill="#2b2d31"/><rect x="208" y="476" width="12" height="26" fill="#2b2d31"/>
-    </g>
-    <!-- the blackboard -->
-    <g>
-      <rect x="245" y="170" width="130" height="170" rx="8" fill="#7a5c48" stroke="#5d452c" stroke-width="3"/>
-      <rect x="253" y="178" width="114" height="146" rx="4" fill="#2b3a2e"/>
-      <text x="310" y="206" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#f2ead6">A B C</text>
-      <text x="310" y="228" text-anchor="middle" font-family="Arial" font-size="9" fill="#ffd166">WATERLOO'S</text>
-      <text x="310" y="240" text-anchor="middle" font-family="Arial" font-size="9" fill="#ffd166">FIRST SCHOOL</text>
-      <path d="M265 252 h90" stroke="#f2ead6" stroke-width="1.4" opacity=".6"/>
-      <text x="310" y="270" text-anchor="middle" font-family="Arial" font-size="8" fill="#f2ead6">est. 1820 · winter terms</text>
-      <text x="310" y="284" text-anchor="middle" font-family="Arial" font-size="8" fill="#4cc9f0">first teacher: Jonathan Good</text>
-      <text x="310" y="300" text-anchor="middle" font-size="11">🪵</text>
-      <rect x="253" y="328" width="114" height="8" rx="3" fill="#5d452c"/>
-      <rect x="262" y="330" width="26" height="4" rx="2" fill="#f2ead6"/><rect x="296" y="330" width="18" height="4" rx="2" fill="#ffd166"/>
-    </g>
-    <!-- window onto the park -->
-    <g>
-      <rect x="415" y="160" width="92" height="150" rx="6" fill="#f2ead6" stroke="#d9cbb0" stroke-width="3"/>
-      <rect x="423" y="168" width="76" height="134" rx="3" fill="#cfe8f7"/>
-      <circle cx="446" cy="196" r="10" fill="#ffd166" opacity=".9"/>
-      <path d="M423 262 q20 -14 40 -4 q22 -12 36 2 v42 h-76 Z" fill="#8fd07c"/>
-      <path d="M423 290 q30 -8 76 0 v12 h-76 Z" fill="#7fc8e8"/>
-      <path d="M461 168 v134 M423 235 h76" stroke="#f2ead6" stroke-width="3"/>
-      ${ifWeatherBits(425, 172, 72, 120)}
-    </g>
-    <!-- the Levi Carroll panel -->
-    <g>
-      <rect x="600" y="170" width="100" height="140" rx="6" fill="#5d452c" stroke="#4a3620" stroke-width="3"/>
-      <rect x="608" y="178" width="84" height="96" rx="4" fill="#f2ead6"/>
-      <circle cx="650" cy="212" r="16" fill="#8a5a44"/>
-      <path d="M634 210 q16 -14 32 0 l-3 -10 q-13 -8 -26 0 Z" fill="#2b2118"/>
-      <path d="M636 262 q14 -22 28 0 Z" fill="#4361ee"/>
-      <text x="650" y="290" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8.5" fill="#f2ead6">LEVI CARROLL</text>
-      <text x="650" y="302" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd166">FREEDOM SEEKER · 1843</text>
-    </g>
-    <!-- one-room desks -->
-    <g>
-      ${[490, 560].map((dx) => `<g>
-        <rect x="${dx}" y="430" width="62" height="9" rx="3" fill="#a9825e" stroke="#7a5c3e" stroke-width="1.6"/>
-        <rect x="${dx + 4}" y="439" width="8" height="66" fill="#7a5c48"/>
-        <rect x="${dx + 50}" y="439" width="8" height="66" fill="#7a5c48"/>
-        <rect x="${dx - 8}" y="470" width="30" height="7" rx="3" fill="#8a6a48"/>
-        <rect x="${dx - 6}" y="477" width="6" height="28" fill="#6e5233"/>
-        <rect x="${dx + 14}" y="477" width="6" height="28" fill="#6e5233"/>
-        <rect x="${dx + 40}" y="418" width="13" height="12" rx="2" fill="#2b2d31"/>
-        <path d="M${dx + 12} 424 h16 M${dx + 12} 428 h12" stroke="#f2ead6" stroke-width="1.6"/>
-      </g>`).join("")}
-    </g>
-    <!-- the heritage plaque on its stand -->
-    <g>
-      <path d="M712 540 L726 434 M752 540 L738 434" stroke="#6e5233" stroke-width="6"/>
-      <rect x="704" y="420" width="56" height="70" rx="6" fill="#8a6a48" stroke="#5d452c" stroke-width="3"/>
-      <rect x="710" y="428" width="44" height="54" rx="4" fill="#1d3557"/>
-      <text x="732" y="444" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ONTARIO</text>
-      <text x="732" y="454" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">HERITAGE</text>
-      <text x="732" y="468" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2ead6">LOG SCHOOL</text>
-      <text x="732" y="476" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2ead6">HOUSE · 1820</text>
-    </g>`;
   }
 
   function logSchoolHotspots() {
@@ -4991,35 +2680,35 @@
 
   /* ---------------- street secrets (ambient finds) ---------------- */
   const FINDS = [
-    { id: "mailbox", x: 1062, icon: "💌", label: "Peek in the mailbox", coins: 2,
+    { id: "mailbox", x: 2066, icon: "💌", label: "Peek in the mailbox", coins: 2,
       title: "Mail for Number 85!",
       text: "Tucked behind the bills is a watercolour postcard from Lake Erie — 'Wish you were here, from the other shore.' Someone downstairs has excellent taste.",
       again: "The mailbox is empty again — but it still smells faintly of envelopes." },
-    { id: "bench", x: 1608, icon: "🪑", label: "Take five on the bench", coins: 1,
+    { id: "bench", x: 2340, icon: "🪑", label: "Take five on the bench", coins: 1,
       title: "Porch-sitting duties",
       text: "You take five and watch Albert St. drift by. A kid on bikes pedals past, waves, and peddles off. This really is the best porch on the street — and now the best bench, too.",
       again: "The bench creaks a happy hello. Regulars nod as they pass." },
-    { id: "newsrack", x: 4318, icon: "🗞️", label: "Read the Uptown Times", coins: 2,
+    { id: "newsrack", x: 4785, icon: "🗞️", label: "Read the Uptown Times", coins: 2,
       title: "Extra! Extra!",
       text: "HEADLINE: 'ION extends platform hours — riders cheer.' Below the fold: the Grist Mill's water wheel turns again after a very long nap. You feel richer for the news (and the coin someone folded into the rack).",
       again: "You re-read your favourite headline. It's still your favourite headline." },
-    { id: "fountain", x: 8215, icon: "🪙", label: "Toss a coin in the fountain", coins: 2,
+    { id: "fountain", x: 14115, icon: "🪙", label: "Toss a coin in the fountain", coins: 2,
       title: "Wish granted!",
       text: "Your coin joins a glittering heap at the bottom of the Public Square fountain. Somewhere, a wish you didn't even know you had gets granted. +2 🪙 back for lucky you!",
       again: "You dip your fingers in the cool water. The fountain burbles approval." },
-    { id: "ducks", x: 12660, icon: "🦆", label: "Befriend the ducks", coins: 2,
+    { id: "ducks", x: 25660, icon: "🦆", label: "Befriend the ducks", coins: 2,
       title: "Quack protocol established",
       text: "You scatter a few crumbs along Silver Lake's edge. The ducks form an orderly queue — leadership! One especially dignified duck shakes your hand with its wing.",
       again: "The ducks waddle in a line to greet you. They remember you. Good." },
-    { id: "squirrel", x: 13240, icon: "🐿️", label: "Say hi to the squirrel", coins: 2,
+    { id: "squirrel", x: 25016, icon: "🐿️", label: "Say hi to the squirrel", coins: 2,
       title: "Snack Inspector promoted",
       text: "The park squirrel stands up very straight, holds one acorn like a microphone, and salutes you. You have been officially promoted to Snack Inspector of Waterloo Park. It hides a shiny coin in your pocket as a signed contract.",
       again: "The squirrel salutes again. The acorn microphone is ready." },
-    { id: "picnic", x: 13720, icon: "📝", label: "Check under the picnic table", coins: 3,
+    { id: "picnic", x: 24680, icon: "📝", label: "Check under the picnic table", coins: 3,
       title: "A note left behind",
       text: "Taped under the table: a handwritten recipe for Seven Shores' famous sticky buns — and one line: 'Share with a friend.' Someone meant for you to find this.",
       again: "The note is still taped there, waiting to be shared." },
-    { id: "balloon", x: 14960, icon: "🎈", label: "Chat with the balloon seller", coins: 3,
+    { id: "balloon", x: 28260, icon: "🎈", label: "Chat with the balloon seller", coins: 3,
       title: "A balloon, for free!",
       text: "The balloon seller grins and ties a maple-leaf balloon to your wrist. 'On the house — someone who actually stops to talk to people on Laurel Trail deserves one.' It bobbs along nicely.",
       again: "Your balloon bobbs happily. Traffic would pay good money for this energy." },
@@ -5057,9 +2746,9 @@
 
   /* pigeons that scatter when you get close */
   const PIGEONS = [
-    { x: 4470, el: "pig-king", key: "pig1", text: "🕊️ SPLOT! The King St. pigeons explode into a grey blur — one leaves a tiny feather like an apology." },
-    { x: 9790, el: "pig-square", key: "pig2", text: "🕊️ The Public Square pigeons scatter off the flags — they were winning the statue-sharing contest and didn't want to lose to you." },
-    { x: 11730, el: "pig-market", key: "pig3", text: "🕊️ A market pigeon flap-offs in slow motion, stealing one strawberry. Consider it a market tax." },
+    { x: 5364, el: "pig-king", key: "pig1", text: "🕊️ SPLOT! The King St. pigeons explode into a grey blur — one leaves a tiny feather like an apology." },
+    { x: 14550, el: "pig-square", key: "pig2", text: "🕊️ The Public Square pigeons scatter off the flags — they were winning the statue-sharing contest and didn't want to lose to you." },
+    { x: 15378, el: "pig-market", key: "pig3", text: "🕊️ A market pigeon flap-offs in slow motion, stealing one strawberry. Consider it a market tax." },
   ];
 
   function firePigeon(p) {
@@ -5186,7 +2875,7 @@
      They are baked from a 3D model by scripts/street/street.py, in four moods:
      day, night, winter and winternight. The game draws everything that moves or
      changes on top: people, traffic, sky, weather, quest props and showtimes. */
-  const TILE_W = 1040, TILE_N = 15, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
+  const TILE_W = 1040, TILE_N = 28, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
 
   function streetMood() {
     const st = GameAPI.state;
@@ -5380,33 +3069,33 @@
 
   function lifeLayer() {
     const st = GameAPI.state, done = st.projects || {};
-    const lake = Array.from({ length: 16 }, (_, i) => `<ellipse class="glint" cx="${12470 + (i * 137) % 560}" cy="${486 + (i * 53) % 34}" rx="${4 + i % 4 * 2}" ry=".9" style="animation-delay:-${(i * 0.41 % 3.4).toFixed(2)}s"/>`).join("");
-    const fireflies = Array.from({ length: 14 }, (_, i) => `<circle class="firefly" cx="${12240 + (i * 733) % 3200}" cy="${430 + (i * 61) % 100}" r="1.7" fill="#fff0a8" style="animation-delay:${(-(i * 0.7)).toFixed(1)}s"/>`).join("");
+    const lake = Array.from({ length: 16 }, (_, i) => `<ellipse class="glint" cx="${25480 + (i * 137) % 560}" cy="${486 + (i * 53) % 34}" rx="${4 + i % 4 * 2}" ry=".9" style="animation-delay:-${(i * 0.41 % 3.4).toFixed(2)}s"/>`).join("");
+    const fireflies = Array.from({ length: 14 }, (_, i) => `<circle class="firefly" cx="${23820 + (i * 733) % 4900}" cy="${430 + (i * 61) % 100}" r="1.7" fill="#fff0a8" style="animation-delay:${(-(i * 0.7)).toFixed(1)}s"/>`).join("");
     return `<g id="life">
       <g>${princessMarquee()}</g>
-      ${fallingWater(8208, 8372, 430, 524, 26)}
-      ${fallingWater(12198, 12216, 470, 552, 5, 2)}${fallingWater(12244, 12262, 482, 552, 5, 2)}
+      ${fallingWater(14108, 14272, 430, 524, 26)}
+      ${fallingWater(25183, 25201, 470, 552, 5, 2)}${fallingWater(25229, 25247, 482, 552, 5, 2)}
       <g class="summer-only" fill="#fff" opacity=".7">${lake}</g>
-      <g class="smoke"><circle class="smoke-p" cx="14414" cy="306" r="7"/><circle class="smoke-p s2" cx="14418" cy="302" r="8"/><circle class="smoke-p s3" cx="14411" cy="300" r="6"/></g>
-      ${done.lights >= 40 ? sprite("proj-lights", 3895, 292, 760, 120) : ""}
-      ${done.trees >= 80 ? sprite("proj-trees", 8840, 246, 460, 320) : ""}
-      ${done.bandstand >= 150 ? sprite("proj-bandstand", 10640, 300, 240, 270) : ""}
-      ${done.fridge >= 60 ? sprite("proj-fridge", 11700, 400, 160, 170) : ""}
+      <g class="smoke"><circle class="smoke-p" cx="2066" cy="126" r="7"/><circle class="smoke-p s2" cx="2070" cy="122" r="8"/><circle class="smoke-p s3" cx="2063" cy="120" r="6"/></g>
+      ${done.lights >= 40 ? sprite("proj-lights", 4470, 292, 760, 120) : ""}
+      ${done.trees >= 80 ? sprite("proj-trees", 11040, 246, 460, 320) : ""}
+      ${done.bandstand >= 150 ? sprite("proj-bandstand", 15860, 300, 240, 270) : ""}
+      ${done.fridge >= 60 ? sprite("proj-fridge", 15300, 400, 160, 170) : ""}
       ${done.mural >= 100 ? projMuralPanel() : ""}
       ${PIGEONS.map((p) => `<g id="${p.el}" class="pigeon${st.done[p.key] ? " gone" : ""}">${[-26, 0, 30].map((d, i) => sprite("pigeon", p.x + d - 20, 516 + i * 4, 40, 40)).join("")}</g>`).join("")}
-      ${standing(MARLOWE_LOOK, 8140, 562)}
-      ${balloons(14985, 452)}${standing(BALLOON_LOOK, 14960, 560, "wave")}
+      ${standing(MARLOWE_LOOK, 14010, 562)}
+      ${balloons(28285, 452)}${standing(BALLOON_LOOK, 28260, 560, "wave")}
       <g class="night-only">
         ${fireflies}
-        <g transform="translate(13440 232)"><path d="M-8 12 q-3 -16 0 -21 l3 3 q5 -2 10 0 l3 -3 q3 5 0 21 Z" fill="#4b3a2c"/><circle cx="-3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="-3.4" cy="-3" r="1.1" fill="#17110b"/><circle cx="3.4" cy="-3" r="1.1" fill="#17110b"/></g>
-        ${[[9836, 392, "♪"], [9882, 372, "♫"], [9860, 346, "♪"]].map(([x, y, n], i) => `<text class="steam-p${i % 2 ? " s2" : ""}" x="${x}" y="${y}" font-size="15" fill="#ffdf9a">${n}</text>`).join("")}
+        <g transform="translate(26297 232)"><path d="M-8 12 q-3 -16 0 -21 l3 3 q5 -2 10 0 l3 -3 q3 5 0 21 Z" fill="#4b3a2c"/><circle cx="-3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="-3.4" cy="-3" r="1.1" fill="#17110b"/><circle cx="3.4" cy="-3" r="1.1" fill="#17110b"/></g>
+        ${[[14591, 392, "♪"], [14637, 372, "♫"], [14615, 346, "♪"]].map(([x, y, n], i) => `<text class="steam-p${i % 2 ? " s2" : ""}" x="${x}" y="${y}" font-size="15" fill="#ffdf9a">${n}</text>`).join("")}
       </g>
     </g>`;
   }
 
   /* the fifth project adds a painted panel beside the mural wall */
   function projMuralPanel() {
-    return `<g transform="translate(15398 556)">
+    return `<g transform="translate(28733 556)">
       <ellipse cx="10" cy="0" rx="42" ry="5" fill="url(#figShadow)"/>
       <rect x="-31" y="-112" width="4" height="112" fill="#4a4d50"/><rect x="27" y="-112" width="4" height="112" fill="#4a4d50"/>
       <rect x="-34" y="-114" width="68" height="84" fill="#d9d0bd"/><rect x="-30" y="-110" width="60" height="76" fill="#7fb2cf"/>
@@ -5422,11 +3111,15 @@
   }
 
   /* ---------------- traffic: the lane by the curb heads west, the far lane east ---------------- */
-  const ROAD_END = 7120;
+  const ROAD_END = 23340;
   const TRAFFIC = [
     { art: "car-silver", h: 130, x: 1500, v: -150, y: 512 }, { art: "car-red", h: 120, x: 3700, v: -132, y: 522 },
     { art: "car-green", h: 130, x: 6100, v: -165, y: 512 }, { art: "car-black", h: 120, x: 700, v: 175, y: 554 },
     { art: "car-blue", h: 120, x: 4600, v: 158, y: 554 },
+    { art: "car-red", h: 120, x: 10400, v: -148, y: 522 }, { art: "car-silver", h: 130, x: 14300, v: -160, y: 512 },
+    { art: "car-green", h: 130, x: 18600, v: -140, y: 512 }, { art: "car-blue", h: 120, x: 21900, v: -152, y: 522 },
+    { art: "car-black", h: 120, x: 9100, v: 168, y: 554 }, { art: "car-red", h: 120, x: 13600, v: 150, y: 554 },
+    { art: "car-silver", h: 130, x: 17700, v: 172, y: 544 }, { art: "car-green", h: 130, x: 21000, v: 160, y: 544 },
   ];
   function trafficLayer() {
     return `<g id="traffic">${TRAFFIC.map((c) => `<g class="vehicle" style="display:none">${sprite(c.art, -135, c.y, 340, c.h)}</g>`).join("")}</g>`;
@@ -5442,7 +3135,7 @@
       if (seen !== (el.style.display === "")) el.style.display = seen ? "" : "none";
       if (!seen) return;
       el.setAttribute("transform", `translate(${c.x.toFixed(1)} 0)`);
-      el.setAttribute("opacity", Math.max(0, Math.min(1, (ROAD_END - c.x) / 260)).toFixed(2)); /* they turn off before the Square */
+      el.setAttribute("opacity", Math.max(0, Math.min(1, (ROAD_END - c.x) / 260)).toFixed(2)); /* they turn off where the park begins */
     });
   }
 
@@ -5455,7 +3148,7 @@
     if (stage >= 2) king += `${ball(499, 18)}<path d="M2134 500 L2112 486 M2166 500 L2188 484" stroke="#4d3827" stroke-width="2.4" stroke-linecap="round"/>`;
     if (stage >= 3) king += `${ball(471, 13)}<circle cx="2146" cy="468" r="1.5" fill="#1b1b1f"/><circle cx="2154" cy="468" r="1.5" fill="#1b1b1f"/><path d="M2150 472 l10 2.4 l-10 2.4 Z" fill="#d9782d"/>
       <path d="M2139 461 l-1.5 -14 l6 6 l5.5 -9 l5.5 9 l6 -6 l-1.5 14 Z" fill="#d8a93a" stroke="#9a7420" stroke-width=".8"/><path d="M2137 482 q13 7 26 0 l0 5 q-13 7 -26 0 Z" fill="#a52a2f"/><path d="M2157 486 l3 17 l6 -2 l-4 -16 Z" fill="#a52a2f"/>`;
-    return `<g class="skater">${standing(SKATER_LOOKS[0], 8246, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 8330, 561, "twirl", SCALE * 0.88)}</g>${king}`;
+    return `<g class="skater">${standing(SKATER_LOOKS[0], 14146, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 14230, 561, "twirl", SCALE * 0.88)}</g><g transform="translate(-820 0)">${king}</g>`;
   }
 
   /* snow and rain repeat every P px and are only drawn around the camera */
@@ -5476,7 +3169,7 @@
       const x = (i * 197 + 30) % WEATHER_P, y = (i * 89) % 540, l = 20 + i % 4 * 7;
       return `<line class="drop" x1="${x}" y1="${y}" x2="${x - l * 0.16}" y2="${y + l}" stroke="#dbe7f0" stroke-width="${i % 4 ? 1 : 1.6}" stroke-linecap="round" opacity="${i % 4 ? 0.34 : 0.5}" style="animation-duration:${(0.55 + (i % 5) * 0.06).toFixed(2)}s;animation-delay:${(-(((i * 53) % 10) / 10)).toFixed(1)}s"/>`;
     });
-    const puddles = PUDDLES.map((p) => p.x).concat([560, 1420, 2060, 3300, 4120, 4900, 5700, 6500, 7290, 9100, 9620, 10560, 11380, 12400, 12980, 14400, 15240])
+    const puddles = PUDDLES.map((p) => p.x).concat([560, 1500, 2700, 4420, 5080, 6240, 7300, 8560, 9700, 11200, 12150, 13640, 14900, 15980, 16900, 17980, 19300, 20700, 21820, 22980, 24450, 25020, 26060, 27100, 28160, 28760])
       .map((x, i) => `<ellipse cx="${x}" cy="${570 + i % 3 * 4}" rx="${36 + i % 4 * 9}" ry="${5 + i % 2}" fill="url(#puddle)"/><ellipse class="ripple" cx="${x + i % 5 * 4 - 8}" cy="${570 + i % 3 * 4}" rx="11" ry="2.4" fill="none" stroke="#eef5fa" stroke-width="1" style="animation-delay:${(i * 0.3 % 2).toFixed(1)}s"/>`).join("");
     return `${puddles}<g class="camlock"><rect class="rain-dim" width="${SCREEN_W}" height="640" fill="#b3bec8"/><rect class="rain-dim" y="538" width="${SCREEN_W}" height="102" fill="#b9c2ca"/></g>${drops}<g class="camlock"><rect class="flash" width="${SCREEN_W}" height="640" fill="#eaf2ff" opacity="0"/></g>`;
   }
@@ -5678,11 +3371,11 @@
 
   /* Bitsy sightings & the puppy outing side-quest */
   const BITSY_SPOTS = [
-    { x: 5140, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
-    { x: 13640, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
+    { x: 4722, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
+    { x: 26470, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
     /* round 112: Bitsy ranges wider */
-    { x: 10830, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
-    { x: 15340, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
+    { x: 16090, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
+    { x: 28850, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
   ];
 
   function critterWatch() {
@@ -5701,25 +3394,25 @@
 
   function dogWatch() {
     const st = GameAPI.state;
-    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 12230) < 70) {
+    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 25215) < 70) {
       st.done.dogBall = true; GameAPI.save();
       toast("🎾 The pup spots a splash-pad tennis ball by the fountain and retrieves it like a champion. It presents it, dripping, for inspection.");
       heartBurst(dogX, FEET - 80);
       beep(700, 0.05, "sine"); beep(880, 0.07, "sine", 0.04, 0.07);
     }
-    if (st.pet && !st.done.dogLake && Math.abs(player.x - 12950) < 80) {
+    if (st.pet && !st.done.dogLake && Math.abs(player.x - 25890) < 80) {
       st.done.dogLake = true; GameAPI.save();
       toast("🐶 The pup sniffs up a driftwood stick by Silver Lake — officially the best stick in the Waterloo Region!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
     }
     if (!st.dogQ || !st.pet) return;
-    if (st.dogQ === 1 && Math.abs(player.x - 9865) < 90) {
+    if (st.dogQ === 1 && Math.abs(player.x - 14620) < 90) {
       st.dogQ = 2; GameAPI.save(); updateQuestUI();
       toast("🎷 The busker plays a special jingle — the pup's tail goes WWOOOSH! Next stop: Seven Shores!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
-    } else if (st.dogQ === 2 && Math.abs(player.x - 6735) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
+    } else if (st.dogQ === 2 && Math.abs(player.x - 7209) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
       st.dogQ = 3; st.buns++; GameAPI.save(); updateQuestUI(); updateHUD();
       toast("🥐 The Seven Shores staff adores the pup — a sticky bun, on the house! Head home to show the neighbour!");
       heartBurst(dogX, FEET - 80);
@@ -5750,12 +3443,14 @@
   }
 
   const DISTRICTS = [
-    ["Albert St.", 0, 2300],
-    ["King Street", 2300, 7445],
-    ["Public Square", 7445, 10900],
-    ["Farmers' Market", 10900, 12120],
-    ["Waterloo Park", 12120, 14500],
-    ["Laurel Trail", 14500, 15601],
+    ["Albert St.", 0, 3170],
+    ["King Street", 3170, 13320], /* the east side, with Regina St */
+    ["Public Square", 13320, 14900],
+    ["Farmers' Market", 14900, 15400],
+    ["Public Square", 15400, 16110], /* the ION stop */
+    ["King Street", 16110, 23340], /* the west side */
+    ["Waterloo Park", 23340, 28000],
+    ["Laurel Trail", 28000, 29121],
   ];
 
   function checkDistrict() {
@@ -5781,7 +3476,7 @@
   function jazzWatch() {
     const st = GameAPI.state;
     if (!st.night || st.done.jazzNight) return;
-    if (player.x <= 7445 || player.x >= 10900) return;
+    if (player.x <= 13320 || player.x >= 16110) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return; // never stomp another toast
     st.done.jazzNight = true; GameAPI.save();
@@ -5791,10 +3486,10 @@
 
   /* rainy-day puddle hopping */
   const PUDDLES = [
-    { x: 240, key: "pud1", line: "💦 SPLASH! You hop the Albert St. puddle — boots first, giggle second." },
-    { x: 2720, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
-    { x: 8180, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
-    { x: 13800, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
+    { x: 480, key: "pud1", line: "💦 SPLASH! You hop the Albert St. puddle — boots first, giggle second." },
+    { x: 4000, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
+    { x: 14080, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
+    { x: 24740, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
   ];
 
   function puddleWatch() {
@@ -5817,7 +3512,7 @@
   function owlWatch() {
     const st = GameAPI.state;
     if (!st.night || st.done.owlNight) return;
-    if (Math.abs(player.x - 13440) > 90) return;
+    if (Math.abs(player.x - 26297) > 90) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.owlNight = true; GameAPI.save();
@@ -5829,7 +3524,7 @@
   function winterWatch() {
     const st = GameAPI.state;
     if (!st.winter || st.done.snowAngel) return;
-    if (Math.abs(player.x - 2150) > 60) return;
+    if (Math.abs(player.x - 1330) > 60) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.snowAngel = true; GameAPI.save();
@@ -5843,7 +3538,7 @@
   function plaqueWatch() {
     const st = GameAPI.state;
     if (st.done.plaqueHuether) return;
-    if (Math.abs(player.x - 4960) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
+    if (Math.abs(player.x - 20485) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.plaqueHuether = true; GameAPI.save();
@@ -5856,7 +3551,7 @@
   function busWatch() {
     const st = GameAPI.state;
     if (st.done.busAnn) return;
-    if (Math.abs(player.x - 2660) > 45) return;
+    if (Math.abs(player.x - 3350) > 45) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.busAnn = true; GameAPI.save();
@@ -5884,59 +3579,59 @@
 
   /* little one-time moments hiding around town */
   const MOMENTS = [
-    { x: 560, key: "momDandelion", text: "💨 You blow a dandelion clock on Albert Street and the seeds ride the breeze toward Carnegie Green. Make a wish!" },
-    { x: 1813, key: "momKite", cond: (st) => !st.winter, text: "🪁 A kite dances over Carnegie Green and the gazebo crowd applauds every loop. A free summer show!" },
-    { x: 2195, key: "momBook", text: "📗 A library book tumbles out of a bag near the gazebo — 'The Story of Waterloo, Grade 3.' Someone's homework is due!" },
-    { x: 2275, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
-    { x: 911, key: "momPorch", cond: (st) => st.night, text: "🏡 The porch light at number 85 is on just for you. Home is the coziest word in Uptown." },
-    { x: 2150, key: "momGazeboStars", cond: (st) => st.winter && st.night, text: "⭐ Snow hush, warm stars — the Carnegie Green gazebo sparkles like a Winterloo snow globe." },
-    { x: 5660, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
-    { x: 6128, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
-    { x: 8290, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
-    { x: 9865, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
-    { x: 10240, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
-    { x: 760, key: "momYellowDoor", text: "🚪 Someone on Albert repainted their front door sunshine yellow over the weekend. The whole street agreed it was the right call before a single word was said." },
-    { x: 12800, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
-    { x: 10900, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
-    { x: 690, key: "momFrontYard", text: "🌼 The front garden at number 83 is in full bloom — tulips straight as soldiers. The neighbours water each other's plants when away. That's the Uptown way." },
-    { x: 14590, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
-    { x: 15090, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
-    { x: 6867, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
-    { x: 8705, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
-    { x: 6303, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
-    { x: 12931, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
-    { x: 11300, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
-    { x: 13620, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
-    { x: 13990, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
-    { x: 15480, key: "momTrailEnd", text: "🌲 Mile marker: the east end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
-    { x: 5076, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
-    { x: 9335, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
-    { x: 13798, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
-    { x: 14770, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
-    { x: 1098, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
-    { x: 5565, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
-    { x: 13062, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
-    { x: 11078, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
-    { x: 7581, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
-    { x: 3140, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
-    { x: 10420, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
-    { x: 15330, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
-    { x: 2161, key: "momPicnic", cond: (st) => !st.winter, text: "🧺 A picnic blanket spreads out by the Carnegie Green gazebo — sandwiches, lemonade, and a very official referee dog." },
-    { x: 11364, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
-    { x: 5833, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
-    { x: 10070, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
-    { x: 14262, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
-    { x: 10989, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
-    { x: 14126, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
-    { x: 14941, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
+    { x: 2350, key: "momDandelion", text: "💨 You blow a dandelion clock on Albert Street and the seeds ride the breeze toward Carnegie Green. Make a wish!" },
+    { x: 1180, key: "momKite", cond: (st) => !st.winter, text: "🪁 A kite dances over Carnegie Green and the gazebo crowd applauds every loop. A free summer show!" },
+    { x: 1390, key: "momBook", text: "📗 A library book tumbles out of a bag near the gazebo — 'The Story of Waterloo, Grade 3.' Someone's homework is due!" },
+    { x: 3215, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
+    { x: 1898, key: "momPorch", cond: (st) => st.night, text: "🏡 The porch light at number 85 is on just for you. Home is the coziest word in Uptown." },
+    { x: 1330, key: "momGazeboStars", cond: (st) => st.winter && st.night, text: "⭐ Snow hush, warm stars — the Carnegie Green gazebo sparkles like a Winterloo snow globe." },
+    { x: 5690, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
+    { x: 18910, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
+    { x: 14190, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
+    { x: 14620, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
+    { x: 15490, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
+    { x: 1560, key: "momYellowDoor", text: "🚪 Someone on Albert repainted their front door sunshine yellow over the weekend. The whole street agreed it was the right call before a single word was said." },
+    { x: 24610, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
+    { x: 14990, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
+    { x: 1690, key: "momFrontYard", text: "🌼 The front garden at number 81 is in full bloom — tulips straight as soldiers. The neighbours water each other's plants when away. That's the Uptown way." },
+    { x: 28115, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
+    { x: 28425, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
+    { x: 7750, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
+    { x: 8350, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
+    { x: 18630, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
+    { x: 25830, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
+    { x: 15200, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
+    { x: 26430, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
+    { x: 24320, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
+    { x: 28960, key: "momTrailEnd", text: "🌲 Mile marker: the far end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
+    { x: 20657, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
+    { x: 14420, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
+    { x: 24750, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
+    { x: 10915, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
+    { x: 1794, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
+    { x: 13120, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
+    { x: 26020, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
+    { x: 28660, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
+    { x: 14100, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
+    { x: 3970, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
+    { x: 15580, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
+    { x: 28760, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
+    { x: 1350, key: "momPicnic", cond: (st) => !st.winter, text: "🧺 A picnic blanket spreads out by the Carnegie Green gazebo — sandwiches, lemonade, and a very official referee dog." },
+    { x: 15300, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
+    { x: 17710, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
+    { x: 15780, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
+    { x: 24180, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
+    { x: 15070, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
+    { x: 24460, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
+    { x: 28330, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
     /* round 112: three more hiding around town */
-    { x: 6537, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
-    { x: 10420, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
-    { x: 5984, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
+    { x: 6782, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
+    { x: 15670, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
+    { x: 6445, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
     /* round 139: three more hiding in the quiet stretches of the walk */
-    { x: 2620, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
-    { x: 10161, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
-    { x: 12010, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
+    { x: 3310, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
+    { x: 14290, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
+    { x: 23850, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
   ];
 
   function momentsWatch() {
@@ -6193,7 +3888,7 @@
     if (!el) return;
     const st = GameAPI.state;
     const targets = questSpots().map((q) => q.x);
-    if (st.qIdx === 0 && st.qStep === 2) targets.push(911); /* bring Bitsy home */
+    if (st.qIdx === 0 && st.qStep === 2) targets.push(1898); /* bring Bitsy home */
     if (!targets.length) { el.hidden = true; return; }
     let tx = targets[0];
     for (const x of targets) if (Math.abs(x - player.x) < Math.abs(tx - player.x)) tx = x;
@@ -6272,8 +3967,21 @@
     modalCleanup = () => window.removeEventListener("keydown", onChooserKey, true);
   }
 
+  /* round 145: walk over a zebra crossing and come out on the other side of the street */
+  function crossStreet(to) {
+    const veil = $("#world-svg"), st = GameAPI.state;
+    beep(660, 0.05, "square", 0.03); beep(660, 0.05, "square", 0.03, 0.12);
+    veil.classList.add("crossing");
+    setTimeout(() => {
+      player.x = to; dogX = to - 62 * player.dir;
+      if (st.pet) placeDog();
+      veil.classList.remove("crossing");
+    }, 260);
+  }
+
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
+    if (spot.game === "cross") { crossStreet(spot.to); return; }
     const table = ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
     const open = table[spot.game] || (() => {});
     open();
@@ -7122,19 +4830,6 @@
     return { x: 84, emoji: "🚪", label: exitLabel, fn: exitInterior };
   }
 
-  /* weather seen through interior windows */
-  function ifWeatherBits(x, y, w, h) {
-    const st = GameAPI.state;
-    let bits = "";
-    if (st.rain) for (let i = 0; i < 5; i++) {
-      const dx = x + 10 + i * (w - 18) / 5, dy = y + 6 + (i % 3) * 16;
-      bits += `<line x1="${dx}" y1="${dy}" x2="${dx - 6}" y2="${dy + 16}" stroke="#dbe9f5" stroke-width="2.5" opacity=".85"/>`;
-    }
-    if (st.winter) for (let i = 0; i < 6; i++)
-      bits += `<circle cx="${x + 8 + i * (w - 14) / 6}" cy="${y + 8 + (i % 4) * (h / 4.5)}" r="2.6" fill="#fff" opacity=".95"/>`;
-    return bits;
-  }
-
   function updateInsidePlayer() {
     const k = inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
     const s = k * inside.dir;
@@ -7167,6 +4862,10 @@
         syncArt($("#inside-svg .art-strip"), KING_N_X0 + camX, KING_N_X0 + camX + vw);
         $("#inside-svg .kn-sky").setAttribute("transform", `translate(${camX.toFixed(1)} 0)`);
       }
+    } else if (fitDirty || !wideView) { /* on a wide, low screen, trim ceiling and floor so the room still reaches both edges */
+      const el = $("#inside-svg"), tall = el.clientWidth ? Math.max(490, Math.min(640, ROOM_W * el.clientHeight / el.clientWidth)) : 640;
+      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${((640 - tall) * 0.72).toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      wideView = 1; fitDirty = false;
     }
     const bob = document.querySelector("#if-bob");
     if (bob) bob.classList.toggle("walk", moving);
@@ -7184,15 +4883,136 @@
   /* prompt 7: where a shop room on King Street North returns to when you step out */
   let kingNorthAt = null;
 
-  /* plaster grain, floor sheen, soft corners and lamplight, baked by scripts/street/room.py */
-  function roomShade() {
-    return `<image class="room-shade" href="art/room-${GameAPI.state.night ? "night" : "day"}.webp" width="780" height="640" preserveAspectRatio="none"/>`;
+  /* ================= the realistic rooms =================
+     Each room is a picture in art/rooms/, baked from a 3D model by scripts/street/rooms.py. It is wider than
+     the 780 the hotspots use, so a wide screen shows the whole room. Windows and glass doors are see-through:
+     the street's own sky, weather and season are drawn behind them. Anything that changes is drawn on top. */
+  const ROOM_X = -303, ROOM_W = 1386;
+  /* the 3D camera: 157 px per metre on the player's line, 8.5 m away, eyes at 1.45 m */
+  const roomK = (depth) => 8.5 / (8.5 + depth), roomY = (z, depth) => 332.35 + (1.45 - z) * 157 * roomK(depth);
+
+  function roomPic(name) { return `<image class="room-pic" href="art/rooms/${name}.webp" x="${ROOM_X}" width="${ROOM_W}" height="640"/>`; }
+
+  /* the point across King Street from x, worked out from the zebra crossings on either side of it (null off King) */
+  function acrossKing(x) {
+    if ((x > 7060 && x < 7680) || (x > 10700 && x < 12560)) return null; /* these front on Regina Street */
+    if (x >= 12560 && x < 13275) return 10685 - (13275 - x) * 0.27; /* 95 King St S faces Words Worth's block */
+    const c = SPOTS.filter((s) => s.game === "cross" && s.label.startsWith("Cross King")).sort((a, b) => a.x - b.x);
+    for (let i = 1; i < c.length; i++) {
+      const a = c[i - 1], b = c[i];
+      if (x >= a.x && x <= b.x && a.to > b.to) return a.to + (x - a.x) / (b.x - a.x) * (b.to - a.to);
+    }
+    return null;
+  }
+
+  /* what you see through the glass */
+  function roomView(ground = true) {
+    const st = GameAPI.state, m = st.skyMode || "day", sky = st.night ? "night" : st.rain ? "grey" : m !== "day" ? m : st.winter ? "winter" : "day";
+    let bits = "";
+    if (st.rain) for (let i = 0; i < 90; i++) { const x = ROOM_X + (i * 197) % ROOM_W, y = 90 + (i * 89) % 330; bits += `<line class="drop" x1="${x}" y1="${y}" x2="${x - 3}" y2="${y + 18}" stroke="#dbe7f0" stroke-width="1.2" opacity=".6" style="animation-duration:.7s;animation-delay:-${(i * 0.13 % 0.7).toFixed(2)}s"/>`; }
+    if (st.winter) for (let i = 0; i < 90; i++) bits += `<circle class="flake" cx="${ROOM_X + (i * 173) % ROOM_W}" cy="${(i * 97) % 460}" r="${1.2 + i % 3 * 0.6}" fill="#fff" opacity=".9" style="animation-duration:${7 + i % 6}s;animation-delay:-${(i * 1.37 % 10).toFixed(1)}s"/>`;
+    return `<clipPath id="room-clip"><rect x="${ROOM_X}" width="${ROOM_W}" height="640"/></clipPath><g class="room-view" visibility="hidden" clip-path="url(#room-clip)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#sky-${sky})"/>${sprite("skyline", ROOM_X, 118, SKYLINE_W, 319)}${ground ? roomStreet() : ""}${bits}</g>`;
+  }
+
+  /* the far sidewalk: what really stands across King Street, about 25 m away, lined up with the door at x 84. Elsewhere, trees and a lawn */
+  function roomStreet() {
+    const k = 0.8, top = 392 - 560 * k, mood = streetMood(), at = acrossKing(player.x), road = { day: "#494f58", night: "#27201c", winter: "#737a84", winternight: "#2c2a30" }[mood];
+    if (at == null) {
+      const band = (y, h, fill) => `<rect x="${ROOM_X}" y="${y}" width="${ROOM_W}" height="${h}" fill="${fill}"/>`, lawn = { day: ["#8ba368", "#5f7d3e"], night: ["#1d2530", "#232b22"], winter: ["#dfe8ef", "#f3f7fa"], winternight: ["#4a5470", "#69738c"] }[mood];
+      const grass = `<linearGradient id="far-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lawn[0]}"/><stop offset="1" stop-color="${lawn[1]}"/></linearGradient>`;
+      if (player.x > ROAD_END) return grass + band(386, 254, "url(#far-lawn)"); /* in the park */
+      return grass + band(386, 40, "url(#far-lawn)") + band(424, 17, { day: "#b9b3a8", night: "#57493c", winter: "#d5dce3", winternight: "#6b6e80" }[mood]) + band(441, 3, "rgba(0,0,0,.35)") + band(443, 197, road);
+    }
+    let out = `<rect x="${ROOM_X}" y="440" width="${ROOM_W}" height="200" fill="${road}"/>`;
+    for (let i = Math.floor((at - 490) / 1040); i * 1040 < at + 1250; i++) out += `<image href="art/${mood}-${(i + TILE_N) % TILE_N}.webp" x="${(84 + (i * 1040 - at) * k).toFixed(1)}" y="${top}" width="${1040 * k + 0.6}" height="${640 * k}"/>`;
+    return out;
+  }
+
+  /* people at work: [x, depth, height of the counter in front of them (0 = none), depth of its front edge, look, name] */
+  const ROOM_STAFF = {
+    seven: [[652, 2.3, 1.05, 2.05, 21]], hotel: [[345, 2.35, 1.08, 2.15, 34]], watami: [[430, 2.5, 1.22, 2.2, 27]], daldongnae: [[598, 2.6, 0.92, 2.45, 23]], timhortons: [[596, 2.3, 1.05, 2.05, 25]],
+    starbucks: [[598, 2.3, 1.05, 2.05, 28]], princessTwin: [[170, 2.1, 1.1, 1.7, 29], [667, 2.3, 1.08, 2.1, 32]], library: [[238, 2.35, 1.02, 2.15, 33]], ethels: [[532, 2.3, 1.08, 2.1, 31]], roost: [[352, 2.3, 1.1, 2.1, 24], [414, 2.35, 1.1, 2.1, 30]],
+    secondcup: [[212, 2.3, 1.05, 2.05, 35]], madras: [[212, 2.45, 0.98, 2.15, 57]], crown: [[228, 2.3, 1.1, 2.1, 36]], rosies: [[238, 2.35, 1.0, 2.05, 37]], plutus: [[238, 2.3, 1.0, 2.05, 22]], loloan: [[232, 2.3, 1.1, 2.1, 38]], leeandme: [[538, 2.25, 1.0, 2.0, 39]],
+    midnightrun: [[290, 2.3, 1.05, 2.05, 40]], oldfirehall: [[392, 2.3, 1.05, 2.05, 41]], abeerb: [[222, 2.3, 1.1, 2.1, 42]], mortys: [[535, 2.45, 1.08, 2.3, 43]], wordsworth: [[566, 2.35, 1.0, 2.1, 44]], carryon: [[752, 2.3, 1.0, 2.05, 24]], poppy: [[560, 2.3, 1.05, 2.05, 45]],
+    caesar1858: [[300, 2.3, 1.1, 2.1, 46]], rebel: [[752, 2.3, 1.0, 2.05, 47]], shop: [[738, 2.3, 1.02, 2.05, 48]], fourall: [[566, 2.3, 1.05, 2.05, 49]], longhaul: [[246, 1.9, 0, 0, 50]], macgregor: [[330, 2.2, 0, 0, 51]], books: [[395, 1.9, 0, 0, 52]], cityhall: [[390, 2.45, 0.98, 1.95, 53]],
+  };
+  function roomStaff(id) {
+    return (ROOM_STAFF[id] || []).map(([x, depth, counter, front, look], i) => {
+      const top = counter ? roomY(counter, front) : 640;
+      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing({ ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
+    }).join("");
+  }
+
+  /* the little things in a room that change */
+  const ROOM_LIVE = {
+    /* the grill at your table */
+    daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
+    /* the Uptown Collection on its shelves */
+    shop: () => [["uptownCap", "🧢", 660, 270], ["tote", "👜", 716, 270], ["scarf", "🧣", 688, 324]].map(([id, emoji, x, y]) => GameAPI.state.unlocked.includes(id)
+      ? `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="26">${emoji}</text>` : `<text x="${x}" y="${y - 6}" text-anchor="middle" font-size="22" opacity=".45">🔒</text>`).join(""),
+    /* tonight's real listings, on the lit board and under the poster cases */
+    princessTwin: () => {
+      let films = [];
+      try { films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || []; } catch (e) { films = []; }
+      const fit = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t), line = (t, y, size, per, fill, weight) => `<text x="284" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" textLength="${Math.min(88, t.length * per).toFixed(0)}" lengthAdjust="spacingAndGlyphs">${t}</text>`;
+      return `<g font-family="Oswald, 'Arial Narrow', Arial, sans-serif" text-anchor="middle">${films.slice(0, 3).map((f, i) => line(fit(f.title || "", 24).toUpperCase(), 230 + i * 33, 10, 5.2, "#ffe2a0", "bold") + line((f.times || []).slice(0, 3).join(" · "), 241 + i * 33, 8, 4, "#fff8e6", "normal")).join("")}
+        ${films[1] ? `<text x="530" y="334" font-size="6.5" font-weight="bold" fill="#2a1a14">${fit(films[1].title || "", 12).toUpperCase()}</text>` : ""}</g>`;
+    },
+  };
+
+  /* one ordinary room: view, picture, people, moving parts */
+  function bakedRoom(id) {
+    return roomView() + roomPic(id) + roomStaff(id) + (ROOM_LIVE[id] ? ROOM_LIVE[id]() : "") + roomNight();
+  }
+  function roomNight() { return GameAPI.state.night ? `<rect class="room-night" x="${ROOM_X}" width="${ROOM_W}" height="640" fill="#e0b483" opacity=".45"/>` : ""; }
+
+  /* ----- 85 Albert St: bare white walls and four floors are separate pictures, so the paint, the floor
+     and every piece of furniture stay the player's choice ----- */
+  const HOME_WALL = [-148.5, 145.1, 928.5, 502.1]; /* the back wall on screen */
+  function homePaint(wl) {
+    const [x0, y0, x1, y1] = HOME_WALL;
+    let pat = "";
+    if (wl.pat === "dots") for (let y = y0 + 22; y < y1; y += 44) for (let x = x0 + 22; x < x1; x += 44) pat += `<circle cx="${x}" cy="${y}" r="4.6" fill="${wl.a}" opacity=".75"/>`;
+    else if (wl.pat === "stripes") for (let x = x0 + 8; x < x1; x += 38) pat += `<rect x="${x}" y="${y0}" width="17" height="${y1 - y0}" fill="${wl.a}" opacity=".6"/>`;
+    /* the front door, the window and the back door stay clear */
+    const glassy = [[84, 0.95, 0, 2.47], [505, 1.0, 0.95, 2.35], [392, 0.8, 0, 2.47]].map(([x, w, z0, z1]) => { const h = w / 2 * 157 * roomK(2.9); return `M${x - h} ${roomY(z1, 2.9).toFixed(1)}H${x + h}V${roomY(z0, 2.9).toFixed(1)}H${x - h}Z`; }).join("");
+    return `<clipPath id="home-walls"><path clip-rule="evenodd" d="M${x0} ${y0}H${x1}V${y1}H${x0}Z${glassy}M${x0} ${y0}L-1656 -379V977L${x0} ${y1}ZM${x1} ${y0}L2436 -379V977L${x1} ${y1}Z"/></clipPath>
+      <g class="home-paint" clip-path="url(#home-walls)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="${wl.c}"/>${pat}</g>`;
+  }
+  function homeFloorMainSvg() {
+    const st = GameAPI.state, r = st.room || { wall: 0, floor: 0, items: [] }, has = (id) => (r.items || []).includes(id);
+    const layer = (id) => roomPic("home-" + id);
+    return roomView() + `<g class="home-shell">${layer("f" + (FLOORS[r.floor] ? r.floor : 0))}${homePaint(WALLS[r.wall] || WALLS[0])}</g>` + (has("rug") ? layer("rug") : "") + layer("base") +
+      ["art", "records", "fishtank"].filter(has).map(layer).join("") + (st.done.familyPortrait ? layer("portrait") : "") +
+      ["lamp", "sofa"].filter(has).map(layer).join("") + layer(st.done.tree ? "treelit" : "tree") + ["plant", "tv"].filter(has).map(layer).join("") +
+      (st.pet ? `<ellipse cx="664" cy="588" rx="40" ry="10" fill="#8a4a3a"/><ellipse cx="664" cy="585" rx="33" ry="7.5" fill="#e6d3b0"/><g transform="translate(664 586) scale(.62)">${lit(dogSvg("ifdog"), [-60, -120, 130, 130])}</g>` : "") + roomNight();
+  }
+  function homeInteriorSvg() {
+    const st = GameAPI.state, f = st.houseFloor || "main";
+    if (f === "two" || f === "three") return bakedRoom(st.houseRoom || (f === "two" ? "up2" : "up3"));
+    return f === "base" ? bakedRoom("basement") : homeFloorMainSvg();
+  }
+
+  /* the yard behind the house has a picture for each mood, and the garden grows in two steps */
+  function backyardSvg() {
+    const st = GameAPI.state;
+    return roomView(false) + roomPic("backyard-" + streetMood()) + (st.done.garden ? roomPic("backyard-" + (st.done.harvest ? "harvest" : "garden")).replace('class="room-pic"', `class="room-pic${st.night ? " dusk" : ""}"`) : "");
+  }
+
+  /* the ION: Uptown slides past the windows */
+  function ionInteriorSvg() {
+    const mood = streetMood(), tiles = [17, 18, 19, 20], w = 468;
+    const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
+    return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomPic("ion") + roomNight();
   }
 
   function drawRoom() {
-    const { id, hotspots } = inside, outdoors = id === "kingNorth", roomW = INTERIORS[id].width || 780;
-    $("#inside-svg").innerHTML = INTERIORS[id].svg() + (outdoors ? "" : interiorLight(roomW) + roomShade()) + (roomW > 780 ? "" : interiorDepth()) + ifMarkers(hotspots, outdoors ? 300 : 265) +
-      `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.13)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    const { id, hotspots } = inside, outdoors = id === "kingNorth";
+    $("#inside-svg").innerHTML = INTERIORS[id].svg() + ifMarkers(hotspots, outdoors ? 300 : 126) +
+      `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.22)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    /* show the outdoors only once the room in front of it has loaded */
+    const view = $("#inside-svg .room-view"), pics = document.querySelectorAll("#inside-svg .room-pic"), show = () => view && view.setAttribute("visibility", "visible");
+    if (view && pics.length) { let left = pics.length; pics.forEach((p) => { const ok = () => { if (--left <= 0) show(); }; p.addEventListener("load", ok); p.addEventListener("error", ok); }); }
     lightFigures();
   }
   /* night, snow and sky switches also apply while you stand on King Street North */
@@ -7205,6 +5025,7 @@
     closeModal();
     inside = { id, px: atX != null ? atX : 150, dir: 1, hotspots: INTERIORS[id].hotspots() };
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
+    wideView = 0;
     drawRoom();
     $("#inside").hidden = false;
     updateInsidePlayer();
@@ -7229,311 +5050,14 @@
     if (!inside) return;
     inside.hotspots = INTERIORS[inside.id].hotspots();
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
+    wideView = 0;
     drawRoom();
     updateInsidePlayer();
     clearPrompt();
   }
 
-  /* warm overhead light + soft floor falloff for every interior */
-  function interiorLight(w = 780) {
-    const night = GameAPI.state.night;
-    return `<defs><radialGradient id="ifglow" cx="0.5" cy="0.12" r="1">
-      <stop offset="0" stop-color="${night ? "#ffd9a0" : "#fff3d6"}" stop-opacity="${night ? ".2" : ".16"}"/>
-      <stop offset="1" stop-color="#2a2140" stop-opacity="0"/>
-    </radialGradient></defs>
-    <rect width="${w}" height="640" fill="url(#ifglow)" pointer-events="none"/>`;
-  }
-
-  /* corner vignette + soft floor-contact shadows so rooms feel grounded */
-  function interiorDepth() {
-    let shadows = "";
-    for (const sx of [120, 300, 480, 660]) {
-      shadows += `<ellipse class="ifshadow" cx="${sx}" cy="558" rx="58" ry="6" fill="rgba(0,0,0,.08)"/>`;
-    }
-    return `<defs><radialGradient id="ifvig" cx="0.5" cy="0.45" r="0.85">
-      <stop offset=".62" stop-color="#2a2140" stop-opacity="0"/>
-      <stop offset="1" stop-color="#2a2140" stop-opacity=".14"/>
-    </radialGradient></defs>
-    <rect width="780" height="640" fill="url(#ifvig)" pointer-events="none"/>
-    ${shadows}
-    <g class="ceil-lamp">
-      <rect x="388.5" y="0" width="3" height="34" fill="rgba(0,0,0,.35)"/>
-      <path d="M370 46 L390 32 L410 46 Z" fill="#5a6273"/>
-      <circle cx="390" cy="52" r="7" fill="#ffe9a0"/>
-      <circle cx="390" cy="52" r="16" fill="#ffe9a0" opacity=".25"/>
-    </g>
-    <rect class="baseboard" x="0" y="544" width="780" height="12" fill="rgba(0,0,0,.07)"/>
-    <g class="wall-clock"><circle cx="668" cy="128" r="17" fill="#fffdf5" stroke="#5a6273" stroke-width="3"/><path d="M668 128 L668 117 M668 128 L676 132" stroke="#2b2d42" stroke-width="2.5" stroke-linecap="round"/><circle cx="668" cy="128" r="1.8" fill="#2b2d42"/></g>
-    <g class="wall-art"><rect x="84" y="118" width="44" height="34" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><path d="M88 146 L100 132 L108 140 L116 128 L124 146 Z" fill="#7fae92"/><circle cx="118" cy="126" r="4" fill="#ffd166"/></g>
-    <g class="wall-art"><rect x="700" y="208" width="36" height="44" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><path d="M704 244 q10 -14 14 -6 q6 -12 14 6" stroke="#4cc9f0" stroke-width="2.5" fill="none"/></g>
-    <ellipse class="rug" cx="390" cy="588" rx="170" ry="16" fill="rgba(224,87,110,.10)"/>
-    <ellipse class="rug" cx="390" cy="588" rx="118" ry="11" fill="rgba(224,87,110,.08)"/>
-    <g class="room-plant"><path d="M52 556 q-10 -22 4 -36 q2 18 8 24 q-2 -22 10 -30 q4 20 2 34 Z" fill="#5a9e4b"/><rect x="46" y="552" width="26" height="20" rx="4" fill="#c96a4b"/></g>`;
-  }
-
   /* ----- inside: 85 Albert St ----- */
-  /* round 66: multi-floor dispatcher — main / girls' floor / our floor / rec room */
-  function homeInteriorSvg() {
-    const st = GameAPI.state;
-    const f = st.houseFloor || "main";
-    if (f === "two") return st.houseRoom ? roomSvg(st.houseRoom) : up2Svg();
-    if (f === "three") return st.houseRoom ? roomSvg(st.houseRoom) : up3Svg();
-    if (f === "base") return baseSvg();
-    return homeFloorMainSvg();
-  }
-
-  function homeFloorMainSvg() {
-    const st = GameAPI.state;
-    const r = st.room || { wall: 0, floor: 0, items: [] };
-    const wl = WALLS[r.wall] || WALLS[0], fl = FLOORS[r.floor] || FLOORS[0];
-    const night = st.night;
-    let wallPat = "";
-    if (wl.pat === "dots") { for (let y = 30; y < 440; y += 56) for (let x = 30; x < 760; x += 56) wallPat += `<circle cx="${x}" cy="${y}" r="6" fill="${wl.a}" opacity=".6"/>`; }
-    else if (wl.pat === "stripes") { for (let x = 10; x < 780; x += 48) wallPat += `<rect x="${x}" y="0" width="20" height="470" fill="${wl.a}" opacity=".5"/>`; }
-    let floorPat = "";
-    if (fl.pat === "wood") { for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="${fl.a}" stroke-width="4" opacity=".7"/>`; floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="${fl.a}" stroke-width="2.5" opacity=".5"/>`; }
-    else if (fl.pat === "tile") { for (let x = 0; x < 780; x += 70) floorPat += `<path d="M${x} 470 v170" stroke="${fl.a}" stroke-width="3"/>`; floorPat += `<path d="M0 545 h780" stroke="${fl.a}" stroke-width="3"/>`; }
-    else if (fl.pat === "checker") { for (let yy = 0; yy < 3; yy++) for (let x = 0; x < 13; x++) if ((x + yy) % 2) floorPat += `<rect x="${x * 60}" y="${470 + yy * 57}" width="60" height="57" fill="${fl.a}" opacity=".45"/>`; }
-    const has = (id) => (r.items || []).includes(id);
-    let fu = "";
-    if (has("rug")) fu += `<ellipse cx="480" cy="565" rx="170" ry="30" fill="#e8a13c" opacity=".85"/><ellipse cx="480" cy="565" rx="120" ry="20" fill="none" stroke="#c96a4b" stroke-width="5"/>`;
-    if (has("sofa")) fu += `
-      <rect x="392" y="416" width="196" height="60" rx="14" fill="#4cc9f0"/>
-      <rect x="384" y="456" width="212" height="48" rx="14" fill="#3aa8d0"/>
-      <rect x="376" y="440" width="24" height="64" rx="12" fill="#2f93b8"/>
-      <rect x="580" y="440" width="24" height="64" rx="12" fill="#2f93b8"/>
-      <path d="M490 456 v48" stroke="#2f93b8" stroke-width="4"/>
-      <rect x="400" y="504" width="10" height="16" fill="#7a5c48"/><rect x="570" y="504" width="10" height="16" fill="#7a5c48"/>`;
-    if (has("tv")) fu += `
-      <rect x="610" y="330" width="120" height="80" rx="6" fill="#2b2d42"/>
-      <rect x="618" y="338" width="104" height="64" rx="3" fill="${night ? "#31427a" : "#4cc9f0"}"/>
-      <path d="M628 380 q14 -16 28 0 q14 -16 28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`;
-    if (has("lamp")) fu += `
-      <circle cx="356" cy="330" r="34" fill="#ffe9a0" opacity="${night ? ".55" : ".35"}"/>
-      <path d="M336 310 L376 310 L368 344 L344 344 Z" fill="#ffd166"/>
-      <rect x="353" y="344" width="6" height="150" fill="#4a4a58"/>
-      <ellipse cx="356" cy="496" rx="22" ry="7" fill="#4a4a58"/>`;
-    if (has("plant")) fu += `
-      <path d="M736 480 h40 l-6 32 h-28 Z" fill="#c96a4b"/>
-      <ellipse cx="756" cy="464" rx="12" ry="20" fill="#5fae54"/>
-      <ellipse cx="742" cy="470" rx="10" ry="15" fill="#6dbb60" transform="rotate(-24 742 470)"/>
-      <ellipse cx="770" cy="470" rx="10" ry="15" fill="#6dbb60" transform="rotate(24 770 470)"/>`;
-    if (has("art")) fu += `
-      <rect x="410" y="96" width="84" height="66" rx="4" fill="#7a5c48"/>
-      <rect x="417" y="103" width="70" height="52" rx="2" fill="#fffdf5"/>
-      <text x="452" y="140" text-anchor="middle" font-size="30">🍁</text>`;
-    if (has("records")) fu += `
-      <rect x="240" y="488" width="64" height="38" rx="5" fill="#8a5a44"/>
-      <circle cx="262" cy="502" r="11" fill="#2b2d42"/><circle cx="262" cy="502" r="3.5" fill="#ef476f"/>
-      <rect x="286" y="480" width="4" height="14" fill="#4a4a58"/><circle cx="288" cy="478" r="4" fill="#4361ee"/>`;
-    if (has("fishtank")) fu += `
-      <rect x="150" y="488" width="56" height="40" rx="5" fill="#7fc8e8" opacity=".85" stroke="#4a4a58" stroke-width="3"/>
-      <path d="M160 508 q8 -8 16 0 q-8 8 -16 0 Z" fill="#ef476f"/><circle cx="192" cy="498" r="3" fill="#fff"/>
-      <path d="M156 524 h44" stroke="#5fae54" stroke-width="4"/>`;
-    if (st.pet) fu += `
-      <ellipse cx="660" cy="552" rx="52" ry="14" fill="#c96a4b"/>
-      <ellipse cx="660" cy="548" rx="42" ry="10" fill="#f2e2c4"/>
-      <g transform="translate(660 548) scale(0.85)">${dogSvg("ifdog")}</g>`;
-    return `
-    <rect width="780" height="470" fill="${wl.c}"/>${wallPat}
-    <rect y="470" width="780" height="170" fill="${fl.c}"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <rect x="36" y="180" width="96" height="290" rx="10" fill="#8a5a44" stroke="#6b4230" stroke-width="6"/>
-    <rect x="52" y="198" width="64" height="110" rx="6" fill="${night ? "#ffe9a0" : "#cfe8f7"}" stroke="#6b4230" stroke-width="4"/>
-    <circle cx="118" cy="345" r="6" fill="#ffd23e"/>
-    <text x="84" y="162" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="26" fill="#7a5c48">85</text>
-    <rect x="170" y="80" width="180" height="160" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="7"/>
-    <rect x="182" y="92" width="156" height="136" fill="${night ? "#2b3a67" : st.rain ? "#93a7bc" : "#cfe8f7"}"/>
-    ${night
-      ? `<circle cx="310" cy="116" r="11" fill="#fff8d6"/><circle cx="210" cy="110" r="2" fill="#fff"/><circle cx="245" cy="128" r="2" fill="#fff"/><circle cx="275" cy="106" r="2" fill="#fff"/>`
-      : `<circle cx="310" cy="116" r="13" fill="#ffd166"/><ellipse cx="225" cy="122" rx="24" ry="9" fill="#fff" opacity=".9"/>`}
-    <rect x="182" y="186" width="156" height="42" fill="${st.winter ? "#eef5fb" : night ? "#243055" : "#8fd07c"}"/>
-    <rect x="198" y="160" width="46" height="32" fill="${night ? "#3a3550" : "#f2e2c4"}"/><path d="M195 160 L221 142 L247 160 Z" fill="${night ? "#2c2840" : "#8a5a44"}"/>
-    <rect x="268" y="164" width="48" height="28" fill="${night ? "#3a3550" : "#dce8d9"}"/><path d="M265 164 L292 146 L319 164 Z" fill="${night ? "#2c2840" : "#6b6f8f"}"/>
-    ${night ? `<rect x="206" y="168" width="13" height="11" fill="#ffe9a0"/><rect x="280" y="170" width="13" height="11" fill="#ffe9a0"/>` : ""}
-    <path d="M270 92 v136 M182 160 h156" stroke="#fff" stroke-width="5"/>
-    ${ifWeatherBits(188, 98, 144, 124)}
-    <!-- cozy details: ceiling light, curtains, clock, shelf, coat rack, stairs, bowls -->
-    <rect x="386" y="0" width="8" height="20" fill="#7a5c48"/><circle cx="390" cy="34" r="17" fill="#fff6d8" stroke="#d9c4a4" stroke-width="4"/><circle cx="390" cy="34" r="30" fill="#ffe9a0" opacity=".25"/>
-    <rect x="160" y="66" width="200" height="7" rx="3" fill="#7a5c48"/>
-    <path d="M170 73 q-12 66 -4 175 l30 0 q-10 -104 4 -175 Z" fill="#e8a13c"/><path d="M170 73 q-6 66 0 175" stroke="#c9821f" stroke-width="3" fill="none" opacity=".6"/>
-    <path d="M350 73 q12 66 4 175 l-30 0 q10 -104 -4 -175 Z" fill="#e8a13c"/><path d="M350 73 q6 66 0 175" stroke="#c9821f" stroke-width="3" fill="none" opacity=".6"/>
-    <circle cx="530" cy="130" r="24" fill="#fffdf5" stroke="#7a5c48" stroke-width="5"/><path d="M530 130 L530 114 M530 130 L541 136" stroke="#5d4433" stroke-width="3" stroke-linecap="round"/><circle cx="530" cy="130" r="2.5" fill="#5d4433"/>
-    <rect x="140" y="150" width="44" height="34" rx="3" fill="#7a5c48"/><rect x="144" y="154" width="36" height="26" rx="2" fill="#fffdf5"/><text x="162" y="172" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#7a5c48">HOME</text>
-    <rect x="148" y="300" width="8" height="170" fill="#7a5c48"/><path d="M152 310 l-16 -10 M152 310 l16 -10 M152 330 l-14 -8 M152 330 l14 -8" stroke="#7a5c48" stroke-width="5" stroke-linecap="round"/><path d="M136 300 q-4 22 6 30" stroke="#4cc9f0" stroke-width="7" fill="none"/><circle cx="168" cy="322" r="9" fill="#ef476f"/><path d="M159 320 q9 -8 18 0" stroke="#c73e52" stroke-width="3" fill="none"/>
-    <rect x="600" y="430" width="150" height="40" rx="4" fill="#7a5c48"/><rect x="606" y="424" width="138" height="8" rx="3" fill="#5d4433"/>
-    ${["#ef476f", "#ffd166", "#06d6a0", "#4cc9f0", "#9a68e0", "#e8a13c"].map((c, i) => `<rect x="${612 + i * 21}" y="436" width="16" height="30" rx="2" fill="${c}"/>`).join("")}
-    <rect x="726" y="470" width="54" height="12" rx="3" fill="#c89b6c"/><rect x="740" y="452" width="40" height="12" rx="3" fill="#c89b6c"/><rect x="754" y="434" width="26" height="12" rx="3" fill="#c89b6c"/><path d="M726 470 L780 400" stroke="#7a5c48" stroke-width="6" stroke-linecap="round"/>
-    <rect x="404" y="212" width="96" height="8" rx="3" fill="#8a5a44"/>
-    <rect x="414" y="192" width="10" height="20" rx="2" fill="#4cc9f0"/><rect x="430" y="196" width="10" height="16" rx="2" fill="#ef476f"/><circle cx="456" cy="204" r="8" fill="#ffd166"/><rect x="472" y="198" width="14" height="14" rx="3" fill="#5fae54"/>
-    <g><rect x="190" y="440" width="140" height="28" rx="4" fill="#d9d4c8"/><path d="M200 442 v24 M214 442 v24 M228 442 v24 M242 442 v24 M256 442 v24 M270 442 v24 M284 442 v24 M298 442 v24 M312 442 v24" stroke="rgba(0,0,0,.15)" stroke-width="3"/></g>
-    <rect x="140" y="376" width="12" height="16" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/>
-    <!-- round 64: dollhouse detail pass — molding, second window, gallery wall, magazine rack, doormat -->
-    <rect y="0" width="780" height="9" fill="rgba(0,0,0,.10)"/><rect y="9" width="780" height="3" fill="rgba(255,255,255,.30)"/>
-    <rect x="386" y="58" width="122" height="7" rx="3" fill="#7a5c48"/>
-    <path d="M392 65 q-8 52 -2 99 l22 0 q-8 -50 0 -99 Z" fill="#e0576e"/><path d="M502 65 q8 52 2 99 l-22 0 q8 -50 0 -99 Z" fill="#e0576e"/>
-    <rect x="398" y="70" width="98" height="94" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="5"/>
-    <rect x="404" y="76" width="86" height="82" fill="${night ? "#2b3a67" : "#cfe8f7"}"/>
-    ${night ? `<circle cx="470" cy="94" r="8" fill="#fff8d6"/>` : `<ellipse cx="430" cy="96" rx="16" ry="6" fill="#fff" opacity=".9"/>`}
-    <rect x="404" y="134" width="86" height="24" fill="${st.winter ? "#eef5fb" : "#8fd07c"}"/>
-    <path d="M447 76 v82" stroke="#fff" stroke-width="4"/>
-    <rect x="560" y="92" width="40" height="32" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><circle cx="580" cy="104" r="6" fill="#ef476f"/><path d="M566 118 q8 -10 14 -4 q6 -8 14 4" stroke="#5a9e4b" stroke-width="2.5" fill="none"/>
-    <rect x="612" y="84" width="34" height="44" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><path d="M618 120 l10 -14 l7 8 l8 -12 l9 18" fill="#4cc9f0" opacity=".7"/><circle cx="638" cy="94" r="4" fill="#ffd166"/>
-    <rect x="712" y="96" width="44" height="30" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="734" y="117" text-anchor="middle" font-size="14">🐶</text>
-    <rect x="545" y="382" width="52" height="88" rx="4" fill="#7a5c48"/><rect x="551" y="390" width="40" height="24" rx="2" fill="#5d4433"/><rect x="551" y="420" width="40" height="24" rx="2" fill="#5d4433"/>
-    ${["#ef476f", "#ffd166", "#4cc9f0"].map((c, i) => `<rect x="${553 + i * 13}" y="394" width="10" height="18" rx="1.5" fill="${c}"/>`).join("")}
-    ${["#06d6a0", "#9a68e0", "#e8a13c"].map((c, i) => `<rect x="${553 + i * 13}" y="424" width="10" height="18" rx="1.5" fill="${c}"/>`).join("")}
-    <ellipse cx="92" cy="556" rx="42" ry="9" fill="#b07f4f"/><ellipse cx="92" cy="554" rx="34" ry="7" fill="#c89b6c"/>
-    <ellipse cx="152" cy="552" rx="11" ry="5" fill="#4361ee"/><ellipse cx="168" cy="554" rx="11" ry="5" fill="#4361ee"/>
-    <rect x="366" y="516" width="12" height="16" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><circle cx="372" cy="522" r="1.5" fill="#7a5c48"/><circle cx="372" cy="528" r="1.5" fill="#7a5c48"/>
-    <!-- round 65: picture ledge above the radiator + wall vent -->
-    <rect x="196" y="298" width="136" height="6" rx="3" fill="#7a5c48"/>
-    <rect x="204" y="272" width="26" height="26" rx="2" fill="#fffdf5" stroke="#8a5a44" stroke-width="2.5"/><circle cx="217" cy="282" r="5" fill="#4cc9f0"/><path d="M208 294 l7 -8 l5 5 l6 -7 l6 10" fill="#7fae92"/>
-    <rect x="240" y="278" width="20" height="20" rx="2" fill="#fffdf5" stroke="#8a5a44" stroke-width="2.5"/><text x="250" y="293" text-anchor="middle" font-size="11">🍁</text>
-    <rect x="270" y="270" width="30" height="28" rx="2" fill="#fffdf5" stroke="#8a5a44" stroke-width="2.5"/><circle cx="285" cy="284" r="7" fill="none" stroke="#e0576e" stroke-width="2.5"/><path d="M278 290 q7 -8 14 0" stroke="#e0576e" stroke-width="2" fill="none"/>
-    <path d="M310 304 q4 18 -2 30 M318 304 q8 14 4 26" stroke="#5fae54" stroke-width="3" fill="none"/><ellipse cx="310" cy="322" rx="4" ry="7" fill="#6dbb60" transform="rotate(-18 310 322)"/><ellipse cx="320" cy="318" rx="4" ry="7" fill="#5fae54" transform="rotate(14 320 318)"/><rect x="304" y="288" width="22" height="16" rx="3" fill="#c96a4b"/>
-    <rect x="690" y="320" width="28" height="30" rx="3" fill="#d9d4c8" stroke="#b5afa6" stroke-width="2"/><path d="M694 327 h20 M694 333 h20 M694 339 h20 M694 345 h20" stroke="#a9a297" stroke-width="2.5"/>
-    <!-- round 66: open-concept kitchen run + dining nook -->
-    <rect x="186" y="336" width="158" height="22" fill="#cfe0ea"/><path d="M186 347 h158" stroke="#b8ccd8" stroke-width="2"/>
-    <rect x="186" y="358" width="158" height="12" rx="3" fill="#e8e2d4" stroke="#cfc6b0" stroke-width="1.5"/>
-    <rect x="190" y="370" width="150" height="60" fill="#8a5a44"/><path d="M228 370 v60 M266 370 v60 M304 370 v60" stroke="#6b4230" stroke-width="3"/><circle cx="222" cy="400" r="2.5" fill="#ffd23e"/><circle cx="260" cy="400" r="2.5" fill="#ffd23e"/><circle cx="298" cy="400" r="2.5" fill="#ffd23e"/>
-    <rect x="200" y="360" width="38" height="8" rx="3" fill="#b8c4cc"/><path d="M219 358 v-10 q0 -5 5 -5 h7" stroke="#9aa2b5" stroke-width="3.5" fill="none"/>
-    <rect x="278" y="359" width="50" height="10" rx="3" fill="#3a3f4b"/><circle cx="290" cy="364" r="3" fill="#e5533d"/><circle cx="304" cy="364" r="3" fill="#e5533d"/><circle cx="318" cy="364" r="3" fill="#e5533d"/>
-    <rect x="336" y="318" width="40" height="152" rx="6" fill="#dfe6ee" stroke="#b8c4cc" stroke-width="3"/><path d="M336 368 h40" stroke="#b8c4cc" stroke-width="3"/><rect x="342" y="332" width="4" height="24" rx="2" fill="#9aa2b5"/><rect x="342" y="380" width="4" height="24" rx="2" fill="#9aa2b5"/><circle cx="360" cy="344" r="3.5" fill="#ef476f"/><rect x="356" y="392" width="9" height="7" rx="2" fill="#ffd166"/>
-    <rect x="276" y="12" width="4" height="26" fill="#7a5c48"/><path d="M262 52 L294 52 L288 38 L268 38 Z" fill="#e0576e"/><circle cx="278" cy="58" r="6" fill="#ffe9a0"/><circle cx="278" cy="56" r="13" fill="#ffe9a0" opacity=".25"/>
-    <ellipse cx="280" cy="498" rx="60" ry="13" fill="#c89b6c" stroke="#a9825e" stroke-width="3"/><rect x="276" y="498" width="8" height="46" fill="#a9825e"/><ellipse cx="280" cy="546" rx="16" ry="4" fill="#8a6a48"/>
-    <ellipse cx="262" cy="492" rx="7" ry="3" fill="#fff"/><path d="M262 490 q-2 -8 2 -10 M266 490 q4 -6 1 -10" stroke="#5fae54" stroke-width="2" fill="none"/><circle cx="264" cy="479" r="3" fill="#ef476f"/><circle cx="268" cy="477" r="2.5" fill="#ffd166"/>
-    <g><rect x="198" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="196" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="200" y="509" width="5" height="30" fill="#8a5a44"/><rect x="213" y="509" width="5" height="30" fill="#8a5a44"/></g>
-    <g><rect x="340" y="502" width="22" height="7" rx="3" fill="#c96a4b"/><rect x="358" y="464" width="6" height="45" rx="3" fill="#c96a4b"/><rect x="342" y="509" width="5" height="30" fill="#8a5a44"/><rect x="355" y="509" width="5" height="30" fill="#8a5a44"/></g>
-    ${st.done.familyPortrait ? `<rect x="608" y="238" width="64" height="76" rx="4" fill="#7a5c48" stroke="#e8a13c" stroke-width="3"/><rect x="614" y="244" width="52" height="64" rx="2" fill="#fffdf5"/><text x="640" y="272" text-anchor="middle" font-size="16">🧑‍🎨💛</text><text x="640" y="298" text-anchor="middle" font-size="14">🐶</text><text x="640" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" fill="#7a5c48">FAMILY</text>` : ""}
-    <ellipse cx="545" cy="560" rx="14" ry="5" fill="#4361ee"/><ellipse cx="545" cy="557" rx="10" ry="3.5" fill="#7fc8e8"/><ellipse cx="573" cy="562" rx="12" ry="4.5" fill="#e8a13c"/><ellipse cx="573" cy="559" rx="8" ry="3" fill="#b07f4f"/>
-    <rect x="138" y="290" width="10" height="14" rx="2" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/>
-    <g transform="translate(565 558)">
-      <rect x="-7" y="-16" width="14" height="16" rx="2" fill="#7a5c48"/>
-      <path d="M0 -158 L40 -92 L24 -92 L52 -40 L32 -40 L58 -14 L-58 -14 L-32 -40 L-52 -40 L-24 -92 L-40 -92 Z" fill="${st.winter ? "#2f6b4f" : "#3a7d5c"}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
-      ${st.done.tree ? `<circle cx="0" cy="-162" r="8" fill="#ffd166" stroke="#e8a13c" stroke-width="2"/><circle cx="-16" cy="-66" r="5" fill="#ef476f"/><circle cx="18" cy="-52" r="5" fill="#4cc9f0"/><circle cx="-32" cy="-28" r="5" fill="#ffd166"/><circle cx="34" cy="-24" r="5" fill="#9a68e0"/><circle cx="2" cy="-100" r="5" fill="#ffd166"/><path d="M-46 -24 Q0 -34 46 -24" stroke="#ffd166" stroke-width="2.5" fill="none" opacity=".8"/><rect x="-46" y="-14" width="26" height="14" rx="3" fill="#e5533d"/><path d="M-33 -14 v14 M-46 -7 h26" stroke="#ffd166" stroke-width="2.5"/><rect x="20" y="-14" width="28" height="14" rx="3" fill="#4361ee"/><path d="M34 -14 v14 M20 -7 h28" stroke="#fff" stroke-width="2.5"/>` : `<text x="0" y="-70" text-anchor="middle" font-size="12" opacity=".7">🎄</text>`}
-    </g>
-    ${fu}`;
-  }
-
   /* ----- inside: the backyard at 85 Albert St ----- */
-  function backyardSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    const garden = st.done.garden;
-    const harvested = st.done.harvest;
-    let patch = "";
-    if (garden) {
-      patch = harvested
-        ? `<rect x="196" y="500" width="150" height="52" rx="8" fill="#8a5a44"/><path d="M204 508 h134 M204 524 h134 M204 540 h134" stroke="#6b4230" stroke-width="3"/>
-           ${[216, 246, 276, 306, 330].map((px) => `<path d="M${px} 500 q-3 -14 0 -20 q3 6 0 20" stroke="#5fae54" stroke-width="4" fill="none"/><circle cx="${px}" cy="478" r="5" fill="#e8a13c"/>`).join("")}`
-        : `<rect x="196" y="500" width="150" height="52" rx="8" fill="#8a5a44"/><path d="M204 508 h134 M204 524 h134 M204 540 h134" stroke="#6b4230" stroke-width="3"/>
-           ${[216, 246, 276, 306, 330].map((px) => `<path d="M${px} 500 q-2 -10 0 -14 q2 4 0 14" stroke="#6dbb60" stroke-width="3.5" fill="none"/>`).join("")}`;
-    }
-    return `
-    <rect width="780" height="470" fill="${night ? "#2b3a67" : st.rain ? "#93a7bc" : "#bfe3f7"}"/>
-    ${night ? `<circle cx="680" cy="80" r="26" fill="#fff8d6"/><circle cx="120" cy="60" r="2" fill="#fff"/><circle cx="300" cy="40" r="2" fill="#fff"/><circle cx="500" cy="90" r="2" fill="#fff"/>`
-      : `<circle cx="690" cy="76" r="34" fill="#ffd166"/><g fill="#fff" opacity=".9"><ellipse cx="180" cy="80" rx="44" ry="15"/><ellipse cx="420" cy="56" rx="34" ry="12"/></g>`}
-    <!-- round 136: the real Waterloo Park beyond the fence — clocktower, Silver Lake, treeline, Perimeter & the Clay & Glass Gallery -->
-    <g>
-      <path d="M170 430 v-64 q30 -34 62 -6 q26 -40 60 -10 q30 -36 64 -4 q26 -30 58 -2 q34 -38 66 -6 q28 -30 60 0 q30 -34 62 -4 q26 -28 58 2 q30 -30 60 -2 v94 Z" fill="${night ? "#2e4a38" : st.winter ? "#a8c4b4" : "#6fae62"}"/>
-      <ellipse cx="290" cy="398" rx="96" ry="16" fill="${night ? "#3a5a80" : st.winter ? "#dcecf5" : "#7fc8e8"}"/>
-      <path d="M222 396 q30 -6 60 0 M290 402 q34 -6 66 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".65"/>
-      ${st.winter
-        ? `<g><circle cx="262" cy="392" r="3.4" fill="#e0576e"/><path d="M262 395 v6 M258 401 l4 -2 M266 401 l-4 -2" stroke="#5d4433" stroke-width="1.6" fill="none"/><circle cx="322" cy="396" r="3.4" fill="#4361ee"/><path d="M322 399 v6 M318 405 l4 -2 M326 405 l-4 -2" stroke="#5d4433" stroke-width="1.6" fill="none"/></g>`
-        : `<circle cx="258" cy="390" r="4" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="262" cy="388" r="2.6" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="326" cy="392" r="4" fill="${night ? "#2b3a55" : "#5d4433"}"/><circle cx="330" cy="390" r="2.6" fill="${night ? "#2b3a55" : "#5d4433"}"/>`}
-      <text x="290" y="378" text-anchor="middle" font-family="Arial" font-size="6.4" font-weight="bold" fill="#fffdf5" opacity=".92">SILVER LAKE</text>
-      <g>
-        <rect x="520" y="212" width="46" height="160" fill="${night ? "#7a4230" : "#a5552e"}" stroke="${night ? "#5d3226" : "#8a4525"}" stroke-width="3"/>
-        <rect x="528" y="252" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/><rect x="550" y="252" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/>
-        <rect x="528" y="300" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/><rect x="550" y="300" width="8" height="14" fill="${night ? "#ffe9a0" : "#cfe8f7"}"/>
-        <path d="M514 212 L543 168 L572 212 Z" fill="${night ? "#4a3626" : "#6b4230"}"/>
-        <rect x="541" y="150" width="4" height="20" fill="#c9a227"/><circle cx="543" cy="146" r="4" fill="#ffd166"/>
-        <circle cx="543" cy="234" r="15" fill="#fffdf5" stroke="#5d4433" stroke-width="3"/>
-        <path d="M543 234 L543 224 M543 234 L550 238" stroke="#5d4433" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-      <g>
-        <rect x="400" y="368" width="86" height="40" rx="3" fill="${night ? "#4a4258" : "#d9c8a8"}" stroke="${night ? "#3a3448" : "#b8a888"}" stroke-width="2.5"/>
-        ${[0, 1, 2, 3].map((i) => `<rect x="${408 + i * 20}" y="374" width="12" height="10" fill="${night ? "#ffe9a0" : "#8fb8d8"}" opacity=".9"/>`).join("")}
-        <text x="443" y="398" text-anchor="middle" font-family="Arial" font-size="6" font-weight="bold" fill="${night ? "#ffe9a0" : "#5d4433"}">PERIMETER INSTITUTE</text>
-      </g>
-      <g>
-        <rect x="610" y="376" width="80" height="32" rx="3" fill="${night ? "#3f4a58" : "#b8ccd8"}" stroke="${night ? "#333d4a" : "#9db8d2"}" stroke-width="2.5"/>
-        <rect x="618" y="382" width="64" height="12" fill="${night ? "#ffd166" : "#7fc8e8"}" opacity=".8"/>
-        <text x="650" y="403" text-anchor="middle" font-family="Arial" font-size="5.6" font-weight="bold" fill="${night ? "#cfe3f5" : "#2b3a4a"}">CLAY &amp; GLASS GALLERY</text>
-      </g>
-      <g><rect x="208" y="380" width="10" height="50" fill="#6b4230"/><circle cx="213" cy="366" r="24" fill="${night ? "#33543f" : st.winter ? "#cfe0d4" : "#4f9e4f"}"/><circle cx="196" cy="378" r="16" fill="${night ? "#2e4a38" : st.winter ? "#bcd4c4" : "#5fae54"}"/></g>
-      <g><rect x="722" y="386" width="9" height="44" fill="#6b4230"/><circle cx="726" cy="372" r="20" fill="${night ? "#33543f" : st.winter ? "#cfe0d4" : "#4f9e4f"}"/></g>
-    </g>
-    <rect y="430" width="780" height="210" fill="${night ? "#4e7a52" : st.winter ? "#e9f2f7" : "#8fd07c"}"/>
-    <path d="M0 430 h780" stroke="rgba(0,0,0,.15)" stroke-width="6"/>
-    <!-- house side wall + back door -->
-    <rect x="0" y="120" width="170" height="310" fill="#cfe0f0" stroke="#9db8d2" stroke-width="4"/>
-    <path d="M0 160 h170 M0 220 h170 M0 280 h170 M0 340 h170 M0 400 h170" stroke="#b8cfe4" stroke-width="3"/>
-    <rect x="52" y="240" width="76" height="190" rx="6" fill="#5a5e7a" stroke="#494d63" stroke-width="5"/>
-    <rect x="64" y="256" width="52" height="70" rx="4" fill="${night ? "#ffe9a0" : "#cfe8f7"}" stroke="#494d63" stroke-width="3"/>
-    <circle cx="116" cy="350" r="5" fill="#ffd23e"/>
-    <text x="90" y="224" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#5a5e7a">85</text>
-    <rect x="40" y="430" width="100" height="10" rx="3" fill="#b5afa6"/>
-    <!-- picket fence -->
-    ${Array.from({ length: 26 }, (_, i) => `<g><rect x="${190 + i * 23}" y="368" width="14" height="72" rx="3" fill="#f2ead8" stroke="#d9cbb0" stroke-width="2"/><path d="M${190 + i * 23} 368 L${197 + i * 23} 356 L${204 + i * 23} 368 Z" fill="#f2ead8" stroke="#d9cbb0" stroke-width="2"/></g>`).join("")}
-    <path d="M190 388 h598 M190 420 h598" stroke="#e8ddc4" stroke-width="6"/>
-    <!-- string lights from house to fence -->
-    <path d="M150 250 Q420 330 700 372" stroke="#4a4a58" stroke-width="2" fill="none"/>
-    ${Array.from({ length: 8 }, (_, i) => {
-      const t = (i + 1) / 9;
-      const lx = (1 - t) * (1 - t) * 150 + 2 * (1 - t) * t * 420 + t * t * 700;
-      const ly = (1 - t) * (1 - t) * 250 + 2 * (1 - t) * t * 330 + t * t * 372;
-      const cols = night ? ["#ffd166", "#ffe9a0", "#ffd166", "#ffe9a0"] : ["#ffd166", "#ef476f", "#06d6a0", "#4cc9f0"];
-      return `<circle class="bulb" cx="${lx.toFixed(1)}" cy="${(ly + 6).toFixed(1)}" r="4" fill="${cols[i % 4]}"${night ? ` opacity=".95"` : ""}/>`;
-    }).join("")}
-    <!-- garden patch -->
-    ${patch}
-    <rect x="190" y="486" width="162" height="10" rx="4" fill="#a9825e"/>
-    <!-- swing set -->
-    <g transform="translate(450 552)">
-      <path d="M-52 0 L-30 -110 L30 -110 L52 0" stroke="#4361ee" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M-34 -110 h68" stroke="#4361ee" stroke-width="7" stroke-linecap="round"/>
-      <path d="M-16 -110 v74 M16 -110 v74" stroke="#7a5c48" stroke-width="3.5"/>
-      <rect x="-22" y="-38" width="44" height="9" rx="4" fill="#e5533d"/>
-    </g>
-    <!-- birdbath -->
-    <g transform="translate(560 552)">
-      <rect x="-5" y="-46" width="10" height="46" fill="#cfd8e3"/>
-      <ellipse cx="0" cy="-50" rx="26" ry="8" fill="#bcd9ea" stroke="#9cc3d8" stroke-width="3"/>
-      <ellipse cx="0" cy="-52" rx="18" ry="5" fill="#7fc8e8"/>
-      <g transform="translate(10 -60)"><ellipse cx="0" cy="0" rx="7" ry="5.5" fill="#9a68e0"/><circle cx="5" cy="-4" r="4" fill="#9a68e0"/><path d="M8.5 -4 l4 1.5 l-4 1.5 Z" fill="#e8a13c"/><circle cx="6" cy="-4.5" r="1" fill="#fff"/></g>
-    </g>
-    <!-- clothes line -->
-    <g transform="translate(650 552)">
-      <rect x="-56" y="-120" width="6" height="120" fill="#7a5c48"/><rect x="50" y="-120" width="6" height="120" fill="#7a5c48"/>
-      <path d="M-53 -116 Q0 -100 53 -116" stroke="#7a5c48" stroke-width="3" fill="none"/>
-      <rect x="-38" y="-112" width="24" height="34" rx="3" fill="#4cc9f0"/><rect x="-6" y="-108" width="24" height="40" rx="3" fill="#ffd166"/><rect x="26" y="-112" width="22" height="30" rx="3" fill="#ef476f"/>
-      <circle cx="-26" cy="-114" r="3" fill="#7a5c48"/><circle cx="6" cy="-110" r="3" fill="#7a5c48"/><circle cx="37" cy="-114" r="3" fill="#7a5c48"/>
-    </g>
-    <!-- round 66: kidney pool + waterloo park gate -->
-    <g><path d="M230 592 q14 -28 96 -30 q96 -2 132 18 q26 14 4 32 q-28 22 -124 20 q-96 -2 -112 -22 q-8 -10 4 -18 Z" fill="#7fc8e8" stroke="#4f9fc4" stroke-width="4"/>
-      <path d="M262 590 q40 -10 84 -4 M300 606 q50 -8 96 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
-      <circle cx="380" cy="592" r="13" fill="none" stroke="#e5533d" stroke-width="7"/><path d="M373 585 l6 5 M387 585 l-6 5" stroke="#fff" stroke-width="3"/>
-      <path d="M236 578 v-20 q0 -6 6 -6 M252 578 v-20 q0 -6 6 -6" stroke="#cfd8e3" stroke-width="4" fill="none"/><path d="M242 560 h10 M242 568 h10" stroke="#cfd8e3" stroke-width="3"/></g>
-    <!-- round 140: summer kit by the pool — umbrella, beach ball, cooler -->
-    ${!st.winter && !st.rain ? `<g><path d="M300 614 V538" stroke="#7a5c48" stroke-width="5"/><path d="M252 546 q48 -36 96 0 Z" fill="#ef476f"/><path d="M276 539 q24 -18 48 0" stroke="#fffdf5" stroke-width="5" fill="none"/><circle cx="270" cy="600" r="9" fill="#fffdf5" stroke="#d9cbb0" stroke-width="1.5"/><path d="M270 591 a9 9 0 0 1 9 9 h-9 Z" fill="#4361ee"/><path d="M270 600 h-9 a9 9 0 0 1 4 -7.8 Z" fill="#ffd166"/><rect x="192" y="600" width="32" height="22" rx="4" fill="#e5533d"/><rect x="192" y="596" width="32" height="8" rx="3" fill="#fffdf5"/><rect x="204" y="604" width="8" height="6" rx="2" fill="#ffd166"/></g>` : ""}
-    <g><rect x="496" y="576" width="72" height="10" rx="5" fill="#4361ee"/><path d="M502 586 v18 M560 586 v18" stroke="#4361ee" stroke-width="5"/><path d="M568 576 l14 -22 l8 4 l-14 22 Z" fill="#4361ee"/></g>
-    <g><rect x="492" y="372" width="100" height="26" rx="5" fill="#5a9e4b"/><text x="542" y="389" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff" font-family="Arial">WATERLOO PARK →</text></g>
-    <!-- dog house -->
-    ${st.pet ? `<g transform="translate(730 552)">
-      <rect x="-32" y="-52" width="64" height="52" rx="6" fill="#c96a4b"/>
-      <path d="M-40 -52 L0 -84 L40 -52 Z" fill="#8a5a44"/>
-      <path d="M-14 0 v-30 q14 -12 28 0 v30 Z" fill="#5d4433"/>
-      <text x="0" y="-58" text-anchor="middle" font-size="11">🐶</text>
-    </g>` : ""}
-    <!-- flower pots + welcome mat -->
-    <g transform="translate(200 596)"><rect x="-14" y="-18" width="28" height="18" rx="3" fill="#c96a4b"/><circle cx="-7" cy="-22" r="6" fill="#ef476f"/><circle cx="7" cy="-24" r="6" fill="#ffd166"/></g>
-    <rect x="188" y="446" width="74" height="14" rx="4" fill="#b98a5a"/><text x="225" y="456.5" text-anchor="middle" font-size="8" fill="#5d4433">welcome</text>
-    ${st.rain ? `<g opacity=".8">${Array.from({ length: 14 }, (_, i) => `<line x1="${30 + i * 55}" y1="${(i * 67) % 200}" x2="${24 + i * 55}" y2="${((i * 67) % 200) + 18}" stroke="#dbe9f5" stroke-width="2.5"/>`).join("")}</g>` : ""}
-    ${st.winter ? `<path d="M0 430 h780" stroke="#fff" stroke-width="10" opacity=".7"/>${Array.from({ length: 10 }, (_, i) => `<circle cx="${60 + i * 74}" cy="${440 + (i % 3) * 14}" r="4" fill="#fff" opacity=".8"/>`).join("")}` : ""}`;
-  }
-
   function backyardHotspots() {
     const st = GameAPI.state;
     return [
@@ -7751,381 +5275,10 @@
     return [];
   }
 
-  /* ================= round 66: the rest of 85 Albert St ================= */
-  const upPlank = `<path d="M0 530 h780 M0 590 h780" stroke="rgba(0,0,0,.09)" stroke-width="2.5"/>`;
-  function upShell(wall, floorC) {
-    return `<rect width="780" height="470" fill="${wall}"/><rect y="470" width="780" height="170" fill="${floorC}"/>${upPlank}<rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/><rect y="0" width="780" height="9" fill="rgba(0,0,0,.10)"/><rect y="9" width="780" height="3" fill="rgba(255,255,255,.30)"/>`;
-  }
-  function upDoor(dx, dw, name, col, emoji) {
-    const pw = Math.min(dw - 8, 68);
-    return `<g><rect x="${dx}" y="180" width="${dw}" height="290" rx="8" fill="${col}" stroke="rgba(0,0,0,.22)" stroke-width="4"/><rect x="${dx + 12}" y="198" width="${dw - 24}" height="96" rx="6" fill="rgba(255,255,255,.28)"/><circle cx="${dx + dw - 14}" cy="345" r="5" fill="#ffd23e"/><rect x="${dx + dw / 2 - pw / 2}" y="152" width="${pw}" height="20" rx="5" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><text x="${dx + dw / 2}" y="166" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#5d4433">${name}</text><text x="${dx + dw / 2}" y="336" text-anchor="middle" font-size="24">${emoji}</text></g>`;
-  }
-  function upStairs() {
-    return `<g><rect x="692" y="326" width="9" height="144" fill="#7a5c48"/><rect x="748" y="326" width="9" height="144" fill="#7a5c48"/><path d="M692 336 Q725 314 757 336" stroke="#7a5c48" stroke-width="7" fill="none"/><path d="M684 470 h96" stroke="#5d4433" stroke-width="7"/><path d="M700 380 h50 M700 420 h50" stroke="#8a6a48" stroke-width="5"/></g>`;
-  }
-  function upWin(wx, wy, ww, wh) {
-    const st = GameAPI.state, night = st.night;
-    return `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="6"/><rect x="${wx + 8}" y="${wy + 8}" width="${ww - 16}" height="${wh - 16}" fill="${night ? "#2b3a67" : "#cfe8f7"}"/>${night ? `<circle cx="${wx + ww - 30}" cy="${wy + 26}" r="9" fill="#fff8d6"/>` : `<ellipse cx="${wx + 34}" cy="${wy + 28}" rx="18" ry="7" fill="#fff" opacity=".9"/>`}<path d="M${wx + ww / 2} ${wy + 8} v${wh - 16}" stroke="#fff" stroke-width="4"/><rect x="${wx + 8}" y="${wy + wh - 50}" width="${ww - 16}" height="42" fill="${st.winter ? "#eef5fb" : night ? "#243055" : "#8fd07c"}"/>`;
-  }
-
-  /* second floor — the girls' rooms + washroom + laundry */
-  function up2Svg() {
-    return `${upShell("#f9e3ea", "#d9a066")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#b04a80">THE GIRLS' FLOOR</text>
-    <text x="390" y="66" text-anchor="middle" font-family="Arial" font-size="12" fill="#c97aa8">EMY ✦ VILDA ✦ ATHENA — 85 ALBERT ST</text>
-    ${upDoor(110, 96, "EMY", "#7fd0c8", "🎨")}
-    ${upDoor(250, 96, "VILDA", "#b89ae0", "🎵")}
-    ${upDoor(390, 96, "ATHENA", "#8ab8e8", "📚")}
-    ${upDoor(530, 84, "WASHROOM", "#cfe0ea", "🛁")}
-    ${upDoor(636, 60, "LAUNDRY", "#e8dcc8", "🧺")}
-    ${upStairs()}
-    <ellipse cx="390" cy="585" rx="180" ry="16" fill="rgba(176,74,128,.12)"/>
-    <ellipse cx="390" cy="585" rx="130" ry="11" fill="none" stroke="rgba(176,74,128,.25)" stroke-width="3"/>
-    <!-- round 143: the girls' landing gets a toy basket, a chess table, cushions & a backpack -->
-    <g transform="translate(230 545)"><!-- the toy basket -->
-      <path d="M-30 0 h60 l-6 -34 h-48 Z" fill="#c89b6c" stroke="#a9825e" stroke-width="3"/>
-      <path d="M-28 -12 h56 M-26 -24 h52" stroke="#a9825e" stroke-width="2"/>
-      <circle cx="-14" cy="-38" r="8" fill="#e5533d"/><rect x="2" y="-44" width="12" height="12" rx="2" fill="#4361ee"/><rect x="16" y="-40" width="10" height="8" rx="2" fill="#ffd166"/>
-    </g>
-    <g transform="translate(380 545)"><!-- the chess table, mid-game -->
-      <rect x="-40" y="-34" width="80" height="10" rx="4" fill="#8a5a44"/><rect x="-34" y="-24" width="8" height="24" fill="#6b4230"/><rect x="26" y="-24" width="8" height="24" fill="#6b4230"/>
-      <rect x="-22" y="-44" width="44" height="10" rx="2" fill="#f2ead6" stroke="#5d4433" stroke-width="1.5"/>
-      ${[-18, -6, 6].map((cx) => `<rect x="${cx}" y="-42" width="6" height="4" fill="#2b2d42"/>`).join("")}
-      <circle cx="-10" cy="-48" r="3" fill="#2b2d42"/><circle cx="8" cy="-48" r="3" fill="#e5533d"/>
-    </g>
-    <g transform="translate(500 562)"><!-- floor cushions -->
-      <ellipse cx="-16" cy="-8" rx="22" ry="10" fill="#06d6a0" opacity=".85"/><ellipse cx="18" cy="-6" rx="20" ry="9" fill="#ffd166" opacity=".85"/>
-    </g>
-    <g transform="translate(630 545)"><!-- the backpack, recently emptied -->
-      <rect x="-16" y="-40" width="32" height="40" rx="8" fill="#e0576e"/><rect x="-10" y="-24" width="20" height="14" rx="4" fill="#ffd166"/>
-      <path d="M-16 -36 q-8 -14 4 -18 M16 -36 q8 -14 -4 -18" stroke="#c94358" stroke-width="3" fill="none"/>
-    </g>
-    <g><path d="M52 470 q-8 -30 6 -50 q4 24 10 30 q-4 -30 12 -40 q6 26 2 44 Z" fill="#5fae54"/><rect x="48" y="466" width="36" height="24" rx="5" fill="#b04a80"/></g>
-    <rect x="388" y="0" width="4" height="26" fill="#7a5c48"/><circle cx="390" cy="40" r="13" fill="#fff6d8" stroke="#d9c4a4" stroke-width="3"/><circle cx="390" cy="40" r="24" fill="#ffe9a0" opacity=".25"/>`;
-  }
-
-  /* third floor — our bedroom, two offices, our bathroom */
-  function up3Svg() {
-    return `${upShell("#f3ede0", "#c89b6c")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#7a5c48">ALEX &amp; STELLA'S FLOOR</text>
-    <text x="390" y="66" text-anchor="middle" font-family="Arial" font-size="12" fill="#a9825e">OUR ROOM ✦ TWO OFFICES ✦ OUR BATHROOM</text>
-    ${upDoor(110, 96, "OUR ROOM", "#e8b8c8", "🛏️")}
-    ${upDoor(250, 96, "ALEX", "#9ab8d8", "🖥️")}
-    ${upDoor(390, 96, "STELLA", "#e8a8c8", "💻")}
-    ${upDoor(530, 84, "BATHROOM", "#cfe0ea", "🚿")}
-    ${upStairs()}
-    <ellipse cx="390" cy="585" rx="180" ry="16" fill="rgba(122,92,72,.14)"/>
-    <g><rect x="46" y="430" width="60" height="40" rx="6" fill="#8a5a44"/><rect x="52" y="414" width="48" height="16" rx="4" fill="#a9825e"/><circle cx="62" cy="450" r="3" fill="#ffd23e"/><circle cx="90" cy="450" r="3" fill="#ffd23e"/></g>
-    <!-- round 141: the landing gets a reading nook, a runner rug & a peace lily -->
-    <g><!-- the runner rug --><rect x="300" y="512" width="290" height="58" rx="12" fill="#b04a80" opacity=".26"/><rect x="312" y="520" width="266" height="42" rx="9" fill="none" stroke="#b04a80" stroke-width="2.5" opacity=".32"/></g>
-    <g transform="translate(190 530)"><!-- the reading nook: armchair, cushion & floor lamp -->
-      <rect x="-46" y="-46" width="92" height="46" rx="12" fill="#7a5c8a"/>
-      <rect x="-56" y="-66" width="20" height="66" rx="9" fill="#684d76"/><rect x="36" y="-66" width="20" height="66" rx="9" fill="#684d76"/>
-      <rect x="-38" y="-72" width="76" height="32" rx="10" fill="#8d6da0"/>
-      <rect x="-24" y="-58" width="34" height="22" rx="7" fill="#ffd166"/>
-      <rect x="-30" y="-50" width="22" height="8" rx="2" fill="#4361ee" transform="rotate(-6 -19 -46)"/>
-    </g>
-    <g transform="translate(272 530)"><rect x="-3" y="-96" width="6" height="96" fill="#5d4433"/><path d="M-20 -96 h40 l-8 -26 h-24 Z" fill="#ffd166"/><ellipse cx="0" cy="2" rx="16" ry="4" fill="#5d4433"/></g>
-    <g transform="translate(630 520)"><path d="M0 -10 q-16 -30 -4 -52 q10 18 8 44 q2 -34 18 -44 q6 26 -8 52 Z" fill="#5fae54"/><rect x="-16" y="-12" width="32" height="26" rx="5" fill="#c96a4b"/></g>
-    <rect x="388" y="0" width="4" height="26" fill="#7a5c48"/><circle cx="390" cy="40" r="13" fill="#fff6d8" stroke="#d9c4a4" stroke-width="3"/><circle cx="390" cy="40" r="24" fill="#ffe9a0" opacity=".25"/>`;
-  }
-
-  /* basement rec room */
-  function baseSvg() {
-    return `${upShell("#8a7a9a", "#b07f4f")}
-    <rect x="0" y="30" width="780" height="14" fill="#5d4f6b"/><rect x="120" y="0" width="16" height="44" fill="#5d4f6b"/><rect x="380" y="0" width="16" height="44" fill="#5d4f6b"/><rect x="640" y="0" width="16" height="44" fill="#5d4f6b"/>
-    <text x="390" y="84" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#fffdf5">REC ROOM ✦ BASEMENT</text>
-    <text x="390" y="106" text-anchor="middle" font-family="Arial" font-size="12" fill="#d9cde8">85 ALBERT ST — SHH, MOVIE NIGHT IN PROGRESS</text>
-    <g><rect x="180" y="400" width="240" height="26" rx="10" fill="#2f6b4f" stroke="#1e4a35" stroke-width="4"/><rect x="196" y="426" width="16" height="60" fill="#5d4433"/><rect x="388" y="426" width="16" height="60" fill="#5d4433"/><circle cx="204" cy="412" r="6" fill="#1e4a35"/><circle cx="400" cy="412" r="6" fill="#1e4a35"/><circle cx="300" cy="408" r="7" fill="#e5533d"/><circle cx="330" cy="414" r="7" fill="#ffd166"/><circle cx="262" cy="414" r="7" fill="#4361ee"/><path d="M180 404 h240" stroke="#fff" stroke-width="2" opacity=".35"/></g>
-    <rect x="480" y="330" width="90" height="140" rx="8" fill="#4361ee" stroke="#2b3f9e" stroke-width="4"/><rect x="492" y="346" width="66" height="44" rx="4" fill="#1d2433"/><circle cx="508" cy="412" r="6" fill="#ef476f"/><circle cx="528" cy="412" r="6" fill="#ffd166"/><rect x="540" y="404" width="20" height="8" rx="3" fill="#9aa2b5"/><text x="525" y="332" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffd166" font-family="Arial">ARCADE</text>
-    <g><rect x="560" y="452" width="110" height="52" rx="18" fill="#e0576e"/><path d="M572 452 q42 -26 86 0" fill="#c94358"/></g>
-    <rect x="40" y="300" width="110" height="70" rx="6" fill="#2b2d42"/><rect x="48" y="308" width="94" height="54" rx="3" fill="#31427a"/><path d="M58 344 q12 -14 24 0 q12 -14 24 0 q12 -14 24 0" stroke="#7fc8e8" stroke-width="3" fill="none" opacity=".8"/><rect x="86" y="370" width="18" height="12" fill="#1d2433"/>
-    <g><rect x="40" y="420" width="150" height="50" rx="12" fill="#5a6273"/><rect x="34" y="404" width="22" height="66" rx="10" fill="#4a5263"/><rect x="174" y="404" width="22" height="66" rx="10" fill="#4a5263"/><rect x="70" y="428" width="40" height="30" rx="8" fill="#e8a13c"/><rect x="120" y="428" width="40" height="30" rx="8" fill="#06d6a0"/></g>
-    <rect x="620" y="200" width="120" height="8" rx="3" fill="#5d4f6b"/><rect x="632" y="172" width="12" height="28" rx="2" fill="#e5533d"/><rect x="648" y="176" width="12" height="24" rx="2" fill="#4361ee"/><rect x="664" y="170" width="12" height="30" rx="2" fill="#06d6a0"/><rect x="680" y="178" width="12" height="22" rx="2" fill="#ffd166"/><rect x="696" y="174" width="12" height="26" rx="2" fill="#9a68e0"/>
-    <!-- round 137: movie night, properly -->
-    <g><!-- the projector hung from the ceiling beam --><rect x="344" y="44" width="10" height="14" fill="#2b2d42"/><rect x="336" y="58" width="26" height="12" rx="3" fill="#2b2d42"/><circle cx="349" cy="64" r="3" fill="#4cc9f0"/><path d="M349 70 L262 124 L436 124 Z" fill="rgba(255,240,200,.09)"/></g>
-    <g><!-- the screen above the pool table --><rect x="240" y="124" width="220" height="140" rx="6" fill="#1d2433" stroke="#0f1420" stroke-width="5"/><rect x="252" y="136" width="196" height="100" rx="3" fill="#31427a"/><circle cx="300" cy="168" r="15" fill="#ffd166"/><path d="M252 236 q40 -34 80 -8 q44 -30 76 8 Z" fill="#2f6b4f"/><path d="M368 156 q6 -6 12 0 M386 164 q6 -6 12 0" stroke="#fffdf5" stroke-width="1.6" fill="none" opacity=".7"/><text x="350" y="255" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">TONIGHT: UPTOWN WATERLOO ✦ THE MOVIE</text></g>
-    <g><!-- the wall clock --><circle cx="196" cy="152" r="15" fill="#fffdf5" stroke="#5d4f6b" stroke-width="4"/><path d="M196 152 V142 M196 152 L204 156" stroke="#2b2d42" stroke-width="2.5"/><circle cx="196" cy="152" r="1.8" fill="#2b2d42"/></g>
-    <g><!-- the movie poster over the TV --><rect x="52" y="146" width="84" height="116" rx="4" fill="#fffdf5" stroke="#5d4f6b" stroke-width="3"/><circle cx="94" cy="182" r="18" fill="none" stroke="#8a7a9a" stroke-width="4"/><circle cx="94" cy="182" r="4" fill="#8a7a9a"/><path d="M94 160 v-6 M94 204 v6 M72 182 h-6 M116 182 h6" stroke="#8a7a9a" stroke-width="3"/><text x="94" y="220" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5d4f6b">NOW SHOWING</text><text x="94" y="234" text-anchor="middle" font-family="Arial" font-size="7" fill="#8a7a9a">85 ALBERT ST · HOME EDITION</text><text x="94" y="252" text-anchor="middle" font-size="10">🎬</text></g>
-    <g><!-- string lights over the door corners --><path d="M0 108 q48 16 96 0" stroke="#5d4f6b" stroke-width="2" fill="none"/><path d="M684 108 q48 16 96 0" stroke="#5d4f6b" stroke-width="2" fill="none"/>${[[24, 116, "#ffd166"], [48, 121, "#ef476f"], [72, 116, "#4cc9f0"], [708, 116, "#06d6a0"], [732, 121, "#ffd166"], [756, 116, "#9a68e0"]].map(([bx, by, bc]) => `<circle cx="${bx}" cy="${by}" r="3.5" fill="${bc}"/>`).join("")}</g>
-    <g><!-- the snack fridge between pool & arcade --><rect x="430" y="352" width="42" height="118" rx="6" fill="#dfe8ec" stroke="#9aa2b5" stroke-width="4"/><rect x="434" y="358" width="34" height="52" rx="3" fill="#cfe8f7"/>${[0, 1, 2].map((i) => `<rect x="${437 + i * 10}" y="364" width="7" height="16" rx="2" fill="${["#e5533d", "#06d6a0", "#ffd166"][i]}"/>`).join("")}<rect x="462" y="368" width="4" height="20" rx="2" fill="#9aa2b5"/><rect x="434" y="418" width="34" height="46" rx="3" fill="#cfe8f7"/><path d="M434 440 h34" stroke="#9aa2b5" stroke-width="2"/><rect x="462" y="424" width="4" height="16" rx="2" fill="#9aa2b5"/><text x="451" y="482" text-anchor="middle" font-family="Arial" font-size="6" fill="#fffdf5" opacity=".8">SODA</text></g>
-    <g><!-- board-game crates under the book shelf --><rect x="624" y="236" width="112" height="52" rx="4" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"].map((c, i) => `<rect x="${632 + i * 24}" y="${246 + (i % 2) * 6}" width="14" height="${32 - (i % 2) * 6}" rx="2" fill="${c}"/>`).join("")}<text x="680" y="302" text-anchor="middle" font-family="Arial" font-size="7" fill="#fffdf5" opacity=".85">GAME NIGHT: FRIDAY</text></g>
-    <ellipse cx="300" cy="560" rx="130" ry="14" fill="rgba(31,74,53,.12)"/>
-    ${upStairs()}`;
-  }
-
-  /* round 66: room switchboard for the upper floors */
-  function roomSvg(id) {
-    if (id === "emy") return emyRoomSvg();
-    if (id === "vilda") return vildaRoomSvg();
-    if (id === "athena") return athenaRoomSvg();
-    if (id === "bath2") return bath2Svg();
-    if (id === "laundry") return laundrySvg();
-    if (id === "bedroom") return bedroom3Svg();
-    if (id === "alex") return office3Svg("ALEX", "#9ab8d8");
-    if (id === "stella") return office3Svg("STELLA", "#e8a8c8");
-    if (id === "bath3") return bath3Svg();
-    return up2Svg();
-  }
-
-  function emyRoomSvg() {
-    return `${upShell("#dff3f0", "#d9a066")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#2f8a80">EMY'S ROOM ✦ THE ARTIST</text>
-    ${upWin(56, 96, 130, 150)}
-    <g><rect x="430" y="386" width="160" height="84" rx="8" fill="#8a5a44"/><rect x="436" y="364" width="148" height="56" rx="10" fill="#7fd0c8"/><rect x="436" y="398" width="148" height="44" rx="8" fill="#4fb8ae"/><rect x="560" y="322" width="14" height="148" rx="5" fill="#6b4230"/><rect x="444" y="368" width="50" height="28" rx="8" fill="#fffdf5" stroke="#e8dcc8" stroke-width="2"/><path d="M452 402 h120 M452 418 h120" stroke="#3aa89e" stroke-width="3" opacity=".6"/></g>
-    <g><path d="M212 470 L242 330 L272 470" stroke="#8a5a44" stroke-width="8" fill="none"/><path d="M242 330 L242 470" stroke="#8a5a44" stroke-width="5"/><rect x="214" y="336" width="86" height="66" rx="4" fill="#fffdf5" stroke="#6b4230" stroke-width="4"/><path d="M224 386 q16 -26 30 -8 q12 -20 30 4" stroke="#e5533d" stroke-width="4" fill="none"/><circle cx="240" cy="352" r="8" fill="#ffd166"/><rect x="208" y="404" width="98" height="8" rx="3" fill="#6b4230"/><rect x="238" y="396" width="26" height="8" rx="3" fill="#4361ee"/></g>
-    <g><rect x="330" y="436" width="54" height="34" rx="5" fill="#c89b6c"/><rect x="338" y="416" width="10" height="22" rx="3" fill="#ef476f"/><rect x="352" y="412" width="10" height="26" rx="3" fill="#4361ee"/><rect x="366" y="418" width="10" height="20" rx="3" fill="#06d6a0"/></g>
-    <path d="M640 190 q40 -44 80 0" stroke="#e5533d" stroke-width="8" fill="none"/><path d="M648 190 q32 -34 64 0" stroke="#ffd166" stroke-width="8" fill="none"/><path d="M656 190 q24 -24 48 0" stroke="#4361ee" stroke-width="8" fill="none"/>
-    <rect x="646" y="196" width="68" height="40" rx="4" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="680" y="222" text-anchor="middle" font-size="18">🎨</text>
-    <ellipse cx="390" cy="586" rx="150" ry="15" fill="rgba(47,138,128,.14)"/>`;
-  }
-
-  function vildaRoomSvg() {
-    return `${upShell("#efe0f7", "#d9a066")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#7b4fc0">VILDA'S ROOM ✦ THE MUSICIAN</text>
-    ${upWin(590, 96, 130, 150)}
-    <g><rect x="80" y="386" width="160" height="84" rx="8" fill="#8a5a44"/><rect x="86" y="364" width="148" height="56" rx="10" fill="#b89ae0"/><rect x="86" y="398" width="148" height="44" rx="8" fill="#9a68e0"/><rect x="76" y="322" width="14" height="148" rx="5" fill="#6b4230"/><rect x="94" y="368" width="50" height="28" rx="8" fill="#fffdf5" stroke="#e8dcc8" stroke-width="2"/></g>
-    <g transform="translate(320 470)"><ellipse cx="0" cy="-40" rx="26" ry="34" fill="#c96a4b"/><circle cx="0" cy="-40" r="9" fill="#5d4433"/><rect x="-4" y="-128" width="8" height="62" rx="3" fill="#8a5a44"/><rect x="-7" y="-138" width="14" height="14" rx="3" fill="#5d4433"/><path d="M-14 -66 q14 10 28 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></g>
-    <g><rect x="430" y="420" width="180" height="16" rx="5" fill="#2b2d42"/><rect x="436" y="424" width="168" height="8" rx="2" fill="#fffdf5"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${438 + i * 14}" y="424" width="2" height="8" fill="#2b2d42"/>`).join("")}${[4, 5, 9, 10].map((k) => `<rect x="${438 + k * 14 + 9}" y="424" width="8" height="5" fill="#2b2d42"/>`).join("")}<path d="M448 436 v34 M592 436 v34" stroke="#5d4433" stroke-width="7"/></g>
-    <text x="660" y="300" font-size="22" fill="#7b4fc0">♪</text><text x="690" y="330" font-size="16" fill="#9a68e0">♫</text><text x="636" y="344" font-size="18" fill="#b89ae0">♪</text>
-    <rect x="240" y="150" width="80" height="60" rx="4" fill="#fffdf5" stroke="#7b4fc0" stroke-width="3"/><text x="280" y="188" text-anchor="middle" font-size="24">🎵</text>
-    <ellipse cx="390" cy="586" rx="150" ry="15" fill="rgba(123,79,192,.13)"/>`;
-  }
-
-  function athenaRoomSvg() {
-    return `${upShell("#e0ecfa", "#d9a066")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#3a6ea8">ATHENA'S ROOM ✦ THE BOOKWORM</text>
-    ${upWin(320, 96, 130, 150)}
-    <g><rect x="560" y="386" width="160" height="84" rx="8" fill="#8a5a44"/><rect x="566" y="364" width="148" height="56" rx="10" fill="#8ab8e8"/><rect x="566" y="398" width="148" height="44" rx="8" fill="#5f96cc"/><rect x="700" y="322" width="14" height="148" rx="5" fill="#6b4230"/><rect x="574" y="368" width="50" height="28" rx="8" fill="#fffdf5" stroke="#e8dcc8" stroke-width="2"/></g>
-    <g><rect x="60" y="300" width="170" height="10" rx="4" fill="#6b4230"/>${["#e5533d", "#4361ee", "#06d6a0", "#ffd166", "#9a68e0"].map((c, i) => `<rect x="${70 + i * 30}" y="${268 + (i % 2) * 6}" width="20" height="${36 - (i % 2) * 6}" rx="2" fill="${c}"/>`).join("")}</g>
-    <g><rect x="80" y="420" width="140" height="10" rx="4" fill="#c89b6c"/><rect x="88" y="430" width="8" height="40" fill="#8a6a48"/><rect x="204" y="430" width="8" height="40" fill="#8a6a48"/><circle cx="120" cy="404" r="14" fill="#4361ee"/><path d="M106 404 q14 -10 28 0 M120 390 v28" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><rect x="160" y="398" width="36" height="12" rx="3" fill="#ffd166"/><rect x="164" y="386" width="28" height="12" rx="3" fill="#e5533d"/></g>
-    <circle cx="330" cy="548" r="16" fill="#fffdf5" stroke="#2b2d42" stroke-width="2.5"/><path d="M330 534 l7 5 l-3 8 h-8 l-3 -8 Z" fill="#2b2d42"/><path d="M316 544 l8 -3 M344 544 l-8 -3 M322 560 l5 -7 M338 560 l-5 -7" stroke="#2b2d42" stroke-width="2"/>
-    <path d="M540 150 l70 0 l-10 18 l10 18 l-70 0 Z" fill="#fffdf5" stroke="#3a6ea8" stroke-width="3"/><text x="575" y="180" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#3a6ea8">READ MORE</text>
-    <ellipse cx="390" cy="586" rx="150" ry="15" fill="rgba(58,110,168,.13)"/>`;
-  }
-
-  function bath2Svg() {
-    let tile = "";
-    for (let x = 0; x < 780; x += 60) tile += `<path d="M${x} 0 v470" stroke="rgba(0,0,0,.05)" stroke-width="2"/>`;
-    for (let y = 60; y < 470; y += 60) tile += `<path d="M0 ${y} h780" stroke="rgba(0,0,0,.05)" stroke-width="2"/>`;
-    return `${upShell("#e8f4f8", "#dfe8ec")}${tile}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#3a7ca8">FAMILY WASHROOM ✦ 2ND FLOOR</text>
-    <g><rect x="56" y="160" width="150" height="310" rx="6" fill="#cfe8f2" stroke="#9fc4d8" stroke-width="4"/><rect x="64" y="168" width="60" height="294" fill="rgba(255,255,255,.5)" stroke="#9fc4d8" stroke-width="2"/><path d="M124 168 v294" stroke="#9fc4d8" stroke-width="3"/><circle cx="100" cy="196" r="10" fill="#9aa2b5"/><path d="M100 206 v10" stroke="#9aa2b5" stroke-width="4"/>${Array.from({ length: 6 }, (_, i) => `<circle cx="${92 + (i % 3) * 8}" cy="${228 + Math.floor(i / 3) * 22}" r="2.5" fill="#7fc8e8" opacity=".8"/>`).join("")}<rect x="140" y="300" width="50" height="8" rx="3" fill="#9fc4d8"/><rect x="146" y="284" width="12" height="16" rx="3" fill="#06d6a0"/><rect x="162" y="284" width="12" height="16" rx="3" fill="#ef476f"/></g>
-    <g><ellipse cx="420" cy="440" rx="120" ry="46" fill="#fff" stroke="#b8ccd8" stroke-width="5"/><ellipse cx="420" cy="432" rx="100" ry="34" fill="#7fc8e8"/><ellipse cx="420" cy="430" rx="86" ry="26" fill="#a8dcf0" opacity=".8"/><path d="M316 420 q-14 -4 -12 -18 q10 2 14 10" stroke="#9aa2b5" stroke-width="5" fill="none"/><ellipse cx="352" cy="486" rx="10" ry="6" fill="#b8ccd8"/><ellipse cx="488" cy="486" rx="10" ry="6" fill="#b8ccd8"/><path d="M480 402 q30 -14 44 6" stroke="#fff" stroke-width="5" fill="none"/></g>
-    <g><rect x="620" y="360" width="110" height="16" rx="6" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><rect x="640" y="376" width="70" height="70" rx="6" fill="#e8f4f8" stroke="#b8ccd8" stroke-width="3"/><ellipse cx="675" cy="360" rx="30" ry="9" fill="#dfeef5"/><circle cx="675" cy="352" r="4" fill="#9aa2b5"/><rect x="632" y="180" width="86" height="110" rx="8" fill="#cfe8f7" stroke="#9fc4d8" stroke-width="4"/><path d="M640 270 q20 -16 40 0 q16 -12 30 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>
-    <g><rect x="560" y="200" width="8" height="90" rx="3" fill="#9aa2b5"/><rect x="552" y="210" width="24" height="44" rx="4" fill="#e0576e"/><rect x="552" y="258" width="24" height="30" rx="4" fill="#ffd166"/></g>`;
-  }
-
-  function laundrySvg() {
-    const st = GameAPI.state;
-    return `${upShell("#f2ede2", "#dfe8ec")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#8a6a48">LAUNDRY ✦ 2ND FLOOR</text>
-    <g><rect x="90" y="330" width="120" height="140" rx="10" fill="#fff" stroke="#b8c4cc" stroke-width="4"/><circle cx="150" cy="410" r="38" fill="#cfe8f7" stroke="#9aa2b5" stroke-width="5"/><path d="M126 410 q24 -18 48 0" stroke="#7fc8e8" stroke-width="4" fill="none"/><circle cx="112" cy="352" r="6" fill="#9aa2b5"/><circle cx="134" cy="352" r="6" fill="#9aa2b5"/><rect x="160" y="346" width="36" height="12" rx="4" fill="#06d6a0"/></g>
-    <g><rect x="90" y="180" width="120" height="140" rx="10" fill="#fff" stroke="#b8c4cc" stroke-width="4"/><circle cx="150" cy="260" r="38" fill="#f2e2c4" stroke="#9aa2b5" stroke-width="5"/><path d="M130 250 q10 10 20 0 q10 10 20 0" stroke="#c96a4b" stroke-width="3" fill="none"/><circle cx="112" cy="202" r="6" fill="#9aa2b5"/><rect x="140" y="196" width="56" height="12" rx="4" fill="#e8a13c"/></g>
-    <g><rect x="300" y="400" width="220" height="14" rx="5" fill="#c89b6c"/><rect x="312" y="414" width="10" height="56" fill="#8a6a48"/><rect x="498" y="414" width="10" height="56" fill="#8a6a48"/><rect x="320" y="376" width="56" height="14" rx="4" fill="#4cc9f0"/><rect x="324" y="364" width="48" height="12" rx="4" fill="#ef476f"/><rect x="328" y="354" width="40" height="10" rx="4" fill="#ffd166"/><rect x="420" y="370" width="70" height="20" rx="4" fill="#06d6a0" opacity=".85"/></g>
-    <g><path d="M580 470 h80 l-8 -60 h-64 Z" fill="#c89b6c" stroke="#a9825e" stroke-width="3"/><path d="M584 424 h72 M588 440 h64 M592 456 h56" stroke="#a9825e" stroke-width="2.5"/><circle cx="600" cy="404" r="10" fill="#e0576e"/><circle cx="622" cy="400" r="10" fill="#4361ee"/><circle cx="644" cy="404" r="10" fill="#ffd166"/></g>
-    <rect x="560" y="180" width="130" height="8" rx="3" fill="#8a6a48"/><rect x="572" y="146" width="18" height="34" rx="4" fill="#4361ee"/><rect x="596" y="152" width="16" height="28" rx="4" fill="#06d6a0"/><rect x="618" y="148" width="18" height="32" rx="4" fill="#e5533d"/><rect x="642" y="154" width="14" height="26" rx="4" fill="#ffd166"/><text x="625" y="212" text-anchor="middle" font-size="11" fill="#8a6a48" font-family="Arial">soap &amp; sparkle</text>
-    <!-- round 141: a window over the machines, a drying rack & a towel tower -->
-    <g><!-- the laundry window --><rect x="228" y="150" width="72" height="104" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="5"/><rect x="235" y="157" width="58" height="90" rx="4" fill="${st.night ? "#2b3a67" : "#cfe8f7"}"/>${st.night ? `<circle cx="283" cy="175" r="8" fill="#fff8d6"/>` : `<ellipse cx="255" cy="178" rx="13" ry="5" fill="#fff" opacity=".9"/>`}<path d="M264 157 v90 M235 202 h58" stroke="#fff" stroke-width="3"/><rect x="235" y="215" width="58" height="32" fill="${st.winter ? "#eef5fb" : st.night ? "#243055" : "#8fd07c"}"/></g>
-    <g transform="translate(620 470)"><!-- the drying rack does its quiet work -->
-      <path d="M-50 0 L-20 -120 M50 0 L20 -120 M-30 0 L30 -120 M30 0 L-30 -120" stroke="#9aa3b2" stroke-width="4"/>
-      <path d="M-40 -70 h80" stroke="#9aa3b2" stroke-width="3"/>
-      <rect x="-34" y="-68" width="26" height="34" rx="3" fill="#4cc9f0"/><rect x="8" y="-64" width="26" height="30" rx="3" fill="#ef476f"/>
-      <circle cx="-21" cy="-70" r="2.4" fill="#5d4433"/><circle cx="21" cy="-66" r="2.4" fill="#5d4433"/>
-    </g>
-    <g><!-- the towel tower --><rect x="530" y="452" width="46" height="12" rx="4" fill="#7fc8e8"/><rect x="534" y="440" width="42" height="12" rx="4" fill="#ffd166"/><rect x="530" y="428" width="46" height="12" rx="4" fill="#06d6a0"/></g>`;
-  }
-
-  function bedroom3Svg() {
-    const st = GameAPI.state, night = st.night;
-    return `${upShell("#f6e8ee", "#c89b6c")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#b04a80">OUR ROOM ✦ ALEX &amp; STELLA</text>
-    <g><rect x="300" y="96" width="170" height="160" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="6"/><rect x="310" y="106" width="150" height="140" fill="${night ? "#2b3a67" : "#cfe8f7"}"/>${night ? `<circle cx="430" cy="130" r="10" fill="#fff8d6"/>` : `<ellipse cx="345" cy="132" rx="20" ry="8" fill="#fff" opacity=".9"/>`}<rect x="310" y="196" width="34" height="50" fill="${night ? "#3a3550" : "#d8d2e0"}"/><rect x="350" y="206" width="40" height="40" fill="${night ? "#2c2840" : "#e8edf5"}"/><rect x="396" y="190" width="30" height="56" fill="${night ? "#3a3550" : "#cfc8dc"}"/><rect x="432" y="202" width="28" height="44" fill="${night ? "#2c2840" : "#dcd4e8"}"/>${night ? `<rect x="356" y="212" width="8" height="7" fill="#ffe9a0"/><rect x="402" y="198" width="8" height="7" fill="#ffe9a0"/>` : ""}<path d="M385 106 v140" stroke="#fff" stroke-width="4"/></g>
-    <g><rect x="120" y="380" width="240" height="96" rx="10" fill="#8a5a44"/><rect x="128" y="356" width="224" height="60" rx="12" fill="#e8b8c8"/><rect x="128" y="396" width="224" height="48" rx="10" fill="#d490aa"/><rect x="108" y="310" width="16" height="166" rx="5" fill="#6b4230"/><rect x="136" y="362" width="66" height="32" rx="9" fill="#fffdf5" stroke="#e8dcc8" stroke-width="2"/><rect x="212" y="362" width="66" height="32" rx="9" fill="#fffdf5" stroke="#e8dcc8" stroke-width="2"/><path d="M150 410 h196" stroke="#c07898" stroke-width="3" opacity=".6"/></g>
-    <g><rect x="600" y="380" width="130" height="90" rx="8" fill="#8a5a44"/><rect x="608" y="400" width="114" height="22" rx="4" fill="#6b4230"/><circle cx="665" cy="411" r="4" fill="#ffd23e"/><rect x="608" y="432" width="114" height="22" rx="4" fill="#6b4230"/><circle cx="665" cy="443" r="4" fill="#ffd23e"/><rect x="620" y="330" width="90" height="44" rx="5" fill="#2b2d42"/><rect x="626" y="336" width="78" height="32" rx="3" fill="${night ? "#31427a" : "#4cc9f0"}"/></g>
-    <rect x="420" y="300" width="54" height="42" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="447" y="328" text-anchor="middle" font-size="16">💛</text>
-    <rect x="486" y="290" width="44" height="56" rx="3" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="508" y="326" text-anchor="middle" font-size="18">🏠</text>
-    <ellipse cx="390" cy="586" rx="170" ry="16" fill="rgba(176,74,128,.12)"/>
-    <g><path d="M60 470 q-8 -28 6 -46 q4 22 10 28 q-4 -28 12 -36 q6 24 2 40 Z" fill="#5fae54"/><rect x="56" y="466" width="34" height="22" rx="5" fill="#c96a4b"/></g>`;
-  }
-
-  function office3Svg(who, accent) {
-    const st = GameAPI.state;
-    return `${upShell("#eef0e8", "#c89b6c")}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#5d6455">${who}'S OFFICE ✦ 3RD FLOOR</text>
-    ${upWin(560, 96, 130, 140)}
-    <g><rect x="100" y="400" width="240" height="14" rx="5" fill="#c89b6c"/><rect x="112" y="414" width="10" height="56" fill="#8a6a48"/><rect x="318" y="414" width="10" height="56" fill="#8a6a48"/><rect x="150" y="330" width="120" height="64" rx="6" fill="#2b2d42"/><rect x="158" y="338" width="104" height="48" rx="3" fill="${st.night ? "#31427a" : accent}"/><path d="M168 372 q14 -14 28 0 q14 -14 28 0 q12 -12 24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><rect x="200" y="394" width="20" height="8" fill="#1d2433"/><rect x="130" y="384" width="90" height="6" rx="3" fill="#5d6474"/>${Array.from({ length: 8 }, (_, i) => `<rect x="${134 + i * 10}" y="386" width="7" height="3" rx="1" fill="#9aa2b5"/>`).join("")}<circle cx="290" cy="388" r="9" fill="#fffdf5"/><path d="M290 382 v6 l4 3" stroke="#5d6474" stroke-width="2" fill="none"/></g>
-    <g><rect x="180" y="440" width="70" height="12" rx="6" fill="#5d6474"/><rect x="210" y="452" width="10" height="24" fill="#4a4a58"/><ellipse cx="215" cy="480" rx="26" ry="6" fill="#4a4a58"/><rect x="182" y="404" width="66" height="38" rx="10" fill="${accent}"/><rect x="186" y="370" width="58" height="40" rx="10" fill="${accent}" opacity=".85"/></g>
-    <g><rect x="420" y="250" width="150" height="10" rx="4" fill="#6b4230"/>${["#e5533d", "#4361ee", "#06d6a0", "#ffd166"].map((c, i) => `<rect x="${432 + i * 32}" y="${218 + (i % 2) * 6}" width="22" height="${36 - (i % 2) * 6}" rx="2" fill="${c}"/>`).join("")}<circle cx="452" cy="240" r="0" /></g>
-    <g><rect x="430" y="300" width="60" height="46" rx="4" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="460" y="330" text-anchor="middle" font-size="16">${who === "ALEX" ? "📈" : "🌸"}</text><rect x="502" y="292" width="48" height="58" rx="4" fill="#fffdf5" stroke="#8a5a44" stroke-width="3"/><text x="526" y="328" text-anchor="middle" font-size="18">${who === "ALEX" ? "☕" : "📚"}</text></g>
-    <g><path d="M90 470 q-6 -24 6 -40 q4 20 8 26 q-2 -24 10 -32 q6 22 2 38 Z" fill="#5fae54"/><rect x="86" y="466" width="32" height="22" rx="5" fill="#b04a80" opacity=".85"/></g>
-    <ellipse cx="390" cy="586" rx="150" ry="15" fill="rgba(93,100,85,.12)"/>`;
-  }
-
-  function bath3Svg() {
-    let tile = "";
-    for (let x = 0; x < 780; x += 60) tile += `<path d="M${x} 0 v470" stroke="rgba(0,0,0,.05)" stroke-width="2"/>`;
-    for (let y = 60; y < 470; y += 60) tile += `<path d="M0 ${y} h780" stroke="rgba(0,0,0,.05)" stroke-width="2"/>`;
-    return `${upShell("#eef4f0", "#dfe8ec")}${tile}
-    <text x="390" y="44" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="20" fill="#4a7a5f">OUR BATHROOM ✦ 3RD FLOOR</text>
-    <g><rect x="70" y="150" width="160" height="320" rx="6" fill="#d8ece4" stroke="#9fc8b4" stroke-width="4"/><rect x="78" y="158" width="64" height="304" fill="rgba(255,255,255,.5)" stroke="#9fc8b4" stroke-width="2"/><circle cx="116" cy="186" r="10" fill="#9aa2b5"/><path d="M116 196 v10" stroke="#9aa2b5" stroke-width="4"/>${Array.from({ length: 6 }, (_, i) => `<circle cx="${108 + (i % 3) * 8}" cy="${218 + Math.floor(i / 3) * 22}" r="2.5" fill="#7fc8e8" opacity=".8"/>`).join("")}</g>
-    <g><rect x="330" y="360" width="120" height="16" rx="6" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><rect x="350" y="376" width="80" height="70" rx="6" fill="#eef4f0" stroke="#b8ccd8" stroke-width="3"/><ellipse cx="390" cy="360" rx="32" ry="9" fill="#dfeef5"/><circle cx="390" cy="352" r="4" fill="#9aa2b5"/><rect x="340" y="180" width="100" height="120" rx="8" fill="#cfe8f7" stroke="#9fc8b4" stroke-width="4"/><path d="M350 280 q24 -18 48 0 q20 -14 34 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>
-    <g><rect x="560" y="220" width="8" height="100" rx="3" fill="#9aa2b5"/><rect x="552" y="230" width="24" height="48" rx="4" fill="#e0576e"/><rect x="552" y="282" width="24" height="34" rx="4" fill="#4cc9f0"/></g>
-    <!-- round 142: the good towels, the leaf print & the bath mat -->
-    <g><!-- the towel stool --><rect x="694" y="430" width="56" height="8" rx="3" fill="#c89b6c"/><rect x="698" y="438" width="6" height="32" fill="#8a6a48"/><rect x="740" y="438" width="6" height="32" fill="#8a6a48"/><rect x="698" y="414" width="48" height="10" rx="4" fill="#e0576e"/><rect x="700" y="402" width="44" height="10" rx="4" fill="#ffd166"/></g>
-    <g><!-- the leaf print over the towels --><rect x="690" y="180" width="64" height="84" rx="4" fill="#fffdf5" stroke="#9fc8b4" stroke-width="3"/><path d="M706 244 q16 -30 32 0" stroke="#4a7a5f" stroke-width="3" fill="none"/><circle cx="722" cy="208" r="8" fill="#ffd166"/></g>
-    <g><!-- the toilet, quietly excellent --><rect x="614" y="330" width="56" height="70" rx="6" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><rect x="636" y="342" width="12" height="6" rx="3" fill="#9aa2b5"/><rect x="620" y="400" width="44" height="52" rx="10" fill="#fff" stroke="#b8ccd8" stroke-width="3"/><ellipse cx="642" cy="404" rx="24" ry="8" fill="#dfeef5" stroke="#b8ccd8" stroke-width="2"/></g>
-    <rect x="84" y="482" width="132" height="22" rx="11" fill="#bcd9ea" opacity=".7"/>
-    <g><path d="M560 470 q-6 -24 6 -40 q4 20 8 26 q-2 -24 10 -32 q6 22 2 38 Z" fill="#5fae54"/><rect x="556" y="466" width="32" height="22" rx="5" fill="#c96a4b"/></g>`;
-  }
-
-  /* ----- inside: Seven Shores Community Cafe ----- */
-  function sevenInteriorSvg() {
-    const st = GameAPI.state;
-    const night = st.night;
-    let floorPat = "";
-    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#b07f4f" stroke-width="4" opacity=".6"/>`;
-    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#b07f4f" stroke-width="2.5" opacity=".45"/>`;
-    return `
-    <rect width="780" height="470" fill="#fdf3e3"/>
-    <rect y="470" width="780" height="170" fill="#d9a066"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#8a5a44">☕ SEVEN SHORES</text>
-    <text x="390" y="68" text-anchor="middle" font-family="Arial" font-size="12" fill="#b07f4f">COMMUNITY OWNED · EST. 2007 · 10 REGINA ST N</text>
-    <rect x="36" y="180" width="96" height="290" rx="10" fill="#8a5a44" stroke="#6b4230" stroke-width="6"/>
-    <rect x="52" y="198" width="64" height="110" rx="6" fill="${night ? "#2b3a67" : "#cfe8f7"}" stroke="#6b4230" stroke-width="4"/>
-    <circle cx="118" cy="345" r="6" fill="#ffd23e"/>
-    <rect x="58" y="212" width="52" height="20" rx="4" fill="#fff" stroke="#d9c4a4"/>
-    <text x="84" y="226" text-anchor="middle" font-size="11" font-weight="bold" fill="#3e9e5f">OPEN</text>
-    <rect x="170" y="90" width="170" height="180" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="7"/>
-    <rect x="182" y="102" width="146" height="156" fill="${night ? "#2b3a67" : st.rain ? "#93a7bc" : "#cfe8f7"}"/>
-    ${night
-      ? `<circle cx="300" cy="126" r="10" fill="#fff8d6"/><circle cx="210" cy="118" r="2" fill="#fff"/><circle cx="250" cy="134" r="2" fill="#fff"/>`
-      : `<circle cx="300" cy="126" r="12" fill="#ffd166"/><ellipse cx="215" cy="130" rx="20" ry="8" fill="#fff" opacity=".9"/>`}
-    <rect x="182" y="212" width="146" height="46" fill="${st.winter ? "#eef5fb" : night ? "#243055" : "#9aa7b8"}"/>
-    <rect x="196" y="224" width="34" height="34" fill="${night ? "#3a3550" : "#e8edf5"}"/>
-    <rect x="240" y="230" width="40" height="28" fill="${night ? "#3a3550" : "#f2e2c4"}"/>
-    <path d="M266 102 v156" stroke="#fff" stroke-width="5"/>
-    ${ifWeatherBits(188, 108, 134, 140)}
-    <rect x="380" y="96" width="150" height="140" rx="8" fill="#3a3f4b" stroke="#8a5a44" stroke-width="6"/>
-    <text x="455" y="126" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#fff">MENU</text>
-    <text x="455" y="152" text-anchor="middle" font-size="11" fill="#e8e2d0">🍳 Urban Farmer · $14</text>
-    <text x="455" y="172" text-anchor="middle" font-size="11" fill="#e8e2d0">🥞 Pancakes $14 · 🥮 Sticky Buns</text>
-    <text x="455" y="192" text-anchor="middle" font-size="11" fill="#e8e2d0">🍲 Soup $8/$12 · 🥢 Rolls $16</text>
-    <rect x="170" y="300" width="120" height="92" rx="6" fill="#d9b98a" stroke="#b07f4f" stroke-width="5"/>
-    <text x="230" y="320" text-anchor="middle" font-size="10" font-weight="bold" fill="#7a5c48">UPTOWN NEWS</text>
-    <rect x="182" y="330" width="28" height="24" fill="#fff3d6" transform="rotate(-4 196 342)"/>
-    <rect x="218" y="334" width="28" height="24" fill="#ffe4ec" transform="rotate(3 232 346)"/>
-    <rect x="252" y="330" width="26" height="24" fill="#e0f5e9" transform="rotate(-2 265 342)"/>
-    <rect x="545" y="366" width="222" height="104" rx="8" fill="#b07f4f"/>
-    <path d="M565 370 v96 M585 370 v96 M605 370 v96 M625 370 v96 M645 370 v96 M665 370 v96 M685 370 v96 M705 370 v96 M725 370 v96 M745 370 v96" stroke="#8a5a44" stroke-width="3" opacity=".45"/>
-    <rect x="505" y="354" width="269" height="16" rx="7" fill="#8a5a44"/>
-    <rect x="545" y="288" width="115" height="64" rx="8" fill="#dff0fa" opacity=".92" stroke="#9fc4d8" stroke-width="3"/>
-    <text x="556" y="330" font-size="20">🥮</text><text x="584" y="330" font-size="20">🧁</text><text x="612" y="330" font-size="20">🥐</text><text x="640" y="330" font-size="18">🍪</text>
-    <g> <!-- hot chocolate + marshmallow jar on the counter -->
-      <rect x="666" y="332" width="20" height="22" rx="4" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <path d="M686 338 q8 2 0 10" stroke="#d9c4a4" stroke-width="2.5" fill="none"/>
-      <circle class="steam-p" cx="674" cy="326" r="2.6" fill="rgba(255,255,255,.7)"/>
-      <circle class="steam-p s2" cx="680" cy="320" r="2.2" fill="rgba(255,255,255,.7)"/>
-      <rect x="688" y="334" width="12" height="20" rx="4" fill="#dff0fa" stroke="#9fc4d8" stroke-width="2"/>
-      <circle cx="692" cy="348" r="2.4" fill="#fff"/><circle cx="697" cy="345" r="2.4" fill="#fff"/>
-    </g>
-    <rect x="706" y="296" width="52" height="56" rx="6" fill="#9aa2b5"/>
-    <rect x="714" y="306" width="36" height="18" rx="3" fill="#5d6474"/>
-    <rect x="722" y="330" width="20" height="12" rx="2" fill="#fff"/>
-    <ellipse cx="250" cy="500" rx="52" ry="12" fill="#fff" stroke="#d9c4a4" stroke-width="4"/>
-    <rect x="246" y="500" width="8" height="52" fill="#b07f4f"/>
-    <ellipse cx="250" cy="556" rx="26" ry="7" fill="#8a5a44"/>
-    <text x="240" y="494" font-size="15">☕</text>
-    <rect x="178" y="462" width="36" height="9" rx="4" fill="#c96a4b"/><rect x="180" y="471" width="7" height="62" fill="#8a5a44"/><rect x="205" y="471" width="7" height="62" fill="#8a5a44"/><rect x="176" y="424" width="9" height="42" fill="#c96a4b"/>
-    <g> <!-- the communal wooden table — six seats at the far end -->
-      <rect x="356" y="490" width="108" height="13" rx="6" fill="#b07f4f"/>
-      <path d="M362 496 h96" stroke="#8a5a44" stroke-width="2" opacity=".5"/>
-      <rect x="366" y="503" width="7" height="52" fill="#8a5a44"/><rect x="447" y="503" width="7" height="52" fill="#8a5a44"/>
-      ${[372, 405, 438].map((cx) => `<rect x="${cx}" y="466" width="20" height="8" rx="3" fill="#c96a4b"/><rect x="${cx + 2}" y="474" width="5" height="16" fill="#8a5a44"/><rect x="${cx + 13}" y="474" width="5" height="16" fill="#8a5a44"/>`).join("")}
-      ${[372, 405, 438].map((cx) => `<rect x="${cx}" y="548" width="20" height="8" rx="3" fill="#c96a4b"/><rect x="${cx + 2}" y="556" width="5" height="14" fill="#8a5a44"/><rect x="${cx + 13}" y="556" width="5" height="14" fill="#8a5a44"/>`).join("")}
-      <text x="380" y="486" font-size="12">🥮</text><text x="412" y="484" font-size="12">☕</text><text x="440" y="486" font-size="12">📖</text>
-    </g>
-    <path d="M508 486 h34 l-5 26 h-24 Z" fill="#c96a4b"/>
-    <ellipse cx="525" cy="474" rx="10" ry="16" fill="#5fae54"/>
-    <ellipse cx="513" cy="478" rx="8" ry="12" fill="#6dbb60" transform="rotate(-24 513 478)"/>
-    <ellipse cx="537" cy="478" rx="8" ry="12" fill="#6dbb60" transform="rotate(24 537 478)"/>
-    <!-- cozy details: pendants, wainscot, barista, jars, hanging plants, specials -->
-    ${[200, 400, 600].map((px) => `<rect x="${px - 2}" y="0" width="4" height="44" fill="#5d4433"/><path d="M${px - 18} 60 L${px + 18} 60 L${px + 12} 44 L${px - 12} 44 Z" fill="#e5533d"/><circle cx="${px}" cy="66" r="7" fill="#ffe9a0"/><circle cx="${px}" cy="64" r="16" fill="#ffe9a0" opacity=".22"/>`).join("")}
-    <rect x="0" y="402" width="540" height="68" fill="#f0dfc2"/><rect x="0" y="398" width="540" height="6" rx="3" fill="#d9c49a"/>
-    <g><circle cx="528" cy="312" r="12" fill="#f2c9a0"/><path d="M516 306 q12 -10 24 0 l-3 -8 q-9 -6 -18 0 Z" fill="#5d4433"/><rect x="514" y="326" width="28" height="36" rx="8" fill="#588157"/><rect x="520" y="332" width="16" height="24" rx="4" fill="#fffdf5"/><path d="M514 340 q-8 6 -6 16 M542 340 q8 6 6 16" stroke="#588157" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-    <rect x="700" y="330" width="18" height="24" rx="3" fill="#fff" opacity=".85"/><rect x="722" y="326" width="18" height="28" rx="3" fill="#ffd166" opacity=".8"/><rect x="700" y="326" width="18" height="5" rx="2" fill="#c96a4b"/><rect x="722" y="322" width="18" height="5" rx="2" fill="#c96a4b"/>
-    <g><rect x="330" y="0" width="3" height="36" fill="#8a5a44"/><path d="M316 44 h32 l-5 18 h-22 Z" fill="#c96a4b"/><ellipse cx="322" cy="40" rx="7" ry="11" fill="#5fae54" transform="rotate(-28 322 40)"/><ellipse cx="332" cy="38" rx="7" ry="11" fill="#6dbb60" transform="rotate(20 332 38)"/><ellipse cx="340" cy="44" rx="6" ry="9" fill="#5fae54" transform="rotate(40 340 44)"/></g>
-    <g><rect x="462" y="0" width="3" height="30" fill="#8a5a44"/><path d="M448 38 h32 l-5 18 h-22 Z" fill="#c96a4b"/><ellipse cx="454" cy="34" rx="7" ry="11" fill="#6dbb60" transform="rotate(-28 454 34)"/><ellipse cx="464" cy="32" rx="7" ry="11" fill="#5fae54" transform="rotate(20 464 32)"/><ellipse cx="472" cy="38" rx="6" ry="9" fill="#6dbb60" transform="rotate(40 472 38)"/></g>
-    <text x="455" y="212" text-anchor="middle" font-size="11" fill="#ffd166">TODAY: 🥮 + ☕ = 💛</text>
-    <circle class="steam-p" cx="244" cy="478" r="3.5" fill="rgba(255,255,255,.75)"/>
-    <circle class="steam-p s2" cx="252" cy="468" r="3" fill="rgba(255,255,255,.75)"/>
-    <!-- round 64: seven shores detail pass — polaroid wall, wifi poster, bread crate -->
-    <g><rect x="556" y="88" width="40" height="34" rx="2" fill="#fff" stroke="#d9c4a4" stroke-width="2"/><text x="576" y="112" text-anchor="middle" font-size="14">🧑‍🍳</text></g>
-    <g><rect x="604" y="96" width="36" height="42" rx="2" fill="#fff" stroke="#d9c4a4" stroke-width="2"/><text x="622" y="124" text-anchor="middle" font-size="15">☕</text></g>
-    <text x="598" y="152" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#b07f4f">WALL OF REGULARS</text>
-    <rect x="706" y="90" width="48" height="52" rx="4" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><text x="730" y="114" text-anchor="middle" font-size="14">📶</text><text x="730" y="132" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#3e9e5f">FREE WIFI</text>
-    <rect x="640" y="474" width="48" height="50" rx="4" fill="#8a5a44" stroke="#6b4230" stroke-width="3"/><path d="M640 490 h48 M640 506 h48" stroke="#6b4230" stroke-width="2"/><ellipse cx="656" cy="470" rx="12" ry="7" fill="#e8a13c"/><ellipse cx="674" cy="468" rx="11" ry="6" fill="#c89b6c"/>
-    <!-- round 70: the REAL Seven Shores layout — window nook, book swap, community room, kid nook, water station, jukebox -->
-    <g> <!-- the window-seat nook -->
-      <rect x="132" y="496" width="44" height="14" rx="5" fill="#c96a4b"/>
-      <rect x="136" y="510" width="6" height="34" fill="#8a5a44"/><rect x="166" y="510" width="6" height="34" fill="#8a5a44"/>
-      <rect x="136" y="488" width="16" height="10" rx="4" fill="#ffd166"/><rect x="156" y="488" width="16" height="10" rx="4" fill="#06d6a0"/>
-      <text x="154" y="482" font-size="11">☕</text>
-    </g>
-    <g> <!-- book swap stand (a real Seven Shores fixture) -->
-      <rect x="312" y="482" width="44" height="60" rx="5" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
-      <rect x="317" y="490" width="34" height="5" rx="2" fill="#5d4433"/><rect x="317" y="508" width="34" height="5" rx="2" fill="#5d4433"/><rect x="317" y="526" width="34" height="5" rx="2" fill="#5d4433"/>
-      <rect x="319" y="497" width="7" height="11" rx="1.5" fill="#e5533d"/><rect x="328" y="497" width="7" height="11" rx="1.5" fill="#4361ee"/><rect x="337" y="497" width="7" height="11" rx="1.5" fill="#06d6a0"/>
-      <rect x="319" y="515" width="7" height="11" rx="1.5" fill="#ffd166"/><rect x="328" y="515" width="7" height="11" rx="1.5" fill="#9a68e0"/><rect x="337" y="515" width="7" height="11" rx="1.5" fill="#ef476f"/>
-      <text x="334" y="476" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#8a5a44">BOOK SWAP</text>
-    </g>
-    <g> <!-- community room door -->
-      <rect x="348" y="244" width="64" height="220" rx="6" fill="#8a5a44" stroke="#6b4230" stroke-width="5"/>
-      <rect x="356" y="256" width="48" height="64" rx="4" fill="#cfe8f7" stroke="#6b4230" stroke-width="3"/>
-      <circle cx="404" cy="340" r="4" fill="#ffd23e"/>
-      <text x="380" y="360" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fffdf5">COMMUNITY</text>
-      <text x="380" y="372" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#fffdf5">ROOM</text>
-      <text x="380" y="388" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffe9c9">meetings · quiet work</text>
-    </g>
-    <g> <!-- kid nook: toy shelf on the back wall -->
-      <rect x="424" y="286" width="82" height="9" rx="3" fill="#8a5a44"/>
-      <rect x="424" y="326" width="82" height="9" rx="3" fill="#8a5a44"/>
-      <text x="430" y="284" font-size="13">🧸</text><text x="452" y="284" font-size="13">🚗</text><text x="474" y="284" font-size="13">🧩</text>
-      <text x="430" y="324" font-size="12">📚</text><text x="452" y="324" font-size="12">🪀</text><text x="474" y="324" font-size="12">🎨</text>
-      <text x="465" y="266" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#b07f4f">KID NOOK ✦ toys &amp; picture books</text>
-    </g>
-    <ellipse cx="480" cy="524" rx="58" ry="16" fill="#f4e3c7" stroke="#d9c4a4" stroke-width="3"/>
-    <rect x="452" y="504" width="12" height="12" rx="2" fill="#e5533d"/><rect x="466" y="510" width="10" height="10" rx="2" fill="#4361ee"/><rect x="478" y="502" width="11" height="11" rx="2" fill="#ffd166"/>
-    <text x="496" y="518" font-size="12">🧸</text>
-    <g> <!-- the big UV air purifier (a real Seven Shores fixture) -->
-      <rect x="8" y="402" width="26" height="76" rx="7" fill="#f4f6fb" stroke="#c3cadb" stroke-width="3"/>
-      <rect x="13" y="410" width="16" height="26" rx="3" fill="#9ad0ec"/>
-      <circle cx="21" cy="452" r="5" fill="#06d6a0" opacity=".85"/>
-      <text x="21" y="396" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#8a94a8">UV CLEAN</text>
-    </g>
-    <g> <!-- mason-jar water station — help yourself -->
-      <rect x="430" y="400" width="60" height="10" rx="4" fill="#8a5a44"/>
-      <rect x="434" y="410" width="6" height="68" fill="#6b4230"/><rect x="480" y="410" width="6" height="68" fill="#6b4230"/>
-      <rect x="438" y="362" width="26" height="38" rx="5" fill="#dff0fa" opacity=".9" stroke="#9fc4d8" stroke-width="2.5"/>
-      <rect x="441" y="372" width="20" height="25" rx="3" fill="#bfe0f0"/>
-      <text x="451" y="356" text-anchor="middle" font-family="Arial" font-size="7" fill="#4a7a94">WATER</text>
-      <rect x="468" y="376" width="10" height="24" rx="3" fill="#e8f4fb" stroke="#9fc4d8" stroke-width="2"/>
-      <rect x="480" y="380" width="8" height="20" rx="3" fill="#e8f4fb" stroke="#9fc4d8" stroke-width="2"/>
-    </g>
-    <g> <!-- jukebox -->
-      <rect x="497" y="400" width="44" height="78" rx="12" fill="#9a68e0" stroke="#6b4a9e" stroke-width="4"/>
-      <path d="M503 416 q16 -12 32 0" stroke="#ffd166" stroke-width="4" fill="none"/>
-      <circle cx="519" cy="438" r="10" fill="#2b1d3e"/><circle cx="519" cy="438" r="4" fill="#ffd166"/>
-      <rect x="505" y="456" width="28" height="10" rx="3" fill="#ffd166"/>
-      <text x="519" y="394" text-anchor="middle" font-size="11">🎵</text>
-    </g>`;
-  }
-
   function sevenHotspots() {
     const st = GameAPI.state;
     return [
-      ifDoor("Step back onto King Street"),
+      ifDoor("Step back onto Regina Street"),
       { x: 155, emoji: "🪟", label: "Take the window seat", fn: () => {
           toast("🪟 The window seat at Seven Shores: best people-watching on King Street, warm cider optional.");
           heartBurst(inside.px, IFEET - 120);
@@ -8178,62 +5331,9 @@
     ];
   }
 
-  /* ----- inside: Willis Way Wears boutique ----- */
-  function shopInteriorSvg() {
-    const st = GameAPI.state;
-    const coll = [["uptownCap", "🧢", 596], ["tote", "👜", 655], ["scarf", "🧣", 714]];
-    let racks = "";
-    const rackCols = ["#ef476f", "#ffd166", "#06d6a0", "#4cc9f0", "#9a68e0"];
-    [[320, 0], [440, 3]].forEach(([rx, off]) => {
-      racks += `<rect x="${rx}" y="330" width="130" height="6" rx="3" fill="#9aa2b5"/><rect x="${rx + 6}" y="336" width="6" height="184" fill="#9aa2b5"/><rect x="${rx + 118}" y="336" width="6" height="184" fill="#9aa2b5"/>`;
-      for (let i = 0; i < 4; i++) {
-        const hx = rx + 18 + i * 28, c = rackCols[(off + i) % rackCols.length];
-        racks += `<path d="M${hx} 336 v8" stroke="#9aa2b5" stroke-width="3"/><rect x="${hx - 11}" y="344" width="22" height="${44 + (i % 2) * 12}" rx="5" fill="${c}" opacity=".92"/>`;
-      }
-    });
-    return `
-    <rect width="780" height="470" fill="#f7ecf5"/>
-    <rect y="470" width="780" height="170" fill="#e8d9c3"/>
-    <path d="M0 530 h780 M0 590 h780" stroke="#cbb694" stroke-width="3" opacity=".7"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.12)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="26" fill="#9a68e0">🛍️ WILLIS WAY WEARS</text>
-    <text x="390" y="68" text-anchor="middle" font-family="Arial" font-size="12" fill="#b98ad4">UPTOWN ORIGINALS · EST. WHENEVER YOU VISIT</text>
-    <rect x="36" y="180" width="96" height="290" rx="10" fill="#e0b7cf" stroke="#c48fb0" stroke-width="6"/>
-    <rect x="52" y="198" width="64" height="110" rx="6" fill="#cfe8f7" stroke="#c48fb0" stroke-width="4"/>
-    <circle cx="118" cy="345" r="6" fill="#9a68e0"/>
-    <ellipse cx="205" cy="310" rx="44" ry="96" fill="#dff0fa" stroke="#d4af37" stroke-width="8"/>
-    <path d="M185 250 q-8 40 4 84" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/>
-    ${racks}
-    <rect x="560" y="110" width="190" height="160" rx="8" fill="#fff" stroke="#d9c4a4" stroke-width="6"/>
-    <text x="655" y="136" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12" fill="#9a68e0">UPTOWN COLLECTION</text>
-    ${coll.map(([id, emoji, cx]) => st.unlocked.includes(id)
-      ? `<text x="${cx}" y="196" text-anchor="middle" font-size="30">${emoji}</text><text x="${cx}" y="224" text-anchor="middle" font-size="13" fill="#3e9e5f" font-weight="bold">✓ owned</text>`
-      : `<text x="${cx}" y="196" text-anchor="middle" font-size="26" opacity=".45">🔒</text><text x="${cx}" y="224" text-anchor="middle" font-size="11" fill="#b98ad4">buy me!</text>`).join("")}
-    <rect x="640" y="400" width="124" height="70" rx="8" fill="#e0b7cf"/>
-    <rect x="640" y="392" width="124" height="12" rx="6" fill="#c48fb0"/>
-    <rect x="672" y="352" width="58" height="40" rx="6" fill="#5d6474"/>
-    <rect x="680" y="360" width="42" height="16" rx="2" fill="#9be8c0"/>
-    <!-- chic details: pendants, mannequins, fitting room, folded table, bags, sale tag -->
-    ${[250, 400, 550].map((px) => `<rect x="${px - 2}" y="0" width="4" height="38" fill="#9aa2b5"/><circle cx="${px}" cy="48" r="12" fill="#fff" stroke="#d4af37" stroke-width="3"/><circle cx="${px}" cy="48" r="22" fill="#fff6d8" opacity=".3"/>`).join("")}
-    <g><circle cx="262" cy="330" r="10" fill="#e8c8a0"/><rect x="252" y="340" width="20" height="52" rx="8" fill="#ef476f"/><path d="M252 360 q-8 10 -4 22 M272 360 q8 10 4 22" stroke="#ef476f" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="256" y="392" width="12" height="58" fill="#9aa2b5"/><ellipse cx="262" cy="452" rx="18" ry="5" fill="#7d8494"/></g>
-    <g><circle cx="512" cy="330" r="10" fill="#e8c8a0"/><rect x="502" y="340" width="20" height="52" rx="8" fill="#4cc9f0"/><path d="M502 360 q-8 10 -4 22 M522 360 q8 10 4 22" stroke="#4cc9f0" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="506" y="392" width="12" height="58" fill="#9aa2b5"/><ellipse cx="512" cy="452" rx="18" ry="5" fill="#7d8494"/></g>
-    <rect x="576" y="296" width="66" height="174" rx="6" fill="#e0b7cf" stroke="#c48fb0" stroke-width="4"/>
-    <path d="M584 306 q8 80 0 156 M596 306 q8 80 0 156 M608 306 q8 80 0 156 M620 306 q8 80 0 156" stroke="#c48fb0" stroke-width="5" fill="none"/>
-    <rect x="576" y="288" width="66" height="16" rx="5" fill="#9a68e0"/><text x="609" y="300" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">FITTING</text>
-    <rect x="300" y="440" width="90" height="10" rx="4" fill="#c89b6c"/><rect x="306" y="450" width="8" height="44" fill="#8a6a44"/><rect x="376" y="450" width="8" height="44" fill="#8a6a44"/>
-    ${[[310, "#ffd166"], [334, "#06d6a0"], [358, "#ef476f"]].map(([fx, c]) => `<rect x="${fx}" y="430" width="22" height="10" rx="3" fill="${c}"/><rect x="${fx}" y="422" width="22" height="8" rx="3" fill="${c}" opacity=".8"/>`).join("")}
-    <path d="M620 470 h26 l-4 26 h-18 Z" fill="#9a68e0"/><path d="M626 470 q7 -10 14 0" stroke="#7b4fc0" stroke-width="3" fill="none"/><path d="M646 476 h20 l-3 20 h-14 Z" fill="#ffd166"/><path d="M650 476 q6 -8 12 0" stroke="#d9a520" stroke-width="3" fill="none"/>
-    <rect x="322" y="318" width="34" height="16" rx="4" fill="#fff" stroke="#ef476f" stroke-width="2" transform="rotate(-8 322 318)"/><text x="339" y="330" text-anchor="middle" font-size="9" font-weight="bold" fill="#ef476f" transform="rotate(-8 339 330)">SALE</text>
-    <!-- round 65: hat-box shelf + sale banner -->
-    <rect x="52" y="176" width="92" height="6" rx="3" fill="#c48fb0"/>
-    <rect x="58" y="146" width="30" height="30" rx="4" fill="#9a68e0"/><ellipse cx="73" cy="146" rx="15" ry="5" fill="#7b4fc0"/><rect x="70" y="140" width="6" height="6" rx="2" fill="#ffd166"/>
-    <rect x="96" y="156" width="26" height="20" rx="4" fill="#ffd166"/><ellipse cx="109" cy="156" rx="13" ry="4.5" fill="#d9a520"/>
-    <rect x="96" y="96" width="96" height="34" rx="6" fill="#fff" stroke="#ef476f" stroke-width="3" transform="rotate(-3 144 113)"/><text x="144" y="119" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#ef476f" transform="rotate(-3 144 113)">NEW DROP ✦</text>`;
-  }
-
   function shopHotspots() {
     return [
-      ifDoor("Step back onto King Street"),
+      ifDoor("Step back onto Willis Way"),
       { x: 205, emoji: "🪞", label: "Strike a pose", fn: () => {
           const st = GameAPI.state;
           const p = POSES[Math.floor(Math.random() * POSES.length)];
@@ -8251,94 +5351,6 @@
         } },
       { x: 700, emoji: "🛍️", label: "Shop the Collection", fn: openShop },
     ];
-  }
-
-  /* ----- inside: The Huether Hotel lobby ----- */
-  function hotelInteriorSvg() {
-    let panels = "";
-    for (let x = 20; x < 760; x += 74) panels += `<rect x="${x}" y="376" width="58" height="78" rx="5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/>`;
-    let check = "";
-    for (let yy = 0; yy < 3; yy++) for (let x = 0; x < 13; x++) if ((x + yy) % 2) check += `<rect x="${x * 60}" y="${470 + yy * 57}" width="60" height="57" fill="#c9c2b8" opacity=".5"/>`;
-    return `
-    <rect width="780" height="470" fill="#8c3b4a"/>
-    <rect y="360" width="780" height="110" fill="#6b2d3a"/>${panels}
-    <rect y="470" width="780" height="170" fill="#e8e2d8"/>${check}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.15)"/>
-    <g><rect x="386" y="0" width="5" height="46" fill="#5d4433"/>
-      <path d="M330 66 Q388 96 446 66" stroke="#c9a227" stroke-width="5" fill="none"/>
-      <circle cx="388" cy="76" r="14" fill="#ffe9a0"/><circle cx="340" cy="70" r="8" fill="#ffe9a0"/><circle cx="436" cy="70" r="8" fill="#ffe9a0"/>
-      <circle cx="388" cy="76" r="26" fill="#ffe9a0" opacity=".3"/></g>
-    <rect x="140" y="160" width="86" height="310" rx="12" fill="#c0392b" stroke="#8e2a20" stroke-width="6"/>
-    <rect x="152" y="188" width="62" height="120" rx="6" fill="#f5d9d4" stroke="#8e2a20" stroke-width="4"/>
-    <rect x="152" y="322" width="62" height="90" rx="6" fill="#a53125" stroke="#8e2a20" stroke-width="4"/>
-    <rect x="150" y="168" width="66" height="16" rx="4" fill="#fff"/><text x="183" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">PHONE</text>
-    <text x="380" y="196" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="16" fill="#e8c66a">RECEPTION</text>
-    <rect x="300" y="390" width="164" height="80" rx="8" fill="#7a5c48"/>
-    <rect x="294" y="380" width="176" height="14" rx="7" fill="#5d4433"/>
-    <ellipse cx="380" cy="374" rx="11" ry="6" fill="#ffd23e"/><circle cx="380" cy="367" r="3.5" fill="#ffd23e"/>
-    <rect x="318" y="410" width="40" height="26" rx="3" fill="#fffdf5" opacity=".9"/><rect x="404" y="410" width="40" height="26" rx="3" fill="#fffdf5" opacity=".9"/>
-    <rect x="520" y="176" width="88" height="294" rx="6" fill="#5d4433"/>
-    <rect x="527" y="184" width="36" height="280" rx="4" fill="#c9a227"/><rect x="565" y="184" width="36" height="280" rx="4" fill="#d4af37"/>
-    <path d="M545 184 v280 M583 184 v280" stroke="#a5811c" stroke-width="3"/>
-    <circle cx="564" cy="160" r="7" fill="#ffd23e"/>
-    <path d="M648 470 v-260 q0 -26 26 -26 h56 q26 0 26 26 v260 Z" fill="#3a2530"/>
-    <path d="M660 470 v-248 q0 -16 16 -16 h52 q16 0 16 16 v248 Z" fill="#ffb45e" opacity=".5"/>
-    <text x="702" y="166" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#e8c66a">THE HUETHER PUB</text>
-    <path d="M258 470 h36 l-5 30 h-26 Z" fill="#7a5c48" transform="translate(0 -30)"/>
-    <ellipse cx="276" cy="404" rx="12" ry="22" fill="#5fae54"/><ellipse cx="262" cy="412" rx="9" ry="16" fill="#6dbb60" transform="rotate(-26 262 412)"/><ellipse cx="290" cy="412" rx="9" ry="16" fill="#6dbb60" transform="rotate(26 290 412)"/>
-    <rect x="60" y="120" width="54" height="44" rx="3" fill="#5d4433"/><rect x="65" y="125" width="44" height="34" rx="2" fill="#e8dcc8"/><text x="87" y="148" text-anchor="middle" font-size="16">🍁</text>
-    <!-- grand details: concierge, key rack, rug, sconces, luggage cart, pub interior -->
-    <ellipse cx="150" cy="580" rx="110" ry="20" fill="#6b2d3a" opacity=".55"/><ellipse cx="150" cy="580" rx="80" ry="13" fill="none" stroke="#e8c66a" stroke-width="3" opacity=".5"/>
-    <g><circle cx="412" cy="336" r="13" fill="#f2c9a0"/><path d="M399 330 q13 -11 26 0 l-3 -9 q-10 -7 -20 0 Z" fill="#33303e"/><rect x="398" y="351" width="28" height="32" rx="8" fill="#33303e"/><rect x="404" y="357" width="16" height="20" rx="4" fill="#fffdf5"/><circle cx="412" cy="352" r="3" fill="#e8c66a"/></g>
-    <rect x="318" y="226" width="124" height="76" rx="5" fill="#5d4433"/><text x="380" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#e8c66a">KEYS</text>
-    ${Array.from({ length: 12 }, (_, i) => `<rect x="${326 + (i % 6) * 20}" y="${250 + Math.floor(i / 6) * 24}" width="14" height="18" rx="2" fill="#c9a227" opacity=".9"/><circle cx="${333 + (i % 6) * 20}" cy="${256 + Math.floor(i / 6) * 24}" r="2" fill="#5d4433"/>`).join("")}
-    ${[250, 640].map((sx) => `<path d="M${sx - 10} 210 q10 -18 20 0 q-4 10 -10 10 q-6 0 -10 -10 Z" fill="#ffe9a0"/><circle cx="${sx}" cy="212" r="20" fill="#ffe9a0" opacity=".22"/>`).join("")}
-    <g><rect x="462" y="430" width="64" height="10" rx="4" fill="#7a5c48"/><path d="M466 430 L466 380 q0 -8 8 -8 M522 430 L522 380 q0 -8 -8 -8" stroke="#c9a227" stroke-width="5" fill="none"/><circle cx="472" cy="446" r="7" fill="#33303e"/><circle cx="516" cy="446" r="7" fill="#33303e"/><rect x="470" y="404" width="48" height="26" rx="4" fill="#a5713b"/><path d="M470 414 h48" stroke="#7a5c48" stroke-width="3"/><rect x="486" y="392" width="16" height="12" rx="3" fill="#7a5c48"/></g>
-    <rect x="664" y="380" width="84" height="12" rx="4" fill="#5d4433"/>
-    ${[676, 700, 724].map((bx) => `<rect x="${bx}" y="352" width="10" height="28" rx="3" fill="#3e6b4f"/><rect x="${bx + 2}" y="344" width="6" height="10" rx="2" fill="#3e6b4f"/>`).join("")}
-    <circle cx="686" cy="480" r="12" fill="#7a5c48"/><circle cx="726" cy="480" r="12" fill="#7a5c48"/>
-    <!-- round 65: heritage poster + flower console -->
-    <rect x="460" y="160" width="52" height="70" rx="4" fill="#5d4433"/><rect x="466" y="166" width="40" height="58" rx="2" fill="#e8dcc8"/><text x="486" y="192" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#8e2a20">EST.</text><text x="486" y="208" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#8e2a20">1855</text><path d="M472 216 h28" stroke="#c9a227" stroke-width="2"/>
-    <!-- round 82: the REAL brewery cavern — vaulted stone ceiling, semicircular arched entrance, uncovered 1961 -->
-    <g>
-      <path d="M46 360 V244 A44 44 0 0 1 134 244 V360 Z" fill="#8d8577" stroke="#6e675c" stroke-width="4"/>
-      <path d="M56 360 V248 A34 34 0 0 1 124 248 V360 Z" fill="#2e2a26"/>
-      <path d="M60 262 q30 -18 60 0 M62 282 q28 -14 56 0 M64 302 q26 -12 52 0 M66 322 q24 -10 48 0" stroke="#57504a" stroke-width="2.5" fill="none" opacity=".85"/>
-      <path d="M50 244 A40 40 0 0 1 130 244" stroke="#a39a8a" stroke-width="3" fill="none" opacity=".7"/>
-      <rect x="44" y="192" width="92" height="17" rx="3" fill="#5d4433" stroke="#c9a227" stroke-width="1.5"/>
-      <text x="90" y="204" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c66a">BREWERY CAVERN · 1842</text>
-      <text x="90" y="382" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#e8dcc8" opacity=".9">vaulted stone ceiling · uncovered 1961</text>
-    </g>
-    <rect x="52" y="428" width="84" height="8" rx="3" fill="#5d4433"/><rect x="58" y="436" width="7" height="34" fill="#5d4433"/><rect x="127" y="436" width="7" height="34" fill="#5d4433"/>
-    <path d="M76 428 h36 l-5 -18 h-26 Z" fill="#c0392b" opacity="0"/><ellipse cx="94" cy="414" rx="17" ry="10" fill="#e5533d"/><circle cx="84" cy="410" r="5" fill="#ffd166"/><circle cx="96" cy="406" r="5" fill="#ef476f"/><circle cx="105" cy="411" r="5" fill="#fff"/><path d="M700 100 q10 -12 22 0" stroke="#c9a227" stroke-width="0" fill="none"/>
-    <!-- round 103: the Café 1842 standing board, by the lobby -->
-    <g>
-      <path d="M234 560 L239 498 L255 498 L260 560 Z" fill="#5d4433"/>
-      <rect x="237" y="502" width="20" height="40" rx="2" fill="#3e2f23" stroke="#c9a227" stroke-width="1.3"/>
-      <text x="247" y="517" text-anchor="middle" font-size="9">☕</text>
-      <text x="247" y="528" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="5.5" fill="#e8c66a">CAFÉ</text>
-      <text x="247" y="536" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="6" fill="#e8c66a">1842</text>
-      <text x="247" y="574" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#6b2d3a">espresso &amp; pastries</text>
-    </g>
-    <!-- round 133: the real name-change lineage + the 1880s golden age, on the lobby walls -->
-    <g>
-      <rect x="152" y="30" width="176" height="104" rx="6" fill="#5d4433" stroke="#c9a227" stroke-width="2.5"/>
-      <text x="240" y="48" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c66a">THE HUETHER THROUGH THE YEARS</text>
-      <text x="240" y="62" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1842 · REBSCHER'S BREWERY ON SNIDER LAND</text>
-      <text x="240" y="74" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1855 · FIRST HOTEL · 1870 MAIN BUILDING</text>
-      <text x="240" y="86" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1911 EWALD HOUSE · 1934 HOTEL KENT</text>
-      <text x="240" y="98" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">1987 HUETHER AGAIN · HERITAGE 1988</text>
-      <text x="240" y="122" text-anchor="middle" font-size="10">🏛️</text>
-    </g>
-    <g>
-      <rect x="622" y="30" width="148" height="104" rx="6" fill="#5d4433" stroke="#c9a227" stroke-width="2.5"/>
-      <text x="696" y="48" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="8" fill="#e8c66a">THE GOLDEN AGE · 1880s</text>
-      <text x="696" y="62" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">40 WELL-LIT ROOMS</text>
-      <text x="696" y="74" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">SEVEN PARLOURS · $1 A NIGHT</text>
-      <text x="696" y="86" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">MANSARD ROOF · IRON CRESTING</text>
-      <text x="696" y="98" text-anchor="middle" font-family="Arial" font-size="6" fill="#e8dcc8">BALCONIES OVER KING &amp; PRINCESS</text>
-      <text x="696" y="122" text-anchor="middle" font-size="10">🛏️</text>
-    </g>`;
   }
 
   function hotelHotspots() {
@@ -8402,70 +5414,6 @@
     ];
   }
 
-  /* ----- inside: the Abraham Erb Grist Mill ----- */
-  function millInteriorSvg() {
-    let stones = "";
-    for (let y = 20; y < 460; y += 56) for (let x = (y / 56 % 2) * 44 - 44; x < 780; x += 88)
-      stones += `<rect x="${x}" y="${y}" width="84" height="52" rx="6" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="3"/>`;
-    let planks = "";
-    for (let x = 0; x < 780; x += 90) planks += `<path d="M${x} 470 v170" stroke="#8a6a44" stroke-width="4" opacity=".7"/>`;
-    return `
-    <rect width="780" height="470" fill="#d8cfc0"/>${stones}
-    <rect y="470" width="780" height="170" fill="#b08a5e"/>${planks}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.14)"/>
-    <rect x="330" y="60" width="120" height="90" rx="8" fill="#fff" stroke="#8a6a44" stroke-width="7"/>
-    <rect x="342" y="72" width="96" height="66" fill="#cfe8f7"/>
-    <polygon points="342,138 438,138 470,300 380,300" fill="#fff6d8" opacity=".35"/>
-    <g transform="translate(170 300)"><g class="wheel">
-      <circle r="118" fill="none" stroke="#8a5a44" stroke-width="16"/>
-      <circle r="118" fill="none" stroke="#6b4230" stroke-width="4" opacity=".5"/>
-      ${Array.from({ length: 8 }, (_, i) => `<rect x="-5" y="-118" width="10" height="236" rx="5" fill="#8a5a44" transform="rotate(${i * 22.5})"/>`).join("")}
-      ${Array.from({ length: 16 }, (_, i) => `<rect x="-9" y="-130" width="18" height="16" rx="3" fill="#6b4230" transform="rotate(${i * 22.5})"/>`).join("")}
-      <circle r="20" fill="#5d4433"/><circle r="8" fill="#8a5a44"/>
-    </g></g>
-    <rect x="380" y="470" width="180" height="18" rx="6" fill="#8a6a44"/>
-    <ellipse cx="470" cy="452" rx="72" ry="26" fill="#9aa2b5" stroke="#6f7787" stroke-width="5"/>
-    <ellipse cx="470" cy="432" rx="58" ry="22" fill="#b8bfc9" stroke="#8a92a2" stroke-width="4"/>
-    <circle cx="470" cy="430" r="7" fill="#5d6474"/>
-    <rect x="528" y="414" width="46" height="9" rx="4" fill="#7a5c48" transform="rotate(-14 528 414)"/>
-    <path d="M596 470 q-8 -66 22 -74 q34 -6 36 30 q2 44 -58 44 Z" fill="#d9c49a" stroke="#b09a6a" stroke-width="4"/>
-    <text x="622" y="440" text-anchor="middle" font-size="14">🌾</text>
-    <g><ellipse cx="700" cy="404" rx="34" ry="10" fill="#a5713b"/><rect x="666" y="404" width="68" height="66" fill="#b5824a"/><ellipse cx="700" cy="470" rx="34" ry="10" fill="#a5713b"/><path d="M672 410 v60 M700 414 v62 M728 410 v60" stroke="#8a5a2e" stroke-width="3"/></g>
-    <g><ellipse cx="636" cy="440" rx="26" ry="8" fill="#a5713b"/><rect x="610" y="440" width="52" height="50" fill="#b5824a"/><ellipse cx="636" cy="490" rx="26" ry="8" fill="#a5713b"/><path d="M616 446 v44 M636 448 v46 M656 446 v44" stroke="#8a5a2e" stroke-width="3"/></g>
-    <path d="M40 470 q30 -40 80 -34 M60 470 q24 -28 60 -24" stroke="#d9c49a" stroke-width="8" fill="none" opacity=".8"/>
-    <!-- mill details: creek + splash, chute, ladder, lanterns, extra sacks, tools -->
-    <path d="M40 500 q130 -26 260 0 q60 12 120 4" stroke="#7fc8e8" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>
-    <path d="M70 496 q40 -8 80 0 M200 500 q50 -8 90 2" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
-    <circle cx="150" cy="424" r="4" fill="#a8d8ea"/><circle cx="168" cy="438" r="3" fill="#a8d8ea"/><circle cx="196" cy="428" r="3.5" fill="#a8d8ea"/><circle cx="182" cy="414" r="2.5" fill="#a8d8ea"/>
-    <path d="M40 300 L120 260 M40 340 L120 300" stroke="#6b4230" stroke-width="10" stroke-linecap="round"/>
-    <rect x="386" y="150" width="14" height="150" rx="4" fill="#8a6a44" transform="rotate(18 393 150)"/>
-    <path d="M352 150 L392 150 L382 176 L362 176 Z" fill="#a5713b"/>
-    <g><rect x="742" y="200" width="6" height="270" fill="#8a6a44"/><rect x="762" y="200" width="6" height="270" fill="#8a6a44"/>${[230, 268, 306, 344, 382, 420].map((ly) => `<rect x="742" y="${ly}" width="26" height="6" fill="#8a6a44"/>`).join("")}</g>
-    ${[300, 560].map((lx) => `<rect x="${lx}" y="140" width="4" height="26" fill="#5d4433"/><rect x="${lx - 8}" y="166" width="20" height="24" rx="4" fill="#ffd166" stroke="#8a6a44" stroke-width="3"/><circle cx="${lx + 2}" cy="178" r="16" fill="#ffe9a0" opacity=".25"/>`).join("")}
-    <path d="M250 470 q-6 -50 18 -56 q26 -4 26 28 q0 28 -44 28 Z" fill="#d9c49a" stroke="#b09a6a" stroke-width="4"/>
-    <path d="M282 470 q-4 -36 14 -40 q18 -2 18 20 q0 20 -32 20 Z" fill="#cbb27f" stroke="#b09a6a" stroke-width="3"/>
-    <path d="M300 240 l0 60 M292 246 l16 0 M294 254 l12 0" stroke="#7a5c48" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="430" cy="400" r="3" fill="#fff" opacity=".5"/><circle cx="452" cy="388" r="2.5" fill="#fff" opacity=".45"/><circle cx="500" cy="396" r="3" fill="#fff" opacity=".4"/>
-    <!-- round 131: the real history, on the walls -->
-    <g>
-      <rect x="44" y="44" width="240" height="96" rx="6" fill="#5d4433" stroke="#8a6a44" stroke-width="3"/>
-      <text x="164" y="62" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THE REPLICA RAISED 1997 · CAROLINE ST N</text>
-      <text x="164" y="78" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">1840s hand-hewn elm, cherry &amp; maple</text>
-      <text x="164" y="90" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">field stones · basswood tables · donated ≈ $50,000</text>
-      <text x="164" y="102" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">weddings · events · photo shoots · heritage tours</text>
-      <text x="164" y="126" text-anchor="middle" font-size="11">🌾</text>
-    </g>
-    <g>
-      <rect x="480" y="44" width="260" height="92" rx="6" fill="#5d4433" stroke="#8a6a44" stroke-width="3"/>
-      <text x="610" y="62" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THE ORIGINAL MILL · 1816</text>
-      <text x="610" y="76" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">King St, north of the Public Square</text>
-      <text x="610" y="88" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">where Abe Erb brews today</text>
-      <text x="610" y="100" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2ead6">18-ft wheel on Beaver Creek — now Laurel Creek</text>
-      <text x="610" y="118" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffd166">Snider family · four generations · 1829–late 1920s</text>
-    </g>
-    <text x="170" y="444" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5d4433">12-FT WATER WHEEL · THE ORIGINAL TURNED 18 FT</text>`;
-  }
-
   function millHotspots() {
     return [
       ifDoor("Step back into Waterloo Park"),
@@ -8500,58 +5448,6 @@
 
   /* ----- riding the ION light rail ----- */
   let railRide = false;
-
-  function ionSceneryTile(ox) {
-    return `<g transform="translate(${ox} 0)">
-      <rect x="0" y="100" width="780" height="180" fill="#cfe8f7"/>
-      <circle cx="140" cy="130" r="16" fill="#ffd166"/>
-      <ellipse cx="420" cy="128" rx="30" ry="10" fill="#fff" opacity=".9"/>
-      <ellipse cx="650" cy="146" rx="24" ry="8" fill="#fff" opacity=".8"/>
-      <rect x="40" y="180" width="70" height="100" fill="#e8b4a0"/><rect x="52" y="192" width="14" height="14" fill="#fff" opacity=".8"/><rect x="78" y="192" width="14" height="14" fill="#fff" opacity=".8"/><rect x="52" y="216" width="14" height="14" fill="#fff" opacity=".8"/><rect x="78" y="216" width="14" height="14" fill="#fff" opacity=".8"/>
-      <rect x="130" y="160" width="56" height="120" fill="#b8c8dd"/><rect x="140" y="172" width="10" height="10" fill="#fff" opacity=".7"/><rect x="160" y="172" width="10" height="10" fill="#fff" opacity=".7"/><rect x="140" y="196" width="10" height="10" fill="#fff" opacity=".7"/><rect x="160" y="196" width="10" height="10" fill="#fff" opacity=".7"/>
-      <rect x="250" y="200" width="90" height="80" fill="#d9c49a"/><path d="M244 200 L295 172 L346 200 Z" fill="#8a5a44"/>
-      <circle cx="410" cy="230" r="34" fill="#5fae54"/><rect x="404" y="240" width="12" height="40" fill="#8d5b4c"/>
-      <rect x="470" y="176" width="64" height="104" fill="#a5715b"/><rect x="482" y="190" width="12" height="12" fill="#fff" opacity=".8"/><rect x="506" y="190" width="12" height="12" fill="#fff" opacity=".8"/>
-      <circle cx="600" cy="236" r="30" fill="#6dbb60"/><rect x="595" y="244" width="10" height="36" fill="#8d5b4c"/>
-      <rect x="660" y="190" width="80" height="90" fill="#e4eede"/><rect x="674" y="204" width="14" height="14" fill="#fff" opacity=".8"/><rect x="704" y="204" width="14" height="14" fill="#fff" opacity=".8"/>
-      <rect x="0" y="280" width="780" height="30" fill="#8fd07c"/>
-    </g>`;
-  }
-
-  function ionInteriorSvg() {
-    const night = GameAPI.state.night;
-    const sky = night ? "#2b3a67" : null;
-    return `
-    <rect width="780" height="640" fill="#eef1f8"/>
-    <rect y="96" width="780" height="10" fill="#4361ee"/>
-    <defs><clipPath id="ionwin">
-      <rect x="56" y="130" width="196" height="160" rx="12"/>
-      <rect x="292" y="130" width="196" height="160" rx="12"/>
-      <rect x="528" y="130" width="196" height="160" rx="12"/>
-    </clipPath></defs>
-    <g clip-path="url(#ionwin)"><g class="ion-scenery">
-      ${sky ? `<rect x="0" y="100" width="1560" height="210" fill="#2b3a67"/><circle cx="500" cy="140" r="12" fill="#fff8d6"/>` : ""}
-      ${ionSceneryTile(0)}${ionSceneryTile(780)}
-    </g></g>
-    <rect x="56" y="130" width="196" height="160" rx="12" fill="none" stroke="#c3cadb" stroke-width="7"/>
-    <rect x="292" y="130" width="196" height="160" rx="12" fill="none" stroke="#c3cadb" stroke-width="7"/>
-    <rect x="528" y="130" width="196" height="160" rx="12" fill="none" stroke="#c3cadb" stroke-width="7"/>
-    <text x="390" y="66" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#4361ee">🚊 ION LIGHT RAIL</text>
-    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-size="12" fill="#7d8aa8">WATERLOO PUBLIC SQUARE STATION · NORTHBOUND · OPENED 2019</text>
-    <rect x="18" y="330" width="10" height="230" rx="5" fill="#9aa2b5"/><circle cx="23" cy="322" r="10" fill="#b8bfc9"/>
-    <rect x="752" y="330" width="10" height="230" rx="5" fill="#9aa2b5"/><circle cx="757" cy="322" r="10" fill="#b8bfc9"/>
-    <rect x="0" y="440" width="780" height="26" rx="10" fill="#4361ee"/>
-    ${Array.from({ length: 8 }, (_, i) => `<rect x="${20 + i * 96}" y="466" width="72" height="46" rx="10" fill="#3a51d4"/>`).join("")}
-    <rect y="512" width="780" height="128" fill="#dfe3ee"/>
-    <path d="M0 512 h780" stroke="#c3cadb" stroke-width="4"/>
-    <!-- ION details: route map, next-stop board, doors, strap handles, ceiling lights -->
-    <rect x="56" y="112" width="668" height="5" rx="2" fill="#c3cadb"/>
-    ${Array.from({ length: 9 }, (_, i) => `<circle cx="${86 + i * 76}" cy="114" r="${i === 4 ? 6 : 4}" fill="${i === 4 ? "#4361ee" : "#9aa2b5"}"/>`).join("")}
-    <rect x="290" y="20" width="200" height="26" rx="6" fill="#1d2433"/><text x="390" y="38" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#ffb45e">NEXT STOP: EVERYWHERE</text>
-    ${[8, 732].map((dx) => `<rect x="${dx}" y="120" width="40" height="392" rx="6" fill="#dfe3ee" stroke="#c3cadb" stroke-width="3"/><rect x="${dx + 8}" y="150" width="24" height="90" rx="8" fill="#bcd9ea"/><rect x="${dx + 4}" y="300" width="32" height="6" rx="3" fill="#9aa2b5"/><circle cx="${dx + 20}" cy="136" r="5" fill="#06d6a0"/>`).join("")}
-    ${[40, 270, 390, 510, 740].map((sx) => `<rect x="${sx - 1.5}" y="116" width="3" height="34" fill="#9aa2b5"/><circle cx="${sx}" cy="160" r="10" fill="none" stroke="#9aa2b5" stroke-width="4"/>`).join("")}
-    ${[180, 600].map((lx) => `<rect x="${lx - 60}" y="100" width="120" height="7" rx="3" fill="#fff" opacity=".9"/><rect x="${lx - 60}" y="107" width="120" height="4" rx="2" fill="#eef1f8"/>`).join("")}`;
-  }
 
   function ionHotspots() {
     if (railRide) return [];
@@ -8903,94 +5799,11 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function cityhallSvg() {
-    const chair = (cx, mayor) => `
-      <rect x="${cx - (mayor ? 17 : 13)}" y="${mayor ? 352 : 362}" width="${mayor ? 34 : 26}" height="${mayor ? 58 : 48}" rx="7" fill="${mayor ? "#7a4b2a" : "#3d5a80"}" stroke="rgba(0,0,0,.2)" stroke-width="2"/>`;
-    const councillor = (cx) => `
-      <circle cx="${cx}" cy="384" r="9" fill="#f2c39b"/>
-      <path d="M${cx - 12} 412 q0 -18 12 -18 q12 0 12 18 Z" fill="#415a77"/>`;
-    return `
-    <rect width="780" height="560" fill="#8a6a48"/>
-    ${Array.from({ length: 12 }, (_, i) => `<path d="M${i * 66} 0 V430" stroke="rgba(74,54,38,.35)" stroke-width="3"/>`).join("")}
-    <rect y="424" width="780" height="10" fill="#5d4433"/>
-    <rect y="434" width="780" height="126" fill="#6b4f33"/>
-    <rect y="520" width="780" height="120" fill="#9c5a5a"/>
-    <path d="M0 528 H780" stroke="#7d4444" stroke-width="4"/>
-    <!-- door, window and the service-counter plaque -->
-    <rect x="58" y="416" width="52" height="104" rx="5" fill="#4a3626" stroke="#3a2a1c" stroke-width="3"/>
-    <circle cx="100" cy="470" r="3.5" fill="#ffd166"/>
-    <rect x="96" y="180" width="110" height="110" rx="6" fill="#cfe8f7" stroke="#5d4433" stroke-width="5"/>
-    <path d="M151 180 V290 M96 235 H206" stroke="#5d4433" stroke-width="3"/>
-    ${ifWeatherBits(100, 184, 102, 102)}
-    <rect x="96" y="312" width="126" height="64" rx="6" fill="#f4f1e8" stroke="#5d4433" stroke-width="3"/>
-    <text x="159" y="330" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#37474f">SERVICE COUNTERS</text>
-    <text x="159" y="345" text-anchor="middle" font-family="Arial" font-size="8" fill="#5a6273">MON–FRI · 8:30–4:30</text>
-    <text x="159" y="360" text-anchor="middle" font-family="Arial" font-size="7" fill="#8a6a52">drop box: William St side</text>
-    <!-- chamber sign + clock -->
-    <rect x="268" y="196" width="244" height="40" rx="9" fill="#37474f" stroke="#c9a227" stroke-width="2"/>
-    <text x="390" y="214" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#ffd166">WATERLOO CITY HALL</text>
-    <text x="390" y="229" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#cfd8e3">COUNCIL CHAMBER · 100 REGINA ST S</text>
-    <circle cx="390" cy="126" r="26" fill="#f6f2e6" stroke="#5d4433" stroke-width="4"/>
-    <path d="M390 126 V108 M390 126 L402 132" stroke="#33424e" stroke-width="3" stroke-linecap="round"/>
-    <!-- flags: Canada and Ontario flanking the dais -->
-    <rect x="238" y="252" width="4" height="164" fill="#7d8a99"/>
-    <rect x="242" y="256" width="46" height="28" fill="#fff"/>
-    <rect x="242" y="256" width="12" height="28" fill="#d52b1e"/>
-    <rect x="276" y="256" width="12" height="28" fill="#d52b1e"/>
-    <text x="265" y="276" text-anchor="middle" font-size="12">🍁</text>
-    <rect x="538" y="252" width="4" height="164" fill="#7d8a99"/>
-    <rect x="542" y="256" width="46" height="28" fill="#fff"/>
-    <rect x="542" y="256" width="46" height="11" fill="#d52b1e"/>
-    <circle cx="565" cy="275" r="5" fill="#d52b1e" opacity=".85"/>
-    <!-- dais: platform, chairs, crest, councillors, curved table -->
-    <rect x="150" y="486" width="480" height="36" rx="6" fill="#7a5c48"/>
-    <rect x="150" y="486" width="480" height="6" fill="#8a6a52"/>
-    ${chair(230)}${chair(286)}${chair(342)}${chair(390, true)}${chair(438)}${chair(494)}${chair(550)}
-    <circle cx="390" cy="368" r="10" fill="#c9a227"/><text x="390" y="373" text-anchor="middle" font-size="10">🍁</text>
-    ${councillor(286)}${councillor(438)}${councillor(550)}
-    <path d="M182 452 Q390 414 598 452 L598 470 Q390 432 182 470 Z" fill="#6b4f33" stroke="#4a3626" stroke-width="3"/>
-    <rect x="378" y="424" width="24" height="8" rx="3" fill="#8a5a44"/>
-    <rect x="386" y="430" width="8" height="12" rx="2" fill="#6b4f33"/>
-    <!-- podium with the city crest -->
-    <rect x="152" y="420" width="42" height="66" rx="5" fill="#5d4433" stroke="#4a3626" stroke-width="3"/>
-    <path d="M152 420 L194 420 L188 408 L158 408 Z" fill="#6b4f33"/>
-    <circle cx="173" cy="446" r="9" fill="#c9a227"/>
-    <path d="M186 408 q10 -14 22 -16" stroke="#414a5c" stroke-width="3" fill="none"/>
-    <circle cx="210" cy="390" r="4" fill="#414a5c"/>
-    <!-- public gallery -->
-    <rect x="612" y="336" width="156" height="8" rx="3" fill="#4a3626"/>
-    ${[620, 658, 696, 734, 762].map((px) => `<rect x="${px}" y="336" width="5" height="56" fill="#4a3626"/>`).join("")}
-    <rect x="622" y="356" width="136" height="10" rx="3" fill="#7a5c48"/>
-    <rect x="622" y="376" width="136" height="10" rx="3" fill="#7a5c48"/>
-    <rect x="612" y="392" width="156" height="12" rx="4" fill="#5d4433"/>
-    <rect x="620" y="404" width="10" height="116" fill="#4a3626"/>
-    <rect x="752" y="404" width="10" height="116" fill="#4a3626"/>
-    <!-- round 132: the real City Hall facts, on the walls -->
-    <g>
-      <rect x="44" y="48" width="204" height="112" rx="6" fill="#37474f" stroke="#c9a227" stroke-width="2.5"/>
-      <text x="146" y="68" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#ffd166">COUNCIL CHAMBERS · 3RD FLOOR</text>
-      <text x="146" y="84" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">COUNCIL MEETS MOST MONDAYS</text>
-      <text x="146" y="96" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">MEETINGS OPEN TO EVERYONE</text>
-      <text x="146" y="108" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">GALLERY SEATING · FREE PARKING</text>
-      <text x="146" y="120" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">SERVICE COUNTERS ☎ 519-886-1550</text>
-      <text x="146" y="140" text-anchor="middle" font-size="10">🏛️</text>
-    </g>
-    <g>
-      <rect x="532" y="48" width="204" height="112" rx="6" fill="#37474f" stroke="#c9a227" stroke-width="2.5"/>
-      <text x="634" y="68" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8.5" fill="#ffd166">THE BUILDING</text>
-      <text x="634" y="84" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">CITY HALL BUILT 1987</text>
-      <text x="634" y="96" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">GREEN ROOF SINCE 2005</text>
-      <text x="634" y="108" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">FIRST TOWN HALL · 1873 VICTORIAN</text>
-      <text x="634" y="120" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#cfd8e3">WHERE MARSLAND CENTRE STANDS NOW</text>
-      <text x="634" y="140" text-anchor="middle" font-size="10">🍁</text>
-    </g>`;
-  }
-
   function cityhallHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [
-      ifDoor("Step back onto Public Square"),
+      ifDoor("Step back onto Regina Street"),
       spot(145, "📋", "Read the service-counter plaque", () => {
         toast("📋 The plaque: service counters open Monday to Friday, 8:30 to 4:30 — customer service ☎ 519-886-1550 — and the secure drop box on the William Street side never sleeps.");
         beep(500, 0.06);
@@ -9073,10 +5886,10 @@
       const films = princessData.today.twin.films || [];
       if (films.length) lines = films.slice(0, 3).map((f) => (f.title || "").toUpperCase() + "  " + (f.times || []).map((t) => t.replace(":00", "")).join(" · "));
     } catch (e) { /* fallback line stands */ }
-    const step = 34 / lines.length;
+    const step = 30 / lines.length;
     return `<g font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-weight="bold" fill="#23181a">${lines.map((l, i) => {
-      const size = Math.min(step * 0.84, 208 / (l.length * 0.5));
-      return `<text x="5985.5" y="${(368 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
+      const size = Math.min(step * 0.84, 122 / (l.length * 0.5));
+      return `<text x="6445" y="${(397 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
     }).join("")}</g>`;
   }
 
@@ -9086,7 +5899,7 @@
     if (first) { st.done.kioskGuide = true; GameAPI.save(); addCoins(2); sfx.buy(); }
     showModal(`<div class="result"><div class="big-emoji">🧭🗺️</div>
       <h2>King St N Directory — Walking Guide</h2>
-      <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. Walk it south and you'll end up at the Huether (59), the Public Square (75) and the ION.</p>
+      <p class="mini-sub">The BIA kiosk on the sidewalk: Uptown Waterloo's north main street, one stroll at a time. This is the even-numbered side of King; take any zebra crossing for the odd numbers, like the Huether (59), the Old Post Office (35), the Public Square and the ION.</p>
       <p class="tiny">NORTH END (King St N): Second Cup Café 255 (Uptown's first, opened April 2, 2026) · Morty's Pub 272 (famous wings since 1981) · Plutus Greek 247 (scratch-made Greek food, same plaza by Central St) · Ethel's Lounge 114 · Roost 85 · Midnight Run 84 · <b>Huether Hotel 59</b> (est. 1855) & Café 1842 · Gold Crown Brewery 71 · Crown Bar & Social 56 (was The Drink Uptown) · Snow Day Bingsu 57 · Grillies 50 (open 24/7) · Hop House 49 · White Rabbit PH 47 · <b>Princess Twin 46</b> (renovated 2026 — rocker seats, 26-ft screens) & Princess Café · Poppy's Bagel 35 · Old Firehall 35 · Old Post Office 35 (1913) · Kindred Spirit 34 · Carry-On Comics & Books 32 (since 1980) · Katsuya 23 · Champa 21 · Ajisen Ramen 15 · Tim Hortons 109 · Old Goat Books 8 William St E</p>
       <p class="tiny">CENTRE: Watami 14 · Lost Vessel 13 · Daldongnae 51 · Caesar Bar 90 · Pur & Simple 2 (corner of King & Erb) · Madras Social 8 Erb St W (South Indian kitchen &amp; bar, just off King, opened Sept 20, 2026)</p>
       <p class="tiny">KING ST S: Luster & Oak 2 (vintage & consignment) · Abe Erb 15 (named for Waterloo's founder) · Famoso 15 · Rosie's Burgers 15 Unit 5 (smash burgers, opened Jan 17, 2026) · Crystal Palace 16 · Café 22 22 · Empress of India 34 · Harmony Jewelry 42 · McCabe's Irish Pub 44 · Beertown Public House 75 · Piper Arms 75 · Nougat Bakery 75 · Lee &amp; Me Boutique 75 (entrance via Willis Way) · Fuwa Fuwa 80 · The Bingsu 92 · Words Worth Books 96 (since 1984) · Duke of Wellington 100 · Pilot Coffee 114 · <b>Starbucks 95</b> (Unit C111) & Channer's 95 (C105) · Cinnaholic 130 · Hanoi Viet 130 · Bauer Bakery 187</p>
@@ -9163,123 +5976,6 @@
       }
     });
     $("#rok").addEventListener("click", closeModal);
-  }
-
-  /* the lobby interior — listings board, posters, popcorn, velvet ropes */
-  function princessTwinSvg() {
-    let boardLines = "";
-    try {
-      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
-      films.slice(0, 2).forEach((f, i) => {
-        const y = 216 + i * 58;
-        boardLines += `<text x="252" y="${y}" font-family="Arial" font-weight="bold" font-size="10" fill="#ffd166">${f.title}</text>`;
-        boardLines += `<text x="252" y="${y + 15}" font-family="Arial" font-size="8.5" fill="#fff">🕐 ${(f.times || []).join("  ·  ")}</text>`;
-        if (f.rating) boardLines += `<text x="452" y="${y}" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9" fill="#ef8fa3">${f.rating}</text>`;
-      });
-    } catch (e) { boardLines = ""; }
-    let bulbs = "";
-    for (let i = 0; i < 9; i++) bulbs += `<circle class="marquee-bulb" cx="${246 + i * 26}" cy="150" r="2.2" fill="#ffe9a0" style="animation-delay:${(-(i * 0.2)).toFixed(2)}s"/>`;
-    let carpet = "";
-    for (let i = 0; i < 8; i++) carpet += `<path d="M${60 + i * 95} 560 L${110 + i * 95} 470" stroke="rgba(255,209,102,.14)" stroke-width="3"/>`;
-    /* round 88: the poster cases turn nightly with the REAL listings — titles,
-       ratings and showtimes are generated from princessData (live from
-       showtimes.json, offline fallback embedded), never hardcoded. */
-    let posterHTML = "";
-    try {
-      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
-      const emo = (t) => (/dune|desert|sand|arrakeen/i.test(t) ? "🏜️" : /muppet|christmas|carol/i.test(t) ? "🎭" : /debut|musical|stage|theatre/i.test(t) ? "🎭" : "🎬");
-      const f0 = films[0], f1 = films[1];
-      posterHTML = `
-      <rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/>
-      <rect x="496" y="172" width="100" height="120" rx="4" fill="url(#posterGrad)"/>
-      <defs><linearGradient id="posterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a3e"/><stop offset="1" stop-color="#5a3a1e"/></linearGradient></defs>
-      ${f0
-        ? `<text x="546" y="224" text-anchor="middle" font-size="28">${emo(f0.title || "")}</text>
-      <text x="546" y="252" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff" textLength="92" lengthAdjust="spacingAndGlyphs">${(f0.title || "TONIGHT").toUpperCase()}</text>
-      <text x="546" y="268" text-anchor="middle" font-family="Arial" font-size="6" fill="#ffe9a0" textLength="92" lengthAdjust="spacingAndGlyphs">${(f0.times || []).slice(0, 3).join(" · ")}</text>
-      ${f0.rating ? `<text x="546" y="282" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">RATED ${f0.rating}</text>` : ""}`
-        : `<text x="546" y="240" text-anchor="middle" font-size="28">🎬</text>`}
-      <text x="546" y="308" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">TONIGHT</text>
-      <text x="546" y="322" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#f2d9c8">THE TWIN · 46 KING ST N</text>
-      <rect x="620" y="180" width="90" height="130" rx="6" fill="#1e3d2f" stroke="#7a5c48" stroke-width="4"/>
-      ${f1
-        ? `<text x="665" y="228" text-anchor="middle" font-size="22">${emo(f1.title || "")}</text>
-      <text x="665" y="258" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#ffd166" textLength="82" lengthAdjust="spacingAndGlyphs">${(f1.title || "").toUpperCase()}</text>
-      <text x="665" y="274" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#f2d9c8" textLength="82" lengthAdjust="spacingAndGlyphs">${(f1.times || []).slice(0, 2).join(" · ")}</text>`
-        : `<text x="665" y="238" text-anchor="middle" font-size="20">🎟️</text>
-      <text x="665" y="264" text-anchor="middle" font-family="Arial" font-size="6.5" fill="#ffd166">SEE THE BOARD</text>`}
-      <text x="665" y="322" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">${f1 ? "ALSO TONIGHT" : "LISTINGS BOARD →"}</text>`;
-    } catch (e) {
-      posterHTML = `<rect x="486" y="160" width="120" height="170" rx="6" fill="#1e1520" stroke="#7a5c48" stroke-width="4"/><text x="546" y="250" text-anchor="middle" font-size="28">🎬</text><text x="546" y="300" text-anchor="middle" font-family="Arial" font-size="8" fill="#ffd166">TONIGHT</text>`;
-    }
-    return `
-    <rect width="780" height="470" fill="#4a2230"/>
-    <rect width="780" height="24" fill="#2b1d3a"/>
-    <rect y="470" width="780" height="170" fill="#5a1f2d"/>
-    ${carpet}
-    <path d="M0 464 H780" stroke="#ffd166" stroke-width="3" opacity=".5"/>
-    <text x="390" y="64" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="#ffd166">🎬 PRINCESS TWIN</text>
-    <text x="390" y="88" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#f2d9c8">46 KING ST N · THE TWIN SINCE JAN 2005 · ORIGINAL PRINCESS EST. 1985</text>
-    <!-- ceiling string lights -->
-    <path d="M20 108 Q390 138 760 108" stroke="#7a5c48" stroke-width="2" fill="none"/>
-    ${Array.from({ length: 13 }, (_, i) => `<circle cx="${40 + i * 58}" cy="${112 + Math.sin((i / 12) * Math.PI) * 24}" r="3" fill="#ffe9a0" opacity=".9"/>`).join("")}
-    <!-- door -->
-    <rect x="48" y="330" width="56" height="230" rx="6" fill="#7a1f2b" stroke="#ffd166" stroke-width="3"/>
-    <rect x="56" y="348" width="40" height="90" rx="4" fill="#2b1d3a"/>
-    <circle cx="94" cy="452" r="3.5" fill="#ffd166"/>
-    <!-- box office -->
-    <g>
-      <rect x="122" y="300" width="100" height="260" rx="8" fill="#7a5c48" stroke="#5d4433" stroke-width="3"/>
-      <rect x="132" y="330" width="80" height="70" rx="6" fill="#cfe8f7" stroke="#5d4433" stroke-width="3"/>
-      <circle cx="172" cy="368" r="11" fill="#f2c39b"/>
-      <path d="M158 396 q0 -16 14 -16 q14 0 14 16 Z" fill="#2b3a67"/>
-      <rect x="136" y="270" width="72" height="22" rx="6" fill="#2b1d3a" stroke="#ffd166" stroke-width="2"/>
-      <text x="172" y="285" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#ffd166">BOX OFFICE</text>
-      <rect x="140" y="420" width="64" height="30" rx="5" fill="#5d4433"/>
-      <text x="172" y="439" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#f2d9c8">CASH · CARD</text>
-    </g>
-    <!-- listings board -->
-    <g>
-      <rect x="240" y="144" width="224" height="190" rx="10" fill="#2b1d3a" stroke="#ffd166" stroke-width="3"/>
-      ${bulbs}
-      <text x="352" y="176" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#ffd166">TONIGHT · TWIN CINEMA</text>
-      <path d="M252 188 H452" stroke="#ffd166" stroke-width="1.5" opacity=".6"/>
-      ${boardLines}
-      <text x="352" y="322" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#c9a227">live from princesscinemas.com</text>
-    </g>
-    <!-- round 88: Theatre 1 doors under the board — peep at tonight's feature -->
-    <g>
-      <rect x="318" y="336" width="84" height="16" rx="3" fill="#2b1d3a" stroke="#ffd166" stroke-width="1.5"/>
-      <text x="360" y="347.5" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">THEATRE 1</text>
-      <rect x="322" y="356" width="76" height="114" fill="#3a1420" stroke="#ffd166" stroke-width="2"/>
-      <rect x="327" y="362" width="30" height="102" rx="3" fill="#5a1f2d" stroke="#c9a227" stroke-width="1.5"/>
-      <rect x="363" y="362" width="30" height="102" rx="3" fill="#5a1f2d" stroke="#c9a227" stroke-width="1.5"/>
-      <circle cx="354" cy="416" r="2.6" fill="#ffd166"/><circle cx="366" cy="416" r="2.6" fill="#ffd166"/>
-      <text x="360" y="392" text-anchor="middle" font-size="11">🤫</text>
-      <rect x="336" y="470" width="48" height="5" fill="#b0233a"/>
-    </g>
-    <!-- poster case — turns nightly with the real listings (round 88) -->
-    ${posterHTML}
-    <!-- round 82: the Odeon Gallery plaque — monthly exhibits by local artists -->
-    <rect x="490" y="338" width="82" height="14" rx="3" fill="#2b1d3a" stroke="#7a5c48" stroke-width="1.5"/>
-    <text x="531" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">ODEON GALLERY</text>
-    <!-- popcorn counter -->
-    <g>
-      <rect x="540" y="470" width="200" height="90" fill="#7a1f2b" stroke="#5d1f28" stroke-width="3"/>
-      <rect x="534" y="462" width="212" height="12" rx="5" fill="#ffd166" opacity=".9"/>
-      <rect x="560" y="360" width="90" height="100" rx="6" fill="#3a3a45"/>
-      <rect x="568" y="370" width="74" height="60" rx="4" fill="#fff8e8" opacity=".92"/>
-      ${Array.from({ length: 12 }, (_, i) => `<circle cx="${578 + (i % 4) * 18}" cy="${384 + Math.floor(i / 4) * 16}" r="6" fill="#ffe9a0"/>`).join("")}
-      <rect x="576" y="344" width="58" height="14" rx="4" fill="#7a1f2b"/>
-      <text x="605" y="354" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd166">POPCORN</text>
-      <rect x="668" y="420" width="56" height="42" rx="6" fill="#c9a227"/>
-      <text x="696" y="438" text-anchor="middle" font-size="14">🧈</text>
-      <text x="696" y="456" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#5d4433">BUTTER</text>
-      <text x="640" y="530" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="12" fill="#ffd166">the machine has seen things</text>
-    </g>
-    <!-- velvet ropes -->
-    ${[300, 380, 460].map((rx) => `<g><rect x="${rx}" y="500" width="6" height="60" rx="3" fill="#c9a227"/><circle cx="${rx + 3}" cy="498" r="5" fill="#ffd166"/></g>`).join("")}
-    <path d="M303 508 Q340 522 383 508 M383 508 Q420 522 463 508" stroke="#b0233a" stroke-width="5" fill="none"/>`;
   }
 
   function princessTwinHotspots() {
@@ -9397,99 +6093,6 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function timhortonsSvg() {
-    const st = GameAPI.state;
-    return `
-    <rect width="780" height="440" fill="#fdf6ec"/>
-    <rect width="780" height="26" fill="#DA291C"/>
-    <rect y="440" width="780" height="120" fill="#e8e0d0"/>
-    <path d="M0 470 H780 M0 505 H780 M0 540 H780" stroke="rgba(90,80,60,.14)" stroke-width="2"/>
-    <path d="M120 440 L100 560 M300 440 L290 560 M480 440 L470 560 M660 440 L650 560" stroke="rgba(90,80,60,.10)" stroke-width="2"/>
-    <!-- door -->
-    <rect x="48" y="150" width="56" height="410" rx="6" fill="#DA291C"/>
-    <rect x="56" y="170" width="40" height="180" rx="4" fill="#cfe8f7"/>
-    <circle cx="94" cy="400" r="4" fill="#ffd166"/>
-    <text x="76" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#DA291C">KING ST N</text>
-    <!-- window with the street outside -->
-    <rect x="116" y="150" width="134" height="170" rx="8" fill="#cfe8f7" stroke="#DA291C" stroke-width="5"/>
-    <path d="M183 150 V320 M116 235 H250" stroke="#DA291C" stroke-width="3"/>
-    ${ifWeatherBits(120, 154, 126, 162)}
-    <text x="183" y="342" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#8a6a52">KING ST N · 5 AM – 11 PM</text>
-    <!-- little table + chairs by the window -->
-    <g>
-      <ellipse cx="170" cy="470" rx="44" ry="10" fill="#fff" stroke="#d9c4a4" stroke-width="3"/>
-      <rect x="167" y="474" width="6" height="56" fill="#7a5c48"/>
-      <rect x="116" y="440" width="22" height="52" rx="5" fill="#DA291C"/>
-      <rect x="202" y="440" width="22" height="52" rx="5" fill="#DA291C"/>
-      <text x="170" y="466" text-anchor="middle" font-size="12">☕</text>
-    </g>
-    <!-- soup pot -->
-    <g>
-      <rect x="270" y="470" width="58" height="60" rx="6" fill="#8a6a48"/>
-      <ellipse cx="299" cy="470" rx="32" ry="9" fill="#5d4433"/>
-      <ellipse cx="299" cy="468" rx="24" ry="6" fill="#e8a13c"/>
-      <path d="M292 452 q-3 -8 2 -14 M304 452 q3 -8 -2 -14" stroke="#c9c2b2" stroke-width="2.5" fill="none"/>
-      <text x="299" y="506" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#fff">SOUP</text>
-    </g>
-    <!-- breakfast cart -->
-    <g>
-      <rect x="345" y="452" width="110" height="78" rx="8" fill="#DA291C"/>
-      <rect x="341" y="444" width="118" height="12" rx="5" fill="#fff" stroke="#DA291C" stroke-width="2"/>
-      <text x="400" y="486" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">BREAKFAST WRAPS</text>
-      <text x="400" y="502" text-anchor="middle" font-family="Arial" font-size="7" fill="#ffd8d3">FRESHLY CRACKED CANADIAN EGGS 'TIL 4PM</text>
-      <text x="400" y="470" text-anchor="middle" font-size="14">🌯</text>
-    </g>
-    <!-- Iced Capp swirl machine -->
-    <g>
-      <rect x="468" y="330" width="64" height="110" rx="8" fill="#3a3a45"/>
-      <rect x="476" y="340" width="48" height="44" rx="5" fill="#cfe8f7"/>
-      <path d="M484 376 q8 -14 16 0 q8 -14 16 0" stroke="#8a5a44" stroke-width="4" fill="none"/>
-      <rect x="488" y="392" width="24" height="30" rx="4" fill="#fff"/>
-      <text x="500" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#DA291C">ICED CAPP</text>
-    </g>
-    <!-- wall badge -->
-    <g>
-      <ellipse cx="620" cy="96" rx="120" ry="34" fill="#DA291C"/>
-      <text x="620" y="92" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="20" fill="#fff">Tim Hortons</text>
-      <text x="620" y="112" text-anchor="middle" font-family="Arial" font-size="8" fill="#ffd8d3">109 KING ST N · UPTOWN WATERLOO</text>
-    </g>
-    <!-- menu board -->
-    <g>
-      <rect x="440" y="140" width="310" height="150" rx="8" fill="#2b2118" stroke="#c9a227" stroke-width="3"/>
-      <text x="595" y="164" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166">MENU</text>
-      <text x="456" y="186" font-family="Arial" font-size="9.5" fill="#fff">Brewed Coffee · 100% Arabica, fresh every 20 min</text>
-      <text x="738" y="186" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$1.83</text>
-      <text x="456" y="206" font-family="Arial" font-size="9.5" fill="#fff">Original Iced Capp</text>
-      <text x="738" y="206" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$3.99</text>
-      <text x="456" y="226" font-family="Arial" font-size="9.5" fill="#fff">Farmer's Breakfast Wrap w/ Sausage</text>
-      <text x="738" y="226" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">from $4.29</text>
-      <text x="456" y="246" font-family="Arial" font-size="9.5" fill="#fff">Dozen Donuts · 10 Assorted Timbits</text>
-      <text x="738" y="246" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">$14.49</text>
-      <text x="456" y="266" font-family="Arial" font-size="9.5" fill="#fff">Chicken Noodle · Cream of Broccoli · Chili</text>
-      <text x="738" y="266" text-anchor="end" font-family="Arial" font-weight="bold" font-size="9.5" fill="#ffd166">+ wedges</text>
-      <text x="456" y="283" font-family="Arial" font-size="8" fill="#c9b896">Hash browns · Quenchers · hot chocolate · tea</text>
-    </g>
-    <!-- counter with donut case, register, timbits box -->
-    <g>
-      <rect x="530" y="430" width="250" height="130" fill="#DA291C"/>
-      <rect x="524" y="422" width="256" height="12" rx="5" fill="#fdf6ec" stroke="#d9c4a4" stroke-width="2"/>
-      <rect x="552" y="376" width="120" height="46" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <circle cx="576" cy="399" r="9" fill="#e8a13c"/><circle cx="576" cy="399" r="3.5" fill="#fff"/>
-      <circle cx="602" cy="399" r="9" fill="#7a4b2a"/><circle cx="602" cy="399" r="3.5" fill="#fff"/>
-      <circle cx="628" cy="399" r="9" fill="#ef8fa3"/><circle cx="628" cy="399" r="3.5" fill="#fff"/>
-      <circle cx="654" cy="399" r="9" fill="#fffdf5" stroke="#d9c4a4" stroke-width="2"/><circle cx="654" cy="399" r="3.5" fill="#fff"/>
-      <rect x="696" y="384" width="56" height="38" rx="5" fill="#3a3a45"/>
-      <rect x="702" y="390" width="44" height="16" rx="3" fill="#cfe8f7"/>
-      <text x="724" y="374" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#5a4636">TIMBITS</text>
-      <rect x="712" y="352" width="24" height="20" rx="3" fill="#ffd166" stroke="#c9a227" stroke-width="2"/>
-      <!-- barista -->
-      <circle cx="630" cy="452" r="13" fill="#f2c39b"/>
-      <path d="M613 486 q0 -22 17 -22 q17 0 17 22 Z" fill="#DA291C"/>
-      <path d="M618 444 q12 -10 24 0 l-2 -8 q-10 -7 -20 0 Z" fill="#DA291C"/>
-      <text x="630" y="502" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#ffd8d3">“Welcome to Tim's!”</text>
-    </g>`;
-  }
-
   function timhortonsHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -9557,100 +6160,11 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function starbucksSvg() {
-    return `
-    <rect width="780" height="440" fill="#f4f1e6"/>
-    <rect width="780" height="26" fill="#00704A"/>
-    <rect y="440" width="780" height="120" fill="#c9a87c"/>
-    <path d="M0 472 H780 M0 506 H780 M0 540 H780" stroke="rgba(90,60,30,.18)" stroke-width="2"/>
-    <path d="M130 440 V560 M330 440 V560 M530 440 V560 M730 440 V560" stroke="rgba(90,60,30,.12)" stroke-width="2"/>
-    <!-- door -->
-    <rect x="48" y="150" width="56" height="410" rx="6" fill="#00704A"/>
-    <rect x="56" y="170" width="40" height="180" rx="4" fill="#cfe8f7"/>
-    <circle cx="94" cy="400" r="4" fill="#ffd166"/>
-    <text x="76" y="130" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#00704A">KING &amp; WILLIS</text>
-    <!-- window with booth bench below -->
-    <rect x="116" y="150" width="134" height="170" rx="8" fill="#cfe8f7" stroke="#00704A" stroke-width="5"/>
-    <path d="M183 150 V320 M116 235 H250" stroke="#00704A" stroke-width="3"/>
-    ${ifWeatherBits(120, 154, 126, 162)}
-    <g>
-      <rect x="112" y="392" width="142" height="34" rx="6" fill="#7a4b2a"/>
-      <rect x="112" y="360" width="142" height="12" rx="5" fill="#8a5a44"/>
-      <rect x="118" y="426" width="10" height="40" fill="#5d3a28"/>
-      <rect x="238" y="426" width="10" height="40" fill="#5d3a28"/>
-      <text x="183" y="348" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#8a6a52">PEOPLE-WATCHING BOOTH</text>
-    </g>
-    <!-- siren logo on the wall -->
-    <g>
-      <circle cx="330" cy="110" r="34" fill="#00704A"/>
-      <circle cx="330" cy="110" r="26" fill="#fff"/>
-      <circle cx="330" cy="110" r="19" fill="#00704A"/>
-      <circle cx="330" cy="110" r="12" fill="#fff"/>
-      <circle cx="330" cy="110" r="6" fill="#00704A"/>
-      <text x="330" y="164" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" fill="#00704A">STARBUCKS</text>
-      <text x="330" y="180" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#8a6a52">95 KING ST S · KING &amp; WILLIS WAY</text>
-    </g>
-    <!-- rewards poster -->
-    <g>
-      <rect x="270" y="230" width="120" height="70" rx="6" fill="#fffdf5" stroke="#00704A" stroke-width="3"/>
-      <text x="330" y="252" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#00704A">⭐ REDEEM REWARDS</text>
-      <text x="330" y="268" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#5a6273">Stars for every sip.</text>
-      <text x="330" y="282" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#5a6273">Freebrew on us someday.</text>
-    </g>
-    <!-- menu board -->
-    <g>
-      <rect x="400" y="100" width="350" height="150" rx="8" fill="#1e3d2f" stroke="#c9a227" stroke-width="3"/>
-      <text x="575" y="124" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166">DRINKS &amp; BITES</text>
-      <text x="416" y="148" font-family="Arial" font-size="9.5" fill="#fff">Caffè Latte · Flat White · Cappuccino</text>
-      <text x="416" y="168" font-family="Arial" font-size="9.5" fill="#fff">Brewed Coffee · Caffè Americano</text>
-      <text x="416" y="188" font-family="Arial" font-size="9.5" fill="#fff">Nitro Cold Brew · Cold Brew · Iced Coffee</text>
-      <text x="416" y="208" font-family="Arial" font-size="9.5" fill="#fff">Oven-warmed food · croissants · muffins</text>
-      <text x="416" y="230" font-family="Arial" font-size="8" fill="#c9dcc9">Redeem Rewards · Mobile Order &amp; Pay · Wi-Fi</text>
-    </g>
-    <!-- Nitro tap tower -->
-    <g>
-      <rect x="330" y="330" width="44" height="100" rx="6" fill="#3a3a45"/>
-      <rect x="344" y="342" width="16" height="26" rx="4" fill="#00704A"/>
-      <path d="M352 368 V382" stroke="#c9a227" stroke-width="3"/>
-      <rect x="342" y="382" width="20" height="30" rx="3" fill="#4a332c"/>
-      <rect x="342" y="382" width="20" height="8" rx="3" fill="#f5e9d5"/>
-      <text x="352" y="424" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#ffd166">NITRO</text>
-    </g>
-    <!-- pastry case -->
-    <g>
-      <rect x="420" y="352" width="110" height="50" rx="6" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <text x="446" y="386" text-anchor="middle" font-size="16">🥐</text>
-      <text x="476" y="386" text-anchor="middle" font-size="16">🧁</text>
-      <text x="506" y="386" text-anchor="middle" font-size="16">🍪</text>
-      <text x="475" y="344" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#00704A">BAKERY CASE</text>
-    </g>
-    <!-- mobile order shelf -->
-    <g>
-      <rect x="690" y="300" width="80" height="120" rx="6" fill="#00704A"/>
-      ${[0, 1, 2].map((r) => `<rect x="698" y="${312 + r * 34}" width="64" height="24" rx="4" fill="#fffdf5"/><text x="730" y="${328 + r * 34}" text-anchor="middle" font-family="Arial" font-size="7" fill="#00704A">${["📱 ORDER AHEAD", "⏰ MOP ASAP", "🗓️ SCHEDULED"][r]}</text>`).join("")}
-    </g>
-    <!-- green counter with wood top, espresso machine -->
-    <g>
-      <rect x="560" y="430" width="220" height="130" fill="#00704A"/>
-      <rect x="554" y="422" width="226" height="12" rx="5" fill="#8a5a44" stroke="#5d3a28" stroke-width="2"/>
-      <rect x="600" y="340" width="90" height="82" rx="7" fill="#3a3a45"/>
-      <rect x="610" y="350" width="70" height="24" rx="4" fill="#cfe8f7"/>
-      <circle cx="622" cy="392" r="5" fill="#c9a227"/><circle cx="640" cy="392" r="5" fill="#c9a227"/>
-      <path d="M622 397 V406 M640 397 V406" stroke="#8a8a95" stroke-width="3"/>
-      <text x="645" y="334" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#00704A">ESPRESSO BAR</text>
-      <!-- barista -->
-      <circle cx="720" cy="452" r="13" fill="#f2c39b"/>
-      <path d="M703 486 q0 -22 17 -22 q17 0 17 22 Z" fill="#1e3d2f"/>
-      <path d="M708 444 q12 -10 24 0 l-2 -8 q-10 -7 -20 0 Z" fill="#00704A"/>
-      <text x="720" y="502" text-anchor="middle" font-family="Arial" font-size="7.5" fill="#c9dcc9">“Flat white, extra hot!”</text>
-    </g>`;
-  }
-
   function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [
-      ifDoor("Step back onto Public Square"),
+      ifDoor("Step back onto King St S"),
       spot(183, "🪑", "Take the window booth", () => {
         toast("🪑 The booth by the window: perfect for people-watching King & Willis Way — the Waterloo Bell rings softly across the square.");
         beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
@@ -9690,8 +6204,8 @@
 
   /* ----- prompt 7: King Street North, its own wide outdoor scene -----
      Walking right walks south: the highest street numbers come first.
-     It shows the same pictures as the main street, from Morty's to Watami. */
-  const KING_N_X0 = 2560, KING_N_X1 = 7030;
+     It shows the same pictures as the main street: the east side of King, from Morty's to Erb St. */
+  const KING_N_X0 = 3300, KING_N_X1 = 8870;
 
   function kingNorthSvg() {
     const st = GameAPI.state, w = KING_N_X1 - KING_N_X0, m = st.skyMode || "day";
@@ -9713,44 +6227,44 @@
   const INTERIORS = {
     kingNorth: { width: KING_N_X1 - KING_N_X0, svg: kingNorthSvg, hotspots: kingNorthHotspots },
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
-    seven: { svg: sevenInteriorSvg, hotspots: sevenHotspots },
-    shop: { svg: shopInteriorSvg, hotspots: shopHotspots },
-    hotel: { svg: hotelInteriorSvg, hotspots: hotelHotspots },
-    mill: { svg: millInteriorSvg, hotspots: millHotspots },
+    seven: { svg: () => bakedRoom("seven"), hotspots: sevenHotspots },
+    shop: { svg: () => bakedRoom("shop"), hotspots: shopHotspots },
+    hotel: { svg: () => bakedRoom("hotel"), hotspots: hotelHotspots },
+    mill: { svg: () => bakedRoom("mill"), hotspots: millHotspots },
     ion: { svg: ionInteriorSvg, hotspots: ionHotspots },
     backyard: { svg: backyardSvg, hotspots: backyardHotspots },
-    books: { svg: bookstoreSvg, hotspots: bookstoreHotspots },
-    watami: { svg: watamiInteriorSvg, hotspots: watamiHotspots },
-    daldongnae: { svg: daldongnaeInteriorSvg, hotspots: daldongnaeHotspots },
-    fourall: { svg: fourallInteriorSvg, hotspots: fourallHotspots },
-    cityhall: { svg: cityhallSvg, hotspots: cityhallHotspots },
-    timhortons: { svg: timhortonsSvg, hotspots: timhortonsHotspots },
-    starbucks: { svg: starbucksSvg, hotspots: starbucksHotspots },
-    princessTwin: { svg: princessTwinSvg, hotspots: princessTwinHotspots },
-    library: { svg: librarySvg, hotspots: libraryHotspots },
-    ethels: { svg: ethelsSvg, hotspots: ethelsHotspots },
-    macgregor: { svg: macGregorSvg, hotspots: macGregorHotspots },
-    logschool: { svg: logSchoolSvg, hotspots: logSchoolHotspots },
-    roost: { svg: roostSvg, hotspots: roostHotspots },
-    rebel: { svg: rebelSvg, hotspots: rebelHotspots },
-    secondcup: { svg: secondcupSvg, hotspots: secondcupHotspots },
-    madras: { svg: madrasSvg, hotspots: madrasHotspots },
-    crown: { svg: crownSvg, hotspots: crownHotspots },
-    rosies: { svg: rosiesSvg, hotspots: rosiesHotspots },
-    plutus: { svg: plutusSvg, hotspots: plutusHotspots },
-    longhaul: { svg: longHaulSvg, hotspots: longHaulHotspots },
-    loloan: { svg: loloanSvg, hotspots: loloanHotspots },
-    leeandme: { svg: leeAndMeSvg, hotspots: leeAndMeHotspots },
-    jazzroom: { svg: jazzRoomSvg, hotspots: jazzRoomHotspots },
-    midnightrun: { svg: midnightRunSvg, hotspots: midnightRunHotspots },
-    oldfirehall: { svg: oldFirehallSvg, hotspots: oldFirehallHotspots },
-    abeerb: { svg: abeErbSvg, hotspots: abeErbHotspots },
-    mortys: { svg: mortysSvg, hotspots: mortysHotspots },
-    carnegie: { svg: carnegieSvg, hotspots: carnegieHotspots },
-    wordsworth: { svg: wordsWorthSvg, hotspots: wordsWorthHotspots },
-    carryon: { svg: carryOnSvg, hotspots: carryOnHotspots },
-    poppy: { svg: poppySvg, hotspots: poppyHotspots },
-    caesar1858: { svg: caesarSvg, hotspots: caesarHotspots },
+    books: { svg: () => bakedRoom("books"), hotspots: bookstoreHotspots },
+    watami: { svg: () => bakedRoom("watami"), hotspots: watamiHotspots },
+    daldongnae: { svg: () => bakedRoom("daldongnae"), hotspots: daldongnaeHotspots },
+    fourall: { svg: () => bakedRoom("fourall"), hotspots: fourallHotspots },
+    cityhall: { svg: () => bakedRoom("cityhall"), hotspots: cityhallHotspots },
+    timhortons: { svg: () => bakedRoom("timhortons"), hotspots: timhortonsHotspots },
+    starbucks: { svg: () => bakedRoom("starbucks"), hotspots: starbucksHotspots },
+    princessTwin: { svg: () => bakedRoom("princessTwin"), hotspots: princessTwinHotspots },
+    library: { svg: () => bakedRoom("library"), hotspots: libraryHotspots },
+    ethels: { svg: () => bakedRoom("ethels"), hotspots: ethelsHotspots },
+    macgregor: { svg: () => bakedRoom("macgregor"), hotspots: macGregorHotspots },
+    logschool: { svg: () => bakedRoom("logschool"), hotspots: logSchoolHotspots },
+    roost: { svg: () => bakedRoom("roost"), hotspots: roostHotspots },
+    rebel: { svg: () => bakedRoom("rebel"), hotspots: rebelHotspots },
+    secondcup: { svg: () => bakedRoom("secondcup"), hotspots: secondcupHotspots },
+    madras: { svg: () => bakedRoom("madras"), hotspots: madrasHotspots },
+    crown: { svg: () => bakedRoom("crown"), hotspots: crownHotspots },
+    rosies: { svg: () => bakedRoom("rosies"), hotspots: rosiesHotspots },
+    plutus: { svg: () => bakedRoom("plutus"), hotspots: plutusHotspots },
+    longhaul: { svg: () => bakedRoom("longhaul"), hotspots: longHaulHotspots },
+    loloan: { svg: () => bakedRoom("loloan"), hotspots: loloanHotspots },
+    leeandme: { svg: () => bakedRoom("leeandme"), hotspots: leeAndMeHotspots },
+    jazzroom: { svg: () => bakedRoom("jazzroom"), hotspots: jazzRoomHotspots },
+    midnightrun: { svg: () => bakedRoom("midnightrun"), hotspots: midnightRunHotspots },
+    oldfirehall: { svg: () => bakedRoom("oldfirehall"), hotspots: oldFirehallHotspots },
+    abeerb: { svg: () => bakedRoom("abeerb"), hotspots: abeErbHotspots },
+    mortys: { svg: () => bakedRoom("mortys"), hotspots: mortysHotspots },
+    carnegie: { svg: () => bakedRoom("carnegie"), hotspots: carnegieHotspots },
+    wordsworth: { svg: () => bakedRoom("wordsworth"), hotspots: wordsWorthHotspots },
+    carryon: { svg: () => bakedRoom("carryon"), hotspots: carryOnHotspots },
+    poppy: { svg: () => bakedRoom("poppy"), hotspots: poppyHotspots },
+    caesar1858: { svg: () => bakedRoom("caesar1858"), hotspots: caesarHotspots },
   };
 
   function openPub() {
@@ -10313,90 +6827,6 @@
     draw(null);
   }
 
-  /* ----- inside: Watami Sushi — 14 King St N ----- */
-  function watamiInteriorSvg() {
-    const st = GameAPI.state;
-    let floorPat = "";
-    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#8a5a44" stroke-width="4" opacity=".4"/>`;
-    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#8a5a44" stroke-width="2.5" opacity=".3"/>`;
-    return `
-    <rect width="780" height="470" fill="#31456e"/>
-    <path d="M60 0 v470 M180 0 v470 M300 0 v470 M420 0 v470 M540 0 v470 M660 0 v470" stroke="#2a3c60" stroke-width="3" opacity=".5"/>
-    <rect y="470" width="780" height="170" fill="#b98a5e"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.2)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#fdf6ec">🍣 WATAMI SUSHI</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#ffd166">14 KING ST N · SUSHI · SAKE</text>
-    <g> <!-- noren over the door -->
-      <rect x="38" y="186" width="96" height="6" rx="3" fill="#8a5a44"/>
-      <rect x="42" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
-      <rect x="73" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
-      <rect x="104" y="192" width="26" height="76" rx="3" fill="#1d2a47"/>
-      <text x="86" y="240" text-anchor="middle" font-size="15" fill="#fdf6ec">🍣</text>
-    </g>
-    <g> <!-- red lantern -->
-      <circle cx="190" cy="92" r="36" fill="#ffd166" opacity=".14"/>
-      <path d="M190 36 v18" stroke="#8a5a44" stroke-width="3"/>
-      <ellipse cx="190" cy="82" rx="20" ry="26" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/>
-      <rect x="182" y="52" width="16" height="6" rx="2" fill="#ffd166"/>
-      <rect x="182" y="106" width="16" height="6" rx="2" fill="#ffd166"/>
-      <text x="190" y="88" text-anchor="middle" font-size="12" fill="#ffd166">寿</text>
-    </g>
-    <g> <!-- enso wall art -->
-      <circle cx="190" cy="290" r="38" fill="none" stroke="#fdf6ec" stroke-width="4" opacity=".5" stroke-dasharray="180 44" stroke-linecap="round" transform="rotate(-40 190 290)"/>
-      <text x="190" y="298" text-anchor="middle" font-size="20" fill="#fdf6ec" opacity=".85">すし</text>
-    </g>
-    <g> <!-- menu board -->
-      <rect x="300" y="96" width="240" height="150" rx="8" fill="#1a2438" stroke="#8a5a44" stroke-width="5"/>
-      <text x="420" y="122" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#ffd166">WATAMI ROLL MENU</text>
-      <text x="316" y="146" font-family="Courier New" font-size="10.5" fill="#fdf6ec">California Roll ........ 10</text>
-      <text x="316" y="164" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Rice Paper·Jade·Futo ... 12</text>
-      <text x="316" y="182" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Mango Tango ............ 16</text>
-      <text x="316" y="200" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Ginger Wasabi .......... 18</text>
-      <text x="316" y="218" font-family="Courier New" font-size="10.5" fill="#fdf6ec">Specialty rolls ........ 19</text>
-      <text x="316" y="236" font-family="Courier New" font-size="9.5" fill="#e8a13c">Bento 14+ · Salmon Don 27 · Cheesecake 8</text>
-    </g>
-    <g> <!-- sake shelf -->
-      <rect x="576" y="150" width="160" height="8" rx="3" fill="#8a5a44"/>
-      <rect x="588" y="112" width="16" height="38" rx="3" fill="#2e5e4e"/>
-      <rect x="612" y="104" width="16" height="46" rx="3" fill="#fdf6ec"/>
-      <rect x="636" y="112" width="16" height="38" rx="3" fill="#a02c2c"/>
-      <rect x="588" y="106" width="16" height="8" rx="2" fill="#ffd166"/>
-      <rect x="612" y="98" width="16" height="8" rx="2" fill="#c0392b"/>
-      <rect x="636" y="106" width="16" height="8" rx="2" fill="#ffd166"/>
-      <text x="694" y="136" font-size="10" fill="#ffd166">sake</text>
-    </g>
-    <g> <!-- chef behind the bar -->
-      <circle cx="460" cy="316" r="16" fill="#f0c8a0"/>
-      <path d="M444 306 q16 -14 32 0 l-2 -10 q-14 -10 -28 0 Z" fill="#fdf6ec"/>
-      <rect x="442" y="332" width="36" height="52" rx="8" fill="#fdf6ec"/>
-      <path d="M452 340 v30 M468 340 v30" stroke="#d9c4a4" stroke-width="2"/>
-      <circle cx="454" cy="314" r="2" fill="#2b2d42"/><circle cx="466" cy="314" r="2" fill="#2b2d42"/>
-      <path d="M454 324 q6 5 12 0" stroke="#2b2d42" stroke-width="2" fill="none"/>
-    </g>
-    <g> <!-- rice tub + steam -->
-      <ellipse cx="345" cy="374" rx="24" ry="8" fill="#8a5a44"/>
-      <path d="M321 374 q24 14 48 0 l-4 -16 q-20 -8 -40 0 Z" fill="#a06a48"/>
-      <ellipse cx="345" cy="358" rx="18" ry="6" fill="#fdf6ec"/>
-      <path d="M336 348 q3 -8 -2 -14 M352 348 q3 -8 -2 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>
-    </g>
-    <g> <!-- display case on the counter -->
-      <rect x="545" y="330" width="155" height="50" rx="6" fill="#cfe8f7" opacity=".55" stroke="#fdf6ec" stroke-width="3"/>
-      <text x="575" y="364" text-anchor="middle" font-size="17">🍣</text>
-      <text x="610" y="364" text-anchor="middle" font-size="17">🍤</text>
-      <text x="645" y="364" text-anchor="middle" font-size="17">🍱</text>
-      <text x="680" y="364" text-anchor="middle" font-size="17">🍙</text>
-    </g>
-    <g> <!-- sushi bar counter -->
-      <rect x="290" y="380" width="450" height="16" rx="5" fill="#8a5a44"/>
-      <rect x="290" y="380" width="450" height="5" rx="2.5" fill="#a06a48"/>
-      <rect x="296" y="396" width="438" height="74" fill="#6e4630"/>
-      <path d="M330 396 v74 M380 396 v74 M430 396 v74 M480 396 v74 M530 396 v74 M580 396 v74 M630 396 v74 M680 396 v74" stroke="#55371f" stroke-width="2.5" opacity=".7"/>
-    </g>
-    <g> <!-- bar stools -->
-      ${[340, 430, 520, 610, 700].map((x) => `<g><ellipse cx="${x}" cy="548" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="${x - 4}" y="512" width="8" height="34" fill="#6e4630"/><ellipse cx="${x}" cy="508" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>`).join("")}
-    </g>`;
-  }
-
   function watamiHotspots() {
     const st = GameAPI.state;
     return [
@@ -10570,103 +7000,6 @@
     showMain();
   }
 
-  /* ----- inside: Daldongnae Korean BBQ — 51 King St N ----- */
-  function daldongnaeInteriorSvg() {
-    const st = GameAPI.state;
-    let floorPat = "";
-    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#8a5a44" stroke-width="4" opacity=".4"/>`;
-    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#8a5a44" stroke-width="2.5" opacity=".3"/>`;
-    return `
-    <rect width="780" height="470" fill="#f6e7d7"/>
-    <rect y="400" width="780" height="70" fill="#8a3a3a"/>
-    <rect y="396" width="780" height="6" fill="#7c2d2d"/>
-    <rect y="470" width="780" height="170" fill="#c89b6c"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.15)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#7c2d2d">🥓 DALDONGNAE</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#b07f4f">KOREAN BBQ · 51 KING ST N · UPTOWN WATERLOO</text>
-    <text x="390" y="94" text-anchor="middle" font-size="14" fill="#7c2d2d">달동네</text>
-    <g> <!-- exhaust hood over the grill -->
-      <rect x="372" y="56" width="36" height="76" fill="#8a92a2"/>
-      <path d="M330 192 L342 132 h96 l12 60 Z" fill="#9aa2b5" stroke="#6e7686" stroke-width="3"/>
-      <path d="M348 176 h84" stroke="#6e7686" stroke-width="2.5" opacity=".6"/>
-    </g>
-    <g> <!-- menu board -->
-      <rect x="60" y="130" width="200" height="180" rx="8" fill="#2b1d1a" stroke="#8a5a44" stroke-width="5"/>
-      <text x="160" y="156" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12" fill="#e8a13c">TODAY'S GRILL</text>
-      <text x="74" y="180" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Pork Belly ........ 20.99</text>
-      <text x="74" y="197" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Thin Sliced ........ 20.99</text>
-      <text x="74" y="214" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Short Rib (sig.) .. 30.99</text>
-      <text x="74" y="231" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Wagyu cuts ...... 55.99+</text>
-      <text x="74" y="248" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Chicken Thigh ..... 21.99</text>
-      <text x="74" y="265" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Vegan Set ......... 20.99</text>
-      <text x="74" y="288" font-family="Arial" font-weight="bold" font-size="8.5" fill="#e8a13c">Min 2 servings · egg, corn, 5 sides & stew incl.</text>
-    </g>
-    <g> <!-- sikhye shelf -->
-      <rect x="70" y="344" width="180" height="8" rx="3" fill="#8a5a44"/>
-      <rect x="84" y="308" width="18" height="36" rx="4" fill="#f2ead8" stroke="#d9c4a4" stroke-width="2"/>
-      <rect x="116" y="304" width="18" height="40" rx="4" fill="#b0703f" stroke="#8a5a2e" stroke-width="2"/>
-      <rect x="148" y="308" width="18" height="36" rx="4" fill="#e8c25a" stroke="#c9a23c" stroke-width="2"/>
-      <rect x="84" y="302" width="18" height="8" rx="2" fill="#7c2d2d"/>
-      <rect x="116" y="298" width="18" height="8" rx="2" fill="#7c2d2d"/>
-      <rect x="148" y="302" width="18" height="8" rx="2" fill="#7c2d2d"/>
-      <text x="196" y="326" font-size="9" fill="#7c2d2d">sikhye · sujeonggwa</text>
-    </g>
-    <g> <!-- wall poster -->
-      <rect x="560" y="130" width="160" height="104" rx="6" fill="#fff" stroke="#7c2d2d" stroke-width="4"/>
-      <text x="640" y="166" text-anchor="middle" font-size="20" fill="#7c2d2d">달동네</text>
-      <text x="640" y="190" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#b07f4f">KOREAN BBQ</text>
-      <text x="640" y="210" text-anchor="middle" font-size="9" fill="#7c2d2d">51 KING ST N · GRILL AT YOUR TABLE</text>
-    </g>
-    <g> <!-- pendant lamps -->
-      <circle cx="200" cy="66" r="30" fill="#ffd166" opacity=".16"/>
-      <path d="M200 20 v22" stroke="#8a5a44" stroke-width="3"/>
-      <path d="M184 42 h32 l-6 18 h-20 Z" fill="#e0576e"/>
-      <circle cx="620" cy="66" r="30" fill="#ffd166" opacity=".16"/>
-      <path d="M620 20 v22" stroke="#8a5a44" stroke-width="3"/>
-      <path d="M604 42 h32 l-6 18 h-20 Z" fill="#e0576e"/>
-    </g>
-    <g> <!-- main BBQ table -->
-      <ellipse cx="390" cy="560" rx="130" ry="12" fill="rgba(0,0,0,.13)"/>
-      <rect x="374" y="480" width="32" height="72" fill="#6e4630"/>
-      <ellipse cx="390" cy="554" rx="44" ry="10" fill="#55371f"/>
-      <ellipse cx="390" cy="462" rx="118" ry="32" fill="#a06a48" stroke="#7a4a2e" stroke-width="3"/>
-      <ellipse cx="390" cy="456" rx="104" ry="24" fill="#b07a54" opacity=".55"/>
-      <circle cx="390" cy="452" r="46" fill="#2b1d1a" stroke="#55575e" stroke-width="4"/>
-      <path d="M347 436 h86 M344 448 h92 M345 460 h90 M349 472 h82" stroke="#6e7686" stroke-width="2.5" opacity=".85"/>
-      <g id="bbq-meat">${bbqGrillArt()}</g>
-      <circle cx="320" cy="436" r="16" fill="#f5c542" stroke="#e8e2d0" stroke-width="3"/>
-      <path d="M312 434 q8 -6 16 0 M314 442 q6 -4 12 0" stroke="#e8a13c" stroke-width="2" fill="none" opacity=".8"/>
-      <circle cx="460" cy="436" r="16" fill="#f0a830" stroke="#e8e2d0" stroke-width="3"/>
-      <circle cx="454" cy="432" r="2.2" fill="#f7d488"/><circle cx="462" cy="438" r="2.2" fill="#f7d488"/><circle cx="466" cy="430" r="2.2" fill="#f7d488"/><circle cx="456" cy="442" r="2.2" fill="#f7d488"/>
-      <ellipse cx="296" cy="476" rx="26" ry="9" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <circle cx="286" cy="472" r="7" fill="#5fae54"/><circle cx="298" cy="469" r="7" fill="#6bbf60"/><circle cx="308" cy="474" r="6" fill="#5fae54"/>
-      <ellipse cx="350" cy="486" rx="14" ry="6" fill="#fff" stroke="#d9c4a4" stroke-width="2"/>
-      <ellipse cx="350" cy="484" rx="10" ry="4" fill="#fdf6ec"/>
-      <ellipse cx="430" cy="486" rx="14" ry="6" fill="#fff" stroke="#d9c4a4" stroke-width="2"/>
-      <ellipse cx="430" cy="484" rx="10" ry="4" fill="#fdf6ec"/>
-      <path d="M364 484 l18 -6 M364 488 l18 -4" stroke="#8a5a44" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g> <!-- banchan side table -->
-      <ellipse cx="620" cy="560" rx="118" ry="10" fill="rgba(0,0,0,.12)"/>
-      <rect x="522" y="460" width="12" height="96" fill="#6e4630"/>
-      <rect x="706" y="460" width="12" height="96" fill="#6e4630"/>
-      <rect x="522" y="520" width="196" height="8" fill="#6e4630"/>
-      <rect x="510" y="444" width="220" height="16" rx="6" fill="#a06a48" stroke="#7a4a2e" stroke-width="3"/>
-      <circle cx="542" cy="450" r="12" fill="#5fae54" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="574" cy="450" r="12" fill="#e8a13c" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="606" cy="450" r="12" fill="#f2d0a4" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="638" cy="450" r="12" fill="#9aa2b5" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="670" cy="450" r="12" fill="#d64545" stroke="#fff" stroke-width="2.5"/>
-      <ellipse cx="706" cy="446" rx="20" ry="9" fill="#3a3a45"/>
-      <ellipse cx="706" cy="443" rx="14" ry="5" fill="#8a5a2e"/>
-      <path d="M698 434 q3 -8 -2 -14 M712 434 q3 -8 -2 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/>
-    </g>
-    <g> <!-- stools -->
-      <g><ellipse cx="240" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="236" y="522" width="8" height="30" fill="#6e4630"/><ellipse cx="240" cy="518" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>
-      <g><ellipse cx="470" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="466" y="526" width="8" height="30" fill="#6e4630"/><ellipse cx="470" cy="522" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>
-    </g>`;
-  }
-
   function daldongnaeHotspots() {
     const st = GameAPI.state;
     const grillLabel = !bbqTable ? "Start the table BBQ — order meat"
@@ -10728,94 +7061,10 @@
     ];
   }
 
-  /* ----- inside: Four All Ice Cream — Uptown Scoop Shop ----- */
-  function fourallInteriorSvg() {
-    const st = GameAPI.state;
-    const scoop = (x, y, c, name) => `<g><circle cx="${x}" cy="${y}" r="21" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${x - 10} ${y - 5} q10 -11 20 0" stroke="rgba(255,255,255,.6)" stroke-width="3" fill="none"/><text x="${x}" y="${y + 34}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#7a4a5e">${name}</text></g>`;
-    return `
-    <rect width="780" height="470" fill="#fff0f3"/>
-    <rect y="470" width="780" height="170" fill="#f9dce6"/>
-    <path d="M0 530 h780 M0 590 h780" stroke="#fff" stroke-width="3" opacity=".6"/>
-    <path d="M90 470 v170 M270 470 v170 M450 470 v170 M630 470 v170" stroke="#fff" stroke-width="3" opacity=".5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.1)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#e05780">🍦 FOUR ALL ICE CREAM</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10.5" fill="#2a9d8f">UPTOWN SCOOP SHOP · PINTS $12 · MINI CUPS · FILL YOUR BOX</text>
-    <g> <!-- bunting -->
-      <path d="M160 88 q230 20 470 0" stroke="#d9a4b8" stroke-width="2.5" fill="none"/>
-      ${Array.from({ length: 7 }, (_, i) => `<path d="M${172 + i * 66} 92 l14 0 l-7 14 Z" fill="${["#e05780", "#2a9d8f", "#ffd166"][i % 3]}"/>`).join("")}
-    </g>
-    <g> <!-- flavour wall -->
-      ${scoop(170, 150, "#fdf3d9", "Vanilla Bean")}
-      ${scoop(310, 150, "#7b4a2d", "Chocolate Milk")}
-      ${scoop(450, 150, "#cfc4b8", "Cookies &amp; Cream")}
-      ${scoop(590, 150, "#f6bccd", "Birthday Cake")}
-      ${scoop(170, 250, "#d9973f", "Salted Caramel Swirl")}
-      ${scoop(310, 250, "#9fd8b4", "Mint Fudge Ripple")}
-      ${scoop(450, 250, "#e0c088", "Chocolate Chip Cookie Dough")}
-      ${scoop(590, 250, "#f3d98b", "Hokey Pokey")}
-    </g>
-    <g> <!-- pink curtain over the door -->
-      <rect x="38" y="316" width="96" height="6" rx="3" fill="#e05780"/>
-      <rect x="42" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
-      <rect x="73" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
-      <rect x="104" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
-      <text x="86" y="368" text-anchor="middle" font-size="15">🍦</text>
-    </g>
-    <g> <!-- today's scoops board -->
-      <rect x="330" y="318" width="180" height="34" rx="6" fill="#2a9d8f"/>
-      <text x="420" y="340" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#fff">TODAY: HOKEY POKY + BIRTHDAY CAKE</text>
-      <rect x="330" y="354" width="180" height="16" rx="4" fill="#e05780"/>
-      <text x="420" y="365" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">75 KING ST S · UNIT 56 · ENTRANCE ON WILLIS WAY</text>
-    </g>
-    <g> <!-- display case -->
-      <rect x="280" y="400" width="280" height="70" rx="6" fill="#fdf6ec" stroke="#e05780" stroke-width="4"/>
-      <rect x="288" y="370" width="264" height="32" rx="4" fill="#cfe8f7" opacity=".55" stroke="#fff" stroke-width="3"/>
-      <text x="340" y="432" text-anchor="middle" font-size="20">🍦</text>
-      <text x="420" y="432" text-anchor="middle" font-size="20">🍨</text>
-      <text x="500" y="432" text-anchor="middle" font-size="20">🍧</text>
-      <rect x="280" y="446" width="280" height="8" fill="#2a9d8f" opacity=".5"/>
-    </g>
-    <g> <!-- toppings bar -->
-      <rect x="600" y="400" width="150" height="70" rx="6" fill="#fdf6ec" stroke="#2a9d8f" stroke-width="4"/>
-      <rect x="612" y="374" width="18" height="26" rx="3" fill="#f6bccd" stroke="#e05780" stroke-width="2"/>
-      <rect x="640" y="374" width="18" height="26" rx="3" fill="#7b4a2d" stroke="#5e3210" stroke-width="2"/>
-      <rect x="668" y="374" width="18" height="26" rx="3" fill="#cfc4b8" stroke="#9aa2b5" stroke-width="2"/>
-      <rect x="696" y="374" width="18" height="26" rx="3" fill="#f3d98b" stroke="#c9a23c" stroke-width="2"/>
-      <rect x="724" y="374" width="18" height="26" rx="3" fill="#d64545" stroke="#a02c2c" stroke-width="2"/>
-      <text x="621" y="368" text-anchor="middle" font-size="12">🌈</text>
-      <text x="649" y="368" text-anchor="middle" font-size="12">🍫</text>
-      <text x="677" y="368" text-anchor="middle" font-size="12">🍪</text>
-      <text x="705" y="368" text-anchor="middle" font-size="12">🥜</text>
-      <text x="733" y="368" text-anchor="middle" font-size="12">🍓</text>
-      <text x="675" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#2a9d8f">TOPPINGS BAR</text>
-    </g>
-    <g> <!-- stools -->
-      <g><ellipse cx="230" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="226" y="522" width="8" height="30" fill="#2a9d8f"/><ellipse cx="230" cy="518" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
-      <g><ellipse cx="575" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="571" y="526" width="8" height="30" fill="#2a9d8f"/><ellipse cx="575" cy="522" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
-    </g>
-    <!-- round 131: the real Four All identity -->
-    <g> <!-- the four flavour categories -->
-      <rect x="40" y="482" width="164" height="118" rx="8" fill="#fff" stroke="#e05780" stroke-width="3"/>
-      <text x="122" y="498" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e05780">FOUR FLAVOUR CATEGORIES</text>
-      <text x="122" y="518" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">CLASSIC · Timeless. Understated. Constant.</text>
-      <text x="122" y="540" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">VEGAN · Mindful and Delightful</text>
-      <text x="122" y="562" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">CHILDHOOD · Throwback Goodness</text>
-      <text x="122" y="584" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">FOODIE · Adventures in Ice Cream</text>
-    </g>
-    <g> <!-- ten years best -->
-      <rect x="636" y="96" width="128" height="56" rx="8" fill="#ffd166" stroke="#c9a23c" stroke-width="3"/>
-      <text x="700" y="114" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#7a4a5e">VOTED BEST ICE CREAM</text>
-      <text x="700" y="128" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#7a4a5e">IN WATERLOO REGION</text>
-      <text x="700" y="144" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#e05780">10 YEARS ⭐</text>
-    </g>
-    <text x="390" y="610" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#7a4a5e">HOUSEMADE GLUTEN-FREE CONES · ICE CREAM LATTES</text>
-    <text x="390" y="626" text-anchor="middle" font-family="Arial" font-size="6" fill="#a06a7e">BLACK FEMALE FOUNDED · CANADIAN-MADE · LOCALLY SOURCED · PEANUT-FREE</text>`;
-  }
-
   function fourallHotspots() {
     const st = GameAPI.state;
     return [
-      ifDoor("Step back onto the trail"),
+      ifDoor("Step back onto Willis Way"),
       { x: 250, emoji: "🍦", label: "Read the flavour wall", fn: () => {
           toast(`🍦 The flavour wall: ${FOURALL_BOARD[factI % FOURALL_BOARD.length]} — ${FOURALL_BOARD.length} pints on the board today. Decisions were made here.`);
           factI++;
@@ -10878,8 +7127,8 @@
     closeModal();
     const svg = $("#world-svg");
     const startX = player.x;
-    const endX = 7520; // Waterloo Public Square
-    const dur = 6800;
+    const endX = 13950; // Waterloo Public Square
+    const dur = 10500;
     const t0 = performance.now();
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
     g.setAttribute("id", "grt-bus");
@@ -11419,6 +7668,6 @@
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; } },
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]) },
   };
 })();

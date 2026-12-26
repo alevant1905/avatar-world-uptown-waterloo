@@ -3,34 +3,42 @@
     pip install bpy pillow
     python scripts/street/street.py bake day                # every tile for one mood
     python scripts/street/street.py bake night 4 5 6        # only some tiles
-    python scripts/street/street.py look day 2300 3700 out.png [scale] [samples]
+    python scripts/street/street.py look day 5400 6600 out.png [scale] [samples]
     python scripts/street/street.py sprites                 # cars, bus, project rewards
     python scripts/street/street.py skyline                 # the towers behind the street
     python scripts/street/sky.py                            # the clouds
 
-moods: day, night, winter, winternight. x positions here are world px and must match
-STREET_KNOTS and the spot positions in src/world/01-core.js."""
-import os, sys, math, random, subprocess
+moods: day, night, winter, winternight. Where things stand is decided in layout.py; the buildings
+themselves are in uptown.py (from photographs, see SOURCES.md) and landmarks.py."""
+import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
 import kit as K
 import parts as P
 import landmarks as L
-from kit import Batch, paint, metal, brick, stone, siding, plaster, cloth, wood, S
+import uptown as U
+import layout as A
+from kit import Batch, paint, metal, brick, stone, plaster, wood, S
+from layout import X, D
 
-W = 15600
-TILE = 1040
+W, TILE = A.W, A.TILE
 SAMPLES = 22      # plenty with the denoiser
 ART = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "art"))
-
-A, KG, SQ, MK, PK, TR = 2300, 7445, 7445, 10900, 12120, 14500      # where each district begins
 MODS = []
-CROSS = (2242, 3806, 7362)      # crosswalks, at the laneways
+END = A.ROAD_END                                                   # the road stops where the park begins
+KING_E, SOUTH, SQ0, SQ1 = X("lane_univ_e"), X("lane_south"), X("square"), X("s15")
+LANES = [(x, w) for n, x, w in A.LANES if n != "lane_tracks"]      # side streets, each with a zebra crossing
+OPEN = [("start", 478), ("bikes", 474), ("green", 484), ("trees1", 478), ("gap0", 480), ("stop", 486), ("gap1", 486), ("gap2", 486), ("gap3", 484), ("gap4", 482), ("gap5", 480), ("gap6", 480), ("gap7", 484), ("gap8", 482), ("gap9", 482)]
+LOW = ["mortys", "ethels", "caesar", "twin", "seven", "gtr", "tims", "h87", "square", "market", "station"]      # low roofs with treetops showing behind
 
 
 def mod(x0, x1):
     def deco(f):
         MODS.append((x0, x1, f)); return f
     return deco
+
+
+def block(name): return mod(X(name), X(name) + A.P[name][1])
 
 
 # ------------------------------------------------------------------ ground
@@ -41,63 +49,77 @@ def ground(a, b):
     def band(m, x0, x1, s0, s1, z=0.0, th=.3):
         x0, x1 = max(x0, a), min(x1, b)
         if x1 > x0: g.box(m, x0 / S, x1 / S, d(s1), d(s0) if s0 is not None else 11, z - th, z, skip="u")
-    walk = K.pavers(); curb = stone("#a39c90", (1.8, .3)); road = K.asphalt(); line = paint("#e9e4d6", .7, .7); unit = K.pavers("#8c5c49", (.22, .11), .5, .006, .16)
+    walk = K.pavers(); curb = stone("#a39c90", (1.8, .3)); road = K.asphalt(); line = paint("#e9e4d6", .7, .7); unit = K.pavers("#6f6a66", (.22, .11), .5, .006, .16); bike = K.pavers("#77726c", (3, 3), 0, .004, .05); gn = paint("#4d9a5b", .8, .6)
     # Albert Street: lawns behind the sidewalk
-    band(K.soil(), -400, 2245, None, 551); band(walk, -400, 2245, 551, 582); band(K.soil(), -400, 2245, 582, 589); band(curb, -400, 2245, 589, 593)
-    # side streets run back between the blocks
-    for x0, x1 in ((2245, 2325), (3812, 3888), (7366, 7442)):
-        band(K.pavers("#b08a72", (.24, .12), .5, .008, .16), x0, x1, None, 588, .002); band(curb, x0, x1, 588, 593)
-    # King Street: concrete slabs with a brick strip along the curb
-    for x0, x1 in ((2325, 3812), (3888, 7366)): band(walk, x0, x1, None, 577); band(unit, x0, x1, 577, 588); band(curb, x0, x1, 588, 593)
-    band(road, -400, 7600, 593, 700, -.14)
+    band(K.soil(), -400, KING_E, None, 551); band(walk, -400, KING_E, 551, 582); band(K.soil(), -400, KING_E, 582, 589); band(curb, -400, KING_E, 589, 593)
+    # King and Regina: concrete slabs, a strip of dark pavers, then the bike track along the curb
+    cuts = sorted((x, x + w) for _, x, w in A.LANES); p = KING_E
+    for x0, x1 in [*cuts, (END, END)]:
+        if x0 > p: band(walk, p, x0, None, 571); band(unit, p, x0, 571, 577); band(bike, p, x0, 577, 588); band(curb, p, x0, 588, 593)
+        p = x1
+    for x0, w in LANES:      # the side streets
+        band(road, x0, x0 + w, None, 593, .002); band(gn, x0 + 6, x0 + w - 6, 578, 587, .006, .01)
+        for e in (x0 - 4, x0 + w - 3): band(curb, e, e + 7, None, 572, .05)
+    band(road, -400, END, 593, 700, -.14)
     x = -300
-    while x < 7300: band(line, x, x + 62, 621, 624, -.135, .02) if not any(abs(x + 30 - c - 40) < 95 for c in CROSS) else None; x += 150
-    for x0 in CROSS: [band(line, x0 + i * 15, x0 + i * 15 + 8, 597, 639, -.135, .02) for i in range(6)]
-    # Public Square and the market: stone paving all the way
-    pl = K.pavers("#b3a690", (1.1, .55), .5, .008, .1); pl2 = K.pavers("#968a7a", (.55, .55), 0, .008, .12)
-    band(pl, 7442, 10180, None, 700); band(pl, 10180, 10860, 545, 700); band(K.pavers("#7f7a72", (.5, .5), .5, .02, .15), 10180, 10860, None, 545); band(pl, 10860, 12130, None, 700)
-    for x0 in range(7600, 12100, 420): band(pl2, x0, x0 + 34, 545, 700, .002, .01)
-    band(pl2, 7442, 12130, 600, 606, .004, .01)
+    while x < END - 80: band(line, x, x + 62, 621, 624, -.135, .02) if not any(l - 70 < x < l + w + 10 for l, w in LANES) and not X("lane_tracks") - 70 < x < X("lane_tracks") + 90 else None; x += 150
+    for x0, w in LANES: [band(line, x0 + 2 + i * 15, x0 + 10 + i * 15, 597, 639, -.135, .02) for i in range(int((w - 4) / 15) + 1)]
+    # the public square and the station court: stone paving right back to the mall
+    pl = K.pavers("#b3a690", (1.1, .55), .5, .008, .1); pl2 = K.pavers("#968a7a", (.55, .55), 0, .008, .12); st = X("station")
+    band(pl, SQ0, st, None, 572, .004); band(pl, st, SQ1, 545, 572, .004); band(K.pavers("#7f7a72", (.5, .5), .5, .02, .15), st, SQ1, None, 545, .004)
+    for x0 in range(SQ0 + 120, SQ1, 420): band(pl2, x0, x0 + 34, 545, 572, .008, .01)
     # Waterloo Park and Laurel Trail
-    band(K.soil(), 12130, W + 400, None, 700); path = K.soil("#a8977a", "#c4b494", 2.2); band(path, 12130, W + 400, 553, 579, .012, .02)
-    g.flush()
-    for x0, x1, s0, s1, dn in ((0, 2245, 442, 551, 640), (0, 2245, 582, 589, 700), (12130, W, 435, 553, 560), (12130, W, 579, 648, 900)):
+    band(K.soil(), END, W + 400, None, 700); path = K.soil("#a8977a", "#c4b494", 2.2); band(path, END, W + 400, 553, 579, .012, .02)
+    g.flush(); lx0, lw = A.P["lake"]; lc, lr = (lx0 + lw / 2) / S, (lw - 60) / 2 / S + .6; c0, c1 = (X("trail") + 40) / S, W / S
+    for x0, x1, s0, s1, dn in ((0, KING_E, 442, 551, 640), (0, KING_E, 582, 589, 700), (END, W, 435, 553, 560), (END, W, 579, 648, 900)):
         x0, x1 = max(x0, a), min(x1, b)
         if x1 > x0:
             def skip(p):      # no grass in the lake or the creek
-                import numpy as np
-                in_lake = ((p[:, 0] - 255) / 7.1) ** 2 + ((p[:, 1] - (d(533) + d(470)) / 2) / ((d(470) - d(533)) / 1.75)) ** 2 < 1
-                cx = (p[:, 0] - 290.4) / (312 - 290.4); cy = np.array([d(616 + 9 * math.sin(t * 9) + 4 * math.sin(t * 23)) for t in cx]) if s0 == 579 else 0 * cx
-                in_creek = (np.abs(p[:, 1] - cy) < .6) & (cx > 0) & (s0 == 579)
-                return in_lake | in_creek
-            P.grass(x0, x1, s0, s1, dn, skip=skip if x1 > 12130 else None, seed=int(s0))
-    P.grass  # noqa
+                in_lake = ((p[:, 0] - lc) / lr) ** 2 + ((p[:, 1] - (d(533) + d(470)) / 2) / ((d(470) - d(533)) / 1.75)) ** 2 < 1
+                cx = (p[:, 0] - c0) / (c1 - c0); cy = np.array([d(616 + 9 * math.sin(t * 9) + 4 * math.sin(t * 23)) for t in cx]) if s0 == 579 else 0 * cx
+                return in_lake | ((np.abs(p[:, 1] - cy) < .6) & (cx > 0) & (s0 == 579))
+            P.grass(x0, x1, s0, s1, dn, skip=skip if x1 > END else None, seed=int(s0))
 
 
 def backdrop(a, b):
-    """trees and rooftops behind the low places, so no gap opens onto nothing"""
-    r = random.Random(31)
-    spans = [(-200, 780, 478), (690, 800, 474), (1040, 1140, 478), (1430, 1660, 480), (2000, 2330, 488), (2510, 2740, 492), (3600, 3625, 500), (8060, 8450, 496), (9530, 9900, 492), (11230, 12100, 492), (12100, W + 200, 474)]
-    for x0, x1, sy in spans:
-        x = x0 + 40
-        while x < x1:      # choose first, then skip: every tile must grow exactly the same trees
-            kd = r.choice(["maple", "park", "maple", "spruce"] if x > 8000 else ["maple", "park", "maple"]); dy, h, sd, k = r.uniform(0, 22), r.uniform(6, 8.5), 1 + r.randrange(4), r.uniform(.8, 1.05)
+    """trees and rooftops behind the low places, so no gap opens onto nothing. Each stretch has its own seed, so stretches never disturb each other"""
+    spans = [(X(n) - 20, X(n) + A.P[n][1] + 30, sy, 0) for n, sy in OPEN] + [(X(n), X(n) + A.P[n][1], 452, 1) for n in LOW] + [(END - 20, W + 200, 474, 0)]
+    for x0, x1, sy, far in spans:
+        r = random.Random(x0); x = x0 + (40 if not far else 60)
+        while x < x1:
+            kd = r.choice(["maple", "park", "maple", "spruce"] if x > END else ["maple", "park", "maple"]); dy, h, sd, k = r.uniform(0, 22), r.uniform(6, 8.5), 1 + r.randrange(4), r.uniform(.8, 1.05)
             if a - 330 < x < b + 330:
                 if kd == "spruce": P.spruce(x, sy - 50 - dy * .6, h, int(x))
                 else: P.tree(x, sy - 50 - dy, kd, sd, k)
             x += r.uniform(120, 215)
-    for x0, c in ((2235, "#8a5a46"), (3800, "#a08468"), (7350, "#7d5a4a")):          # houses closing the view down each side street
+    cols = ["#8a5a46", "#a08468", "#7d5a4a", "#9a8a70"]
+    for i, (x0, w) in enumerate(LANES):          # houses closing the view down each side street
         if a - 200 < x0 < b + 200:
-            q = Batch(x0 / S, 10.5); q.box(brick(c, K.shade(c, .8)), 0, 2.1, 0, .3, 0, 4.6); q.along_y(K.shingle("#4b4a4e"), [(-.2, 4.6), (2.3, 4.6), (1.05, 6.0)], -.2, .3); [K.sash(q, x, x + .55, z, z + 1.1, -.02, paint("#ece6d8")) for x in (.35, 1.2) for z in (.9, 3.0)]; q.flush()
+            q = Batch((x0 - 14) / S, 10.5); w2 = (w + 28) / S; c = cols[i % 4]; q.box(brick(c, K.shade(c, .8)), 0, w2, 0, .3, 0, 4.6); q.along_y(K.shingle("#4b4a4e"), [(-.2, 4.6), (w2 + .2, 4.6), (w2 / 2, 6.0)], -.2, .3); [K.sash(q, x, x + .55, z, z + 1.1, -.02, paint("#ece6d8")) for x in (.35, w2 - .9) for z in (.9, 3.0)]; q.flush(); P.tree(x0 + w * .5, 420, "maple", 1 + i % 4, .7)
+    if a - 330 < X("conrad") + 175 + 330 and X("conrad") + 175 < b + 330: U.tower(X("conrad") + 175, 330)
+
+
+# ------------------------------------------------------------------ the buildings
+for _n in ("library", "carnegie", "h81", "h85", "h87", "science", "mortys", "ethels", "caesar", "midnight", "rebel", "crown", "n52", "n50", "twin", "carryon", "seven", "longhaul", "theatre", "n14", "n10", "hotel2", "s2", "central", "letter", "s42", "s44", "words",
+           "button", "gtr", "cityhall", "kci", "starbucks", "wears", "shops", "s15", "bank", "madras", "n13", "conrad", "n17", "n21", "n23", "cibc", "n31", "post", "kraft", "n47", "dald", "n55", "marsland", "huether", "n77", "roost", "n99", "tims", "macgregor", "plaza", "gallery", "perimeter", "lofts"):
+    MODS.append((X(_n), X(_n) + A.P[_n][1], lambda n=_n: getattr(U, n)(*A.P[n])))
+MODS.append((X("lane_tracks"), X("lane_tracks") + 90, lambda: U.tracks(*A.P["lane_tracks"])))
 
 
 # ------------------------------------------------------------------ Albert Street
-@mod(0, 760)
-def _(): L.science(); L.src(); P.signpost(92, ["WILFRID", "LAURIER", "UNIVERSITY"], 541, 1.55, 1.2, 1.05, "#1b1b1d", "#e3b11f", "sans", "#5a5a5c", sub="75 UNIVERSITY AVE W"); P.tree(22, 538, "young", 2); P.tree(726, 538, "young", 3, .92); [P.bush(x, 540, .34, seed=i) for i, x in enumerate((190, 236, 440, 486, 520, 580, 632, 676))]; P.lamp(140, 549); P.bench(610, 548)
+@mod(0, X("carnegie"))
+def _():
+    P.tree(20, 474, "street", 1); P.street_sign(66, "Erb St W", 551); P.street_sign(560, "Albert St", 551); x = D("bike"); P.bike_rack(x, 550, 4, ("#1f7f86", "#c0392b", "#e0a733")); P.signpost(x, ["WILLIS WHEELS"], 540, 2.5, .52, 1.95, "#24508f", "#ffffff", "sans"); P.lamp(X("library") + 8, 549); P.tree(X("bikes") + 20, 474, "street", 4, .95); [P.bush(X("library") + o, 541, .3, seed=o) for o in (30, 66)]
 
 
-@mod(740, 1120)
-def _(): L.house85(); [P.bush(x, 541, .36, seed=i, flowers=f) for i, (x, f) in enumerate(((796, ["#f2f0ea"]), (836, None), (1002, ["#d8345f"]), (1034, None)))]; P.mailbox(1062, "85", 551); P.hydrant(752, 552); littlelibrary(1098)
+@block("green")
+def _():
+    x = D("gazebo"); L.gazebo(x); P.lamp(X("green") + 14, 549); P.lamp(X("green") + 322, 549); P.tree(x - 122, 520, "young", 2, .95); P.tree(x + 128, 516, "young", 3, .9); P.signpost(x - 100, ["CARNEGIE GREEN"], 547, 1.5, .4, 1.0, "#24583d", posts="#6e4a2d"); P.bench(x + 112, 549)
+
+
+@mod(X("h81"), X("science"))
+def _():
+    P.mailbox(X("h85") + 286, "85", 551); P.hydrant(X("h81") + 10, 552); littlelibrary(X("h85") + 14); P.tree(X("trees1") + 34, 538, "young", 3, .92); x = X("h85"); [P.bush(x + o, 541, r, seed=i, flowers=f) for i, (o, r, f) in enumerate(((172, .4, None), (205, .34, ["#f2f0ea"]), (236, .4, None)))]; P.spruce(x + 262, 536, 1.5, 7); P.bench(X("trees1") + 20, 551)
 
 
 def littlelibrary(px):
@@ -107,92 +129,65 @@ def littlelibrary(px):
     b.along_y(K.shingle("#5d4a42"), [(-.4, 1.5), (.4, 1.5), (0, 1.78)], -.28, .28); K.text(b, "FREE BOOKS", 0, -.21, 1.52, .07, paint("#ffffff"), "sans", .5, .002); b.flush()
 
 
-@mod(1120, 1640)
-def _(): L.library(); P.lamp(1450, 549); P.bike_rack(1520, 550, 4, ("#1f7f86", "#c0392b", "#e0a733")); P.signpost(1520, ["WILLIS WHEELS"], 540, 2.5, .52, 1.95, "#24508f", "#ffffff", "sans", sub=None); P.bench(1608, 549); P.tree(1470, 474, "street", 4, .95)
+@mod(X("science"), KING_E)
+def _(): L.src(X("src") + 10, 150); x = X("science"); [P.bush(x + o, 540, .34, seed=o) for o in (26, 60, 250, 292, 334, 470, 516, 556)]; P.lamp(x + 214, 549); P.bench(X("src") + 60, 550)
 
 
-@mod(1640, 2245)
-def _(): L.carnegie(); L.gazebo(); [P.bush(x, 540, .36, seed=i, flowers=f) for i, (x, f) in enumerate(((1670, None), (1712, ["#d8345f", "#ffffff"]), (1944, ["#d8345f", "#ffffff"]), (1988, None)))]; P.lamp(2008, 549); P.tree(2036, 520, "young", 2, .95); P.signpost(2052, ["CARNEGIE GREEN"], 547, 1.5, .4, 1.0, "#24583d", posts="#6e4a2d"); P.street_sign(2238, "Albert St", 551)
+# ------------------------------------------------------------------ street furniture along King and Regina
+def bollard(px, sy=586):
+    b = P.at(px, sy); b.tube(K.plain("#1b1d1f", .5), (0, 0, 0), (0, 0, .85), .05, n=10); [b.tube(K.plain("#f2efe6", .4), (0, 0, z), (0, 0, z + .09), .052, n=10) for z in (.55, .7)]; b.flush()
 
 
-# ------------------------------------------------------------------ King Street
-def shop(x0, w, o): MODS.append((x0, x0 + w, lambda: K.commercial(x0, w + 3.4, o())))
+def bigplanter(px, seed=1, sy=549):
+    """the square charcoal planters the city sets out, with grasses and asters"""
+    b = P.at(px, sy); m = plaster("#4a4b4e", .3); b.box(m, -.42, .42, -.38, .38, 0, .72); b.box(K.soil("#3b2c20", "#4a3828"), -.37, .37, -.33, .33, .7, .73); b.flush()
+    if not K.WINTER: P.flowers_at(b, (-.38, .38, -.32, .32, .72), ("#a44a9a", "#c05fb0", "#7a4a8c"), 260, seed, .2); q = P.at(px, sy); r = random.Random(seed); [q.tube(K.plain(r.choice(["#5a3a44", "#7a5a5a", "#6d6a45"]), .8), (r.uniform(-.1, .1), 0, .72), (r.uniform(-.4, .4), r.uniform(-.1, .1), r.uniform(1.15, 1.55)), .008, .002, 4, False) for _ in range(34)]; q.flush()
 
 
-ivory, black, green, cream = "#e9e2d2", "#1d2023", "#1f3b34", "#f4eedf"
+def treeguard(px, sy=546, seed=1):
+    """a young street tree between the two white hoops that stand all along King Street"""
+    P.tree(px, sy, "young", seed, .82); b = P.at(px, sy); m = paint("#e9ebec", .3, .1)
+    for s in (-1, 1): pts = [(s * (.22 + .3 * (z / 2.3) ** 2.2), 0, z) for z in (0, .6, 1.2, 1.7, 2.05, 2.3)]; [b.tube(m, p, q, .032, n=8) for p, q in zip(pts, pts[1:])]
+    b.flush()
 
 
-@mod(2330, 2515)
-def _(): K.commercial(2340, 170, dict(wall=brick("#7a6049", "#64503c", "#a3967f"), trim=stone("#b3a68f"), frame=metal("#2a2622", .45), up=3, floor=2.75, wh=1.9, ww=1.0, bays=2, cols=2, rows=2, lintel="flat", top="flat", parapet=1.6, belt=True, shops=[dict(name="LOLOAN", sub="LOBBY BAR · 14 PRINCESS ST W", sign=paint("#12352b", .4), fg=metal("#e8c872", .3), face="deco", style="bar", wallc="#2f5a4a", lamp="#ffc987", door=.98, tile=stone("#3d3027"))]))
-
-
-@mod(2515, 2735)
-def _(): kiosk(2545); P.bus_shelter(2650, 548); P.tree(2590, 500, "street", 2); P.tree(2690, 496, "street", 3, .95); [P.bush(x, 531, .4, seed=x) for x in range(2540, 2735, 38)]; P.street_sign(2336, "Princess St W", 549)
+@mod(KING_E, SOUTH + 90)
+def _():
+    P.traffic_light(X("lane_univ_e") + 84, 550); P.traffic_light(X("lane_erb_e") + 86, 550)
+    for n, t in (("lane_univ_e", "University Ave"), ("lane_central_e", "Central St"), ("lane_princess_e", "Princess St E"), ("lane_dupont_e", "Dupont St E"), ("lane_erb_e", "Erb St E"), ("lane_william", "William St"), ("lane_south", "King St S")): P.street_sign(X(n) - 6, t, 550)
+    x = D("bus"); P.bus_shelter(x, 548); kiosk(D("kiosk")); P.bench(x + 74, 549); P.tree(X("stop") + 312, 500, "street", 3, .95); [P.bush(X("stop") + o, 531, .4, seed=o) for o in range(20, 335, 38)]; P.tree(X("gap1") + 50, 506, "street", 2, .9); [P.bush(X("gap1") + o, 533, .36, seed=o) for o in (14, 46, 82)]
+    for n, o, c in (("mortys", 6, "#7a1f2b"), ("ethels", 274, "#1f4d6b"), ("midnight", 4, "#24583d"), ("crown", 4, "#7a1f2b"), ("n50", 4, "#1f4d6b"), ("twin", 425, "#24583d"), ("seven", 266, "#7a1f2b"), ("theatre", 4, "#1f4d6b"), ("hotel2", 4, "#24583d"), ("central", 2, "#7a1f2b"), ("s42", 4, "#1f4d6b"), ("button", 4, "#24583d"), ("cityhall", 3, "#7a1f2b"), ("gap8", 60, None)): P.lamp(X(n) + o, 550, banner=c)
+    [bigplanter(X(n) + o, i) for i, (n, o) in enumerate((("caesar", 90), ("crown", 250), ("n52", 196), ("carryon", 200), ("theatre", 160 - 118), ("n10", 14), ("s2", 14), ("s2", 300), ("s44", 178), ("words", 20)))]
+    [treeguard(X(n) + o, 547, i % 4 + 1) for i, (n, o) in enumerate((("caesar", 12), ("midnight", 196), ("n52", 24), ("n50", 178), ("n14", 12), ("hotel2", 230), ("central", 214), ("letter", 176), ("s44", 236)))]
+    [bollard(X(n) + o) for n, _, w in A.LANES if n.endswith("_e") or n in ("lane_william",) for o in (-22, -9, w + 9, w + 22)]; [P.bin_(X(n) + o, 548) for n, o in (("mortys", 330), ("twin", 14), ("letter", 6), ("gtr", 362))]; P.newsbox(X("midnight") + 22, "#8f2a22"); P.newsbox(X("midnight") + 48, "#25507a", "THE BELL"); P.hydrant(X("crown") + 26, 553); P.aframe(X("seven") + 135 + 58, "Sticky buns", "TODAY", 554); P.aframe(X("n10") + 172, "Latte art", "OPEN", 555); P.bike_rack(X("central") + 292, 551, 2, ("#2d7f86",)); P.bench(X("s2") + 372, 549); P.bench(X("gap7") + 50, 549); [P.bush(X("gap7") + o, 536, .34, seed=o) for o in (14, 84)]; P.tree(X("gap7") + 50, 512, "street", 1, .9); P.tree(X("gap8") + 40, 512, "street", 2, .9); P.bench(X("gtr") + 180, 551); P.bike_rack(X("button") + 262, 553, 2, ("#c0392b",))
+    b = P.at(X("crown") + 294, 551); L.cat(X("caesar") + 252, 553) if not K.WINTER else None
+    if K.WINTER: L.hut(D("snowcone"), "SNOW CONES"); P.string_lights([(x, 4.55 if i % 2 else 4.7) for i, x in enumerate(range(X("caesar"), X("lane_erb_e"), 230))], 12, .26, y=-.75)
 
 
 def kiosk(px):
     b = P.at(px, 548); m = metal("#26302c", .45); b.box(m, -.45, .45, -.09, .09, 0, 2.5); b.box(paint("#24583d", .4, .1), -.4, .4, -.11, -.08, 2.08, 2.42); K.text(b, "KING ST N\nDIRECTORY", 0, -.115, 2.25, .16, paint("#ffffff"), "sans", .7, .002); b.box(K.plain("#ece7d9", .4), -.38, .38, -.105, -.09, .7, 2.02)
-    for i, t in enumerate(("MORTY'S 272", "ETHEL'S 114", "CAESAR BAR 90", "ROOST 85", "HUETHER 59", "DALDONGNAE 51", "PRINCESS TWIN 46", "POST OFFICE 35", "WATAMI 14", "PUBLIC SQUARE  >")): K.text(b, t, 0, -.108, 1.92 - i * .125, .085, K.plain("#33424e"), "sans", .68, .001)
+    for i, t in enumerate(("MORTY'S 272", "ETHEL'S 114", "CAESAR BAR 90", "REBEL REBEL 78", "CROWN 56", "PRINCESS TWIN 46", "CARRY-ON 32", "WATAMI 14", "< ACROSS THE ROAD >", "HUETHER 59 · ROOST 85")): K.text(b, t, 0, -.108, 1.92 - i * .125, .085, K.plain("#33424e"), "sans", .68, .001)
     b.along_x(m, [(-.2, 2.5), (.2, 2.5), (0, 2.68)], -.52, .52); b.flush()
 
 
-shop(2740, 220, lambda: dict(wall=brick("#8a4632", "#6f3626"), trim=paint("#e3d8c0"), frame=paint("#22332c", .4), up=1, floor=3.0, rise=.3, lintel="arch", lintelm=brick("#a5583f", "#8a432f"), bays=3, brackets=5, shops=[dict(name="Morty's Pub", sub="272 KING ST N", sign=paint("#1f3d2f", .4), fg=paint("#f3d27a", .4), face="slab", style="bar", wallc="#8a5a3a", door=.5, awning=cloth("#274f3b"))]))
-
-
-@mod(2966, 3300)
-def _():      # the plaza shared by Second Cup (255) and Plutus (247)
-    pn = plaster("#d9cfbd", .35); K.commercial(2966, 334, dict(wall=pn, trim=metal("#3b4044", .45), frame=metal("#26292c", .4), up=0, parapet=1.9, ground=3.9, pier=.35, pierm=stone("#a89a84", (.6, .28)), top="flat", bays=1, ground_cornice=False, shops=[dict(name="SECOND CUP", sub="CAFÉ · 255 KING ST N", sign=paint("#2a2220", .4), fg=paint("#f2e8d5", .4), face="sans", style="cafe", wallc="#b98f63", door=.98, a=0, b=.5, bulk=.2), dict(name="Plutus Greek", sub="247 KING ST N · UNIT 1A", sign=paint("#175a9c", .4), fg=paint("#ffffff", .4), face="serif", style="cafe", wallc="#dfe8ee", door=.02, a=.5, b=1, bulk=.2, awning=cloth("#1f64a8", "#f4f1e8"))]))
-
-
-@mod(3300, 3615)
-def _(): L.macgregor(); P.tree(3318, 470, "street", 1); P.tree(3604, 474, "street", 2); [P.bush(x, 533, .3, seed=x) for x in (3360, 3400, 3520, 3566)]
-
-
-shop(3622, 188, lambda: dict(wall=brick("#4c3b45", "#3a2d36", "#80727a", painted=True), trim=paint("#b24a72", .5), frame=paint("#17141c", .4), up=1, floor=3.0, wh=1.6, bays=2, ww=1.15, lintel="flat", top="brick", cap=paint("#1c1820"), shops=[dict(name="ETHEL'S LOUNGE", sub="114 KING ST N", sign=paint("#17121d", .4), fg=K.glow("#ff6fa5", 3.0), face="script", style="bar", wallc="#6a3040", lamp="#ff9fb8", door=.98, size=.42)]))
-
-
-@mod(3812, 3888)
-def _(): P.lamp(3800, 551); P.street_sign(3893, "King St N", 551)
-
-
-shop(3890, 220, lambda: dict(wall=stone("#b99f7c", (.5, .22), .9), trim=paint("#e6dcc6"), frame=paint("#4a2418", .4), up=1, floor=3.0, bays=3, lintel="hood", brackets=4, shops=[dict(name="Tim Hortons", sub="109 KING ST N", sign=paint("#96191f", .35), fg=paint("#ffffff", .35), face="round", style="bakery", wallc="#a87a4d", door=.5)]))
-shop(4113, 185, lambda: dict(wall=brick("#c4a06c", "#ab8550", "#cbbd9f"), trim=stone("#cbbfa6"), frame=paint(green, .4), up=2, floor=2.75, wh=1.65, bays=3, ww=.72, lintel="hood", top="brick", shops=[dict(name="1858 Caesar Bar", sub="90 KING ST N", sign=paint("#6f1a26", .4), fg=paint("#f7ead0", .4), face="roman", style="bar", wallc="#6b3b30", door=.98)]))
-shop(4301, 185, lambda: dict(wall=plaster("#3b4763", .5), trim=paint("#c9d2e0", .5), frame=paint("#14182a", .4), up=1, floor=3.0, bays=2, ww=1.0, cols=2, rows=2, lintel="flat", top="cornice", brackets=4, shops=[dict(name="Midnight Run", sub="CAFÉ · 84 KING ST N", sign=paint("#141a30", .4), fg=paint("#f0d68a", .4), face="deco", style="cafe", wallc="#5a628a", door=.02)]))
-shop(4489, 190, lambda: dict(wall=brick("#96452f", "#7b3524"), trim=stone("#c9bca2"), frame=paint("#2b2320", .4), up=2, floor=2.75, wh=1.7, bays=2, ww=.9, rise=.26, lintel="arch", key=stone("#c9bca2"), top="cornice", brackets=5, shops=[dict(name="ROOST", sub="85 KING ST N", sign=paint("#5a2340", .4), fg=paint("#f6e3c4", .4), face="tall", style="bar", wallc="#8a5a48", door=.5, awning=cloth("#5a2340"))]))
-shop(4682, 180, lambda: dict(wall=plaster("#2b2b41", .5), trim=paint("#e0b84e", .5), frame=paint("#0f1018", .4), up=1, floor=2.9, bays=2, ww=1.05, rows=2, lintel="flat", top="gable", cap=paint("#e0b84e", .5), shops=[dict(name="REBEL REBEL", sub="VINYL · VINTAGE · 78 KING ST N", sign=paint("#0f1018", .4), fg=paint("#ffcf55", .4), face="tall", style="books", wallc="#6a4a7a", door=.5)]))
-MODS.append((4866, 5286, lambda: L.huether()))
-shop(5290, 180, lambda: dict(wall=brick("#5a4a44", "#473a35", "#8d8178", painted=True), trim=paint("#d5b25e", .5), frame=paint("#17131f", .4), up=2, floor=2.75, wh=1.65, bays=2, ww=.95, lintel="hood", top="cornice", brackets=4, shops=[dict(name="CROWN", sub="BAR & SOCIAL · 56 KING ST N", sign=paint("#1f1a33", .4), fg=metal("#e6c062", .3), face="roman", style="bar", wallc="#4a3a5e", door=.98)]))
-shop(5473, 185, lambda: dict(wall=siding("#d8c9e2"), trim=paint("#fbf7ee"), frame=paint("#4a2a6a", .4), up=1, floor=3.0, bays=3, ww=.72, cols=1, rows=2, lintel="flat", top="gable", shops=[dict(name="Willis Way Wears", sub="53 KING ST N", sign=paint("#5e2f86", .4), fg=paint("#ffffff", .4), face="script", style="clothes", wallc="#efe6f2", door=.02, awning=cloth("#6f3a9a", "#f7f1fa"))]))
-shop(5661, 195, lambda: dict(wall=brick("#7a3230", "#622625", "#9d8478"), trim=paint("#3a2723", .5), frame=paint("#241815", .4), up=1, floor=3.0, bays=2, ww=1.2, cols=3, rows=2, lintel="flat", lintelm=paint("#3a2723", .5), top="flat", shops=[dict(name="DALDONGNAE", sub="KOREAN BBQ · 51 KING ST N", sign=paint("#2b1d1a", .4), fg=paint("#ffcf62", .4), face="cond", style="bar", wallc="#9a5a3a", lamp="#ffb765", door=.98)]))
-MODS.append((5859, 6109, lambda: L.princess())); MODS.append((6112, 6442, lambda: L.postoffice()))
-shop(6445, 185, lambda: dict(wall=brick("#a8895f", "#8f7149", "#c0b294"), trim=paint("#27405e", .5), frame=paint("#1f3350", .4), up=1, floor=3.0, bays=3, ww=.72, rise=.24, lintel="arch", lintelm=stone("#cbbfa6"), brackets=4, shops=[dict(name="CARRY-ON COMICS", sub="& BOOKS · 32 KING ST N", sign=paint("#1f3b6b", .4), fg=paint("#ffd84f", .4), face="tall", style="books", wallc="#d9c8a0", door=.5)]))
-shop(6633, 205, lambda: dict(wall=siding("#dde6d6"), trim=paint("#fbf8ee"), frame=paint("#4a6b48", .45), up=1, floor=3.0, bays=3, ww=.8, cols=2, rows=2, lintel="flat", top="gable", shops=[dict(name="Seven Shores", sub="COMMUNITY CAFE · 10 REGINA ST N", sign=paint("#4a6b48", .45), fg=paint("#fbf7ea", .4), face="serif", style="bakery", wallc="#d9b98a", door=.02, awning=cloth("#557a52", "#f4efe0"))]))
-shop(6841, 185, lambda: dict(wall=plaster("#2a3a5a", .45), trim=paint("#54709c", .5), frame=paint("#141d33", .4), up=1, floor=3.0, bays=3, ww=.72, rows=2, lintel="flat", top="cornice", cornm=paint("#1b2740", .5), brackets=3, shops=[dict(name="Watami Sushi", sub="14 KING ST N", sign=paint("#0e1930", .4), fg=paint("#ffdca8", .4), face="round", style="bar", wallc="#c9a06a", door=.98, awning=cloth("#a5302a"))]))
-shop(7029, 170, lambda: dict(wall=brick("#b06a4a", "#955539", "#c7b7a0"), trim=paint("#f0e6d0"), frame=paint("#5a3322", .4), up=1, floor=3.0, bays=2, ww=.95, cols=2, rows=2, lintel="flat", top="brick", shops=[dict(name="King St. Café", sub="LATTE ART DAILY", sign=paint("#5b3a26", .4), fg=paint("#f7e7c6", .4), face="script", style="cafe", wallc="#c99a68", door=.5)]))
-shop(7202, 160, lambda: dict(wall=stone("#a39a8a", (.55, .24), .9), trim=paint("#e6dfcd"), frame=paint("#17301f", .4), up=1, floor=2.8, bays=2, ww=.8, lintel="hood", top="cornice", brackets=3, shops=[dict(name="The Long Haul", sub="BARBER CO. · 26 REGINA ST N", sign=paint("#17301f", .4), fg=metal("#e8c872", .3), face="slab", style="barber", wallc="#d8d2c2", door=.98)]))
-
-
-@mod(2740, 7366)
+@mod(SOUTH, END)
 def _():
-    for x, bn in ((2962, "#7a1f2b"), (4296, "#1f4d6b"), (4864, "#7a1f2b"), (5656, "#24583d"), (6110, "#7a1f2b"), (6836, "#1f4d6b"), (7200, "#24583d")): P.lamp(x, 551, banner=bn)
-    [P.planter(x, 548, .62, seed=i) for i, x in enumerate((3626, 4108, 4486, 5288, 5470, 6444, 6632, 7028))]; [P.bin_(x, 548) for x in (3295, 5858, 7195)]; P.newsbox(4302 + 4, "#8f2a22"); P.newsbox(4330, "#25507a", "THE BELL")
-    P.aframe(4000 + 78, "Coffee", "HOT & FRESH"); P.aframe(6800, "Sticky buns", "TODAY"); P.aframe(7060, "Latte art", "OPEN"); P.bike_rack(5660, 551, 2, ("#2d7f86",)); P.hydrant(4880, 553); L.cat(5140, 551) if not K.WINTER else None; 
-    b = P.at(7362, 548); b.tube(paint("#f4f1ea", .3), (0, 0, 1.4), (0, 0, 2.2), .09, n=16); [b.tube(paint(c, .3), (-.095 * math.cos(t), -.095 * math.sin(t), 1.42 + i * .13), (.095 * math.cos(t), -.095, 1.5 + i * .13), .022, n=5) for i, (c, t) in enumerate([("#b3202c", .4), ("#24508f", .4)] * 3)]; [b.lathe(metal("#c9ccd0", .2), 0, 0, [(.0, z), (.12, z), (.12, z + .1), (0, z + .14)], 14) for z in (1.3, 2.2)]; b.flush()
-    P.traffic_light(7440, 550)
-    if K.WINTER:
-        L.hut(4298, "SNOW CONES"); P.string_lights([(x, 4.55 if i % 2 else 4.7) for i, x in enumerate(range(3890, 7366, 230))], 12, .26, y=-.55)
-    P.string_lights([(6112, 4.0), (6277, 4.15), (6442, 4.0)], 11, .22, y=-.5) if not K.WINTER else None
+    P.traffic_light(X("lane_erb_w") + 86, 550); P.traffic_light(X("lane_univ_w") + 84, 550)
+    for n, t in (("lane_willis", "Willis Way"), ("lane_erb_w", "Erb St W"), ("lane_dupont_w", "Dupont St W"), ("lane_princess_w", "Princess St W"), ("lane_central_w", "Central St"), ("lane_univ_w", "University Ave")): P.street_sign(X(n) - 6, t, 550)
+    for n, o, c in (("starbucks", 4, "#24583d"), ("shops", 4, "#7a1f2b"), ("s15", 4, "#1f4d6b"), ("bank", 402, "#24583d"), ("conrad", 2, "#7a1f2b"), ("cibc", 2, "#1f4d6b"), ("post", 300, None), ("n47", 2, "#24583d"), ("marsland", 6, "#7a1f2b"), ("huether", 222, "#1f4d6b"), ("n77", 366, "#24583d"), ("tims", 4, "#7a1f2b"), ("macgregor", 474, "#1f4d6b")): P.lamp(X(n) + o, 550, banner=c)
+    [bigplanter(X(n) + o, i + 20) for i, (n, o) in enumerate((("starbucks", 270), ("shops", 270), ("s15", 240), ("madras", 14), ("n13", 14), ("n21", 80), ("kraft", 14), ("n47", 238), ("huether", 24), ("n77", 14), ("plaza", 220)))]
+    [treeguard(X(n) + o, 547, i % 4 + 1) for i, (n, o) in enumerate((("wears", 208), ("bank", 60), ("conrad", 150), ("n17", 150), ("n31", 12), ("n47", 120), ("dald", 14), ("n55", 214), ("huether", 415), ("n77", 230), ("tims", 252), ("plaza", 12)))]
+    [bollard(X(n) + o) for n, _, w in A.LANES if n.endswith("_w") or n == "lane_willis" for o in (-22, -9, w + 9, w + 22)]; [P.bin_(X(n) + o, 548) for n, o in (("wears", 12), ("bank", 34), ("cibc", 222), ("marsland", 258), ("roost", 270))]; P.aframe(X("tims") + 214, "Coffee", "HOT & FRESH", 555); P.hydrant(X("n17") + 8, 553); P.bench(X("cibc") + 186, 549); P.bench(X("roost") + 40, 550); P.bike_rack(X("dald") + 180, 551, 2, ("#2d7f86",)); P.patio(X("n23") + 26, "#c9772d", "#f5ecd8", 551); P.tree(X("gap9") + 30, 508, "street", 3, .9); [P.bush(X("gap9") + o, 534, .34, seed=o) for o in (10, 46)]; L.cat(X("huether") + 352, 552) if not K.WINTER else None
+    if K.WINTER: P.string_lights([(x, 4.55 if i % 2 else 4.7) for i, x in enumerate(range(X("n13"), X("lane_central_w"), 230))], 12, .26, y=-.75)
 
 
-# ------------------------------------------------------------------ Public Square
-MODS.append((7445, 7865, lambda: L.loft()))
-shop(7870, 200, lambda: dict(wall=plaster("#3a2a52", .5), trim=paint("#e0b45a", .5), frame=paint("#1c1430", .4), up=1, floor=3.0, bays=3, ww=.75, rise=.38, lintel="arch", lintelm=paint("#e0b45a", .5), top="cornice", brackets=5, shops=[dict(name="Madras Social", sub="8 ERB ST W", sign=paint("#1c1230", .4), fg=paint("#ffcf62", .4), face="fat", style="bar", wallc="#b5652f", lamp="#ffb35c", door=.5)]))
-
-
-@mod(8060, 8450)
+# ------------------------------------------------------------------ the public square, market and station
+@block("square")
 def _():
-    L.fountain(8290, 551); P.bench(8140, 552); [P.patio(x, "#a8322d", "#f2ead8", 547) for x in (8092,)]; P.tree(8110, 468, "street", 1); P.tree(8440, 470, "street", 2, .95); P.planter(8196, 543); P.planter(8386, 543, seed=4); P.street_sign(8078, "Willis Way", 541)
-    if K.WINTER: L.hut(8462, "HOLIDAY MARKET", "#8f2a22", w=1.7); P.string_lights([(8080, 4.1), (8290, 4.4), (8500, 4.1)], 16, .4, y=-1.0); evergreen(8112)
+    x0, w = A.P["square"]; U.square_back(x0 - 10, w + 20); f = D("fountain"); L.fountain(f, 551); P.bench(D("marlowe") + 6, 551); P.patio(x0 + 60, "#a8322d", "#f2ead8", 547); P.planter(f - 106, 543); P.planter(f + 106, 543, seed=4); P.tree(x0 + 116, 488, "street", 1, .9); P.tree(f + 160, 486, "street", 2, .9)
+    L.shade_leaf(x0 + 520, 545); L.shade_leaf(x0 + 690, 544); L.bookkiosk(D("books"), 548); L.busker(D("busker"), 547); L.bell(D("bell"), 548); P.bench(x0 + 480, 551); P.planter(x0 + 842, 550); P.planter(x0 + 1000, 550, seed=6); P.lamp(x0 + 446, 549); P.lamp(x0 + 1024, 549); P.bin_(x0 + 830, 551); P.patio(x0 + 684, "#c9772d", "#f5ecd8", 553)
+    P.string_lights([(x0 + 446, 3.9), (x0 + 640, 4.0), (x0 + 830, 3.9), (x0 + 1024, 3.9)], 13, .45, y=-1.1)
+    if K.WINTER: L.hut(D("holidayMarket"), "HOLIDAY MARKET", "#8f2a22", w=1.7); P.string_lights([(f - 210, 4.1), (f, 4.4), (f + 210, 4.1)], 16, .4, y=-1.0); evergreen(x0 + 190)
 
 
 def evergreen(px):
@@ -202,64 +197,35 @@ def evergreen(px):
     b.ball(K.glow("#fff0c0", 30 if K.NIGHT else 6), (0, 0, 6.2), .11, 8); b.flush()
 
 
-MODS.append((8445, 8800, lambda: (L.townsquare(), P.planter(8622, 549, seed=2), P.patio(8520, "#1f8a80", "#fff7ea", 552))))
-MODS.append((8805, 9125, lambda: (L.cityhall(), P.bush(8850, 540, .3, flowers=["#d8345f"]), P.bush(9040, 540, .3, flowers=["#f2f0ea"]), P.lamp(9122, 550, banner="#24583d"))))
-shop(9129, 190, lambda: dict(wall=brick("#8c4a35", "#733a29"), trim=paint("#e9dcc0"), frame=paint("#3e2f23", .4), up=1, floor=3.0, bays=3, ww=.76, rise=.26, lintel="arch", lintelm=stone("#cbbfa6"), brackets=5, shops=[dict(name="Words Worth", sub="BOOKS · 96 KING ST S", sign=paint("#3e2f23", .4), fg=metal("#e0b95e", .3), face="book", style="books", wallc="#c9a877", door=.98)]))
-shop(9322, 210, lambda: dict(wall=brick("#7f7468", "#6a6056", "#a59b8e"), trim=metal("#23282a", .5), frame=metal("#1c2422", .45), up=1, floor=2.9, bays=2, ww=1.35, cols=3, rows=1, lintel="flat", lintelm=metal("#23282a", .5), top="flat", shops=[dict(name="STARBUCKS", sub="95 KING ST S", sign=paint("#1a4d3c", .4), fg=paint("#ffffff", .4), face="sans", style="cafe", wallc="#8a6242", door=.5, bulk=.2)]))
-
-
-@mod(9530, 10180)
+@block("market")
 def _():
-    L.gallery(9945, 250); L.shade_leaf(9610, 545); L.shade_leaf(9760, 544); L.bookkiosk(9670, 548); L.busker(9865, 547); L.bell(10010, 548); P.bench(9560, 551); P.planter(9945, 550); P.planter(10085, 550, seed=6); P.lamp(9540, 549); P.lamp(10130, 549); P.bin_(9930, 551); P.patio(9760, "#c9772d", "#f5ecd8", 553)
-    P.string_lights([(9540, 3.9), (9720, 4.0), (9900, 3.9), (10130, 3.9)], 13, .45, y=-1.1)
+    x = D("market"); L.arch_sign(x, "UPTOWN FARMERS' MARKET", 9.4, 538, 4.75); L.stall(x - 155, "#a8322d", "#f4efe2", "veg", "PRODUCE"); L.stall(x, "#3f6b45", "#f4efe2", "bake", "BAKERY"); L.stall(x + 155, "#2c5790", "#f4efe2", "flora", "FLOWERS"); P.string_lights([(x - 235, 3.2), (x - 78, 3.35), (x + 78, 3.35), (x + 235, 3.2)], 11, .3, y=-1.5); P.lamp(X("market") + 492, 549); P.tree(X("market") + 20, 486, "maple", 2, .85); P.tree(X("market") + 470, 486, "park", 1, .85)
 
 
-@mod(10160, 10890)
-def _(): L.parkade(); L.station(); L.triad(10420, 556); P.lamp(10868, 549); P.tree(10450, 470, "maple", 1); P.tree(10330, 470, "park", 2, .85); P.street_sign(10880, "Charles St W", 548)
+@block("station")
+def _(): x0, w = A.P["station"]; L.parkade(x0 + 330, 300); U.station(x0 + 14, x0 + w - 14); L.triad(D("triad"), 557); P.tree(x0 + 110, 470, "maple", 1); P.tree(x0 + 230, 470, "park", 2, .85); P.lamp(x0 + w - 8, 549)
 
 
-# ------------------------------------------------------------------ market
-@mod(10890, 11240)
-def _(): L.kci(); [P.bush(x, 540, .32, seed=x) for x in (10950, 10994, 11160, 11204)]; P.bench(11080 + 80, 550, 1.2)
-
-
-@mod(11240, 11760)
+# ------------------------------------------------------------------ Waterloo Park, then the Laurel Trail
+@mod(END, X("farm") + 420)
 def _():
-    L.arch_sign(11450, "UPTOWN FARMERS' MARKET", 9.6, 538, 4.75); L.stall(11275 + 20, "#a8322d", "#f4efe2", "veg", "PRODUCE"); L.stall(11450, "#3f6b45", "#f4efe2", "bake", "BAKERY"); L.stall(11605, "#2c5790", "#f4efe2", "flora", "FLOWERS")
-    P.string_lights([(11215, 3.2), (11372, 3.35), (11528, 3.35), (11690, 3.2)], 11, .3, y=-1.5); P.lamp(11712, 549)
-    if K.WINTER: [L.wreath if False else None]
+    P.signpost(END + 34, ["WATERLOO PARK"], 545, 2.3, .72, 1.45, "#24583d", "#f7efd8", "serif", "#6e4a2d"); L.hill(D("sled")); L.garden(D("cgarden")); P.lamp(X("hill") + 318, 549); P.tree(X("hill") + 466, 510, "maple", 2, .8); U.schoolhouse(*A.P["school"]); P.tree(X("school") + 20, 536, "young", 2, 1.0)
+    x = X("farm"); P.lamp(x + 10, 549); L.barn(x + 25); L.split_rail(x - 24, x + 76, 552); L.split_rail(x + 266, x + 356, 552); L.cow(x + 40, 546) if not K.WINTER else None; L.hen(x + 288, 556); L.hen(x + 314, 552, "#e6e0d4", True); L.hay(x + 262, 549); P.tree(x + 384, 540, "young", 4, .8)
 
 
-@mod(11760, 12130)
-def _(): L.hill(); L.garden(); P.lamp(11930, 549); P.tree(11770, 510, "maple", 2, .8)
-
-
-# ------------------------------------------------------------------ Waterloo Park and Laurel Trail
-@mod(12120, 13120)
+@mod(X("picnic"), X("mill") + 400)
 def _():
-    L.splash(); L.lake(); L.boardwalk(); P.signpost(12330, ["WATERLOO PARK"], 545, 2.7, .72, 1.45, "#24583d", "#f7efd8", "serif", "#6e4a2d"); P.street_sign(12142, "Park St", 549); P.lamp(12160, 549); P.lamp(12410, 549); P.lamp(12742, 549); P.lamp(13066, 549);
-    if not K.WINTER: L.duck(12600, 520); L.duck(12650, 514, False); L.duck(12702, 523, True, True); L.duck(12890, 508, False, True); L.duck(12930, 516)
-    else: L.snowman(12390, 556)
-    P.tree(12392, 474, "maple", 4, .95); P.tree(13085, 476, "maple", 1, .9)
+    P.lamp(X("picnic") + 16, 549); L.picnic(D("picnicspot")); P.tree(X("picnic") + 150, 466, "park", 2, .9); L.dogpark(D("dogpark")); L.squirrel(X("dogpark") + 226, 552); P.lamp(X("dogpark") + 240, 549); L.splash(D("splash")); P.bench(X("splash") + 30, 549); P.tree(X("splash") + 296, 476, "maple", 1, .9)
+    x = X("lake"); L.lake(x + 40, x + 720); L.boardwalk(x + 90, x + 650); [P.lamp(x + o, 549) for o in (24, 380, 736)]; P.tree(x + 6, 474, "maple", 4, .95); P.tree(x + 744, 476, "maple", 1, .9)
+    if not K.WINTER: [L.duck(x + o, y, *q) for o, y, q in ((220, 520, ()), (270, 514, (False,)), (322, 523, (True, True)), (510, 508, (False, True)), (550, 516, ()))]
+    else: L.snowman(x + 10, 556)
+    m = X("mill"); L.mill(m + 22); P.planter(m + 30, 552); P.tree(m + 14, 545, "young", 3, .85)
 
 
-@mod(13120, 13840)
-def _(): P.lamp(13612, 549); P.lamp(13806, 549); L.dogpark(); L.mill(); L.picnic(); P.tree(13262, 545, "young", 3, .85); P.tree(13740, 466, "park", 2, .9); L.squirrel(13240, 552); P.planter(13290, 552)
-
-
-@mod(13840, 14240)
+@mod(X("trail") - 20, W)
 def _():
-    P.lamp(14192, 549); L.barn(); L.split_rail(13815, 13915, 552); L.split_rail(14090, 14180, 552); L.cow(13868, 546) if not K.WINTER else None; L.hen(14112, 556); L.hen(14138, 552, "#e6e0d4", True); L.hay(14085, 549); P.tree(14205, 540, "young", 4, .8)
-
-
-@mod(14150, 14640)
-def _():
-    L.schoolhouse(); P.tree(14478, 536, "young", 2, 1.1); P.signpost(14565, ["LAUREL TRAIL"], 551, 1.9, .5, 2.25, "#24583d", posts="#6e4a2d", sub="8 KM · LAUREL CREEK"); b = P.at(14565, 550); m = paint("#3f7a45", .5); b.poly(m, [(-1.35, -.14, 1.3), (-.1, -.14, 1.3), (-.1, -.14, 1.62), (-1.35, -.14, 1.62), (-1.55, -.14, 1.46)][::1]); b.poly(m, [(.1, -.14, 1.3), (1.2, -.14, 1.3), (1.4, -.14, 1.46), (1.2, -.14, 1.62), (.1, -.14, 1.62)]); K.text(b, "Carnegie Green", -.75, -.15, 1.46, .16, paint("#ffffff"), "sans", 1.1, .003); K.text(b, "Laurel Trail", .68, -.15, 1.46, .16, paint("#ffffff"), "sans", .95, .003); b.flush()
-
-
-@mod(14500, W)
-def _():
-    L.creek(14520, W); L.factory(); L.muralwall(); P.tree(14632, 480, "park", 1, .85); P.tree(15000, 478, "maple", 1, .95); P.tree(15400, 474, "park", 3, .9); P.tree(15556, 538, "maple", 2); L.cat(15236, 554); P.bench(15450, 551); P.lamp(14920, 549); P.lamp(15345, 549); [P.bush(x, 582 + (x % 5), .22, seed=x, flowers=["#e8a33a", "#8e5fc0"]) for x in (14700, 14860, 15110, 15300, 15480)]
+    x = X("trail"); L.creek(x + 40, W); P.signpost(D("laureltrail"), ["LAUREL TRAIL"], 551, 1.9, .5, 2.25, "#24583d", posts="#6e4a2d", sub="8 KM · LAUREL CREEK"); m = D("mural"); L.muralwall(m - 135)
+    [P.tree(x + o, sy, k, i % 4 + 1, z) for i, (o, sy, k, z) in enumerate(((30, 536, "young", 1.0), (200, 480, "park", .9), (330, 478, "maple", .95), (720, 474, "park", .9), (880, 480, "maple", .95), (1010, 474, "park", .9), (1130, 538, "maple", 1)))]; P.lamp(x + 190, 549); P.lamp(m + 170, 549); P.lamp(x + 930, 549); P.bench(x + 830, 551); L.cat(m + 54, 554); [P.bush(x + o, 582 + (o % 5), .22, seed=o, flowers=["#e8a33a", "#8e5fc0"]) for o in (150, 310, 560, 750, 930, 1080)]
 
 
 # ------------------------------------------------------------------ rendering

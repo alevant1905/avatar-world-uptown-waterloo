@@ -18,103 +18,6 @@
     showMain();
   }
 
-  /* ----- inside: Daldongnae Korean BBQ — 51 King St N ----- */
-  function daldongnaeInteriorSvg() {
-    const st = GameAPI.state;
-    let floorPat = "";
-    for (let x = 0; x < 780; x += 90) floorPat += `<path d="M${x} 470 v170" stroke="#8a5a44" stroke-width="4" opacity=".4"/>`;
-    floorPat += `<path d="M0 530 h780 M0 590 h780" stroke="#8a5a44" stroke-width="2.5" opacity=".3"/>`;
-    return `
-    <rect width="780" height="470" fill="#f6e7d7"/>
-    <rect y="400" width="780" height="70" fill="#8a3a3a"/>
-    <rect y="396" width="780" height="6" fill="#7c2d2d"/>
-    <rect y="470" width="780" height="170" fill="#c89b6c"/>${floorPat}
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.15)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#7c2d2d">🥓 DALDONGNAE</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11" fill="#b07f4f">KOREAN BBQ · 51 KING ST N · UPTOWN WATERLOO</text>
-    <text x="390" y="94" text-anchor="middle" font-size="14" fill="#7c2d2d">달동네</text>
-    <g> <!-- exhaust hood over the grill -->
-      <rect x="372" y="56" width="36" height="76" fill="#8a92a2"/>
-      <path d="M330 192 L342 132 h96 l12 60 Z" fill="#9aa2b5" stroke="#6e7686" stroke-width="3"/>
-      <path d="M348 176 h84" stroke="#6e7686" stroke-width="2.5" opacity=".6"/>
-    </g>
-    <g> <!-- menu board -->
-      <rect x="60" y="130" width="200" height="180" rx="8" fill="#2b1d1a" stroke="#8a5a44" stroke-width="5"/>
-      <text x="160" y="156" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12" fill="#e8a13c">TODAY'S GRILL</text>
-      <text x="74" y="180" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Pork Belly ........ 20.99</text>
-      <text x="74" y="197" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Thin Sliced ........ 20.99</text>
-      <text x="74" y="214" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Short Rib (sig.) .. 30.99</text>
-      <text x="74" y="231" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Wagyu cuts ...... 55.99+</text>
-      <text x="74" y="248" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Chicken Thigh ..... 21.99</text>
-      <text x="74" y="265" font-family="Courier New" font-size="9.5" fill="#f5e9d8">Vegan Set ......... 20.99</text>
-      <text x="74" y="288" font-family="Arial" font-weight="bold" font-size="8.5" fill="#e8a13c">Min 2 servings · egg, corn, 5 sides & stew incl.</text>
-    </g>
-    <g> <!-- sikhye shelf -->
-      <rect x="70" y="344" width="180" height="8" rx="3" fill="#8a5a44"/>
-      <rect x="84" y="308" width="18" height="36" rx="4" fill="#f2ead8" stroke="#d9c4a4" stroke-width="2"/>
-      <rect x="116" y="304" width="18" height="40" rx="4" fill="#b0703f" stroke="#8a5a2e" stroke-width="2"/>
-      <rect x="148" y="308" width="18" height="36" rx="4" fill="#e8c25a" stroke="#c9a23c" stroke-width="2"/>
-      <rect x="84" y="302" width="18" height="8" rx="2" fill="#7c2d2d"/>
-      <rect x="116" y="298" width="18" height="8" rx="2" fill="#7c2d2d"/>
-      <rect x="148" y="302" width="18" height="8" rx="2" fill="#7c2d2d"/>
-      <text x="196" y="326" font-size="9" fill="#7c2d2d">sikhye · sujeonggwa</text>
-    </g>
-    <g> <!-- wall poster -->
-      <rect x="560" y="130" width="160" height="104" rx="6" fill="#fff" stroke="#7c2d2d" stroke-width="4"/>
-      <text x="640" y="166" text-anchor="middle" font-size="20" fill="#7c2d2d">달동네</text>
-      <text x="640" y="190" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10" fill="#b07f4f">KOREAN BBQ</text>
-      <text x="640" y="210" text-anchor="middle" font-size="9" fill="#7c2d2d">51 KING ST N · GRILL AT YOUR TABLE</text>
-    </g>
-    <g> <!-- pendant lamps -->
-      <circle cx="200" cy="66" r="30" fill="#ffd166" opacity=".16"/>
-      <path d="M200 20 v22" stroke="#8a5a44" stroke-width="3"/>
-      <path d="M184 42 h32 l-6 18 h-20 Z" fill="#e0576e"/>
-      <circle cx="620" cy="66" r="30" fill="#ffd166" opacity=".16"/>
-      <path d="M620 20 v22" stroke="#8a5a44" stroke-width="3"/>
-      <path d="M604 42 h32 l-6 18 h-20 Z" fill="#e0576e"/>
-    </g>
-    <g> <!-- main BBQ table -->
-      <ellipse cx="390" cy="560" rx="130" ry="12" fill="rgba(0,0,0,.13)"/>
-      <rect x="374" y="480" width="32" height="72" fill="#6e4630"/>
-      <ellipse cx="390" cy="554" rx="44" ry="10" fill="#55371f"/>
-      <ellipse cx="390" cy="462" rx="118" ry="32" fill="#a06a48" stroke="#7a4a2e" stroke-width="3"/>
-      <ellipse cx="390" cy="456" rx="104" ry="24" fill="#b07a54" opacity=".55"/>
-      <circle cx="390" cy="452" r="46" fill="#2b1d1a" stroke="#55575e" stroke-width="4"/>
-      <path d="M347 436 h86 M344 448 h92 M345 460 h90 M349 472 h82" stroke="#6e7686" stroke-width="2.5" opacity=".85"/>
-      <g id="bbq-meat">${bbqGrillArt()}</g>
-      <circle cx="320" cy="436" r="16" fill="#f5c542" stroke="#e8e2d0" stroke-width="3"/>
-      <path d="M312 434 q8 -6 16 0 M314 442 q6 -4 12 0" stroke="#e8a13c" stroke-width="2" fill="none" opacity=".8"/>
-      <circle cx="460" cy="436" r="16" fill="#f0a830" stroke="#e8e2d0" stroke-width="3"/>
-      <circle cx="454" cy="432" r="2.2" fill="#f7d488"/><circle cx="462" cy="438" r="2.2" fill="#f7d488"/><circle cx="466" cy="430" r="2.2" fill="#f7d488"/><circle cx="456" cy="442" r="2.2" fill="#f7d488"/>
-      <ellipse cx="296" cy="476" rx="26" ry="9" fill="#fff" stroke="#d9c4a4" stroke-width="2.5"/>
-      <circle cx="286" cy="472" r="7" fill="#5fae54"/><circle cx="298" cy="469" r="7" fill="#6bbf60"/><circle cx="308" cy="474" r="6" fill="#5fae54"/>
-      <ellipse cx="350" cy="486" rx="14" ry="6" fill="#fff" stroke="#d9c4a4" stroke-width="2"/>
-      <ellipse cx="350" cy="484" rx="10" ry="4" fill="#fdf6ec"/>
-      <ellipse cx="430" cy="486" rx="14" ry="6" fill="#fff" stroke="#d9c4a4" stroke-width="2"/>
-      <ellipse cx="430" cy="484" rx="10" ry="4" fill="#fdf6ec"/>
-      <path d="M364 484 l18 -6 M364 488 l18 -4" stroke="#8a5a44" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g> <!-- banchan side table -->
-      <ellipse cx="620" cy="560" rx="118" ry="10" fill="rgba(0,0,0,.12)"/>
-      <rect x="522" y="460" width="12" height="96" fill="#6e4630"/>
-      <rect x="706" y="460" width="12" height="96" fill="#6e4630"/>
-      <rect x="522" y="520" width="196" height="8" fill="#6e4630"/>
-      <rect x="510" y="444" width="220" height="16" rx="6" fill="#a06a48" stroke="#7a4a2e" stroke-width="3"/>
-      <circle cx="542" cy="450" r="12" fill="#5fae54" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="574" cy="450" r="12" fill="#e8a13c" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="606" cy="450" r="12" fill="#f2d0a4" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="638" cy="450" r="12" fill="#9aa2b5" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="670" cy="450" r="12" fill="#d64545" stroke="#fff" stroke-width="2.5"/>
-      <ellipse cx="706" cy="446" rx="20" ry="9" fill="#3a3a45"/>
-      <ellipse cx="706" cy="443" rx="14" ry="5" fill="#8a5a2e"/>
-      <path d="M698 434 q3 -8 -2 -14 M712 434 q3 -8 -2 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/>
-    </g>
-    <g> <!-- stools -->
-      <g><ellipse cx="240" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="236" y="522" width="8" height="30" fill="#6e4630"/><ellipse cx="240" cy="518" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>
-      <g><ellipse cx="470" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.15)"/><rect x="466" y="526" width="8" height="30" fill="#6e4630"/><ellipse cx="470" cy="522" rx="20" ry="8" fill="#d64545" stroke="#a02c2c" stroke-width="2.5"/></g>
-    </g>`;
-  }
-
   function daldongnaeHotspots() {
     const st = GameAPI.state;
     const grillLabel = !bbqTable ? "Start the table BBQ — order meat"
@@ -176,94 +79,10 @@
     ];
   }
 
-  /* ----- inside: Four All Ice Cream — Uptown Scoop Shop ----- */
-  function fourallInteriorSvg() {
-    const st = GameAPI.state;
-    const scoop = (x, y, c, name) => `<g><circle cx="${x}" cy="${y}" r="21" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${x - 10} ${y - 5} q10 -11 20 0" stroke="rgba(255,255,255,.6)" stroke-width="3" fill="none"/><text x="${x}" y="${y + 34}" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#7a4a5e">${name}</text></g>`;
-    return `
-    <rect width="780" height="470" fill="#fff0f3"/>
-    <rect y="470" width="780" height="170" fill="#f9dce6"/>
-    <path d="M0 530 h780 M0 590 h780" stroke="#fff" stroke-width="3" opacity=".6"/>
-    <path d="M90 470 v170 M270 470 v170 M450 470 v170 M630 470 v170" stroke="#fff" stroke-width="3" opacity=".5"/>
-    <rect y="464" width="780" height="8" fill="rgba(0,0,0,.1)"/>
-    <text x="390" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="27" fill="#e05780">🍦 FOUR ALL ICE CREAM</text>
-    <text x="390" y="70" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="10.5" fill="#2a9d8f">UPTOWN SCOOP SHOP · PINTS $12 · MINI CUPS · FILL YOUR BOX</text>
-    <g> <!-- bunting -->
-      <path d="M160 88 q230 20 470 0" stroke="#d9a4b8" stroke-width="2.5" fill="none"/>
-      ${Array.from({ length: 7 }, (_, i) => `<path d="M${172 + i * 66} 92 l14 0 l-7 14 Z" fill="${["#e05780", "#2a9d8f", "#ffd166"][i % 3]}"/>`).join("")}
-    </g>
-    <g> <!-- flavour wall -->
-      ${scoop(170, 150, "#fdf3d9", "Vanilla Bean")}
-      ${scoop(310, 150, "#7b4a2d", "Chocolate Milk")}
-      ${scoop(450, 150, "#cfc4b8", "Cookies &amp; Cream")}
-      ${scoop(590, 150, "#f6bccd", "Birthday Cake")}
-      ${scoop(170, 250, "#d9973f", "Salted Caramel Swirl")}
-      ${scoop(310, 250, "#9fd8b4", "Mint Fudge Ripple")}
-      ${scoop(450, 250, "#e0c088", "Chocolate Chip Cookie Dough")}
-      ${scoop(590, 250, "#f3d98b", "Hokey Pokey")}
-    </g>
-    <g> <!-- pink curtain over the door -->
-      <rect x="38" y="316" width="96" height="6" rx="3" fill="#e05780"/>
-      <rect x="42" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
-      <rect x="73" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
-      <rect x="104" y="322" width="26" height="76" rx="3" fill="#f6bccd"/>
-      <text x="86" y="368" text-anchor="middle" font-size="15">🍦</text>
-    </g>
-    <g> <!-- today's scoops board -->
-      <rect x="330" y="318" width="180" height="34" rx="6" fill="#2a9d8f"/>
-      <text x="420" y="340" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9.5" fill="#fff">TODAY: HOKEY POKY + BIRTHDAY CAKE</text>
-      <rect x="330" y="354" width="180" height="16" rx="4" fill="#e05780"/>
-      <text x="420" y="365" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#fff">75 KING ST S · UNIT 56 · ENTRANCE ON WILLIS WAY</text>
-    </g>
-    <g> <!-- display case -->
-      <rect x="280" y="400" width="280" height="70" rx="6" fill="#fdf6ec" stroke="#e05780" stroke-width="4"/>
-      <rect x="288" y="370" width="264" height="32" rx="4" fill="#cfe8f7" opacity=".55" stroke="#fff" stroke-width="3"/>
-      <text x="340" y="432" text-anchor="middle" font-size="20">🍦</text>
-      <text x="420" y="432" text-anchor="middle" font-size="20">🍨</text>
-      <text x="500" y="432" text-anchor="middle" font-size="20">🍧</text>
-      <rect x="280" y="446" width="280" height="8" fill="#2a9d8f" opacity=".5"/>
-    </g>
-    <g> <!-- toppings bar -->
-      <rect x="600" y="400" width="150" height="70" rx="6" fill="#fdf6ec" stroke="#2a9d8f" stroke-width="4"/>
-      <rect x="612" y="374" width="18" height="26" rx="3" fill="#f6bccd" stroke="#e05780" stroke-width="2"/>
-      <rect x="640" y="374" width="18" height="26" rx="3" fill="#7b4a2d" stroke="#5e3210" stroke-width="2"/>
-      <rect x="668" y="374" width="18" height="26" rx="3" fill="#cfc4b8" stroke="#9aa2b5" stroke-width="2"/>
-      <rect x="696" y="374" width="18" height="26" rx="3" fill="#f3d98b" stroke="#c9a23c" stroke-width="2"/>
-      <rect x="724" y="374" width="18" height="26" rx="3" fill="#d64545" stroke="#a02c2c" stroke-width="2"/>
-      <text x="621" y="368" text-anchor="middle" font-size="12">🌈</text>
-      <text x="649" y="368" text-anchor="middle" font-size="12">🍫</text>
-      <text x="677" y="368" text-anchor="middle" font-size="12">🍪</text>
-      <text x="705" y="368" text-anchor="middle" font-size="12">🥜</text>
-      <text x="733" y="368" text-anchor="middle" font-size="12">🍓</text>
-      <text x="675" y="432" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#2a9d8f">TOPPINGS BAR</text>
-    </g>
-    <g> <!-- stools -->
-      <g><ellipse cx="230" cy="552" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="226" y="522" width="8" height="30" fill="#2a9d8f"/><ellipse cx="230" cy="518" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
-      <g><ellipse cx="575" cy="556" rx="18" ry="5" fill="rgba(0,0,0,.12)"/><rect x="571" y="526" width="8" height="30" fill="#2a9d8f"/><ellipse cx="575" cy="522" rx="20" ry="8" fill="#e05780" stroke="#c04468" stroke-width="2.5"/></g>
-    </g>
-    <!-- round 131: the real Four All identity -->
-    <g> <!-- the four flavour categories -->
-      <rect x="40" y="482" width="164" height="118" rx="8" fill="#fff" stroke="#e05780" stroke-width="3"/>
-      <text x="122" y="498" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7" fill="#e05780">FOUR FLAVOUR CATEGORIES</text>
-      <text x="122" y="518" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">CLASSIC · Timeless. Understated. Constant.</text>
-      <text x="122" y="540" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">VEGAN · Mindful and Delightful</text>
-      <text x="122" y="562" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">CHILDHOOD · Throwback Goodness</text>
-      <text x="122" y="584" text-anchor="middle" font-family="Arial" font-size="5.3" fill="#7a4a5e">FOODIE · Adventures in Ice Cream</text>
-    </g>
-    <g> <!-- ten years best -->
-      <rect x="636" y="96" width="128" height="56" rx="8" fill="#ffd166" stroke="#c9a23c" stroke-width="3"/>
-      <text x="700" y="114" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="7.5" fill="#7a4a5e">VOTED BEST ICE CREAM</text>
-      <text x="700" y="128" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6" fill="#7a4a5e">IN WATERLOO REGION</text>
-      <text x="700" y="144" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="8" fill="#e05780">10 YEARS ⭐</text>
-    </g>
-    <text x="390" y="610" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="6.5" fill="#7a4a5e">HOUSEMADE GLUTEN-FREE CONES · ICE CREAM LATTES</text>
-    <text x="390" y="626" text-anchor="middle" font-family="Arial" font-size="6" fill="#a06a7e">BLACK FEMALE FOUNDED · CANADIAN-MADE · LOCALLY SOURCED · PEANUT-FREE</text>`;
-  }
-
   function fourallHotspots() {
     const st = GameAPI.state;
     return [
-      ifDoor("Step back onto the trail"),
+      ifDoor("Step back onto Willis Way"),
       { x: 250, emoji: "🍦", label: "Read the flavour wall", fn: () => {
           toast(`🍦 The flavour wall: ${FOURALL_BOARD[factI % FOURALL_BOARD.length]} — ${FOURALL_BOARD.length} pints on the board today. Decisions were made here.`);
           factI++;
@@ -326,8 +145,8 @@
     closeModal();
     const svg = $("#world-svg");
     const startX = player.x;
-    const endX = 7520; // Waterloo Public Square
-    const dur = 6800;
+    const endX = 13950; // Waterloo Public Square
+    const dur = 10500;
     const t0 = performance.now();
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
     g.setAttribute("id", "grt-bus");
@@ -867,6 +686,6 @@
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; } },
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]) },
   };
 })();
