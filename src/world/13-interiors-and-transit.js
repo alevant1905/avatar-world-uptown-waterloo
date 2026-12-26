@@ -377,7 +377,7 @@
       if (!st.done.bitsyPhoto) {
         st.done.bitsyPhoto = true; GameAPI.save();
         addCoins(5);
-        heartBurst(4910, FEET - 90);
+        heartBurst(player.x, FEET - 90);
         toast("📸 Click! The perfect shot: Bitsy mid-blink, mural colours glowing behind her. The photo goes up at Seven Shores' community board — +5 🪙 from the very impressed staff.");
       } else {
         toast("📸 Bitsy strikes her best 'pretend I'm asleep' pose for the camera. Iconic.");

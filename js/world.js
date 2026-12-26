@@ -5,7 +5,7 @@
    ========================================================= */
 
 (function () {
-  const W = 29120, VIEW = 1386, FEET = 560; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
+  const W = 30160, VIEW = 1386, FEET = 560; /* round 76: iPhone-sideways widescreen viewport (2.17:1). Round 87: VIEWW adapts the horizontal field of view to the real screen ratio so phones never letterbox. */
   /* people are drawn to match the doors on the street, and larger inside a room */
   const SCALE = 0.26, ROOM_SCALE = 0.52;
   const $ = (s) => document.querySelector(s);
@@ -19,97 +19,98 @@
     { id: "home",     x: 1898,  icon: "🏠", label: "Home — 85 Albert St", game: "home" },
     { id: "wpl",      x: 325,  icon: "📚", label: "Waterloo Public Library — 35 Albert St", game: "library" },
     { id: "bike",     x: 650,  icon: "🚲", label: "Willis Wheels — Bike Rental", game: "bike" },
-    { id: "bus",      x: 3350, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
+    { id: "bus",      x: 4390, icon: "🚌", label: "GRT Route 7 — Ride the Bus", game: "bus" },
     /* round 145: the street is one true loop (see scripts/street/layout.py): Albert St heading north, down the
        east side of King St, Regina St, then back up the west side of King St and home through Waterloo Park.
        Every building stands beside its real neighbours. */
-    { id: "cafe",     x: 8350, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
-    { id: "boutique", x: 13120, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
-    { id: "ethels", x: 4320, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
-    { id: "macgregor", x: 22510, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
-    { id: "logschool", x: 23990, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
-    { id: "roost", x: 21530, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
-    { id: "rebel", x: 5160, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
-    { id: "secondcup", x: 23080, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
-    { id: "madras", x: 17200, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
-    { id: "crown", x: 5560, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
-    { id: "rosies", x: 16468, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
-    { id: "plutus", x: 22870, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
-    { id: "longhaul", x: 7462, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
-    { id: "loloan", x: 20205, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
-    { id: "leeandme", x: 13394, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
-    { id: "midnightrun", x: 4855, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
-    { id: "carryon", x: 6782, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
-    { id: "poppy", x: 19140, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
-    { id: "caesar1858", x: 4684, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
-    { id: "bell", x: 14780, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
-    { id: "triad", x: 15670, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
-    { id: "laureltrail", x: 28090, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
-    { id: "oldfirehall", x: 18730, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
-    { id: "abeerb", x: 16232, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
-    { id: "mortys", x: 3770, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
+    { id: "cafe",     x: 9390, icon: "☕", label: "Latte Art at King St. Café", game: "cafe" },
+    { id: "boutique", x: 14160, icon: "🛍️", label: "Willis Way Wears — Boutique", game: "shop" },
+    { id: "ethels", x: 5360, icon: "🍺", label: "Ethel's Lounge — 114 King St N", game: "ethels" },
+    { id: "macgregor", x: 23550, icon: "🏫", label: "MacGregor Public School — 32 Central St", game: "macgregor" },
+    { id: "logschool", x: 25030, icon: "🛖", label: "1820 Log Schoolhouse — Waterloo Park", game: "logschool" },
+    { id: "roost", x: 22570, icon: "🍸", label: "Roost — 85 King St N", game: "roost" },
+    { id: "rebel", x: 6200, icon: "💿", label: "Rebel Rebel Vinyl & Vintage — 78 King St N", game: "rebel" },
+    { id: "secondcup", x: 24120, icon: "☕", label: "Second Cup Café — 255 King St N", game: "secondcup" },
+    { id: "madras", x: 18240, icon: "🍛", label: "Madras Social — 8 Erb St W (just off King)", game: "madras" },
+    { id: "crown", x: 6600, icon: "👑", label: "Crown Bar & Social — 56 King St N", game: "crown" },
+    { id: "rosies", x: 17508, icon: "🍔", label: "Rosie's Burgers — 15 King St S, Unit 5", game: "rosies" },
+    { id: "plutus", x: 23910, icon: "🥙", label: "Plutus Greek — 247 King St N, Unit 1A", game: "plutus" },
+    { id: "longhaul", x: 8502, icon: "💈", label: "The Long Haul Barber Co. — 26 Regina St N", game: "longhaul" },
+    { id: "loloan", x: 21245, icon: "🍸", label: "Loloan Lobby Bar — 14 Princess St W, Suite 509", game: "loloan" },
+    { id: "leeandme", x: 14434, icon: "🛍️", label: "Lee & Me Boutique — 75 King St S (entrance via Willis Way)", game: "leeandme" },
+    { id: "midnightrun", x: 5895, icon: "🌙", label: "Midnight Run Café — 84 King St N", game: "midnightrun" },
+    { id: "carryon", x: 7822, icon: "🦸", label: "Carry-On Comics & Books — 32 King St N", game: "carryon" },
+    { id: "poppy", x: 20180, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
+    { id: "caesar1858", x: 5724, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
+    { id: "bell", x: 15820, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
+    { id: "triad", x: 16710, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
+    { id: "laureltrail", x: 29130, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
+    { id: "oldfirehall", x: 19770, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
+    { id: "abeerb", x: 17272, icon: "🍺", label: "Abe Erb — 15 King St S", game: "abeerb" },
+    { id: "mortys", x: 4810, icon: "🍗", label: "Morty's Pub — 272 King St N", game: "mortys" },
     { id: "carnegie", x: 950, icon: "🏛️", label: "Carnegie Library — 40 Albert St (1905)", game: "carnegie" },
-    { id: "laurier", x: 2540, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
-    { id: "seven",    x: 7209, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
-    { id: "watami",   x: 8125, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
-    { id: "daldongnae", x: 19735, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
-    { id: "hotel",    x: 20597, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
-    { id: "jazzroom", x: 20951, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
-    { id: "mill",     x: 26297, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
-    { id: "ionride",  x: 15850, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
-    { id: "splash",   x: 25215, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
-    { id: "fish",     x: 25640, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
-    { id: "icecream", x: 13786, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
-    { id: "mural",    x: 28520, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
-    { id: "busker",   x: 14620, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
-    { id: "ion",      x: 15490, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
-    { id: "market",   x: 15150, icon: "🍅", label: "Farmers' Market Scavenger Hunt", game: "market" },
-    { id: "farm",     x: 24320, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
-    { id: "dogpark", x: 24920,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
-    { id: "books",    x: 14460,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
-    { id: "cityhall", x: 11695,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
-    { x: 14010, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
-    { id: "timhortons", x: 22055, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
-    { id: "starbucks", x: 12865, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
-    { id: "wordsworth", x: 10575, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
-    { id: "princesstwin", x: 6445, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
-    { id: "kiosk",     x: 3495,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
-    { id: "cgarden",  x: 23730,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
-    { id: "kci",      x: 12280,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
+    { id: "dawb", x: 3030, icon: "🎓", label: "Laurier — Dr. Alvin Woods Building (DAWB)", game: "dawb" },
+    { id: "laurier", x: 3580, icon: "🎓", label: "Wilfrid Laurier University — Science Building, 75 University Ave W", game: "laurier" },
+    { id: "seven",    x: 8249, icon: "🥐", label: "Seven Shores — 10 Regina St N", game: "seven" },
+    { id: "watami",   x: 9165, icon: "🍣", label: "Watami Sushi — 14 King St N", game: "watami" },
+    { id: "daldongnae", x: 20775, icon: "🥓", label: "Daldongnae Korean BBQ — 51 King St N", game: "daldongnae" },
+    { id: "hotel",    x: 21637, icon: "🏨", label: "Huether Hotel — 59 King St N", game: "hotel" },
+    { id: "jazzroom", x: 21991, icon: "🎷", label: "The Jazz Room — inside the Huether, 59 King St N", game: "jazzroom" },
+    { id: "mill",     x: 27337, icon: "🌾", label: "Abraham Erb Grist Mill — est. 1816 · replica 1997", game: "mill" },
+    { id: "ionride",  x: 16890, icon: "🚊", label: "ION — Ride the Light Rail", game: "ionride" },
+    { id: "splash",   x: 26255, icon: "💦", label: "Splash Pad — Waterloo Park", game: "splash" },
+    { id: "fish",     x: 26680, icon: "🎣", label: "Silver Lake Dock — Cast a Line", game: "fish" },
+    { id: "icecream", x: 14826, icon: "🍦", label: "Four All Ice Cream — 75 King St S · Town Square", game: "icecream" },
+    { id: "mural",    x: 29560, icon: "🎨", label: "Laurel Community Mural", game: "mural" },
+    { id: "busker",   x: 15660, icon: "🎷", label: "Jam with the Busker — Public Square", game: "busker" },
+    { id: "ion",      x: 16530, icon: "🚊", label: "Memory Match at ION Station", game: "memory" },
+    { id: "market",   x: 16190, icon: "🍅", label: "Farmers' Market Scavenger Hunt", game: "market" },
+    { id: "farm",     x: 25360, icon: "🐄", label: "Eby Farmstead — Feed & Adopt", game: "farmHub" },
+    { id: "dogpark", x: 25960,  icon: "🐾", label: "Paws & Reflect Dog Park", game: "dogpark" },
+    { id: "books",    x: 15500,  icon: "📚", label: "Chapter & Verse Books — Public Square", game: "books" },
+    { id: "cityhall", x: 12735,  icon: "🏛️", label: "Waterloo City Hall — 100 Regina St", game: "cityhall" },
+    { x: 15050, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
+    { id: "timhortons", x: 23095, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
+    { id: "starbucks", x: 13905, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
+    { id: "wordsworth", x: 11615, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
+    { id: "princesstwin", x: 7485, icon: "🎬", label: "Princess Twin Cinemas — 46 King St N", game: "princessTwin" },
+    { id: "kiosk",     x: 4535,  icon: "🧭", label: "King St N Directory — walking guide", game: "kioskGuide" },
+    { id: "cgarden",  x: 24770,  icon: "🌱", label: "Uptown Community Garden", game: "communityGarden" },
+    { id: "kci",      x: 13320,  icon: "🏫", label: "KCI — Kitchener-Waterloo Collegiate & Vocational, 787 King St W", game: "kci" },
     /* prompt 7: the corner that leads to the King Street North scene (no id — not a passport door) */
-    { x: 3158, icon: "🧭", label: "King Street North — turn the corner", game: "kingnorth" },
+    { x: 4198, icon: "🧭", label: "King Street North — turn the corner", game: "kingnorth" },
     /* round 145: the street loops, so both sides of King St are here. Each real cross street has a zebra
        crossing to the other side, and the Laurel Trail comes back out at Erb & Albert (no ids: not doors) */
-    { x: 3215, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 23295 },
-    { x: 23295, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 3215 },
-    { x: 4090, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 22230 },
-    { x: 22230, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 4090 },
-    { x: 6000, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 20380 },
-    { x: 20380, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 6000 },
-    { x: 7034, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 18630 },
-    { x: 18630, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 7034 },
-    { x: 8915, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 17045 },
-    { x: 17045, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 8915 },
-    { x: 10685, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 13275 },
-    { x: 13275, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 10685 },
-    { x: 74, icon: "🥾", label: "Erb & Albert — cut through to the Laurel Trail", game: "cross", to: 29030 },
-    { x: 29030, icon: "🏠", label: "The trail loops home — Erb & Albert", game: "cross", to: 74 },
+    { x: 4255, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 24335 },
+    { x: 24335, icon: "🚸", label: "Cross King St at University Ave", game: "cross", to: 4255 },
+    { x: 5130, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 23270 },
+    { x: 23270, icon: "🚸", label: "Cross King St at Central St", game: "cross", to: 5130 },
+    { x: 7040, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 21420 },
+    { x: 21420, icon: "🚸", label: "Cross King St at Princess St", game: "cross", to: 7040 },
+    { x: 8074, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 19670 },
+    { x: 19670, icon: "🚸", label: "Cross King St at Dupont St", game: "cross", to: 8074 },
+    { x: 9955, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 18085 },
+    { x: 18085, icon: "🚸", label: "Cross King St at Erb St", game: "cross", to: 9955 },
+    { x: 11725, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 14315 },
+    { x: 14315, icon: "🚸", label: "Cross King St at Willis Way", game: "cross", to: 11725 },
+    { x: 74, icon: "🥾", label: "Erb & Albert — cut through to the Laurel Trail", game: "cross", to: 30070 },
+    { x: 30070, icon: "🏠", label: "The trail loops home — Erb & Albert", game: "cross", to: 74 },
   ];
 
-  const RINK_SPOT = { id: "rink", x: 14190, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
+  const RINK_SPOT = { id: "rink", x: 15230, icon: "⛸️", label: "Winterloo Skates — Public Square", game: "skate" };
   const WINTER_SPOTS = [
-    { id: "snowcone", x: 4218, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
-    { id: "sled", x: 23545, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
+    { id: "snowcone", x: 5258, icon: "🍧", label: "Snow Cone Hut — King Street", game: "snowcone" },
+    { id: "sled", x: 24585, icon: "🛷", label: "Winterloo Sledding Hill", game: "sled" },
   ];
-  const HOLIDAY_SPOT = { id: "holidayMarket", x: 14352, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
+  const HOLIDAY_SPOT = { id: "holidayMarket", x: 15392, icon: "🎁", label: "Holiday Market — Willis Way", game: "holidayMarket" };
 
   /* ---------------- quest system ---------------- */
   function questSpots() {
     const st = GameAPI.state, out = [];
-    if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 14920, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
+    if (st.qIdx === 0 && st.qStep === 1) out.push({ x: 15960, icon: "🐈", label: "Bitsy is hiding here!", qid: "cat", mid: "qm-cat" });
     if (st.qIdx === 1) {
-      if (!st.qPages.includes("ion")) out.push({ x: 15418, icon: "🎵", label: "A music page!", qid: "page-ion", mid: "qm-ion" });
-      if (!st.qPages.includes("mill")) out.push({ x: 26456, icon: "🎵", label: "A music page!", qid: "page-mill", mid: "qm-mill" });
+      if (!st.qPages.includes("ion")) out.push({ x: 16458, icon: "🎵", label: "A music page!", qid: "page-ion", mid: "qm-ion" });
+      if (!st.qPages.includes("mill")) out.push({ x: 27496, icon: "🎵", label: "A music page!", qid: "page-mill", mid: "qm-mill" });
       if (!st.qPages.includes("home")) out.push({ x: 2070, icon: "🎵", label: "A music page!", qid: "page-home", mid: "qm-home" });
     }
     if (st.qIdx === 2 && st.winter && st.qSnow < 3) out.push({ x: 1330, icon: "⛄", label: "Build the Snow King", qid: "snow", mid: "qm-snow" });
@@ -118,7 +119,7 @@
 
   function questMarkers() {
     const m = (id, x, e, cy = 440) => `<g id="${id}" class="qmarker" style="display:none"><circle cx="${x}" cy="${cy}" r="25" fill="rgba(255,255,255,.82)" stroke="#ffd166" stroke-width="3"/><text x="${x}" y="${cy + 10}" text-anchor="middle" font-size="26">${e}</text></g>`;
-    return m("qm-cat", 14920, "🐈") + m("qm-ion", 15418, "🎵") + m("qm-mill", 26456, "🎵") +
+    return m("qm-cat", 15960, "🐈") + m("qm-ion", 16458, "🎵") + m("qm-mill", 27496, "🎵") +
       m("qm-home", 2070, "🎵") + m("qm-snow", 1330, "⛄", 330) +
       /* prompt 5: a gently bobbing arrow over the neighbour until quest 1 starts */
       `<g id="qm-neighbour" style="display:none"><text x="1640" y="${FEET - 176}" text-anchor="middle" font-size="26">👇</text></g>`;
@@ -367,6 +368,12 @@
   /* round 117: Dr. Erin Sperling — drawn from her photo: long dark hair with a
      soft part, warm open smile, rosy cheeks, charcoal coat, lavender floral
      scarf and small stud earrings. */
+  /* Sylvia Hoang, program assistant in Laurier's Department of Communication Studies. A plain, friendly
+     figure in Laurier purple, not a portrait: change the numbers here to change how Sylvia looks */
+  const SYLVIA = { skin: 1, hairStyle: 11, hairColor: 1, eyes: 0, brows: 0, mouth: 0, blush: true,
+    top: "jacket", topColor: 6, bottom: "jeans", bottomColor: 8, shoes: "flats", shoeColor: 10, extra: "none", bg: 0 };
+  const STUDENT = { skin: 3, hairStyle: 8, hairColor: 0, eyes: 0, brows: 0, mouth: 0, blush: false,
+    top: "hoodie", topColor: 6, bottom: "jeans", bottomColor: 5, shoes: "sneakers", shoeColor: 7, extra: "backpack", bg: 0 };
   const SPERLING = { skin: 1, hairStyle: 2, hairColor: 0, eyes: 0, brows: 0, mouth: 1, blush: true,
     top: "jacket", topColor: 8, bottom: "jeans", bottomColor: 8, shoes: "boots", shoeColor: 10,
     extra: "floralScarf", bg: 0 };
@@ -379,38 +386,40 @@
 
   const NPCS = [
     { x: 1640, emoji: "👋", text: "Hi neighbour! Albert Street is one of the loveliest streets in Uptown — beautiful old homes, and Carnegie Green with its gazebo is perfect for a picnic. Number 85 definitely has the best porch on the street!" },
-    { x: 7139, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
-    { x: 14360, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
-    { x: 15960, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
-    { x: 26080, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
-    { x: 26174, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
-    { x: 4440, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
+    { x: 8179, emoji: "🥐", text: "That's Seven Shores — a community-owned cafe at 10 Regina St N! They bake sticky buns in-house every day and source as local as they can. Grab a booth, people-watch King Street, and say hi to the staff!" },
+    { x: 15400, emoji: "🎪", text: "This is Waterloo Public Square! Every summer it hosts the Uptown Waterloo Jazz Festival and the Busker Carnival, and in winter it becomes a skating rink." },
+    { x: 17000, emoji: "🚊", text: "The ION light rail connects Uptown Waterloo to the rest of the region. Jump aboard and anywhere in Waterloo Region is a ride away!" },
+    { x: 27120, emoji: "🦆", text: "Silver Lake! Waterloo Park is called the jewel of the city — there's a boardwalk, an accessible playground, and even a splash pad in summer." },
+    { x: 27214, emoji: "🌾", text: "That's the Abraham Erb Grist Mill — Waterloo's first industry! Erb settled here in 1806, and his 1816 mill drew farmers from miles around. This Caroline Street beauty is the 1997 replica." },
+    { x: 5480, emoji: "📰", text: "Paper round done! I deliver the Uptown Times up and down King Street every Saturday morning. Headline today: the Public Square jazz nights are back, and Seven Shores' sticky buns sold out in twenty minutes. Shocking!" },
     { x: 1440, emoji: "🎧", text: "Headphones on, practice loop! My band plays the Busker Carnival on the Square — we rehearse down on Albert Street because the gazebo echoes so beautifully. Number 85's porch is our unofficial sound check." },
-    { x: 25780, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
-    { x: 2700, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
+    { x: 26820, emoji: "🏃", text: "Morning lap of Silver Lake and done! The boardwalk loop is the best 2K in Waterloo — herons at dawn, geese with strong opinions, and a Four All scoop for the cool-down. Never skip the cool-down scoop." },
+    { x: 3740, emoji: "🧪", name: "Dr. Sperling", state: SPERLING, text: "Hi! I'm Dr. Erin Sperling — Faculty of Education at Laurier. I study how young people learn science: citizen science, nature-based and place-based learning, sustainability. My favourite field site? Your backyard — every backyard is a laboratory! My office is on the third floor of the Science Building; the kettle is always on. 🫖" },
+    { x: 2745, emoji: "🎓", name: "a Laurier student", state: STUDENT, text: "I basically live in the DAWB. That's the Dr. Alvin Woods Building: five floors, opened in 1970 as the Central Teaching Building. Faculty of Arts upstairs, Hawk Shop in the concourse, and quiet study rooms from the third floor to the fifth. Looking for Communication Studies? Take the elevator to 3-134." },
   ];
 
   /* round 69: daily routines — every local patrols their patch of Uptown.
      They freeze when you're near, so a hello is never missed. */
   const NPC_ROUTINES = [
     { min: 1595, max: 1685, speed: 22 },   // 👋 the Albert St neighbour strolls the block (round 116: east of the new Laurier campus)
-    { min: 7099, max: 7174, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
-    { min: 14325, max: 14395, speed: 20 }, // 🎪 square walker
-    { min: 15910, max: 16010, speed: 17 }, // 🚊 ION platform pacing
-    { min: 26040, max: 26120, speed: 19 }, // 🦆 lake loop walker
-    { min: 26150, max: 26220, speed: 16 }, // 🌾 mill historic-society regular
-    { min: 4415, max: 4485, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
+    { min: 8139, max: 8214, speed: 18 }, // 🥐 the King St foodie wanders past Seven Shores (round 113)
+    { min: 15365, max: 15435, speed: 20 }, // 🎪 square walker
+    { min: 16950, max: 17050, speed: 17 }, // 🚊 ION platform pacing
+    { min: 27080, max: 27160, speed: 19 }, // 🦆 lake loop walker
+    { min: 27190, max: 27260, speed: 16 }, // 🌾 mill historic-society regular
+    { min: 5455, max: 5525, speed: 30 }, // 📰 the paper route — fastest wheels in Uptown
     { min: 1410, max: 1485,  speed: 15 }, // 🎧 the band's practice loop down Albert St
-    { min: 25670, max: 25890, speed: 34 }, // 🏃 the Silver Lake morning jogger
-    { min: 2640, max: 2750, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
+    { min: 26710, max: 26930, speed: 34 }, // 🏃 the Silver Lake morning jogger
+    { min: 3680, max: 3790, speed: 14 },   // 🧪 Dr. Sperling strolls the Science Building lawn (round 117)
+    { min: 2700, max: 2790, speed: 15 },   // 🎓 a Laurier student crosses the quad by the DAWB (round 147)
   ];
   const npcWalk = NPCS.map((n, i) => ({ x: n.x, dir: i % 2 ? -1 : 1, ...NPC_ROUTINES[i] }));
 
   /* prompt 8: three townspeople with a day spot, an evening spot and an evening line */
   const EVENING_NPCS = {
     0: { x: 1680, line: "🌆 Evenings on Albert are the best — the windows glow and everybody says goodnight from their porch." },
-    2: { x: 14105, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
-    6: { x: 4986, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
+    2: { x: 15145, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
+    6: { x: 6026, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
   };
 
   function npcRoutine(dt) {
@@ -1118,6 +1127,105 @@
       $("#rok").addEventListener("click", () => { closeModal(); laurSperlingOffice(); });
     });
     $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
+  }
+
+  /* ---------------- Wilfrid Laurier University — Dr. Alvin Woods Building (round 147) ---------------- */
+  function openDawb() {
+    showModal(`<div class="result"><div class="big-emoji">🎓🏛️</div>
+      <h2>Dr. Alvin Woods Building</h2>
+      <p class="mini-sub">Everyone calls it <b>the DAWB</b>. It opened in <b>1970</b> as Laurier's Central Teaching Building, took Dr. Alvin Woods's name in <b>1996</b>, and was renovated from top to bottom in <b>2007</b>. Five floors, home of the <b>Faculty of Arts</b>.</p>
+      <button class="big-btn" id="dawb-in">🚪 Step into the lobby</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="dawb-cs">🛗 Up to Communication Studies, 3-134</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just passing by</button></div>`);
+    $("#dawb-in").addEventListener("click", () => enterInterior("dawb"));
+    $("#dawb-cs").addEventListener("click", () => enterInterior("commstudies"));
+    $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* the first look at something in the building is worth a coin */
+  function dawbOnce(key, msg) {
+    const st = GameAPI.state;
+    if (!st.done[key]) { st.done[key] = true; GameAPI.save(); addCoins(1); msg += " +1 🪙"; }
+    toast(msg);
+  }
+
+  function dawbHotspots() {
+    return [
+      ifDoor("Step back out to Albert Street"),
+      { x: 241, emoji: "🟣", label: "Read the Faculty of Arts timeline", fn: () =>
+          dawbOnce("dawbTimeline", "🟣 1924 Waterloo College · 1960 Waterloo Lutheran University · 1970 this building opens · 1973 Wilfrid Laurier University · 2007 the DAWB, renovated.") },
+      { x: 425, emoji: "🦅", label: "Browse the Hawk Shop", fn: () =>
+          dawbOnce("dawbHawkShop", "🦅 Laurier's campus store: hoodies in purple and gold, textbooks, supplies, giftware and tech.") },
+      { x: 520, emoji: "🎒", label: "Chat with a student", fn: () =>
+          toast("🎒 \"There used to be a one-way escalator in here. The 2007 renovation took it out. Now we wait for the elevator together!\"") },
+      { x: 591, emoji: "🛗", label: "Take the elevator to the third floor", fn: () => {
+          beep(784, 0.12, "triangle"); beep(988, 0.16, "triangle", 0.05, 0.14);
+          enterInterior("commstudies");
+        } },
+      { x: 723, emoji: "🧭", label: "Check the directory", fn: () => {
+          showModal(`<div class="result"><div class="big-emoji">🧭</div>
+            <h2>DAWB directory</h2>
+            <p class="mini-sub"><b>5-106</b> Faculty of Arts and Arts academic advising<br><b>3-134</b> Department of Communication Studies<br><b>Floors 3 to 5</b> Quiet study rooms<br><b>1-102</b> Graduate Admissions<br><b>Main concourse</b> Hawk Shop</p>
+            <p class="tiny">How to read a Laurier room number: the first digit is the floor. DAWB 3-134 is on the third floor, room 134.</p>
+            <button class="big-btn" id="rok">Got it</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } },
+    ];
+  }
+
+  function commStudiesHotspots() {
+    return [
+      { x: 84, emoji: "🛗", label: "Take the elevator down to the lobby", fn: () => {
+          beep(988, 0.12, "triangle"); beep(784, 0.16, "triangle", 0.05, 0.14);
+          enterInterior("dawb", 591);
+        } },
+      { x: 176, emoji: "📬", label: "Peek at the mail slots", fn: () =>
+          dawbOnce("csMail", "📬 One slot for everyone in the department, stuffed with envelopes, journals and essays.") },
+      { x: 240, emoji: "📣", label: "Read the student association poster", fn: () =>
+          dawbOnce("csStudents", "📣 The Communications Student Association is run by students, for students in the program. New members welcome!") },
+      { x: 411, emoji: "💬", label: "Talk to Sylvia Hoang, program assistant", fn: openSylvia },
+      { x: 632, emoji: "📋", label: "See what the department studies", fn: () => {
+          showModal(`<div class="result"><div class="big-emoji">📋📡</div>
+            <h2>What we study</h2>
+            <p class="mini-sub">Communication Studies looks at where <b>language, media and culture</b> meet. It is one of the largest programs at Laurier, with six areas of strength:</p>
+            <p class="mini-sub">📻 Media and communication history<br>💭 Media and cultural theory<br>📷 Visual communication<br>🌍 Global communication<br>🎬 Cultural and creative industries<br>📱 Digital media studies</p>
+            <button class="big-btn" id="rok">Fascinating!</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        } },
+      { x: 730, emoji: "📺", label: "Explore a century of media", fn: () =>
+          dawbOnce("csShelf", "📺 A wooden radio, a typewriter, a film camera, a rotary phone and a television with rabbit ears. Everything your phone does now!") },
+    ];
+  }
+
+  function openSylvia() {
+    const st = GameAPI.state;
+    const fig = `<svg viewBox="70 44 280 300" style="height:min(170px,28vh);width:auto" role="img" aria-label="Sylvia Hoang at the front desk">${buildCharacter(SYLVIA, "wave")}</svg>`;
+    const say = (title, html) => {
+      showModal(`<div class="result"><h2>${title}</h2>${html}<button class="big-btn" id="rok">Back to the desk</button></div>`);
+      $("#rok").addEventListener("click", openSylvia);
+    };
+    showModal(`<div class="result"><div style="text-align:center">${fig}</div>
+      <h2>Sylvia Hoang</h2>
+      <p class="mini-sub"><b>Program Assistant, Department of Communication Studies</b> · DAWB 3-134</p>
+      <p class="mini-sub">"Hi, welcome to Communication Studies! What can I help you with?"</p>
+      <button class="big-btn" id="syl-prog">🎓 Which programs are here?</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="syl-adv">🧭 Who do I see about advising?</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="syl-form">📄 Hand in a form</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="syl-bye">👋 Thanks, Sylvia!</button></div>`);
+    $("#syl-prog").addEventListener("click", () => say("🎓 The programs", `<p class="mini-sub">A <b>BA in Communication Studies</b>, a combined <b>BA in Cultural Studies</b>, and an <b>MA in Communication Studies</b> with a co-op option: a work term in communications as part of the degree.</p>`));
+    $("#syl-adv").addEventListener("click", () => say("🧭 Advising", `<p class="mini-sub">Undergraduate and graduate advising each have their own contact on the department's web page. For anything about an Arts degree as a whole, <b>Arts academic advising</b> is two floors up, in <b>DAWB 5-106</b>.</p>`));
+    $("#syl-form").addEventListener("click", () => {
+      closeModal();
+      if (!st.done.csForm) { markDone("csForm"); addCoins(2); }
+      sfx.coin();
+      toast("📄 Stamped, dated and in the right tray before you've put your pen away. Thank you, Sylvia!");
+    });
+    $("#syl-bye").addEventListener("click", () => { closeModal(); toast("👋 \"Have a great day!\""); });
   }
 
   function openBookstore() {
@@ -1924,7 +2032,7 @@
         toast("🔔 BRRRONG! The asymmetric Bell hums — head, body and legs all finding their balance again. The square answers.");
       }
       beep(196, 0.25, "sine"); beep(294, 0.2, "sine", 0.05, 0.3); beep(392, 0.18, "sine", 0.1, 0.25);
-      heartBurst(2430, 430);
+      heartBurst(player.x, 430);
     });
     $("#rok").addEventListener("click", closeModal);
   }
@@ -1952,7 +2060,7 @@
         toast("🕯️ The candles at the plinth flicker quietly. Bones, armour, helmets — and one small hope: that Triad comes home.");
       }
       beep(330, 0.2, "sine"); beep(262, 0.25, "sine", 0.1, 0.3);
-      heartBurst(2620, 470);
+      heartBurst(player.x, 470);
     });
     $("#rok").addEventListener("click", closeModal);
   }
@@ -1979,7 +2087,7 @@
         toast("🥾 Another stretch of Laurel Trail — flat, mostly paved, and green the whole way. The blazes keep company.");
       }
       beep(392, 0.12, "triangle"); beep(494, 0.14, "triangle", 0.09);
-      heartBurst(4545, 470);
+      heartBurst(player.x, 470);
     });
     $("#rok").addEventListener("click", closeModal);
   }
@@ -2688,27 +2796,27 @@
       title: "Porch-sitting duties",
       text: "You take five and watch Albert St. drift by. A kid on bikes pedals past, waves, and peddles off. This really is the best porch on the street — and now the best bench, too.",
       again: "The bench creaks a happy hello. Regulars nod as they pass." },
-    { id: "newsrack", x: 4785, icon: "🗞️", label: "Read the Uptown Times", coins: 2,
+    { id: "newsrack", x: 5825, icon: "🗞️", label: "Read the Uptown Times", coins: 2,
       title: "Extra! Extra!",
       text: "HEADLINE: 'ION extends platform hours — riders cheer.' Below the fold: the Grist Mill's water wheel turns again after a very long nap. You feel richer for the news (and the coin someone folded into the rack).",
       again: "You re-read your favourite headline. It's still your favourite headline." },
-    { id: "fountain", x: 14115, icon: "🪙", label: "Toss a coin in the fountain", coins: 2,
+    { id: "fountain", x: 15155, icon: "🪙", label: "Toss a coin in the fountain", coins: 2,
       title: "Wish granted!",
       text: "Your coin joins a glittering heap at the bottom of the Public Square fountain. Somewhere, a wish you didn't even know you had gets granted. +2 🪙 back for lucky you!",
       again: "You dip your fingers in the cool water. The fountain burbles approval." },
-    { id: "ducks", x: 25660, icon: "🦆", label: "Befriend the ducks", coins: 2,
+    { id: "ducks", x: 26700, icon: "🦆", label: "Befriend the ducks", coins: 2,
       title: "Quack protocol established",
       text: "You scatter a few crumbs along Silver Lake's edge. The ducks form an orderly queue — leadership! One especially dignified duck shakes your hand with its wing.",
       again: "The ducks waddle in a line to greet you. They remember you. Good." },
-    { id: "squirrel", x: 25016, icon: "🐿️", label: "Say hi to the squirrel", coins: 2,
+    { id: "squirrel", x: 26056, icon: "🐿️", label: "Say hi to the squirrel", coins: 2,
       title: "Snack Inspector promoted",
       text: "The park squirrel stands up very straight, holds one acorn like a microphone, and salutes you. You have been officially promoted to Snack Inspector of Waterloo Park. It hides a shiny coin in your pocket as a signed contract.",
       again: "The squirrel salutes again. The acorn microphone is ready." },
-    { id: "picnic", x: 24680, icon: "📝", label: "Check under the picnic table", coins: 3,
+    { id: "picnic", x: 25720, icon: "📝", label: "Check under the picnic table", coins: 3,
       title: "A note left behind",
       text: "Taped under the table: a handwritten recipe for Seven Shores' famous sticky buns — and one line: 'Share with a friend.' Someone meant for you to find this.",
       again: "The note is still taped there, waiting to be shared." },
-    { id: "balloon", x: 28260, icon: "🎈", label: "Chat with the balloon seller", coins: 3,
+    { id: "balloon", x: 29300, icon: "🎈", label: "Chat with the balloon seller", coins: 3,
       title: "A balloon, for free!",
       text: "The balloon seller grins and ties a maple-leaf balloon to your wrist. 'On the house — someone who actually stops to talk to people on Laurel Trail deserves one.' It bobbs along nicely.",
       again: "Your balloon bobbs happily. Traffic would pay good money for this energy." },
@@ -2746,9 +2854,9 @@
 
   /* pigeons that scatter when you get close */
   const PIGEONS = [
-    { x: 5364, el: "pig-king", key: "pig1", text: "🕊️ SPLOT! The King St. pigeons explode into a grey blur — one leaves a tiny feather like an apology." },
-    { x: 14550, el: "pig-square", key: "pig2", text: "🕊️ The Public Square pigeons scatter off the flags — they were winning the statue-sharing contest and didn't want to lose to you." },
-    { x: 15378, el: "pig-market", key: "pig3", text: "🕊️ A market pigeon flap-offs in slow motion, stealing one strawberry. Consider it a market tax." },
+    { x: 6404, el: "pig-king", key: "pig1", text: "🕊️ SPLOT! The King St. pigeons explode into a grey blur — one leaves a tiny feather like an apology." },
+    { x: 15590, el: "pig-square", key: "pig2", text: "🕊️ The Public Square pigeons scatter off the flags — they were winning the statue-sharing contest and didn't want to lose to you." },
+    { x: 16418, el: "pig-market", key: "pig3", text: "🕊️ A market pigeon flap-offs in slow motion, stealing one strawberry. Consider it a market tax." },
   ];
 
   function firePigeon(p) {
@@ -2875,7 +2983,7 @@
      They are baked from a 3D model by scripts/street/street.py, in four moods:
      day, night, winter and winternight. The game draws everything that moves or
      changes on top: people, traffic, sky, weather, quest props and showtimes. */
-  const TILE_W = 1040, TILE_N = 28, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
+  const TILE_W = 1040, TILE_N = 29, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
 
   function streetMood() {
     const st = GameAPI.state;
@@ -3069,33 +3177,33 @@
 
   function lifeLayer() {
     const st = GameAPI.state, done = st.projects || {};
-    const lake = Array.from({ length: 16 }, (_, i) => `<ellipse class="glint" cx="${25480 + (i * 137) % 560}" cy="${486 + (i * 53) % 34}" rx="${4 + i % 4 * 2}" ry=".9" style="animation-delay:-${(i * 0.41 % 3.4).toFixed(2)}s"/>`).join("");
-    const fireflies = Array.from({ length: 14 }, (_, i) => `<circle class="firefly" cx="${23820 + (i * 733) % 4900}" cy="${430 + (i * 61) % 100}" r="1.7" fill="#fff0a8" style="animation-delay:${(-(i * 0.7)).toFixed(1)}s"/>`).join("");
+    const lake = Array.from({ length: 16 }, (_, i) => `<ellipse class="glint" cx="${26520 + (i * 137) % 560}" cy="${486 + (i * 53) % 34}" rx="${4 + i % 4 * 2}" ry=".9" style="animation-delay:-${(i * 0.41 % 3.4).toFixed(2)}s"/>`).join("");
+    const fireflies = Array.from({ length: 14 }, (_, i) => `<circle class="firefly" cx="${24860 + (i * 733) % 4900}" cy="${430 + (i * 61) % 100}" r="1.7" fill="#fff0a8" style="animation-delay:${(-(i * 0.7)).toFixed(1)}s"/>`).join("");
     return `<g id="life">
       <g>${princessMarquee()}</g>
-      ${fallingWater(14108, 14272, 430, 524, 26)}
-      ${fallingWater(25183, 25201, 470, 552, 5, 2)}${fallingWater(25229, 25247, 482, 552, 5, 2)}
+      ${fallingWater(15148, 15312, 430, 524, 26)}
+      ${fallingWater(26223, 26241, 470, 552, 5, 2)}${fallingWater(26269, 26287, 482, 552, 5, 2)}
       <g class="summer-only" fill="#fff" opacity=".7">${lake}</g>
       <g class="smoke"><circle class="smoke-p" cx="2066" cy="126" r="7"/><circle class="smoke-p s2" cx="2070" cy="122" r="8"/><circle class="smoke-p s3" cx="2063" cy="120" r="6"/></g>
-      ${done.lights >= 40 ? sprite("proj-lights", 4470, 292, 760, 120) : ""}
-      ${done.trees >= 80 ? sprite("proj-trees", 11040, 246, 460, 320) : ""}
-      ${done.bandstand >= 150 ? sprite("proj-bandstand", 15860, 300, 240, 270) : ""}
-      ${done.fridge >= 60 ? sprite("proj-fridge", 15300, 400, 160, 170) : ""}
+      ${done.lights >= 40 ? sprite("proj-lights", 5510, 292, 760, 120) : ""}
+      ${done.trees >= 80 ? sprite("proj-trees", 12080, 246, 460, 320) : ""}
+      ${done.bandstand >= 150 ? sprite("proj-bandstand", 16900, 300, 240, 270) : ""}
+      ${done.fridge >= 60 ? sprite("proj-fridge", 16340, 400, 160, 170) : ""}
       ${done.mural >= 100 ? projMuralPanel() : ""}
       ${PIGEONS.map((p) => `<g id="${p.el}" class="pigeon${st.done[p.key] ? " gone" : ""}">${[-26, 0, 30].map((d, i) => sprite("pigeon", p.x + d - 20, 516 + i * 4, 40, 40)).join("")}</g>`).join("")}
-      ${standing(MARLOWE_LOOK, 14010, 562)}
-      ${balloons(28285, 452)}${standing(BALLOON_LOOK, 28260, 560, "wave")}
+      ${standing(MARLOWE_LOOK, 15050, 562)}
+      ${balloons(29325, 452)}${standing(BALLOON_LOOK, 29300, 560, "wave")}
       <g class="night-only">
         ${fireflies}
-        <g transform="translate(26297 232)"><path d="M-8 12 q-3 -16 0 -21 l3 3 q5 -2 10 0 l3 -3 q3 5 0 21 Z" fill="#4b3a2c"/><circle cx="-3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="-3.4" cy="-3" r="1.1" fill="#17110b"/><circle cx="3.4" cy="-3" r="1.1" fill="#17110b"/></g>
-        ${[[14591, 392, "♪"], [14637, 372, "♫"], [14615, 346, "♪"]].map(([x, y, n], i) => `<text class="steam-p${i % 2 ? " s2" : ""}" x="${x}" y="${y}" font-size="15" fill="#ffdf9a">${n}</text>`).join("")}
+        <g transform="translate(27337 232)"><path d="M-8 12 q-3 -16 0 -21 l3 3 q5 -2 10 0 l3 -3 q3 5 0 21 Z" fill="#4b3a2c"/><circle cx="-3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="3.4" cy="-3" r="2.5" fill="#ffd36a"/><circle cx="-3.4" cy="-3" r="1.1" fill="#17110b"/><circle cx="3.4" cy="-3" r="1.1" fill="#17110b"/></g>
+        ${[[15631, 392, "♪"], [15677, 372, "♫"], [15655, 346, "♪"]].map(([x, y, n], i) => `<text class="steam-p${i % 2 ? " s2" : ""}" x="${x}" y="${y}" font-size="15" fill="#ffdf9a">${n}</text>`).join("")}
       </g>
     </g>`;
   }
 
   /* the fifth project adds a painted panel beside the mural wall */
   function projMuralPanel() {
-    return `<g transform="translate(28733 556)">
+    return `<g transform="translate(29773 556)">
       <ellipse cx="10" cy="0" rx="42" ry="5" fill="url(#figShadow)"/>
       <rect x="-31" y="-112" width="4" height="112" fill="#4a4d50"/><rect x="27" y="-112" width="4" height="112" fill="#4a4d50"/>
       <rect x="-34" y="-114" width="68" height="84" fill="#d9d0bd"/><rect x="-30" y="-110" width="60" height="76" fill="#7fb2cf"/>
@@ -3111,15 +3219,15 @@
   }
 
   /* ---------------- traffic: the lane by the curb heads west, the far lane east ---------------- */
-  const ROAD_END = 23340;
+  const ROAD_END = 24380;
   const TRAFFIC = [
-    { art: "car-silver", h: 130, x: 1500, v: -150, y: 512 }, { art: "car-red", h: 120, x: 3700, v: -132, y: 522 },
-    { art: "car-green", h: 130, x: 6100, v: -165, y: 512 }, { art: "car-black", h: 120, x: 700, v: 175, y: 554 },
-    { art: "car-blue", h: 120, x: 4600, v: 158, y: 554 },
-    { art: "car-red", h: 120, x: 10400, v: -148, y: 522 }, { art: "car-silver", h: 130, x: 14300, v: -160, y: 512 },
-    { art: "car-green", h: 130, x: 18600, v: -140, y: 512 }, { art: "car-blue", h: 120, x: 21900, v: -152, y: 522 },
-    { art: "car-black", h: 120, x: 9100, v: 168, y: 554 }, { art: "car-red", h: 120, x: 13600, v: 150, y: 554 },
-    { art: "car-silver", h: 130, x: 17700, v: 172, y: 544 }, { art: "car-green", h: 130, x: 21000, v: 160, y: 544 },
+    { art: "car-silver", h: 130, x: 1500, v: -150, y: 512 }, { art: "car-red", h: 120, x: 4740, v: -132, y: 522 },
+    { art: "car-green", h: 130, x: 7140, v: -165, y: 512 }, { art: "car-black", h: 120, x: 700, v: 175, y: 554 },
+    { art: "car-blue", h: 120, x: 5640, v: 158, y: 554 },
+    { art: "car-red", h: 120, x: 11440, v: -148, y: 522 }, { art: "car-silver", h: 130, x: 15340, v: -160, y: 512 },
+    { art: "car-green", h: 130, x: 19640, v: -140, y: 512 }, { art: "car-blue", h: 120, x: 22940, v: -152, y: 522 },
+    { art: "car-black", h: 120, x: 10140, v: 168, y: 554 }, { art: "car-red", h: 120, x: 14640, v: 150, y: 554 },
+    { art: "car-silver", h: 130, x: 18740, v: 172, y: 544 }, { art: "car-green", h: 130, x: 22040, v: 160, y: 544 },
   ];
   function trafficLayer() {
     return `<g id="traffic">${TRAFFIC.map((c) => `<g class="vehicle" style="display:none">${sprite(c.art, -135, c.y, 340, c.h)}</g>`).join("")}</g>`;
@@ -3148,7 +3256,7 @@
     if (stage >= 2) king += `${ball(499, 18)}<path d="M2134 500 L2112 486 M2166 500 L2188 484" stroke="#4d3827" stroke-width="2.4" stroke-linecap="round"/>`;
     if (stage >= 3) king += `${ball(471, 13)}<circle cx="2146" cy="468" r="1.5" fill="#1b1b1f"/><circle cx="2154" cy="468" r="1.5" fill="#1b1b1f"/><path d="M2150 472 l10 2.4 l-10 2.4 Z" fill="#d9782d"/>
       <path d="M2139 461 l-1.5 -14 l6 6 l5.5 -9 l5.5 9 l6 -6 l-1.5 14 Z" fill="#d8a93a" stroke="#9a7420" stroke-width=".8"/><path d="M2137 482 q13 7 26 0 l0 5 q-13 7 -26 0 Z" fill="#a52a2f"/><path d="M2157 486 l3 17 l6 -2 l-4 -16 Z" fill="#a52a2f"/>`;
-    return `<g class="skater">${standing(SKATER_LOOKS[0], 14146, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 14230, 561, "twirl", SCALE * 0.88)}</g><g transform="translate(-820 0)">${king}</g>`;
+    return `<g class="skater">${standing(SKATER_LOOKS[0], 15186, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 15270, 561, "twirl", SCALE * 0.88)}</g><g transform="translate(-820 0)">${king}</g>`;
   }
 
   /* snow and rain repeat every P px and are only drawn around the camera */
@@ -3169,7 +3277,7 @@
       const x = (i * 197 + 30) % WEATHER_P, y = (i * 89) % 540, l = 20 + i % 4 * 7;
       return `<line class="drop" x1="${x}" y1="${y}" x2="${x - l * 0.16}" y2="${y + l}" stroke="#dbe7f0" stroke-width="${i % 4 ? 1 : 1.6}" stroke-linecap="round" opacity="${i % 4 ? 0.34 : 0.5}" style="animation-duration:${(0.55 + (i % 5) * 0.06).toFixed(2)}s;animation-delay:${(-(((i * 53) % 10) / 10)).toFixed(1)}s"/>`;
     });
-    const puddles = PUDDLES.map((p) => p.x).concat([560, 1500, 2700, 4420, 5080, 6240, 7300, 8560, 9700, 11200, 12150, 13640, 14900, 15980, 16900, 17980, 19300, 20700, 21820, 22980, 24450, 25020, 26060, 27100, 28160, 28760])
+    const puddles = PUDDLES.map((p) => p.x).concat([560, 1500, 3740, 5460, 6120, 7280, 8340, 9600, 10740, 12240, 13190, 14680, 15940, 17020, 17940, 19020, 20340, 21740, 22860, 24020, 25490, 26060, 27100, 28140, 29200, 29800])
       .map((x, i) => `<ellipse cx="${x}" cy="${570 + i % 3 * 4}" rx="${36 + i % 4 * 9}" ry="${5 + i % 2}" fill="url(#puddle)"/><ellipse class="ripple" cx="${x + i % 5 * 4 - 8}" cy="${570 + i % 3 * 4}" rx="11" ry="2.4" fill="none" stroke="#eef5fa" stroke-width="1" style="animation-delay:${(i * 0.3 % 2).toFixed(1)}s"/>`).join("");
     return `${puddles}<g class="camlock"><rect class="rain-dim" width="${SCREEN_W}" height="640" fill="#b3bec8"/><rect class="rain-dim" y="538" width="${SCREEN_W}" height="102" fill="#b9c2ca"/></g>${drops}<g class="camlock"><rect class="flash" width="${SCREEN_W}" height="640" fill="#eaf2ff" opacity="0"/></g>`;
   }
@@ -3371,11 +3479,11 @@
 
   /* Bitsy sightings & the puppy outing side-quest */
   const BITSY_SPOTS = [
-    { x: 4722, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
-    { x: 26470, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
+    { x: 5762, key: "bitsyKing", text: "🐈 Meow! A flash of orange on the King St. sidewalk — Bitsy was definitely just here!" },
+    { x: 27510, key: "bitsyMill", text: "🐈 A tail tip disappears behind the Grist Mill… Bitsy's been chasing mill mice again!" },
     /* round 112: Bitsy ranges wider */
-    { x: 16090, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
-    { x: 28850, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
+    { x: 17130, key: "bitsyIon", text: "🐈 An orange blur trots the ION platform edge — Bitsy was chasing the light rail again. The doors opened; she was not on it." },
+    { x: 29890, key: "bitsyLaurel", text: "🐈 Bitsy is sunbathing on a Laurel Trail rock, tail flicking at nothing in particular. The trail's unofficial supervisor." },
   ];
 
   function critterWatch() {
@@ -3394,25 +3502,25 @@
 
   function dogWatch() {
     const st = GameAPI.state;
-    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 25215) < 70) {
+    if (st.pet && !st.winter && !st.done.dogBall && Math.abs(player.x - 26255) < 70) {
       st.done.dogBall = true; GameAPI.save();
       toast("🎾 The pup spots a splash-pad tennis ball by the fountain and retrieves it like a champion. It presents it, dripping, for inspection.");
       heartBurst(dogX, FEET - 80);
       beep(700, 0.05, "sine"); beep(880, 0.07, "sine", 0.04, 0.07);
     }
-    if (st.pet && !st.done.dogLake && Math.abs(player.x - 25890) < 80) {
+    if (st.pet && !st.done.dogLake && Math.abs(player.x - 26930) < 80) {
       st.done.dogLake = true; GameAPI.save();
       toast("🐶 The pup sniffs up a driftwood stick by Silver Lake — officially the best stick in the Waterloo Region!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
     }
     if (!st.dogQ || !st.pet) return;
-    if (st.dogQ === 1 && Math.abs(player.x - 14620) < 90) {
+    if (st.dogQ === 1 && Math.abs(player.x - 15660) < 90) {
       st.dogQ = 2; GameAPI.save(); updateQuestUI();
       toast("🎷 The busker plays a special jingle — the pup's tail goes WWOOOSH! Next stop: Seven Shores!");
       heartBurst(dogX, FEET - 80);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
-    } else if (st.dogQ === 2 && Math.abs(player.x - 7209) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
+    } else if (st.dogQ === 2 && Math.abs(player.x - 8249) < 90) { /* round 113: Seven Shores moved to its Regina St slot */
       st.dogQ = 3; st.buns++; GameAPI.save(); updateQuestUI(); updateHUD();
       toast("🥐 The Seven Shores staff adores the pup — a sticky bun, on the house! Head home to show the neighbour!");
       heartBurst(dogX, FEET - 80);
@@ -3443,14 +3551,14 @@
   }
 
   const DISTRICTS = [
-    ["Albert St.", 0, 3170],
-    ["King Street", 3170, 13320], /* the east side, with Regina St */
-    ["Public Square", 13320, 14900],
-    ["Farmers' Market", 14900, 15400],
-    ["Public Square", 15400, 16110], /* the ION stop */
-    ["King Street", 16110, 23340], /* the west side */
-    ["Waterloo Park", 23340, 28000],
-    ["Laurel Trail", 28000, 29121],
+    ["Albert St.", 0, 4210],
+    ["King Street", 4210, 14360], /* the east side, with Regina St */
+    ["Public Square", 14360, 15940],
+    ["Farmers' Market", 15940, 16440],
+    ["Public Square", 16440, 17150], /* the ION stop */
+    ["King Street", 17150, 24380], /* the west side */
+    ["Waterloo Park", 24380, 29040],
+    ["Laurel Trail", 29040, 30161],
   ];
 
   function checkDistrict() {
@@ -3476,7 +3584,7 @@
   function jazzWatch() {
     const st = GameAPI.state;
     if (!st.night || st.done.jazzNight) return;
-    if (player.x <= 13320 || player.x >= 16110) return;
+    if (player.x <= 14360 || player.x >= 17150) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return; // never stomp another toast
     st.done.jazzNight = true; GameAPI.save();
@@ -3487,9 +3595,9 @@
   /* rainy-day puddle hopping */
   const PUDDLES = [
     { x: 480, key: "pud1", line: "💦 SPLASH! You hop the Albert St. puddle — boots first, giggle second." },
-    { x: 4000, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
-    { x: 14080, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
-    { x: 24740, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
+    { x: 5040, key: "pud2", line: "💦 SPLASH! The King St. puddle erupts in a crown of sparkles. Chef's kiss." },
+    { x: 15120, key: "pud3", line: "💦 SPLASH! Three perfect hops across the Public Square puddles. Not a sock wet." },
+    { x: 25780, key: "pud4", line: "💦 SPLASH! A hidden puddle by the picnic table — the sneaky one. +1 🪙 (a frog dares you)." },
   ];
 
   function puddleWatch() {
@@ -3512,7 +3620,7 @@
   function owlWatch() {
     const st = GameAPI.state;
     if (!st.night || st.done.owlNight) return;
-    if (Math.abs(player.x - 26297) > 90) return;
+    if (Math.abs(player.x - 27337) > 90) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.owlNight = true; GameAPI.save();
@@ -3538,7 +3646,7 @@
   function plaqueWatch() {
     const st = GameAPI.state;
     if (st.done.plaqueHuether) return;
-    if (Math.abs(player.x - 20485) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
+    if (Math.abs(player.x - 21525) > 40) return; /* round 113: plaque by the Huether at 59 King St N */
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.plaqueHuether = true; GameAPI.save();
@@ -3551,7 +3659,7 @@
   function busWatch() {
     const st = GameAPI.state;
     if (st.done.busAnn) return;
-    if (Math.abs(player.x - 3350) > 45) return;
+    if (Math.abs(player.x - 4390) > 45) return;
     const t = $("#toast");
     if (t && t.classList.contains("show")) return;
     st.done.busAnn = true; GameAPI.save();
@@ -3582,56 +3690,56 @@
     { x: 2350, key: "momDandelion", text: "💨 You blow a dandelion clock on Albert Street and the seeds ride the breeze toward Carnegie Green. Make a wish!" },
     { x: 1180, key: "momKite", cond: (st) => !st.winter, text: "🪁 A kite dances over Carnegie Green and the gazebo crowd applauds every loop. A free summer show!" },
     { x: 1390, key: "momBook", text: "📗 A library book tumbles out of a bag near the gazebo — 'The Story of Waterloo, Grade 3.' Someone's homework is due!" },
-    { x: 3215, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
+    { x: 4255, key: "momZebra", text: "🚸 You cross King Street at the zebra stripes exactly like a local: eyes open, snack in pocket, no thoughts." },
     { x: 1898, key: "momPorch", cond: (st) => st.night, text: "🏡 The porch light at number 85 is on just for you. Home is the coziest word in Uptown." },
     { x: 1330, key: "momGazeboStars", cond: (st) => st.winter && st.night, text: "⭐ Snow hush, warm stars — the Carnegie Green gazebo sparkles like a Winterloo snow globe." },
-    { x: 5690, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
-    { x: 18910, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
-    { x: 14190, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
-    { x: 14620, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
-    { x: 15490, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
+    { x: 6730, key: "momBandana", cond: (st) => st.pet && st.unlocked.includes("dogBandana"), text: "📸 A visitor on King Street stops everything: 'Is that bandana PUP real?!' The pup poses. The pup knows." },
+    { x: 19950, key: "momRainbow", cond: (st) => st.rain, text: "🌈 A rainbow arcs over the King Street shops while the rain keeps falling. Double weather!" },
+    { x: 15230, key: "momRink", cond: (st) => st.winter, text: "⛸️ You lace up for a lap of the Winterloo rink — the blades sing on the cold square." },
+    { x: 15660, key: "momEncore", cond: (st) => st.done.busker, text: "🎷 The busker spots a fan and plays a full encore just for you. The tip jar is officially jingling." },
+    { x: 16530, key: "momPiano", coins: 2, text: "🎹 Someone left a street piano by the ION platform. You play a wobbly little tune — a commuter drops coins in your pocket. +2 🪙" },
     { x: 1560, key: "momYellowDoor", text: "🚪 Someone on Albert repainted their front door sunshine yellow over the weekend. The whole street agreed it was the right call before a single word was said." },
-    { x: 24610, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
-    { x: 14990, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
+    { x: 25650, key: "momMapleBench", text: "🍁 You take a breather under the big maple in Waterloo Park. A leaf detaches, spirals down, and lands precisely on your knee. It chose you. Destiny." },
+    { x: 16030, key: "momMarketPyramid", text: "🍅 The market vendors are stacking tomato pyramids — each one more perfect than the last. A customer asks if they're for sale. 'For admiring,' says the vendor. 'But yes.'" },
     { x: 1690, key: "momFrontYard", text: "🌼 The front garden at number 81 is in full bloom — tulips straight as soldiers. The neighbours water each other's plants when away. That's the Uptown way." },
-    { x: 28115, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
-    { x: 28425, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
-    { x: 7750, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
-    { x: 8350, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
-    { x: 18630, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
-    { x: 25830, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
-    { x: 15200, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
-    { x: 26430, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
-    { x: 24320, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
-    { x: 28960, key: "momTrailEnd", text: "🌲 Mile marker: the far end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
-    { x: 20657, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
-    { x: 14420, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
-    { x: 24750, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
-    { x: 10915, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
+    { x: 29155, key: "momTrailSign", text: "🌲 The trail fork signpost: Carnegie Green this way, Laurel Trail that way. Every path in Uptown smells like adventure and fresh-cut grass." },
+    { x: 29465, key: "momMuralPre", text: "🎨 You stop to admire the Laurel mural up close — you can see every brushstroke. A kid painted a tiny you into the corner. You're in the art now!" },
+    { x: 8790, key: "momBusStop", text: "🚌 The No. 20 bus hums up to the King St stop. The driver gives a friendly two-beep hello just for you." },
+    { x: 9390, key: "momCafeBun", text: "🥐 Warm sticky-bun air drifts out of the King St café. You grab one and hold it like a little edible mug warmer." },
+    { x: 19670, key: "momCrosswalkSnack", text: "🚸 You nail the King St crosswalk like a true local — eyes forward, snack in pocket, not a crumb dropped." },
+    { x: 26870, key: "momDuckQueue", text: "🦆 The Silver Lake ducks have formed an orderly queue by the boardwalk. One waddles up and inspect your pockets for crumbs. Clean bill of health!" },
+    { x: 16240, key: "momSparrow", text: "🐦 A sparrow lands on the market awning, tilts its head, and judgementally eyeballs your tomato choices." },
+    { x: 27470, key: "momFrog", cond: (st) => st.night, text: "🐸 A frog by the mill creek serenades the water wheel all night. It's better than the busker. (Don't tell the busker.)" },
+    { x: 25360, key: "momChicken", coins: 1, text: "🐔 A farm chicken marches across the road like she owns Eby Farmstead (she does). +1 🪙 dropped in the scuffle!" },
+    { x: 30000, key: "momTrailEnd", text: "🌲 Mile marker: the far end of Laurel Trail! You made it all the way from the porch at 85 Albert St. What a stroll." },
+    { x: 21697, key: "momBell", cond: (st) => st.night, text: "🕰️ The old Huether bell chimes the hour over King Street. Night owls and early risers both look up." }, /* round 113: follows the Huether to 59 King St N */
+    { x: 15460, key: "momBubbles", cond: (st) => !st.winter, text: "🫧 A kid at Public Square blows a handful of bubbles and the whole square chases them. One pops on your nose. Perfect." },
+    { x: 25790, key: "momMaple", cond: (st) => !st.winter, text: "🍁 A maple seed spins down and lands in your hair. The park trees are practicing their helicopter impressions." },
+    { x: 11955, key: "momFactory", text: "🎨 The old Button Factory's arts wall: giant painted buttons where real ones used to be stamped. Uptown keeps making things — just prettier ones now." },
     { x: 1794, key: "momLibrary", cond: (st) => !st.winter, text: "📚 The little library box on Albert St: leave a book, take a book. Tonight it's a dragon story with a dog on the cover. Perfect." },
-    { x: 13120, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
-    { x: 26020, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
-    { x: 28660, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
-    { x: 14100, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
-    { x: 3970, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
-    { x: 15580, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
-    { x: 28760, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
+    { x: 14160, key: "momWindow", cond: (st) => !st.winter, text: "🛍️ Window-shopping spree on King Street: scarves, sneakers, one hat you absolutely must try on. The mannequin judges. You buy the hat anyway." }, /* round 113: follows Willis Way Wears */
+    { x: 27060, key: "momBirds", cond: (st) => !st.winter, text: "🐦 You share your snack crumbs with the park birds and they form a tiny, chirping queue. Customer service at its finest." },
+    { x: 29700, key: "momFireflies", cond: (st) => st.night, text: "✨ Fireflies blink on along the trail edge — someone starts counting, loses track at nine, and starts over. Nobody wins." },
+    { x: 15140, key: "momRainDance", cond: (st) => st.rain, text: "💃🌧️ In the rain at Public Square, an umbrella spins like a dance partner. Someone starts a two-step. The rain applauds in splashes." },
+    { x: 5010, key: "momSnail", cond: (st) => st.rain, text: "🐌 A garden snail crosses the King Street sidewalk with the confidence of a parade marshal. You cheer it on all the way to the storm drain." },
+    { x: 16620, key: "momCircus", cond: (st) => !st.winter, text: "🎪 A new poster flaps up by the ION platform: BUSKER CARNIVAL — one night only, all ages, infinite applause. Mark it on your calendar." },
+    { x: 29800, key: "momStars", cond: (st) => st.night, text: "🔭 Someone set up a telescope on Laurel Trail. Through the eyepiece: the moon, a few honest stars, and one very impressed squirrel." },
     { x: 1350, key: "momPicnic", cond: (st) => !st.winter, text: "🧺 A picnic blanket spreads out by the Carnegie Green gazebo — sandwiches, lemonade, and a very official referee dog." },
-    { x: 15300, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
-    { x: 17710, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
-    { x: 15780, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
-    { x: 24180, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
-    { x: 15070, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
-    { x: 24460, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
-    { x: 28330, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
+    { x: 16340, key: "momBee", cond: (st) => !st.winter, text: "🐝 A honeybee inspects the market flowers with total professionalism. The bee gives the sunflowers a B+." },
+    { x: 18750, key: "momCarols", cond: (st) => st.winter, text: "🎶 Carollers wanders up King Street with a hand-cranked organ. Someone tosses in change, someone joins in badly, and the whole block sings anyway." },
+    { x: 16820, key: "momIonDing", text: "🔔 The ION doors ding as the train glides in — a grandmother explains the light rail to a visitor with the pride of a city mayor. The visitor leaves convinced." },
+    { x: 25220, key: "momDeer", cond: (st) => !st.winter, text: "🦌 A deer steps to the edge of Waterloo Park, considers the picnic crowds, and decides Uptown is officially the wilder place. It bows out like a gentleman." },
+    { x: 16110, key: "momTomato", text: "🍅 You catch a perfect-red tomato tossed gently between the market stalls. The vendor salutes your catching skills and slips you a second one, for your troubles." },
+    { x: 25500, key: "momCarrot", text: "🥕 A farm dog trots up with a carrot the size of your arm. 'Found it,' say its eyes. 'It's mine now.' The dog disagrees with nothing and walks off proud." },
+    { x: 29370, key: "momEcho", text: "🗣️ You call out once on Laurel Trail and the valley calls back in three languages. The echo is clearly the more dramatic one." },
     /* round 112: three more hiding around town */
-    { x: 6782, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
-    { x: 15670, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
-    { x: 6445, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
+    { x: 7822, key: "momComicWind", cond: (st) => !st.winter, text: "🦸 A longbox comic blows out of Carry-On and lands at your feet, face-up: a hero's first issue. You read it standing under the lamppost." }, /* round 113: follows Carry-On 32 */
+    { x: 16710, key: "momTriadNight", cond: (st) => st.night, text: "🕯️ At night the candles at the empty plinth glow soft and gold. The whole street keeps a light on for Triad." },
+    { x: 7485, key: "momMarquee", cond: (st) => st.night, text: "🎬 The Princess Twin marquee chases its bulbs across King St N. Whatever's playing, the line around the block says it's worth it." }, /* round 113: follows the Princess Twin 46 */
     /* round 139: three more hiding in the quiet stretches of the walk */
-    { x: 3310, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
-    { x: 14290, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
-    { x: 23850, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
+    { x: 4350, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
+    { x: 15330, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
+    { x: 24890, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
   ];
 
   function momentsWatch() {
@@ -3995,7 +4103,7 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
@@ -4912,8 +5020,8 @@
 
   /* the point across King Street from x, worked out from the zebra crossings on either side of it (null off King) */
   function acrossKing(x) {
-    if ((x > 7060 && x < 7680) || (x > 10700 && x < 12560)) return null; /* these front on Regina Street */
-    if (x >= 12560 && x < 13275) return 10685 - (13275 - x) * 0.27; /* 95 King St S faces Words Worth's block */
+    if ((x > 8100 && x < 8720) || (x > 11740 && x < 13600)) return null; /* these front on Regina Street */
+    if (x >= 13600 && x < 14315) return 11725 - (14315 - x) * 0.27; /* 95 King St S faces Words Worth's block */
     const c = SPOTS.filter((s) => s.game === "cross" && s.label.startsWith("Cross King")).sort((a, b) => a.x - b.x);
     for (let i = 1; i < c.length; i++) {
       const a = c[i - 1], b = c[i];
@@ -4945,8 +5053,9 @@
     return out;
   }
 
-  /* people at work: [x, depth, height of the counter in front of them (0 = none), depth of its front edge, look, name] */
+  /* people at work: [x, depth, height of the counter in front of them (0 = none), depth of its front edge, look: a number for a townsperson, or a full look] */
   const ROOM_STAFF = {
+    commstudies: [[411, 2.3, 0.98, 2.12, SYLVIA]], dawb: [[520, 1.9, 0, 0, STUDENT]],
     seven: [[652, 2.3, 1.05, 2.05, 21]], hotel: [[345, 2.35, 1.08, 2.15, 34]], watami: [[430, 2.5, 1.22, 2.2, 27]], daldongnae: [[598, 2.6, 0.92, 2.45, 23]], timhortons: [[596, 2.3, 1.05, 2.05, 25]],
     starbucks: [[598, 2.3, 1.05, 2.05, 28]], princessTwin: [[170, 2.1, 1.1, 1.7, 29], [667, 2.3, 1.08, 2.1, 32]], library: [[238, 2.35, 1.02, 2.15, 33]], ethels: [[532, 2.3, 1.08, 2.1, 31]], roost: [[352, 2.3, 1.1, 2.1, 24], [414, 2.35, 1.1, 2.1, 30]],
     secondcup: [[212, 2.3, 1.05, 2.05, 35]], madras: [[212, 2.45, 0.98, 2.15, 57]], crown: [[228, 2.3, 1.1, 2.1, 36]], rosies: [[238, 2.35, 1.0, 2.05, 37]], plutus: [[238, 2.3, 1.0, 2.05, 22]], loloan: [[232, 2.3, 1.1, 2.1, 38]], leeandme: [[538, 2.25, 1.0, 2.0, 39]],
@@ -4956,12 +5065,26 @@
   function roomStaff(id) {
     return (ROOM_STAFF[id] || []).map(([x, depth, counter, front, look], i) => {
       const top = counter ? roomY(counter, front) : 640;
-      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing({ ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
+      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing(typeof look === "object" ? look : { ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
     }).join("");
+  }
+
+  /* sharp lettering on the back wall: x in metres from the middle, z up from the floor. [x, z, size, words, colour, anchor, widest] */
+  function wallText(rows) {
+    return `<g font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif" font-weight="600">${rows.map(([x, z, size, words, fill, anchor = "middle", widest = 999]) => {
+      const long = words.replace("&amp;", "&").length * size * 0.56 > widest ? ` textLength="${widest}" lengthAdjust="spacingAndGlyphs"` : "";
+      return `<text x="${(390 + x * 157 * roomK(2.9)).toFixed(1)}" y="${(roomY(z, 2.9) + size * 0.36).toFixed(1)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${long}>${words}</text>`;
+    }).join("")}</g>`;
   }
 
   /* the little things in a room that change */
   const ROOM_LIVE = {
+    /* the nameplate stands on the front desk, so it goes over the person behind it */
+    commstudies: () => wallText(["Media &amp; communication history", "Media &amp; cultural theory", "Visual communication", "Global communication", "Cultural &amp; creative industries", "Digital media studies"].map((t, i) => [2.067, 2.06 - i * 0.19, 7.8, t, "#3b3344", "middle", 128])) + `<g transform="translate(413 388)" text-anchor="middle" font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif"><rect x="-49" y="-11" width="98" height="21" rx="1.5" fill="#4a3020"/><rect x="-46.5" y="-9" width="93" height="17" fill="#f3ead2"/><text y="-.6" font-size="9.4" font-weight="bold" fill="#2a1a4a" textLength="80" lengthAdjust="spacingAndGlyphs">SYLVIA HOANG</text><text y="5.8" font-size="4.8" font-weight="bold" fill="#5a4a3a" textLength="56" lengthAdjust="spacingAndGlyphs">PROGRAM ASSISTANT</text></g>`,
+    /* the Faculty of Arts timeline, and who is where in the building */
+    dawb: () => wallText([[-1.25, 2.49, 7.6, "CELEBRATING 100 YEARS", "#f2c65c"],
+      ...[["1924", "Waterloo College"], ["1960", "Waterloo Lutheran University"], ["1970", "This building opens"], ["1973", "Wilfrid Laurier University"], ["1996", "Named for Dr. Alvin Woods"], ["2007", "Renovated top to bottom"]].flatMap(([y, t], i) => [[-1.74, 2.2 - i * 0.24, 9.4, y, "#f2c65c", "start"], [-1.5, 2.2 - i * 0.24, 6.6, t, "#f6f1fd", "start", 104]]),
+      ...[["Faculty of Arts", "5-106"], ["Communication Studies", "3-134"], ["Quiet study rooms", "3 to 5"], ["Graduate Admissions", "1-102"], ["Hawk Shop", "1"]].flatMap(([t, n], i) => [[2.49, 2.08 - i * 0.2, 7.4, t, "#3b3344", "start", 82], [3.41, 2.08 - i * 0.2, 7.4, n, "#472a78", "end"]])]),
     /* the grill at your table */
     daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
     /* the Uptown Collection on its shelves */
@@ -5018,7 +5141,7 @@
 
   /* the ION: Uptown slides past the windows */
   function ionInteriorSvg() {
-    const mood = streetMood(), tiles = [17, 18, 19, 20], w = 468;
+    const mood = streetMood(), tiles = [18, 19, 20, 21], w = 468;
     const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
     return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomPic("ion") + roomNight();
   }
@@ -5727,7 +5850,7 @@
       if (!st.done.bitsyPhoto) {
         st.done.bitsyPhoto = true; GameAPI.save();
         addCoins(5);
-        heartBurst(4910, FEET - 90);
+        heartBurst(player.x, FEET - 90);
         toast("📸 Click! The perfect shot: Bitsy mid-blink, mural colours glowing behind her. The photo goes up at Seven Shores' community board — +5 🪙 from the very impressed staff.");
       } else {
         toast("📸 Bitsy strikes her best 'pretend I'm asleep' pose for the camera. Iconic.");
@@ -5906,7 +6029,7 @@
     const step = 30 / lines.length;
     return `<g font-family="Oswald, 'Arial Narrow', Impact, sans-serif" font-weight="bold" fill="#23181a">${lines.map((l, i) => {
       const size = Math.min(step * 0.84, 122 / (l.length * 0.5));
-      return `<text x="6445" y="${(397 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
+      return `<text x="7485" y="${(397 + step * (i + 0.5) + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size.toFixed(1)}">${l}</text>`;
     }).join("")}</g>`;
   }
 
@@ -6222,7 +6345,7 @@
   /* ----- prompt 7: King Street North, its own wide outdoor scene -----
      Walking right walks south: the highest street numbers come first.
      It shows the same pictures as the main street: the east side of King, from Morty's to Erb St. */
-  const KING_N_X0 = 3300, KING_N_X1 = 8870;
+  const KING_N_X0 = 4340, KING_N_X1 = 9910;
 
   function kingNorthSvg() {
     const st = GameAPI.state, w = KING_N_X1 - KING_N_X0, m = st.skyMode || "day";
@@ -6260,6 +6383,8 @@
     princessTwin: { svg: () => bakedRoom("princessTwin"), hotspots: princessTwinHotspots },
     library: { svg: () => bakedRoom("library"), hotspots: libraryHotspots },
     ethels: { svg: () => bakedRoom("ethels"), hotspots: ethelsHotspots },
+    dawb: { svg: () => bakedRoom("dawb"), hotspots: dawbHotspots },
+    commstudies: { svg: () => bakedRoom("commstudies"), hotspots: commStudiesHotspots },
     macgregor: { svg: () => bakedRoom("macgregor"), hotspots: macGregorHotspots },
     logschool: { svg: () => bakedRoom("logschool"), hotspots: logSchoolHotspots },
     roost: { svg: () => bakedRoom("roost"), hotspots: roostHotspots },
@@ -7144,7 +7269,7 @@
     closeModal();
     const svg = $("#world-svg");
     const startX = player.x;
-    const endX = 13950; // Waterloo Public Square
+    const endX = 14990; // Waterloo Public Square
     const dur = 10500;
     const t0 = performance.now();
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");

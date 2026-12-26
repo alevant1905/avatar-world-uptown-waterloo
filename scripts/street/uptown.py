@@ -250,6 +250,55 @@ def h87(x0, w):
     L.side_roof(b, rf, 0, W, zt, 2.0, 0, 3.6, .4, 0, fr); b.box(brick("#9a4a36", "#833b29"), W * .55, W * .55 + .5, 1.9, 2.4, zt + 1.2, zt + 2.9); L.steps(b, stone("#8f8a82"), 1.75, 2.7, 1, -.02, .12, .3); K.shell(b, sh, 0, W, zt); b.flush()
 
 
+def dawb(x0, w):
+    """The Dr. Alvin Woods Building (DAWB), built in 1970 as the Central Teaching Building: five storeys, five wide bays between tall pale piers,
+    each with slim windows over brown brick, on a ground floor set back under a ledge. The quad's white arch stands beside it"""
+    bx = x0 + 268; b = B(bx, sy=506); W = 740 / S; cc = plaster("#d8d0c0", .45); cd = plaster("#c3baa9", .5); rb = brick("#7a5142", "#684236", "#94867a", .23, .078, .4); fr = metal("#4a4540", .45); fin = plaster("#cbbfa9", .4); cap = metal("#5a5650", .5)
+    g, lg, fh, nf = 2.9, .24, 1.45, 4; z0 = g + lg; zt = z0 + fh * nf; n = 5; pw = .36; pit = (W - pw) / n
+    for i in range(n):
+        a, c = pw + pit * i, pit * (i + 1); q = Batch(b.x, b.y + .16); m, t = 4, .1; cw = (c - a) / m; hs = [(a + cw * k + t, a + cw * (k + 1) - t, z0 + fh * f + .5, z0 + fh * (f + 1) - .1) for f in range(nf) for k in range(m)]
+        wall(q, rb, a, c, z0, zt, hs, reveal=.16)
+        for j, h in enumerate(hs): sash(q, *h, .16, fr, cols=1, rows=2, lit=None if not K.NIGHT else (i * 7 + j * 5) % 11 < 4, t=.035)
+        for k in range(m + 1): x = a + cw * k; q.box(fin, max(a, x - .05), min(c, x + .05), -.07, .02, z0, zt)
+        q.flush()
+    for i in range(n + 1): x = pit * i; b.box(cc, x, x + pw, -.16, .6, 0, zt + .02)          # the piers run from the ground to the roof
+    b.box(cc, -.06, W + .06, -.2, .5, g, z0); b.box(cc, -.06, W + .06, -.2, .6, zt, zt + .3); b.box(cap, -.1, W + .1, -.24, .6, zt + .3, zt + .36)
+    # ground floor: brick and glass, set back in the shade
+    q = Batch(b.x, b.y + .95); d0, d1 = pw + pit * 2, pit * 3
+    for i in range(n):
+        a, c = pw * .5 + pit * i, pw * .5 + pit * (i + 1)
+        if i == 2: continue
+        wall(q, rb, a, c, 0, g, [(a + .5, c - .5, .75, 2.55)], reveal=.12); q.box(cd, a + .44, c - .44, -.05, .05, .67, .75); sash(q, a + .5, c - .5, .75, 2.55, .12, fr, cols=4, rows=1, lit=True, t=.05)
+    K.shopfront(q, d0 - pw * .5, d1 + pw * .5, g, fr, y=.05, door_at=.5, door_w=1.5, bulk=.1, style="lobby", wallc="#5b3a86", floorc="#b9b4aa", lamp="#fff4e2", transom=.5)
+    q.box(paint("#e9e4d6", .6), 0, W, -.95, .1, g - .03, g); q.flush()
+    if K.NIGHT: [light(b, "AREA", (pit * (i + .5) + pw / 2, .45, g - .08), 30 if i != 2 else 60, "#fff0d8", 1.2) for i in range(n)]
+    # the entrance: a purple canopy with the name, steps and rails
+    p = paint("#4b2a78", .35, .1); e = Batch(b.x, b.y); mx = (d0 + d1) / 2; e.box(p, d0 - .3, d1 + .3, -1.0, .1, 2.42, 2.86); e.box(paint("#e6b93c", .4), d0 - .3, d1 + .3, -1.012, -1.0, 2.42, 2.47); text(e, "DR. ALVIN WOODS BUILDING", mx, -1.015, 2.67, .19, paint("#fbf7ee", .4, 0), "sans", d1 - d0 + .3, .01)
+    [e.tube(metal("#8f9296", .3), (x, -.92, 0), (x, -.92, 2.42), .035, n=10) for x in (d0 - .2, d1 + .2)]; st = plaster("#bdb5a6", .5); e.box(st, d0 - .5, d1 + .5, -1.25, .95, 0, .1); e.box(st, d0 - .7, d1 + .7, -1.55, .95, 0, .05); e.flush()
+    text(b, "DAWB", pit * 4 + pw + (pit - pw) / 2, -.215, g + lg / 2, .2, plain("#3f3a34", .5), "sans", None, .012)
+    # rooftop plant room
+    b.box(plaster("#a89d8c", .6), 0, W, .5, 4.4, zt + .2, zt + .24); b.box(cd, W * .34, W * .72, 2.0, 4, zt, zt + .62); b.box(cap, W * .33, W * .73, 1.95, 4, zt + .62, zt + .7); K.shell(b, rb, 0, W, zt); b.flush()
+    # the quad: the white arch on four columns, a brick wall under Boston ivy, stone paving
+    a = B(x0 + 158, sy=530); wh = paint("#f3f0e8", .5, .2); pv = K.pavers("#b8aea0", (.6, .6), 0, .008, .12); a.box(pv, -1.75, 1.75, -.9, 1.6, -.02, .025); H = 2.45
+    for s in (-1, 1):
+        for y in (0, .5): a.lathe(wh, s * 1.12, y, [(.17, 0), (.17, .1), (.125, .14), (.115, H - .15), (.16, H - .08), (.16, H)], 20)
+        a.box(wh, s * 1.12 - .3, s * 1.12 + .3, -.22, .72, H, H + .26)
+    k = 22; R1, R0 = 1.32, .98
+    for i in range(k):
+        t0, t1 = math.pi * i / k, math.pi * (i + 1) / k; f = lambda r, t, y: (r * math.cos(t), y, H + .26 + r * math.sin(t))
+        a.poly(wh, [f(R1, t0, -.1), f(R1, t1, -.1), f(R0, t1, -.1), f(R0, t0, -.1)]); a.poly(wh, [f(R1, t1, -.1), f(R1, t0, -.1), f(R1, t0, .6), f(R1, t1, .6)]); a.poly(wh, [f(R0, t0, -.1), f(R0, t1, -.1), f(R0, t1, .6), f(R0, t0, .6)])
+    a.flush()
+
+
+def ivywall(px, sy, w, h):
+    """a low campus wall covered in Boston ivy, bare stems in winter"""
+    b = at(px, sy); rb = brick("#7a5142", "#684236", "#94867a", .23, .078, .4); b.box(rb, -w / 2, w / 2, 0, .3, 0, h); b.box(plaster("#cbbfa9", .4), -w / 2 - .05, w / 2 + .05, -.05, .35, h, h + .1); b.flush()
+    r = np.random.default_rng(8); n = 5200 if not K.WINTER else 0
+    if n:
+        x = r.uniform(-w / 2, w / 2, n); top = h * (.72 + .26 * np.sin(x * 2.3 + 1) * np.cos(x * 5.1)); z = r.uniform(.02, 1, n) ** .8 * top; pts = np.stack([x, r.uniform(-.13, -.02, n), z], 1)
+        P.put(P.leaves_mesh(pts, .1, r, K.leaf("#4f7430"), .2), (px / S, K.depth(sy), 0))
+
+
 def science(x0, w):
     """Laurier's Science Building: pale rose brick with maroon bands, ribbons of blue-green glass, a small green-roofed entrance"""
     b = B(x0, sy=514); W = w / S; rb = brick("#b89a8e", "#a68678", "#a3948a", .3, .1, .3); bd = brick("#7d4a48", "#6e3f3e", "#8f7a74", .3, .1, .3); fr = metal("#39444a", .4); gl = metal("#6fa6ad", .12, .85); cap = metal("#6d5a58", .5); lo = 4.6
