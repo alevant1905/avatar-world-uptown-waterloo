@@ -3749,6 +3749,19 @@
   window.addEventListener("resize", () => { fitViewport(); fitDirty = true; });
   window.addEventListener("orientationchange", () => { fitViewport(); fitDirty = true; });
 
+  /* iPhone: Safari can leave the page shifted or half-measured after a turn, when its bars slide away,
+     or when the keyboard closes. Put it back to the corner and measure again once things settle. */
+  function recentre() {
+    if ($("#world-mode").hidden || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return;
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+    fitDirty = true;
+  }
+  const settle = () => [60, 350, 900].forEach((ms) => setTimeout(recentre, ms));
+  ["resize", "orientationchange"].forEach((ev) => window.addEventListener(ev, settle));
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", settle);
+  document.addEventListener("focusout", settle);
+  document.addEventListener("gesturestart", (e) => e.preventDefault()); /* Safari ignores user-scalable=no */
+
   let promptFor = null;
   /* ----- prompt 8: the day passes — one game day in 12 real minutes -----
      dawn 6–8, day 8–18, golden 18–20, night 20–6. Paused while a modal is open. */
@@ -4864,7 +4877,11 @@
       }
     } else if (fitDirty || !wideView) { /* on a wide, low screen, trim ceiling and floor so the room still reaches both edges */
       const el = $("#inside-svg"), tall = el.clientWidth ? Math.max(490, Math.min(640, ROOM_W * el.clientHeight / el.clientWidth)) : 640;
-      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${((640 - tall) * 0.72).toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      const top = (640 - tall) * 0.72;
+      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${top.toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      /* where the toolbar floats over the room, hang the markers just below it */
+      const under = $(".world-topbar").getBoundingClientRect().bottom - el.getBoundingClientRect().top, y = top + (under + 14) * tall / (el.clientHeight || tall);
+      $("#if-marks").setAttribute("transform", `translate(0 ${under > 0 ? Math.max(0, y - 126).toFixed(1) : 0})`);
       wideView = 1; fitDirty = false;
     }
     const bob = document.querySelector("#if-bob");
@@ -5008,7 +5025,7 @@
 
   function drawRoom() {
     const { id, hotspots } = inside, outdoors = id === "kingNorth";
-    $("#inside-svg").innerHTML = INTERIORS[id].svg() + ifMarkers(hotspots, outdoors ? 300 : 126) +
+    $("#inside-svg").innerHTML = INTERIORS[id].svg() + `<g id="if-marks">${ifMarkers(hotspots, outdoors ? 300 : 126)}</g>` +
       `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.22)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
     /* show the outdoors only once the room in front of it has loaded */
     const view = $("#inside-svg .room-view"), pics = document.querySelectorAll("#inside-svg .room-pic"), show = () => view && view.setAttribute("visibility", "visible");

@@ -685,7 +685,13 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 🗺️ Round 145 — The real Uptown: true buildings, true places, real rooms (latest)
+## 📱 Round 146 — iPhone sideways is true full screen (latest)
+
+- 🖼️ **Edge to edge** — held sideways, the street and every room now fill the whole display with you in the middle. The toolbar, quest hint, map strip and buttons float on top, clear of the notch and the home bar.
+- 📌 **It stays put** — double-tap and pinch can no longer zoom the page, text boxes no longer trigger Safari's zoom, and the page re-centres itself after you turn the phone or close the keyboard.
+- 👥 **Room code box** — the box for joining a Play Together room was only 20 px wide. You can read what you type now.
+
+## 🗺️ Round 145 — The real Uptown: true buildings, true places, real rooms
 
 - 🏛️ **Buildings modelled from photographs** — the Old Post Office and its clock tower, the Huether's three bays and mansard, Roost's green-trimmed stucco, the Italianate row at 15–25 King St N, Molson's Bank, the Carnegie, the library, the Button Factory, the Seagram Lofts and about thirty more. 85 Albert St is now the real 1916 Craftsman house. `scripts/street/SOURCES.md` lists what each one is based on, and which are still stand-ins.
 - 🧭 **Everything in its place** — the street is one loop: Albert St heading north, down the east side of King St, along Regina St, back up the west side of King St, and home through Waterloo Park and the Laurel Trail. Every building stands beside its real neighbours.

@@ -96,7 +96,11 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       }
     } else if (fitDirty || !wideView) { /* on a wide, low screen, trim ceiling and floor so the room still reaches both edges */
       const el = $("#inside-svg"), tall = el.clientWidth ? Math.max(490, Math.min(640, ROOM_W * el.clientHeight / el.clientWidth)) : 640;
-      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${((640 - tall) * 0.72).toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      const top = (640 - tall) * 0.72;
+      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${top.toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      /* where the toolbar floats over the room, hang the markers just below it */
+      const under = $(".world-topbar").getBoundingClientRect().bottom - el.getBoundingClientRect().top, y = top + (under + 14) * tall / (el.clientHeight || tall);
+      $("#if-marks").setAttribute("transform", `translate(0 ${under > 0 ? Math.max(0, y - 126).toFixed(1) : 0})`);
       wideView = 1; fitDirty = false;
     }
     const bob = document.querySelector("#if-bob");
@@ -240,7 +244,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
 
   function drawRoom() {
     const { id, hotspots } = inside, outdoors = id === "kingNorth";
-    $("#inside-svg").innerHTML = INTERIORS[id].svg() + ifMarkers(hotspots, outdoors ? 300 : 126) +
+    $("#inside-svg").innerHTML = INTERIORS[id].svg() + `<g id="if-marks">${ifMarkers(hotspots, outdoors ? 300 : 126)}</g>` +
       `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.22)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
     /* show the outdoors only once the room in front of it has loaded */
     const view = $("#inside-svg .room-view"), pics = document.querySelectorAll("#inside-svg .room-pic"), show = () => view && view.setAttribute("visibility", "visible");

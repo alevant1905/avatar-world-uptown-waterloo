@@ -474,6 +474,19 @@
   window.addEventListener("resize", () => { fitViewport(); fitDirty = true; });
   window.addEventListener("orientationchange", () => { fitViewport(); fitDirty = true; });
 
+  /* iPhone: Safari can leave the page shifted or half-measured after a turn, when its bars slide away,
+     or when the keyboard closes. Put it back to the corner and measure again once things settle. */
+  function recentre() {
+    if ($("#world-mode").hidden || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return;
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+    fitDirty = true;
+  }
+  const settle = () => [60, 350, 900].forEach((ms) => setTimeout(recentre, ms));
+  ["resize", "orientationchange"].forEach((ev) => window.addEventListener(ev, settle));
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", settle);
+  document.addEventListener("focusout", settle);
+  document.addEventListener("gesturestart", (e) => e.preventDefault()); /* Safari ignores user-scalable=no */
+
   let promptFor = null;
   /* ----- prompt 8: the day passes — one game day in 12 real minutes -----
      dawn 6–8, day 8–18, golden 18–20, night 20–6. Paused while a modal is open. */
