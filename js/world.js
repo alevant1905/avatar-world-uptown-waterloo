@@ -4953,7 +4953,7 @@
   function bakedRoom(id) {
     return roomView() + roomPic(id) + roomStaff(id) + (ROOM_LIVE[id] ? ROOM_LIVE[id]() : "") + roomNight();
   }
-  function roomNight() { return GameAPI.state.night ? `<rect class="room-night" x="${ROOM_X}" width="${ROOM_W}" height="640" fill="#9a8fc4" opacity=".42"/>` : ""; }
+  function roomNight() { return GameAPI.state.night ? `<rect class="room-night" x="${ROOM_X}" width="${ROOM_W}" height="640" fill="#e0b483" opacity=".45"/>` : ""; }
 
   /* ----- 85 Albert St: bare white walls and four floors are separate pictures, so the paint, the floor
      and every piece of furniture stay the player's choice ----- */
