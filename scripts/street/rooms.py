@@ -308,9 +308,8 @@ def _():
     window(r, -4.0, 1.3, .5, 2.6, 2, 2, "#4a4540"); door(r, 84, w=1.1, h=2.2, frame="#4a4540", label="ALBERT ST")
     # the Faculty of Arts timeline wall
     x0, x1 = -1.92, -.58; mx = (x0 + x1) / 2; b.box(pu, x0, x1, B_ - .03, B_, .18, 2.95); text(b, "ARTS", mx, B_ - .034, .62, .62, plain("#5a3a92", .8), "sans", 1.22, .001); b.box(plain(GOLD, .6), x0, x1, B_ - .034, B_ - .03, 2.38, 2.4)
-    text(b, "FACULTY OF ARTS", mx, B_ - .036, 2.7, .15, plain("#ffffff", .7), "sans", 1.2, .001); text(b, "CELEBRATING 100 YEARS", mx, B_ - .036, 2.5, .07, plain(GOLD, .7), "sans", 1.15, .001)
-    for i, (yr, tx) in enumerate((("1924", "Waterloo College opens"), ("1960", "Waterloo Lutheran University"), ("1970", "Central Teaching Building"), ("1973", "Wilfrid Laurier University"), ("1996", "Renamed for Dr. Alvin Woods"), ("2007", "The building fully renovated"))):
-        z = 2.2 - i * .24; b.ball(plain(GOLD, .5), (x0 + .1, B_ - .036, z), .022, 10, (1, .2, 1)); text(b, yr, x0 + .17, B_ - .036, z, .1, plain(GOLD, .7), "sans", None, .001, align="LEFT"); text(b, tx, x0 + .5, B_ - .036, z, .062, plain("#f3effa", .7), "sans", .78, .001, align="LEFT")
+    text(b, "FACULTY OF ARTS", mx, B_ - .036, 2.7, .15, plain("#ffffff", .7), "sans", 1.2, .001)
+    for i in range(6): b.ball(plain(GOLD, .5), (x0 + .1, B_ - .036, 2.2 - i * .24), .022, 10, (1, .2, 1))      # the game writes the years beside these dots
     b.box(plain(GOLD, .6), x0 + .095, x0 + .105, B_ - .033, B_ - .03, 1.0, 2.2)
     # the Hawk Shop, Laurier's campus store: a lit front with hoodies, hats and mugs in school colours
     x0, x1 = -.45, 1.08; mx = (x0 + x1) / 2; b.box(plain("#f3f0ea", .8), x0, x1, B_ - .02, B_, 0, 2.35); b.box(pu, x0 - .06, x1 + .06, B_ - .34, B_, 2.35, 2.72); text(b, "HAWK SHOP", mx, B_ - .347, 2.54, .2, glow("#fff3d0", 1.6), "sans", 1.2, .008)
@@ -327,7 +326,7 @@ def _():
     x = px(591, B_); w = 1.02; b.box(dk, x - w / 2 - .1, x + w / 2 + .1, B_ - .03, B_, 0, 2.28); [b.box(st, x + s * w / 4 - w / 4 + .004, x + s * w / 4 + w / 4 - .004, B_ - .045, B_ - .03, .02, 2.15) for s in (-1, 1)]; b.box(plain("#121315", .3), x - .2, x + .2, B_ - .05, B_, 2.34, 2.5); text(b, "1", x - .06, B_ - .055, 2.42, .12, glow("#ff9a3a", 5), "sans", None, .001); b.poly(glow("#ff9a3a", 5), [(x + .05, B_ - .055, 2.38), (x + .13, B_ - .055, 2.38), (x + .09, B_ - .055, 2.46)])
     b.box(st, x + w / 2 + .15, x + w / 2 + .27, B_ - .02, B_, .98, 1.3); [b.tube(glow("#ffe2a0", 2.5) if k else plain("#f4f2ec"), (x + w / 2 + .21, B_ - .03, z), (x + w / 2 + .21, B_ - .02, z), .025, n=14) for k, z in enumerate((1.07, 1.2))]
     # the directory
-    board(b, px(735, B_), 1.78, 1.02, 1.35, "DAWB DIRECTORY", [("Faculty of Arts", "5-106"), ("Communication Studies", "3-134"), ("Quiet study rooms", "3 - 5"), ("Graduate Admissions", "1-102"), ("Hawk Shop", "1")], "white", fs=.066, tc=PURPLE); tv(b, 4.2, 2.1, 1.0, c="#4b2a86", c2="#e8b53a", label="GO HAWKS")
+    board(b, px(735, B_), 1.78, 1.02, 1.35, "DAWB DIRECTORY", (), "white", tc=PURPLE)      # the game writes the rows; tv(b, 4.2, 2.1, 1.0, c="#4b2a86", c2="#e8b53a", label="GO HAWKS")
     # study tables and lounge chairs
     gp = wood("#8f8b86", .45, .14, 0); lp = plain("#1d1f22", .3)
     for sx, y, n in ((3.55, 1.25, 1), (-4.0, 1.0, 0)):
@@ -372,7 +371,7 @@ def _():
     b.lathe(paint(PURPLE, .3), .58, 1.62, [(.035, .98), (.038, 1.08), (.032, 1.08)], 16); [b.tube(plain(c, .5), (.58 + dx, 1.62, 1.0), (.58 + dx * 2.4, 1.62 + dy, 1.17), .005, n=5) for dx, dy, c in ((-.012, 0, "#e8b53a"), (.01, .01, "#2f6fb0"), (.0, -.01, "#c9302a"))]; b.lathe(clear(), -.78, 1.55, [(.04, .98), (.075, 1.0), (.085, 1.06), (.08, 1.06)], 20); [b.ball(plain(["#c9302a", "#e8b53a", "#3f9a5a", PURPLE][i % 4], .3), (-.78 + .035 * math.cos(i * 2.1), 1.55 + .035 * math.sin(i * 2.1), 1.02 + .012 * (i % 3)), .017, 8) for i in range(9)]
     clock(b, 1.62, 2.72)
     # what the department studies
-    board(b, px(632, B_), 1.72, 1.2, 1.45, "WHAT WE STUDY", ["Media & communication history", "Media & cultural theory", "Visual communication", "Global communication", "Cultural & creative industries", "Digital media studies"], "white", tc=PURPLE, fs=.072)
+    board(b, px(632, B_), 1.72, 1.2, 1.45, "WHAT WE STUDY", (), "white", tc=PURPLE)      # the game writes the six areas, so they stay sharp
     # a century of media, on one shelf
     x = 3.32; w = 1.0; bk = wood("#6b4a30", .45); [b.box(bk, x + s * w / 2 - .02, x + s * w / 2 + .02, 2.5, 2.88, 0, 1.92) for s in (-1, 1)]; b.box(plain("#e4ddf0", .8), x - w / 2, x + w / 2, 2.86, 2.88, 0, 1.92); [b.box(bk, x - w / 2, x + w / 2, 2.5, 2.88, z - .03, z) for z in (.12, .58, 1.03, 1.46, 1.94)]
     crt(b, x - .2, 2.7, .58); dialphone(b, x + .28, 2.68, .58); typewriter(b, x - .22, 2.7, 1.03); filmcamera(b, x + .26, 2.7, 1.03); oldradio(b, x - .24, 2.7, 1.46); goods(b, x + .02, x + .46, 2.6, 2.84, 1.46, "books", 7, .28); goods(b, x - .46, x + .46, 2.6, 2.84, .12, "books", 11, .3); text(b, "MEDIA THROUGH THE AGES", x, 2.49, 2.02, .06, plain(PURPLE, .6), "sans", .95, .002)

@@ -180,10 +180,22 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     }).join("");
   }
 
+  /* sharp lettering on the back wall: x in metres from the middle, z up from the floor. [x, z, size, words, colour, anchor, widest] */
+  function wallText(rows) {
+    return `<g font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif" font-weight="600">${rows.map(([x, z, size, words, fill, anchor = "middle", widest = 999]) => {
+      const long = words.replace("&amp;", "&").length * size * 0.56 > widest ? ` textLength="${widest}" lengthAdjust="spacingAndGlyphs"` : "";
+      return `<text x="${(390 + x * 157 * roomK(2.9)).toFixed(1)}" y="${(roomY(z, 2.9) + size * 0.36).toFixed(1)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${long}>${words}</text>`;
+    }).join("")}</g>`;
+  }
+
   /* the little things in a room that change */
   const ROOM_LIVE = {
     /* the nameplate stands on the front desk, so it goes over the person behind it */
-    commstudies: () => `<g transform="translate(413 388)" text-anchor="middle" font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif"><rect x="-49" y="-11" width="98" height="21" rx="1.5" fill="#4a3020"/><rect x="-46.5" y="-9" width="93" height="17" fill="#f3ead2"/><text y="-.6" font-size="9.4" font-weight="bold" fill="#2a1a4a" textLength="80" lengthAdjust="spacingAndGlyphs">SYLVIA HOANG</text><text y="5.8" font-size="4.8" font-weight="bold" fill="#5a4a3a" textLength="56" lengthAdjust="spacingAndGlyphs">PROGRAM ASSISTANT</text></g>`,
+    commstudies: () => wallText(["Media &amp; communication history", "Media &amp; cultural theory", "Visual communication", "Global communication", "Cultural &amp; creative industries", "Digital media studies"].map((t, i) => [2.067, 2.06 - i * 0.19, 7.8, t, "#3b3344", "middle", 128])) + `<g transform="translate(413 388)" text-anchor="middle" font-family="Montserrat, 'Trebuchet MS', Arial, sans-serif"><rect x="-49" y="-11" width="98" height="21" rx="1.5" fill="#4a3020"/><rect x="-46.5" y="-9" width="93" height="17" fill="#f3ead2"/><text y="-.6" font-size="9.4" font-weight="bold" fill="#2a1a4a" textLength="80" lengthAdjust="spacingAndGlyphs">SYLVIA HOANG</text><text y="5.8" font-size="4.8" font-weight="bold" fill="#5a4a3a" textLength="56" lengthAdjust="spacingAndGlyphs">PROGRAM ASSISTANT</text></g>`,
+    /* the Faculty of Arts timeline, and who is where in the building */
+    dawb: () => wallText([[-1.25, 2.49, 7.6, "CELEBRATING 100 YEARS", "#f2c65c"],
+      ...[["1924", "Waterloo College"], ["1960", "Waterloo Lutheran University"], ["1970", "This building opens"], ["1973", "Wilfrid Laurier University"], ["1996", "Named for Dr. Alvin Woods"], ["2007", "Renovated top to bottom"]].flatMap(([y, t], i) => [[-1.74, 2.2 - i * 0.24, 9.4, y, "#f2c65c", "start"], [-1.5, 2.2 - i * 0.24, 6.6, t, "#f6f1fd", "start", 104]]),
+      ...[["Faculty of Arts", "5-106"], ["Communication Studies", "3-134"], ["Quiet study rooms", "3 to 5"], ["Graduate Admissions", "1-102"], ["Hawk Shop", "1"]].flatMap(([t, n], i) => [[2.49, 2.08 - i * 0.2, 7.4, t, "#3b3344", "start", 82], [3.41, 2.08 - i * 0.2, 7.4, n, "#472a78", "end"]])]),
     /* the grill at your table */
     daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>`,
     /* the Uptown Collection on its shelves */
