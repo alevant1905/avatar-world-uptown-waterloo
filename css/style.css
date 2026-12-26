@@ -675,6 +675,7 @@ body.photo .stage-card { max-width: 560px; }
 .mp-roomline { font-weight: 700; color: #5a4636; margin: 4px 0; }
 .mp-roomline b { letter-spacing: 4px; font-size: 1.15rem; color: #7b2cbf; }
 #mp-room .big-btn, #mp-lobby .big-btn { width: 100%; }
+#mp-lobby .mp-row .big-btn { width: auto; margin: 0; padding: 10px 20px; } /* leave room for the code */
 #mp-msg { min-height: 1em; }
 #mp-chatbox {
   position: absolute; left: 14px; bottom: 74px; z-index: 19; width: 250px;
@@ -704,13 +705,17 @@ body.photo .stage-card { max-width: 560px; }
 /* round 80: iPhone fit — world mode fills the screen edge to edge, the thumbs
    own the corners, and the notch/home-indicator never eat a button */
 body:has(#world-mode:not([hidden])) { overflow: hidden; overscroll-behavior: none; }
+body, #world-mode, #modal { touch-action: pan-x pan-y; } /* scrolling is fine, pinch and double-tap zoom push the game off centre */
 body { -webkit-tap-highlight-color: transparent; }
 #world-mode, #world-mode button { -webkit-touch-callout: none; }
 #world-mode input { -webkit-user-select: text; user-select: text; }
 
 @media (max-width: 900px), (max-height: 520px) {
+  /* nothing behind the game may scroll, and the game is pinned to the part of the screen you can see */
+  html { height: 100%; }
+  body:has(#world-mode:not([hidden])) { position: fixed; inset: 0; width: 100%; min-height: 0; }
   #world-mode {
-    height: 100vh; height: 100dvh;
+    position: fixed; inset: 0;
     max-width: none; margin: 0; gap: 5px;
     padding: max(5px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right))
              max(5px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
@@ -736,36 +741,65 @@ body { -webkit-tap-highlight-color: transparent; }
   /* thumbs in the corners, clear of the home indicator and the notch */
   .touch-controls {
     left: 0; right: 0; bottom: 0; justify-content: space-between; pointer-events: none;
-    padding: 0 max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
-             max(12px, env(safe-area-inset-left));
+    padding: 0 12px 10px;
   }
   .touch-controls button {
     pointer-events: auto; width: 54px; height: 54px; font-size: 1.35rem;
     box-shadow: 0 4px 14px rgba(0,0,0,.28);
   }
   #t-use { margin-left: auto; }
+  /* Safari zooms the whole page into any text box smaller than 16px, and stays there */
+  #world-mode input, #modal input { font-size: 16px !important; }
+  #modal { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+  #modal-card { max-height: 100%; }
 }
 
-/* round 87: iPhone widescreen fit — the world SVG now adapts its field of view to
-   the real screen ratio (fitViewport in world.js), so these rules hand every leftover
-   pixel to the street: a slimmer toolbar, a quieter banner, a thinner minimap, and
-   thumbs that hover in the corners without hiding the sidewalk. */
+/* round 146: iPhone sideways is true full screen. The street or room fills the whole display, centred,
+   and everything else floats on top, inside the notch and the home bar. */
 @media (orientation: landscape) and (max-height: 520px) {
-  #world-mode { gap: 3px; }
-  .world-topbar .action, .world-topbar .hud-pill { padding: 4px 9px; font-size: .68rem; }
-  #quest-banner { padding: 2px 10px; font-size: .64rem; margin-top: 0; }
-  .world-card { padding: 3px; border-radius: 12px; }
-  #minimap { height: 12px; margin-top: 3px; }
+  #world-mode {
+    --l: max(10px, env(safe-area-inset-left)); --r: max(10px, env(safe-area-inset-right)); --b: max(8px, env(safe-area-inset-bottom));
+    flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 8px;
+    padding: env(safe-area-inset-top) var(--r) 0 var(--l);
+  }
+  .world-card { position: absolute; inset: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  #world-svg, #inside { border-radius: 0; }
+  #inside { inset: 0; }
+  /* pills look 32px tall but keep a 44px touch target */
+  .world-topbar { position: relative; z-index: 9; gap: 0; flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+  .more-wrap { flex-shrink: 0; }
+  .world-topbar .action, .world-topbar .hud-pill {
+    font-size: .68rem; border: 6px solid transparent; border-left-width: 2px; border-right-width: 2px;
+    background-clip: padding-box; box-shadow: none;
+  }
+  .world-topbar .action { padding: 2px 9px; }
+  .world-topbar .hud-pill { padding: 7px 9px; }
+  #quest-banner { position: relative; z-index: 9; margin: 6px 0 0; padding: 5px 12px; font-size: .64rem; line-height: 1.2; border-width: 1px; border-radius: 14px; flex: 0 99 auto; min-width: 150px; }
+  #objectives { position: absolute; z-index: 10; top: calc(50px + env(safe-area-inset-top)); left: var(--l); max-height: calc(100% - 62px); overflow-y: auto; }
+  #minimap {
+    position: absolute; top: calc(46px + env(safe-area-inset-top)); left: var(--l); right: var(--r);
+    height: 11px; margin: 0; opacity: .82;
+  }
   .mm-zone { font-size: .45rem; }
-  #world-svg { display: block; }
-  .touch-controls {
-    padding: 0 max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
-             max(10px, env(safe-area-inset-left));
+  #prompt { bottom: var(--b); }
+  #quest-edge { margin: 0 var(--r) 0 var(--l); }
+  .touch-controls { padding: 0 var(--r) var(--b) var(--l); }
+  .touch-controls button { width: 50px; height: 50px; font-size: 1.2rem; opacity: .88; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+  /* messages come in from the top, clear of the player */
+  #toast {
+    top: calc(64px + env(safe-area-inset-top)); bottom: auto; transform: translateX(-50%) translateY(-180px);
+    width: max-content; max-width: 70vw; padding: 8px 18px; font-size: .82rem; border-radius: 18px;
   }
-  .touch-controls button {
-    width: 46px; height: 46px; font-size: 1.15rem; opacity: .88;
-    box-shadow: 0 3px 10px rgba(0,0,0,.25);
-  }
+  #modal:not([hidden]) ~ #toast { top: auto; bottom: max(6px, env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(90px); } /* never over a pop-up's title */
+  #modal:not([hidden]) ~ #toast.show, #toast.show { transform: translateX(-50%) translateY(0); }
+  .more-menu { left: auto !important; right: max(10px, env(safe-area-inset-right)); max-height: calc(100% - 60px); overflow-y: auto; }
+  .more-menu:not([hidden]) { display: flex; gap: 10px; }
+  .more-menu .more-group { min-width: 168px; gap: 2px; }
+  .more-menu .action { border: 0; }
+  .more-menu .more-group + .more-group { border-top: 0; margin-top: 0; padding-top: 0; border-left: 2px solid rgba(150, 100, 180, .18); padding-left: 10px; }
+  #mp-panel { right: var(--r); max-height: calc(100% - 28px); overflow-y: auto; }
+  #mp-chatbox { left: var(--l); bottom: calc(var(--b) + 58px); max-height: calc(100% - 128px); overflow-y: auto; }
+  #btn-photo-exit { right: var(--r); bottom: var(--b); }
 }
 
 /* prompt 13: respect prefers-reduced-motion — the looping decorative animations
