@@ -43,7 +43,7 @@
   /* ----- prompt 7: King Street North, its own wide outdoor scene -----
      Walking right walks south: the highest street numbers come first.
      It shows the same pictures as the main street: the east side of King, from Morty's to Erb St. */
-  const KING_N_X0 = 3300, KING_N_X1 = 8870;
+  const KING_N_X0 = 4340, KING_N_X1 = 9910;
 
   function kingNorthSvg() {
     const st = GameAPI.state, w = KING_N_X1 - KING_N_X0, m = st.skyMode || "day";
@@ -81,6 +81,8 @@
     princessTwin: { svg: () => bakedRoom("princessTwin"), hotspots: princessTwinHotspots },
     library: { svg: () => bakedRoom("library"), hotspots: libraryHotspots },
     ethels: { svg: () => bakedRoom("ethels"), hotspots: ethelsHotspots },
+    dawb: { svg: () => bakedRoom("dawb"), hotspots: dawbHotspots },
+    commstudies: { svg: () => bakedRoom("commstudies"), hotspots: commStudiesHotspots },
     macgregor: { svg: () => bakedRoom("macgregor"), hotspots: macGregorHotspots },
     logschool: { svg: () => bakedRoom("logschool"), hotspots: logSchoolHotspots },
     roost: { svg: () => bakedRoom("roost"), hotspots: roostHotspots },

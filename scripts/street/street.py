@@ -22,13 +22,14 @@ from kit import Batch, paint, metal, brick, stone, plaster, wood, S
 from layout import X, D
 
 W, TILE = A.W, A.TILE
+LEFT = -A.SHIFT        # the left end of the street in the 3D world (see layout.py)
 SAMPLES = 22      # plenty with the denoiser
 ART = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "art"))
 MODS = []
 END = A.ROAD_END                                                   # the road stops where the park begins
 KING_E, SOUTH, SQ0, SQ1 = X("lane_univ_e"), X("lane_south"), X("square"), X("s15")
 LANES = [(x, w) for n, x, w in A.LANES if n != "lane_tracks"]      # side streets, each with a zebra crossing
-OPEN = [("start", 478), ("bikes", 474), ("green", 484), ("trees1", 478), ("gap0", 480), ("stop", 486), ("gap1", 486), ("gap2", 486), ("gap3", 484), ("gap4", 482), ("gap5", 480), ("gap6", 480), ("gap7", 484), ("gap8", 482), ("gap9", 482)]
+OPEN = [("start", 478), ("bikes", 474), ("green", 484), ("trees1", 478), ("dawb", 486), ("gap0", 480), ("stop", 486), ("gap1", 486), ("gap2", 486), ("gap3", 484), ("gap4", 482), ("gap5", 480), ("gap6", 480), ("gap7", 484), ("gap8", 482), ("gap9", 482)]
 LOW = ["mortys", "ethels", "caesar", "twin", "seven", "gtr", "tims", "h87", "square", "market", "station"]      # low roofs with treetops showing behind
 
 
@@ -43,15 +44,17 @@ def block(name): return mod(X(name), X(name) + A.P[name][1])
 
 # ------------------------------------------------------------------ ground
 def ground(a, b):
-    a, b = max(a, -400), min(b, W + 400)
+    a, b = max(a, LEFT - 400), min(b, W + 400)
     g = Batch(); d = K.depth
 
     def band(m, x0, x1, s0, s1, z=0.0, th=.3):
         x0, x1 = max(x0, a), min(x1, b)
         if x1 > x0: g.box(m, x0 / S, x1 / S, d(s1), d(s0) if s0 is not None else 11, z - th, z, skip="u")
+    paved = [(X("dawb") + 568, X("dawb") + 708, 503, 551), (X("dawb") + 72, X("dawb") + 244, 511, 543)]      # campus walks cut into the lawn
     walk = K.pavers(); curb = stone("#a39c90", (1.8, .3)); road = K.asphalt(); line = paint("#e9e4d6", .7, .7); unit = K.pavers("#6f6a66", (.22, .11), .5, .006, .16); bike = K.pavers("#77726c", (3, 3), 0, .004, .05); gn = paint("#4d9a5b", .8, .6)
     # Albert Street: lawns behind the sidewalk
-    band(K.soil(), -400, KING_E, None, 551); band(walk, -400, KING_E, 551, 582); band(K.soil(), -400, KING_E, 582, 589); band(curb, -400, KING_E, 589, 593)
+    band(K.soil(), LEFT - 400, KING_E, None, 551); band(walk, LEFT - 400, KING_E, 551, 582); band(K.soil(), LEFT - 400, KING_E, 582, 589); band(curb, LEFT - 400, KING_E, 589, 593)
+    for u, v, r, t in paved: band(K.pavers("#b8aea0", (.6, .6), 0, .008, .12), u, v, r, t, .012, .03)
     # King and Regina: concrete slabs, a strip of dark pavers, then the bike track along the curb
     cuts = sorted((x, x + w) for _, x, w in A.LANES); p = KING_E
     for x0, x1 in [*cuts, (END, END)]:
@@ -60,8 +63,8 @@ def ground(a, b):
     for x0, w in LANES:      # the side streets
         band(road, x0, x0 + w, None, 593, .002); band(gn, x0 + 6, x0 + w - 6, 578, 587, .006, .01)
         for e in (x0 - 4, x0 + w - 3): band(curb, e, e + 7, None, 572, .05)
-    band(road, -400, END, 593, 700, -.14)
-    x = -300
+    band(road, LEFT - 400, END, 593, 700, -.14)
+    x = LEFT - 310
     while x < END - 80: band(line, x, x + 62, 621, 624, -.135, .02) if not any(l - 70 < x < l + w + 10 for l, w in LANES) and not X("lane_tracks") - 70 < x < X("lane_tracks") + 90 else None; x += 150
     for x0, w in LANES: [band(line, x0 + 2 + i * 15, x0 + 10 + i * 15, 597, 639, -.135, .02) for i in range(int((w - 4) / 15) + 1)]
     # the public square and the station court: stone paving right back to the mall
@@ -71,21 +74,22 @@ def ground(a, b):
     # Waterloo Park and Laurel Trail
     band(K.soil(), END, W + 400, None, 700); path = K.soil("#a8977a", "#c4b494", 2.2); band(path, END, W + 400, 553, 579, .012, .02)
     g.flush(); lx0, lw = A.P["lake"]; lc, lr = (lx0 + lw / 2) / S, (lw - 60) / 2 / S + .6; c0, c1 = (X("trail") + 40) / S, W / S
-    for x0, x1, s0, s1, dn in ((0, KING_E, 442, 551, 640), (0, KING_E, 582, 589, 700), (END, W, 435, 553, 560), (END, W, 579, 648, 900)):
+    for x0, x1, s0, s1, dn in ((LEFT, KING_E, 442, 551, 640), (LEFT, KING_E, 582, 589, 700), (END, W, 435, 553, 560), (END, W, 579, 648, 900)):
         x0, x1 = max(x0, a), min(x1, b)
         if x1 > x0:
             def skip(p):      # no grass in the lake or the creek
                 in_lake = ((p[:, 0] - lc) / lr) ** 2 + ((p[:, 1] - (d(533) + d(470)) / 2) / ((d(470) - d(533)) / 1.75)) ** 2 < 1
                 cx = (p[:, 0] - c0) / (c1 - c0); cy = np.array([d(616 + 9 * math.sin(t * 9) + 4 * math.sin(t * 23)) for t in cx]) if s0 == 579 else 0 * cx
                 return in_lake | ((np.abs(p[:, 1] - cy) < .6) & (cx > 0) & (s0 == 579))
-            P.grass(x0, x1, s0, s1, dn, skip=skip if x1 > END else None, seed=int(s0))
+            lawn = lambda p: np.any([(p[:, 0] > u / S) & (p[:, 0] < v / S) & (p[:, 1] > d(t)) & (p[:, 1] < d(r)) for u, v, r, t in paved], 0)
+            P.grass(x0, x1, s0, s1, dn, skip=skip if x1 > END else lawn, seed=int(s0))
 
 
 def backdrop(a, b):
     """trees and rooftops behind the low places, so no gap opens onto nothing. Each stretch has its own seed, so stretches never disturb each other"""
     spans = [(X(n) - 20, X(n) + A.P[n][1] + 30, sy, 0) for n, sy in OPEN] + [(X(n), X(n) + A.P[n][1], 452, 1) for n in LOW] + [(END - 20, W + 200, 474, 0)]
     for x0, x1, sy, far in spans:
-        r = random.Random(x0); x = x0 + (40 if not far else 60)
+        r = random.Random(x0 + A.SHIFT if x0 < X("dawb") else x0); x = x0 + (40 if not far else 60)
         while x < x1:
             kd = r.choice(["maple", "park", "maple", "spruce"] if x > END else ["maple", "park", "maple"]); dy, h, sd, k = r.uniform(0, 22), r.uniform(6, 8.5), 1 + r.randrange(4), r.uniform(.8, 1.05)
             if a - 330 < x < b + 330:
@@ -100,16 +104,16 @@ def backdrop(a, b):
 
 
 # ------------------------------------------------------------------ the buildings
-for _n in ("library", "carnegie", "h81", "h85", "h87", "science", "mortys", "ethels", "caesar", "midnight", "rebel", "crown", "n52", "n50", "twin", "carryon", "seven", "longhaul", "theatre", "n14", "n10", "hotel2", "s2", "central", "letter", "s42", "s44", "words",
+for _n in ("library", "carnegie", "h81", "h85", "h87", "dawb", "science", "mortys", "ethels", "caesar", "midnight", "rebel", "crown", "n52", "n50", "twin", "carryon", "seven", "longhaul", "theatre", "n14", "n10", "hotel2", "s2", "central", "letter", "s42", "s44", "words",
            "button", "gtr", "cityhall", "kci", "starbucks", "wears", "shops", "s15", "bank", "madras", "n13", "conrad", "n17", "n21", "n23", "cibc", "n31", "post", "kraft", "n47", "dald", "n55", "marsland", "huether", "n77", "roost", "n99", "tims", "macgregor", "plaza", "gallery", "perimeter", "lofts"):
     MODS.append((X(_n), X(_n) + A.P[_n][1], lambda n=_n: getattr(U, n)(*A.P[n])))
 MODS.append((X("lane_tracks"), X("lane_tracks") + 90, lambda: U.tracks(*A.P["lane_tracks"])))
 
 
 # ------------------------------------------------------------------ Albert Street
-@mod(0, X("carnegie"))
+@mod(LEFT, X("carnegie"))
 def _():
-    P.tree(20, 474, "street", 1); P.street_sign(66, "Erb St W", 551); P.street_sign(560, "Albert St", 551); x = D("bike"); P.bike_rack(x, 550, 4, ("#1f7f86", "#c0392b", "#e0a733")); P.signpost(x, ["WILLIS WHEELS"], 540, 2.5, .52, 1.95, "#24508f", "#ffffff", "sans"); P.lamp(X("library") + 8, 549); P.tree(X("bikes") + 20, 474, "street", 4, .95); [P.bush(X("library") + o, 541, .3, seed=o) for o in (30, 66)]
+    P.tree(LEFT + 20, 474, "street", 1); P.street_sign(LEFT + 66, "Erb St W", 551); P.street_sign(LEFT + 560, "Albert St", 551); x = D("bike"); P.bike_rack(x, 550, 4, ("#1f7f86", "#c0392b", "#e0a733")); P.signpost(x, ["WILLIS WHEELS"], 540, 2.5, .52, 1.95, "#24508f", "#ffffff", "sans"); P.lamp(X("library") + 8, 549); P.tree(X("bikes") + 20, 474, "street", 4, .95); [P.bush(X("library") + o, 541, .3, seed=o) for o in (30, 66)]
 
 
 @block("green")
@@ -117,7 +121,7 @@ def _():
     x = D("gazebo"); L.gazebo(x); P.lamp(X("green") + 14, 549); P.lamp(X("green") + 322, 549); P.tree(x - 122, 520, "young", 2, .95); P.tree(x + 128, 516, "young", 3, .9); P.signpost(x - 100, ["CARNEGIE GREEN"], 547, 1.5, .4, 1.0, "#24583d", posts="#6e4a2d"); P.bench(x + 112, 549)
 
 
-@mod(X("h81"), X("science"))
+@mod(X("h81"), X("dawb"))
 def _():
     P.mailbox(X("h85") + 286, "85", 551); P.hydrant(X("h81") + 10, 552); littlelibrary(X("h85") + 14); P.tree(X("trees1") + 34, 538, "young", 3, .92); x = X("h85"); [P.bush(x + o, 541, r, seed=i, flowers=f) for i, (o, r, f) in enumerate(((172, .4, None), (205, .34, ["#f2f0ea"]), (236, .4, None)))]; P.spruce(x + 262, 536, 1.5, 7); P.bench(X("trees1") + 20, 551)
 
@@ -127,6 +131,12 @@ def littlelibrary(px):
     q = random.Random(2); x = -.23
     while x < .2: bw = q.uniform(.03, .05); b.box(K.plain(q.choice(K.GOODS), .6), x, x + bw * .9, -.209, -.2, 1.06, 1.06 + q.uniform(.24, .34)); x += bw
     b.along_y(K.shingle("#5d4a42"), [(-.4, 1.5), (.4, 1.5), (0, 1.78)], -.28, .28); K.text(b, "FREE BOOKS", 0, -.21, 1.52, .07, paint("#ffffff"), "sans", .5, .002); b.flush()
+
+
+@block("dawb")
+def _():
+    x = X("dawb"); P.lamp(x + 254, 549); P.lamp(x + 1026, 549); P.bench(x + 392, 551); P.signpost(x + 38, ["WILFRID LAURIER", "UNIVERSITY"], 549, 1.7, .62, .95, "#4b2a78", "#f3d27a", "serif", posts="#3a2a52")
+    [P.bush(x + o, 541, r, seed=o) for o, r in ((300, .34), (336, .3), (460, .34), (500, .3), (780, .32), (820, .34), (860, .3), (930, .32), (968, .34))]; U.ivywall(x + 158, 498, 3.9, 2.3)
 
 
 @mod(X("science"), KING_E)
@@ -233,10 +243,10 @@ def build(mood, a, b):
     K.mode("night" in mood, "winter" in mood); P._trees.clear(); K.reset(7)
     K.world(); K.reflections(a / S, b / S); ground(a - 420, b + 260); backdrop(a, b)
     for x0, x1, f in MODS:
-        if x1 > a - 420 and x0 < b + 260: K.R = random.Random(int(x0) * 3 + 1); f()
+        if x1 > a - 420 and x0 < b + 260: K.R = random.Random(int(x0 + A.SHIFT if x0 < X("dawb") else x0) * 3 + 1); f()
 
 
-def tiles(): return [(i, i * TILE, min(W, (i + 1) * TILE)) for i in range(math.ceil(W / TILE))]
+def tiles(): return [(i, LEFT + i * TILE, min(W, LEFT + (i + 1) * TILE)) for i in range(math.ceil((W - LEFT) / TILE))]
 
 
 def sprite_scene(mood):

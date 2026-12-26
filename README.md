@@ -685,7 +685,15 @@ Progress auto-saves in your browser (localStorage).
 - 🏷️ Even the figure's aria-label now reads "Stella Andonoff — art teacher at KCI".
 - ✅ test118/test119 re-pointed (they now also assert the résumé and looks are absent from her scene) + full battery re-run: all green (26 suites).
 
-## 📱 Round 146 — iPhone sideways is true full screen (latest)
+## 🎓 Round 147 — Laurier's DAWB and the Department of Communication Studies (latest)
+
+- 🏛️ **The Dr. Alvin Woods Building** stands on Albert St between number 87 and the Science Building: five storeys, five bays of slim windows between tall pale piers, and the campus's white arch beside it. Modelled from Laurier's own aerial photographs.
+- 🟣 **The lobby** — the Faculty of Arts timeline wall, the Hawk Shop, the directory, and an elevator that works.
+- 💬 **Communication Studies, DAWB 3-134** — take the elevator to the third floor and talk to **Sylvia Hoang**, program assistant, at the front desk. Mail slots, the six areas the department studies, and a shelf with a century of media.
+- 🎒 **A Laurier student** crosses the quad and knows where everything is.
+- 🧭 **The street is one picture longer** — everything past 87 Albert moved over by 1,040 px. Saved games are not affected.
+
+## 📱 Round 146 — iPhone sideways is true full screen
 
 - 🖼️ **Edge to edge** — held sideways, the street and every room now fill the whole display with you in the middle. The toolbar, quest hint, map strip and buttons float on top, clear of the notch and the home bar.
 - 📌 **It stays put** — double-tap and pinch can no longer zoom the page, text boxes no longer trigger Safari's zoom, and the page re-centres itself after you turn the phone or close the keyboard.

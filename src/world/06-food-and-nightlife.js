@@ -57,7 +57,7 @@
         toast("🔔 BRRRONG! The asymmetric Bell hums — head, body and legs all finding their balance again. The square answers.");
       }
       beep(196, 0.25, "sine"); beep(294, 0.2, "sine", 0.05, 0.3); beep(392, 0.18, "sine", 0.1, 0.25);
-      heartBurst(2430, 430);
+      heartBurst(player.x, 430);
     });
     $("#rok").addEventListener("click", closeModal);
   }
@@ -85,7 +85,7 @@
         toast("🕯️ The candles at the plinth flicker quietly. Bones, armour, helmets — and one small hope: that Triad comes home.");
       }
       beep(330, 0.2, "sine"); beep(262, 0.25, "sine", 0.1, 0.3);
-      heartBurst(2620, 470);
+      heartBurst(player.x, 470);
     });
     $("#rok").addEventListener("click", closeModal);
   }
@@ -112,7 +112,7 @@
         toast("🥾 Another stretch of Laurel Trail — flat, mostly paved, and green the whole way. The blazes keep company.");
       }
       beep(392, 0.12, "triangle"); beep(494, 0.14, "triangle", 0.09);
-      heartBurst(4545, 470);
+      heartBurst(player.x, 470);
     });
     $("#rok").addEventListener("click", closeModal);
   }
