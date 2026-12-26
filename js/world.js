@@ -4862,6 +4862,10 @@
         syncArt($("#inside-svg .art-strip"), KING_N_X0 + camX, KING_N_X0 + camX + vw);
         $("#inside-svg .kn-sky").setAttribute("transform", `translate(${camX.toFixed(1)} 0)`);
       }
+    } else if (fitDirty || !wideView) { /* on a wide, low screen, trim ceiling and floor so the room still reaches both edges */
+      const el = $("#inside-svg"), tall = el.clientWidth ? Math.max(490, Math.min(640, ROOM_W * el.clientHeight / el.clientWidth)) : 640;
+      el.setAttribute("viewBox", tall < 640 ? `${ROOM_X} ${((640 - tall) * 0.72).toFixed(1)} ${ROOM_W} ${tall.toFixed(1)}` : "0 0 780 640");
+      wideView = 1; fitDirty = false;
     }
     const bob = document.querySelector("#if-bob");
     if (bob) bob.classList.toggle("walk", moving);
@@ -4891,6 +4895,8 @@
 
   /* the point across King Street from x, worked out from the zebra crossings on either side of it (null off King) */
   function acrossKing(x) {
+    if ((x > 7060 && x < 7680) || (x > 10700 && x < 12560)) return null; /* these front on Regina Street */
+    if (x >= 12560 && x < 13275) return 10685 - (13275 - x) * 0.27; /* 95 King St S faces Words Worth's block */
     const c = SPOTS.filter((s) => s.game === "cross" && s.label.startsWith("Cross King")).sort((a, b) => a.x - b.x);
     for (let i = 1; i < c.length; i++) {
       const a = c[i - 1], b = c[i];
@@ -4905,13 +4911,18 @@
     let bits = "";
     if (st.rain) for (let i = 0; i < 90; i++) { const x = ROOM_X + (i * 197) % ROOM_W, y = 90 + (i * 89) % 330; bits += `<line class="drop" x1="${x}" y1="${y}" x2="${x - 3}" y2="${y + 18}" stroke="#dbe7f0" stroke-width="1.2" opacity=".6" style="animation-duration:.7s;animation-delay:-${(i * 0.13 % 0.7).toFixed(2)}s"/>`; }
     if (st.winter) for (let i = 0; i < 90; i++) bits += `<circle class="flake" cx="${ROOM_X + (i * 173) % ROOM_W}" cy="${(i * 97) % 460}" r="${1.2 + i % 3 * 0.6}" fill="#fff" opacity=".9" style="animation-duration:${7 + i % 6}s;animation-delay:-${(i * 1.37 % 10).toFixed(1)}s"/>`;
-    return `<g class="room-view" visibility="hidden"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#sky-${sky})"/>${sprite("skyline", ROOM_X, 118, SKYLINE_W, 319)}${ground ? roomStreet() : ""}${bits}</g>`;
+    return `<clipPath id="room-clip"><rect x="${ROOM_X}" width="${ROOM_W}" height="640"/></clipPath><g class="room-view" visibility="hidden" clip-path="url(#room-clip)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#sky-${sky})"/>${sprite("skyline", ROOM_X, 118, SKYLINE_W, 319)}${ground ? roomStreet() : ""}${bits}</g>`;
   }
 
   /* the far sidewalk: what really stands across King Street, about 25 m away, lined up with the door at x 84. Elsewhere, trees and a lawn */
   function roomStreet() {
     const k = 0.8, top = 392 - 560 * k, mood = streetMood(), at = acrossKing(player.x), road = { day: "#494f58", night: "#27201c", winter: "#737a84", winternight: "#2c2a30" }[mood];
-    if (at == null) return `<rect x="${ROOM_X}" y="400" width="${ROOM_W}" height="240" fill="${{ day: "#6f8a4c", night: "#232a24", winter: "#e4ebf1", winternight: "#59627a" }[mood]}"/>`;
+    if (at == null) {
+      const band = (y, h, fill) => `<rect x="${ROOM_X}" y="${y}" width="${ROOM_W}" height="${h}" fill="${fill}"/>`, lawn = { day: ["#8ba368", "#5f7d3e"], night: ["#1d2530", "#232b22"], winter: ["#dfe8ef", "#f3f7fa"], winternight: ["#4a5470", "#69738c"] }[mood];
+      const grass = `<linearGradient id="far-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lawn[0]}"/><stop offset="1" stop-color="${lawn[1]}"/></linearGradient>`;
+      if (player.x > ROAD_END) return grass + band(386, 254, "url(#far-lawn)"); /* in the park */
+      return grass + band(386, 40, "url(#far-lawn)") + band(424, 17, { day: "#b9b3a8", night: "#57493c", winter: "#d5dce3", winternight: "#6b6e80" }[mood]) + band(441, 3, "rgba(0,0,0,.35)") + band(443, 197, road);
+    }
     let out = `<rect x="${ROOM_X}" y="440" width="${ROOM_W}" height="200" fill="${road}"/>`;
     for (let i = Math.floor((at - 490) / 1040); i * 1040 < at + 1250; i++) out += `<image href="art/${mood}-${(i + TILE_N) % TILE_N}.webp" x="${(84 + (i * 1040 - at) * k).toFixed(1)}" y="${top}" width="${1040 * k + 0.6}" height="${640 * k}"/>`;
     return out;
@@ -4921,14 +4932,14 @@
   const ROOM_STAFF = {
     seven: [[652, 2.3, 1.05, 2.05, 21]], hotel: [[345, 2.35, 1.08, 2.15, 34]], watami: [[430, 2.5, 1.22, 2.2, 27]], daldongnae: [[598, 2.6, 0.92, 2.45, 23]], timhortons: [[596, 2.3, 1.05, 2.05, 25]],
     starbucks: [[598, 2.3, 1.05, 2.05, 28]], princessTwin: [[170, 2.1, 1.1, 1.7, 29], [667, 2.3, 1.08, 2.1, 32]], library: [[238, 2.35, 1.02, 2.15, 33]], ethels: [[532, 2.3, 1.08, 2.1, 31]], roost: [[352, 2.3, 1.1, 2.1, 24], [414, 2.35, 1.1, 2.1, 30]],
-    secondcup: [[212, 2.3, 1.05, 2.05, 35]], madras: [[212, 2.45, 0.98, 2.15, 26]], crown: [[228, 2.3, 1.1, 2.1, 36]], rosies: [[238, 2.35, 1.0, 2.05, 37]], plutus: [[238, 2.3, 1.0, 2.05, 22]], loloan: [[232, 2.3, 1.1, 2.1, 38]], leeandme: [[538, 2.25, 1.0, 2.0, 39]],
+    secondcup: [[212, 2.3, 1.05, 2.05, 35]], madras: [[212, 2.45, 0.98, 2.15, 57]], crown: [[228, 2.3, 1.1, 2.1, 36]], rosies: [[238, 2.35, 1.0, 2.05, 37]], plutus: [[238, 2.3, 1.0, 2.05, 22]], loloan: [[232, 2.3, 1.1, 2.1, 38]], leeandme: [[538, 2.25, 1.0, 2.0, 39]],
     midnightrun: [[290, 2.3, 1.05, 2.05, 40]], oldfirehall: [[392, 2.3, 1.05, 2.05, 41]], abeerb: [[222, 2.3, 1.1, 2.1, 42]], mortys: [[535, 2.45, 1.08, 2.3, 43]], wordsworth: [[566, 2.35, 1.0, 2.1, 44]], carryon: [[752, 2.3, 1.0, 2.05, 24]], poppy: [[560, 2.3, 1.05, 2.05, 45]],
     caesar1858: [[300, 2.3, 1.1, 2.1, 46]], rebel: [[752, 2.3, 1.0, 2.05, 47]], shop: [[738, 2.3, 1.02, 2.05, 48]], fourall: [[566, 2.3, 1.05, 2.05, 49]], longhaul: [[246, 1.9, 0, 0, 50]], macgregor: [[330, 2.2, 0, 0, 51]], books: [[395, 1.9, 0, 0, 52]], cityhall: [[390, 2.45, 0.98, 1.95, 53]],
   };
   function roomStaff(id) {
     return (ROOM_STAFF[id] || []).map(([x, depth, counter, front, look], i) => {
       const top = counter ? roomY(counter, front) : 640;
-      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing(npcState(look), x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
+      return `<clipPath id="staff-${id}-${i}"><rect x="${x - 90}" y="0" width="180" height="${top.toFixed(1)}"/></clipPath><g clip-path="url(#staff-${id}-${i})">${standing({ ...npcState(look), eyes: 0, mouth: 0 }, x, roomY(0, depth), "stand", ROOM_SCALE * roomK(depth))}</g>`;
     }).join("");
   }
 
@@ -4943,9 +4954,9 @@
     princessTwin: () => {
       let films = [];
       try { films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || []; } catch (e) { films = []; }
-      const fit = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
-      return `<g font-family="Oswald, 'Arial Narrow', Arial, sans-serif" text-anchor="middle">${films.slice(0, 3).map((f, i) => `<text x="284" y="${230 + i * 33}" font-size="11" font-weight="bold" fill="#ffe2a0" textLength="${Math.min(104, fit(f.title || "", 24).length * 5.4).toFixed(0)}" lengthAdjust="spacingAndGlyphs">${fit(f.title || "", 24).toUpperCase()}</text><text x="284" y="${242 + i * 33}" font-size="9" fill="#fff8e6">${(f.times || []).slice(0, 3).join(" · ")}</text>`).join("")}
-        ${films.slice(0, 2).map((f, i) => `<text x="${458 + i * 64}" y="334" font-size="6.5" font-weight="bold" fill="#2a1a14">${fit(f.title || "", 13).toUpperCase()}</text>`).join("")}</g>`;
+      const fit = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t), line = (t, y, size, per, fill, weight) => `<text x="284" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" textLength="${Math.min(88, t.length * per).toFixed(0)}" lengthAdjust="spacingAndGlyphs">${t}</text>`;
+      return `<g font-family="Oswald, 'Arial Narrow', Arial, sans-serif" text-anchor="middle">${films.slice(0, 3).map((f, i) => line(fit(f.title || "", 24).toUpperCase(), 230 + i * 33, 10, 5.2, "#ffe2a0", "bold") + line((f.times || []).slice(0, 3).join(" · "), 241 + i * 33, 8, 4, "#fff8e6", "normal")).join("")}
+        ${films[1] ? `<text x="530" y="334" font-size="6.5" font-weight="bold" fill="#2a1a14">${fit(films[1].title || "", 12).toUpperCase()}</text>` : ""}</g>`;
     },
   };
 
@@ -4992,7 +5003,7 @@
   function ionInteriorSvg() {
     const mood = streetMood(), tiles = [17, 18, 19, 20], w = 468;
     const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
-    return roomView(false) + `<g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g>` + roomPic("ion") + roomNight();
+    return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomPic("ion") + roomNight();
   }
 
   function drawRoom() {
@@ -5014,6 +5025,7 @@
     closeModal();
     inside = { id, px: atX != null ? atX : 150, dir: 1, hotspots: INTERIORS[id].hotspots() };
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
+    wideView = 0;
     drawRoom();
     $("#inside").hidden = false;
     updateInsidePlayer();
@@ -5038,6 +5050,7 @@
     if (!inside) return;
     inside.hotspots = INTERIORS[inside.id].hotspots();
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
+    wideView = 0;
     drawRoom();
     updateInsidePlayer();
     clearPrompt();

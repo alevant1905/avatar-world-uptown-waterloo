@@ -130,10 +130,10 @@ def drape(b, m, x0, x1, y, z0, z1, n=9, d=.035):
     for i in range(n): a, c = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n; o = d if i % 2 else -d; b.poly(m, [(a, y + o, z0), (c, y - o, z0), (c, y - o, z1), (a, y + o, z1)], True)
 
 
-def door(rm, at=84, w=.95, h=2.15, frame="#5a3c2a", leaf=None, glassy=True, label=None, panels=False, handle="#c9a86a", lw=.8):
-    """the way out. Glass doors show the street the game draws outside"""
+def door(rm, at=84, w=.95, h=2.15, frame="#5a3c2a", leaf=None, glassy=True, label=None, panels=False, handle="#c9a86a", lw=.8, fp=.04):
+    """the way out. Glass doors show the street the game draws outside. fp: how far the frame stands out; give close neighbours different values"""
     x = px(at, YB); rm.hole(x - w / 2, x + w / 2, 0, h + (.32 if glassy else 0)); b = rm.b; fr = paint(frame, .4) if isinstance(frame, str) else frame; lf = paint(leaf, .4) if isinstance(leaf, str) else leaf or fr; y = YB; top = h + (.32 if glassy else 0)
-    [b.box(fr, a, c, y - .04, y + .14, 0, top + .08) for a, c in ((x - w / 2 - .09, x - w / 2 + .02), (x + w / 2 - .02, x + w / 2 + .09))]; b.box(fr, x - w / 2 - .09, x + w / 2 + .09, y - .04, y + .14, top, top + .1)
+    [b.box(fr, a, c, y - fp, y + .14, 0, top + .08) for a, c in ((x - w / 2 - .09, x - w / 2 + .02), (x + w / 2 - .02, x + w / 2 + .09))]; b.box(fr, x - w / 2 - .09, x + w / 2 + .09, y - fp, y + .14, top, top + .1)
     if glassy: b.box(fr, x - w / 2, x + w / 2, y, y + .12, h, h + .05); s = .1; [b.box(lf, a, c, y + .03, y + .08, .02, h) for a, c in ((x - w / 2 + .02, x - w / 2 + s), (x + w / 2 - s, x + w / 2 - .02))]; b.box(lf, x - w / 2, x + w / 2, y + .03, y + .08, .02, .28); b.box(lf, x - w / 2, x + w / 2, y + .03, y + .08, h - .1, h); b.box(metal(handle, .25), x - w / 2 + .12, x + w / 2 - .12, y - .03, y, 1.0, 1.04)
     else:
         b.box(lf, x - w / 2, x + w / 2, y + .03, y + .1, .02, h); b.ball(metal(handle, .25), (x + w / 2 - .09, y - .03, 1.02), .035, 10)
