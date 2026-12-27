@@ -6657,6 +6657,7 @@ const TABLE_MATES = [
   [6, "the paperboy"],
   [8, "the morning jogger"],
   [7, "the Albert St bandmate"],
+  [9, "Dr. Sperling"],
 ];
 
 function tableSeat() {
@@ -6709,6 +6710,11 @@ const TABLE_CHATS = {
     "We rehearse down on Albert Street because the gazebo echoes — Number 85's porch is our unofficial sound check.",
     "Busker Carnival on the Square is the best night of the year. We've got three originals ready. Two and a half.",
     "A pub gig beats a house gig any day — the wings at Morty's are basically a rider clause.",
+  ],
+  9: [
+    "I study how young people learn science — citizen science, nature-based, place-based. A two-top is a field site like any other.",
+    "My favourite field site is your backyard — every backyard is a laboratory. The kettle at my office is always on; the tea today is on me.",
+    "Two hypotheses, one table: does the split taste better in half? The data says yes. Peer review welcome.",
   ],
 };
 let tableChatN = 0; /* chats this sitting — every third one earns a tip */
