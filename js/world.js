@@ -6614,6 +6614,49 @@ function tableMateName(seed) {
   return m ? m[1] : "a friend";
 }
 
+/* what each towns-person talks about — grounded in what they already say on the street.
+   {p} is replaced with the cafe's name. */
+const TABLE_CHATS = {
+  1: [
+    "Uptown rule number one: you never sit alone at a two-top. Look at us — proving it.",
+    "I've ranked every cafe on King Street. This table? Top three. The window seat? Top two. Don't argue with data.",
+    "The house policy at {p} is simple: stay as long as you like, and tip in crumbs and compliments.",
+    "I once split a box of sticky buns with a stranger and gained a friend. Breakfast is a social act, friend.",
+  ],
+  2: [
+    "Jazz Festival, Busker Carnival, a skating rink in the winter — the Square runs on regulars. You can add me to the list.",
+    "My theory: every bench on the Square has exactly one best conversation that happens on it. This table is giving it a run for its money.",
+    "I've watched three buskers turn into headliners from this exact corner. I was here first, and I have the photo to prove it.",
+    "Winter on the Square: skates, cocoa, and the whole town waving at each other. That's the whole recipe.",
+  ],
+  6: [
+    "Extra, extra! Local player shares a two-top, reports 'genuinely excellent company.' Sources verified.",
+    "I deliver the Uptown Times every Saturday morning. Fun fact: everyone on my route waves back. The pigeons too. Especially the pigeons.",
+    "The paper taught me this: the best stories happen at small tables, never at the counter.",
+    "Today's front page needs a coffee break. Luckily, that's what two-tops are for.",
+  ],
+  8: [
+    "I run the Silver Lake loop before breakfast. This is the only sit-down I allow myself. Don't tell my Strava.",
+    "Rest-day legs, two-top reasons. Every runner needs a finish line — mine is a chair across from a friend.",
+    "The boardwalk at dawn: herons, geese with strong opinions, and nobody in a hurry. Perfect morning.",
+    "A cool-down scoop at Four All is a discipline. Sitting still with good company? That's mastery level.",
+  ],
+};
+let tableChatN = 0; /* chats this sitting — every third one earns a tip */
+
+function tableChat(id) {
+  const s = tableSeat();
+  if (!s) return;
+  const spot = TABLE_SPOTS[id];
+  const lines = TABLE_CHATS[s.mate] || [];
+  const line = lines.length ? lines[tableChatN % lines.length].replace("{p}", spot.place) : "the company is good enough that no words are needed.";
+  tableChatN++;
+  toast(`💬 ${tableMateName(s.mate)}: “${line}”`);
+  heartBurst(inside.px, IFEET - 120);
+  beep(523, 0.06, "triangle"); beep(659, 0.07, "triangle", 0.04, 0.07);
+  if (tableChatN % 3 === 0) setTimeout(() => addCoins(1), 1200); /* the chat line gets its moment first */
+}
+
 /* while seated at your two-top, the table hub is always within reach —
    consulted by frameInside's prompt loop and interact() */
 function seatedTablePrompt() {
@@ -6633,7 +6676,7 @@ function tableInviteModal(id) {
   const spot = TABLE_SPOTS[id];
   showModal(`<div class="result"><div class="big-emoji">🫖☕</div>
     <h2>Share the two-top at ${spot.place}</h2>
-    <p class="mini-sub">The face-to-face two-top by the window — the best seat in Uptown for meeting people. Who looks like they'd make good company?</p>
+    <p class="mini-sub">The face-to-face two-top — the best seat in Uptown for meeting people. Who looks like they'd make good company?</p>
     ${TABLE_MATES.map(([seed, name]) => `<div style="height:8px"></div><button class="big-btn" id="tmate-${seed}">👋 Wave over ${name}</button>`).join("")}
     <div style="height:10px"></div>
     <button class="big-btn" id="tmate-back">← Not now</button></div>`);
@@ -6648,6 +6691,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
+  tableChatN = 0;
   GameAPI.save();
   rerenderInside();
   const name = tableMateName(seed);
@@ -6673,6 +6717,8 @@ function tableHub(id) {
     ${sitting
       ? `<button class="big-btn" id="tth-stand">🧍 Stand up &amp; stretch — keep the seat</button><div style="height:8px"></div>`
       : `<button class="big-btn" id="tth-sit">🪑 Sit back down with ${name}</button><div style="height:8px"></div>`}
+    <button class="big-btn" id="tth-chat">💬 Chat with ${name}</button>
+    <div style="height:8px"></div>
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -6688,8 +6734,10 @@ function tableHub(id) {
     rerenderInside(); closeModal();
     toast("🧍 You stand up and stretch — the two-top keeps your place.");
   });
+  $("#tth-chat").addEventListener("click", () => tableChat(id)); /* the hub stays open — the chat lands as a toast */
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
+    tableChatN = 0;
     rerenderInside(); closeModal();
     toast(`👋 ${name} waves back and slides off the bench. "Same time, maybe?" The two-top is yours again.`);
     sfx.hit();
