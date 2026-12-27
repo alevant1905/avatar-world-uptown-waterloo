@@ -551,6 +551,66 @@ const TABLE_WATCH_ROOMS = {
     "The tava still hisses — the Masala Dosa came out crisp and golden, coconut chutney on the side.",
     "Filter Kaapi Tiramisu is going two spoons at the next table. The tiffin board's sweet closer.",
   ],
+  seven: [
+    "The community board by the door has a new pin — and the sticky buns, baked in-house every day, are already down to the last tray.",
+    "Somebody on King Street is having a good day, and the whole booth turned to watch. That's the Seven Shores special.",
+  ],
+  secondcup: [
+    "The board says Espresso $3.45, Brewed $3.25 — Fairly Traded, 99% Rainforest Alliance. The Cake Slice of the Day is $9.45 and worth every cent.",
+    "The pastry case rotates: scones, muffins, croissants, banana loaf. The case is never wrong.",
+  ],
+  timhortons: [
+    "Timbits baked fresh all throughout the day — Chocolate Glazed, Honey Dip, Birthday Cake — and the box is already half gone.",
+    "An Original Iced Cap, swirled to order, $3.99. The swirl is the whole personality of this place, and we love it.",
+  ],
+  poppy: [
+    "Kettle-boiled, deck-baked — the bagels come oven-to-table, and the cinnamon brown sugar cream cheese is the house pride.",
+    "Today's feature bagel is chalked fresh daily. The board does the arguing; the two-top settles it.",
+  ],
+  midnightrun: [
+    "The last chocolate chip cookie is still there — worth the walk down King Street, and tonight it's ours.",
+    "The customer favourite: smoked salmon & cream cheese on a sesame bagel, torn down the middle. The case yields to no one.",
+  ],
+  roost: [
+    "Trivia night at 8 — teams of 2–6, bar tabs on the line. The 1871 hillside has heard better plans lose.",
+    "Thursday live music, doors at 7 — the whole uptown night block turns up for it.",
+  ],
+  oldfirehall: [
+    "The gelato case decides, and nobody argues — cups from $6.50, and the cookie sandwich is $10.99 of architecture.",
+    "The Unicorn — Tall, Dark & Handsome — arrives with two straws, $7.99, and complete seriousness.",
+  ],
+  jazzroom: [
+    "Doors at 6:30, two one-hour sets with a half-hour intermission — the Grand River Jazz Society is in town.",
+    "Season 16 Jazz Passes are available, and Soul/R&B waits on select Thursdays. Sunday matinees, too.",
+  ],
+  ethels: [
+    "Sunday trivia, 7–9, hosted by Randy — pulled pork special from 5. Reservations recommended, jokes mandatory.",
+    "Wednesday is wing night with live music, 7:30 to 10:30 — Turk & The Hobbits play every third Wednesday.",
+  ],
+  caesar1858: [
+    "The 1858 Flight is $18.58 and new every month — two Caesars side by side, rims already arguing.",
+    "Trivia Wednesday, 7 pm — gift cards on the line, and a secret menu only trivia nights get.",
+  ],
+  watami: [
+    "The chef is rolling hand rolls right at the bar — precision is the whole philosophy here, and the tofu cheesecake is $8 well spent.",
+    "The bar seats are the best seats on King Street. The two-top contests it fiercely, but the bar holds the title.",
+  ],
+  daldongnae: [
+    "The grill is built into the table and it's singing — pork belly, sesame oil dip, wrap it up. House rule: a minimum of two servings.",
+    "Corn cheese is bubbling around the grill. People write poems about this.",
+  ],
+  fourall: [
+    "The 21-flavour board is up: Salted Caramel Swirl vs Saturday Morning Cartoons. One vote each — the two-top settles it.",
+    "Cones, sundaes and mini cups lined up like tiny soldiers in the case. Fill Your Box is calling.",
+  ],
+  starbucks: [
+    "A Nitro Cold Brew is pouring — the famous wave settling into the foam. Zero dairy, all theatre.",
+    "Two Flat Whites, one name misspelled — 'the usual', as is tradition. The bakery case is oven-warmed if you ask nicely.",
+  ],
+  plutus: [
+    "The spanakopita was folded this morning — premium cow & goat feta, and a pita with four simple ingredients, no shortcuts.",
+    "The in-house juices are unlike anything reviewers have tried before — in a good way. Ladolemono on the side.",
+  ],
 };
 
 function tableTreat(id, i) {
