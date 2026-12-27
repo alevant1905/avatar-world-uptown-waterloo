@@ -18,18 +18,25 @@
     if (id === "emy") return [
       spot(250, "🎨", "Admire the easel", "🎨 Emy's easel: Carnegie Green mid-sunrise. 'It's not finished,' Emy says. It has been 'not finished' for four days. It's a masterpiece."),
       spot(500, "🛏️", "Fluff the quilt", "🛏️ Emy's quilt is stitched in paint-splattered patterns. One favourite brush got used on it once. It worked."),
+      spot(380, "🎨", "Mix a new colour", "🎨 Emy squeezes out a new colour on the palette: 'Uptown Waterloo in October.' The maple leaves approved the mixture on first sniff."),
+      spot(640, "🖼️", "Hang the week's work", "🖼️ The week's paintings go on the line by the window — seven canvases and one that is only, so far, a very confident smear. It hangs."),
     ];
     if (id === "vilda") return [
       spot(320, "🎸", "Strum the guitar", "🎸 Vilda strums three chords and declares the next song 'basically finished.' The guitar agrees."),
       spot(520, "🎹", "Play the keyboard", "🎹 The keyboard plays a wobbly scale that somehow turns into the theme song of your day. 10/10."),
+      spot(150, "📝", "Scribble a song title", "📝 Vilda scribbles a song title on the notepad by the door: 'The Water Tower Shuffle.' It gets demoed twice before dinner. Both takes go on the family mixtape."),
+      spot(660, "🥁", "Tap out the drum machine", "🥁 The drum machine counts in with four polite clicks, then Vilda finds the pocket. The neighbours tap along through the floor. It counts as a duet."),
     ];
     if (id === "athena") return [
       spot(130, "📚", "Pick a shelf book", "📚 Athena pulls a dragon-and-dog story off the shelf. 'This one's a classic,' she says, already three chapters deep."),
       spot(330, "⚽", "Nudge the soccer ball", "⚽ The soccer ball rolls into a goal made of two school shoes. The rebound keeper (a sock) makes the save."),
+      spot(520, "🐉", "Start the next dragon adventure", "🐉 Page one of the next dragon adventure: the dragon has lost its roar and is borrowing the cat's purr. The cat is not amused. The book is glowing."),
+      spot(660, "🧦", "Retire the sock keeper", "🧦 The rebound keeper (a sock) has made 400 saves in service. It is retired to the shelf of honour with full Uptown honours. The new keeper is a mitten. It has potential."),
     ];
     if (id === "bath2") return [
       spot(420, "🛁", "Test the oval tub", "🛁 The oval tub at 85 Albert: deep, warm, and officially designated 'the good bath.' Bubbles are family property."),
       spot(130, "🚿", "Try the rain shower", "🚿 The shower runs like gentle rain on Waterloo Park. Somebody left the duck on the shelf. The duck stays."),
+      spot(250, "🪞", "Draw in the steam-mirror", "🪞 Someone has drawn a little sailboat in the steam on the mirror. The hull reads 'S.S. Albert St.' It sets off on its second voyage the moment the steam clears."),
     ];
     if (id === "laundry") return [
       spot(150, "🧺", "Check the laundry", "🧺 Laundry day at 85 Albert: the dryer hums a warm little tune and every towel comes out smelling like Uptown sunshine."),
@@ -40,17 +47,24 @@
     if (id === "bedroom") return [
       spot(240, "🛏️", "Make the bed", "🛏️ The bed at 85 Albert gets the hospital-corner treatment. Sleep: officially scheduled."),
       spot(385, "🌆", "Look out over King Street", "🌆 From our bedroom window: King Street rooftops, the water tower, and the whole slow sparkle of Uptown Waterloo."),
+      spot(540, "⏰", "Wind the clock radio", "⏰ The clock radio gets wound and starts humming a morning playlist from another decade. Alex and Stella agree, unanimously, on 'not yet.' The radio respects the veto."),
+      spot(660, "🛌", "Deploy the extra blanket", "🛌 The extra blanket lives in the bottom drawer, folded like a flag. Deployment authorized. This is what blanket emergencies are for — and there is always one."),
     ];
     if (id === "alex") return [
       spot(210, "🖥️", "Check Alex's desk", "🖥️ Alex's office: one monitor, one cold-coffee rescue mission, and a to-do list that respects the coffee more."),
+      spot(420, "✅", "Cross something off the to-do list", "✅ Alex crosses something off the to-do list with excessive satisfaction. The pen does a little victory lap. Two items remain, both 'urgent-ish.'"),
+      spot(600, "🪴", "Water the desk plant", "🪴 The desk plant at 85 Albert has grown one whole new leaf since last week's watering. Alex names it 'Progress' and refuses to explain further."),
     ];
     if (id === "stella") return [
       spot(210, "💻", "Peek at Stella's desk", "💻 Stella's office: laptop open to 'Uptown ideas #47,' a blooming plant, and a very supportive book stack."),
+      spot(420, "✏️", "Sketch Uptown ideas #48", "✏️ Stella sketches Uptown ideas #48: a gondola across the Public Square fountain in winter. 'It's for next year,' she says. The fountain pretends not to hear."),
+      spot(600, "📚", "Pull a book from the support stack", "📚 The support stack leans in sympathetically as a book comes off it. Stella reads two pages under the desk lamp and underlines one sentence twice. The sentence underlines back."),
     ];
     if (id === "bath3") return [
       spot(390, "🚿", "Our bathroom tour", "🚿 Our bathroom at 85 Albert: glass shower, big mirror, towels folded like little Uptown flags."),
       spot(150, "💧", "Test the shower pressure", "💧 The shower at 85 Albert runs like Waterloo Park rain on a July afternoon. The squeegee lives here now; it has opinions about mirrors."),
       spot(715, "🧺", "Stack the good towels", "🧺 The good towels live on the stool — folded into squares sharp enough to cut Uptown cake. Nobody uses the scratchy ones. Nobody."),
+      spot(560, "🪥", "Line up the toothbrushes", "🪥 The toothbrushes stand in a neat row by the sink — each one a different colour, none of them touching. Order at 85 Albert, one small cup at a time."),
     ];
     return [];
   }

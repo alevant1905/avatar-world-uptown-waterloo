@@ -402,7 +402,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const hallBack = (where) => { st.houseRoom = null; GameAPI.save(); rerenderInside(); toast(where); };
     const f = st.houseFloor || "main";
     if (f === "two") {
-      if (st.houseRoom) return [ifDoor("Step back to the hallway"), ...roomSpots(st.houseRoom, hallBack)];
+      /* round 45: the room door goes back to the hallway — it used to exit the whole house and leave houseRoom set */
+      if (st.houseRoom) return [{ x: 84, emoji: "🚪", label: "Step back to the hallway", fn: () => hallBack("🚪 Back out to the girls' floor hallway.") }, ...roomSpots(st.houseRoom, hallBack)];
       return [
         ifDoor("Step back outside into Albert St"),
         { x: 158, emoji: "🎨", label: "Emy's room", fn: () => goRoom("emy") },
@@ -425,7 +426,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       ];
     }
     if (f === "three") {
-      if (st.houseRoom) return [ifDoor("Step back to the landing"), ...roomSpots(st.houseRoom, hallBack)];
+      if (st.houseRoom) return [{ x: 84, emoji: "🚪", label: "Step back to the landing", fn: () => hallBack("🚪 Back out to the landing.") }, ...roomSpots(st.houseRoom, hallBack)];
       return [
         ifDoor("Step back outside into Albert St"),
         { x: 158, emoji: "🛏️", label: "Our bedroom", fn: () => goRoom("bedroom") },

@@ -3081,7 +3081,86 @@
       title: "A balloon, for free!",
       text: "The balloon seller grins and ties a maple-leaf balloon to your wrist. 'On the house — someone who actually stops to talk to people on Laurel Trail deserves one.' It bobbs along nicely.",
       again: "Your balloon bobbs happily. Traffic would pay good money for this energy." },
+    /* round 43: three more secrets — the library box, a quiet bend in the trail, the water wheel */
+    { id: "libbox", x: 1794, icon: "📚", label: "Trade at the little library box", coins: 1,
+      title: "The oldest exchange in Uptown",
+      text: "You trade at the little library box on Albert St: your adventure goes in, the dragon story with the dog on the cover comes out. Leave a book, take a book — the exchange rate is friendship.",
+      again: "The box creaks happily. Dragons inside." },
+    { id: "trailbend", x: 28500, icon: "🥾", label: "Rest at the quiet bend", coins: 1,
+      title: "The quiet bend",
+      text: "You pause at a quiet bend in Laurel Trail. The creek talks to itself below, the wind carries the valley's news, and nobody in particular is in a hurry. You decide not to spread it.",
+      again: "The creek keeps talking. The wind keeps listening." },
+    { id: "millwheel", x: 27400, icon: "🌾", label: "Listen to the water wheel", coins: 2,
+      title: "Slow, patient, 1816",
+      text: "You lean by the mill creek and listen — the water wheel turns the way it did in 1816: slow, patient, and it makes the best flour in the region. Probably.",
+      again: "The wheel turns. The creek agrees." },
   ];
+
+  /* ---------------- round 41: the photo walk — photo-op zones along the whole loop ---------------- */
+  const PHOTO_SPOTS = [
+    { id: "carnegie", x: 1050, icon: "📸", label: "Photo op — the Carnegie's 1905 front",
+      title: "The 1905 front",
+      text: "Photo in front of the Carnegie at 40 Albert St — built 1905, Moogk stained glass inside, Habitat for Humanity Canada's head office since 1990. The gazebo's echo reaches even here.",
+      again: "The Carnegie holds its front. The stained glass holds the light." },
+    { id: "gazebo", x: 1280, icon: "📸", label: "Photo op — the Carnegie Green gazebo",
+      title: "The gazebo pose",
+      text: "You strike a pose under the Carnegie Green gazebo. The whole green is built for echoes and picnics — this photo is both, in one frame.",
+      again: "The gazebo holds its pose. The echo does too." },
+    { id: "dawb", x: 3150, icon: "📸", label: "Photo op — outside the DAWB",
+      title: "Purple and gold, standing",
+      text: "Photo outside the DAWB: five floors, quiet study rooms from 3 to 5, and a Hawk Shop hoodie wave in the concourse window. Laurier purple, forever.",
+      again: "The DAWB stands at attention. The study rooms approve." },
+    { id: "fountain", x: 15210, icon: "📸", label: "Photo op — the Public Square fountain",
+      title: "Wish territory",
+      text: "Photo beside the Public Square fountain — the glittering heap at the bottom is years of wishes, and the fountain lights turn the Square gold until nine. This photo caught the good hour.",
+      again: "The fountain burbles approval. The heap of wishes grows." },
+    { id: "market", x: 16100, icon: "📸", label: "Photo op — the farmers' market",
+      title: "Tomato pyramid, centre frame",
+      text: "Photo at the farmers' market — the vendors are stacking tomato pyramids again, each more perfect than the last. 'For admiring,' says the vendor. 'But yes.' You're in the frame; the tomatoes are not amused.",
+      again: "The vendor salutes the photo. The tomato pyramid holds." },
+    { id: "ion", x: 16800, icon: "📸", label: "Photo op — the ION at the platform",
+      title: "The ION, right on time",
+      text: "Photo as the ION glides in — the doors ding, a grandmother explains the light rail to a visitor with the pride of a city mayor, and the whole platform pretends not to watch you take the picture.",
+      again: "The ION dings hello. The platform approves the photo." },
+    { id: "huether", x: 21750, icon: "📸", label: "Photo op — under the Huether bell",
+      title: "Under the bell",
+      text: "You tip your hat under the old Huether bell — it chimes the hour over King Street, and this photo is the only one that heard it first.",
+      again: "The bell chimes. You wave. It counts that as a hello." },
+    { id: "logschool", x: 25120, icon: "📸", label: "Photo op — the 1820 Log Schoolhouse",
+      title: "Older than King Street",
+      text: "Photo in front of the 1820 Log Schoolhouse — older than every building on King Street combined. It holds still for the camera, like it has all the time in the world. (It does.)",
+      again: "The log schoolhouse creaks — that's logspeak for 'again?'" },
+    { id: "boardwalk", x: 26980, icon: "📸", label: "Photo op — the Silver Lake boardwalk",
+      title: "Lake hour",
+      text: "Boardwalk photo: Silver Lake, a dignified duck, and you mid-wave. The geese with strong opinions have declined to comment.",
+      again: "The ducks pose again. One of them is now, technically, a model." },
+    { id: "mural", x: 29460, icon: "📸", label: "Photo op — the Laurel mural",
+      title: "In the art now",
+      text: "You step into the Laurel mural for a photo — the kid who painted a tiny you into the corner finally gets to meet you. You both try to look cool.",
+      again: "Tiny-you waves from the wall. Big-you waves back." },
+  ];
+
+  function doPhoto(f) {
+    const st = GameAPI.state;
+    const key = "shot" + f.id;
+    if (st.done[key]) { toast(`${f.icon} ${f.again}`); sfx.hit(); return; }
+    st.done[key] = true; GameAPI.save();
+    sfx.hit();
+    heartBurst(f.x, FEET - 110);
+    addCoins(1);
+    const n = PHOTO_SPOTS.filter((q) => st.done["shot" + q.id]).length;
+    const complete = n === PHOTO_SPOTS.length;
+    if (complete && !st.done.photoWalk) {
+      st.done.photoWalk = true; GameAPI.save();
+      setTimeout(() => { addCoins(5); toast("📸 PHOTO WALK COMPLETE — every photo op in Uptown has your camera in it. The whole street poses. +5 🪙"); }, 1400);
+    }
+    showModal(`<div class="result"><div class="big-emoji">📸</div>
+      <h2>${f.title}</h2>
+      <p>${f.text}</p>
+      <p class="mini-sub">📸 Photo walk ${n}/${PHOTO_SPOTS.length} — and +1 🪙 for the film</p>
+      <button class="big-btn" id="rok">${complete ? "See the whole street pose!" : "Keep walking"}</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
 
   function doFind(f) {
     const st = GameAPI.state;
@@ -3105,7 +3184,7 @@
         confetti(); sfx.trophy();
         showModal(`<div class="trophy"><div class="cup">🕵️</div>
           <h2>STREET DETECTIVE!</h2>
-          <p>All eight Uptown street secrets uncovered — from the mailbox on Albert to the ducks of Silver Lake. You notice <b>everything</b> in this town.</p>
+          <p>All ${FINDS.length} Uptown street secrets uncovered — from the mailbox on Albert to the ducks of Silver Lake. You notice <b>everything</b> in this town.</p>
           <p class="tiny">The whole neighbourhood feels a little brighter when you're around. 🍁</p>
           <button class="big-btn" id="rok">Case closed!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
@@ -3731,6 +3810,7 @@
     for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58 && d < bd) { bd = d; best = { kind: "quest", o: q }; } }
     NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46 && d < bd) { bd = d; best = { kind: "npc", o: n, i }; } });
     for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44 && d < bd) { bd = d; best = { kind: "find", o: f }; } }
+    for (const p of PHOTO_SPOTS) { const d = Math.abs(player.x - p.x); if (d < 44 && d < bd) { bd = d; best = { kind: "photo", o: p }; } }
     if (GameAPI.state.pet) {
       const d = Math.abs(player.x - dogX);
       if (d < 46 && d < bd) { bd = d; best = { kind: "dog" }; }
@@ -4001,6 +4081,13 @@
     { x: 4350, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
     { x: 15330, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
     { x: 24890, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
+    /* round 38: the quiet stretches that were never covered — Laurier's campus, the restaurant row, the school row */
+    { x: 3030, key: "momDawbBooks", cond: (st) => !st.winter, text: "🎓 Someone leaves the DAWB with an armload of books and a new Hawk Shop hoodie — purple and gold, in that order. The quiet study rooms on floors 3 to 5 are calling them back." },
+    { x: 3580, key: "momScienceKettle", text: "🧪 From the sidewalk you can almost hear the kettle on the third floor of the Science Building. Dr. Sperling's office door is open — the knowledge is free, the tea is on her." },
+    { x: 21245, key: "momLoloanIngat", cond: (st) => st.night, text: "🍸 The rattan pendants glow over Loloan's door, and the sign says 'Ingat' — take care. The kitchen translates: stay another hour." },
+    { x: 22570, key: "momRoostTeams", text: "🍸 Trivia teams of 2–6 are gathering at the Roost — bar tabs on the line at 8. The 1871 hillside leans in to listen." },
+    { x: 23550, key: "momMacgBell", cond: (st) => !st.winter, text: "🏫 MacGregor Public School holds its breath between bells — school hours 8:20 to 2:30. The December Community Dinner flyers are already up: hot meal, entertainment, prizes." },
+    { x: 25030, key: "momLogSchool", text: "🛖 The 1820 Log Schoolhouse creaks happily in the park wind — older than every building on King Street combined, and it knows it." },
   ];
 
   function momentsWatch() {
@@ -4251,7 +4338,7 @@
     const pr = $("#prompt");
     let label = null;
     if (allNear.length >= 2) label = `${entryLabel(allNear[0])} + ${allNear.length - 1} more — press E`;
-    else if (near) label = near.kind === "spot" || near.kind === "quest" || near.kind === "find"
+    else if (near) label = near.kind === "spot" || near.kind === "quest" || near.kind === "find" || near.kind === "photo"
       ? `${near.o.icon} ${near.o.label} — press E`
       : near.kind === "npc"
         ? `${near.o.emoji} ${near.o.name ? "Talk to " + near.o.name : "Talk"} — press E`
@@ -4304,6 +4391,7 @@
   function doEntry(e) {
     if (e.kind === "quest") { handleQuest(e.o.qid); return; }
     if (e.kind === "find") { doFind(e.o); return; }
+    if (e.kind === "photo") { doPhoto(e.o); return; }
     if (e.kind === "npc") { talkToNpc(e.i); return; }
     openSpot(e.o);
   }
@@ -4324,6 +4412,7 @@
     for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
     NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
     for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
+    for (const p of PHOTO_SPOTS) { const d = Math.abs(player.x - p.x); if (d < 44) out.push({ kind: "photo", o: p, d }); }
     out.sort((a, b) => a.d - b.d);
     return out;
   }
@@ -5555,7 +5644,8 @@
     const hallBack = (where) => { st.houseRoom = null; GameAPI.save(); rerenderInside(); toast(where); };
     const f = st.houseFloor || "main";
     if (f === "two") {
-      if (st.houseRoom) return [ifDoor("Step back to the hallway"), ...roomSpots(st.houseRoom, hallBack)];
+      /* round 45: the room door goes back to the hallway — it used to exit the whole house and leave houseRoom set */
+      if (st.houseRoom) return [{ x: 84, emoji: "🚪", label: "Step back to the hallway", fn: () => hallBack("🚪 Back out to the girls' floor hallway.") }, ...roomSpots(st.houseRoom, hallBack)];
       return [
         ifDoor("Step back outside into Albert St"),
         { x: 158, emoji: "🎨", label: "Emy's room", fn: () => goRoom("emy") },
@@ -5578,7 +5668,7 @@
       ];
     }
     if (f === "three") {
-      if (st.houseRoom) return [ifDoor("Step back to the landing"), ...roomSpots(st.houseRoom, hallBack)];
+      if (st.houseRoom) return [{ x: 84, emoji: "🚪", label: "Step back to the landing", fn: () => hallBack("🚪 Back out to the landing.") }, ...roomSpots(st.houseRoom, hallBack)];
       return [
         ifDoor("Step back outside into Albert St"),
         { x: 158, emoji: "🛏️", label: "Our bedroom", fn: () => goRoom("bedroom") },
@@ -5679,18 +5769,25 @@
     if (id === "emy") return [
       spot(250, "🎨", "Admire the easel", "🎨 Emy's easel: Carnegie Green mid-sunrise. 'It's not finished,' Emy says. It has been 'not finished' for four days. It's a masterpiece."),
       spot(500, "🛏️", "Fluff the quilt", "🛏️ Emy's quilt is stitched in paint-splattered patterns. One favourite brush got used on it once. It worked."),
+      spot(380, "🎨", "Mix a new colour", "🎨 Emy squeezes out a new colour on the palette: 'Uptown Waterloo in October.' The maple leaves approved the mixture on first sniff."),
+      spot(640, "🖼️", "Hang the week's work", "🖼️ The week's paintings go on the line by the window — seven canvases and one that is only, so far, a very confident smear. It hangs."),
     ];
     if (id === "vilda") return [
       spot(320, "🎸", "Strum the guitar", "🎸 Vilda strums three chords and declares the next song 'basically finished.' The guitar agrees."),
       spot(520, "🎹", "Play the keyboard", "🎹 The keyboard plays a wobbly scale that somehow turns into the theme song of your day. 10/10."),
+      spot(150, "📝", "Scribble a song title", "📝 Vilda scribbles a song title on the notepad by the door: 'The Water Tower Shuffle.' It gets demoed twice before dinner. Both takes go on the family mixtape."),
+      spot(660, "🥁", "Tap out the drum machine", "🥁 The drum machine counts in with four polite clicks, then Vilda finds the pocket. The neighbours tap along through the floor. It counts as a duet."),
     ];
     if (id === "athena") return [
       spot(130, "📚", "Pick a shelf book", "📚 Athena pulls a dragon-and-dog story off the shelf. 'This one's a classic,' she says, already three chapters deep."),
       spot(330, "⚽", "Nudge the soccer ball", "⚽ The soccer ball rolls into a goal made of two school shoes. The rebound keeper (a sock) makes the save."),
+      spot(520, "🐉", "Start the next dragon adventure", "🐉 Page one of the next dragon adventure: the dragon has lost its roar and is borrowing the cat's purr. The cat is not amused. The book is glowing."),
+      spot(660, "🧦", "Retire the sock keeper", "🧦 The rebound keeper (a sock) has made 400 saves in service. It is retired to the shelf of honour with full Uptown honours. The new keeper is a mitten. It has potential."),
     ];
     if (id === "bath2") return [
       spot(420, "🛁", "Test the oval tub", "🛁 The oval tub at 85 Albert: deep, warm, and officially designated 'the good bath.' Bubbles are family property."),
       spot(130, "🚿", "Try the rain shower", "🚿 The shower runs like gentle rain on Waterloo Park. Somebody left the duck on the shelf. The duck stays."),
+      spot(250, "🪞", "Draw in the steam-mirror", "🪞 Someone has drawn a little sailboat in the steam on the mirror. The hull reads 'S.S. Albert St.' It sets off on its second voyage the moment the steam clears."),
     ];
     if (id === "laundry") return [
       spot(150, "🧺", "Check the laundry", "🧺 Laundry day at 85 Albert: the dryer hums a warm little tune and every towel comes out smelling like Uptown sunshine."),
@@ -5701,17 +5798,24 @@
     if (id === "bedroom") return [
       spot(240, "🛏️", "Make the bed", "🛏️ The bed at 85 Albert gets the hospital-corner treatment. Sleep: officially scheduled."),
       spot(385, "🌆", "Look out over King Street", "🌆 From our bedroom window: King Street rooftops, the water tower, and the whole slow sparkle of Uptown Waterloo."),
+      spot(540, "⏰", "Wind the clock radio", "⏰ The clock radio gets wound and starts humming a morning playlist from another decade. Alex and Stella agree, unanimously, on 'not yet.' The radio respects the veto."),
+      spot(660, "🛌", "Deploy the extra blanket", "🛌 The extra blanket lives in the bottom drawer, folded like a flag. Deployment authorized. This is what blanket emergencies are for — and there is always one."),
     ];
     if (id === "alex") return [
       spot(210, "🖥️", "Check Alex's desk", "🖥️ Alex's office: one monitor, one cold-coffee rescue mission, and a to-do list that respects the coffee more."),
+      spot(420, "✅", "Cross something off the to-do list", "✅ Alex crosses something off the to-do list with excessive satisfaction. The pen does a little victory lap. Two items remain, both 'urgent-ish.'"),
+      spot(600, "🪴", "Water the desk plant", "🪴 The desk plant at 85 Albert has grown one whole new leaf since last week's watering. Alex names it 'Progress' and refuses to explain further."),
     ];
     if (id === "stella") return [
       spot(210, "💻", "Peek at Stella's desk", "💻 Stella's office: laptop open to 'Uptown ideas #47,' a blooming plant, and a very supportive book stack."),
+      spot(420, "✏️", "Sketch Uptown ideas #48", "✏️ Stella sketches Uptown ideas #48: a gondola across the Public Square fountain in winter. 'It's for next year,' she says. The fountain pretends not to hear."),
+      spot(600, "📚", "Pull a book from the support stack", "📚 The support stack leans in sympathetically as a book comes off it. Stella reads two pages under the desk lamp and underlines one sentence twice. The sentence underlines back."),
     ];
     if (id === "bath3") return [
       spot(390, "🚿", "Our bathroom tour", "🚿 Our bathroom at 85 Albert: glass shower, big mirror, towels folded like little Uptown flags."),
       spot(150, "💧", "Test the shower pressure", "💧 The shower at 85 Albert runs like Waterloo Park rain on a July afternoon. The squeegee lives here now; it has opinions about mirrors."),
       spot(715, "🧺", "Stack the good towels", "🧺 The good towels live on the stool — folded into squares sharp enough to cut Uptown cake. Nobody uses the scratchy ones. Nobody."),
+      spot(560, "🪥", "Line up the toothbrushes", "🪥 The toothbrushes stand in a neat row by the sink — each one a different colour, none of them touching. Order at 85 Albert, one small cup at a time."),
     ];
     return [];
   }
@@ -6650,6 +6754,24 @@ const TABLE_SPOTS = {
   rebel: { playerX: 350, mateX: 448, depth: 1.15, place: "Rebel Rebel Vinyl & Vintage" },
 };
 
+/* the two-top passport — every shared table in Uptown, at a glance (⋯ More → Two-Tops) */
+function openTablePassport() {
+  const st = GameAPI.state;
+  const rooms = Object.keys(TABLE_SPOTS);
+  const done = rooms.filter((r) => st.done["tableVisit_" + r]).length;
+  const rows = rooms.map((r) => {
+    const seen = st.done["tableVisit_" + r];
+    return `<p style="margin:3px 0">${seen ? "✅" : "⬜"} <b>${TABLE_SPOTS[r].place}</b></p>`;
+  }).join("");
+  showModal(`<div class="result"><div class="big-emoji">🫖🛂</div>
+    <h2>The Two-Top Passport</h2>
+    <p class="mini-sub">Share the face-to-face two-tops — the best seats in Uptown for meeting people. ${done}/${rooms.length} shared${st.done.tableRegular ? " — and the whole street saves you a chair." : "."}</p>
+    <div style="max-height:340px;overflow-y:auto;text-align:left">${rows}</div>
+    <div style="height:10px"></div>
+    <button class="big-btn" id="rok">Close the passport</button></div>`);
+  $("#rok").addEventListener("click", closeModal);
+}
+
 /* the townspeople who can be waved over — NPCS indices */
 const TABLE_MATES = [
   [1, "the King St foodie"],
@@ -6658,6 +6780,8 @@ const TABLE_MATES = [
   [8, "the morning jogger"],
   [7, "the Albert St bandmate"],
   [9, "Dr. Sperling"],
+  [10, "the Laurier student"],
+  [0, "the Albert St neighbour"],
 ];
 
 function tableSeat() {
@@ -6700,9 +6824,9 @@ const TABLE_CHATS = {
     "The boardwalk at dawn: herons, geese with strong opinions, and nobody in a hurry. Perfect morning.",
     "A cool-down scoop at Four All is a discipline. Sitting still with good company? That's mastery level.",
   ],
-  /* the booth crew at Morty's — the neighbour and the band member */
+  /* the neighbour and the band member — Morty's booth crew, and wave-overs at the two-tops */
   0: [
-    "My porch at 85 is still the best on the street — but this booth has a better view of the conversation.",
+    "My porch at 85 is still the best on the street — but this table has a better view of the conversation.",
     "The Carnegie Green gazebo echoes so beautifully — the whole street hums along when they rehearse.",
     "A picnic at the gazebo is just an outdoor living room with better snacks. You're invited.",
   ],
@@ -6715,6 +6839,12 @@ const TABLE_CHATS = {
     "I study how young people learn science — citizen science, nature-based, place-based. A two-top is a field site like any other.",
     "My favourite field site is your backyard — every backyard is a laboratory. The kettle at my office is always on; the tea today is on me.",
     "Two hypotheses, one table: does the split taste better in half? The data says yes. Peer review welcome.",
+  ],
+  10: [
+    "I basically live in the DAWB — five floors, quiet study rooms from three to five. A two-top is just study break with better snacks.",
+    "The Hawk Shop hoodies come in purple and gold. I've been negotiating with myself about which one for a week. The two-top breaks the tie.",
+    "Fun fact: this building used to have a one-way escalator. The 2007 renovation took it out — now we all wait for the elevator together. Waiting turns out to be a social act.",
+    "Comm Studies is 3-134, elevator to the third floor. But first, a table at {p}. Academic priorities.",
   ],
 };
 let tableChatN = 0; /* chats this sitting — every third one earns a tip */
@@ -6741,6 +6871,18 @@ const TABLE_TIPS = [
   "— small change, big manners.",
 ];
 
+/* where the jar means something specific — drawn from what each room already is */
+const TABLE_TIP_ROOMS = {
+  seven: ["— at a community-owned cafe, the coin stays right here in Uptown."],
+  jazzroom: ["— the Jazz Room is a registered charity; this jar keeps the season running."],
+  loloan: ["— the jar says Ingat too — take care, and stay another hour."],
+  watami: ["— precision is the whole philosophy here: the right coin, at the right moment."],
+  fourall: ["— the 21-flavour board has no notes on this. The jar concurs."],
+  madras: ["— the tava hisses its approval from the kitchen."],
+  abeerb: ["— the Malt Maverick is on tap, and the jar raises a glass."],
+  ethels: ["— trivia at 7, pulled pork from 5 — the jar keeps Randy's night humming."],
+};
+
 /* trivia night at the Roost — questions and answers straight from Uptown's own history panels */
 const ROOST_TRIVIA = [
   { q: "The Roost building — banked into the hillside behind it — dates from which year?", a: ["1871", "1925", "1998"], c: 0, why: "EST. 1871 — a private residence, a now-rare example in Waterloo." },
@@ -6750,25 +6892,58 @@ const ROOST_TRIVIA = [
   { q: "How many house sauces does Morty's toss its wings in?", a: ["six", "twenty", "twelve"], c: 2, why: "Mild through Cajun Wet — all twelve, and the kitchen lets you split unevenly." },
   { q: "Since 1990, the 1905 Carnegie at 40 Albert St has been the head office of…", a: ["the Uptown Chamber", "Habitat for Humanity Canada", "the library board"], c: 1, why: "Habitat for Humanity Canada — the library moved on in 1966, and the gazebo kept echoing." },
 ];
+/* trivia runs at three tables — each host has its own night, its own questions, its own voice */
+const TRIVIA_EXTRA = {
+  ethels: [
+    { q: "Ethel's neon sign was rescued from which kind of club?", a: ["an Eastside Detroit R&B & soul club", "a Winnipeg hockey arena", "a Memphis blues hall"], c: 0, why: "The Eastside Detroit R&B & soul club was run by Ethel herself with an iron fist; it closed in the late '80s, and Glenn liberated the sign — and the name — shortly after." },
+    { q: "Who hosts Sunday Night Trivia at Ethel's?", a: ["Randy", "Glenn", "Turk"], c: 0, why: "Sunday Night Trivia, 7–9 pm, hosted by Randy — with a pulled pork special from 5 pm." },
+    { q: "Turk & The Hobbits play live at Ethel's…", a: ["every third Wednesday", "every Sunday", "every Friday"], c: 0, why: "Live music every Wednesday, 7:30–10:30 pm, on wing night." },
+  ],
+  caesar1858: [
+    { q: "Trivia Wednesday at Caesar 1858 is played for…", a: ["gift cards", "free glassware", "the secret menu"], c: 0, why: "Trivia Wednesday, 7 pm — gift cards on the line, and a secret menu only trivia nights get." },
+    { q: "The 1858 Flight costs…", a: ["$18.58", "$15.99", "$12"], c: 0, why: "New every month — two Caesars side by side, rims already arguing." },
+    { q: "Wing Wednesday at Caesar 1858 arrives with…", a: ["free glassware", "a bonus question", "dessert"], c: 0, why: "A pound of naked or dusted wings with fries — and yes, free glassware." },
+  ],
+};
+const TRIVIA_HOSTS = {
+  roost: {
+    end: "The whole bar is still comparing scorecards. Trivia runs at 8 — teams of 2–6, bar tabs on the line.",
+    right: "the whole bar cheers (the bartender raises an Old Fashioned)",
+    wrong: "The bartender shrugs, kindly.",
+  },
+  ethels: {
+    end: "The lounge is still comparing scorecards. Trivia runs Sunday 7–9, hosted by Randy — pulled pork special from 5.",
+    right: "the lounge cheers — the trivia board approves",
+    wrong: "Randy shrugs, kindly.",
+  },
+  caesar1858: {
+    end: "The room is still comparing scorecards. Trivia runs Wednesday at 7 — gift cards on the line, secret menu included.",
+    right: "the room cheers — a gift card changes hands",
+    wrong: "The room shrugs, kindly.",
+  },
+};
+let triviaHostId = "roost";
+function triviaSet(host) { return host === "roost" ? ROOST_TRIVIA : (TRIVIA_EXTRA[host] || ROOST_TRIVIA); }
 let roostQuizN = 0; /* questions asked this round */
 let roostAnswering = false; /* a question is mid-answer — the next one is landing */
 let roostTimer = null; /* the pending next question — cancellable by leaving */
 
 function roostTrivia() {
-  if (roostQuizN >= ROOST_TRIVIA.length) {
+  const qs = triviaSet(triviaHostId);
+  if (roostQuizN >= qs.length) {
     showModal(`<div class="result"><div class="big-emoji">🎲🍸</div>
       <h2>That's the round!</h2>
-      <p class="mini-sub">The whole bar is still comparing scorecards. Trivia runs at 8 — teams of 2–6, bar tabs on the line.</p>
+      <p class="mini-sub">${TRIVIA_HOSTS[triviaHostId].end}</p>
       <button class="big-btn" id="rt-again">🎲 Run it back</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rt-back">← Back to the two-top</button></div>`);
     $("#rt-again").addEventListener("click", () => { roostQuizN = 0; roostTrivia(); });
-    $("#rt-back").addEventListener("click", () => tableHub("roost"));
+    $("#rt-back").addEventListener("click", () => tableHub(triviaHostId));
     return;
   }
-  const t = ROOST_TRIVIA[roostQuizN];
+  const t = qs[roostQuizN];
   showModal(`<div class="result"><div class="big-emoji">🎲❓</div>
-    <h2>Trivia night — question ${roostQuizN + 1} of ${ROOST_TRIVIA.length}</h2>
+    <h2>Trivia night — question ${roostQuizN + 1} of ${qs.length}</h2>
     <p class="mini-sub">${t.q}</p>
     ${t.a.map((ans, i) => `<div style="height:8px"></div><button class="big-btn" id="rt-a${i}">${ans}</button>`).join("")}
     <div style="height:10px"></div>
@@ -6780,21 +6955,21 @@ function roostTrivia() {
 function roostLeave() {
   if (roostTimer) { clearTimeout(roostTimer); roostTimer = null; }
   roostAnswering = false;
-  tableHub("roost");
+  tableHub(triviaHostId);
 }
 
 function roostAnswer(i) {
   if (roostAnswering) return;
   roostAnswering = true;
-  const t = ROOST_TRIVIA[roostQuizN];
+  const t = triviaSet(triviaHostId)[roostQuizN];
   roostQuizN++;
   if (i === t.c) {
     addCoins(2);
-    toast(`🎲 Correct! ${t.why} +2 🪙 — the whole bar cheers (the bartender raises an Old Fashioned).`);
+    toast(`🎲 Correct! ${t.why} +2 🪙 — ${TRIVIA_HOSTS[triviaHostId].right}.`);
     heartBurst(inside.px, IFEET - 120);
     sfx.buy();
   } else {
-    toast(`🎲 Not quite — ${t.why} The bartender shrugs, kindly. On to the next one.`);
+    toast(`🎲 Not quite — ${t.why} ${TRIVIA_HOSTS[triviaHostId].wrong} On to the next one.`);
     sfx.miss();
   }
   roostTimer = setTimeout(() => { roostTimer = null; roostAnswering = false; roostTrivia(); }, 1400); /* the next question lands while the toast is still up */
@@ -6807,7 +6982,8 @@ function tableTip(id) {
   const s = tableSeat();
   const name = s ? tableMateName(s.mate) : "the cafe";
   tableTipN++;
-  const line = TABLE_TIPS[(tableTipN - 1) % TABLE_TIPS.length];
+  const tipPool = (TABLE_TIP_ROOMS[id] || []).concat(TABLE_TIPS);
+  const line = tipPool[(tableTipN - 1) % tipPool.length];
   const third = tableTipN % 3 === 0 ? ` ${name} insists the next one's on them — and slides half a cookie across the table.` : "";
   toast(`🪙 You leave a coin in the jar ${line}${third}`);
   heartBurst(inside.px, IFEET - 120);
@@ -6832,6 +7008,22 @@ const TABLE_GREETINGS = {
     "Rest day! Legs feel like noodles in the best way.",
     "The boardwalk was empty at dawn. Just me, the geese, and one very opinionated heron.",
     "I run first, I sit second, I scoop third. That's the order of operations."],
+  7: ["Just came from sound check — the gazebo echo is still in my headphones. Perfect place to sit.",
+    "Three originals ready, two and a half. The half is the one that needs a bridge.",
+    "Busker Carnival season makes me want to play on every corner. This table is the cool-down.",
+    "Sorry if I'm humming — it's not nerves, it's the setlist."],
+  9: ["The kettle's just boiled back at the office — at a two-top, I offer the whole pot of conversation.",
+    "New thought: every backyard is a laboratory. And every two-top, it turns out, is a field site.",
+    "My office is third floor, Science Building — but this table has the better view.",
+    "I brought two hypotheses to this table and forgot which was which. The kettle can sort it out."],
+  10: ["Just left a quiet study room on the third floor — my brain needed a two-top more than another chapter.",
+    "The Hawk Shop hoodie debate is still open. Sit with me and cast the deciding vote.",
+    "We all waited for the elevator together — DAWB solidarity. Now this: a table, and no floors to climb.",
+    "Comm Studies said 3-134. My break said otherwise. The break won."],
+  0: ["Just off the porch at 85 — best porch on the street, but I needed a change of view.",
+    "Albert Street is one of the loveliest streets in Uptown — I say it every day and it's still true.",
+    "Carnegie Green's gazebo is calling for a picnic. I'm answering from a two-top instead. Close enough.",
+    "You're my favourite reason to leave the porch. Don't tell the pigeons."],
 };
 
 /* the song that lands on the table — Uptown's jukeboxes, playlists and corners */
@@ -6846,9 +7038,33 @@ const TABLE_SONGS = [
   "Mid-sip the song shifts to waltz time. Two chairs keep time with one foot each.",
 ];
 
+/* the request that fits the room — only where the room has a sound of its own */
+const TABLE_SONG_ROOMS = {
+  crown: [
+    "The request goes in on a Friday — THE WEEKLY with DJ T-Smoove & Isaac, and the dance floor votes last.",
+    "Saturday Social: DJ Whiteout on the decks. The two-top gets the warm-up track, and it's a good one.",
+  ],
+  jazzroom: [
+    "Doors at 6:30, two one-hour sets — the Grand River Jazz Society's season runs September to June. This request is the intermission.",
+    "Soul and R&B on select Thursdays, Sunday matinees — the request card goes in, and the Jazz Room keeps its promise.",
+  ],
+  ethels: [
+    "Live music every Wednesday, 7:30 to 10:30, on wing night — Turk & The Hobbits play every third Wednesday. This one's for them.",
+    "The neon came from Ethel's, the Eastside Detroit R&B & soul club — so the request leans soul. Obviously.",
+  ],
+  rebel: [
+    "The request goes into the SOUL & FOLK crate — the crew flips until something face-out says yes.",
+    "A jazz 45 leaves the crate face-out and walks itself to the listening station. Heads down, no talking.",
+  ],
+  roost: [
+    "The request lands somewhere between the 1871 hillside and the Fáilte era's Celtic bands — and the Roost hums along.",
+  ],
+};
+
 function tableSong(id) {
   const st = GameAPI.state;
-  const line = TABLE_SONGS[tableSongN % TABLE_SONGS.length];
+  const pool = (TABLE_SONG_ROOMS[id] || []).concat(TABLE_SONGS);
+  const line = pool[tableSongN % pool.length];
   tableSongN++;
   toast(`🎵 Request granted at ${TABLE_SPOTS[id].place}: ${line}`);
   heartBurst(inside.px, IFEET - 120);
@@ -6866,6 +7082,21 @@ const TABLE_PHOTO_CAPTIONS = [
   "Eye contact across a two-top — the oldest meeting technology there is.",
   "Somebody was about to say 'should we take a photo?' — so we did.",
 ];
+
+/* the caption that fits the room — drawn from what each room already is */
+const TABLE_PHOTO_ROOMS = {
+  seven: ["Sticky buns for two, King Street for a screen — the community table at 10 Regina St N does this every day."],
+  watami: ["The tofu cheesecake photobombs — and the two-top, bar seats aside, is the best seat on King Street."],
+  daldongnae: ["The grill still sizzles at the edge of the frame: steamed egg, corn cheese and five seasonal sides, all in one photo."],
+  fourall: ["Two scoops, one spoon going back and forth — 'Fill Your Box' could never hold this much joy."],
+  loloan: ["Rattan pendants over two chairs — the Map Room upstairs has no idea what it's missing."],
+  crown: ["The dance floor is still warm behind us — this photo is the cool-down."],
+  carnegie: ["Stained glass throws red and gold across the table — Charles Moogk would have approved of the photo."],
+  library: ["BLOOM ceramic flowers keeping us company — the pay phone rings for nobody; the photo is for everybody."],
+  ethels: ["Wing night on a Wednesday, and the neon that saved Ethel's sign is glowing over our shoulders."],
+  jazzroom: ["Two chairs between the sets — the Grand River Jazz Society would call this the intermission."],
+  rebel: ["Side B spins, heads down — the crate says no talking; the camera says just this once."],
+};
 
 /* a quick white flash over the room — pure SVG, no CSS needed */
 function tablePhotoFlash() {
@@ -6892,7 +7123,8 @@ function tablePhoto(id) {
   const s = tableSeat();
   if (!s) return;
   const spot = TABLE_SPOTS[id];
-  const cap = TABLE_PHOTO_CAPTIONS[tablePhotoN % TABLE_PHOTO_CAPTIONS.length].replace("{m}", tableMateName(s.mate));
+  const capPool = (TABLE_PHOTO_ROOMS[id] || []).concat(TABLE_PHOTO_CAPTIONS);
+  const cap = capPool[tablePhotoN % capPool.length].replace("{m}", tableMateName(s.mate));
   tablePhotoN++;
   tablePhotoFlash();
   beep(880, 0.05, "square"); beep(660, 0.06, "square", 0.03, 0.07);
@@ -7054,6 +7286,114 @@ const TABLE_WATCH = [
   "Someone's busking, and the corner has that specific Uptown hush — everyone pretending not to listen.",
 ];
 
+/* what each room's window notices — only where there are facts to stand on */
+const TABLE_WATCH_ROOMS = {
+  loloan: [
+    "Through the window over the kitchen pass: the banana-leaf Ikan Bakar is resting, and the Oyster Sunday board glows — 'Sundays are better with oysters and bubbly.'",
+    "The rattan pendants hum over the tufted booths — somebody in the Map Room upstairs is setting a table for a private party.",
+  ],
+  wordsworth: [
+    "In the children's nook the cushions get rearranged for story time — Sarah's 'one more story' pile is taller than ever.",
+    "Someone in the Mystery section is already on page two. 'Would I stay up reading this?' They are.",
+  ],
+  crown: [
+    "At ten the lights drop — the dance floor is still warm from the last set and DJ Whiteout is packing the decks.",
+    "Upstairs the Empire Lounge stays quiet: more seating, big TVs, and a corner for people who came to talk.",
+  ],
+  library: [
+    "The BLOOM ceramic flowers catch the light over the sofa — and the pay phone in the entryway rings for nobody. It always did.",
+    "On the children's rug, somebody reads aloud to a stack of picture books. The stack is listening.",
+  ],
+  carnegie: [
+    "The stained glass throws red and gold across the reading-room floor — exactly where Charles Moogk designed it.",
+    "By the honour roll someone traces IN MEMORIAM 1914–1918 with a finger, quietly.",
+  ],
+  carryon: [
+    "Bella the shop dog has relocated to the warmest rug square — the pulls can wait.",
+    "The Free Comic Book Day poster curls at one corner: 1st Saturday in May. Mark it.",
+  ],
+  books: [
+    "The shop cat has chosen the window armchair again — mystery yes, poetry no, its opinion stands.",
+    "Someone at the staff-picks table is reading the worn adventure novel with the pressed maple leaf. It chose them too.",
+  ],
+  rebel: [
+    "The listening station spins side B — heads down, no talking, just the groove.",
+    "A jazz 45 is face-out in the SOUL & FOLK crate. The crew's idea of a recommendation.",
+  ],
+  abeerb: [
+    "The crokinole board is set — a disc rides mid-slide toward the centre hole.",
+    "The Malt Maverick is on tap and the beer hall hums — Abe Erb's room was never meant to be quiet.",
+  ],
+  rosies: [
+    "The handspun machine whirls — strawberry for one table, and the chocolate chip cookie with its sneaky bit of salt is calling.",
+    "'Half & half — fries and rings' is the correct answer, and the booth crew agrees.",
+  ],
+  madras: [
+    "The tava still hisses — the Masala Dosa came out crisp and golden, coconut chutney on the side.",
+    "Filter Kaapi Tiramisu is going two spoons at the next table. The tiffin board's sweet closer.",
+  ],
+  seven: [
+    "The community board by the door has a new pin — and the sticky buns, baked in-house every day, are already down to the last tray.",
+    "Somebody on King Street is having a good day, and the whole booth turned to watch. That's the Seven Shores special.",
+  ],
+  secondcup: [
+    "The board says Espresso $3.45, Brewed $3.25 — Fairly Traded, 99% Rainforest Alliance. The Cake Slice of the Day is $9.45 and worth every cent.",
+    "The pastry case rotates: scones, muffins, croissants, banana loaf. The case is never wrong.",
+  ],
+  timhortons: [
+    "Timbits baked fresh all throughout the day — Chocolate Glazed, Honey Dip, Birthday Cake — and the box is already half gone.",
+    "An Original Iced Cap, swirled to order, $3.99. The swirl is the whole personality of this place, and we love it.",
+  ],
+  poppy: [
+    "Kettle-boiled, deck-baked — the bagels come oven-to-table, and the cinnamon brown sugar cream cheese is the house pride.",
+    "Today's feature bagel is chalked fresh daily. The board does the arguing; the two-top settles it.",
+  ],
+  midnightrun: [
+    "The last chocolate chip cookie is still there — worth the walk down King Street, and tonight it's ours.",
+    "The customer favourite: smoked salmon & cream cheese on a sesame bagel, torn down the middle. The case yields to no one.",
+  ],
+  roost: [
+    "Trivia night at 8 — teams of 2–6, bar tabs on the line. The 1871 hillside has heard better plans lose.",
+    "Thursday live music, doors at 7 — the whole uptown night block turns up for it.",
+  ],
+  oldfirehall: [
+    "The gelato case decides, and nobody argues — cups from $6.50, and the cookie sandwich is $10.99 of architecture.",
+    "The Unicorn — Tall, Dark & Handsome — arrives with two straws, $7.99, and complete seriousness.",
+  ],
+  jazzroom: [
+    "Doors at 6:30, two one-hour sets with a half-hour intermission — the Grand River Jazz Society is in town.",
+    "Season 16 Jazz Passes are available, and Soul/R&B waits on select Thursdays. Sunday matinees, too.",
+  ],
+  ethels: [
+    "Sunday trivia, 7–9, hosted by Randy — pulled pork special from 5. Reservations recommended, jokes mandatory.",
+    "Wednesday is wing night with live music, 7:30 to 10:30 — Turk & The Hobbits play every third Wednesday.",
+  ],
+  caesar1858: [
+    "The 1858 Flight is $18.58 and new every month — two Caesars side by side, rims already arguing.",
+    "Trivia Wednesday, 7 pm — gift cards on the line, and a secret menu only trivia nights get.",
+  ],
+  watami: [
+    "The chef is rolling hand rolls right at the bar — precision is the whole philosophy here, and the tofu cheesecake is $8 well spent.",
+    "The bar seats are the best seats on King Street. The two-top contests it fiercely, but the bar holds the title.",
+  ],
+  daldongnae: [
+    "The grill is built into the table and it's singing — pork belly, sesame oil dip, wrap it up. House rule: a minimum of two servings.",
+    "Corn cheese is bubbling around the grill. People write poems about this.",
+  ],
+  fourall: [
+    "The 21-flavour board is up: Salted Caramel Swirl vs Saturday Morning Cartoons. One vote each — the two-top settles it.",
+    "Cones, sundaes and mini cups lined up like tiny soldiers in the case. Fill Your Box is calling.",
+  ],
+  starbucks: [
+    "A Nitro Cold Brew is pouring — the famous wave settling into the foam. Zero dairy, all theatre.",
+    "Two Flat Whites, one name misspelled — 'the usual', as is tradition. The bakery case is oven-warmed if you ask nicely.",
+  ],
+  plutus: [
+    "The spanakopita was folded this morning — premium cow & goat feta, and a pita with four simple ingredients, no shortcuts.",
+    "The in-house juices are unlike anything reviewers have tried before — in a good way. Ladolemono on the side.",
+  ],
+};
+
 function tableTreat(id, i) {
   const t = (TABLE_TREATS[id] || [])[i];
   if (!t) return;
@@ -7072,7 +7412,7 @@ function tableTreat(id, i) {
 function tableWatch(id) {
   const st = GameAPI.state;
   /* the window reports the weather too */
-  const pool = TABLE_WATCH.slice();
+  const pool = (TABLE_WATCH_ROOMS[id] || []).concat(TABLE_WATCH);
   if (st.winter) pool.push("Snow comes down soft over the rooftops — the whole street looks like a postcard signed 'Uptown'.");
   if (st.rain) pool.push("Rain streaks the window — the best excuse ever invented for staying another hour.");
   if (st.night) pool.push("The lamps come on down King Street one by one — this corner of the two-top is the best seat in the house.");
@@ -7142,7 +7482,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
-  tableChatN = 0; tableWatchN = 0; tableTipN = 0;
+  tableChatN = 0; tableWatchN = 0; tableTipN = 0; tableSongN = 0; tablePhotoN = 0; tableGreetN = 0; /* each sitting gets its own playlist, album and first hello */
   st.done["tableVisit_" + id] = true;
   /* the completionist hook: every two-top in Uptown has had you at its table */
   const regular = !st.done.tableRegular && Object.keys(TABLE_SPOTS).every((r) => st.done["tableVisit_" + r]);
@@ -7187,7 +7527,7 @@ function tableHub(id) {
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-tip">🪙 Leave a tip in the jar</button>
     <div style="height:8px"></div>
-    ${id === "roost" ? `<button class="big-btn" id="tth-trivia">🎲 Join trivia night</button><div style="height:8px"></div>` : ""}
+    ${id === "roost" || id === "ethels" || id === "caesar1858" ? `<button class="big-btn" id="tth-trivia">🎲 Join trivia night</button><div style="height:8px"></div>` : ""}
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -7209,7 +7549,11 @@ function tableHub(id) {
   $("#tth-photo").addEventListener("click", () => tablePhoto(id));
   $("#tth-song").addEventListener("click", () => tableSong(id));
   $("#tth-tip").addEventListener("click", () => tableTip(id));
-  const trv = $("#tth-trivia"); if (trv) trv.addEventListener("click", roostTrivia);
+  const trv = $("#tth-trivia"); if (trv) trv.addEventListener("click", () => {
+    triviaHostId = id; roostQuizN = 0; roostAnswering = false;
+    if (roostTimer) { clearTimeout(roostTimer); roostTimer = null; }
+    roostTrivia();
+  });
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
     tableChatN = 0; tableTipN = 0;
@@ -8720,6 +9064,7 @@ Object.assign(ROOM_LIVE, {
         });
         $("#btn-trophies").addEventListener("click", openTrophies);
         $("#btn-shop-world").addEventListener("click", openShop);
+        $("#btn-tablepassport").addEventListener("click", openTablePassport);
         $("#btn-clock").addEventListener("click", () => {
           const st = GameAPI.state;
           st.clockOn = !st.clockOn; GameAPI.save();
