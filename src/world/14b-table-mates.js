@@ -136,6 +136,18 @@ const TABLE_TIPS = [
   "— small change, big manners.",
 ];
 
+/* where the jar means something specific — drawn from what each room already is */
+const TABLE_TIP_ROOMS = {
+  seven: ["— at a community-owned cafe, the coin stays right here in Uptown."],
+  jazzroom: ["— the Jazz Room is a registered charity; this jar keeps the season running."],
+  loloan: ["— the jar says Ingat too — take care, and stay another hour."],
+  watami: ["— precision is the whole philosophy here: the right coin, at the right moment."],
+  fourall: ["— the 21-flavour board has no notes on this. The jar concurs."],
+  madras: ["— the tava hisses its approval from the kitchen."],
+  abeerb: ["— the Malt Maverick is on tap, and the jar raises a glass."],
+  ethels: ["— trivia at 7, pulled pork from 5 — the jar keeps Randy's night humming."],
+};
+
 /* trivia night at the Roost — questions and answers straight from Uptown's own history panels */
 const ROOST_TRIVIA = [
   { q: "The Roost building — banked into the hillside behind it — dates from which year?", a: ["1871", "1925", "1998"], c: 0, why: "EST. 1871 — a private residence, a now-rare example in Waterloo." },
@@ -202,7 +214,8 @@ function tableTip(id) {
   const s = tableSeat();
   const name = s ? tableMateName(s.mate) : "the cafe";
   tableTipN++;
-  const line = TABLE_TIPS[(tableTipN - 1) % TABLE_TIPS.length];
+  const tipPool = (TABLE_TIP_ROOMS[id] || []).concat(TABLE_TIPS);
+  const line = tipPool[(tableTipN - 1) % tipPool.length];
   const third = tableTipN % 3 === 0 ? ` ${name} insists the next one's on them — and slides half a cookie across the table.` : "";
   toast(`🪙 You leave a coin in the jar ${line}${third}`);
   heartBurst(inside.px, IFEET - 120);
