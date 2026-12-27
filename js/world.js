@@ -580,7 +580,7 @@
     { key: "quests", icon: "🎖️", n: "Quest Champion", d: "Complete all three Uptown quests." },
     { key: "collection", icon: "👒", n: "Uptown Collection", d: "Own the full Willis Way Wears collection." },
     { key: "holidayHero", icon: "🎄", n: "Holiday Hero", d: "Wrap gifts at the Winter Market and light the tree at number 85." },
-    { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 20 of Uptown's hidden street moments." },
+    { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 40 of Uptown's hidden street moments." }, /* round 54: the town grew to 70 moments — 20 was too easy */
     { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
   ];
 
@@ -4139,9 +4139,9 @@
       if (m.coins) addCoins(m.coins);
       toast(m.text);
       const momCount = Object.keys(st.done).filter((k) => k.indexOf("mom") === 0).length;
-      if (momCount >= 20 && !st.done.momentMaster) {
+      if (momCount >= 40 && !st.done.momentMaster) { /* round 54: raised from 20 — there are 70 moments to find now */
         st.done.momentMaster = true; GameAPI.save(); updateHUD();
-        setTimeout(() => toast("📸 MOMENT COLLECTOR — 20 hidden moments discovered! You see Uptown like a local artist sees it."), 2000);
+        setTimeout(() => toast("📸 MOMENT COLLECTOR — 40 hidden moments discovered! You see Uptown like a local artist sees it."), 2000); /* round 54 */
       }
       beep(659, 0.06, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.07);
       return;

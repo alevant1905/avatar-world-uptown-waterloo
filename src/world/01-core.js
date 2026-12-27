@@ -580,7 +580,7 @@
     { key: "quests", icon: "🎖️", n: "Quest Champion", d: "Complete all three Uptown quests." },
     { key: "collection", icon: "👒", n: "Uptown Collection", d: "Own the full Willis Way Wears collection." },
     { key: "holidayHero", icon: "🎄", n: "Holiday Hero", d: "Wrap gifts at the Winter Market and light the tree at number 85." },
-    { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 20 of Uptown's hidden street moments." },
+    { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 40 of Uptown's hidden street moments." }, /* round 54: the town grew to 70 moments — 20 was too easy */
     { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
   ];
 

@@ -413,9 +413,9 @@
       if (m.coins) addCoins(m.coins);
       toast(m.text);
       const momCount = Object.keys(st.done).filter((k) => k.indexOf("mom") === 0).length;
-      if (momCount >= 20 && !st.done.momentMaster) {
+      if (momCount >= 40 && !st.done.momentMaster) { /* round 54: raised from 20 — there are 70 moments to find now */
         st.done.momentMaster = true; GameAPI.save(); updateHUD();
-        setTimeout(() => toast("📸 MOMENT COLLECTOR — 20 hidden moments discovered! You see Uptown like a local artist sees it."), 2000);
+        setTimeout(() => toast("📸 MOMENT COLLECTOR — 40 hidden moments discovered! You see Uptown like a local artist sees it."), 2000); /* round 54 */
       }
       beep(659, 0.06, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.07);
       return;
