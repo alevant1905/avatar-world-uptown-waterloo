@@ -1514,6 +1514,7 @@
             toast("☎️ The pay phone rings twice for nobody. Some things are worth keeping.");
           }
         } },
+      { x: 207, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("library") },
       { x: 245, emoji: "🪪", label: st.done.wplCard ? "Show your library card" : "Get a FREE library card", fn: () => {
           st.done.wplCard ? wplBagModal() : wplCardCeremony();
         } },
@@ -6638,6 +6639,7 @@ const TABLE_SPOTS = {
   loloan: { playerX: 452, mateX: 543, depth: 0.8, place: "Loloan Lobby Bar" },
   wordsworth: { playerX: 538, mateX: 632, depth: 0.85, place: "Words Worth Books" },
   crown: { playerX: 589, mateX: 678, depth: 0.9, place: "Crown Bar & Social" },
+  library: { playerX: 155, mateX: 259, depth: 1.5, place: "Waterloo Public Library" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -7000,6 +7002,11 @@ const TABLE_TREATS = {
     ["🍸", "Two Moscow Mules", "the Crown's other claim to fame, clinking across the two-top"],
     ["🍺", "A round for the social hour", "8–10 p.m. is food, drinks, games and music in a relaxed room — the beat is already loaded"],
   ],
+  library: [
+    ["📖", "Two books, one card", "a FREE library card lends up to 150 items — books to ice skates — and fines are gone for good"],
+    ["💿", "A CD and a vinyl, side by side", "the AV wall lends CDs, DVDs and vinyl — even Daisy books for blind and low-vision patrons"],
+    ["🔖", "A three-week stack, renewed together", "loans run 3 weeks and renewals are easy — at any desk or online"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7212,6 +7219,7 @@ Object.assign(ROOM_LIVE, {
   loloan: () => tableSeatArt("loloan"),
   wordsworth: () => tableSeatArt("wordsworth"),
   crown: () => tableSeatArt("crown"),
+  library: () => tableSeatArt("library"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });

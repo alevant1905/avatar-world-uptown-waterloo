@@ -431,6 +431,7 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
             toast("☎️ The pay phone rings twice for nobody. Some things are worth keeping.");
           }
         } },
+      { x: 207, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("library") },
       { x: 245, emoji: "🪪", label: st.done.wplCard ? "Show your library card" : "Get a FREE library card", fn: () => {
           st.done.wplCard ? wplBagModal() : wplCardCeremony();
         } },
