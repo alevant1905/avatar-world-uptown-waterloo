@@ -6654,6 +6654,7 @@ const TABLE_MATES = [
   [2, "the Square regular"],
   [6, "the paperboy"],
   [8, "the morning jogger"],
+  [7, "the Albert St bandmate"],
 ];
 
 function tableSeat() {
