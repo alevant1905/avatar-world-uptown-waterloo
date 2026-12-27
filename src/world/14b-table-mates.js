@@ -227,6 +227,22 @@ const TABLE_GREETINGS = {
     "Rest day! Legs feel like noodles in the best way.",
     "The boardwalk was empty at dawn. Just me, the geese, and one very opinionated heron.",
     "I run first, I sit second, I scoop third. That's the order of operations."],
+  7: ["Just came from sound check — the gazebo echo is still in my headphones. Perfect place to sit.",
+    "Three originals ready, two and a half. The half is the one that needs a bridge.",
+    "Busker Carnival season makes me want to play on every corner. This table is the cool-down.",
+    "Sorry if I'm humming — it's not nerves, it's the setlist."],
+  9: ["The kettle's just boiled back at the office — at a two-top, I offer the whole pot of conversation.",
+    "New thought: every backyard is a laboratory. And every two-top, it turns out, is a field site.",
+    "My office is third floor, Science Building — but this table has the better view.",
+    "I brought two hypotheses to this table and forgot which was which. The kettle can sort it out."],
+  10: ["Just left a quiet study room on the third floor — my brain needed a two-top more than another chapter.",
+    "The Hawk Shop hoodie debate is still open. Sit with me and cast the deciding vote.",
+    "We all waited for the elevator together — DAWB solidarity. Now this: a table, and no floors to climb.",
+    "Comm Studies said 3-134. My break said otherwise. The break won."],
+  0: ["Just off the porch at 85 — best porch on the street, but I needed a change of view.",
+    "Albert Street is one of the loveliest streets in Uptown — I say it every day and it's still true.",
+    "Carnegie Green's gazebo is calling for a picnic. I'm answering from a two-top instead. Close enough.",
+    "You're my favourite reason to leave the porch. Don't tell the pigeons."],
 };
 
 /* the song that lands on the table — Uptown's jukeboxes, playlists and corners */
@@ -625,7 +641,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
-  tableChatN = 0; tableWatchN = 0; tableTipN = 0; tableSongN = 0; tablePhotoN = 0; /* each sitting gets its own playlist and album */
+  tableChatN = 0; tableWatchN = 0; tableTipN = 0; tableSongN = 0; tablePhotoN = 0; tableGreetN = 0; /* each sitting gets its own playlist, album and first hello */
   st.done["tableVisit_" + id] = true;
   /* the completionist hook: every two-top in Uptown has had you at its table */
   const regular = !st.done.tableRegular && Object.keys(TABLE_SPOTS).every((r) => st.done["tableVisit_" + r]);
