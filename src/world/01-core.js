@@ -43,6 +43,7 @@
     { id: "poppy", x: 20180, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
     { id: "caesar1858", x: 5724, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
     { id: "bell", x: 15820, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
+    { x: 14680, icon: "📌", label: "Read the community bulletin board", game: "bulletin" }, /* round 71: a board, not a door — no id, no passport stamp */
     { id: "triad", x: 16710, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
     { id: "laureltrail", x: 29130, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
     { id: "oldfirehall", x: 19770, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },

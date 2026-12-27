@@ -43,6 +43,7 @@
     { id: "poppy", x: 20180, icon: "🥯", label: "Poppy's Bagel & Bakery — 35 King St N", game: "poppy" },
     { id: "caesar1858", x: 5724, icon: "🍹", label: "1858 Caesar Bar — 90 King St N", game: "caesar1858" },
     { id: "bell", x: 15820, icon: "🔔", label: "The Waterloo Bell — Bell for Kepler · Public Square", game: "bell" },
+    { x: 14680, icon: "📌", label: "Read the community bulletin board", game: "bulletin" }, /* round 71: a board, not a door — no id, no passport stamp */
     { id: "triad", x: 16710, icon: "🕯️", label: "Triad: Dual, Interface & Reunited — Ann Roberts, 1981 · MISSING", game: "triad" },
     { id: "laureltrail", x: 29130, icon: "🥾", label: "Laurel Trail Trailhead — 8 km along Laurel Creek", game: "laureltrail" },
     { id: "oldfirehall", x: 19770, icon: "🍨", label: "Old Firehall Dessert Café — 35 King St N", game: "oldfirehall" },
@@ -4544,10 +4545,41 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
+  }
+
+  /* ---------------- round 71: the community bulletin board on Public Square ----------------
+     what's on around town, in the town's own words — every line from what the town already says */
+  const BULLETIN = [
+    "🎷 Summer on the Square: the Uptown Waterloo Jazz Festival and the Busker Carnival — every summer the Square hosts both, and the whole town turns out.",
+    "⛸️ When Winterloo arrives, the Square becomes a skating rink — skates, cocoa, and the whole town waving at each other. That's the whole recipe.",
+    "🥮 Seven Shores is community-owned and bakes sticky buns in-house every day. They sold out in twenty minutes once. Shocking!",
+    "🍅 The Farmers' Market tomato pyramids are 'for admiring,' the vendors say. 'But yes.'",
+    "🍗 Morty's tosses its wings in twelve house sauces — Mild through Cajun Wet — and in 2000 the whole community moved the pub some 300 steps up King Street.",
+    "🍺 Ethel's: Sunday Night Trivia 7–9 with Randy, pulled pork special from 5, and Turk & The Hobbits play live every Wednesday 7:30–10:30.",
+    "🍸 The Roost runs trivia at 8 — teams of 2–6, bar tabs on the line. The 1871 hillside leans in to listen.",
+    "🍹 Caesar 1858: Trivia Wednesday at 7 for gift cards — and Wing Wednesday arrives with free glassware.",
+    "🚊 The ION connects Uptown Waterloo to the rest of the region — jump aboard and anywhere in Waterloo Region is a ride away.",
+    "🌳 Waterloo Park is the jewel of the city: the Silver Lake boardwalk, an accessible playground, and a splash pad that runs all summer.",
+  ];
+  let bulletinN = 0; /* session only — the board re-pins itself on every read */
+  function openBulletin() {
+    const st = GameAPI.state;
+    /* winter talks about the rink first — the board reads the weather */
+    const pool = st.winter ? [BULLETIN[1]].concat(BULLETIN.filter((_, i) => i !== 1)) : BULLETIN;
+    const pins = [0, 1, 2].map((k) => pool[(bulletinN * 3 + k) % pool.length]);
+    if (st.winter) pins[0] = BULLETIN[1]; /* the rink always takes the top pin in Winterloo */
+    bulletinN++;
+    showModal(`<div class="result"><div class="big-emoji">📌</div>
+      <h2>The Community Bulletin Board</h2>
+      <p class="mini-sub">Pinned by the town, for the town. Three fresh pins every read — walk back for more.</p>
+      ${pins.map((p) => `<p style="margin:8px 0;text-align:left">${p}</p>`).join("")}
+      <div style="height:10px"></div>
+      <button class="big-btn" id="rok">See you on the Square!</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
