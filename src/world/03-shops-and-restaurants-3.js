@@ -68,6 +68,7 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 450, emoji: "🛋️", label: "Take a booth", fn: () => {
           toast("🛋️ Elegant booths and button-tufted banquettes, seats around 40 — with a well-placed window over the kitchen, and the <b>Map Room</b> upstairs for private parties (reservations &amp; menu consultation in advance). Dinner from 5 p.m.; the bar runs till 1 a.m. Friday &amp; Saturday.");
         } },
+      { x: 498, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("loloan") },
       { x: 560, emoji: "🍳", label: "Watch the kitchen pass", fn: () => {
           toast("🍳 Through the window: <b>Ikan Bakar</b> — fish marinated in aromatic spice paste, grilled in banana leaf, jasmine rice and sambal tomat — plus ngo hiang, chạo tôm on sugarcane, okoy fritters and the dark toasted-coconut Sop Kambing. Heat and flavour in equal parts, the way the warungs do it.");
         } },

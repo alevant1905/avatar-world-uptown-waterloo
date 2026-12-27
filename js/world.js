@@ -1150,6 +1150,7 @@
       { x: 450, emoji: "🛋️", label: "Take a booth", fn: () => {
           toast("🛋️ Elegant booths and button-tufted banquettes, seats around 40 — with a well-placed window over the kitchen, and the <b>Map Room</b> upstairs for private parties (reservations &amp; menu consultation in advance). Dinner from 5 p.m.; the bar runs till 1 a.m. Friday &amp; Saturday.");
         } },
+      { x: 498, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("loloan") },
       { x: 560, emoji: "🍳", label: "Watch the kitchen pass", fn: () => {
           toast("🍳 Through the window: <b>Ikan Bakar</b> — fish marinated in aromatic spice paste, grilled in banana leaf, jasmine rice and sambal tomat — plus ngo hiang, chạo tôm on sugarcane, okoy fritters and the dark toasted-coconut Sop Kambing. Heat and flavour in equal parts, the way the warungs do it.");
         } },
@@ -6632,6 +6633,7 @@ const TABLE_SPOTS = {
   madras: { playerX: 131, mateX: 292, depth: 0.7, place: "Madras Social" },
   rosies: { playerX: 585, mateX: 680, depth: 0.75, place: "Rosie's Burgers" },
   plutus: { playerX: 395, mateX: 488, depth: 0.7, place: "Plutus Greek" },
+  loloan: { playerX: 452, mateX: 543, depth: 0.8, place: "Loloan Lobby Bar" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6979,6 +6981,11 @@ const TABLE_TREATS = {
     ["🫓", "Hand-folded spanakopita, shared", "folded this morning, with premium cow & goat feta — the pita is four simple ingredients, no shortcuts"],
     ["🧃", "Two in-house juices", "reviewers say unlike anything they've tried before, in a good way"],
   ],
+  loloan: [
+    ["🍸", "Butterfly Pea Martini, two glasses", "it turns blue to violet with the lychee sidecar — and 'Ingat' means take care"],
+    ["🍜", "Pho Thoi Trang, split", "bourbon, pho spices, nam plaa, Thai basil and bird's eye chili — a postcard from the Metropole, Hanoi"],
+    ["🦪", "Oyster Sunday, a dozen", "nam jims and a bottle of prosecco — 'Sundays are better with oysters and bubbly'"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7098,7 +7105,7 @@ function tableTakeSeat(id, seed) {
   }
   heartBurst(inside.px, IFEET - 120);
   sfx.hit();
-  if (regular) setTimeout(() => { addCoins(5); toast("🪙 UPTOWN REGULAR — every two-top in Uptown has had you at its table, from Seven Shores to Abe Erb. The whole street saves you a chair. +5 🪙"); }, 1600);
+  if (regular) setTimeout(() => { addCoins(5); toast("🪙 UPTOWN REGULAR — every two-top in Uptown has had you at its table, from the coffee shops to Loloan's candlelight. The whole street saves you a chair. +5 🪙"); }, 1600);
   tableHub(id);
 }
 
@@ -7188,6 +7195,7 @@ Object.assign(ROOM_LIVE, {
   madras: () => tableSeatArt("madras"),
   rosies: () => tableSeatArt("rosies"),
   plutus: () => tableSeatArt("plutus"),
+  loloan: () => tableSeatArt("loloan"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
