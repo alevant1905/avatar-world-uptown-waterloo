@@ -80,6 +80,30 @@ const TABLE_CHATS = {
 let tableChatN = 0; /* chats this sitting — every third one earns a tip */
 let tableWatchN = 0; /* street-watching turns this sitting */
 let tablePhotoN = 0; /* photos taken this session */
+let tableSongN = 0; /* song requests this session */
+
+/* the song that lands on the table — Uptown's jukeboxes, playlists and corners */
+const TABLE_SONGS = [
+  "The jukebox clicks over to side B — a swingy standard from the Huether's tea-radio era. The whole cafe sways.",
+  "Someone requests the sticky bun song. It's just humming, but it catches on.",
+  "A Laurel Trail walkers' anthem — the window-seat regulars tap the table in time.",
+  "The playlist drifts into busker-carnival territory; your mate starts the chorus without knowing the words.",
+  "Jazz Room keys wander into the speakers — for one song, the cafe is a stage.",
+  "A used 45 from Rebel's crate spins — loved, and somehow perfect for two coffees.",
+  "The jukebox takes a request and gives back something older and kinder. Nobody asks for it again.",
+  "Mid-sip the song shifts to waltz time. Two chairs keep time with one foot each.",
+];
+
+function tableSong(id) {
+  const st = GameAPI.state;
+  const line = TABLE_SONGS[tableSongN % TABLE_SONGS.length];
+  tableSongN++;
+  toast(`🎵 Request granted at ${TABLE_SPOTS[id].place}: ${line}`);
+  heartBurst(inside.px, IFEET - 120);
+  beep(392, 0.06, "triangle"); beep(494, 0.07, "triangle", 0.04, 0.06); beep(587, 0.08, "triangle", 0.03, 0.12);
+  const flag = "tableSong_" + id;
+  if (!st.done[flag]) { st.done[flag] = true; GameAPI.save(); setTimeout(() => addCoins(1), 1200); }
+}
 
 /* the caption card for a table photo */
 const TABLE_PHOTO_CAPTIONS = [
@@ -293,6 +317,8 @@ function tableHub(id) {
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-photo">📸 Take a table photo</button>
     <div style="height:8px"></div>
+    <button class="big-btn" id="tth-song">🎵 Request a song</button>
+    <div style="height:8px"></div>
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -312,6 +338,7 @@ function tableHub(id) {
   $("#tth-treat").addEventListener("click", () => tableTreatModal(id));
   $("#tth-watch").addEventListener("click", () => tableWatch(id));
   $("#tth-photo").addEventListener("click", () => tablePhoto(id));
+  $("#tth-song").addEventListener("click", () => tableSong(id));
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
     tableChatN = 0;
