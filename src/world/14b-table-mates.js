@@ -108,6 +108,26 @@ function openPostcardSend(f) {
   $("#pcback").addEventListener("click", openPhotoAlbum);
 }
 
+/* round 69: the rec-room postcard wall — every sent postcard, framed and hung at 85 Albert St */
+function openPostcardWall() {
+  const st = GameAPI.state;
+  const sent = st.sentPostcards || {};
+  const ids = PHOTO_SPOTS.filter((f) => sent[f.id]).map((f) => f.id);
+  const rows = ids.length
+    ? ids.map((id) => {
+        const f = PHOTO_SPOTS.find((q) => q.id === id);
+        return `<p style="margin:8px 0;display:flex;gap:10px;align-items:center">${postcardSvg(id)}<span style="text-align:left"><b>${f.title}</b><br><span class="mini-sub">✉️ "${pcEsc(sent[id])}"</span></span></p>`;
+      }).join("")
+    : `<p class="mini-sub">The wall is waiting for its first postcard. Take a photo somewhere on the loop, then write on the back and send it — it hangs right here.</p>`;
+  showModal(`<div class="result"><div class="big-emoji">🖼️✉️</div>
+    <h2>The Postcard Wall</h2>
+    <p class="mini-sub">Framed and hung in the rec room: ${ids.length} postcard${ids.length === 1 ? "" : "s"} from Uptown Waterloo, sent with love.</p>
+    <div style="max-height:300px;overflow-y:auto;text-align:left">${rows}</div>
+    <div style="height:10px"></div>
+    <button class="big-btn" id="rok">Back to game night</button></div>`);
+  $("#rok").addEventListener("click", closeModal);
+}
+
 /* round 46: the photo album — every photo op on the walk, at a glance (⋯ More → Album).
    Undiscovered spots stay a secret: the album says 'somewhere on the loop', never where. */
 function openPhotoAlbum() {

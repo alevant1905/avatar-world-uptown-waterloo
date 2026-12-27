@@ -5774,6 +5774,7 @@
       return [
         ifDoor("Back up to the main floor"),
         { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => { toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no."); heartBurst(inside.px, IFEET - 120); } },
+        { x: 210, emoji: "🖼️", label: "Admire the postcard wall", fn: openPostcardWall }, /* round 69: every sent postcard, framed */
         { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => { toast("🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair."); beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); } },
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => { toast("🕹️ HIGH SCORE at the arcade cabinet: you. The whole family pretends to be surprised. Nobody beats you twice."); beep(700, 0.06, "square"); beep(880, 0.08, "square", 0.05, 0.07); } },
         { x: 450, emoji: "🥤", label: "Raid the mini fridge", fn: () => {
@@ -6910,6 +6911,26 @@ function openPostcardSend(f) {
     toast(`✉️ Postcard sent — "${st.sentPostcards[f.id]}" — to someone who should see Uptown too.`);
   });
   $("#pcback").addEventListener("click", openPhotoAlbum);
+}
+
+/* round 69: the rec-room postcard wall — every sent postcard, framed and hung at 85 Albert St */
+function openPostcardWall() {
+  const st = GameAPI.state;
+  const sent = st.sentPostcards || {};
+  const ids = PHOTO_SPOTS.filter((f) => sent[f.id]).map((f) => f.id);
+  const rows = ids.length
+    ? ids.map((id) => {
+        const f = PHOTO_SPOTS.find((q) => q.id === id);
+        return `<p style="margin:8px 0;display:flex;gap:10px;align-items:center">${postcardSvg(id)}<span style="text-align:left"><b>${f.title}</b><br><span class="mini-sub">✉️ "${pcEsc(sent[id])}"</span></span></p>`;
+      }).join("")
+    : `<p class="mini-sub">The wall is waiting for its first postcard. Take a photo somewhere on the loop, then write on the back and send it — it hangs right here.</p>`;
+  showModal(`<div class="result"><div class="big-emoji">🖼️✉️</div>
+    <h2>The Postcard Wall</h2>
+    <p class="mini-sub">Framed and hung in the rec room: ${ids.length} postcard${ids.length === 1 ? "" : "s"} from Uptown Waterloo, sent with love.</p>
+    <div style="max-height:300px;overflow-y:auto;text-align:left">${rows}</div>
+    <div style="height:10px"></div>
+    <button class="big-btn" id="rok">Back to game night</button></div>`);
+  $("#rok").addEventListener("click", closeModal);
 }
 
 /* round 46: the photo album — every photo op on the walk, at a glance (⋯ More → Album).

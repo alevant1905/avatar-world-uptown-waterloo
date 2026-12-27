@@ -445,6 +445,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       return [
         ifDoor("Back up to the main floor"),
         { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => { toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no."); heartBurst(inside.px, IFEET - 120); } },
+        { x: 210, emoji: "🖼️", label: "Admire the postcard wall", fn: openPostcardWall }, /* round 69: every sent postcard, framed */
         { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => { toast("🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair."); beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); } },
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => { toast("🕹️ HIGH SCORE at the arcade cabinet: you. The whole family pretends to be surprised. Nobody beats you twice."); beep(700, 0.06, "square"); beep(880, 0.08, "square", 0.05, 0.07); } },
         { x: 450, emoji: "🥤", label: "Raid the mini fridge", fn: () => {
