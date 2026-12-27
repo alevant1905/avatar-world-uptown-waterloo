@@ -99,6 +99,7 @@
             sfx.hit();
           }
         } },
+      { x: 577, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("fourall") },
       { x: 640, emoji: "🌈", label: "Build a topping combo", fn: () => {
           toast("🌈 Sprinkles, chocolate chips, Oreo crumble, butterscotch… the toppings bar is where ice cream personalities are made.");
           heartBurst(inside.px, IFEET - 120);

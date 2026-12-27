@@ -22,6 +22,7 @@ const TABLE_SPOTS = {
   caesar1858: { playerX: 581, mateX: 670, depth: 1.5, place: "1858 Caesar Bar" },
   watami: { playerX: 563, mateX: 660, depth: 1.05, place: "Watami Sushi" },
   daldongnae: { playerX: 555, mateX: 650, depth: 1.15, place: "Daldongnae" },
+  fourall: { playerX: 530, mateX: 623, depth: 0.8, place: "Four All Ice Cream" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -344,6 +345,11 @@ const TABLE_TREATS = {
     ["🥩", "The signature LA galbi", "sweet-marinated short rib — grilled fast and gone fast"],
     ["🌽", "Corn cheese, shared", "sweet corn and melted cheese bubbling around the grill — people write poems about this"],
   ],
+  fourall: [
+    ["🍦", "Fill Your Box, split two ways", "if you can't choose just one — that's what the box is for, and what the two-top is for"],
+    ["🍨", "A sundae, two spoons", "cones, sundaes and mini cups lined up like tiny soldiers in the case"],
+    ["📜", "The 21-flavour board debate", "Salted Caramel Swirl vs Saturday Morning Cartoons — one vote each, the two-top settles it"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -548,4 +554,5 @@ Object.assign(ROOM_LIVE, {
   watami: () => tableSeatArt("watami"),
   /* Daldongnae keeps its live grill — the two-top mate joins it */
   daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>` + tableSeatArt("daldongnae"),
+  fourall: () => tableSeatArt("fourall"),
 });
