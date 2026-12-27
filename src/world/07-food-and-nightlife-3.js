@@ -19,6 +19,7 @@
           if (!st.done.abeFood) { st.done.abeFood = true; GameAPI.save(); addCoins(1); }
           toast("🍔 The Big Abe — double smash, American cheese, bacon-onion jam and Abe sauce. Big, messy, and worth every bite. $23.95 with house-cut fries. +1 🪙");
         } },
+      { x: 573, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("abeerb") },
       { x: 655, emoji: "🎯", label: "Read the what's-on board", fn: () => {
           if (!st.done.abeBoard) { st.done.abeBoard = true; GameAPI.save(); addCoins(1); }
           toast("🎯 Trivia every Thursday at 8 pm (come as a team or form one at the bar) — and happy hour weekdays 3–5 plus after 9 pm in Waterloo: $2 off drafts, cocktails and apps. +1 🪙");

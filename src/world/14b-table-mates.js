@@ -16,6 +16,7 @@ const TABLE_SPOTS = {
   midnightrun: { playerX: 173, mateX: 270, depth: 0.85, place: "Midnight Run" },
   roost: { playerX: 163, mateX: 263, depth: 1.9, place: "the Roost" },
   oldfirehall: { playerX: 602, mateX: 698, depth: 2.1, place: "Old Firehall" },
+  abeerb: { playerX: 529, mateX: 617, depth: 2.3, place: "Abe Erb" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -292,6 +293,11 @@ const TABLE_TREATS = {
     ["🍪", "A cookie sandwich, split", "$10.99 of architecture — ice cream between two baked plates"],
     ["🥤", "The Unicorn — Tall, Dark & Handsome", "the signature shake, $7.99, two straws"],
   ],
+  abeerb: [
+    ["🍺", "A flight of the six house beers", "Abe Light through Malt Maverick — one of each, side by side"],
+    ["🎯", "A game in the games room", "pool, darts, foosball, cornhole, crokinole — the two-top is the penalty box"],
+    ["🍻", "Happy hour, weekdays 3–5 and after 9", "$2 off drafts, cocktails and apps — the whole room leans in"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -481,4 +487,5 @@ Object.assign(ROOM_LIVE, {
   midnightrun: () => tableSeatArt("midnightrun"),
   roost: () => tableSeatArt("roost"),
   oldfirehall: () => tableSeatArt("oldfirehall"),
+  abeerb: () => tableSeatArt("abeerb"),
 });
