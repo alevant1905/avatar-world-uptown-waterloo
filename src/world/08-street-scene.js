@@ -232,6 +232,56 @@
       again: "Your balloon bobbs happily. Traffic would pay good money for this energy." },
   ];
 
+  /* ---------------- round 41: the photo walk — photo-op zones along the whole loop ---------------- */
+  const PHOTO_SPOTS = [
+    { id: "gazebo", x: 1280, icon: "📸", label: "Photo op — the Carnegie Green gazebo",
+      title: "The gazebo pose",
+      text: "You strike a pose under the Carnegie Green gazebo. The whole green is built for echoes and picnics — this photo is both, in one frame.",
+      again: "The gazebo holds its pose. The echo does too." },
+    { id: "dawb", x: 3150, icon: "📸", label: "Photo op — outside the DAWB",
+      title: "Purple and gold, standing",
+      text: "Photo outside the DAWB: five floors, quiet study rooms from 3 to 5, and a Hawk Shop hoodie wave in the concourse window. Laurier purple, forever.",
+      again: "The DAWB stands at attention. The study rooms approve." },
+    { id: "huether", x: 21750, icon: "📸", label: "Photo op — under the Huether bell",
+      title: "Under the bell",
+      text: "You tip your hat under the old Huether bell — it chimes the hour over King Street, and this photo is the only one that heard it first.",
+      again: "The bell chimes. You wave. It counts that as a hello." },
+    { id: "logschool", x: 25120, icon: "📸", label: "Photo op — the 1820 Log Schoolhouse",
+      title: "Older than King Street",
+      text: "Photo in front of the 1820 Log Schoolhouse — older than every building on King Street combined. It holds still for the camera, like it has all the time in the world. (It does.)",
+      again: "The log schoolhouse creaks — that's logspeak for 'again?'" },
+    { id: "boardwalk", x: 26980, icon: "📸", label: "Photo op — the Silver Lake boardwalk",
+      title: "Lake hour",
+      text: "Boardwalk photo: Silver Lake, a dignified duck, and you mid-wave. The geese with strong opinions have declined to comment.",
+      again: "The ducks pose again. One of them is now, technically, a model." },
+    { id: "mural", x: 29460, icon: "📸", label: "Photo op — the Laurel mural",
+      title: "In the art now",
+      text: "You step into the Laurel mural for a photo — the kid who painted a tiny you into the corner finally gets to meet you. You both try to look cool.",
+      again: "Tiny-you waves from the wall. Big-you waves back." },
+  ];
+
+  function doPhoto(f) {
+    const st = GameAPI.state;
+    const key = "shot" + f.id;
+    if (st.done[key]) { toast(`${f.icon} ${f.again}`); sfx.hit(); return; }
+    st.done[key] = true; GameAPI.save();
+    sfx.hit();
+    heartBurst(f.x, FEET - 110);
+    addCoins(1);
+    const n = PHOTO_SPOTS.filter((q) => st.done["shot" + q.id]).length;
+    const complete = n === PHOTO_SPOTS.length;
+    if (complete && !st.done.photoWalk) {
+      st.done.photoWalk = true; GameAPI.save();
+      setTimeout(() => { addCoins(5); toast("📸 PHOTO WALK COMPLETE — every photo op in Uptown has your camera in it. The whole street poses. +5 🪙"); }, 1400);
+    }
+    showModal(`<div class="result"><div class="big-emoji">📸</div>
+      <h2>${f.title}</h2>
+      <p>${f.text}</p>
+      <p class="mini-sub">📸 Photo walk ${n}/${PHOTO_SPOTS.length} — and +1 🪙 for the film</p>
+      <button class="big-btn" id="rok">${complete ? "See the whole street pose!" : "Keep walking"}</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function doFind(f) {
     const st = GameAPI.state;
     const key = "find" + f.id;

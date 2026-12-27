@@ -87,6 +87,7 @@
     for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58 && d < bd) { bd = d; best = { kind: "quest", o: q }; } }
     NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46 && d < bd) { bd = d; best = { kind: "npc", o: n, i }; } });
     for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44 && d < bd) { bd = d; best = { kind: "find", o: f }; } }
+    for (const p of PHOTO_SPOTS) { const d = Math.abs(player.x - p.x); if (d < 44 && d < bd) { bd = d; best = { kind: "photo", o: p }; } }
     if (GameAPI.state.pet) {
       const d = Math.abs(player.x - dogX);
       if (d < 46 && d < bd) { bd = d; best = { kind: "dog" }; }
@@ -614,7 +615,7 @@
     const pr = $("#prompt");
     let label = null;
     if (allNear.length >= 2) label = `${entryLabel(allNear[0])} + ${allNear.length - 1} more — press E`;
-    else if (near) label = near.kind === "spot" || near.kind === "quest" || near.kind === "find"
+    else if (near) label = near.kind === "spot" || near.kind === "quest" || near.kind === "find" || near.kind === "photo"
       ? `${near.o.icon} ${near.o.label} — press E`
       : near.kind === "npc"
         ? `${near.o.emoji} ${near.o.name ? "Talk to " + near.o.name : "Talk"} — press E`
@@ -667,6 +668,7 @@
   function doEntry(e) {
     if (e.kind === "quest") { handleQuest(e.o.qid); return; }
     if (e.kind === "find") { doFind(e.o); return; }
+    if (e.kind === "photo") { doPhoto(e.o); return; }
     if (e.kind === "npc") { talkToNpc(e.i); return; }
     openSpot(e.o);
   }
@@ -687,6 +689,7 @@
     for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
     NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
     for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
+    for (const p of PHOTO_SPOTS) { const d = Math.abs(player.x - p.x); if (d < 44) out.push({ kind: "photo", o: p, d }); }
     out.sort((a, b) => a.d - b.d);
     return out;
   }
