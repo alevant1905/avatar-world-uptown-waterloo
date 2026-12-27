@@ -15,6 +15,7 @@
         toast("🥐 Croissant, muffin or cookie — oven-warmed if you ask nicely. The barista slides the case tray toward you.");
         heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
       }),
+      spot(565, "🫖", "Share this two-top", () => shareTable("starbucks")),
       spot(645, "☕", "Order a Flat White", () => {
         if (!st.done.sbuxOrder) {
           st.done.sbuxOrder = true; GameAPI.save();

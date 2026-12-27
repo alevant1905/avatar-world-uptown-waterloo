@@ -6625,6 +6625,7 @@ const TABLE_SPOTS = {
   watami: { playerX: 563, mateX: 660, depth: 1.05, place: "Watami Sushi" },
   daldongnae: { playerX: 555, mateX: 650, depth: 1.15, place: "Daldongnae" },
   fourall: { playerX: 530, mateX: 623, depth: 0.8, place: "Four All Ice Cream" },
+  starbucks: { playerX: 518, mateX: 606, depth: 0.8, place: "Starbucks" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6952,6 +6953,11 @@ const TABLE_TREATS = {
     ["🍨", "A sundae, two spoons", "cones, sundaes and mini cups lined up like tiny soldiers in the case"],
     ["📜", "The 21-flavour board debate", "Salted Caramel Swirl vs Saturday Morning Cartoons — one vote each, the two-top settles it"],
   ],
+  starbucks: [
+    ["☕", "Two Flat Whites, one name misspelled", "two ristretto shots, silky steamed milk — 'the usual', as is tradition"],
+    ["🥐", "The bakery case, split", "croissant, muffin or cookie — oven-warmed if you ask nicely"],
+    ["🍺", "A Nitro Cold Brew, poured together", "cascading, creamy, zero dairy — watch the foam settle into the famous wave"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7157,6 +7163,7 @@ Object.assign(ROOM_LIVE, {
   /* Daldongnae keeps its live grill — the two-top mate joins it */
   daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>` + tableSeatArt("daldongnae"),
   fourall: () => tableSeatArt("fourall"),
+  starbucks: () => tableSeatArt("starbucks"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -7174,6 +7181,7 @@ Object.assign(ROOM_LIVE, {
         toast("🥐 Croissant, muffin or cookie — oven-warmed if you ask nicely. The barista slides the case tray toward you.");
         heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
       }),
+      spot(565, "🫖", "Share this two-top", () => shareTable("starbucks")),
       spot(645, "☕", "Order a Flat White", () => {
         if (!st.done.sbuxOrder) {
           st.done.sbuxOrder = true; GameAPI.save();
