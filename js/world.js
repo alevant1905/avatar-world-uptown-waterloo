@@ -9383,6 +9383,32 @@ Object.assign(ROOM_LIVE, {
           <button class="big-btn" id="rok">Back to the stroll!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
+      /* round 74: the Uptown Storybook — eight chapters of town history, each one unlocked
+         by visiting the place it tells about (the passport already knows who has been where) */
+      const STORY_CHAPTERS = [
+        { need: "mill", where: "the Grist Mill", icon: "🌾", t: "Erb's Mill — 1806 & 1816", text: "Abraham Erb settled here in 1806 and built the mill in 1816 — Waterloo's first industry. Farmers came from miles around for the flour. The mill on Caroline Street is the 1997 replica; the story is the original." },
+        { need: "logschool", where: "the Log Schoolhouse", icon: "🛖", t: "The Log Schoolhouse — 1820", text: "Older than every building on King Street combined, the 1820 log schoolhouse holds still for the camera like it has all the time in the world. It does." },
+        { need: "roost", where: "the Roost", icon: "🍸", t: "The House on the Hill — 1871", text: "Banked into the hillside behind it, the 1871 house started as a private residence — a now-rare example in Waterloo. It wore a Fáilte Irish Pub hat in 1998, and today the Roost keeps its trivia nights humming." },
+        { need: "carnegie", where: "the Carnegie", icon: "🏛️", t: "The Carnegie — 1905", text: "Built in 1905 at 40 Albert St, with Moogk stained glass inside. The library moved on in 1966; since 1990 the building has been Habitat for Humanity Canada's head office. The gazebo's echo reaches even here." },
+        { need: "hotel", where: "the Huether Hotel", icon: "🏨", t: "The Huether — 59 King St N", text: "The old Huether bell still chimes the hour over King Street — night owls and early risers both look up. Inside, the Jazz Room keeps the season running." },
+        { need: "mortys", where: "Morty's Pub", icon: "🍗", t: "The Pub That Moved — 2000", text: "On July 27, 2000, movers weren't in the budget — so the whole community moved Morty's tables some 300 steps up King Street. Twelve house sauces, Mild through Cajun Wet, came along." },
+        { need: "triad", where: "the Triad plinth", icon: "🕯️", t: "Triad — 1981", text: "Dual, Interface & Reunited by Ann Roberts, 1981. The plinth on King Street stands empty, and at night the candles glow soft and gold. The whole street keeps a light on for Triad." },
+        { need: "fish", where: "the Silver Lake dock", icon: "🌳", t: "The Jewel — Waterloo Park", text: "Waterloo Park is called the jewel of the city: Silver Lake with its boardwalk, an accessible playground, a splash pad in summer — and ducks in an orderly queue. The geese have strong opinions." },
+      ];
+      function openStorybook() {
+        const st = GameAPI.state;
+        const pass = st.passport || [];
+        const open = STORY_CHAPTERS.filter((c) => pass.includes(c.need)).length;
+        const rows = STORY_CHAPTERS.map((c) => pass.includes(c.need)
+          ? `<div class="trophy-row earned">${c.icon} <b>${c.t}</b><span>${c.text}</span></div>`
+          : `<div class="trophy-row">🔒 <b>???</b><span>Visit ${c.where} to read this chapter.</span></div>`).join("");
+        showModal(`<h2>📕 The Uptown Storybook</h2>
+          <p class="mini-sub">Chapters read: ${open}/${STORY_CHAPTERS.length} — every chapter unlocks by visiting the place it tells about. The town remembers, and so does the passport.</p>
+          ${rows}
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Back to the street</button>`);
+        $("#rok").addEventListener("click", closeModal);
+      }
       if (!window.__uptownWired) {
         window.__uptownWired = true;
         $("#modal-x").onclick = closeModal;
@@ -9394,6 +9420,7 @@ Object.assign(ROOM_LIVE, {
         $("#btn-tablepassport").addEventListener("click", openTablePassport);
         $("#btn-photoalbum").addEventListener("click", openPhotoAlbum);
         $("#btn-guide").addEventListener("click", openGuide);
+        $("#btn-storybook").addEventListener("click", openStorybook);
         $("#btn-clock").addEventListener("click", () => {
           const st = GameAPI.state;
           st.clockOn = !st.clockOn; GameAPI.save();
