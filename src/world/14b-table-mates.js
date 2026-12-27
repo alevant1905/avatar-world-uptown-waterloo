@@ -91,7 +91,7 @@ function openPhotoAlbum() {
   }).join("");
   showModal(`<div class="result"><div class="big-emoji">📸📖</div>
     <h2>The Uptown Photo Album</h2>
-    <p class="mini-sub">Every photo op on the walk, from the Carnegie's 1905 front to the Laurel mural. ${shots}/${PHOTO_SPOTS.length} in the album${st.done.photoWalk ? " — and the whole street has posed with you." : "."}</p>
+    <p class="mini-sub">Every photo op on the walk, from the Carnegie's 1905 front to the Laurel mural. ${shots}/${PHOTO_SPOTS.length} in the album${shots ? ` — 🖼️ ${shots} postcard${shots === 1 ? "" : "s"} pinned` : ""}${st.done.photoWalk ? " — and the whole street has posed with you." : "."}</p>
     <div style="max-height:340px;overflow-y:auto;text-align:left">${rows}</div>
     <div style="height:10px"></div>
     <button class="big-btn" id="rok">Close the album</button></div>`);
