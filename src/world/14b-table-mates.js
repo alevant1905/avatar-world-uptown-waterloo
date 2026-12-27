@@ -241,9 +241,33 @@ const TABLE_SONGS = [
   "Mid-sip the song shifts to waltz time. Two chairs keep time with one foot each.",
 ];
 
+/* the request that fits the room — only where the room has a sound of its own */
+const TABLE_SONG_ROOMS = {
+  crown: [
+    "The request goes in on a Friday — THE WEEKLY with DJ T-Smoove & Isaac, and the dance floor votes last.",
+    "Saturday Social: DJ Whiteout on the decks. The two-top gets the warm-up track, and it's a good one.",
+  ],
+  jazzroom: [
+    "Doors at 6:30, two one-hour sets — the Grand River Jazz Society's season runs September to June. This request is the intermission.",
+    "Soul and R&B on select Thursdays, Sunday matinees — the request card goes in, and the Jazz Room keeps its promise.",
+  ],
+  ethels: [
+    "Live music every Wednesday, 7:30 to 10:30, on wing night — Turk & The Hobbits play every third Wednesday. This one's for them.",
+    "The neon came from Ethel's, the Eastside Detroit R&B & soul club — so the request leans soul. Obviously.",
+  ],
+  rebel: [
+    "The request goes into the SOUL & FOLK crate — the crew flips until something face-out says yes.",
+    "A jazz 45 leaves the crate face-out and walks itself to the listening station. Heads down, no talking.",
+  ],
+  roost: [
+    "The request lands somewhere between the 1871 hillside and the Fáilte era's Celtic bands — and the Roost hums along.",
+  ],
+};
+
 function tableSong(id) {
   const st = GameAPI.state;
-  const line = TABLE_SONGS[tableSongN % TABLE_SONGS.length];
+  const pool = (TABLE_SONG_ROOMS[id] || []).concat(TABLE_SONGS);
+  const line = pool[tableSongN % pool.length];
   tableSongN++;
   toast(`🎵 Request granted at ${TABLE_SPOTS[id].place}: ${line}`);
   heartBurst(inside.px, IFEET - 120);
@@ -585,7 +609,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
-  tableChatN = 0; tableWatchN = 0; tableTipN = 0;
+  tableChatN = 0; tableWatchN = 0; tableTipN = 0; tableSongN = 0; /* each sitting gets its own playlist */
   st.done["tableVisit_" + id] = true;
   /* the completionist hook: every two-top in Uptown has had you at its table */
   const regular = !st.done.tableRegular && Object.keys(TABLE_SPOTS).every((r) => st.done["tableVisit_" + r]);
