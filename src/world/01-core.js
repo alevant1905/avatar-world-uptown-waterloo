@@ -714,6 +714,8 @@
       "🏴‍☠️ Raider colours: red, yellow and black. Wear them to every game — and to every paint-off.",
       "🎭 Visual Arts, Drama, Media & Film, Music — four doors, one hallway, endless mess. That's the good kind.",
     ];
+    /* round 49: Stella notices an Artist's Beret */
+    if (GameAPI.state.unlocked.includes("artistBeret")) lines.unshift("🎨 Oh — a beret with a paintbrush tucked in! You came to the art room dressed for it. In my class that counts as a warm-up. The kettle's already on.");
     let li = 0;
     closeModal();
     showModal(`<div class="result"><div style="text-align:center">${stellaFig("wave", 150)}</div>

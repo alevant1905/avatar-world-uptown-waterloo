@@ -306,7 +306,7 @@
     showModal(`<div class="result"><div class="big-emoji">📸</div>
       <h2>${f.title}</h2>
       <p>${f.text}</p>
-      <p class="mini-sub">📸 Photo walk ${n}/${PHOTO_SPOTS.length} — and +1 🪙 for the film</p>
+      <p class="mini-sub">${st.unlocked.includes("uptownCamera") ? "📷 Shot through the Uptown Camera — " : ""}📸 Photo walk ${n}/${PHOTO_SPOTS.length} — and +1 🪙 for the film</p>
       <button class="big-btn" id="rok">${complete ? "See the whole street pose!" : "Keep walking"}</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }

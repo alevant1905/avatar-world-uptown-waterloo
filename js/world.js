@@ -714,6 +714,8 @@
       "🏴‍☠️ Raider colours: red, yellow and black. Wear them to every game — and to every paint-off.",
       "🎭 Visual Arts, Drama, Media & Film, Music — four doors, one hallway, endless mess. That's the good kind.",
     ];
+    /* round 49: Stella notices an Artist's Beret */
+    if (GameAPI.state.unlocked.includes("artistBeret")) lines.unshift("🎨 Oh — a beret with a paintbrush tucked in! You came to the art room dressed for it. In my class that counts as a warm-up. The kettle's already on.");
     let li = 0;
     closeModal();
     showModal(`<div class="result"><div style="text-align:center">${stellaFig("wave", 150)}</div>
@@ -3157,7 +3159,7 @@
     showModal(`<div class="result"><div class="big-emoji">📸</div>
       <h2>${f.title}</h2>
       <p>${f.text}</p>
-      <p class="mini-sub">📸 Photo walk ${n}/${PHOTO_SPOTS.length} — and +1 🪙 for the film</p>
+      <p class="mini-sub">${st.unlocked.includes("uptownCamera") ? "📷 Shot through the Uptown Camera — " : ""}📸 Photo walk ${n}/${PHOTO_SPOTS.length} — and +1 🪙 for the film</p>
       <button class="big-btn" id="rok">${complete ? "See the whole street pose!" : "Keep walking"}</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }
@@ -4096,6 +4098,8 @@
     { x: 17900, key: "momKingSSunset", text: "🌇 Golden hour on King Street South: the old brick holds the light a few minutes longer, like it's saving the best seat for itself." },
     { x: 24300, key: "momGardenRow", cond: (st) => !st.winter, text: "🌱 The community garden plots lean toward the sidewalk like sunflowers with opinions. A watering can makes the rounds; every plant gets its turn." },
     { x: 28200, key: "momLaurelHeron", cond: (st) => !st.winter, text: "🪶 A heron stands in the creek shallows on Laurel Trail — absolutely still, entirely unimpressed. You hold your breath out of respect. It nods. Probably." },
+    /* round 49: the wardrobe gets noticed on the fashion row */
+    { x: 14600, key: "momBeret", cond: (st) => st.unlocked.includes("artistBeret"), text: "🎨 A passing art kid stops dead on Willis Way: 'IS that a real beret?!' You tip it with two fingers. The beret acknowledges. All credit to the shops on fashion row." },
   ];
 
   function momentsWatch() {

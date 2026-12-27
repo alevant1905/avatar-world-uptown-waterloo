@@ -373,6 +373,8 @@
     { x: 17900, key: "momKingSSunset", text: "🌇 Golden hour on King Street South: the old brick holds the light a few minutes longer, like it's saving the best seat for itself." },
     { x: 24300, key: "momGardenRow", cond: (st) => !st.winter, text: "🌱 The community garden plots lean toward the sidewalk like sunflowers with opinions. A watering can makes the rounds; every plant gets its turn." },
     { x: 28200, key: "momLaurelHeron", cond: (st) => !st.winter, text: "🪶 A heron stands in the creek shallows on Laurel Trail — absolutely still, entirely unimpressed. You hold your breath out of respect. It nods. Probably." },
+    /* round 49: the wardrobe gets noticed on the fashion row */
+    { x: 14600, key: "momBeret", cond: (st) => st.unlocked.includes("artistBeret"), text: "🎨 A passing art kid stops dead on Willis Way: 'IS that a real beret?!' You tip it with two fingers. The beret acknowledges. All credit to the shops on fashion row." },
   ];
 
   function momentsWatch() {
