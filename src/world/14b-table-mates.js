@@ -103,9 +103,26 @@ function openPostcardSend(f) {
     st.sentPostcards[f.id] = msg.slice(0, 120);
     GameAPI.save(); sfx.hit();
     closeModal();
-    toast(`✉️ Postcard sent — "${st.sentPostcards[f.id]}" — to someone who should see Uptown too.`);
+    checkPostmaster(); /* round 70: the last postcard may open the trophy instead */
+    if (!st.done.postmaster) toast(`✉️ Postcard sent — "${st.sentPostcards[f.id]}" — to someone who should see Uptown too.`);
   });
   $("#pcback").addEventListener("click", openPhotoAlbum);
+}
+
+/* round 70: a postcard from every photo op in town — the mail pouch opens */
+function checkPostmaster() {
+  const st = GameAPI.state;
+  if (st.done.postmaster) return;
+  const sent = st.sentPostcards || {};
+  if (!PHOTO_SPOTS.every((f) => sent[f.id])) return;
+  markDone("postmaster");
+  addCoins(8);
+  confetti(); sfx.trophy();
+  showModal(`<div class="trophy"><div class="cup">📮</div>
+    <h2>THE POSTMASTER!</h2>
+    <p>Every photo op in Uptown Waterloo has a postcard on its way — ten little windows onto the town, all addressed with love. The rec-room wall at 85 Albert St hangs every one of them, and the mail pouch tips +8 🪙.</p>
+    <button class="big-btn" id="rok">To the post office!</button></div>`);
+  $("#rok").addEventListener("click", closeModal);
 }
 
 /* round 69: the rec-room postcard wall — every sent postcard, framed and hung at 85 Albert St */
@@ -134,6 +151,7 @@ function openPhotoAlbum() {
   const st = GameAPI.state;
   const shots = PHOTO_SPOTS.filter((f) => st.done["shot" + f.id]).length;
   const sent = st.sentPostcards || {};
+  const sentN = PHOTO_SPOTS.filter((f) => sent[f.id]).length; /* round 70: the sent tally in the header */
   const rows = PHOTO_SPOTS.map((f) => {
     const seen = st.done["shot" + f.id];
     /* round 60: a taken photo gets its postcard; the secret ones stay words.
@@ -144,7 +162,7 @@ function openPhotoAlbum() {
   }).join("");
   showModal(`<div class="result"><div class="big-emoji">📸📖</div>
     <h2>The Uptown Photo Album</h2>
-    <p class="mini-sub">Every photo op on the walk, from the Carnegie's 1905 front to the Laurel mural. ${shots}/${PHOTO_SPOTS.length} in the album${shots ? ` — 🖼️ ${shots} postcard${shots === 1 ? "" : "s"} pinned` : ""}${st.done.photoWalk ? " — and the whole street has posed with you." : "."}</p>
+    <p class="mini-sub">Every photo op on the walk, from the Carnegie's 1905 front to the Laurel mural. ${shots}/${PHOTO_SPOTS.length} in the album${shots ? ` — 🖼️ ${shots} postcard${shots === 1 ? "" : "s"} pinned` : ""}${sentN ? ` — ✉️ ${sentN}/${PHOTO_SPOTS.length} sent` : ""}${st.done.photoWalk ? " — and the whole street has posed with you." : "."}</p>
     <div style="max-height:340px;overflow-y:auto;text-align:left">${rows}</div>
     ${caseFileRows()}
     <div style="height:10px"></div>
