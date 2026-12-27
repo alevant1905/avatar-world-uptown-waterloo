@@ -157,25 +157,58 @@ const ROOST_TRIVIA = [
   { q: "How many house sauces does Morty's toss its wings in?", a: ["six", "twenty", "twelve"], c: 2, why: "Mild through Cajun Wet — all twelve, and the kitchen lets you split unevenly." },
   { q: "Since 1990, the 1905 Carnegie at 40 Albert St has been the head office of…", a: ["the Uptown Chamber", "Habitat for Humanity Canada", "the library board"], c: 1, why: "Habitat for Humanity Canada — the library moved on in 1966, and the gazebo kept echoing." },
 ];
+/* trivia runs at three tables — each host has its own night, its own questions, its own voice */
+const TRIVIA_EXTRA = {
+  ethels: [
+    { q: "Ethel's neon sign was rescued from which kind of club?", a: ["an Eastside Detroit R&B & soul club", "a Winnipeg hockey arena", "a Memphis blues hall"], c: 0, why: "The Eastside Detroit R&B & soul club was run by Ethel herself with an iron fist; it closed in the late '80s, and Glenn liberated the sign — and the name — shortly after." },
+    { q: "Who hosts Sunday Night Trivia at Ethel's?", a: ["Randy", "Glenn", "Turk"], c: 0, why: "Sunday Night Trivia, 7–9 pm, hosted by Randy — with a pulled pork special from 5 pm." },
+    { q: "Turk & The Hobbits play live at Ethel's…", a: ["every third Wednesday", "every Sunday", "every Friday"], c: 0, why: "Live music every Wednesday, 7:30–10:30 pm, on wing night." },
+  ],
+  caesar1858: [
+    { q: "Trivia Wednesday at Caesar 1858 is played for…", a: ["gift cards", "free glassware", "the secret menu"], c: 0, why: "Trivia Wednesday, 7 pm — gift cards on the line, and a secret menu only trivia nights get." },
+    { q: "The 1858 Flight costs…", a: ["$18.58", "$15.99", "$12"], c: 0, why: "New every month — two Caesars side by side, rims already arguing." },
+    { q: "Wing Wednesday at Caesar 1858 arrives with…", a: ["free glassware", "a bonus question", "dessert"], c: 0, why: "A pound of naked or dusted wings with fries — and yes, free glassware." },
+  ],
+};
+const TRIVIA_HOSTS = {
+  roost: {
+    end: "The whole bar is still comparing scorecards. Trivia runs at 8 — teams of 2–6, bar tabs on the line.",
+    right: "the whole bar cheers (the bartender raises an Old Fashioned)",
+    wrong: "The bartender shrugs, kindly.",
+  },
+  ethels: {
+    end: "The lounge is still comparing scorecards. Trivia runs Sunday 7–9, hosted by Randy — pulled pork special from 5.",
+    right: "the lounge cheers — the trivia board approves",
+    wrong: "Randy shrugs, kindly.",
+  },
+  caesar1858: {
+    end: "The room is still comparing scorecards. Trivia runs Wednesday at 7 — gift cards on the line, secret menu included.",
+    right: "the room cheers — a gift card changes hands",
+    wrong: "The room shrugs, kindly.",
+  },
+};
+let triviaHostId = "roost";
+function triviaSet(host) { return host === "roost" ? ROOST_TRIVIA : (TRIVIA_EXTRA[host] || ROOST_TRIVIA); }
 let roostQuizN = 0; /* questions asked this round */
 let roostAnswering = false; /* a question is mid-answer — the next one is landing */
 let roostTimer = null; /* the pending next question — cancellable by leaving */
 
 function roostTrivia() {
-  if (roostQuizN >= ROOST_TRIVIA.length) {
+  const qs = triviaSet(triviaHostId);
+  if (roostQuizN >= qs.length) {
     showModal(`<div class="result"><div class="big-emoji">🎲🍸</div>
       <h2>That's the round!</h2>
-      <p class="mini-sub">The whole bar is still comparing scorecards. Trivia runs at 8 — teams of 2–6, bar tabs on the line.</p>
+      <p class="mini-sub">${TRIVIA_HOSTS[triviaHostId].end}</p>
       <button class="big-btn" id="rt-again">🎲 Run it back</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rt-back">← Back to the two-top</button></div>`);
     $("#rt-again").addEventListener("click", () => { roostQuizN = 0; roostTrivia(); });
-    $("#rt-back").addEventListener("click", () => tableHub("roost"));
+    $("#rt-back").addEventListener("click", () => tableHub(triviaHostId));
     return;
   }
-  const t = ROOST_TRIVIA[roostQuizN];
+  const t = qs[roostQuizN];
   showModal(`<div class="result"><div class="big-emoji">🎲❓</div>
-    <h2>Trivia night — question ${roostQuizN + 1} of ${ROOST_TRIVIA.length}</h2>
+    <h2>Trivia night — question ${roostQuizN + 1} of ${qs.length}</h2>
     <p class="mini-sub">${t.q}</p>
     ${t.a.map((ans, i) => `<div style="height:8px"></div><button class="big-btn" id="rt-a${i}">${ans}</button>`).join("")}
     <div style="height:10px"></div>
@@ -187,21 +220,21 @@ function roostTrivia() {
 function roostLeave() {
   if (roostTimer) { clearTimeout(roostTimer); roostTimer = null; }
   roostAnswering = false;
-  tableHub("roost");
+  tableHub(triviaHostId);
 }
 
 function roostAnswer(i) {
   if (roostAnswering) return;
   roostAnswering = true;
-  const t = ROOST_TRIVIA[roostQuizN];
+  const t = triviaSet(triviaHostId)[roostQuizN];
   roostQuizN++;
   if (i === t.c) {
     addCoins(2);
-    toast(`🎲 Correct! ${t.why} +2 🪙 — the whole bar cheers (the bartender raises an Old Fashioned).`);
+    toast(`🎲 Correct! ${t.why} +2 🪙 — ${TRIVIA_HOSTS[triviaHostId].right}.`);
     heartBurst(inside.px, IFEET - 120);
     sfx.buy();
   } else {
-    toast(`🎲 Not quite — ${t.why} The bartender shrugs, kindly. On to the next one.`);
+    toast(`🎲 Not quite — ${t.why} ${TRIVIA_HOSTS[triviaHostId].wrong} On to the next one.`);
     sfx.miss();
   }
   roostTimer = setTimeout(() => { roostTimer = null; roostAnswering = false; roostTrivia(); }, 1400); /* the next question lands while the toast is still up */
@@ -759,7 +792,7 @@ function tableHub(id) {
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-tip">🪙 Leave a tip in the jar</button>
     <div style="height:8px"></div>
-    ${id === "roost" ? `<button class="big-btn" id="tth-trivia">🎲 Join trivia night</button><div style="height:8px"></div>` : ""}
+    ${id === "roost" || id === "ethels" || id === "caesar1858" ? `<button class="big-btn" id="tth-trivia">🎲 Join trivia night</button><div style="height:8px"></div>` : ""}
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -781,7 +814,11 @@ function tableHub(id) {
   $("#tth-photo").addEventListener("click", () => tablePhoto(id));
   $("#tth-song").addEventListener("click", () => tableSong(id));
   $("#tth-tip").addEventListener("click", () => tableTip(id));
-  const trv = $("#tth-trivia"); if (trv) trv.addEventListener("click", roostTrivia);
+  const trv = $("#tth-trivia"); if (trv) trv.addEventListener("click", () => {
+    triviaHostId = id; roostQuizN = 0; roostAnswering = false;
+    if (roostTimer) { clearTimeout(roostTimer); roostTimer = null; }
+    roostTrivia();
+  });
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
     tableChatN = 0; tableTipN = 0;
