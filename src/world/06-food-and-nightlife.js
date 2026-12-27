@@ -23,6 +23,7 @@
           if (!st.done.cyHappy) { st.done.cyHappy = true; GameAPI.save(); addCoins(1); }
           toast("🎉 Happy hour, every day, twice: 4:30–6:30 PM & 8 PM–close — $5 Caesars, $5 shots, $6 pints, $8 margs, half off apps, and the double Caesar for $5. 'It's called happy hour for a reason.' +1 🪙");
         } },
+      { x: 624, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("caesar1858") },
       { x: 668, emoji: "🧠", label: "Check the events board", fn: () => {
           if (!st.done.cyEvents) { st.done.cyEvents = true; GameAPI.save(); addCoins(1); }
           toast("🧠 Trivia Wednesdays at 7 PM — gift cards and a secret menu exclusive to trivia nights. Leafs game nights: wear your jersey for a free VIP shot. And upstairs becomes the holiday lounge every December. +1 🪙");

@@ -2125,6 +2125,7 @@
           if (!st.done.cyHappy) { st.done.cyHappy = true; GameAPI.save(); addCoins(1); }
           toast("🎉 Happy hour, every day, twice: 4:30–6:30 PM & 8 PM–close — $5 Caesars, $5 shots, $6 pints, $8 margs, half off apps, and the double Caesar for $5. 'It's called happy hour for a reason.' +1 🪙");
         } },
+      { x: 624, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("caesar1858") },
       { x: 668, emoji: "🧠", label: "Check the events board", fn: () => {
           if (!st.done.cyEvents) { st.done.cyEvents = true; GameAPI.save(); addCoins(1); }
           toast("🧠 Trivia Wednesdays at 7 PM — gift cards and a secret menu exclusive to trivia nights. Leafs game nights: wear your jersey for a free VIP shot. And upstairs becomes the holiday lounge every December. +1 🪙");
@@ -6620,6 +6621,7 @@ const TABLE_SPOTS = {
   abeerb: { playerX: 529, mateX: 617, depth: 2.3, place: "Abe Erb" },
   jazzroom: { playerX: 568, mateX: 660, depth: 2.35, place: "The Jazz Room" },
   ethels: { playerX: 535, mateX: 629, depth: 1.7, place: "Ethel's Lounge" },
+  caesar1858: { playerX: 581, mateX: 670, depth: 1.5, place: "1858 Caesar Bar" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6927,6 +6929,11 @@ const TABLE_TREATS = {
     ["🌮", "Pulled pork nachos, split down the middle", "smoked in-house, piled on cheese nachos with green onions — 'shockingly delicious', and they mean it"],
     ["🧠", "Sunday trivia, 7–9 pm", "hosted by Randy, pulled pork from 5 — this two-top has argued about the capital of Ontario before"],
   ],
+  caesar1858: [
+    ["🍹", "The 1858 Flight — $18.58", "new every month — two Caesars side by side, rims already arguing"],
+    ["🍗", "Wing Wednesday, split two ways", "a pound of naked or dusted wings with fries — and yes, free glassware"],
+    ["🧠", "Trivia Wednesday, 7 pm", "gift cards on the line, and a secret menu only trivia nights get"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7127,6 +7134,7 @@ Object.assign(ROOM_LIVE, {
   abeerb: () => tableSeatArt("abeerb"),
   jazzroom: () => tableSeatArt("jazzroom"),
   ethels: () => tableSeatArt("ethels"),
+  caesar1858: () => tableSeatArt("caesar1858"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
