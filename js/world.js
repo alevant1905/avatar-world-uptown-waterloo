@@ -4117,6 +4117,10 @@
     { x: 28200, key: "momLaurelHeron", cond: (st) => !st.winter, text: "🪶 A heron stands in the creek shallows on Laurel Trail — absolutely still, entirely unimpressed. You hold your breath out of respect. It nods. Probably." },
     /* round 49: the wardrobe gets noticed on the fashion row */
     { x: 14600, key: "momBeret", cond: (st) => st.unlocked.includes("artistBeret"), text: "🎨 A passing art kid stops dead on Willis Way: 'IS that a real beret?!' You tip it with two fingers. The beret acknowledges. All credit to the shops on fashion row." },
+    /* round 52: Winterloo gets its own moments — three of them */
+    { x: 12900, key: "momSnowMayor", cond: (st) => st.winter, text: "⛄ A snowman stands on the City Hall lawn wearing a paper sash and a carrot with real ambition. The council has not commented. The snowman is running for something." },
+    { x: 24585, key: "momSledRun", cond: (st) => st.winter, text: "🛷 Third run down the sledding hill and the sled finally listens. You come off grinning, the snow files no complaints, and the hill is already booked for the next generation." },
+    { x: 5258, key: "momSnowCone", cond: (st) => st.winter, text: "🍧 At the Snow Cone Hut, steam rises off two queues — yours and the one ahead. Snow cone in negative-one weather: a Uptown paradox the whole city enjoys anyway." },
   ];
 
   function momentsWatch() {
