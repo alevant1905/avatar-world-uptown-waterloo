@@ -365,6 +365,14 @@
     { x: 22570, key: "momRoostTeams", text: "🍸 Trivia teams of 2–6 are gathering at the Roost — bar tabs on the line at 8. The 1871 hillside leans in to listen." },
     { x: 23550, key: "momMacgBell", cond: (st) => !st.winter, text: "🏫 MacGregor Public School holds its breath between bells — school hours 8:20 to 2:30. The December Community Dinner flyers are already up: hot meal, entertainment, prizes." },
     { x: 25030, key: "momLogSchool", text: "🛖 The 1820 Log Schoolhouse creaks happily in the park wind — older than every building on King Street combined, and it knows it." },
+    /* round 47: the six quiet stretches that had nothing to say — one moment each */
+    { x: 5560, key: "momKingStringLights", cond: (st) => st.night, text: "💡 String lights buzz on over the King Street sidewalk — the kind of glow that makes every walk home the scenic route. Somebody left the good one on." },
+    { x: 6050, key: "momCrateDig", cond: (st) => !st.winter, text: "🎶 Two crates of records are out on the sidewalk near the vintage shop — a flip-through session in progress. The find of the day goes to a passing stranger with excellent taste." },
+    { x: 10600, key: "momMapleRow", cond: (st) => !st.winter, text: "🍁 On the quiet stretch of King Street, the maples drop leaves one at a time, on purpose. A dog behind a fence files a formal complaint about the mail." },
+    { x: 12300, key: "momCityHallLawn", cond: (st) => !st.winter, text: "🥏 A frisbee arcs over the City Hall lawn and lands, gloriously, in a bush. The retrieval party arrives with snacks. Council adjourns for sunshine." },
+    { x: 17900, key: "momKingSSunset", text: "🌇 Golden hour on King Street South: the old brick holds the light a few minutes longer, like it's saving the best seat for itself." },
+    { x: 24300, key: "momGardenRow", cond: (st) => !st.winter, text: "🌱 The community garden plots lean toward the sidewalk like sunflowers with opinions. A watering can makes the rounds; every plant gets its turn." },
+    { x: 28200, key: "momLaurelHeron", cond: (st) => !st.winter, text: "🪶 A heron stands in the creek shallows on Laurel Trail — absolutely still, entirely unimpressed. You hold your breath out of respect. It nods. Probably." },
   ];
 
   function momentsWatch() {
