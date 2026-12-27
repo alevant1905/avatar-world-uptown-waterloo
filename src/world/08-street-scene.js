@@ -230,6 +230,19 @@
       title: "A balloon, for free!",
       text: "The balloon seller grins and ties a maple-leaf balloon to your wrist. 'On the house — someone who actually stops to talk to people on Laurel Trail deserves one.' It bobbs along nicely.",
       again: "Your balloon bobbs happily. Traffic would pay good money for this energy." },
+    /* round 43: three more secrets — the library box, a quiet bend in the trail, the water wheel */
+    { id: "libbox", x: 1794, icon: "📚", label: "Trade at the little library box", coins: 1,
+      title: "The oldest exchange in Uptown",
+      text: "You trade at the little library box on Albert St: your adventure goes in, the dragon story with the dog on the cover comes out. Leave a book, take a book — the exchange rate is friendship.",
+      again: "The box creaks happily. Dragons inside." },
+    { id: "trailbend", x: 28500, icon: "🥾", label: "Rest at the quiet bend", coins: 1,
+      title: "The quiet bend",
+      text: "You pause at a quiet bend in Laurel Trail. The creek talks to itself below, the wind carries the valley's news, and nobody in particular is in a hurry. You decide not to spread it.",
+      again: "The creek keeps talking. The wind keeps listening." },
+    { id: "millwheel", x: 27400, icon: "🌾", label: "Listen to the water wheel", coins: 2,
+      title: "Slow, patient, 1816",
+      text: "You lean by the mill creek and listen — the water wheel turns the way it did in 1816: slow, patient, and it makes the best flour in the region. Probably.",
+      again: "The wheel turns. The creek agrees." },
   ];
 
   /* ---------------- round 41: the photo walk — photo-op zones along the whole loop ---------------- */
@@ -320,7 +333,7 @@
         confetti(); sfx.trophy();
         showModal(`<div class="trophy"><div class="cup">🕵️</div>
           <h2>STREET DETECTIVE!</h2>
-          <p>All eight Uptown street secrets uncovered — from the mailbox on Albert to the ducks of Silver Lake. You notice <b>everything</b> in this town.</p>
+          <p>All ${FINDS.length} Uptown street secrets uncovered — from the mailbox on Albert to the ducks of Silver Lake. You notice <b>everything</b> in this town.</p>
           <p class="tiny">The whole neighbourhood feels a little brighter when you're around. 🍁</p>
           <button class="big-btn" id="rok">Case closed!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
