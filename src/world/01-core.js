@@ -567,6 +567,15 @@
     0: { x: 1680, line: "🌆 Evenings on Albert are the best — the windows glow and everybody says goodnight from their porch." },
     2: { x: 15145, line: "🌆 The fountain lights are my favourite hour — stay until nine and you'll see them." },
     6: { x: 6026, line: "🌆 Last papers of the day! Evenings are for reading them slow with something hot." },
+    /* round 59: the rest of the neighbourhood joins the evening shift */
+    1: { x: 8210, line: "🌆 Evening at Seven Shores — the window seats are booked, but the community board always has one more story." },
+    3: { x: 16960, line: "🌆 The last ION of the night glides in right on time. The platform hums a different tune after dark." },
+    4: { x: 27150, line: "🌆 Evening walk on the lake — the ducks file their night reports and the boardwalk smells like rain that hasn't fallen yet." },
+    5: { x: 27250, line: "🌆 The mill at dusk — the water wheel keeps evening hours. Some things don't need a light." },
+    7: { x: 1460, line: "🎧 Night practice at the gazebo — the echo is better after dark. Sound check: perfect." },
+    8: { x: 26870, line: "🏃 Evening laps count double, says I. The lake goes silver out here — best cool-down of the day." },
+    9: { x: 3760, line: "🌆 Night in the Science Building: the atrium glows and somewhere a kettle is still on. Curiosity doesn't keep office hours." },
+    10: { x: 2760, line: "🎓 Late study session in the DAWB — the quiet rooms on three hum, and the vending machine hums along." },
   };
 
   function npcRoutine(dt) {
