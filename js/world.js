@@ -4125,6 +4125,9 @@
     { x: 9100, key: "momPuddleJump", cond: (st) => st.rain, text: "💦 The biggest puddle on King Street is exactly your size — science! One jump, one splash, one grin. The reflection reassembles itself politely afterwards." },
     { x: 17000, key: "momUmbrellaClub", cond: (st) => st.rain, text: "☔ At the ION platform, a spontaneous umbrella club forms — four strangers, one awning, excellent chat. The train arrives right on schedule and nobody wants to leave." },
     { x: 26500, key: "momSplashPadOff", cond: (st) => st.rain, text: "🎈 The Splash Pad is off duty in the rain — jets stowed, flags heavy. It's the one place in Waterloo Park already swimming in water. See you next sunny day." },
+    /* round 55: two more for the night shift */
+    { x: 11300, key: "momLampsOn", cond: (st) => st.night, text: "💡 On the quiet stretch, the streetlamps click on one by one — a relay with perfect timing. Somewhere a window across the street clicks on right after. The whole block is doing it together." },
+    { x: 20400, key: "momBakeryLight", cond: (st) => st.night, text: "🥐 A bakery light is still on late on King Street — someone is proving there are no secrets, only early mornings. The smell alone could wake a whole block." },
   ];
 
   function momentsWatch() {
