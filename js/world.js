@@ -6995,6 +6995,10 @@ function tableTakeSeat(id, seed) {
   st.pose = "sit";
   inside.px = spot.playerX;
   tableChatN = 0; tableWatchN = 0; tableTipN = 0;
+  st.done["tableVisit_" + id] = true;
+  /* the completionist hook: every two-top in Uptown has had you at its table */
+  const regular = !st.done.tableRegular && Object.keys(TABLE_SPOTS).every((r) => st.done["tableVisit_" + r]);
+  if (regular) st.done.tableRegular = true;
   GameAPI.save();
   rerenderInside();
   const name = tableMateName(seed);
@@ -7009,6 +7013,7 @@ function tableTakeSeat(id, seed) {
   }
   heartBurst(inside.px, IFEET - 120);
   sfx.hit();
+  if (regular) setTimeout(() => { addCoins(5); toast("🪙 UPTOWN REGULAR — every two-top in Uptown has had you at its table, from Seven Shores to Abe Erb. The whole street saves you a chair. +5 🪙"); }, 1600);
   tableHub(id);
 }
 
