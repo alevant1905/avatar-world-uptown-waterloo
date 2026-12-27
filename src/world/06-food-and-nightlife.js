@@ -240,12 +240,15 @@
       ${!mortyMeal ? `<button class="big-btn" id="morty-order">🍗 Order the famous wings</button><div style="height:8px"></div>` : ""}
       <button class="big-btn" id="morty-guests">👥 ${crew.length ? "Friends at the booth" : "Invite friends to the booth"}</button>
       <div style="height:8px"></div>
+      <button class="big-btn" id="morty-chat">💬 Chat with the booth</button>
+      <div style="height:8px"></div>
       <button class="big-btn" id="morty-look">👀 Look around the pub</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="morty-stand">🧍 Stand up &amp; soak it in</button></div>`);
     const eat = $("#morty-eat"); if (eat) eat.addEventListener("click", mortyEatWing);
     const ord = $("#morty-order"); if (ord) ord.addEventListener("click", mortyOrderSizes);
     $("#morty-guests").addEventListener("click", mortyGuestModal);
+    $("#morty-chat").addEventListener("click", mortyChat);
     $("#morty-look").addEventListener("click", mortyLookAround);
     $("#morty-stand").addEventListener("click", () => { GameAPI.state.pose = "stand"; GameAPI.save(); rerenderInside(); toast("🧍 You stand up and stretch — the booth keeps your place."); closeModal(); });
   }
@@ -267,6 +270,24 @@
       });
     });
     $("#morty-back").addEventListener("click", mortyBoothHub);
+  }
+
+  /* prompt 17b: the booth talks too — chats cycle the seated crew's lines */
+  let mortyChatN = 0;
+  function mortyChat() {
+    if (!mortyGuests.length) {
+      toast("💬 The far bench is empty — the booth hums to itself: wings, jerseys, and a game on the TVs. Invite someone over.");
+      return;
+    }
+    const seed = mortyGuests[mortyChatN % mortyGuests.length];
+    const lines = TABLE_CHATS[seed] || [];
+    const name = (MORTY_CREW.find((c) => c[0] === seed) || [0, "the regulars"])[1];
+    const line = lines.length ? lines[mortyChatN % lines.length] : "the company is good enough that no words are needed.";
+    mortyChatN++;
+    toast(`💬 ${name}: “${line}”`);
+    heartBurst(inside.px, IFEET - 120);
+    beep(523, 0.06, "triangle"); beep(659, 0.07, "triangle", 0.04, 0.07);
+    if (mortyChatN % 3 === 0) setTimeout(() => addCoins(1), 1200);
   }
 
   function mortyLookAround() {

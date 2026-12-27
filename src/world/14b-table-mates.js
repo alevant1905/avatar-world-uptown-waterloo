@@ -65,9 +65,74 @@ const TABLE_CHATS = {
     "The boardwalk at dawn: herons, geese with strong opinions, and nobody in a hurry. Perfect morning.",
     "A cool-down scoop at Four All is a discipline. Sitting still with good company? That's mastery level.",
   ],
+  /* the booth crew at Morty's — the neighbour and the band member */
+  0: [
+    "My porch at 85 is still the best on the street — but this booth has a better view of the conversation.",
+    "The Carnegie Green gazebo echoes so beautifully — the whole street hums along when they rehearse.",
+    "A picnic at the gazebo is just an outdoor living room with better snacks. You're invited.",
+  ],
+  7: [
+    "We rehearse down on Albert Street because the gazebo echoes — Number 85's porch is our unofficial sound check.",
+    "Busker Carnival on the Square is the best night of the year. We've got three originals ready. Two and a half.",
+    "A pub gig beats a house gig any day — the wings at Morty's are basically a rider clause.",
+  ],
 };
 let tableChatN = 0; /* chats this sitting — every third one earns a tip */
 let tableWatchN = 0; /* street-watching turns this sitting */
+let tablePhotoN = 0; /* photos taken this session */
+
+/* the caption card for a table photo */
+const TABLE_PHOTO_CAPTIONS = [
+  "Two chairs, one small table, and the best conversation on King Street.",
+  "{m}, mid-laugh, coffee going cold — the two-top's greatest hit.",
+  "The window, the street, and nobody in any hurry. Uptown in one frame.",
+  "Crumbs on a shared plate: evidence of a good afternoon.",
+  "Eye contact across a two-top — the oldest meeting technology there is.",
+  "Somebody was about to say 'should we take a photo?' — so we did.",
+];
+
+/* a quick white flash over the room — pure SVG, no CSS needed */
+function tablePhotoFlash() {
+  const svgEl = document.querySelector("#inside-svg");
+  if (!svgEl || !svgEl.appendChild) return;
+  try {
+    const ns = "http://www.w3.org/2000/svg";
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", "-500"); r.setAttribute("y", "-200");
+    r.setAttribute("width", "2400"); r.setAttribute("height", "1200");
+    r.setAttribute("fill", "#fff"); r.setAttribute("opacity", "0");
+    r.setAttribute("pointer-events", "none");
+    const a = document.createElementNS(ns, "animate");
+    a.setAttribute("attributeName", "opacity");
+    a.setAttribute("values", "0;.85;0");
+    a.setAttribute("dur", "0.4s");
+    r.appendChild(a);
+    svgEl.appendChild(r);
+    setTimeout(() => { if (r.remove) r.remove(); }, 500);
+  } catch (e) { /* jsdom / old browsers: the shutter sound still fires */ }
+}
+
+function tablePhoto(id) {
+  const s = tableSeat();
+  if (!s) return;
+  const spot = TABLE_SPOTS[id];
+  const cap = TABLE_PHOTO_CAPTIONS[tablePhotoN % TABLE_PHOTO_CAPTIONS.length].replace("{m}", tableMateName(s.mate));
+  tablePhotoN++;
+  tablePhotoFlash();
+  beep(880, 0.05, "square"); beep(660, 0.06, "square", 0.03, 0.07);
+  heartBurst(inside.px, IFEET - 120);
+  showModal(`<div class="result"><div class="big-emoji">📸🫖</div>
+    <h2>Click — the two-top at ${spot.place}</h2>
+    <p class="mini-sub">${cap}</p>
+    <p class="tiny">Printed, pinned and permanently embarrassing. That's what photos are for.</p>
+    <button class="big-btn" id="tp-again">📸 One more angle</button>
+    <div style="height:8px"></div>
+    <button class="big-btn" id="tp-back">← Back to the table</button></div>`);
+  $("#tp-again").addEventListener("click", () => tablePhoto(id));
+  $("#tp-back").addEventListener("click", () => tableHub(id));
+  const st = GameAPI.state;
+  if (!st.done.tablePhoto) { st.done.tablePhoto = true; GameAPI.save(); setTimeout(() => addCoins(2), 1200); }
+}
 
 /* what to order for the table — only what these cafes are already known for in-game */
 const TABLE_TREATS = {
@@ -226,6 +291,8 @@ function tableHub(id) {
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-watch">👀 Watch the street go by</button>
     <div style="height:8px"></div>
+    <button class="big-btn" id="tth-photo">📸 Take a table photo</button>
+    <div style="height:8px"></div>
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -244,6 +311,7 @@ function tableHub(id) {
   $("#tth-chat").addEventListener("click", () => tableChat(id)); /* the hub stays open — the chat lands as a toast */
   $("#tth-treat").addEventListener("click", () => tableTreatModal(id));
   $("#tth-watch").addEventListener("click", () => tableWatch(id));
+  $("#tth-photo").addEventListener("click", () => tablePhoto(id));
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
     tableChatN = 0;
