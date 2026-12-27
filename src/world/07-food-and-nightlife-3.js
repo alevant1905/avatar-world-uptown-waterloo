@@ -245,6 +245,7 @@
           toast("🎺 Free Jazz Jams, first & third Saturdays, 2–4 pm: all ages and abilities, Real Book Vol. 1 charts, grand piano and drum kit on stage, no charge to play or listen. +1 🪙");
           beep(392, 0.07, "triangle"); beep(523, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 606, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("jazzroom") },
       { x: 560, emoji: "🪑", label: "Sink into the listening room", fn: () => {
           toast("🪑 You settle into the intimate listening room — dark stained oak panelling, a pressed-tin ceiling, the backlit stained-glass oak bar and restored terrazzo floors underfoot. When John Adlys bought the hotel in 1953 a 7-oz beer was 5 cents — he had to sell 40 to make two dollars. One of the oldest rooms in the Huether, and Waterloo Region still fills it to hear some of Canada's finest jazz.");
           beep(440, 0.06, "sine");

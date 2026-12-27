@@ -81,7 +81,7 @@ def chandelier(b, x, y, z=2.5, k=1.0, h=3.15):
 
 @room("jazzroom", light=.42, exposure=.15)
 def _():
-    ok = wood("#3a2418", .4); r = Room("#3a2430", terrazzo("#b9ad98"), tin("#8a8070"), hw=4.7, h=3.1, wains=ok, wh=1.5, base="#2a1810"); b = r.b; door(r, 84, frame="#2a1810", glassy=False, leaf=wood("#4a2c1c", .4), panels=True, label="HUETHER LOBBY")
+    ok = wood("#3a2418", .4); r = Room("#3a2430", terrazzo("#b9ad98"), tin("#8a8070"), hw=4.7, h=3.1, wains=ok, wh=1.5, base="#2a1810"); b = r.b; door(r, 84, frame="#2a1810", glassy=False, leaf=wood("#4a2c1c", .4), panels=True, label="HUETHER LOBBY"); table(b, 2.7, 2.35, .3, stuff=[(candle, 0, 0)]); chair(b, 2.15, 2.35, 1); chair(b, 3.25, 2.35, 3);
     [b.box(ok, x - .02, x + .02, B_ - .05, B_ - .03, .15, 1.45) for x in np.arange(-4.6, 4.7, .42)]
     s0, s1 = px(150, 1.6), px(425, 1.6); b.box(wood("#4a3020", .4, .12, 1), s0, s1, 1.25, B_, 0, .28); b.box(paint("#1c1210"), s0, s1, 1.23, 1.25, 0, .28)
     # backlit stained glass over the stage

@@ -17,6 +17,7 @@ const TABLE_SPOTS = {
   roost: { playerX: 163, mateX: 263, depth: 1.9, place: "the Roost" },
   oldfirehall: { playerX: 602, mateX: 698, depth: 2.1, place: "Old Firehall" },
   abeerb: { playerX: 529, mateX: 617, depth: 2.3, place: "Abe Erb" },
+  jazzroom: { playerX: 568, mateX: 660, depth: 2.35, place: "The Jazz Room" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -314,6 +315,11 @@ const TABLE_TREATS = {
     ["🎯", "A game in the games room", "pool, darts, foosball, cornhole, crokinole — the two-top is the penalty box"],
     ["🍻", "Happy hour, weekdays 3–5 and after 9", "$2 off drafts, cocktails and apps — the whole room leans in"],
   ],
+  jazzroom: [
+    ["☕", "Two coffees before the set", "food and bar service all afternoon from the Huether — the two-top saves the seats"],
+    ["🎷", "Friday night, doors 6:30", "shows 8–10:30 — two one-hour sets with a half-hour intermission; no reserved seating, so arrive early"],
+    ["🎄", "Tom Nagy's Christmas Spectacular", "Fri Dec 18 — sold out, year after year. The two-top just keeps hoping."],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -512,4 +518,5 @@ Object.assign(ROOM_LIVE, {
   roost: () => tableSeatArt("roost"),
   oldfirehall: () => tableSeatArt("oldfirehall"),
   abeerb: () => tableSeatArt("abeerb"),
+  jazzroom: () => tableSeatArt("jazzroom"),
 });
