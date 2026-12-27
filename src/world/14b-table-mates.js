@@ -79,16 +79,47 @@ function postcardSvg(id) {
   return `<svg class="pc-card${GameAPI.state.winter ? " pc-winter" : ""}" viewBox="0 0 120 80" width="104" style="border-radius:6px;flex:none"><rect width="120" height="80" fill="${S[0]}"/><rect y="62" width="120" height="18" fill="${S[1]}"/>${scene}${snow}<rect x="1.5" y="1.5" width="117" height="77" fill="none" stroke="#fff" stroke-width="3" rx="5"/></svg>`;
 }
 
+/* round 68: safe text for anything the player typed */
+function pcEsc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* round 68: write on the back of a taken postcard and send it to someone who should see Uptown too */
+function openPostcardSend(f) {
+  const st = GameAPI.state;
+  if (!st.sentPostcards) st.sentPostcards = {};
+  const before = st.sentPostcards[f.id] || "";
+  showModal(`<div class="result"><div class="big-emoji">✉️</div>
+    <h2>Send a postcard</h2>
+    <p class="mini-sub">${postcardSvg(f.id)}</p>
+    <p style="margin:4px 0"><b>${f.title}</b> — Uptown Waterloo</p>
+    <textarea id="pcmsg" rows="3" maxlength="120" placeholder="Wish you were here..." style="width:100%;box-sizing:border-box;border-radius:8px;padding:8px;font:inherit;text-align:left">${pcEsc(before)}</textarea>
+    <div style="height:8px"></div>
+    <button class="big-btn" id="pcgo">📮 Seal &amp; send</button>
+    <div style="height:8px"></div>
+    <button class="big-btn" id="pcback">← Back to the album</button></div>`);
+  $("#pcgo").addEventListener("click", () => {
+    const msg = ($("#pcmsg").value || "").trim() || "Wish you were here!";
+    st.sentPostcards[f.id] = msg.slice(0, 120);
+    GameAPI.save(); sfx.hit();
+    closeModal();
+    toast(`✉️ Postcard sent — "${st.sentPostcards[f.id]}" — to someone who should see Uptown too.`);
+  });
+  $("#pcback").addEventListener("click", openPhotoAlbum);
+}
+
 /* round 46: the photo album — every photo op on the walk, at a glance (⋯ More → Album).
    Undiscovered spots stay a secret: the album says 'somewhere on the loop', never where. */
 function openPhotoAlbum() {
   const st = GameAPI.state;
   const shots = PHOTO_SPOTS.filter((f) => st.done["shot" + f.id]).length;
+  const sent = st.sentPostcards || {};
   const rows = PHOTO_SPOTS.map((f) => {
     const seen = st.done["shot" + f.id];
-    /* round 60: a taken photo gets its postcard; the secret ones stay words */
+    /* round 60: a taken photo gets its postcard; the secret ones stay words.
+       round 68: a taken postcard can also be written on and sent. */
     return seen
-      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}</span></p>`
+      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}${sent[f.id] ? `<br><span class="mini-sub">✉️ sent: "${pcEsc(sent[f.id])}"</span>` : ""}</span><button class="big-btn" style="flex:none;padding:6px 10px" id="pcsend-${f.id}">${sent[f.id] ? "✉️ Again" : "✉️ Send"}</button></p>`
       : `<p style="margin:3px 0">⬜ A photo op somewhere on the loop — keep walking</p>`;
   }).join("");
   showModal(`<div class="result"><div class="big-emoji">📸📖</div>
@@ -99,6 +130,10 @@ function openPhotoAlbum() {
     <div style="height:10px"></div>
     <button class="big-btn" id="rok">Close the album</button></div>`);
   $("#rok").addEventListener("click", closeModal);
+  PHOTO_SPOTS.forEach((f) => {
+    const b = $("#pcsend-" + f.id);
+    if (b) b.addEventListener("click", () => openPostcardSend(f));
+  });
 }
 
 /* round 64: the Street Detective case file rides along under the photos —
