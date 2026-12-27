@@ -624,6 +624,7 @@
     { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 40 of Uptown's hidden street moments." }, /* round 54: the town grew to 70 moments — 20 was too easy */
     { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
     { key: "postmaster", icon: "📮", n: "The Postmaster", d: "Send a postcard from every photo op in Uptown." }, /* round 70 */
+    { key: "historian", icon: "📕", n: "Town Historian", d: "Read all eight chapters of the Uptown Storybook." }, /* round 75 */
   ];
 
   /* ---------------- round 109: Uptown Passport — a stamp at every spot ---------------- */
@@ -9399,11 +9400,22 @@ Object.assign(ROOM_LIVE, {
         const st = GameAPI.state;
         const pass = st.passport || [];
         const open = STORY_CHAPTERS.filter((c) => pass.includes(c.need)).length;
+        /* round 75: the whole story read — the town hands over its historian trophy */
+        if (open === STORY_CHAPTERS.length && !st.done.historian) {
+          st.done.historian = true; GameAPI.save();
+          addCoins(8); confetti(); sfx.trophy();
+          showModal(`<div class="trophy"><div class="cup">📕</div>
+            <h2>THE TOWN HISTORIAN!</h2>
+            <p>Eight chapters, eight places, one whole town's story — Erb's mill to the Laurel mural. You didn't just walk Uptown Waterloo, you <i>read</i> it. The archive thanks you, and the donation jar tips +8 🪙.</p>
+            <button class="big-btn" id="rok">Shelve the storybook!</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+          return;
+        }
         const rows = STORY_CHAPTERS.map((c) => pass.includes(c.need)
           ? `<div class="trophy-row earned">${c.icon} <b>${c.t}</b><span>${c.text}</span></div>`
           : `<div class="trophy-row">🔒 <b>???</b><span>Visit ${c.where} to read this chapter.</span></div>`).join("");
         showModal(`<h2>📕 The Uptown Storybook</h2>
-          <p class="mini-sub">Chapters read: ${open}/${STORY_CHAPTERS.length} — every chapter unlocks by visiting the place it tells about. The town remembers, and so does the passport.</p>
+          <p class="mini-sub">Chapters read: ${open}/${STORY_CHAPTERS.length} — every chapter unlocks by visiting the place it tells about. The town remembers, and so does the passport.${st.done.historian ? " 📕 and the Town Historian shelf spot is yours." : ""}</p>
           ${rows}
           <div style="height:8px"></div>
           <button class="big-btn" id="rok">Back to the street</button>`);

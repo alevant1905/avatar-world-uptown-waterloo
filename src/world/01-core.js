@@ -624,6 +624,7 @@
     { key: "momentMaster", icon: "📸", n: "Moment Collector", d: "Discover 40 of Uptown's hidden street moments." }, /* round 54: the town grew to 70 moments — 20 was too easy */
     { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
     { key: "postmaster", icon: "📮", n: "The Postmaster", d: "Send a postcard from every photo op in Uptown." }, /* round 70 */
+    { key: "historian", icon: "📕", n: "Town Historian", d: "Read all eight chapters of the Uptown Storybook." }, /* round 75 */
   ];
 
   /* ---------------- round 109: Uptown Passport — a stamp at every spot ---------------- */
