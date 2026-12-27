@@ -105,6 +105,7 @@ const ROOST_TRIVIA = [
 ];
 let roostQuizN = 0; /* questions asked this round */
 let roostAnswering = false; /* a question is mid-answer — the next one is landing */
+let roostTimer = null; /* the pending next question — cancellable by leaving */
 
 function roostTrivia() {
   if (roostQuizN >= ROOST_TRIVIA.length) {
@@ -126,7 +127,13 @@ function roostTrivia() {
     <div style="height:10px"></div>
     <button class="big-btn" id="rt-back">← Back to the two-top</button></div>`);
   t.a.forEach((_, i) => { $("#rt-a" + i).addEventListener("click", () => roostAnswer(i)); });
-  $("#rt-back").addEventListener("click", () => tableHub("roost"));
+  $("#rt-back").addEventListener("click", roostLeave);
+}
+
+function roostLeave() {
+  if (roostTimer) { clearTimeout(roostTimer); roostTimer = null; }
+  roostAnswering = false;
+  tableHub("roost");
 }
 
 function roostAnswer(i) {
@@ -143,7 +150,7 @@ function roostAnswer(i) {
     toast(`🎲 Not quite — ${t.why} The bartender shrugs, kindly. On to the next one.`);
     sfx.miss();
   }
-  setTimeout(() => { roostAnswering = false; roostTrivia(); }, 1400); /* the next question lands while the toast is still up */
+  roostTimer = setTimeout(() => { roostTimer = null; roostAnswering = false; roostTrivia(); }, 1400); /* the next question lands while the toast is still up */
 }
 
 function tableTip(id) {
