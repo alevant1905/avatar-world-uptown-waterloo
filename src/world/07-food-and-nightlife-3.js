@@ -165,6 +165,7 @@
           if (!st.done.ofShakes) { st.done.ofShakes = true; GameAPI.save(); addCoins(1); }
           toast("🥤 Tall, Dark & Handsome — Kawartha's death by chocolate with whipped cream and chocolate shavings — or The Unicorn, cotton candy with gourmet cotton candy on top. $7.99. +1 🪙");
         } },
+      { x: 650, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("oldfirehall") },
       { x: 590, emoji: "🍫", label: "Load up the toppings bar", fn: () => {
           if (!st.done.ofToppings) { st.done.ofToppings = true; GameAPI.save(); addCoins(1); }
           toast("🍫 Sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms — $0.89 each, and yes, you may load the whole cone. The waffle cone iron is right there. +1 🪙");

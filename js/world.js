@@ -2700,6 +2700,7 @@
           if (!st.done.ofShakes) { st.done.ofShakes = true; GameAPI.save(); addCoins(1); }
           toast("🥤 Tall, Dark & Handsome — Kawartha's death by chocolate with whipped cream and chocolate shavings — or The Unicorn, cotton candy with gourmet cotton candy on top. $7.99. +1 🪙");
         } },
+      { x: 650, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("oldfirehall") },
       { x: 590, emoji: "🍫", label: "Load up the toppings bar", fn: () => {
           if (!st.done.ofToppings) { st.done.ofToppings = true; GameAPI.save(); addCoins(1); }
           toast("🍫 Sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms — $0.89 each, and yes, you may load the whole cone. The waffle cone iron is right there. +1 🪙");
@@ -6612,6 +6613,7 @@ const TABLE_SPOTS = {
   poppy: { playerX: 316, mateX: 412, depth: 0.85, place: "Poppy's" },
   midnightrun: { playerX: 173, mateX: 270, depth: 0.85, place: "Midnight Run" },
   roost: { playerX: 163, mateX: 263, depth: 1.9, place: "the Roost" },
+  oldfirehall: { playerX: 602, mateX: 698, depth: 2.1, place: "Old Firehall" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6883,6 +6885,11 @@ const TABLE_TREATS = {
     ["🎲", "A jump-in on trivia night", "teams of 2–6, bar tabs on the line, 8 pm"],
     ["🎶", "Thursday live music, doors at 7", "the whole uptown night block turns up for it"],
   ],
+  oldfirehall: [
+    ["🍨", "Gelato cups, two spoons", "from $6.50 — the case decides, and nobody argues"],
+    ["🍪", "A cookie sandwich, split", "$10.99 of architecture — ice cream between two baked plates"],
+    ["🥤", "The Unicorn — Tall, Dark & Handsome", "the signature shake, $7.99, two straws"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7071,6 +7078,7 @@ Object.assign(ROOM_LIVE, {
   poppy: () => tableSeatArt("poppy"),
   midnightrun: () => tableSeatArt("midnightrun"),
   roost: () => tableSeatArt("roost"),
+  oldfirehall: () => tableSeatArt("oldfirehall"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
