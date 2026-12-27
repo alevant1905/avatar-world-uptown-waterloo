@@ -112,6 +112,7 @@
           toast("🍗 Brined, smoked, finished on the grill — never fried, and it shows. Wednesday wing night: a pound for $12. +1 🪙");
           sfx.buy();
         } },
+      { x: 583, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("ethels") },
       { x: 620, emoji: "🧠", label: "Join trivia night", fn: () => {
           if (!st.done.ethelsTrivia) { st.done.ethelsTrivia = true; GameAPI.save(); addCoins(1); }
           toast("🧠 Sunday 7–9 pm, hosted by Randy: pulled pork at 5, trivia at 7, and one table argues about the capital of Ontario until closing. +1 🪙");

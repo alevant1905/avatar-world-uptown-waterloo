@@ -112,7 +112,7 @@ def drums(b, x, y, z=0, c="#7a1f24"):
 @room("ethels", light=.95)
 def _():
     r = Room("#d9a63a", tiles("#d9d2bd", "#3a4a44", .3), plaster("#e9dcc0", .15), wains=wood("#6b3f28", .5, .1, 2), wh=.95, base="#5a3322"); b = r.b; door(r, 84, frame="#4a2c20", label="KING ST N");
-    jukebox(b, -4.05, 2.3); clock(b, -3.1, 2.5, r=.15); rack(b, -2.2, -1.2, 1.7, 13, h=1.3, m=wood("#6b3f28", .5));
+    jukebox(b, -4.05, 2.3); clock(b, -3.1, 2.5, r=.15); rack(b, -2.2, -1.2, 1.7, 13, h=1.3, m=wood("#6b3f28", .5)); table(b, 2.27, 1.7, .3, stuff=[(candle, 0, 0)]); chair(b, 1.72, 1.7, 1); chair(b, 2.82, 1.7, 3);
     board(b, px(172, B_) + .02, 2.0, .82, 1.1, "DAILY SPECIALS", [("MON  Burger", "$10"), ("TUE  Tacos", "$3.33"), ("WED  Wings", "$11/lb"), ("THU  Meatloaf", "$14/18"), ("FRI  Wildcard!", ""), ("SUN  Pork + trivia", "$11")])
     x = px(275, B_); [poster(b, x + dx, z, w, h, t, c, fg, art=a) for dx, z, w, h, t, c, fg, a in ((-.38, 2.42, .42, .56, ["STARLET"], "#e9d9b0", "#7a2a24", "#c98a70"), (.1, 2.5, .46, .4, ["THE BEE GEES", "+ CAT STEVENS"], "#2f3a5a", "#ffe0a0", None), (-.4, 1.62, .4, .5, ["DETROIT", "R&B"], "#7a2430", "#ffe6b8", None), (.12, 1.52, .44, .6, ["LIVE", "BLUES", "TONIGHT"], "#d9742e", "#2a1a14", None))]; [b.tube(plain("#14151a", .2), (x + .5, B_ - .02, z), (x + .5, B_, z), .14, n=24) or b.tube(plain(c), (x + .5, B_ - .022, z), (x + .5, B_ - .02, z), .05, n=16) for z, c in ((2.55, "#c23a2a"), (2.2, "#d9b04a"), (1.85, "#3a7ab0"))]; neon(b, "Ethel's", px(352, B_) + .06, 2.55, .34, "#ff4f86", w=.95, k=7); neon(b, "LOUNGE", px(352, B_) + .06, 2.3, .13, "#63d9ff", "deco", w=.6, k=6)
     # the wrap-around bar, plastered with stickers; taps, back bar, the carved macaw

@@ -18,6 +18,7 @@ const TABLE_SPOTS = {
   oldfirehall: { playerX: 602, mateX: 698, depth: 2.1, place: "Old Firehall" },
   abeerb: { playerX: 529, mateX: 617, depth: 2.3, place: "Abe Erb" },
   jazzroom: { playerX: 568, mateX: 660, depth: 2.35, place: "The Jazz Room" },
+  ethels: { playerX: 535, mateX: 629, depth: 1.7, place: "Ethel's Lounge" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -320,6 +321,11 @@ const TABLE_TREATS = {
     ["🎷", "Friday night, doors 6:30", "shows 8–10:30 — two one-hour sets with a half-hour intermission; no reserved seating, so arrive early"],
     ["🎄", "Tom Nagy's Christmas Spectacular", "Fri Dec 18 — sold out, year after year. The two-top just keeps hoping."],
   ],
+  ethels: [
+    ["🍗", "A pound of never-fried wings", "brined, smoked, finished on the grill — and Wednesday is wing night, so the two-top gets the whole pound"],
+    ["🌮", "Pulled pork nachos, split down the middle", "smoked in-house, piled on cheese nachos with green onions — 'shockingly delicious', and they mean it"],
+    ["🧠", "Sunday trivia, 7–9 pm", "hosted by Randy, pulled pork from 5 — this two-top has argued about the capital of Ontario before"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -508,7 +514,7 @@ function tableSeatArt(id) {
     `</g>`;
 }
 
-/* the six two-top rooms have no other live layers, so hang ours on safely */
+/* the two-top rooms have no other live layers, so hang ours on safely */
 Object.assign(ROOM_LIVE, {
   seven: () => tableSeatArt("seven"),
   secondcup: () => tableSeatArt("secondcup"),
@@ -519,4 +525,5 @@ Object.assign(ROOM_LIVE, {
   oldfirehall: () => tableSeatArt("oldfirehall"),
   abeerb: () => tableSeatArt("abeerb"),
   jazzroom: () => tableSeatArt("jazzroom"),
+  ethels: () => tableSeatArt("ethels"),
 });
