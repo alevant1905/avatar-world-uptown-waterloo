@@ -237,6 +237,7 @@
           toast("🕯️ Oak desks, green glass banker's lamps, and a silence like snowfall — this is how 40 Albert St felt in 1905. You borrow nothing and read everything. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 142, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carnegie") },
       { x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
           if (!st.done.carnegieCards) { st.done.carnegieCards = true; GameAPI.save(); addCoins(1); }
           toast("🗂️ Every book in Waterloo on index cards — pull a drawer, read the card, find the shelf. No screens, no fines, just the small brass handles. +1 🪙");

@@ -31,6 +31,7 @@ const TABLE_SPOTS = {
   wordsworth: { playerX: 538, mateX: 632, depth: 0.85, place: "Words Worth Books" },
   crown: { playerX: 589, mateX: 678, depth: 0.9, place: "Crown Bar & Social" },
   library: { playerX: 155, mateX: 259, depth: 1.5, place: "Waterloo Public Library" },
+  carnegie: { playerX: 98, mateX: 187, depth: 1.05, place: "Carnegie Library" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -398,6 +399,11 @@ const TABLE_TREATS = {
     ["💿", "A CD and a vinyl, side by side", "the AV wall lends CDs, DVDs and vinyl — even Daisy books for blind and low-vision patrons"],
     ["🔖", "A three-week stack, renewed together", "loans run 3 weeks and renewals are easy — at any desk or online"],
   ],
+  carnegie: [
+    ["🕯️", "Banker's-lamp light, two chairs", "oak desks and a silence like snowfall — you borrow nothing and read everything"],
+    ["🗂️", "A card pulled from the catalogue", "every book in Waterloo on index cards — small brass handles, no screens, no fines"],
+    ["📖", "A story-hour classic, reread aloud", "the first story hour was back in 1922 — little chairs, big picture books"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -611,4 +617,5 @@ Object.assign(ROOM_LIVE, {
   wordsworth: () => tableSeatArt("wordsworth"),
   crown: () => tableSeatArt("crown"),
   library: () => tableSeatArt("library"),
+  carnegie: () => tableSeatArt("carnegie"),
 });
