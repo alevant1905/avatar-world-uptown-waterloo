@@ -46,6 +46,7 @@ const TABLE_MATES = [
   [7, "the Albert St bandmate"],
   [9, "Dr. Sperling"],
   [10, "the Laurier student"],
+  [0, "the Albert St neighbour"],
 ];
 
 function tableSeat() {
@@ -88,9 +89,9 @@ const TABLE_CHATS = {
     "The boardwalk at dawn: herons, geese with strong opinions, and nobody in a hurry. Perfect morning.",
     "A cool-down scoop at Four All is a discipline. Sitting still with good company? That's mastery level.",
   ],
-  /* the booth crew at Morty's — the neighbour and the band member */
+  /* the neighbour and the band member — Morty's booth crew, and wave-overs at the two-tops */
   0: [
-    "My porch at 85 is still the best on the street — but this booth has a better view of the conversation.",
+    "My porch at 85 is still the best on the street — but this table has a better view of the conversation.",
     "The Carnegie Green gazebo echoes so beautifully — the whole street hums along when they rehearse.",
     "A picnic at the gazebo is just an outdoor living room with better snacks. You're invited.",
   ],
