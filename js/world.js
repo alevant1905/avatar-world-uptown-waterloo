@@ -4171,6 +4171,10 @@
     /* round 55: two more for the night shift */
     { x: 11300, key: "momLampsOn", cond: (st) => st.night, text: "💡 On the quiet stretch, the streetlamps click on one by one — a relay with perfect timing. Somewhere a window across the street clicks on right after. The whole block is doing it together." },
     { x: 20400, key: "momBakeryLight", cond: (st) => st.night, text: "🥐 A bakery light is still on late on King Street — someone is proving there are no secrets, only early mornings. The smell alone could wake a whole block." },
+    /* round 65: three more hiding where the walk goes quiet */
+    { x: 9750, key: "momShopCat", cond: (st) => !st.winter, text: "🐈 An Uptown cat holds court on a King Street windowsill — unbothered, tail curled like a full stop at the end of a good sentence. It allows exactly one head pat." },
+    { x: 23050, key: "momChalk", cond: (st) => !st.winter, text: "🖍️ A hopscotch court in sidewalk chalk outside MacGregor — someone's recess legacy. You give it one honest hop. The chalk numbers approve." },
+    { x: 28000, key: "momWinterTrail", cond: (st) => st.winter, text: "❄️ Snow on Laurel Trail muffles the whole valley — your boot crunch is the only sound. A fox track crosses the path, heading somewhere warm. Uptown, but wilder." },
   ];
 
   function momentsWatch() {
