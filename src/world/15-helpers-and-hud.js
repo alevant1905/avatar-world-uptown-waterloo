@@ -701,6 +701,7 @@
           beep(587, 0.07, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 560, emoji: "🍣", label: "Order at the counter", fn: () => openWatami() },
+      { x: 612, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("watami") },
       { x: 660, emoji: "🍲", label: "Warm miso break", fn: () => {
           if (!st.done.watamiMiso) {
             st.done.watamiMiso = true; GameAPI.save();

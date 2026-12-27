@@ -6622,6 +6622,7 @@ const TABLE_SPOTS = {
   jazzroom: { playerX: 568, mateX: 660, depth: 2.35, place: "The Jazz Room" },
   ethels: { playerX: 535, mateX: 629, depth: 1.7, place: "Ethel's Lounge" },
   caesar1858: { playerX: 581, mateX: 670, depth: 1.5, place: "1858 Caesar Bar" },
+  watami: { playerX: 563, mateX: 660, depth: 1.05, place: "Watami Sushi" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6934,6 +6935,11 @@ const TABLE_TREATS = {
     ["🍗", "Wing Wednesday, split two ways", "a pound of naked or dusted wings with fries — and yes, free glassware"],
     ["🧠", "Trivia Wednesday, 7 pm", "gift cards on the line, and a secret menu only trivia nights get"],
   ],
+  watami: [
+    ["🍮", "Tofu cheesecake, two spoons", "Watami's famous light-for-dessert — silky, mild, dangerously good. $8 well spent"],
+    ["🍲", "A pot of miso, split", "real dashi — warm, salty, 'Uptown warmth', the chef says"],
+    ["🍣", "The chef's slice, split two ways", "salmon cut so thin it turns to light — precision is the whole philosophy here"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7135,6 +7141,7 @@ Object.assign(ROOM_LIVE, {
   jazzroom: () => tableSeatArt("jazzroom"),
   ethels: () => tableSeatArt("ethels"),
   caesar1858: () => tableSeatArt("caesar1858"),
+  watami: () => tableSeatArt("watami"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -7838,6 +7845,7 @@ Object.assign(ROOM_LIVE, {
           beep(587, 0.07, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 560, emoji: "🍣", label: "Order at the counter", fn: () => openWatami() },
+      { x: 612, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("watami") },
       { x: 660, emoji: "🍲", label: "Warm miso break", fn: () => {
           if (!st.done.watamiMiso) {
             st.done.watamiMiso = true; GameAPI.save();
