@@ -92,6 +92,58 @@ const TABLE_TIPS = [
   "— small change, big manners.",
 ];
 
+/* trivia night at the Roost — questions and answers straight from Uptown's own history panels */
+const ROOST_TRIVIA = [
+  { q: "The Roost building — banked into the hillside behind it — dates from which year?", a: ["1871", "1925", "1998"], c: 0, why: "EST. 1871 — a private residence, a now-rare example in Waterloo." },
+  { q: "Before it was a pub, the 1871 house was what?", a: ["a private residence", "a bank vault", "a train station"], c: 0, why: "A private residence banked into the hillside — that's what makes it a 'banked' building." },
+  { q: "The 1998 Fáilte Irish Pub era: what does 'fáilte' mean?", a: ["feast", "welcome", "homecoming"], c: 1, why: "'Fáilte' means welcome — with its Celtic bands and good pours." },
+  { q: "Morty's carried its tables ~300 steps up King Street in which year?", a: ["1981", "1995", "2000"], c: 2, why: "July 27, 2000 — movers weren't in the budget, so the community moved the pub." },
+  { q: "How many house sauces does Morty's toss its wings in?", a: ["six", "twenty", "twelve"], c: 2, why: "Mild through Cajun Wet — all twelve, and the kitchen lets you split unevenly." },
+  { q: "Since 1990, the 1905 Carnegie at 40 Albert St has been the head office of…", a: ["the Uptown Chamber", "Habitat for Humanity Canada", "the library board"], c: 1, why: "Habitat for Humanity Canada — the library moved on in 1966, and the gazebo kept echoing." },
+];
+let roostQuizN = 0; /* questions asked this round */
+let roostAnswering = false; /* a question is mid-answer — the next one is landing */
+
+function roostTrivia() {
+  if (roostQuizN >= ROOST_TRIVIA.length) {
+    showModal(`<div class="result"><div class="big-emoji">🎲🍸</div>
+      <h2>That's the round!</h2>
+      <p class="mini-sub">The whole bar is still comparing scorecards. Trivia runs at 8 — teams of 2–6, bar tabs on the line.</p>
+      <button class="big-btn" id="rt-again">🎲 Run it back</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rt-back">← Back to the two-top</button></div>`);
+    $("#rt-again").addEventListener("click", () => { roostQuizN = 0; roostTrivia(); });
+    $("#rt-back").addEventListener("click", () => tableHub("roost"));
+    return;
+  }
+  const t = ROOST_TRIVIA[roostQuizN];
+  showModal(`<div class="result"><div class="big-emoji">🎲❓</div>
+    <h2>Trivia night — question ${roostQuizN + 1} of ${ROOST_TRIVIA.length}</h2>
+    <p class="mini-sub">${t.q}</p>
+    ${t.a.map((ans, i) => `<div style="height:8px"></div><button class="big-btn" id="rt-a${i}">${ans}</button>`).join("")}
+    <div style="height:10px"></div>
+    <button class="big-btn" id="rt-back">← Back to the two-top</button></div>`);
+  t.a.forEach((_, i) => { $("#rt-a" + i).addEventListener("click", () => roostAnswer(i)); });
+  $("#rt-back").addEventListener("click", () => tableHub("roost"));
+}
+
+function roostAnswer(i) {
+  if (roostAnswering) return;
+  roostAnswering = true;
+  const t = ROOST_TRIVIA[roostQuizN];
+  roostQuizN++;
+  if (i === t.c) {
+    addCoins(2);
+    toast(`🎲 Correct! ${t.why} +2 🪙 — the whole bar cheers (the bartender raises an Old Fashioned).`);
+    heartBurst(inside.px, IFEET - 120);
+    sfx.buy();
+  } else {
+    toast(`🎲 Not quite — ${t.why} The bartender shrugs, kindly. On to the next one.`);
+    sfx.miss();
+  }
+  setTimeout(() => { roostAnswering = false; roostTrivia(); }, 1400); /* the next question lands while the toast is still up */
+}
+
 function tableTip(id) {
   const st = GameAPI.state;
   if (st.coins < 1) { toast("🪙 No coins to tip — the jar waits patiently. The counter games earn more!"); sfx.miss(); return; }
@@ -371,6 +423,7 @@ function tableHub(id) {
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-tip">🪙 Leave a tip in the jar</button>
     <div style="height:8px"></div>
+    ${id === "roost" ? `<button class="big-btn" id="tth-trivia">🎲 Join trivia night</button><div style="height:8px"></div>` : ""}
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -392,6 +445,7 @@ function tableHub(id) {
   $("#tth-photo").addEventListener("click", () => tablePhoto(id));
   $("#tth-song").addEventListener("click", () => tableSong(id));
   $("#tth-tip").addEventListener("click", () => tableTip(id));
+  const trv = $("#tth-trivia"); if (trv) trv.addEventListener("click", roostTrivia);
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
     tableChatN = 0; tableTipN = 0;
