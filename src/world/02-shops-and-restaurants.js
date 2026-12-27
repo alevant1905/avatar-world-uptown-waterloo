@@ -178,6 +178,7 @@
       { x: 560, emoji: "🍌", label: "Read the sweets board", fn: () => {
           toast("🍌 Dad's Banana Pudding — small $7.00, large $13.00 — and the popcorn chicken $10.00 that reviewers call the sleeper hit: real cuts of chicken, just the right heat.");
         } },
+      { x: 633, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("rosies") },
       { x: 690, emoji: "🛋️", label: "Take a booth", fn: () => {
           toast("🛋️ The room is small and the booths are cozy — the reviewers say best to take out, but the smash burgers are worth the wait. And yes: the veggie smashburger is real. Family first.");
         } },

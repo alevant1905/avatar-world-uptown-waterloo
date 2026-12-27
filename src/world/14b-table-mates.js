@@ -25,6 +25,7 @@ const TABLE_SPOTS = {
   fourall: { playerX: 530, mateX: 623, depth: 0.8, place: "Four All Ice Cream" },
   starbucks: { playerX: 518, mateX: 606, depth: 0.8, place: "Starbucks" },
   madras: { playerX: 131, mateX: 292, depth: 0.7, place: "Madras Social" },
+  rosies: { playerX: 585, mateX: 680, depth: 0.75, place: "Rosie's Burgers" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -362,6 +363,11 @@ const TABLE_TREATS = {
     ["🍚", "Biryani on the banana leaf, split", "Ambur Chicken $19 or Wedding Mutton $21 — layered, loaded, celebration rice"],
     ["🍮", "Filter Kaapi Tiramisu, two spoons", "$8.50 — the tiffin board's sweet closer"],
   ],
+  rosies: [
+    ["🍔", "The Rosie, split in half", "handcrafted, smashed thin, laced onto the heat — $13, or a $9 single if you're pacing"],
+    ["🍟", "Half & half — fries and rings", "$7.00, 'which is the correct answer' — plus the poutine with good cheese curds and gravy"],
+    ["🥤", "Handspun shake, strawberry", "$7.00 — the classic; the chocolate chip cookie ($3, with its sneaky bit of salt) is calling too"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -569,4 +575,5 @@ Object.assign(ROOM_LIVE, {
   fourall: () => tableSeatArt("fourall"),
   starbucks: () => tableSeatArt("starbucks"),
   madras: () => tableSeatArt("madras"),
+  rosies: () => tableSeatArt("rosies"),
 });
