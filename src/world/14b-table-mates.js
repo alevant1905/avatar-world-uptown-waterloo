@@ -26,6 +26,7 @@ const TABLE_SPOTS = {
   starbucks: { playerX: 518, mateX: 606, depth: 0.8, place: "Starbucks" },
   madras: { playerX: 131, mateX: 292, depth: 0.7, place: "Madras Social" },
   rosies: { playerX: 585, mateX: 680, depth: 0.75, place: "Rosie's Burgers" },
+  plutus: { playerX: 395, mateX: 488, depth: 0.7, place: "Plutus Greek" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -368,6 +369,11 @@ const TABLE_TREATS = {
     ["🍟", "Half & half — fries and rings", "$7.00, 'which is the correct answer' — plus the poutine with good cheese curds and gravy"],
     ["🥤", "Handspun shake, strawberry", "$7.00 — the classic; the chocolate chip cookie ($3, with its sneaky bit of salt) is calling too"],
   ],
+  plutus: [
+    ["🥙", "Souvlaki plate, split two ways", "grilled marinated chicken over rice and lemon potatoes — with ladolemono and scratch-made tzatziki"],
+    ["🫓", "Hand-folded spanakopita, shared", "folded this morning, with premium cow & goat feta — the pita is four simple ingredients, no shortcuts"],
+    ["🧃", "Two in-house juices", "reviewers say unlike anything they've tried before, in a good way"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -576,4 +582,5 @@ Object.assign(ROOM_LIVE, {
   starbucks: () => tableSeatArt("starbucks"),
   madras: () => tableSeatArt("madras"),
   rosies: () => tableSeatArt("rosies"),
+  plutus: () => tableSeatArt("plutus"),
 });
