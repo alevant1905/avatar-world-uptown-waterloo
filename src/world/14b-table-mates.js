@@ -175,13 +175,18 @@ function openPhotoAlbum() {
 }
 
 /* round 64: the Street Detective case file rides along under the photos —
-   every secret found, in the detective's own words; the ones left stay secret. */
+   every secret found, in the detective's own words; the ones left stay secret.
+   round 73: an unfound secret whispers its district — a hint, never the exact spot. */
+function districtOf(x) {
+  const d = DISTRICTS.find((dd) => x >= dd[1] && x < dd[2]);
+  return d ? d[0] : "Uptown";
+}
 function caseFileRows() {
   const st = GameAPI.state;
   const found = FINDS.filter((f) => st.done["find" + f.id]).length;
   const rows = FINDS.map((f) => {
     const seen = st.done["find" + f.id];
-    return `<p style="margin:3px 0">${seen ? "🔎✅" : "⬜"} ${seen ? "<b>" + f.title + "</b> — " + f.again : "A clue still out there — keep looking"}</p>`;
+    return `<p style="margin:3px 0">${seen ? "🔎✅" : "⬜"} ${seen ? "<b>" + f.title + "</b> — " + f.again : `A clue still out there — somewhere around <b>${districtOf(f.x)}</b> — keep looking`}</p>`;
   }).join("");
   return `<h2 style="margin-top:14px">🕵️ The Case File</h2>
     <p class="mini-sub">Every street secret, uncovered. ${found}/${FINDS.length} in the file${found === FINDS.length ? " — the case is closed, detective." : "."}</p>
