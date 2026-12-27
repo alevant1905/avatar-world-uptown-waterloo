@@ -1962,6 +1962,7 @@
           if (!st.done.coGN) { st.done.coGN = true; GameAPI.save(); addCoins(1); }
           toast("📚 The graphic-novel wall runs the length of the shop — and sun-faded posters line the windows, protecting precious titles from the same light damage. +1 🪙");
         } },
+      { x: 453, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carryon") },
       { x: 498, emoji: "🎭", label: "Eye the POP! figurines", fn: () => {
           if (!st.done.coPOP) { st.done.coPOP = true; GameAPI.save(); addCoins(1); }
           toast("🎭 Collectibles & POP! figurines — this week: 2 for $20 on the originals that run $15–$17. The case is glass; the prices are not. +1 🪙");
@@ -6642,6 +6643,7 @@ const TABLE_SPOTS = {
   crown: { playerX: 589, mateX: 678, depth: 0.9, place: "Crown Bar & Social" },
   library: { playerX: 155, mateX: 259, depth: 1.5, place: "Waterloo Public Library" },
   carnegie: { playerX: 98, mateX: 187, depth: 1.05, place: "Carnegie Library" },
+  carryon: { playerX: 404, mateX: 503, depth: 0.95, place: "Carry-On Comics & Books" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -7014,6 +7016,11 @@ const TABLE_TREATS = {
     ["🗂️", "A card pulled from the catalogue", "every book in Waterloo on index cards — small brass handles, no screens, no fines"],
     ["📖", "A story-hour classic, reread aloud", "the first story hour was back in 1922 — little chairs, big picture books"],
   ],
+  carryon: [
+    ["🦸", "A long-box pull, split page by page", "back issues from 46 years of Carry-On — Andy will order any comic for you"],
+    ["📚", "A graphic novel, read cover to cover", "from the wall of graphic novels — the second reader is always a friend"],
+    ["🐕", "A belly rub from Bella, the shop dog", "Bella is on duty — every pull is better with an audience"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7228,6 +7235,7 @@ Object.assign(ROOM_LIVE, {
   crown: () => tableSeatArt("crown"),
   library: () => tableSeatArt("library"),
   carnegie: () => tableSeatArt("carnegie"),
+  carryon: () => tableSeatArt("carryon"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });

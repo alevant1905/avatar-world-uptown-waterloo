@@ -97,6 +97,7 @@
           if (!st.done.coGN) { st.done.coGN = true; GameAPI.save(); addCoins(1); }
           toast("📚 The graphic-novel wall runs the length of the shop — and sun-faded posters line the windows, protecting precious titles from the same light damage. +1 🪙");
         } },
+      { x: 453, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carryon") },
       { x: 498, emoji: "🎭", label: "Eye the POP! figurines", fn: () => {
           if (!st.done.coPOP) { st.done.coPOP = true; GameAPI.save(); addCoins(1); }
           toast("🎭 Collectibles & POP! figurines — this week: 2 for $20 on the originals that run $15–$17. The case is glass; the prices are not. +1 🪙");
