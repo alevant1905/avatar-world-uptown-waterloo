@@ -739,6 +739,10 @@
     { t: "Fresh Fruit for Rotting Vegetables", a: "Dead Kennedys", g: "punk", r: [220, 233, 220, 196, 175] },
     { t: "Jolene", a: "Dolly Parton", g: "country", r: [494, 440, 494, 587, 494] },
     { t: "Random Access Memories", a: "Daft Punk", g: "electro", r: [392, 311, 392, 466] },
+    /* round 56: the used-bin Canadian shelf and a rock heartbreaker */
+    { t: "Funeral", a: "Arcade Fire", g: "indie", r: [330, 392, 440, 523, 440, 392, 330, 262] },
+    { t: "Harvest", a: "Neil Young", g: "folk rock", r: [392, 440, 494, 392, 440, 330, 392, 294] },
+    { t: "Born to Run", a: "Bruce Springsteen", g: "rock", r: [294, 330, 392, 330, 440, 392, 330, 294] },
   ];
   function playRiff(r, type = "triangle") {
     r.forEach((f, i) => { if (f) beep(f, 0.11, type, 0.05, i * 0.13); });
@@ -758,7 +762,7 @@
       closeModal();
       showModal(`<div class="result"><div class="big-emoji">📻</div>
         <h2>Why Rebels dig here</h2>
-        <p class="mini-sub">Wide bins, a cool vibe, and a selection that runs from jazz 45s to Portland punk classics. The staff are the kind who pull a record down mid-bin just because you asked. New arrivals land every week — and the Halloween shelf is sacred: <b>Vince Guaraldi's "It's the Great Pumpkin, Charlie Brown"</b>, every year.</p>
+        <p class="mini-sub">Wide bins, a cool vibe, and a selection that runs from jazz 45s to Portland punk classics. The staff are the kind who pull a record down mid-bin just because you asked. New arrivals land every week — and the Halloween shelf is sacred: <b>Vince Guaraldi's "It's the Great Pumpkin, Charlie Brown"</b>, every year. The used bins lean local and legendary: <b>Neil Young</b>, <b>Arcade Fire</b>, and every heartbreak rock ever pressed.</p>
         <p class="tiny">Vinyl + vintage + CDs &amp; DVDs under one roof at 78 King St N — a Record Store Day Canada pledge store, and one of the highest-rated record shops in the region. 🐦‍</p>
         <button class="big-btn" id="rok">Back</button></div>`);
       $("#rok").addEventListener("click", () => { closeModal(); openRebel(); });
