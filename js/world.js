@@ -6895,9 +6895,24 @@ function openPhotoAlbum() {
     <h2>The Uptown Photo Album</h2>
     <p class="mini-sub">Every photo op on the walk, from the Carnegie's 1905 front to the Laurel mural. ${shots}/${PHOTO_SPOTS.length} in the album${shots ? ` — 🖼️ ${shots} postcard${shots === 1 ? "" : "s"} pinned` : ""}${st.done.photoWalk ? " — and the whole street has posed with you." : "."}</p>
     <div style="max-height:340px;overflow-y:auto;text-align:left">${rows}</div>
+    ${caseFileRows()}
     <div style="height:10px"></div>
     <button class="big-btn" id="rok">Close the album</button></div>`);
   $("#rok").addEventListener("click", closeModal);
+}
+
+/* round 64: the Street Detective case file rides along under the photos —
+   every secret found, in the detective's own words; the ones left stay secret. */
+function caseFileRows() {
+  const st = GameAPI.state;
+  const found = FINDS.filter((f) => st.done["find" + f.id]).length;
+  const rows = FINDS.map((f) => {
+    const seen = st.done["find" + f.id];
+    return `<p style="margin:3px 0">${seen ? "🔎✅" : "⬜"} ${seen ? "<b>" + f.title + "</b> — " + f.again : "A clue still out there — keep looking"}</p>`;
+  }).join("");
+  return `<h2 style="margin-top:14px">🕵️ The Case File</h2>
+    <p class="mini-sub">Every street secret, uncovered. ${found}/${FINDS.length} in the file${found === FINDS.length ? " — the case is closed, detective." : "."}</p>
+    <div style="max-height:220px;overflow-y:auto;text-align:left">${rows}</div>`;
 }
 
 /* the townspeople who can be waved over — NPCS indices */
