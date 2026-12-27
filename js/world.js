@@ -6643,6 +6643,85 @@ const TABLE_CHATS = {
   ],
 };
 let tableChatN = 0; /* chats this sitting — every third one earns a tip */
+let tableWatchN = 0; /* street-watching turns this sitting */
+
+/* what to order for the table — only what these cafes are already known for in-game */
+const TABLE_TREATS = {
+  seven: [
+    ["🥮", "A box of sticky buns, to split", "baked in-house every day — and sold out in twenty minutes, per the Uptown Times"],
+    ["🍫", "Two hot chocolates, mountain of marshmallows", "the regulars toast you when the cocoa lands"],
+    ["📖", "A pot of coffee and the community board", "every pin on that board is a reason to stay another hour"],
+  ],
+  secondcup: [
+    ["🍰", "The Cake Slice of the Day — $9.45", "split down the middle; neither half feels shortchanged"],
+    ["🍌", "Banana loaf, toasted, with butter", "the pastry case has it, and the case is never wrong"],
+    ["🍪", "Cookies from the case", "scones, muffins, croissants — the verdict is tabled, literally"],
+  ],
+  timhortons: [
+    ["🍩", "10 assorted Timbits", "Chocolate Glazed, Honey Dip, Birthday Cake — baked fresh all throughout the day"],
+    ["🥤", "Two Original Iced Capps, swirled to order", "$3.99 each — thick, cold, and dangerously shareable"],
+    ["🍩", "A box of Dream Donuts & Boston Cream", "the weekend classics, straight from the dozen"],
+  ],
+  poppy: [
+    ["🥯", "The Mama's move: any bagel, any schmear", "kettle-boiled, deck-baked, oven-to-table"],
+    ["🫐", "Cinnamon brown sugar cream cheese on a blueberry bagel", "the house pride — it demands the blueberry bagel"],
+    ["🧅", "Today's feature bagel, split two ways", "chalked fresh daily — dill, pretzel, caramelized onion; the board does the arguing"],
+  ],
+  midnightrun: [
+    ["🍪", "The last chocolate chip cookie", "worth the walk down King Street — and you get the last one. It's a good day."],
+    ["🍋", "Lemon poppy seed cake, two forks", "the pastry case yields to no one"],
+    ["🥯", "Smoked salmon & cream cheese on a sesame bagel", "the customer favourite, torn down the middle"],
+  ],
+  roost: [
+    ["🍸", "A round of Old Fashioneds — $12 each", "poured without the pretense; the night block says thanks"],
+    ["🎲", "A jump-in on trivia night", "teams of 2–6, bar tabs on the line, 8 pm"],
+    ["🎶", "Thursday live music, doors at 7", "the whole uptown night block turns up for it"],
+  ],
+};
+
+/* what the window offers, while the street goes by */
+const TABLE_WATCH = [
+  "The ION slides noiseless down the corridor — anywhere in Waterloo Region is one ride away.",
+  "A Laurier student weaves through with iced coffee in hand, winning an argument on the phone.",
+  "The paperboy flies past on his route — he waves. He always waves.",
+  "A jogger takes the lap, headphones on, counting down to the cool-down scoop.",
+  "Pigeons hold a summit on the awning. The agenda is crumbs.",
+  "Someone's busking, and the corner has that specific Uptown hush — everyone pretending not to listen.",
+];
+
+function tableTreat(id, i) {
+  const t = (TABLE_TREATS[id] || [])[i];
+  if (!t) return;
+  const st = GameAPI.state;
+  toast(`${t[0]} ${t[1]} — ${t[2]}. Split down the middle, because that's what two-tops are for.`);
+  heartBurst(inside.px, IFEET - 120);
+  sfx.buy();
+  const flag = "tableTreat_" + id;
+  if (!st.done[flag]) { st.done[flag] = true; GameAPI.save(); setTimeout(() => addCoins(1), 1200); }
+  tableHub(id); /* back to the table — the treat is on its way */
+}
+
+function tableWatch(id) {
+  const st = GameAPI.state;
+  const pool = st.winter ? TABLE_WATCH.concat(["Snow comes down soft over the rooftops — the whole street looks like a postcard signed 'Uptown'."]) : TABLE_WATCH;
+  const line = pool[tableWatchN % pool.length];
+  tableWatchN++;
+  toast(`👀 From the two-top: ${line}`);
+  beep(392, 0.06, "sine"); beep(494, 0.07, "sine", 0.04, 0.06);
+  tableHub(id);
+}
+
+function tableTreatModal(id) {
+  const spot = TABLE_SPOTS[id];
+  showModal(`<div class="result"><div class="big-emoji">🍰🫖</div>
+    <h2>Order something for the table — ${spot.place}</h2>
+    <p class="mini-sub">One order, split down the middle. That's the whole etiquette of the two-top.</p>
+    ${(TABLE_TREATS[id] || []).map(([e, n, d], i) => `<div style="height:8px"></div><button class="big-btn" id="ttreat-${i}">${e} ${n}<br><span class="tiny">${d}</span></button>`).join("")}
+    <div style="height:10px"></div>
+    <button class="big-btn" id="tth-back">← Back to the table</button></div>`);
+  (TABLE_TREATS[id] || []).forEach((_, i) => { $("#ttreat-" + i).addEventListener("click", () => tableTreat(id, i)); });
+  $("#tth-back").addEventListener("click", () => tableHub(id));
+}
 
 function tableChat(id) {
   const s = tableSeat();
@@ -6691,7 +6770,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
-  tableChatN = 0;
+  tableChatN = 0; tableWatchN = 0;
   GameAPI.save();
   rerenderInside();
   const name = tableMateName(seed);
@@ -6719,6 +6798,10 @@ function tableHub(id) {
       : `<button class="big-btn" id="tth-sit">🪑 Sit back down with ${name}</button><div style="height:8px"></div>`}
     <button class="big-btn" id="tth-chat">💬 Chat with ${name}</button>
     <div style="height:8px"></div>
+    <button class="big-btn" id="tth-treat">🍰 Order something to share</button>
+    <div style="height:8px"></div>
+    <button class="big-btn" id="tth-watch">👀 Watch the street go by</button>
+    <div style="height:8px"></div>
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -6735,6 +6818,8 @@ function tableHub(id) {
     toast("🧍 You stand up and stretch — the two-top keeps your place.");
   });
   $("#tth-chat").addEventListener("click", () => tableChat(id)); /* the hub stays open — the chat lands as a toast */
+  $("#tth-treat").addEventListener("click", () => tableTreatModal(id));
+  $("#tth-watch").addEventListener("click", () => tableWatch(id));
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
     tableChatN = 0;
