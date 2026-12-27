@@ -575,6 +575,7 @@
     { key: "uptownLocal", icon: "🏡", n: "Uptown Local", d: "Collect the special moments hiding around town." },
     { key: "dogtricks", icon: "🐶", n: "Good Doggo", d: "Teach the pup its first four tricks." },
     { key: "fashionDog", icon: "🎀", n: "Fashion Dogo", d: "A trick-starred pup in a red bandana — maximum dapper." },
+    { key: "fullCollar", icon: "🐕", n: "The Full Collar", d: "Bandana, hat, sweater and boots — the pup outfitted head to paw." },
     { key: "friend", icon: "🥮", n: "Uptown Besties", d: "Gift any local three sticky buns." },
     { key: "quests", icon: "🎖️", n: "Quest Champion", d: "Complete all three Uptown quests." },
     { key: "collection", icon: "👒", n: "Uptown Collection", d: "Own the full Willis Way Wears collection." },
@@ -3870,6 +3871,22 @@
     }
   }
 
+  /* round 50: every dog accessory owned — the fashion parade trophy */
+  function checkFullCollar() {
+    const st = GameAPI.state;
+    if (st.done.fullCollar) return;
+    const dog = ["dogBandana", "dogHat", "dogSweater", "dogBoots"];
+    if (!dog.every((id) => st.unlocked.includes(id))) return;
+    markDone("fullCollar");
+    addCoins(8);
+    confetti(); sfx.trophy();
+    showModal(`<div class="trophy"><div class="cup">🐕</div>
+      <h2>THE FULL COLLAR!</h2>
+      <p>Bandana, hat, sweater AND boots — your pup is outfitted head to paw. The whole King Street sidewalk stops for the fashion parade, and the audience tosses +8 🪙 into the treat jar.</p>
+      <button class="big-btn" id="rok">Parade time! 🐾</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function checkFashionDog() {
     const st = GameAPI.state;
     if (st.done.fashionDog) return;
@@ -4664,7 +4681,7 @@
         <p>All four tricks learned — Sit, Spin, High Five and Shake Paw! To celebrate, the pup gets a dashing <b>red collar</b> with a golden tag.</p>
         <p class="mini-sub">Objective complete: 🐶 Teach the pup all four tricks.</p>
         <button class="big-btn" id="rok">What a good doggo! 🐶</button></div>`);
-      $("#rok").addEventListener("click", () => { closeModal(); checkFashionDog(); });
+      $("#rok").addEventListener("click", () => { closeModal(); checkFashionDog(); }); /* round 50: fullCollar is checked at the shop too */
     }
   }
 
@@ -8998,6 +9015,7 @@ Object.assign(ROOM_LIVE, {
           toast(`Bought ${shopName(it.id)}!`);
           GameAPI.refreshEditor();
           checkFashionDog();
+          checkFullCollar(); /* round 50 */
         }));
       document.querySelector("#shop-salon").addEventListener("click", () => {
         let pick = Math.floor(Math.random() * HAIR_STYLES.length);

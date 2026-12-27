@@ -145,6 +145,22 @@
     }
   }
 
+  /* round 50: every dog accessory owned — the fashion parade trophy */
+  function checkFullCollar() {
+    const st = GameAPI.state;
+    if (st.done.fullCollar) return;
+    const dog = ["dogBandana", "dogHat", "dogSweater", "dogBoots"];
+    if (!dog.every((id) => st.unlocked.includes(id))) return;
+    markDone("fullCollar");
+    addCoins(8);
+    confetti(); sfx.trophy();
+    showModal(`<div class="trophy"><div class="cup">🐕</div>
+      <h2>THE FULL COLLAR!</h2>
+      <p>Bandana, hat, sweater AND boots — your pup is outfitted head to paw. The whole King Street sidewalk stops for the fashion parade, and the audience tosses +8 🪙 into the treat jar.</p>
+      <button class="big-btn" id="rok">Parade time! 🐾</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function checkFashionDog() {
     const st = GameAPI.state;
     if (st.done.fashionDog) return;
@@ -939,7 +955,7 @@
         <p>All four tricks learned — Sit, Spin, High Five and Shake Paw! To celebrate, the pup gets a dashing <b>red collar</b> with a golden tag.</p>
         <p class="mini-sub">Objective complete: 🐶 Teach the pup all four tricks.</p>
         <button class="big-btn" id="rok">What a good doggo! 🐶</button></div>`);
-      $("#rok").addEventListener("click", () => { closeModal(); checkFashionDog(); });
+      $("#rok").addEventListener("click", () => { closeModal(); checkFashionDog(); }); /* round 50: fullCollar is checked at the shop too */
     }
   }
 

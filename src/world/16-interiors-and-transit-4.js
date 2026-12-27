@@ -526,6 +526,7 @@
           toast(`Bought ${shopName(it.id)}!`);
           GameAPI.refreshEditor();
           checkFashionDog();
+          checkFullCollar(); /* round 50 */
         }));
       document.querySelector("#shop-salon").addEventListener("click", () => {
         let pick = Math.floor(Math.random() * HAIR_STYLES.length);

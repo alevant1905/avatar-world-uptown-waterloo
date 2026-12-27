@@ -575,6 +575,7 @@
     { key: "uptownLocal", icon: "🏡", n: "Uptown Local", d: "Collect the special moments hiding around town." },
     { key: "dogtricks", icon: "🐶", n: "Good Doggo", d: "Teach the pup its first four tricks." },
     { key: "fashionDog", icon: "🎀", n: "Fashion Dogo", d: "A trick-starred pup in a red bandana — maximum dapper." },
+    { key: "fullCollar", icon: "🐕", n: "The Full Collar", d: "Bandana, hat, sweater and boots — the pup outfitted head to paw." },
     { key: "friend", icon: "🥮", n: "Uptown Besties", d: "Gift any local three sticky buns." },
     { key: "quests", icon: "🎖️", n: "Quest Champion", d: "Complete all three Uptown quests." },
     { key: "collection", icon: "👒", n: "Uptown Collection", d: "Own the full Willis Way Wears collection." },
