@@ -85,6 +85,15 @@ let tablePhotoN = 0; /* photos taken this session */
 let tableSongN = 0; /* song requests this session */
 let tableGreetN = 0; /* greetings handed out this session */
 let tableTipN = 0; /* coins left in the jar this sitting */
+let tableRxN = 0; /* reactions handed out this session */
+
+/* what your mate says about the shared order */
+const TABLE_REACTIONS = [
+  "the split thing? Bold. I respect it.",
+  "you get the bigger half — I checked the arithmetic twice.",
+  "this is how Uptown does dessert, friend.",
+  "save me the corner piece. Please. That's not a request, it's a tradition.",
+];
 
 /* what the jar (and your mate) say when you tip */
 const TABLE_TIPS = [
@@ -321,7 +330,10 @@ function tableTreat(id, i) {
   const t = (TABLE_TREATS[id] || [])[i];
   if (!t) return;
   const st = GameAPI.state;
-  toast(`${t[0]} ${t[1]} — ${t[2]}. Split down the middle, because that's what two-tops are for.`);
+  const s = tableSeat();
+  const rx = s ? TABLE_REACTIONS[tableRxN % TABLE_REACTIONS.length] : "";
+  tableRxN++;
+  toast(`${t[0]} ${t[1]} — ${t[2]}. Split down the middle, because that's what two-tops are for.${s ? ` ${tableMateName(s.mate)}: “${rx}”` : ""}`);
   heartBurst(inside.px, IFEET - 120);
   sfx.buy();
   const flag = "tableTreat_" + id;
