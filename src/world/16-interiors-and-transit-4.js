@@ -622,6 +622,7 @@
         });
         $("#btn-trophies").addEventListener("click", openTrophies);
         $("#btn-shop-world").addEventListener("click", openShop);
+        $("#btn-tablepassport").addEventListener("click", openTablePassport);
         $("#btn-clock").addEventListener("click", () => {
           const st = GameAPI.state;
           st.clockOn = !st.clockOn; GameAPI.save();

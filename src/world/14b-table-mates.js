@@ -37,6 +37,24 @@ const TABLE_SPOTS = {
   rebel: { playerX: 350, mateX: 448, depth: 1.15, place: "Rebel Rebel Vinyl & Vintage" },
 };
 
+/* the two-top passport — every shared table in Uptown, at a glance (⋯ More → Two-Tops) */
+function openTablePassport() {
+  const st = GameAPI.state;
+  const rooms = Object.keys(TABLE_SPOTS);
+  const done = rooms.filter((r) => st.done["tableVisit_" + r]).length;
+  const rows = rooms.map((r) => {
+    const seen = st.done["tableVisit_" + r];
+    return `<p style="margin:3px 0">${seen ? "✅" : "⬜"} <b>${TABLE_SPOTS[r].place}</b></p>`;
+  }).join("");
+  showModal(`<div class="result"><div class="big-emoji">🫖🛂</div>
+    <h2>The Two-Top Passport</h2>
+    <p class="mini-sub">Share the face-to-face two-tops — the best seats in Uptown for meeting people. ${done}/${rooms.length} shared${st.done.tableRegular ? " — and the whole street saves you a chair." : "."}</p>
+    <div style="max-height:340px;overflow-y:auto;text-align:left">${rows}</div>
+    <div style="height:10px"></div>
+    <button class="big-btn" id="rok">Close the passport</button></div>`);
+  $("#rok").addEventListener("click", closeModal);
+}
+
 /* the townspeople who can be waved over — NPCS indices */
 const TABLE_MATES = [
   [1, "the King St foodie"],
