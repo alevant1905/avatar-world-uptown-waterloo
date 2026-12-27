@@ -55,6 +55,24 @@ function openTablePassport() {
   $("#rok").addEventListener("click", closeModal);
 }
 
+/* round 46: the photo album — every photo op on the walk, at a glance (⋯ More → Album).
+   Undiscovered spots stay a secret: the album says 'somewhere on the loop', never where. */
+function openPhotoAlbum() {
+  const st = GameAPI.state;
+  const shots = PHOTO_SPOTS.filter((f) => st.done["shot" + f.id]).length;
+  const rows = PHOTO_SPOTS.map((f) => {
+    const seen = st.done["shot" + f.id];
+    return `<p style="margin:3px 0">${seen ? "✅" : "⬜"} ${seen ? "<b>" + f.title + "</b> — " + f.again : "A photo op somewhere on the loop — keep walking"}</p>`;
+  }).join("");
+  showModal(`<div class="result"><div class="big-emoji">📸📖</div>
+    <h2>The Uptown Photo Album</h2>
+    <p class="mini-sub">Every photo op on the walk, from the Carnegie's 1905 front to the Laurel mural. ${shots}/${PHOTO_SPOTS.length} in the album${st.done.photoWalk ? " — and the whole street has posed with you." : "."}</p>
+    <div style="max-height:340px;overflow-y:auto;text-align:left">${rows}</div>
+    <div style="height:10px"></div>
+    <button class="big-btn" id="rok">Close the album</button></div>`);
+  $("#rok").addEventListener("click", closeModal);
+}
+
 /* the townspeople who can be waved over — NPCS indices */
 const TABLE_MATES = [
   [1, "the King St foodie"],
