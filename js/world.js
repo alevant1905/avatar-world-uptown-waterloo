@@ -6929,6 +6929,10 @@ const TABLE_MATES = [
   [9, "Dr. Sperling"],
   [10, "the Laurier student"],
   [0, "the Albert St neighbour"],
+  /* round 66: the last three locals pull up chairs too */
+  [3, "the ION regular"],
+  [4, "the Silver Lake local"],
+  [5, "the mill local"],
 ];
 
 function tableSeat() {
@@ -6986,6 +6990,25 @@ const TABLE_CHATS = {
     "I study how young people learn science — citizen science, nature-based, place-based. A two-top is a field site like any other.",
     "My favourite field site is your backyard — every backyard is a laboratory. The kettle at my office is always on; the tea today is on me.",
     "Two hypotheses, one table: does the split taste better in half? The data says yes. Peer review welcome.",
+  ],
+  /* round 66: the ION regular, the Silver Lake local, the mill local */
+  3: [
+    "The ION's golden rule: the doors ding, and everyone in Uptown knows it means 'coming through.' I've never once seen it rude.",
+    "Jump aboard and anywhere in Waterloo Region is a ride away — but honestly? The best trip on the line is the one that ends back at a two-top.",
+    "I ride at rush hour so you can ride at lunch. We each carry our share of the light rail.",
+    "Fun fact: I know exactly which platform doors open first at every stop. It's not a superpower, it's routine. Uptown routines are the best kind.",
+  ],
+  4: [
+    "Waterloo Park is the jewel of the city — and I've never once seen it glitter like it does at golden hour over Silver Lake.",
+    "The boardwalk loop is step-free, the playground is accessible, and the splash pad runs all summer. A park that saves a seat for literally everyone — that's Uptown.",
+    "My boardwalk report, every single morning: herons first, geese with strong opinions second, and one duck who waves. Probably.",
+    "Two laps of the lake and a bench to finish on. That's the whole fitness plan, and it has never once failed me.",
+  ],
+  5: [
+    "Erb settled here in 1806 and built the mill in 1816 — Waterloo's first industry. I come stand by the wheel and feel the timeline.",
+    "The mill you see is the 1997 replica on Caroline Street, but the story is the original: farmers came from miles around for that flour.",
+    "People ask why I watch a water wheel. Friend, it has turned since 1816. It has more patience than any of us — and better flour.",
+    "Every town needs a founding story. Ours literally grinds.",
   ],
   10: [
     "I basically live in the DAWB — five floors, quiet study rooms from three to five. A two-top is just study break with better snacks.",
