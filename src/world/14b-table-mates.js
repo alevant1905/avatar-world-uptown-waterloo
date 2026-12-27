@@ -45,6 +45,7 @@ const TABLE_MATES = [
   [8, "the morning jogger"],
   [7, "the Albert St bandmate"],
   [9, "Dr. Sperling"],
+  [10, "the Laurier student"],
 ];
 
 function tableSeat() {
@@ -102,6 +103,12 @@ const TABLE_CHATS = {
     "I study how young people learn science — citizen science, nature-based, place-based. A two-top is a field site like any other.",
     "My favourite field site is your backyard — every backyard is a laboratory. The kettle at my office is always on; the tea today is on me.",
     "Two hypotheses, one table: does the split taste better in half? The data says yes. Peer review welcome.",
+  ],
+  10: [
+    "I basically live in the DAWB — five floors, quiet study rooms from three to five. A two-top is just study break with better snacks.",
+    "The Hawk Shop hoodies come in purple and gold. I've been negotiating with myself about which one for a week. The two-top breaks the tie.",
+    "Fun fact: this building used to have a one-way escalator. The 2007 renovation took it out — now we all wait for the elevator together. Waiting turns out to be a social act.",
+    "Comm Studies is 3-134, elevator to the third floor. But first, a table at {p}. Academic priorities.",
   ],
 };
 let tableChatN = 0; /* chats this sitting — every third one earns a tip */
