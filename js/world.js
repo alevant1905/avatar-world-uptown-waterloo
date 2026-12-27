@@ -9226,7 +9226,34 @@ Object.assign(ROOM_LIVE, {
         });
       }
       $("#t-use").addEventListener("click", () => { if ($("#modal").hidden) interact(); });
-      mmMarker = $("#mm-marker");
+      /* round 67: the Uptown Guide — every door in town, grouped by district, with you-are-here */
+      function openGuide() {
+        const here = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
+        const groups = [], gmap = {};
+        for (const s of SPOTS) {
+          if (!s.id || s.game === "cross" || s.game === "kingnorth") continue; /* destinations only — not crossings */
+          const d = DISTRICTS.find((dd) => s.x >= dd[1] && s.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
+          if (!gmap[d[0]]) { gmap[d[0]] = []; groups.push(d[0]); }
+          gmap[d[0]].push(s);
+        }
+        const doors = SPOTS.filter((s) => s.id && s.game !== "cross" && s.game !== "kingnorth").length;
+        const rows = groups.map((g) => {
+          const list = gmap[g].slice().sort((a, b) => a.x - b.x).map((s) => {
+            const cut = s.label.indexOf(" — ");
+            const name = cut < 0 ? s.label : s.label.slice(0, cut);
+            const rest = cut < 0 ? "" : `<span class="mini-sub"> — ${s.label.slice(cut + 3)}</span>`;
+            return `<p style="margin:3px 0;text-align:left">${s.icon} <b>${name}</b>${rest}</p>`;
+          }).join("");
+          return `<h3 style="margin:12px 0 4px">${g === here[0] ? "📍 " : ""}${g}</h3>${list}`;
+        }).join("");
+        showModal(`<div class="result"><div class="big-emoji">🗺️</div>
+          <h2>The Uptown Guide</h2>
+          <p class="mini-sub">${doors} doors, ${groups.length} districts — one true loop from the porch at 85 Albert St all the way out Laurel Trail. 📍 You're standing in <b>${here[0]}</b>.</p>
+          <div style="max-height:340px;overflow-y:auto">${rows}</div>
+          <div style="height:10px"></div>
+          <button class="big-btn" id="rok">Back to the stroll!</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+      }
       if (!window.__uptownWired) {
         window.__uptownWired = true;
         $("#modal-x").onclick = closeModal;
@@ -9237,6 +9264,7 @@ Object.assign(ROOM_LIVE, {
         $("#btn-shop-world").addEventListener("click", openShop);
         $("#btn-tablepassport").addEventListener("click", openTablePassport);
         $("#btn-photoalbum").addEventListener("click", openPhotoAlbum);
+        $("#btn-guide").addEventListener("click", openGuide);
         $("#btn-clock").addEventListener("click", () => {
           const st = GameAPI.state;
           st.clockOn = !st.clockOn; GameAPI.save();
