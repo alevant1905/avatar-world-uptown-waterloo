@@ -395,6 +395,10 @@
     { x: 12900, key: "momSnowMayor", cond: (st) => st.winter, text: "⛄ A snowman stands on the City Hall lawn wearing a paper sash and a carrot with real ambition. The council has not commented. The snowman is running for something." },
     { x: 24585, key: "momSledRun", cond: (st) => st.winter, text: "🛷 Third run down the sledding hill and the sled finally listens. You come off grinning, the snow files no complaints, and the hill is already booked for the next generation." },
     { x: 5258, key: "momSnowCone", cond: (st) => st.winter, text: "🍧 At the Snow Cone Hut, steam rises off two queues — yours and the one ahead. Snow cone in negative-one weather: a Uptown paradox the whole city enjoys anyway." },
+    /* round 53: rainy days get moments too — three of them */
+    { x: 9100, key: "momPuddleJump", cond: (st) => st.rain, text: "💦 The biggest puddle on King Street is exactly your size — science! One jump, one splash, one grin. The reflection reassembles itself politely afterwards." },
+    { x: 17000, key: "momUmbrellaClub", cond: (st) => st.rain, text: "☔ At the ION platform, a spontaneous umbrella club forms — four strangers, one awning, excellent chat. The train arrives right on schedule and nobody wants to leave." },
+    { x: 26500, key: "momSplashPadOff", cond: (st) => st.rain, text: "🎈 The Splash Pad is off duty in the rain — jets stowed, flags heavy. It's the one place in Waterloo Park already swimming in water. See you next sunny day." },
   ];
 
   function momentsWatch() {
