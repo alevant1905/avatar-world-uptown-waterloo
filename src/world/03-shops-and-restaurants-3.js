@@ -301,6 +301,7 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
             toast(l[gardenI % l.length]); gardenI++;
           }
         } },
+      { x: 699, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("books") },
       { x: 580, emoji: "🐈", label: "Say hi to the shop cat", fn: () => {
           if (!st.done.bookCat) {
             st.done.bookCat = true; GameAPI.save();

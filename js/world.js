@@ -1384,6 +1384,7 @@
             toast(l[gardenI % l.length]); gardenI++;
           }
         } },
+      { x: 699, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("books") },
       { x: 580, emoji: "🐈", label: "Say hi to the shop cat", fn: () => {
           if (!st.done.bookCat) {
             st.done.bookCat = true; GameAPI.save();
@@ -6644,6 +6645,7 @@ const TABLE_SPOTS = {
   library: { playerX: 155, mateX: 259, depth: 1.5, place: "Waterloo Public Library" },
   carnegie: { playerX: 98, mateX: 187, depth: 1.05, place: "Carnegie Library" },
   carryon: { playerX: 404, mateX: 503, depth: 0.95, place: "Carry-On Comics & Books" },
+  books: { playerX: 648, mateX: 748, depth: 1.2, place: "Chapter & Verse Books" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -7021,6 +7023,11 @@ const TABLE_TREATS = {
     ["📚", "A graphic novel, read cover to cover", "from the wall of graphic novels — the second reader is always a friend"],
     ["🐕", "A belly rub from Bella, the shop dog", "Bella is on duty — every pull is better with an audience"],
   ],
+  books: [
+    ["📖", "A picture book read aloud, two heads", "a heron on Herbertville Creek — ten out of ten, read to nobody in particular"],
+    ["⭐", "The staff pick, split down the middle", "a worn adventure novel with a pressed maple leaf on page 42 — 'it chose you'"],
+    ["🐈", "A chapter shared with the shop cat", "the cat sits directly on your book — that's the cover fee"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7236,6 +7243,7 @@ Object.assign(ROOM_LIVE, {
   library: () => tableSeatArt("library"),
   carnegie: () => tableSeatArt("carnegie"),
   carryon: () => tableSeatArt("carryon"),
+  books: () => tableSeatArt("books"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
