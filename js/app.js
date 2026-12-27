@@ -55,6 +55,7 @@ const DEFAULT_STATE = {
   houseRoom: null,    // round 66: current room on the upper floors
   giftDay: "",   // daily gift box at 85 Albert St
   wplBag: [],    // round 92: Waterloo Public Library borrowing bag
+  tableSeat: null, /* prompt 17: sharing a two-top — { room, mate } or null */
 };
 
 let state = { ...DEFAULT_STATE };

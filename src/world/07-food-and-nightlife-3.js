@@ -81,6 +81,7 @@
           toast("☕ A flat white — locals rate it the best in the region — or the Nakamura bean latté, matcha, chai, or iced chai with oat milk. Dairy-free milks for everyone. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 240, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("midnightrun") },
       { x: 320, emoji: "🥯", label: "Hit the bagel counter", fn: () => {
           if (!st.done.mrBagels) { st.done.mrBagels = true; GameAPI.save(); addCoins(1); }
           toast("🥯 Smoked salmon & cream cheese on a sesame or whole-wheat bagel — the customer favourite — or a Montreal smoked meat sandwich. +1 🪙");

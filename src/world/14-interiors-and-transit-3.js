@@ -279,6 +279,7 @@ l rung!</h2>
         toast("🍲 Cream of Broccoli today, with Canadian potato wedges on the side. The steam fogs the sneeze-guard a little.");
         beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
       }),
+      spot(353, "🫖", "Share this two-top", () => shareTable("timhortons")),
       spot(400, "🌯", "Order a Farmer's Breakfast Wrap", () => {
         toast("🌯 Farmer's Breakfast Wrap with sausage — freshly cracked Canadian eggs, from $4.29. 'Eggs 'til 4, buddy!'");
         heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");

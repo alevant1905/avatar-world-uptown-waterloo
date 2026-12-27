@@ -65,6 +65,7 @@
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 230, emoji: "📌", label: "Read the community board", fn: () => { toast(UPTOWN_FACTS[factI % UPTOWN_FACTS.length]); factI++; beep(500, 0.06); } },
+      { x: 275, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("seven") },
       { x: 350, emoji: "📖", label: "Story time with the regulars", fn: () => {
           toast("📖 Story time at Seven Shores: the regulars read a chapter to a circle of kids (and one pup). Everyone claps. Everyone comes back tomorrow.");
           heartBurst(inside.px, IFEET - 120);

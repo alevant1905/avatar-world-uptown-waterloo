@@ -174,6 +174,7 @@
           if (!st.done.poSchmear) { st.done.poSchmear = true; GameAPI.save(); addCoins(1); }
           toast("🧈 The schmear wall: plain, scallion, jalapeño — and the house pride, cinnamon brown sugar cream cheese, which demands a blueberry bagel. +1 🪙");
         } },
+      { x: 364, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("poppy") },
       { x: 408, emoji: "🥯", label: "Read today's feature bagel", fn: () => {
           if (!st.done.poFeature) { st.done.poFeature = true; GameAPI.save(); addCoins(1); }
           toast("🥯 Chalked fresh daily: dill/cheddar/asiago Monday, pretzel Tuesday, caramelized onion & rosemary Wednesday, apple pie Thursday, jalapeño cheddar Friday, baker's choice Saturday & Sunday. +1 🪙");

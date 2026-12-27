@@ -827,6 +827,7 @@
           if (!st.done.secondcupOrder) { st.done.secondcupOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); }
           toast("☕ You order a <b>Vanilla Bean Latte</b> — pure Madagascar vanilla, creamy and smooth. The call button dings and the staff hand it over with a muffin-level smile. +2 🪙");
         } },
+      { x: 282, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("secondcup") },
       { x: 320, emoji: "🥐", label: "Check the pastry case", fn: () => {
           toast("🥐 The case: scones, muffins, croissants, cookies and banana loaf — plus breakfast sandwiches on naan or an English muffin, and the Cake Slice of the Day at $9.45.");
         } },
@@ -2030,6 +2031,7 @@
           if (!st.done.poSchmear) { st.done.poSchmear = true; GameAPI.save(); addCoins(1); }
           toast("🧈 The schmear wall: plain, scallion, jalapeño — and the house pride, cinnamon brown sugar cream cheese, which demands a blueberry bagel. +1 🪙");
         } },
+      { x: 364, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("poppy") },
       { x: 408, emoji: "🥯", label: "Read today's feature bagel", fn: () => {
           if (!st.done.poFeature) { st.done.poFeature = true; GameAPI.save(); addCoins(1); }
           toast("🥯 Chalked fresh daily: dill/cheddar/asiago Monday, pretzel Tuesday, caramelized onion & rosemary Wednesday, apple pie Thursday, jalapeño cheddar Friday, baker's choice Saturday & Sunday. +1 🪙");
@@ -2593,6 +2595,7 @@
           toast("☕ A flat white — locals rate it the best in the region — or the Nakamura bean latté, matcha, chai, or iced chai with oat milk. Dairy-free milks for everyone. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 240, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("midnightrun") },
       { x: 320, emoji: "🥯", label: "Hit the bagel counter", fn: () => {
           if (!st.done.mrBagels) { st.done.mrBagels = true; GameAPI.save(); addCoins(1); }
           toast("🥯 Smoked salmon & cream cheese on a sesame or whole-wheat bagel — the customer favourite — or a Montreal smoked meat sandwich. +1 🪙");
@@ -2817,6 +2820,7 @@
           if (!st.done.roostPlaque) { st.done.roostPlaque = true; GameAPI.save(); addCoins(1); }
           toast("🪧 EST. 1871 — a private residence banked into the hillside behind it, a now-rare example in Waterloo. The house even faced the other way once, before it was turned to face King Street. +1 🪙");
         } },
+      { x: 195, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("roost") },
       { x: 235, emoji: "🍸", label: "Read the signature cocktail board", fn: () => {
           if (!st.done.roostMenu) { st.done.roostMenu = true; GameAPI.save(); addCoins(1); }
           toast("🍸 Old Fashioned $12 · Espresso Martini $14 · Negroni $13 · Aperol Spritz $11 · Whiskey Sour $13 — and tonight's off-menu creations, if you ask the bartender nicely. +1 🪙");
@@ -4243,6 +4247,9 @@
   function interact() {
     if (railRide) return;
     if (inside) {
+      /* prompt 17: while seated at a shared two-top, the table hub is in reach */
+      const vspot = seatedTablePrompt();
+      if (vspot && Math.abs(inside.px - vspot.x) < 52) { sfx.hit(); vspot.fn(); return; }
       let best = null, bd = 52;
       for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
       if (best) { sfx.hit(); best.fn(); }
@@ -5189,8 +5196,12 @@
     let moving = !!(drag && drag.moved);
     /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
     const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
-    if (!mortySeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
-    if (!mortySeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
+    /* prompt 17: sharing a two-top, you stay at your chair — pinned to it every frame */
+    const seat17 = GameAPI.state.tableSeat;
+    const tableSeated = GameAPI.state.pose === "sit" && seat17 && TABLE_SPOTS[seat17.room] && seat17.room === inside.id;
+    if (tableSeated) inside.px = TABLE_SPOTS[seat17.room].playerX;
+    if (!mortySeated && !tableSeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
+    if (!mortySeated && !tableSeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
     inside.px = Math.max(46, Math.min(roomW - 46, inside.px));
     if (roomW > 780) { /* wide room: scroll the viewBox so the player stays centred */
@@ -5218,7 +5229,10 @@
     if (bob) bob.classList.toggle("walk", moving);
     updateInsidePlayer();
     let best = null, bd = 52;
-    for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
+    /* prompt 17: while seated at a shared table, your table is always in reach */
+    const vspot = seatedTablePrompt();
+    if (vspot && Math.abs(inside.px - vspot.x) < 52) best = vspot;
+    else for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
     const pr = $("#prompt");
     const label = best ? `${best.emoji} ${best.label} — press E` : null;
     if (label !== promptFor) {
@@ -5675,6 +5689,7 @@
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 230, emoji: "📌", label: "Read the community board", fn: () => { toast(UPTOWN_FACTS[factI % UPTOWN_FACTS.length]); factI++; beep(500, 0.06); } },
+      { x: 275, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("seven") },
       { x: 350, emoji: "📖", label: "Story time with the regulars", fn: () => {
           toast("📖 Story time at Seven Shores: the regulars read a chapter to a circle of kids (and one pup). Everyone claps. Everyone comes back tomorrow.");
           heartBurst(inside.px, IFEET - 120);
@@ -6500,6 +6515,7 @@
         toast("🍲 Cream of Broccoli today, with Canadian potato wedges on the side. The steam fogs the sneeze-guard a little.");
         beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
       }),
+      spot(353, "🫖", "Share this two-top", () => shareTable("timhortons")),
       spot(400, "🌯", "Order a Farmer's Breakfast Wrap", () => {
         toast("🌯 Farmer's Breakfast Wrap with sausage — freshly cracked Canadian eggs, from $4.29. 'Eggs 'til 4, buddy!'");
         heartBurst(inside.px, IFEET - 120); beep(440, 0.06, "triangle");
@@ -6558,7 +6574,148 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function starbucksHotspots() {
+/* =========================================================
+   Prompt 17: share a table — the face-to-face two-tops in the
+   cafes (Seven Shores, Second Cup, Tim Hortons, Poppy's,
+   Midnight Run, the Roost). Wave a towns-person over and they
+   sit across from you; the seat is remembered when you come back.
+   Modelled on Morty's booth scene (prompt 15).
+   ========================================================= */
+
+/* the two-tops, as baked into rooms.py — chair positions in game units
+   (gx = (roomX + hw) / (2*hw) * 780), table depth in room metres */
+const TABLE_SPOTS = {
+  seven: { playerX: 229, mateX: 322, depth: 1.6, place: "Seven Shores" },
+  secondcup: { playerX: 236, mateX: 328, depth: 0.85, place: "Second Cup" },
+  timhortons: { playerX: 353, mateX: 443, depth: 0.75, place: "Tim Hortons" },
+  poppy: { playerX: 316, mateX: 412, depth: 0.85, place: "Poppy's" },
+  midnightrun: { playerX: 173, mateX: 270, depth: 0.85, place: "Midnight Run" },
+  roost: { playerX: 163, mateX: 263, depth: 1.9, place: "the Roost" },
+};
+
+/* the townspeople who can be waved over — NPCS indices */
+const TABLE_MATES = [
+  [1, "the King St foodie"],
+  [2, "the Square regular"],
+  [6, "the paperboy"],
+  [8, "the morning jogger"],
+];
+
+function tableSeat() {
+  const s = GameAPI.state.tableSeat;
+  return s && TABLE_SPOTS[s.room] ? s : null;
+}
+function seatedTableSeat() {
+  const s = tableSeat();
+  return s && inside && s.room === inside.id ? s : null;
+}
+function tableMateName(seed) {
+  const m = TABLE_MATES.find((t) => t[0] === seed);
+  return m ? m[1] : "a friend";
+}
+
+/* while seated at your two-top, the table hub is always within reach —
+   consulted by frameInside's prompt loop and interact() */
+function seatedTablePrompt() {
+  if (GameAPI.state.pose !== "sit") return null;
+  const s = seatedTableSeat();
+  if (!s) return null;
+  const spot = TABLE_SPOTS[s.room];
+  return { x: spot.playerX, emoji: "🫖", label: `Your table with ${tableMateName(s.mate)}`, fn: () => tableHub(s.room) };
+}
+
+function shareTable(id) {
+  if (seatedTableSeat()) { tableHub(id); return; }
+  tableInviteModal(id);
+}
+
+function tableInviteModal(id) {
+  const spot = TABLE_SPOTS[id];
+  showModal(`<div class="result"><div class="big-emoji">🫖☕</div>
+    <h2>Share the two-top at ${spot.place}</h2>
+    <p class="mini-sub">The face-to-face two-top by the window — the best seat in Uptown for meeting people. Who looks like they'd make good company?</p>
+    ${TABLE_MATES.map(([seed, name]) => `<div style="height:8px"></div><button class="big-btn" id="tmate-${seed}">👋 Wave over ${name}</button>`).join("")}
+    <div style="height:10px"></div>
+    <button class="big-btn" id="tmate-back">← Not now</button></div>`);
+  TABLE_MATES.forEach(([seed]) => {
+    $("#tmate-" + seed).addEventListener("click", () => tableTakeSeat(id, seed));
+  });
+  $("#tmate-back").addEventListener("click", closeModal);
+}
+
+function tableTakeSeat(id, seed) {
+  const st = GameAPI.state, spot = TABLE_SPOTS[id];
+  st.tableSeat = { room: id, mate: seed };
+  st.pose = "sit";
+  inside.px = spot.playerX;
+  GameAPI.save();
+  rerenderInside();
+  const name = tableMateName(seed);
+  if (!st.done.tableFirst) {
+    st.done.tableFirst = true; GameAPI.save();
+    addCoins(2);
+    toast(`🫖 You wave ${name} over — they slide into the two-top at ${spot.place} and the conversation starts before the mugs land. First shared table: +2 🪙`);
+  } else {
+    toast(`🫖 ${name} slides into the two-top at ${spot.place}. "Oh hi — good seat, right?"`);
+  }
+  heartBurst(inside.px, IFEET - 120);
+  sfx.hit();
+  tableHub(id);
+}
+
+function tableHub(id) {
+  const s = tableSeat();
+  if (!s || s.room !== id) { tableInviteModal(id); return; }
+  const spot = TABLE_SPOTS[id], name = tableMateName(s.mate), sitting = GameAPI.state.pose === "sit";
+  showModal(`<div class="result"><div class="big-emoji">🫖💬</div>
+    <h2>The two-top at ${spot.place}</h2>
+    <p class="mini-sub">Face to face across a small round table — the whole point of the two-top. ${name} is ${sitting ? "sitting across from you, halfway through a coffee and completely up for talking." : "still sitting across from you, patient as ever."}</p>
+    ${sitting
+      ? `<button class="big-btn" id="tth-stand">🧍 Stand up &amp; stretch — keep the seat</button><div style="height:8px"></div>`
+      : `<button class="big-btn" id="tth-sit">🪑 Sit back down with ${name}</button><div style="height:8px"></div>`}
+    <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
+    <div style="height:8px"></div>
+    <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
+  const sit = $("#tth-sit");
+  if (sit) sit.addEventListener("click", () => {
+    GameAPI.state.pose = "sit"; inside.px = spot.playerX; GameAPI.save();
+    rerenderInside(); closeModal();
+    toast(`🪑 You settle back into the chair across from ${name}.`);
+  });
+  const stand = $("#tth-stand");
+  if (stand) stand.addEventListener("click", () => {
+    GameAPI.state.pose = "stand"; GameAPI.save();
+    rerenderInside(); closeModal();
+    toast("🧍 You stand up and stretch — the two-top keeps your place.");
+  });
+  $("#tth-wave").addEventListener("click", () => {
+    GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
+    rerenderInside(); closeModal();
+    toast(`👋 ${name} waves back and slides off the bench. "Same time, maybe?" The two-top is yours again.`);
+    sfx.hit();
+  });
+  $("#tth-back").addEventListener("click", closeModal);
+}
+
+/* the towns-person across the table, drawn over the baked room */
+function tableSeatArt(id) {
+  const s = tableSeat();
+  if (!s || s.room !== id) return "";
+  const spot = TABLE_SPOTS[id];
+  return `<g id="table-mate-${id}">` +
+    standing({ ...npcState(s.mate), eyes: 0, mouth: 1 }, spot.mateX, roomY(0, spot.depth), "sit", ROOM_SCALE * roomK(spot.depth)) +
+    `</g>`;
+}
+
+/* the six two-top rooms have no other live layers, so hang ours on safely */
+Object.assign(ROOM_LIVE, {
+  seven: () => tableSeatArt("seven"),
+  secondcup: () => tableSeatArt("secondcup"),
+  timhortons: () => tableSeatArt("timhortons"),
+  poppy: () => tableSeatArt("poppy"),
+  midnightrun: () => tableSeatArt("midnightrun"),
+  roost: () => tableSeatArt("roost"),
+});  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [

@@ -6,6 +6,7 @@
           if (!st.done.roostPlaque) { st.done.roostPlaque = true; GameAPI.save(); addCoins(1); }
           toast("🪧 EST. 1871 — a private residence banked into the hillside behind it, a now-rare example in Waterloo. The house even faced the other way once, before it was turned to face King Street. +1 🪙");
         } },
+      { x: 195, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("roost") },
       { x: 235, emoji: "🍸", label: "Read the signature cocktail board", fn: () => {
           if (!st.done.roostMenu) { st.done.roostMenu = true; GameAPI.save(); addCoins(1); }
           toast("🍸 Old Fashioned $12 · Espresso Martini $14 · Negroni $13 · Aperol Spritz $11 · Whiskey Sour $13 — and tonight's off-menu creations, if you ask the bartender nicely. +1 🪙");

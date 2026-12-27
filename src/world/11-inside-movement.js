@@ -80,8 +80,12 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     let moving = !!(drag && drag.moved);
     /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
     const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
-    if (!mortySeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
-    if (!mortySeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
+    /* prompt 17: sharing a two-top, you stay at your chair — pinned to it every frame */
+    const seat17 = GameAPI.state.tableSeat;
+    const tableSeated = GameAPI.state.pose === "sit" && seat17 && TABLE_SPOTS[seat17.room] && seat17.room === inside.id;
+    if (tableSeated) inside.px = TABLE_SPOTS[seat17.room].playerX;
+    if (!mortySeated && !tableSeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
+    if (!mortySeated && !tableSeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
     inside.px = Math.max(46, Math.min(roomW - 46, inside.px));
     if (roomW > 780) { /* wide room: scroll the viewBox so the player stays centred */
@@ -109,7 +113,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (bob) bob.classList.toggle("walk", moving);
     updateInsidePlayer();
     let best = null, bd = 52;
-    for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
+    /* prompt 17: while seated at a shared table, your table is always in reach */
+    const vspot = seatedTablePrompt();
+    if (vspot && Math.abs(inside.px - vspot.x) < 52) best = vspot;
+    else for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
     const pr = $("#prompt");
     const label = best ? `${best.emoji} ${best.label} — press E` : null;
     if (label !== promptFor) {

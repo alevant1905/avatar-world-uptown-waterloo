@@ -6,6 +6,7 @@
           if (!st.done.secondcupOrder) { st.done.secondcupOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); }
           toast("☕ You order a <b>Vanilla Bean Latte</b> — pure Madagascar vanilla, creamy and smooth. The call button dings and the staff hand it over with a muffin-level smile. +2 🪙");
         } },
+      { x: 282, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("secondcup") },
       { x: 320, emoji: "🥐", label: "Check the pastry case", fn: () => {
           toast("🥐 The case: scones, muffins, croissants, cookies and banana loaf — plus breakfast sandwiches on naan or an English muffin, and the Cake Slice of the Day at $9.45.");
         } },

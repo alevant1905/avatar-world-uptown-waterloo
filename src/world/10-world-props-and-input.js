@@ -640,6 +640,9 @@
   function interact() {
     if (railRide) return;
     if (inside) {
+      /* prompt 17: while seated at a shared two-top, the table hub is in reach */
+      const vspot = seatedTablePrompt();
+      if (vspot && Math.abs(inside.px - vspot.x) < 52) { sfx.hit(); vspot.fn(); return; }
       let best = null, bd = 52;
       for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
       if (best) { sfx.hit(); best.fn(); }
