@@ -304,6 +304,21 @@
     "🎓 The student leaves the DAWB for exactly one bun. Study break: declared, official, sweet.",
   ];
 
+  /* round 58: and the bestie finale — three buns deep, every local says it their own way */
+  const BUN_BESTIE = [
+    "🥮 'Three buns! You're family now,' says the neighbour, already setting out the good teacups. Number 85's porch just got two more chairs.",
+    "🥐 'Three buns deep,' the foodie declares, 'and you know the queue is a scam.' The window booth by the King Street view is yours by acclamation.",
+    "🎪 'Third bun!' The Square regular waves over the bandstand crew — there will be a small spontaneous celebration, and you are conducting it.",
+    "🚊 'Three buns,' says the ION regular, stamping your transit card with unofficial approval. 'Consider yourself a lifelong local.'",
+    "🦆 'Three buns,' says the lake walker — and this time the duck accepts the first bite. It is the highest honour Silver Lake confers.",
+    "🌾 'Third time,' says the mill regular, nodding slowly. 'The water wheel would be proud. You're part of the history files now.'",
+    "📰 'Extra! Extra!' shouts the paperboy — third bun confirmed. Your photo runs on the back page. Slightly blurry. Extremely flattering.",
+    "🎧 'Okay,' says the bandmate, 'the song is finished. It's about you. It's called 'Three Buns.' Debut at the Busker Carnival — front row, obviously.'",
+    "🏃 'Third bun,' says the jogger, stretching it out. 'Training plan complete. The bench by the lake is yours now — the view is better with company.'",
+    "🧪 'Three buns,' says Dr. Sperling, opening a fresh notebook page. 'Hypothesis confirmed: the way to an Uptown heart is through baked goods. Kettle's on.'",
+    "🎓 'Three buns,' says the student, closing the laptop with great seriousness. 'Study break extended indefinitely. You are officially my favourite person on campus.'",
+  ];
+
   function giftBun(i) {
     const st = GameAPI.state;
     if (st.buns <= 0) return;
@@ -320,7 +335,7 @@
       sfx.trophy();
       showModal(`<div class="trophy"><div class="cup">🥮💛</div>
         <h2>Uptown Besties!</h2>
-        <p>${NPCS[i].emoji} is thrilled — three sticky buns deep! "The way to the heart is through baked goods," they laugh.</p>
+        <p>${BUN_BESTIE[i] || `${NPCS[i].emoji} is thrilled — three sticky buns deep! "The way to the heart is through baked goods," they laugh.`}</p>
         <p class="payout">+5 🪙 — a new Uptown friendship!</p>
         <button class="big-btn" id="rok">Cheers to community!</button></div>`);
       $("#rok").addEventListener("click", closeModal);
