@@ -71,6 +71,7 @@
             sfx.hit();
           }
         } },
+      { x: 602, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("daldongnae") },
       { x: 650, emoji: "🍲", label: "Doenjang-jjigae soybean stew", fn: () => {
           toast("🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill.");
           beep(392, 0.07, "triangle"); beep(494, 0.08, "triangle", 0.04, 0.08);

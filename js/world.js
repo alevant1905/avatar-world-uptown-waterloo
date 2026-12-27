@@ -6623,6 +6623,7 @@ const TABLE_SPOTS = {
   ethels: { playerX: 535, mateX: 629, depth: 1.7, place: "Ethel's Lounge" },
   caesar1858: { playerX: 581, mateX: 670, depth: 1.5, place: "1858 Caesar Bar" },
   watami: { playerX: 563, mateX: 660, depth: 1.05, place: "Watami Sushi" },
+  daldongnae: { playerX: 555, mateX: 650, depth: 1.15, place: "Daldongnae" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6940,6 +6941,11 @@ const TABLE_TREATS = {
     ["🍲", "A pot of miso, split", "real dashi — warm, salty, 'Uptown warmth', the chef says"],
     ["🍣", "The chef's slice, split two ways", "salmon cut so thin it turns to light — precision is the whole philosophy here"],
   ],
+  daldongnae: [
+    ["🥓", "Pork belly across the grill", "thick-cut classic — sizzle, dip in sesame oil, wrap it up"],
+    ["🥩", "The signature LA galbi", "sweet-marinated short rib — grilled fast and gone fast"],
+    ["🌽", "Corn cheese, shared", "sweet corn and melted cheese bubbling around the grill — people write poems about this"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7142,6 +7148,8 @@ Object.assign(ROOM_LIVE, {
   ethels: () => tableSeatArt("ethels"),
   caesar1858: () => tableSeatArt("caesar1858"),
   watami: () => tableSeatArt("watami"),
+  /* Daldongnae keeps its live grill — the two-top mate joins it */
+  daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>` + tableSeatArt("daldongnae"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -8051,6 +8059,7 @@ Object.assign(ROOM_LIVE, {
             sfx.hit();
           }
         } },
+      { x: 602, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("daldongnae") },
       { x: 650, emoji: "🍲", label: "Doenjang-jjigae soybean stew", fn: () => {
           toast("🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill.");
           beep(392, 0.07, "triangle"); beep(494, 0.08, "triangle", 0.04, 0.08);
