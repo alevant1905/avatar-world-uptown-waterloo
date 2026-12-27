@@ -357,6 +357,13 @@
     { x: 4350, key: "momBusShelter", text: "🚌 At the GRT shelter someone reads the timetable aloud like poetry. Route 7 is two minutes away, the bench is taken, and the sky is doing that Uptown thing." },
     { x: 15330, key: "momRinkLace", cond: (st) => st.winter, text: "⛸️ At the Public Square rink, a skater laces up with ceremony — double knots, standing ovation from the bench. Out on the ice, the whole square glides." },
     { x: 24890, key: "momPretzel", text: "🥨 A warm soft pretzel changes hands on the park path — salted, steamy, and shared 50/50 like the best things in Uptown are." },
+    /* round 38: the quiet stretches that were never covered — Laurier's campus, the restaurant row, the school row */
+    { x: 3030, key: "momDawbBooks", cond: (st) => !st.winter, text: "🎓 Someone leaves the DAWB with an armload of books and a new Hawk Shop hoodie — purple and gold, in that order. The quiet study rooms on floors 3 to 5 are calling them back." },
+    { x: 3580, key: "momScienceKettle", text: "🧪 From the sidewalk you can almost hear the kettle on the third floor of the Science Building. Dr. Sperling's office door is open — the knowledge is free, the tea is on her." },
+    { x: 21245, key: "momLoloanIngat", cond: (st) => st.night, text: "🍸 The rattan pendants glow over Loloan's door, and the sign says 'Ingat' — take care. The kitchen translates: stay another hour." },
+    { x: 22570, key: "momRoostTeams", text: "🍸 Trivia teams of 2–6 are gathering at the Roost — bar tabs on the line at 8. The 1871 hillside leans in to listen." },
+    { x: 23550, key: "momMacgBell", cond: (st) => !st.winter, text: "🏫 MacGregor Public School holds its breath between bells — school hours 8:20 to 2:30. The December Community Dinner flyers are already up: hot meal, entertainment, prizes." },
+    { x: 25030, key: "momLogSchool", text: "🛖 The 1820 Log Schoolhouse creaks happily in the park wind — older than every building on King Street combined, and it knows it." },
   ];
 
   function momentsWatch() {
