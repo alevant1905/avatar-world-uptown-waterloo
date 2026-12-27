@@ -6857,7 +6857,11 @@ function tableTreat(id, i) {
 
 function tableWatch(id) {
   const st = GameAPI.state;
-  const pool = st.winter ? TABLE_WATCH.concat(["Snow comes down soft over the rooftops — the whole street looks like a postcard signed 'Uptown'."]) : TABLE_WATCH;
+  /* the window reports the weather too */
+  const pool = TABLE_WATCH.slice();
+  if (st.winter) pool.push("Snow comes down soft over the rooftops — the whole street looks like a postcard signed 'Uptown'.");
+  if (st.rain) pool.push("Rain streaks the window — the best excuse ever invented for staying another hour.");
+  if (st.night) pool.push("The lamps come on down King Street one by one — this corner of the two-top is the best seat in the house.");
   const line = pool[tableWatchN % pool.length];
   tableWatchN++;
   toast(`👀 From the two-top: ${line}`);
