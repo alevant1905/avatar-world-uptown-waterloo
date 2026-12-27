@@ -34,6 +34,7 @@ const TABLE_SPOTS = {
   carnegie: { playerX: 98, mateX: 187, depth: 1.05, place: "Carnegie Library" },
   carryon: { playerX: 404, mateX: 503, depth: 0.95, place: "Carry-On Comics & Books" },
   books: { playerX: 648, mateX: 748, depth: 1.2, place: "Chapter & Verse Books" },
+  rebel: { playerX: 350, mateX: 448, depth: 1.15, place: "Rebel Rebel Vinyl & Vintage" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -417,6 +418,11 @@ const TABLE_TREATS = {
     ["⭐", "The staff pick, split down the middle", "a worn adventure novel with a pressed maple leaf on page 42 — 'it chose you'"],
     ["🐈", "A chapter shared with the shop cat", "the cat sits directly on your book — that's the cover fee"],
   ],
+  rebel: [
+    ["🎧", "Side A and side B, shared headphones", "heads down, no talking, just the groove — the listening station is spinning"],
+    ["💿", "A crate gem, flipped between you", "jazz 45s, punk classics, soul & folk — the crew knows every crate by heart"],
+    ["📻", "A Guaraldi record for the Halloween crowd", "new arrivals also include used records the bins don't list — ask and they'll pull it"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -633,4 +639,5 @@ Object.assign(ROOM_LIVE, {
   carnegie: () => tableSeatArt("carnegie"),
   carryon: () => tableSeatArt("carryon"),
   books: () => tableSeatArt("books"),
+  rebel: () => tableSeatArt("rebel"),
 });

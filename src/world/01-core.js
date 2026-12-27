@@ -778,6 +778,7 @@
           toast(`📦 You pull a gem from the crate: <b>${r.a} — ${r.t}</b> (${r.g}). The staff nod: good ear.`);
           playRiff(r.r);
         } },
+      { x: 399, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("rebel") },
       { x: 480, emoji: "🆕", label: "Read the new-arrivals board", fn: () => {
           if (!st.done.rebelArr) { st.done.rebelArr = true; GameAPI.save(); addCoins(1); }
           toast("🆕 New arrivals this week: Guaraldi for the Halloween crowd, Portland punk classics, jazz 45s, used records the bins don't list — plus CDs and DVDs. +1 🪙");
