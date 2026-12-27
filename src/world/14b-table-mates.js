@@ -29,6 +29,7 @@ const TABLE_SPOTS = {
   plutus: { playerX: 395, mateX: 488, depth: 0.7, place: "Plutus Greek" },
   loloan: { playerX: 452, mateX: 543, depth: 0.8, place: "Loloan Lobby Bar" },
   wordsworth: { playerX: 538, mateX: 632, depth: 0.85, place: "Words Worth Books" },
+  crown: { playerX: 589, mateX: 678, depth: 0.9, place: "Crown Bar & Social" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -386,6 +387,11 @@ const TABLE_TREATS = {
     ["📚", "A special order, held for pickup", "hard-to-find and out-of-print, from a catalogue of 5,000,000+ titles"],
     ["⭐", "Two staff picks, swapped at the table", "queer fiction from Alex, manga from Sena, poetry from Jess — and Tom's sci-fi is calling"],
   ],
+  crown: [
+    ["🍹", "Two Old Fashioneds", "bar rail $5.29 — one of the two the Crown is known for, and the root beer float is always an option"],
+    ["🍸", "Two Moscow Mules", "the Crown's other claim to fame, clinking across the two-top"],
+    ["🍺", "A round for the social hour", "8–10 p.m. is food, drinks, games and music in a relaxed room — the beat is already loaded"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -597,4 +603,5 @@ Object.assign(ROOM_LIVE, {
   plutus: () => tableSeatArt("plutus"),
   loloan: () => tableSeatArt("loloan"),
   wordsworth: () => tableSeatArt("wordsworth"),
+  crown: () => tableSeatArt("crown"),
 });

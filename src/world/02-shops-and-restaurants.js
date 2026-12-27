@@ -126,6 +126,7 @@
           if (!st.done.crownDJ) { st.done.crownDJ = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("🎧 THE WEEKLY every Friday with DJ T-Smoove &amp; Isaac; Saturday Social with DJ Whiteout; and on December 31, NYE 2026 — doors 9 p.m., 19+, DJ Whiteout &amp; DJ T-Smoove all night. +1 🪙");
         } },
+      { x: 634, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("crown") },
       { x: 690, emoji: "🛗", label: "Peek at the Empire Lounge", fn: () => {
           toast("🛗 Upstairs waits the Empire Lounge — more seating, big TVs, and a quieter corner of the same night. The rebrand's biggest upgrade, according to the people who were there on opening weekend.");
         } },
