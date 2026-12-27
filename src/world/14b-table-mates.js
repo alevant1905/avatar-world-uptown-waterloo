@@ -55,6 +55,28 @@ function openTablePassport() {
   $("#rok").addEventListener("click", closeModal);
 }
 
+/* round 60: a tiny postcard for every taken photo — ten hand-drawn scenes in a 120x80 frame */
+function postcardSvg(id) {
+  const S = { /* sky, ground */
+    carnegie: ["#ffd9a0", "#9ccf7f"], gazebo: ["#bfe6ff", "#8fd07c"], dawb: ["#cfd8ff", "#a8b8d8"],
+    fountain: ["#ffe9b0", "#9ccf7f"], market: ["#d9f2d0", "#8fd07c"], ion: ["#cfe8ff", "#b8c4cc"],
+    huether: ["#ffe0c0", "#a8b8d8"], logschool: ["#e8f4d9", "#9ccf7f"], boardwalk: ["#cfe8ff", "#4a90c2"],
+    mural: ["#f4ede0", "#c9bfa8"],
+  }[id] || ["#cfe8ff", "#9ccf7f"];
+  let scene = "";
+  if (id === "carnegie") scene = `<rect x="22" y="26" width="76" height="42" fill="#d8b98a"/><rect x="22" y="22" width="76" height="6" fill="#b89a6a"/><path d="M52 68 v-16 q8 -10 16 0 v16 Z" fill="#7a5c3e"/><rect x="30" y="36" width="10" height="12" fill="#7ab8d8"/><rect x="80" y="36" width="10" height="12" fill="#7ab8d8"/>`;
+  else if (id === "gazebo") scene = `<path d="M60 16 L36 42 H84 Z" fill="#d64545"/><rect x="42" y="42" width="5" height="22" fill="#f3e3c3"/><rect x="73" y="42" width="5" height="22" fill="#f3e3c3"/><rect x="36" y="62" width="48" height="6" fill="#d9c49a"/>`;
+  else if (id === "dawb") scene = `<rect x="26" y="22" width="68" height="46" fill="#5b3a8a"/><rect x="26" y="34" width="68" height="6" fill="#ffd166"/><rect x="34" y="46" width="10" height="12" fill="#ffd166" opacity=".85"/><rect x="55" y="46" width="10" height="12" fill="#ffd166" opacity=".85"/><rect x="76" y="46" width="10" height="12" fill="#ffd166" opacity=".85"/>`;
+  else if (id === "fountain") scene = `<ellipse cx="60" cy="62" rx="34" ry="9" fill="#5a9ad0"/><path d="M60 58 q-3 -22 0 -34 q3 12 0 34" stroke="#bfe6ff" stroke-width="4" fill="none"/><path d="M48 58 q-6 -14 -2 -24" stroke="#bfe6ff" stroke-width="3" fill="none"/><path d="M72 58 q6 -14 2 -24" stroke="#bfe6ff" stroke-width="3" fill="none"/><circle cx="44" cy="30" r="2.5" fill="#ffd166"/><circle cx="78" cy="28" r="2.5" fill="#ffd166"/><circle cx="60" cy="18" r="3" fill="#ffd166"/>`;
+  else if (id === "market") scene = `<rect x="24" y="38" width="46" height="28" fill="#f3e3c3"/><path d="M20 38 h54 l-6 -12 h-42 Z" fill="#c9302a"/><rect x="26" y="30" width="8" height="8" fill="#fff"/><rect x="42" y="30" width="8" height="8" fill="#fff"/><rect x="58" y="30" width="8" height="8" fill="#fff"/><circle cx="88" cy="60" r="5" fill="#c9302a"/><circle cx="98" cy="60" r="5" fill="#c9302a"/><circle cx="93" cy="52" r="5" fill="#c9302a"/>`;
+  else if (id === "ion") scene = `<rect x="0" y="58" width="120" height="4" fill="#7a8a94"/><rect x="20" y="30" width="80" height="26" rx="10" fill="#4cc9f0"/><rect x="28" y="36" width="14" height="10" rx="3" fill="#fff"/><rect x="52" y="36" width="14" height="10" rx="3" fill="#fff"/><rect x="76" y="36" width="14" height="10" rx="3" fill="#fff"/><path d="M14 56 h92" stroke="#2b3a67" stroke-width="2"/>`;
+  else if (id === "huether") scene = `<rect x="30" y="24" width="60" height="44" fill="#a0522d"/><rect x="30" y="24" width="60" height="5" fill="#7a3e22"/><circle cx="60" cy="18" r="6" fill="#ffd166"/><path d="M54 24 q6 -8 12 0" stroke="#ffd166" stroke-width="2" fill="none"/><rect x="38" y="36" width="10" height="12" fill="#ffe9b0"/><rect x="72" y="36" width="10" height="12" fill="#ffe9b0"/>`;
+  else if (id === "logschool") scene = `<rect x="32" y="40" width="56" height="28" fill="#8a6244"/><rect x="32" y="44" width="56" height="4" fill="#6b4a30"/><rect x="32" y="52" width="56" height="4" fill="#6b4a30"/><rect x="32" y="60" width="56" height="4" fill="#6b4a30"/><path d="M28 40 L60 22 L92 40 Z" fill="#5a4632"/><rect x="74" y="26" width="6" height="10" fill="#6b4a30"/><circle cx="80" cy="20" r="3" fill="#e8e0d0"/><circle cx="84" cy="15" r="2.5" fill="#e8e0d0"/>`;
+  else if (id === "boardwalk") scene = `<rect x="0" y="44" width="120" height="36" fill="#4a90c2"/><path d="M8 80 L40 44" stroke="#b98a5a" stroke-width="10"/><path d="M18 80 L48 46" stroke="#a87a4e" stroke-width="3"/><circle cx="88" cy="56" r="6" fill="#fff"/><circle cx="94" cy="50" r="4" fill="#fff"/><path d="M97 49 l5 2 -5 2 Z" fill="#e0a02a"/>`;
+  else if (id === "mural") scene = `<rect x="18" y="20" width="84" height="48" fill="#e8e0d0"/><circle cx="38" cy="38" r="9" fill="#ef476f"/><path d="M58 48 L68 28 L78 48 Z" fill="#06d6a0"/><rect x="84" y="30" width="14" height="14" fill="#ffd166"/><path d="M24 58 q10 -8 20 0 q10 8 20 0 q10 -8 20 0" stroke="#4cc9f0" stroke-width="3" fill="none"/>`;
+  return `<svg class="pc-card" viewBox="0 0 120 80" width="104" style="border-radius:6px;flex:none"><rect width="120" height="80" fill="${S[0]}"/><rect y="62" width="120" height="18" fill="${S[1]}"/>${scene}<rect x="1.5" y="1.5" width="117" height="77" fill="none" stroke="#fff" stroke-width="3" rx="5"/></svg>`;
+}
+
 /* round 46: the photo album — every photo op on the walk, at a glance (⋯ More → Album).
    Undiscovered spots stay a secret: the album says 'somewhere on the loop', never where. */
 function openPhotoAlbum() {
@@ -62,7 +84,10 @@ function openPhotoAlbum() {
   const shots = PHOTO_SPOTS.filter((f) => st.done["shot" + f.id]).length;
   const rows = PHOTO_SPOTS.map((f) => {
     const seen = st.done["shot" + f.id];
-    return `<p style="margin:3px 0">${seen ? "✅" : "⬜"} ${seen ? "<b>" + f.title + "</b> — " + f.again : "A photo op somewhere on the loop — keep walking"}</p>`;
+    /* round 60: a taken photo gets its postcard; the secret ones stay words */
+    return seen
+      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}</span></p>`
+      : `<p style="margin:3px 0">⬜ A photo op somewhere on the loop — keep walking</p>`;
   }).join("");
   showModal(`<div class="result"><div class="big-emoji">📸📖</div>
     <h2>The Uptown Photo Album</h2>
