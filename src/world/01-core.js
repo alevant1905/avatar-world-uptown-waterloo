@@ -289,6 +289,21 @@
     return d;
   }
 
+  /* round 57: every local receives a sticky bun in their own words */
+  const BUN_REACTIONS = [
+    "🥮 The neighbour holds the bun like a trophy. 'For me? On Albert Street nobody turns down a sticky bun.'",
+    "🥐 The foodie inspects the bun like a critic — then approves. 'Seven Shores quality. Suspiciously local.'",
+    "🎪 The Square regular splits the imaginary bun in half — one for you, one for the bandstand.",
+    "🚊 'Bun on the platform?' The ION regular checks the departure board and decides the train can wait.",
+    "🦆 The lake walker offers the first bite to a duck. The duck declines, on principle.",
+    "🌾 The mill regular nods slowly. 'Tastes like history with butter. 1816 would approve.'",
+    "📰 The paperboy catches the bun mid-route. 'Extra! Local hero leaves a trail of crumbs. Scoop.'",
+    "🎧 The bandmate logs the bun as rehearsal fuel. 'We'll name a song after it. Maybe two.'",
+    "🏃 The jogger checks their watch: 'Cool-down bun. Technically part of the training plan.'",
+    "🧪 Dr. Sperling files the bun under 'field research.' The kettle files under 'essential.'",
+    "🎓 The student leaves the DAWB for exactly one bun. Study break: declared, official, sweet.",
+  ];
+
   function giftBun(i) {
     const st = GameAPI.state;
     if (st.buns <= 0) return;
@@ -311,7 +326,7 @@
       $("#rok").addEventListener("click", closeModal);
       confetti();
     } else {
-      toast(`${NPCS[i].emoji} beams with joy! (${f}/3 toward besties)`);
+      toast(BUN_REACTIONS[i] ? BUN_REACTIONS[i] + ` (${f}/3 toward besties)` : `${NPCS[i].emoji} beams with joy! (${f}/3 toward besties)`); /* round 57 */
     }
   }
 
