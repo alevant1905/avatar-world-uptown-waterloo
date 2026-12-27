@@ -286,6 +286,21 @@ const TABLE_PHOTO_CAPTIONS = [
   "Somebody was about to say 'should we take a photo?' — so we did.",
 ];
 
+/* the caption that fits the room — drawn from what each room already is */
+const TABLE_PHOTO_ROOMS = {
+  seven: ["Sticky buns for two, King Street for a screen — the community table at 10 Regina St N does this every day."],
+  watami: ["The tofu cheesecake photobombs — and the two-top, bar seats aside, is the best seat on King Street."],
+  daldongnae: ["The grill still sizzles at the edge of the frame: steamed egg, corn cheese and five seasonal sides, all in one photo."],
+  fourall: ["Two scoops, one spoon going back and forth — 'Fill Your Box' could never hold this much joy."],
+  loloan: ["Rattan pendants over two chairs — the Map Room upstairs has no idea what it's missing."],
+  crown: ["The dance floor is still warm behind us — this photo is the cool-down."],
+  carnegie: ["Stained glass throws red and gold across the table — Charles Moogk would have approved of the photo."],
+  library: ["BLOOM ceramic flowers keeping us company — the pay phone rings for nobody; the photo is for everybody."],
+  ethels: ["Wing night on a Wednesday, and the neon that saved Ethel's sign is glowing over our shoulders."],
+  jazzroom: ["Two chairs between the sets — the Grand River Jazz Society would call this the intermission."],
+  rebel: ["Side B spins, heads down — the crate says no talking; the camera says just this once."],
+};
+
 /* a quick white flash over the room — pure SVG, no CSS needed */
 function tablePhotoFlash() {
   const svgEl = document.querySelector("#inside-svg");
@@ -311,7 +326,8 @@ function tablePhoto(id) {
   const s = tableSeat();
   if (!s) return;
   const spot = TABLE_SPOTS[id];
-  const cap = TABLE_PHOTO_CAPTIONS[tablePhotoN % TABLE_PHOTO_CAPTIONS.length].replace("{m}", tableMateName(s.mate));
+  const capPool = (TABLE_PHOTO_ROOMS[id] || []).concat(TABLE_PHOTO_CAPTIONS);
+  const cap = capPool[tablePhotoN % capPool.length].replace("{m}", tableMateName(s.mate));
   tablePhotoN++;
   tablePhotoFlash();
   beep(880, 0.05, "square"); beep(660, 0.06, "square", 0.03, 0.07);
@@ -609,7 +625,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
-  tableChatN = 0; tableWatchN = 0; tableTipN = 0; tableSongN = 0; /* each sitting gets its own playlist */
+  tableChatN = 0; tableWatchN = 0; tableTipN = 0; tableSongN = 0; tablePhotoN = 0; /* each sitting gets its own playlist and album */
   st.done["tableVisit_" + id] = true;
   /* the completionist hook: every two-top in Uptown has had you at its table */
   const regular = !st.done.tableRegular && Object.keys(TABLE_SPOTS).every((r) => st.done["tableVisit_" + r]);
