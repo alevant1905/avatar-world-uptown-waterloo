@@ -484,6 +484,22 @@ const EXTRAS = [
     <path d="M190 344 L188 356 M196 342 L195 354 M202 340 L202 352" stroke="#d9cde8" stroke-width="3" stroke-linecap="round"/>
     <circle cx="131" cy="201" r="4" fill="#d6456b"/>
     <circle cx="289" cy="201" r="4" fill="#d6456b"/>` },
+  /* round 48: two new Uptown originals — the camera that goes on the photo walk, and a beret for art class */
+  { id: "uptownCamera", n: "Uptown Camera", locked: true, view: "140 230 140 160", fn: () => `
+    <path d="M182 264 L200 316 M238 264 L220 316" stroke="#5a4632" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="182" y="314" width="56" height="40" rx="8" fill="#3a3f4a"/>
+    <rect x="196" y="306" width="28" height="12" rx="4" fill="#2b2f38"/>
+    <rect x="188" y="308" width="8" height="6" rx="2" fill="#e5533d"/>
+    <circle cx="210" cy="334" r="13" fill="#1d2027"/>
+    <circle cx="210" cy="334" r="7" fill="#4a5a7a"/>
+    <circle cx="206" cy="330" r="2.5" fill="#fff" opacity=".8"/>
+    <circle cx="230" cy="322" r="3" fill="#ffd166"/>` },
+  { id: "artistBeret", n: "Artist's Beret", locked: true, fn: () => `
+    <ellipse cx="204" cy="104" rx="88" ry="40" fill="#7a4a8a" transform="rotate(-6 204 104)"/>
+    <path d="M136 132 Q210 108 284 130 L284 146 Q210 124 136 148 Z" fill="#5a3a6a"/>
+    <circle cx="212" cy="66" r="7" fill="#5a3a6a"/>
+    <path d="M258 92 L290 62" stroke="#b98a5a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M290 62 l10 -10" stroke="#e5533d" stroke-width="8" stroke-linecap="round"/>` },
   { id: "ionBeanie", n: "ION Beanie", fn: () => `
     <path d="M136 136 Q210 70 284 136 L284 152 L136 152 Z" fill="#4361ee"/>
     <rect x="132" y="146" width="156" height="16" rx="8" fill="#2b3a67"/>
@@ -603,6 +619,8 @@ const UPTOWN_SHOP = [
   { id: "scarf",     price: 10, collection: true },
   { id: "floralScarf", price: 10, collection: true },
   { id: "jazzTee",   price: 8 },
+  { id: "uptownCamera", price: 14 },
+  { id: "artistBeret",  price: 11 },
   { id: "dogBandana", price: 6 },
   { id: "dogHat",      price: 5 },
   { id: "dogSweater",  price: 7 },

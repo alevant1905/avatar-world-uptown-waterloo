@@ -79,7 +79,7 @@ const POSES = [
 
 /* ---------- character assembly ---------- */
 /* grown: natural proportions for the world (smaller head, longer body). The Studio keeps the big, editable face. */
-const BODY_EXTRAS = ["necklace", "fairyWings", "backpack", "tote", "scarf", "floralScarf", "festBadge"];
+const BODY_EXTRAS = ["necklace", "fairyWings", "backpack", "tote", "scarf", "floralScarf", "festBadge", "uptownCamera"];
 const GROWN_HEAD = 'transform="translate(210 214) scale(.66) translate(-210 -262)"';
 const GROWN_BODY = 'transform="translate(210 590) scale(.88 1.14) translate(-210 -590)"';
 function buildCharacter(s, poseId = "stand", grown = false) {
