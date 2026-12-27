@@ -441,6 +441,54 @@ const TABLE_WATCH = [
   "Someone's busking, and the corner has that specific Uptown hush — everyone pretending not to listen.",
 ];
 
+/* what each room's window notices — only where there are facts to stand on */
+const TABLE_WATCH_ROOMS = {
+  loloan: [
+    "Through the window over the kitchen pass: the banana-leaf Ikan Bakar is resting, and the Oyster Sunday board glows — 'Sundays are better with oysters and bubbly.'",
+    "The rattan pendants hum over the tufted booths — somebody in the Map Room upstairs is setting a table for a private party.",
+  ],
+  wordsworth: [
+    "In the children's nook the cushions get rearranged for story time — Sarah's 'one more story' pile is taller than ever.",
+    "Someone in the Mystery section is already on page two. 'Would I stay up reading this?' They are.",
+  ],
+  crown: [
+    "At ten the lights drop — the dance floor is still warm from the last set and DJ Whiteout is packing the decks.",
+    "Upstairs the Empire Lounge stays quiet: more seating, big TVs, and a corner for people who came to talk.",
+  ],
+  library: [
+    "The BLOOM ceramic flowers catch the light over the sofa — and the pay phone in the entryway rings for nobody. It always did.",
+    "On the children's rug, somebody reads aloud to a stack of picture books. The stack is listening.",
+  ],
+  carnegie: [
+    "The stained glass throws red and gold across the reading-room floor — exactly where Charles Moogk designed it.",
+    "By the honour roll someone traces IN MEMORIAM 1914–1918 with a finger, quietly.",
+  ],
+  carryon: [
+    "Bella the shop dog has relocated to the warmest rug square — the pulls can wait.",
+    "The Free Comic Book Day poster curls at one corner: 1st Saturday in May. Mark it.",
+  ],
+  books: [
+    "The shop cat has chosen the window armchair again — mystery yes, poetry no, its opinion stands.",
+    "Someone at the staff-picks table is reading the worn adventure novel with the pressed maple leaf. It chose them too.",
+  ],
+  rebel: [
+    "The listening station spins side B — heads down, no talking, just the groove.",
+    "A jazz 45 is face-out in the SOUL & FOLK crate. The crew's idea of a recommendation.",
+  ],
+  abeerb: [
+    "The crokinole board is set — a disc rides mid-slide toward the centre hole.",
+    "The Malt Maverick is on tap and the beer hall hums — Abe Erb's room was never meant to be quiet.",
+  ],
+  rosies: [
+    "The handspun machine whirls — strawberry for one table, and the chocolate chip cookie with its sneaky bit of salt is calling.",
+    "'Half & half — fries and rings' is the correct answer, and the booth crew agrees.",
+  ],
+  madras: [
+    "The tava still hisses — the Masala Dosa came out crisp and golden, coconut chutney on the side.",
+    "Filter Kaapi Tiramisu is going two spoons at the next table. The tiffin board's sweet closer.",
+  ],
+};
+
 function tableTreat(id, i) {
   const t = (TABLE_TREATS[id] || [])[i];
   if (!t) return;
@@ -459,7 +507,7 @@ function tableTreat(id, i) {
 function tableWatch(id) {
   const st = GameAPI.state;
   /* the window reports the weather too */
-  const pool = TABLE_WATCH.slice();
+  const pool = (TABLE_WATCH_ROOMS[id] || []).concat(TABLE_WATCH);
   if (st.winter) pool.push("Snow comes down soft over the rooftops — the whole street looks like a postcard signed 'Uptown'.");
   if (st.rain) pool.push("Rain streaks the window — the best excuse ever invented for staying another hour.");
   if (st.night) pool.push("The lamps come on down King Street one by one — this corner of the two-top is the best seat in the house.");
