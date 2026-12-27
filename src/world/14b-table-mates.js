@@ -28,6 +28,7 @@ const TABLE_SPOTS = {
   rosies: { playerX: 585, mateX: 680, depth: 0.75, place: "Rosie's Burgers" },
   plutus: { playerX: 395, mateX: 488, depth: 0.7, place: "Plutus Greek" },
   loloan: { playerX: 452, mateX: 543, depth: 0.8, place: "Loloan Lobby Bar" },
+  wordsworth: { playerX: 538, mateX: 632, depth: 0.85, place: "Words Worth Books" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -380,6 +381,11 @@ const TABLE_TREATS = {
     ["🍜", "Pho Thoi Trang, split", "bourbon, pho spices, nam plaa, Thai basil and bird's eye chili — a postcard from the Metropole, Hanoi"],
     ["🦪", "Oyster Sunday, a dozen", "nam jims and a bottle of prosecco — 'Sundays are better with oysters and bubbly'"],
   ],
+  wordsworth: [
+    ["🕵️", "A mystery, read aloud over two cups", "sorted by the only question that matters: 'would I stay up reading this?'"],
+    ["📚", "A special order, held for pickup", "hard-to-find and out-of-print, from a catalogue of 5,000,000+ titles"],
+    ["⭐", "Two staff picks, swapped at the table", "queer fiction from Alex, manga from Sena, poetry from Jess — and Tom's sci-fi is calling"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -590,4 +596,5 @@ Object.assign(ROOM_LIVE, {
   rosies: () => tableSeatArt("rosies"),
   plutus: () => tableSeatArt("plutus"),
   loloan: () => tableSeatArt("loloan"),
+  wordsworth: () => tableSeatArt("wordsworth"),
 });

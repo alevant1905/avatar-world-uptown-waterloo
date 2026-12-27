@@ -23,6 +23,7 @@
           if (!st.done.wwRare) { st.done.wwRare = true; GameAPI.save(); addCoins(1); }
           toast("🔎 Special orders: the hard-to-find and the out-of-print. The catalogue reaches 5,000,000+ titles, and they'll hold your copy for pickup. +1 🪙");
         } },
+      { x: 585, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("wordsworth") },
       { x: 630, emoji: "📚", label: "Join a book club", fn: () => {
           if (!st.done.wwClubs) { st.done.wwClubs = true; GameAPI.save(); addCoins(1); }
           toast("📚 Blomkvist Wannabes — the men's crime-fiction club, 2nd Thursday 7 pm, location 'top secret'. Spec-Fics and Chill meets the last Wednesday. Book clubs get 20% off orders of 6+ copies. +1 🪙");
