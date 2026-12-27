@@ -774,7 +774,7 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
@@ -809,6 +809,22 @@
       <div style="height:10px"></div>
       <button class="big-btn" id="rok">See you on the Square!</button></div>`);
     $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* ---------------- round 72: the King Street windowsill cat ----------------
+     session-only counter — the cat's opinions do not survive a reload */
+  let shopCatN = 0;
+  function openShopCat() {
+    shopCatN++;
+    const lines = [
+      "🐈 You offer one head pat. The cat permits it, purrs like a small engine, and pretends it was entirely its idea.",
+      "🐈 Two pats in. The cat leans into your hand with the confidence of a regular. Somewhere upstairs, a shopkeeper files a noise complaint.",
+      "🐈 Third pat — and the cat headbutts your knee: official adoption. You are now staff. Staff get the good windowsill.",
+    ];
+    const line = shopCatN <= 3 ? lines[shopCatN - 1] : "🐈 The cat has opinions about the pacing of pats. Staff only. It allows exactly one more.";
+    toast(line);
+    heartBurst(player.x, FEET - 100);
+    beep(660, 0.05, "sine"); beep(880, 0.07, "sine", 0.04, 0.06);
   }
 
   /* ---------------- room decorating: 85 Albert St ---------------- */
