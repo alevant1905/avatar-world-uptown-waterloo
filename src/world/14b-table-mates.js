@@ -81,6 +81,27 @@ let tableChatN = 0; /* chats this sitting — every third one earns a tip */
 let tableWatchN = 0; /* street-watching turns this sitting */
 let tablePhotoN = 0; /* photos taken this session */
 let tableSongN = 0; /* song requests this session */
+let tableGreetN = 0; /* greetings handed out this session */
+
+/* how each towns-person's day has been going, as they slide into the chair */
+const TABLE_GREETINGS = {
+  1: ["Rough one — I burnt my tongue on the Cake Slice of the Day and it still wasn't worth it.",
+    "Good! I've eaten breakfast at four cafés today. Technically that's research.",
+    "Slow morning. The pastry case did most of the talking.",
+    "I came for the recommendation and stayed for the second cup. Same as always."],
+  2: ["Perfect day — skated here, saw three friends, lost one to a sound check.",
+    "The Square's buzzing. Somebody's tuning a tuba and the pigeons are unionizing.",
+    "Same bench, same view, same good afternoon. What more does a regular want?",
+    "I was halfway through my coffee when you waved. Halfway is nothing."],
+  6: ["Wind stole half my headlines this morning. Had to chase the Uptown Times across King.",
+    "Great route! Everyone waved back. Even the pigeon with the strong opinions.",
+    "Deadline's passed, paper's delivered, and now — this. The good part of the day.",
+    "Front page tomorrow: local player shares a two-top. You're the source."],
+  8: ["Great lap — the herons were out early. Regret: I walked past Four All instead of stopping in.",
+    "Rest day! Legs feel like noodles in the best way.",
+    "The boardwalk was empty at dawn. Just me, the geese, and one very opinionated heron.",
+    "I run first, I sit second, I scoop third. That's the order of operations."],
+};
 
 /* the song that lands on the table — Uptown's jukeboxes, playlists and corners */
 const TABLE_SONGS = [
@@ -287,12 +308,14 @@ function tableTakeSeat(id, seed) {
   GameAPI.save();
   rerenderInside();
   const name = tableMateName(seed);
+  const greet = (TABLE_GREETINGS[seed] || ["Oh hi — good seat, right?"])[tableGreetN % 4];
+  tableGreetN++;
   if (!st.done.tableFirst) {
     st.done.tableFirst = true; GameAPI.save();
     addCoins(2);
-    toast(`🫖 You wave ${name} over — they slide into the two-top at ${spot.place} and the conversation starts before the mugs land. First shared table: +2 🪙`);
+    toast(`🫖 You wave ${name} over — they slide into the two-top at ${spot.place}: "${greet}" First shared table: +2 🪙`);
   } else {
-    toast(`🫖 ${name} slides into the two-top at ${spot.place}. "Oh hi — good seat, right?"`);
+    toast(`🫖 ${name} slides into the two-top at ${spot.place}. "${greet}"`);
   }
   heartBurst(inside.px, IFEET - 120);
   sfx.hit();
