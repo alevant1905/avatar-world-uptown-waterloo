@@ -6679,6 +6679,29 @@ let tableWatchN = 0; /* street-watching turns this sitting */
 let tablePhotoN = 0; /* photos taken this session */
 let tableSongN = 0; /* song requests this session */
 let tableGreetN = 0; /* greetings handed out this session */
+let tableTipN = 0; /* coins left in the jar this sitting */
+
+/* what the jar (and your mate) say when you tip */
+const TABLE_TIPS = [
+  "— the jar glows with good decisions.",
+  "— your mate pretends not to see, and is completely delighted.",
+  "— the tip jar is how Uptown says thank you.",
+  "— small change, big manners.",
+];
+
+function tableTip(id) {
+  const st = GameAPI.state;
+  if (st.coins < 1) { toast("🪙 No coins to tip — the jar waits patiently. The counter games earn more!"); sfx.miss(); return; }
+  spend(1);
+  const s = tableSeat();
+  const name = s ? tableMateName(s.mate) : "the cafe";
+  tableTipN++;
+  const line = TABLE_TIPS[(tableTipN - 1) % TABLE_TIPS.length];
+  const third = tableTipN % 3 === 0 ? ` ${name} insists the next one's on them — and slides half a cookie across the table.` : "";
+  toast(`🪙 You leave a coin in the jar ${line}${third}`);
+  heartBurst(inside.px, IFEET - 120);
+  sfx.coin ? sfx.coin() : sfx.hit();
+}
 
 /* how each towns-person's day has been going, as they slide into the chair */
 const TABLE_GREETINGS = {
@@ -6901,7 +6924,7 @@ function tableTakeSeat(id, seed) {
   st.tableSeat = { room: id, mate: seed };
   st.pose = "sit";
   inside.px = spot.playerX;
-  tableChatN = 0; tableWatchN = 0;
+  tableChatN = 0; tableWatchN = 0; tableTipN = 0;
   GameAPI.save();
   rerenderInside();
   const name = tableMateName(seed);
@@ -6939,6 +6962,8 @@ function tableHub(id) {
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-song">🎵 Request a song</button>
     <div style="height:8px"></div>
+    <button class="big-btn" id="tth-tip">🪙 Leave a tip in the jar</button>
+    <div style="height:8px"></div>
     <button class="big-btn" id="tth-wave">👋 Wave ${name} off — free the two-top</button>
     <div style="height:8px"></div>
     <button class="big-btn" id="tth-back">← Back to the room</button></div>`);
@@ -6959,9 +6984,10 @@ function tableHub(id) {
   $("#tth-watch").addEventListener("click", () => tableWatch(id));
   $("#tth-photo").addEventListener("click", () => tablePhoto(id));
   $("#tth-song").addEventListener("click", () => tableSong(id));
+  $("#tth-tip").addEventListener("click", () => tableTip(id));
   $("#tth-wave").addEventListener("click", () => {
     GameAPI.state.tableSeat = null; GameAPI.state.pose = "stand"; GameAPI.save();
-    tableChatN = 0;
+    tableChatN = 0; tableTipN = 0;
     rerenderInside(); closeModal();
     toast(`👋 ${name} waves back and slides off the bench. "Same time, maybe?" The two-top is yours again.`);
     sfx.hit();
