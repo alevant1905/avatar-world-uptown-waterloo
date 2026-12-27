@@ -884,6 +884,7 @@
           if (!st.done.madrasDosa) { st.done.madrasDosa = true; GameAPI.save(); addCoins(2); sfx.buy(); }
           toast("🍛 You order a <b>Masala Dosa</b> — crisp, golden, made to tear and share, with coconut chutney, tomato chutney and vegetable sambar. The tava hisses its approval. +2 🪙");
         } },
+      { x: 246, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("madras") },
       { x: 300, emoji: "🥥", label: "Read the tiffin board", fn: () => {
           toast("🥥 Tiffin tales, welcome all day: Medu Vada $9.00, Sambar Vada $11.00, Steamed Idli $9.00 — the plate comes with two soft, fresh idlis — and the KGF Thatte Idli $11.00 for the boldly hungry.");
         } },
@@ -6626,6 +6627,7 @@ const TABLE_SPOTS = {
   daldongnae: { playerX: 555, mateX: 650, depth: 1.15, place: "Daldongnae" },
   fourall: { playerX: 530, mateX: 623, depth: 0.8, place: "Four All Ice Cream" },
   starbucks: { playerX: 518, mateX: 606, depth: 0.8, place: "Starbucks" },
+  madras: { playerX: 131, mateX: 292, depth: 0.7, place: "Madras Social" },
 };
 
 /* the townspeople who can be waved over — NPCS indices */
@@ -6958,6 +6960,11 @@ const TABLE_TREATS = {
     ["🥐", "The bakery case, split", "croissant, muffin or cookie — oven-warmed if you ask nicely"],
     ["🍺", "A Nitro Cold Brew, poured together", "cascading, creamy, zero dairy — watch the foam settle into the famous wave"],
   ],
+  madras: [
+    ["🍛", "Masala Dosa, torn and shared", "crisp and golden, with coconut chutney, tomato chutney and vegetable sambar — the tava hisses its approval"],
+    ["🍚", "Biryani on the banana leaf, split", "Ambur Chicken $19 or Wedding Mutton $21 — layered, loaded, celebration rice"],
+    ["🍮", "Filter Kaapi Tiramisu, two spoons", "$8.50 — the tiffin board's sweet closer"],
+  ],
 };
 
 /* what the window offers, while the street goes by */
@@ -7164,6 +7171,7 @@ Object.assign(ROOM_LIVE, {
   daldongnae: () => `<g id="bbq-meat" transform="translate(94 105) scale(.75)">${bbqGrillArt()}</g>` + tableSeatArt("daldongnae"),
   fourall: () => tableSeatArt("fourall"),
   starbucks: () => tableSeatArt("starbucks"),
+  madras: () => tableSeatArt("madras"),
 });  function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });

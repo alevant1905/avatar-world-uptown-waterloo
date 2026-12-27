@@ -63,6 +63,7 @@
           if (!st.done.madrasDosa) { st.done.madrasDosa = true; GameAPI.save(); addCoins(2); sfx.buy(); }
           toast("🍛 You order a <b>Masala Dosa</b> — crisp, golden, made to tear and share, with coconut chutney, tomato chutney and vegetable sambar. The tava hisses its approval. +2 🪙");
         } },
+      { x: 246, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("madras") },
       { x: 300, emoji: "🥥", label: "Read the tiffin board", fn: () => {
           toast("🥥 Tiffin tales, welcome all day: Medu Vada $9.00, Sambar Vada $11.00, Steamed Idli $9.00 — the plate comes with two soft, fresh idlis — and the KGF Thatte Idli $11.00 for the boldly hungry.");
         } },
