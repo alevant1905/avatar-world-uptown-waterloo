@@ -571,7 +571,7 @@
   /* ---------------- trophy cabinet ---------------- */
   const TROPHY_SHELF = [
     { key: "explore6", icon: "🗺️", n: "Uptown Explorer", d: "Stroll all six districts of Uptown Waterloo." },
-    { key: "finds", icon: "🕵️", n: "Street Detective", d: "Uncover all eight street secrets." },
+    { key: "finds", icon: "🕵️", n: "Street Detective", d: "Uncover all eleven street secrets." }, /* round 51: the count grew from eight to eleven in round 43 */
     { key: "uptownLocal", icon: "🏡", n: "Uptown Local", d: "Collect the special moments hiding around town." },
     { key: "dogtricks", icon: "🐶", n: "Good Doggo", d: "Teach the pup its first four tricks." },
     { key: "fashionDog", icon: "🎀", n: "Fashion Dogo", d: "A trick-starred pup in a red bandana — maximum dapper." },
@@ -7945,7 +7945,7 @@ Object.assign(ROOM_LIVE, {
       ["friend", "🥮 Make a new Uptown bestie"],
       ["dogtricks", "🐶 Teach the pup all four tricks"],
       ["explore6", "🗺️ Stroll all six districts of Uptown"],
-      ["finds", "🕵️ Uncover all eight street secrets"],
+      ["finds", "🕵️ Uncover all " + FINDS.length + " street secrets"], /* round 51: count-driven, like the badge */
     ];
     if (GameAPI.state.winter) objs.splice(7, 0, ["skate", "⛸️ Land a spin at the Winterloo rink"]);
     $("#objectives").innerHTML = objs.map(([id, label]) =>

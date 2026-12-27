@@ -571,7 +571,7 @@
   /* ---------------- trophy cabinet ---------------- */
   const TROPHY_SHELF = [
     { key: "explore6", icon: "🗺️", n: "Uptown Explorer", d: "Stroll all six districts of Uptown Waterloo." },
-    { key: "finds", icon: "🕵️", n: "Street Detective", d: "Uncover all eight street secrets." },
+    { key: "finds", icon: "🕵️", n: "Street Detective", d: "Uncover all eleven street secrets." }, /* round 51: the count grew from eight to eleven in round 43 */
     { key: "uptownLocal", icon: "🏡", n: "Uptown Local", d: "Collect the special moments hiding around town." },
     { key: "dogtricks", icon: "🐶", n: "Good Doggo", d: "Teach the pup its first four tricks." },
     { key: "fashionDog", icon: "🎀", n: "Fashion Dogo", d: "A trick-starred pup in a red bandana — maximum dapper." },

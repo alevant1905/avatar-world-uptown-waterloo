@@ -293,7 +293,7 @@
       ["friend", "🥮 Make a new Uptown bestie"],
       ["dogtricks", "🐶 Teach the pup all four tricks"],
       ["explore6", "🗺️ Stroll all six districts of Uptown"],
-      ["finds", "🕵️ Uncover all eight street secrets"],
+      ["finds", "🕵️ Uncover all " + FINDS.length + " street secrets"], /* round 51: count-driven, like the badge */
     ];
     if (GameAPI.state.winter) objs.splice(7, 0, ["skate", "⛸️ Land a spin at the Winterloo rink"]);
     $("#objectives").innerHTML = objs.map(([id, label]) =>
