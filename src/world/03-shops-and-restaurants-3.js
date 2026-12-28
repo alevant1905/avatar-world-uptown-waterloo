@@ -15,6 +15,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 320, emoji: "🧴", label: "Browse the shelf", fn: () => {
           toast("🧴 The shelf: <b>Captain Fawcett</b> pomades and tonics — in store only, “not available online” — plus the Mercantile's hand-curated pre-loved garments, from jackets to knives. “Items in it for the long haul. No carts, no online shop. If you see something you like, please come in.”");
         } },
+      { x: 385, emoji: "🪞", label: "Study yourself in the mirror", fn: () => {
+          /* round 108: the barber-chair mirror — the look before the cut */
+          const l = [
+            "🪞 The mirror over the chair: you, pre-cut, full of potential. Frank nods once. 'We'll work with that.' It's the highest praise in the shop.",
+            "🪞 Every chair has a mirror, because a good cut is a conversation — and the mirror listens in. You wave. The reflection waves back, sharper.",
+            "🪞 The mirror rule at Long Haul: no judgement, only angles. You find your good side. It was always there.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle");
+        } },
       { x: 450, emoji: "☕", label: "Pour an espresso", fn: () => {
           if (!st.done.longhaulEspresso) { st.done.longhaulEspresso = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
           toast("☕ An espresso — <b>complimentary with any service</b>, and soft drinks too. That's the house rule: come in, take a break from the day, recharge yourself, and let them take care of the rest. +1 🪙");
@@ -112,6 +121,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 190, emoji: "👖", label: "Browse the denim wall", fn: () => {
           if (!st.done.leeandmeDenim) { st.done.leeandmeDenim = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
           toast("👖 The denim wall: jeans &amp; trousers in every wash — the everyday staple that anchors the whole collection. Flip through the folds, find your rise, and check the racks for what it pairs with. +2 🪙");
+        } },
+      { x: 255, emoji: "🧥", label: "Feel the outerwear wall", fn: () => {
+          /* round 108: the outerwear wall between the denim and the racks */
+          const l = [
+            "🧥 The outerwear wall: coats in every colour Uptown winter deserves. You try on the grey one. The grey one was made for you. Everyone knows it.",
+            "🧥 Outerwear wall check: zips up, hood on, pockets deep enough for a whole afternoon of browsing. Winterloo-approved.",
+            "🧥 The outerwear wall rotates with the seasons — right now it's all layers and warmth, and one jacket that is only there to be admired.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(494, 0.07, "triangle");
         } },
       { x: 320, emoji: "👗", label: "Flip through the racks", fn: () => {
           toast("👗 Tops, sweaters, dresses, outerwear, shoes &amp; bags — a curated collection from <b>50+ brands</b>: <b>Free People</b>, <b>Gentle Fawn</b>, <b>Dolce Vita</b>, <b>Pixie Mood</b> and <b>Z Supply</b>, with new stock arriving almost weekly.");
