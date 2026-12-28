@@ -9534,6 +9534,16 @@ Object.assign(ROOM_LIVE, {
         toast("🪑 The booth by the window: perfect for people-watching King & Willis Way — the Waterloo Bell rings softly across the square.");
         beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
       }),
+      /* round 239: the work-from-uptown corner between the booth and the nitro tap */
+      spot(267, "📶", "Ask about Wi-Fi & the patio", () => {
+        const l = [
+          "📶 You ask about the Wi-Fi: free, and the outdoor seating by King & Willis Way is open when the square is. Laptop, latte, long afternoon.",
+          "📶 'Can I work here?' — free Wi-Fi, outdoor seating, and the Waterloo Bell ringing softly across the square. Uptown's corner office.",
+          "📶 The Wi-Fi is free and the booth is yours — mobile order any time, or just say hi like a regular. The bell provides the soundtrack.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++;
+        beep(523, 0.06, "triangle"); beep(659, 0.08, "sine", 0.04, 0.08);
+      }),
       spot(352, "🍺", "Watch the Nitro Cold Brew pour", () => {
         toast("🍺 Nitro on tap — cascading, creamy, zero dairy needed. The foam settles into that famous cascading wave.");
         heartBurst(inside.px, IFEET - 120); beep(523, 0.06, "triangle"); beep(659, 0.08, "sine", 0.04, 0.07);
