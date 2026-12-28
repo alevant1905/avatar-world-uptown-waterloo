@@ -217,6 +217,8 @@ l="${roof}"/>
         <g id="shoot"><path d="M1160 54 L1040 104" stroke="#fff" stroke-width="1.6" opacity=".7" stroke-linecap="round"/></g>
       </g>
       <g id="cloud-bank"><image href="art/clouds.webp" width="${CLOUD_W}" height="400"/><image href="art/clouds.webp" x="${CLOUD_W}" width="${CLOUD_W}" height="400"/></g>
+      <!-- round 288: a high, thin deck drifts the other way — the sky gets depth -->
+      <g id="cloud-high" opacity=".45"><image href="art/clouds.webp" width="1320" height="220"/><image href="art/clouds.webp" x="1320" width="1320" height="220"/></g>
       <g class="birds" stroke="#2e3a48" stroke-width="1.5" fill="none" opacity=".55" stroke-linecap="round">
         <path d="M620 118 q5 -6 10 0 q5 -6 10 0"/><path d="M655 131 q4 -5 8 0 q4 -5 8 0"/><path d="M588 137 q4 -5 8 0 q4 -5 8 0"/><path d="M676 112 q3 -4 6 0 q3 -4 6 0"/>
       </g>

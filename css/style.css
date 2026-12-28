@@ -863,6 +863,11 @@ body { -webkit-tap-highlight-color: transparent; }
 #sky.day .sky-day, #sky.winter .sky-winter, #sky.golden .sky-golden, #sky.dawn .sky-dawn, #sky.grey .sky-grey, #sky.night .sky-night { opacity: 1; }
 #cloud-bank { transition: opacity 1.4s ease; }
 #sky.night #cloud-bank { opacity: .1; }
+/* round 288: two cloud decks, different speeds and directions — a depth cue */
+#cloud-bank { animation: cloudDeck 140s ease-in-out infinite alternate; }
+#cloud-high { transition: opacity 1.4s ease; animation: cloudDeck 260s ease-in-out infinite alternate-reverse; }
+#sky.night #cloud-high { opacity: .05; }
+@keyframes cloudDeck { from { transform: translateX(0); } to { transform: translateX(180px); } }
 #sky.golden #cloud-bank, #sky.dawn #cloud-bank { opacity: .75; }
 #sky.night .birds, #sky.grey .birds { display: none; }
 #world-svg .night-only { display: none; }
