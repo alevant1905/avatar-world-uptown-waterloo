@@ -418,6 +418,8 @@
     { x: 19200, key: "momKingSPigeon", cond: (st) => !st.winter, text: "🕊️ A King St S pigeon gives the storefront windows a full head-turn inspection — mirror check complete. The ledge is claimed, the crumb count is zero, and the pigeon is at peace." },
     /* round 132: the restaurant row after dark — the 20400-21245 gap, both neighbours are night moments */
     { x: 20550, key: "momBBQDrift", cond: (st) => st.night, text: "🥓 A drift of Korean BBQ smoke rolls down King St N — somewhere a grill is doing its thing and the corn cheese is bubbling. Every nose on the block agrees: dinner plans changed." },
+    /* round 133: the stretch between the Huether and the Roost — jazz leaks out after dark */
+    { x: 22250, key: "momJazzDrift", cond: (st) => st.night, text: "🎷 Jazz leaks out of the Huether's doors and pools on the King St N sidewalk — a trumpet note or two, then the hush of a crowd that doesn't want the set to end." },
   ];
 
   function momentsWatch() {
