@@ -6199,6 +6199,25 @@
           heartBurst(inside.px, IFEET - 150);
           beep(880, 0.09, "triangle"); beep(1174, 0.12, "triangle", 0.04, 0.1);
         } },
+      { x: 470, emoji: "🌇", label: "Up to the rooftop patio", fn: () => {
+          /* round 90: the Huether's rooftop patio over King Street — repo-established */
+          const st = GameAPI.state;
+          if (!st.done.roofPatio) {
+            st.done.roofPatio = true; GameAPI.save();
+            addCoins(2); sfx.buy();
+            showModal(`<div class="result"><div class="big-emoji">🌇🔔</div>
+              <h2>The rooftop patio</h2>
+              <p>The Huether's patio floats over King Street: below, the street hums toward the square, the fountain glints, and the ION hums past. Above, the old Huether bell chimes the hour — night owls and early risers both look up. This is the best seat in Uptown, and it has been since 1855.</p>
+              <p class="payout">+2 🪙 — the bartender insists the view deserves a tip.</p>
+              <button class="big-btn" id="rok">Stay for sunset.</button></div>`);
+            $("#rok").addEventListener("click", closeModal);
+          } else {
+            const l = ["🌇 From the patio: King Street heading south, the square's lights blinking on. Somebody below is walking a dog that definitely knows the way home.", "🌇 The rooftop in golden hour: the bell, the breeze, and the whole of Uptown laid out like a postcard that sent itself.", "🌇 Night on the patio: the ION's ding-dong carries up here, and the stars file in politely behind the streetlights."];
+            toast(l[gardenI % l.length]); gardenI++;
+            heartBurst(inside.px, IFEET - 140);
+            beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.05, 0.08);
+          }
+        } },
       { x: 564, emoji: "🛗", label: "Take the elevator up", fn: () => {
           toast("🛗 Ding! Upstairs: the pub, a record-listening lounge, and the best King Street view in Uptown.");
           beep(660, 0.1); beep(520, 0.14, "sine", 0.04, 0.12);
