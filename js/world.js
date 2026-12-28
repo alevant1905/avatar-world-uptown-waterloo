@@ -2142,6 +2142,15 @@
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
       { x: 142, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carnegie") },
+      { x: 240, emoji: "🏛️", label: "Ask how old the room is", fn: () => {
+        /* round 231: the library's age, between the reading desk and the card catalogue */
+        const l = [
+          "🏛️ You ask how old the room is: 1905 — the Carnegie at 40 Albert St has been keeping light and stories ever since, and Habitat for Humanity Canada has called it head office since 1990.",
+          "🏛️ 'How long has this been here?' — since 1905. The card catalogue remembers; the banker's lamps still glow; the stained glass still holds the light.",
+          "🏛️ The Carnegie's math is simple: 1905 to now, one address — a library first, a charity's head office since 1990, and always a seat by the window.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.09);
+      } },
       { x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
           if (!st.done.carnegieCards) { st.done.carnegieCards = true; GameAPI.save(); addCoins(1); }
           toast("🗂️ Every book in Waterloo on index cards — pull a drawer, read the card, find the shelf. No screens, no fines, just the small brass handles. +1 🪙");
