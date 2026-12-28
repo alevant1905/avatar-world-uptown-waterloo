@@ -5246,6 +5246,11 @@
     { q: "At Long Haul, espresso with any service is…", a: ["complimentary", "two dollars", "only on Fridays"], ok: 0, fact: "Complimentary with any service — soft drinks too. That's the house rule." },
     { q: "The 2007 DAWB renovation removed the…", a: ["old mail slots", "chalkboard wall", "one-way escalator"], ok: 2, fact: "The one-way escalator — now the regulars wait for the elevator, and the quiet floors keep their silence." },
     { q: "Frank has been behind the Long Haul chair for…", a: ["twenty years", "five years", "forty years"], ok: 0, fact: "Twenty years behind the chair — from Vogue editorials to the chair at 26 Regina St N." },
+    /* round 205: quiz pool 44 → 48 */
+    { q: "Tim Hortons on King St answers from…", a: ["109 King St N", "109 King St S", "78 King St N"], ok: 0, fact: "109 King St N — and Starbucks answers the other call at 95 King St S, by Willis Way." },
+    { q: "The KCI teams are called…", a: ["the Pirates", "the Raiders", "the Redcoats"], ok: 1, fact: "The Raiders — mascot Rodney Raider the pirate, colours red, yellow & black, and the whole school calls itself ONE KCI." },
+    { q: "The French Immersion art course (AVI1OF) at KCI is taught by…", a: ["Ms. Marchetti", "Ms. Kowalski", "Stella Andonoff"], ok: 2, fact: "Stella Andonoff — Visual Arts and the French Immersion art course, in the room by the stairwell." },
+    { q: "Ethel's Lounge keeps its doors at…", a: ["114 King St N", "142 King St N", "98 King St N"], ok: 0, fact: "114 King St N — uptown's living-room lounge, a short walk north of the Public Square." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
