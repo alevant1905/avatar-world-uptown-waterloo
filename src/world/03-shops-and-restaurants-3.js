@@ -104,6 +104,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 560, emoji: "🍳", label: "Watch the kitchen pass", fn: () => {
           toast("🍳 Through the window: <b>Ikan Bakar</b> — fish marinated in aromatic spice paste, grilled in banana leaf, jasmine rice and sambal tomat — plus ngo hiang, chạo tôm on sugarcane, okoy fritters and the dark toasted-coconut Sop Kambing. Heat and flavour in equal parts, the way the warungs do it.");
         } },
+      { x: 627, emoji: "🏛️", label: "Look up at the Marsland's story", fn: () => {
+        /* round 224: the building's first life, between the kitchen pass and Oyster Sunday */
+        const l = [
+          "🏛️ Suite 509 lives in the Marsland building — a seven-storey former bowling alley beside the MacGregor Albert heritage district. A lobby bar where lanes once rolled: uptown does rewrite the endings.",
+          "🏛️ The building remembers bowling; the bar remembers Bali — the original Loloan, Petitenget, 2004. Seven floors of history over one lobby bar.",
+          "🏛️ You picture the Marsland before: lanes below, cocktails above. The heritage district keeps the neighbours; Loloan keeps the nights.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.09);
+      } },
       { x: 695, emoji: "🦪", label: "Check Oyster Sunday", fn: () => {
           if (!st.done.loloanOyster) { st.done.loloanOyster = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
           toast("🦪 <b>Oyster Sunday — $75</b>: a dozen oysters with a selection of nam jims and toppings, plus a bottle of prosecco. And Monday to Thursday, the <b>Early Bird</b> three-course prix fixe runs 5–6 p.m. for $63. “Because Sundays are better with oysters and bubbly.” +1 🪙");
