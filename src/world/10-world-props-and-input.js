@@ -470,6 +470,8 @@
     { x: 18378, key: "momMadrasSpice", text: "🍛 A little past Madras Social on King St S, the evening air carries cardamom and cumin north up the street. Somebody's takeaway bag swings in time with their steps, and the poplars lean in to check the recipe." },
     /* round 187: the middle of the City Hall lawn-to-Quiz-Board stretch — the bracketing moments are seasonal opposites */
     { x: 12448, key: "momQuizChalk", text: "📋 Between the City Hall lawn and the Quiz Board, the chalk dust of this morning's three questions still hangs in the air. Somebody leans in to read the answer they're hoping is right, and the board keeps its secrets." },
+    /* round 188: the only pocket between the Willis Way cross and the Button Factory arts wall */
+    { x: 11848, key: "momLostButton", text: "🧵 On the sidewalk approaching the Button Factory's arts wall, a real navy button — four holes, one thread left — catches the light. Someone pockets it for luck. The painted buttons overhead look briefly concerned, then flattered." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
