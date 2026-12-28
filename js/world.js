@@ -5216,6 +5216,11 @@
     { q: "Seven Shores keeps its window seats at…", a: ["26 Regina St N", "10 Regina St N", "32 King St N"], ok: 1, fact: "10 Regina St N — the window seats are booked, but the community board always has one more story." },
     { q: "Marlowe's favourite hour by the Public Square fountain is…", a: ["high noon", "the lights at nine", "closing time"], ok: 1, fact: "Stay until nine — the fountain lights are the fountain-side neighbour's favourite hour." },
     { q: "Overnight, the Community Bulletin Board…", a: ["re-pins itself with fresh stories", "folds up and goes home", "loses a pin forever"], ok: 0, fact: "It re-pins itself — the town's stories rotate, and nobody has ever seen it sweep." },
+    /* round 193: four more from the repo's established facts */
+    { q: "The Winter Market on Willis Way wraps gifts for…", a: ["members only", "anyone who visits", "kids under 12"], ok: 1, fact: "Anyone who visits — the neighbour vouches for you personally." },
+    { q: "At the ION platform in the rain, four strangers form…", a: ["an umbrella club", "a busker circle", "a percussion ensemble"], ok: 0, fact: "One awning, excellent chat — and the train arrives right on schedule." },
+    { q: "Madame Maple's fortune for today…", a: ["doesn't change once read", "changes every visit", "changes at midnight"], ok: 0, fact: "It doesn't change — but the smiling does." },
+    { q: "On fashion row, Lost Vessel's vintage & vinyl sits at…", a: ["34 King St N", "2 King St S", "13 King St N"], ok: 2, fact: "13 King St N — Kindred Spirit answers at 34, Luster & Oak's rails at 2 King St S, and Unique Boutique has been on Young St E since 2000." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
