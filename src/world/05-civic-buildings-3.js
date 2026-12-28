@@ -97,6 +97,14 @@
           toast("🦸 New this week: the spin rack holds every new release — Judge Dredd trades, The Flash, Ghost Rider and whatever else came in Tuesday. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 250, emoji: "🖼️", label: "Study the shop's history wall", fn: () => {
+          if (!st.done.coHistory) { st.done.coHistory = true; GameAPI.save(); addCoins(1); toast("🖼️ Since 1980 — 46 years of graphic novels, comics and collectibles, and Andy Brast has run the shop for 35 of them. The walls remember every long box that passed through. +1 🪙"); }
+          else {
+            const l = ["🖼️ Forty-six years on King St N. The shelves have moved; the comics haven't.", "🖼️ You count the years on the history wall. Andy just smiles and hands you a long box."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          beep(440, 0.06, "triangle"); beep(554, 0.08, "triangle", 0.05, 0.08);
+        } },
       { x: 310, emoji: "📦", label: "Flip through the long boxes", fn: () => {
           if (!st.done.coBoxes) { st.done.coBoxes = true; GameAPI.save(); addCoins(1); }
           toast("📦 The long boxes: stacks weighed down with back issues. Flip, flip, flip — that's the sound of a Saturday afternoon in Uptown. +1 🪙");
