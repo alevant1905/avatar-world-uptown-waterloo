@@ -422,6 +422,8 @@
     { x: 22250, key: "momJazzDrift", cond: (st) => st.night, text: "🎷 Jazz leaks out of the Huether's doors and pools on the King St N sidewalk — a trumpet note or two, then the hush of a crowd that doesn't want the set to end." },
     /* round 134: the quiet middle of Laurel Trail — the creek gets a moment */
     { x: 28680, key: "momCreekTalk", cond: (st) => !st.winter, text: "🌿 The Laurel Trail bends with the creek and the water talks to itself — a quick conversation about where the heron was right. You walk on so as not to interrupt." },
+    /* round 135: the stretch between the record crates and the bandana pup */
+    { x: 6390, key: "momSandwichBoard", text: "🪧 A sandwich board on King St N announces something wonderful — the chalk is fresh, the arrow is emphatic, and three strangers have already changed their plans." },
   ];
 
   function momentsWatch() {
