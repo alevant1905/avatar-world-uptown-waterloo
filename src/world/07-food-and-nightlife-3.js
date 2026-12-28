@@ -203,6 +203,15 @@
           toast("🥤 Tall, Dark & Handsome — Kawartha's death by chocolate with whipped cream and chocolate shavings — or The Unicorn, cotton candy with gourmet cotton candy on top. $7.99. +1 🪙");
         } },
       { x: 650, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("oldfirehall") },
+      { x: 525, emoji: "🧇", label: "Watch a waffle cone come off the iron", fn: () => {
+        /* round 214: the waffle-cone iron between the shake station and the toppings bar */
+        const l = [
+          "🧇 The waffle cone iron hisses and folds — classic $7.50, Belgian $7.99, and the smell does half the selling. The iron has been folding cones since December 2025.",
+          "🧇 You watch a Belgian waffle cone come off the iron, crisp at the edges, warm in the middle. The café lets you hold it under the gelato case light for exactly as long as you like.",
+          "🧇 'Waffle cone or cup?' — same price either way, and the iron answers with a fold. Salted caramel, obviously. You're not the only one who knows.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle"); beep(700, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 590, emoji: "🍫", label: "Load up the toppings bar", fn: () => {
           if (!st.done.ofToppings) { st.done.ofToppings = true; GameAPI.save(); addCoins(1); }
           toast("🍫 Sprinkles, peanuts, Skor, Oreo, Smarties, M&Ms — $0.89 each, and yes, you may load the whole cone. The waffle cone iron is right there. +1 🪙");
