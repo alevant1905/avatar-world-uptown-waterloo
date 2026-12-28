@@ -1028,6 +1028,15 @@
           if (!st.done.madrasBiryani) { st.done.madrasBiryani = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("🍚 The Pottalam Club biryani lands on its <b>banana leaf</b>: Ambur Chicken $19.00 or Wedding Mutton $21.00 — layered, loaded, celebration rice. +1 🪙");
         } },
+      { x: 487, emoji: "🍽️", label: "Ask about the table philosophy", fn: () => {
+        /* round 221: the sharing-table creed between the dosa counter and the biryani */
+        const l = [
+          "🍽️ The Madras Social rule: Kerala and Tamil cooking as plates for the middle of the table — 'Southern roots. Social plates.' It's a table you book, not a counter you queue at.",
+          "🍽️ The mains are made for the centre: Malabar Chicken Steak $28.00, Madras Lamb Shank $36.50 — and yes, the Baked Kari Dosa Lasagne $22.00. The kitchen is not afraid of ideas.",
+          "🍽️ Hours matter here: Tue–Sun, lunch 11–3, dinner 5–10 (Fri & Sat till midnight), closed Mondays. Book the table, skip the queue.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle"); beep(700, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 545, emoji: "🪔", label: "Admire the brass plates", fn: () => {
           toast("🪔 Warm lighting, brass serving plates, and an owner who still serves tables personally — the reviews keep mentioning the smiles. The complimentary banana-stem soup is for the patient.");
         } },
