@@ -155,6 +155,37 @@ l rung!</h2>
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* round 80: your ticket, your show — tonight's real listing, row F centre */
+  function watchTonight() {
+    const st = GameAPI.state;
+    let title = "tonight's feature", times = "see the board", synopsis = "";
+    try {
+      const films = princessData.today.twin.films || [];
+      if (films[0]) {
+        title = films[0].title || title;
+        times = (films[0].times || []).join(" · ") || times;
+        synopsis = films[0].synopsis || "";
+      }
+    } catch (e) { /* the default text stands */ }
+    const first = !st.done.movieWatched;
+    if (first) { st.done.movieWatched = true; GameAPI.save(); addCoins(2); sfx.buy(); }
+    showModal(`<div class="result"><div class="big-emoji">🎬🍿</div>
+      <h2>Row F, centre — the good seats</h2>
+      <svg viewBox="0 0 320 150" style="width:100%;max-width:340px;display:block;margin:8px auto">
+        <rect width="320" height="150" rx="8" fill="#14101c"/>
+        <polygon points="160,146 40,18 280,18" fill="#ffe9a0" opacity=".07"/>
+        <rect x="30" y="16" width="260" height="104" rx="4" fill="#241a38" stroke="#3a2c5e" stroke-width="2"/>
+        <text x="160" y="62" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#ffd166" textLength="230" lengthAdjust="spacingAndGlyphs">${String(title).slice(0, 26).toUpperCase()}</text>
+        <text x="160" y="84" text-anchor="middle" font-family="Arial" font-size="8.5" fill="#f2d9c8" textLength="230" lengthAdjust="spacingAndGlyphs">TONIGHT AT THE TWIN · ${String(times).slice(0, 30).toUpperCase()}</text>
+        <text x="160" y="106" text-anchor="middle" font-size="14">🎥✨🎥</text>
+        ${Array.from({ length: 7 }, (_, i) => `<circle cx="${40 + i * 40}" cy="138" r="8" fill="#2b1d3a"/>`).join("")}
+      </svg>
+      <p class="mini-sub">${synopsis ? synopsis : "The projector whirs; the reel threads itself; the crowd hushes like the whole of King Street holding its breath."}</p>
+      <p class="tiny">${first ? "🍿 Fresh popcorn, the trailer reel spinning, and the usher has memorised your drink order. +2 🪙 — the projectionist respects a regular." : "🎬 The lights drop, the reel threads itself. Same seat, same sparkle — row F is yours forever."}</p>
+      <button class="big-btn" id="rok">What. A. Film.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function princessTwinHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -168,6 +199,8 @@ l rung!</h2>
         toast(`🎟️ The usher peers through the glass: "${tonight}. Row F, centre — the good seats."`);
         beep(523, 0.06, "triangle");
       }),
+      /* round 80: with a stub in hand, the show is yours to watch */
+      ...(st.done.cinemaTicket ? [spot(235, "🎬", "Use your ticket — tonight's show", watchTonight)] : []),
       spot(300, "📋", "Read tonight's listings board", () => {
         toast(`🎬 Tonight at the Twin: ${tonight}. The bulbs blink twice — showtime's in an hour.`);
         beep(440, 0.06, "triangle"); beep(554, 0.08, "sine", 0.04, 0.07);
