@@ -26,6 +26,15 @@
       { x: 550, emoji: "🛋️", label: "Sink into the cozy corner", fn: () => {
           toast("🛋️ You settle into the purple armchair with your latte. Second Cup cafés are meant to be a <b>second home</b> — and this one is built for the daily rhythm of Uptown: morning coffee, afternoon meet-up, evening study spot.");
         } },
+      { x: 615, emoji: "🎉", label: "Ask about opening day", fn: () => {
+        /* round 226: the April 2 story between the cozy corner and the Club counter */
+        const l = [
+          "🎉 April 2, 2026: the chain's first Uptown Waterloo location opens its doors at 255 King St N — run by local franchisees Anil & Minal Pablani. Uptown's second home, officially open.",
+          "🎉 You ask about opening day: April 2, 2026 — the chain's first uptown store, a local family's shop. The purple armchair has been earning its keep ever since.",
+          "🎉 'Second Cup, first of its kind uptown,' says the barista — April 2, 2026, Anil & Minal Pablani's store. A second home with a Waterloo accent.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 680, emoji: "💛", label: "Join the Club", fn: () => {
           if (!st.done.secondcupClub) { st.done.secondcupClub = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("💛 You join the Club — member offers and exclusive contests, plus the occasional complimentary coffee on grand-opening days. +1 🪙");
