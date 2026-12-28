@@ -133,6 +133,15 @@
           if (!st.done.crownRail) { st.done.crownRail = true; GameAPI.save(); addCoins(2); sfx.buy(); }
           toast("🍹 You order an <b>Old Fashioned</b> — one of the two Crown is known for (the Moscow Mule is the other). Bar rail $5.29, and the root beer float is always an option. +2 🪙");
         } },
+      { x: 255, emoji: "🥂", label: "Ask about the guest list", fn: () => {
+          /* round 112: bottle service & the guest list, by the bar */
+          const l = [
+            "🥂 The guest list is open and the bottle service shelf gleams — drink specials from $3.99, and the Old Fashioned holder never rattles. You add your name. It counts.",
+            "🥂 'Plus the list?' — the bouncer smiles like he's heard it before, because he has, exactly this many times. You're on it.",
+            "🥂 Bottle service at the Crown: the night arrives in a sparkler. Tonight it's root beer float territory — it's always an option.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
+        } },
       { x: 330, emoji: "🪩", label: "Hit the dance floor at 10", fn: () => {
           if (!st.done.crownDance) { st.done.crownDance = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("🪩 At 10 p.m. the lights drop and the party starts — the dance floor is bigger than The Drink ever had, and the beat is already loaded. +1 🪙");
@@ -189,6 +198,15 @@
         } },
       { x: 310, emoji: "🍟", label: "Watch the fry station", fn: () => {
           toast("🍟 Crinkle-cut fries $6.00 — crispy outside, soft inside — plus rings $7.00, poutine $9.00 with good cheese curds and gravy, and half &amp; half $7.00, which is the correct answer.");
+        } },
+      { x: 375, emoji: "🧂", label: "Study the dip wall", fn: () => {
+          /* round 112: the dips — $0.99 each, between the fry station and the shakes */
+          const l = [
+            "🧂 The dip wall: Rosie's Sauce, Sweet & Spicy, Buttermilk Ranch, Honey Mustard, BBQ and Gravy — $0.99 each. You point at all six. The fry station nods respectfully.",
+            "🧂 Dip strategy at Rosie's: start with Rosie's Sauce, end with Gravy, never admit a favourite. The crinkle cuts approve.",
+            "🧂 Half & Half is the correct answer — and the dip wall agrees. Six dollars a bag? Ninety-nine cents. Uptown math.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle");
         } },
       { x: 440, emoji: "🥤", label: "Get a handspun shake", fn: () => {
           if (!st.done.rosiesShake) { st.done.rosiesShake = true; GameAPI.save(); addCoins(1); sfx.buy(); }
