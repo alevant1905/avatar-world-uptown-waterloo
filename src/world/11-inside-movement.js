@@ -551,12 +551,18 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
         { x: 298, emoji: "🎵", label: "Vilda's room", fn: () => goRoom("vilda") },
         { x: 438, emoji: "📚", label: "Athena's room", fn: () => goRoom("athena") },
         { x: 230, emoji: "🧸", label: "Raid the toy basket", fn: () => {
-          toast("🧸 The toy basket on the girls' floor landing: one bouncy ball, two blocks, and a stuffed dragon who has seen things.");
+          /* round 261: the landing reads the week too */
+          toast(nyeCountdown() !== null
+            ? "🧸 The toy basket on the girls' floor landing: one bouncy ball, two blocks, and a stuffed dragon who has seen things — and one paper crown, saved for New Year's Eve."
+            : "🧸 The toy basket on the girls' floor landing: one bouncy ball, two blocks, and a stuffed dragon who has seen things.");
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
         { x: 380, emoji: "♟️", label: "Chess challenge", fn: () => {
-          toast("♟️ Chess challenge on the landing! Three moves in, someone declares a 'tactical retreat.' The dragon takes the winning square.");
+          /* round 261: the dragon has an opening move for every week */
+          toast(nyeCountdown() !== null
+            ? "♟️ Chess challenge on the landing! The stakes are raised for New Year's week: the loser does the dishes after midnight. The dragon has studied this position for years."
+            : "♟️ Chess challenge on the landing! Three moves in, someone declares a 'tactical retreat.' The dragon takes the winning square.");
           heartBurst(inside.px, IFEET - 120);
           beep(440, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.05, 0.07);
         } },
