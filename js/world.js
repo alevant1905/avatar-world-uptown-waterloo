@@ -5805,6 +5805,52 @@
     ];
   }
 
+  /* round 87: the rec-room time capsule at 85 Albert — seal a note to the future, read it back anytime */
+  function openTimeCapsule() {
+    const st = GameAPI.state;
+    if (!st.timeCapsule || typeof st.timeCapsule !== "object") st.timeCapsule = { text: "", sealed: "" };
+    const tc = st.timeCapsule;
+    if (tc.sealed) {
+      showModal(`<div class="result"><div class="big-emoji">🫙✨</div>
+        <h2>The rec-room time capsule</h2>
+        <p class="mini-sub">Sealed on <b>${pcEsc(tc.sealed)}</b> — the jar fogs gently, keeping its promise.</p>
+        <p class="mini-sub" style="font-style:italic">“${pcEsc(tc.text)}”</p>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="tc-new">📝 Seal a new note</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Back to the rec room</button></div>`);
+      $("#tc-new").addEventListener("click", openTimeCapsuleWrite);
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
+    openTimeCapsuleWrite();
+  }
+  function openTimeCapsuleWrite() {
+    showModal(`<div class="result"><div class="big-emoji">🫙📝</div>
+      <h2>Seal a note in the time capsule</h2>
+      <p class="mini-sub">A note to future-you, up from behind the billiards table in the rec room at 85 Albert. Up to 140 characters — the future is short on space.</p>
+      <textarea id="tc-text" maxlength="140" rows="3" style="width:100%;box-sizing:border-box;font:inherit" placeholder="Dear future us…"></textarea>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="tc-seal">🫙 Seal it</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Maybe later</button></div>`);
+    $("#tc-seal").addEventListener("click", () => {
+      const st = GameAPI.state;
+      const txt = (($("#tc-text") || { value: "" }).value || "").trim().slice(0, 140);
+      if (!txt) { toast("🫙 The capsule waits for words — write something first."); return; }
+      const d = new Date();
+      st.timeCapsule = { text: txt, sealed: d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) };
+      GameAPI.save();
+      sfx.buy();
+      showModal(`<div class="result"><div class="big-emoji">🫙✅</div>
+        <h2>Sealed!</h2>
+        <p class="mini-sub">The lid goes on, the note goes in, and the capsule takes its place behind the billiards table. Whoever opens it next — hello from ${st.timeCapsule.sealed}.</p>
+        <button class="big-btn" id="rok">Back to the rec room</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function homeHotspots() {
     const st = GameAPI.state;
     /* round 66: floor + room navigation for 85 Albert St */
@@ -5858,6 +5904,7 @@
         { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => { toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no."); heartBurst(inside.px, IFEET - 120); } },
         { x: 210, emoji: "🖼️", label: "Admire the postcard wall", fn: openPostcardWall }, /* round 69: every sent postcard, framed */
         { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => { toast("🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair."); beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); } },
+        { x: 375, emoji: "🫙", label: "The rec-room time capsule", fn: openTimeCapsule }, /* round 87 */
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => { toast("🕹️ HIGH SCORE at the arcade cabinet: you. The whole family pretends to be surprised. Nobody beats you twice."); beep(700, 0.06, "square"); beep(880, 0.08, "square", 0.05, 0.07); } },
         { x: 450, emoji: "🥤", label: "Raid the mini fridge", fn: () => {
             const st = GameAPI.state;

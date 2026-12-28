@@ -61,6 +61,7 @@ const DEFAULT_STATE = {
   muralStrokes: [], /* round 78: your brushstrokes on the Laurel mural practice wall — { x, y, c } */
   civicNotes: [], /* round 79: notes dropped in the City Hall suggestion box — { text, day } */
   dailyChallenge: { date: "", done: false }, /* round 81: today's Uptown challenge — which day it was set, and whether it's solved */
+  timeCapsule: { text: "", sealed: "" }, /* round 87: the rec-room time capsule at 85 Albert — a sealed note to the future */
 };
 
 let state = { ...DEFAULT_STATE };
