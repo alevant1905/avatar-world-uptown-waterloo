@@ -101,7 +101,15 @@
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
-      { x: 230, emoji: "📌", label: "Read the community board", fn: () => { toast(UPTOWN_FACTS[factI % UPTOWN_FACTS.length]); factI++; beep(500, 0.06); } },
+      { x: 230, emoji: "📌", label: "Read the community board", fn: () => {
+        /* round 276: in NYE week the Seven Shores board pins the countdown beside the bun news */
+        if (nyeCountdown() !== null) {
+          toast("📌 The Seven Shores board in New Year's week: sticky buns in-house every day, same as ever — plus the week's big pin: countdown at the Public Square rink at 6, uptown's moving to Crown Bar & Social at 9.");
+          beep(500, 0.06);
+          return;
+        }
+        toast(UPTOWN_FACTS[factI % UPTOWN_FACTS.length]); factI++; beep(500, 0.06);
+      } },
       { x: 275, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("seven") },
       { x: 350, emoji: "📖", label: "Story time with the regulars", fn: () => {
           toast("📖 Story time at Seven Shores: the regulars read a chapter to a circle of kids (and one pup). Everyone claps. Everyone comes back tomorrow.");
