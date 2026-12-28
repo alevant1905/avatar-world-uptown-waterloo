@@ -1512,12 +1512,13 @@
   }
 
   /* round 163: the real calendar visits the porch too */
+  /* round 195: the in-window note also points ahead — Winterloo starts counting January 1 */
   function homeCalendarLine() {
     const days = nyeCountdown();
     if (days === null) return "";
     return days === 0
       ? `<p class="tiny">🗓️ Real-calendar note: TODAY is New Year's Eve — the rink countdown is at 6 pm and Crown Bar's doors open at 9. The porch light stays on early for everyone heading uptown.</p>`
-      : `<p class="tiny">🗓️ Real-calendar note: New Year's Eve is in ${days} day${days === 1 ? "" : "s"} — someone has already claimed the good hot-chocolate mugs for the morning after.</p>`;
+      : `<p class="tiny">🗓️ Real-calendar note: New Year's Eve is in ${days} day${days === 1 ? "" : "s"} — someone has already claimed the good hot-chocolate mugs for the morning after. Winterloo starts counting on January 1 — mark Saturday, January 23.</p>`;
   }
 
   /* ---------------- home: 85 Albert St ---------------- */
