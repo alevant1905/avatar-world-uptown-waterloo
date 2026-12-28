@@ -825,6 +825,44 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* round 94: the request board — name a record, the needle drops, and the crew takes note.
+     Hear all eleven and you're a regular. */
+  function openRebelRequest() {
+    const st = GameAPI.state;
+    const heard = REBEL_RECORDS.filter((_, i) => st.done["rebelReq" + i]).length;
+    const rows = REBEL_RECORDS.map((r, i) =>
+      `<button class="big-btn" id="req-${i}">${st.done["rebelReq" + i] ? "✅" : "💿"} <b>${r.t}</b> — ${r.a} <span class="tiny">(${r.g})</span></button>`).join("");
+    showModal(`<div class="result"><div class="big-emoji">🎵💿</div>
+      <h2>The request board</h2>
+      <p class="mini-sub">Name a record and the needle drops. Heard ${heard}/${REBEL_RECORDS.length} — hear them all and the crew names you a regular.</p>
+      <div style="max-height:300px;overflow-y:auto">${rows}</div>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Back to the bins</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+    REBEL_RECORDS.forEach((r, i) => {
+      const b = $("#req-" + i);
+      if (!b) return;
+      b.addEventListener("click", () => {
+        closeModal();
+        playRiff(r.r);
+        if (st.done["rebelReq" + i]) {
+          toast(`🎵 Again! <b>${r.a} — ${r.t}</b> (${r.g}). The turntable doesn't mind. Neither do you.`);
+          return;
+        }
+        st.done["rebelReq" + i] = true; GameAPI.save();
+        addCoins(1);
+        const all = REBEL_RECORDS.every((_, j) => st.done["rebelReq" + j]);
+        if (all && !st.done.rebelRegular) {
+          st.done.rebelRegular = true; GameAPI.save();
+          addCoins(3);
+          toast(`🎵 <b>${r.a} — ${r.t}</b> (${r.g}) — and that's all eleven. The crew slides you a regular's nod: +3 🪙. The Halloween shelf acknowledges you.`);
+        } else {
+          toast(`🎵 The needle drops: <b>${r.a} — ${r.t}</b> (${r.g}). +1 🪙 — the crew notes your taste.`);
+        }
+      });
+    });
+  }
+
   function rebelHotspots() {
     const st = GameAPI.state;
     return [
@@ -834,6 +872,7 @@
           playRiff([392, 494, 587, 494, 659, 587, 494, 392]);
           heartBurst(inside.px, IFEET - 130);
         } },
+      { x: 235, emoji: "🎵", label: "Request a record at the turntable", fn: openRebelRequest }, /* round 94 */
       { x: 320, emoji: "📦", label: "Dig in the crates", fn: () => {
           const r = REBEL_RECORDS[Math.floor(Math.random() * REBEL_RECORDS.length)];
           if (!st.done.rebelDig) { st.done.rebelDig = true; GameAPI.save(); addCoins(2); }
