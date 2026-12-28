@@ -912,6 +912,7 @@
       toast(c.found + " Next: " + HUNT_CLUES[st.huntStep].riddle);
       beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.1);
     } else {
+      if (!st.done.treasureHunt) { st.done.treasureHunt = true; GameAPI.save(); }
       addCoins(15); confetti(); sfx.trophy();
       showModal(`<div class="trophy"><div class="cup">🗺️💛</div>
         <h2>THE UPTOWN TREASURE!</h2>

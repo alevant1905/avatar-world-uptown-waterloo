@@ -627,6 +627,7 @@
     { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
     { key: "postmaster", icon: "📮", n: "The Postmaster", d: "Send a postcard from every photo op in Uptown." }, /* round 70 */
     { key: "historian", icon: "📕", n: "Town Historian", d: "Read all ten chapters of the Uptown Storybook." }, /* round 75; eight to nine in round 84, nine to ten in round 95 */
+    { key: "treasureHunt", icon: "🗺️", n: "Treasure Hunter", d: "Follow all five riddles and dig up the shoebox at the porch of 85 Albert St." }, /* round 138 */
     { key: "legend", icon: "🌟", n: "Uptown Legend", d: "Earn every other trophy on the shelf — the whole town's worth." }, /* round 85 */
   ];
 
@@ -4992,6 +4993,7 @@
       toast(c.found + " Next: " + HUNT_CLUES[st.huntStep].riddle);
       beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.1);
     } else {
+      if (!st.done.treasureHunt) { st.done.treasureHunt = true; GameAPI.save(); }
       addCoins(15); confetti(); sfx.trophy();
       showModal(`<div class="trophy"><div class="cup">🗺️💛</div>
         <h2>THE UPTOWN TREASURE!</h2>
