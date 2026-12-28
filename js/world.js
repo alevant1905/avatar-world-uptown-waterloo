@@ -4487,9 +4487,28 @@
     openSpot(e.o);
   }
 
+  /* round 83: uptown notices what you wear — one comment per accessory, the first time you talk to anyone */
+  const OUTFIT_REACTIONS = {
+    shades: "🕶️ 'Cool shades on King Street — confidence in accessory form.' The whole street agrees.",
+    beret: "🎨 'A beret!' A passing art kid stops dead. You tip it with two fingers. The beret acknowledges.",
+    tiara: "👑 A small child points and announces to the whole street: 'A princess!' The street agrees, unanimously.",
+    cowboyHat: "🤠 'Howdy!' A farmer at the market tips an imaginary hat back. The standoff is friendly.",
+    flowerCrown: "🌸 'Flower crown!' A grandmother at the Farmers' Market nods — Waterloo Park, worn on the head.",
+    headphones: "🎧 'What're you listening to?' 'The ION, arriving on time.' Nobody believes you. Everybody hopes.",
+    uptownCap: "🧢 'The Uptown Cap!' The barista at Seven Shores raises a coffee flask in salute. Local pride, worn daily.",
+  };
+  function outfitReaction(extra) {
+    const st = GameAPI.state;
+    const line = OUTFIT_REACTIONS[extra];
+    if (!line || st.done["outfit_" + extra]) return "";
+    st.done["outfit_" + extra] = true; GameAPI.save();
+    return line + " ";
+  }
+
   function talkToNpc(i) {
     const d = npcDialog(i);
-    showModal(`<div class="dlg"><div class="dlg-face">${d.emoji}</div><p>${d.text}</p>${d.action ? `<button class="big-btn" id="dlg-action">${d.action.label}</button>` : ""}${d.gift ? `<button class="big-btn" id="dlg-gift">${d.gift.label}</button>` : ""}</div>`);
+    const react = outfitReaction(GameAPI.state.extra); /* round 83 */
+    showModal(`<div class="dlg"><div class="dlg-face">${d.emoji}</div><p>${react}${d.text}</p>${d.action ? `<button class="big-btn" id="dlg-action">${d.action.label}</button>` : ""}${d.gift ? `<button class="big-btn" id="dlg-gift">${d.gift.label}</button>` : ""}</div>`);
     if (d.action) $("#dlg-action").addEventListener("click", d.action.fn);
     if (d.gift) $("#dlg-gift").addEventListener("click", d.gift.fn);
   }
@@ -9719,6 +9738,6 @@ Object.assign(ROOM_LIVE, {
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]) },
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]) },
   };
 })();
