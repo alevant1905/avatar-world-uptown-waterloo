@@ -6828,6 +6828,16 @@
     return [
       { x: 100, emoji: "🚪", label: "Back inside 85 Albert St", fn: () => enterInterior("home") },
       { x: 330, emoji: st.winter ? "🧊" : "🏊", label: st.winter ? "Check on the winter pool" : "Splash in the kidney pool", fn: () => {
+        /* round 246: the backyard knows what week it is — cocoa before the countdown */
+        const nyed = nyeCountdown();
+        if (nyed !== null) {
+          toast(nyed === 0
+            ? "🎆 New Year's Eve from the backyard at number 85: cocoa over the frosted kidney pool, Waterloo Park silver at the fence, and the whole crew zipping coats — Public Square rink at 6, Crown Bar & Social from 9."
+            : `🎆 ${nyed} day${nyed === 1 ? "" : "s"} to go — from the backyard, the frosted kidney pool holds a sky already strung with stars. The hot-chocolate mugs are claimed: rink at 6, Crown Bar & Social at 9, home through the slush hour.`);
+          heartBurst(inside.px, IFEET - 120);
+          beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08);
+          return;
+        }
         if (st.winter) {
           toast("🧊 Winterloo: the kidney pool at 85 Albert naps under an ice quilt. The diving board waits patiently; so does next July.");
           beep(330, 0.08, "sine");
