@@ -178,6 +178,11 @@
             sfx.hit();
           }
         } },
+      /* round 198: the flour's itinerary — between the grind crank and the barrels */
+      { x: 525, emoji: "🥐", label: "Ask where the flour goes", fn: () => {
+          toast("🥐 The flour's itinerary: Seven Shores' sticky buns at dawn, the Uptown bakers' morning loaves, and one ant with marathon focus on the park path.");
+          beep(392, 0.06, "triangle"); beep(494, 0.08, "triangle", 0.05, 0.07);
+        } },
       { x: 700, emoji: "🛢️", label: "Peek in the flour barrels", fn: () => {
           toast("🛢️ Barrels of fresh flour for the Uptown bakers — Seven Shores always buys local! Four generations of Snider flour, if you please.");
           beep(520, 0.07);
