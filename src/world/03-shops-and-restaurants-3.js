@@ -567,6 +567,9 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
             st.done.wplPhone = true; GameAPI.save();
             addCoins(1);
             toast("☎️ A real public pay phone in the Albert Street entryway — you let it ring twice out of respect, then hang up gently. +1 🪙");
+          } else if (nyeCountdown() !== null) {
+            /* round 307: New Year's week — the pay phone rings for one last call */
+            toast("☎️ New Year's week at the library pay phone: it rings twice for nobody, and twice for everybody — the Albert Street entryway keeping one old-fashioned way to say 'see you at midnight.'");
           } else {
             toast("☎️ The pay phone rings twice for nobody. Some things are worth keeping.");
           }

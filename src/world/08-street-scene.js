@@ -115,6 +115,12 @@
         } },
       { x: 242, emoji: "📖", label: "Ask about the hornbook", fn: () => {
         /* round 236: the one-room school's textbook, between the logs and the blackboard */
+        /* round 307: New Year's week — the hornbook spells out one more letter */
+        if (nyeCountdown() !== null) {
+          toast("📖 New Year's week at the one-room school: the hornbook's alphabet under its horn cover — A-B-C, the same three letters the blackboard has read for two centuries, and one more year about to be added to the count.");
+          beep(440, 0.06, "sine"); beep(554, 0.08, "sine", 0.04, 0.08);
+          return;
+        }
         const l = [
           "📖 A hornbook: a board holding the alphabet, covered with a thin translucent horn so it survives small hands. In a one-room school, this was the textbook.",
           "📖 You ask about the hornbook on the desk — letters under horn, tied on with a cord. Schoolbooks were scarce, so the hornbook was the schoolbook.",
@@ -136,8 +142,14 @@
           toast(l[gardenI % l.length]); gardenI++; beep(262, 0.08, "sine"); beep(196, 0.1, "sine", 0.05, 0.09);
         } },
       { x: 460, emoji: "🪟", label: "Peek out the window", fn: () => {
-          toast("🪟 From this window you'd see open farmland toward King & Central — less than a mile to the stone school that became MacGregor. Silver Lake glitters the other way.");
+        /* round 307: New Year's week from the schoolhouse window */
+        if (nyeCountdown() !== null) {
+          toast("🪟 New Year's week from the schoolhouse window: open park toward King & Central, the stone school that became MacGregor less than a mile off — and Silver Lake glitters the other way, early for winter.");
           beep(523, 0.06, "triangle");
+          return;
+        }
+        toast("🪟 From this window you'd see open farmland toward King & Central — less than a mile to the stone school that became MacGregor. Silver Lake glitters the other way.");
+        beep(523, 0.06, "triangle");
         } },
       { x: 560, emoji: "🪑", label: "Sit at a one-room desk", fn: () => {
           if (!st.done.logschoolDesk) { st.done.logschoolDesk = true; GameAPI.save(); addCoins(1); }
