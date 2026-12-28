@@ -214,6 +214,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       ifDoor("Step back out to Albert Street"),
       { x: 241, emoji: "🟣", label: "Read the Faculty of Arts timeline", fn: () =>
           dawbOnce("dawbTimeline", "🟣 1924 Waterloo College · 1960 Waterloo Lutheran University · 1970 this building opens · 1973 Wilfrid Laurier University · 2007 the DAWB, renovated.") },
+      { x: 333, emoji: "🤫", label: "Ask about the quiet study floors", fn: () => {
+          /* round 109: floors 3 to 5 — the quiet study rooms the regulars keep coming back to */
+          const l = [
+            "🤫 Floors 3 to 5: the quiet study rooms. A student gives you a respectful thumbs-up. The silence here is community-built.",
+            "🤫 The quiet study floors hum with highlighters and quiet triumph. Somewhere on 4, a thesis paragraph finally works.",
+            "🤫 'Save me a seat?' — the universal DAWB greeting. You point at the good window chair. It's taken. It's always taken.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(440, 0.06, "sine");
+        } },
       { x: 425, emoji: "🦅", label: "Browse the Hawk Shop", fn: () =>
           dawbOnce("dawbHawkShop", "🦅 Laurier's campus store: hoodies in purple and gold, textbooks, supplies, giftware and tech.") },
       { x: 520, emoji: "🎒", label: "Chat with a student", fn: () =>
@@ -462,6 +471,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 207, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("library") },
       { x: 245, emoji: "🪪", label: st.done.wplCard ? "Show your library card" : "Get a FREE library card", fn: () => {
           st.done.wplCard ? wplBagModal() : wplCardCeremony();
+        } },
+      { x: 300, emoji: "🖥️", label: "Search the catalogue", fn: () => {
+          /* round 109: the catalogue computer — every shelf in Uptown, searchable */
+          const l = [
+            "🖥️ The catalogue computer finds it in four keystrokes: title, author, 'available.' The shelf is two rows over. The library grins.",
+            "🖥️ You search the catalogue for 'dragon stories with dogs on the cover.' Zero results, somehow. The librarian suggests 'ask at the desk.' You do.",
+            "🖥️ The catalogue knows where every book lives — and holds the ones that are out. Reserves are free, like everything else here.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(660, 0.06, "sine");
         } },
       { x: 355, emoji: "📖", label: "Borrow a book — 3 weeks", fn: () => {
           if (!st.done.wplCard) {
