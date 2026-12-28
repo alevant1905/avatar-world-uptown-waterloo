@@ -600,7 +600,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
         { x: 298, emoji: "🖥️", label: "Alex's office", fn: () => goRoom("alex") },
         { x: 438, emoji: "💻", label: "Stella's office", fn: () => goRoom("stella") },
         { x: 220, emoji: "📖", label: "Sink into the reading nook", fn: () => {
-          toast("📖 The landing reading nook at 85 Albert: one armchair, one lamp, one 'just one more chapter.' The runner rug keeps it official.");
+          /* round 262: the nook reads the week too */
+          toast(nyeCountdown() !== null
+            ? "📖 The landing reading nook at 85 Albert: one armchair, one lamp, one 'just one more chapter' — and in New Year's week, a bookmark already placed at December 31st."
+            : "📖 The landing reading nook at 85 Albert: one armchair, one lamp, one 'just one more chapter.' The runner rug keeps it official.");
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
@@ -688,7 +691,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.08);
         } },
         { x: 660, emoji: "🎲", label: "Call a game night", fn: () => {
-            toast("🎲 Game night called! The board-game crates come out: Monopoly ends in friendship — and one small betrayal.");
+            /* round 262: game night knows what week it is */
+            toast(nyeCountdown() !== null
+              ? "🎲 Game night called — and in New Year's week the crates come out early: the New Year's bracket is serious business, and Monopoly ends in friendship plus one small betrayal."
+              : "🎲 Game night called! The board-game crates come out: Monopoly ends in friendship — and one small betrayal.");
             heartBurst(inside.px, IFEET - 120);
             beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
           } },
