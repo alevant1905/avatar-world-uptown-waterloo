@@ -5083,10 +5083,15 @@
     const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
     const read = st.fortuneDay === today;
     const fortune = FORTUNES[Math.floor(Date.now() / 86400000) % FORTUNES.length];
+    /* round 165: the cosmos reads the real calendar too — Winterloo joins the fortune in January */
+    const wloo = winterlooCountdown();
+    const wlooNote = wloo === null ? "" : wloo === 0
+      ? ` <b>🎪 And one more: TODAY is Winterloo 2027 — the whole uptown is holding its breath for you.</b>`
+      : ` <b>🎪 And one more: Winterloo 2027 is ${wloo} day${wloo === 1 ? "" : "s"} away — the cosmos has already booked you a Saturday on January 23.</b>`;
     if (read) {
       showModal(`<div class="result"><div class="big-emoji">🔮</div>
         <h2>Madame Maple's Uptown Fortune</h2>
-        <p>${fortune}</p>
+        <p>${fortune}${wlooNote}</p>
         <p class="tiny">Madame Maple has already read today's fortune — it doesn't change, but the smiling does.</p>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Back to King St</button></div>`);
@@ -5104,7 +5109,7 @@
       addCoins(1);
       showModal(`<div class="result"><div class="big-emoji">🔮✨</div>
         <h2>The day is read</h2>
-        <p>${fortune}</p>
+        <p>${fortune}${wlooNote}</p>
         <p class="tiny">Madame Maple nods slowly. “Accurate,” says the cosmos, +1 🪙 for the reading. Come back tomorrow — the streets change their minds.</p>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Back to King St</button></div>`);
