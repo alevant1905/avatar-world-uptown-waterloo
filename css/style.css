@@ -863,11 +863,9 @@ body { -webkit-tap-highlight-color: transparent; }
 #sky.day .sky-day, #sky.winter .sky-winter, #sky.golden .sky-golden, #sky.dawn .sky-dawn, #sky.grey .sky-grey, #sky.night .sky-night { opacity: 1; }
 #cloud-bank { transition: opacity 1.4s ease; }
 #sky.night #cloud-bank { opacity: .1; }
-/* round 288: two cloud decks, different speeds and directions — a depth cue */
-#cloud-bank { animation: cloudDeck 140s ease-in-out infinite alternate; }
-#cloud-high { transition: opacity 1.4s ease; animation: cloudDeck 260s ease-in-out infinite alternate-reverse; }
+/* round 291: the decks stay still — drifting multi-megapixel SVG layers made phones chug */
+#cloud-high { transition: opacity 1.4s ease; }
 #sky.night #cloud-high { opacity: .05; }
-@keyframes cloudDeck { from { transform: translateX(0); } to { transform: translateX(180px); } }
 #sky.golden #cloud-bank, #sky.dawn #cloud-bank { opacity: .75; }
 #sky.night .birds, #sky.grey .birds { display: none; }
 #world-svg .night-only { display: none; }
@@ -895,14 +893,15 @@ body { -webkit-tap-highlight-color: transparent; }
 #world-svg.is-night .haze-band { opacity: .38; }
 .grade-vignette { pointer-events: none; }
 /* round 286: golden-hour god rays fade in with the mood; a quarter of the stars twinkle */
-#sky-tint .rays { opacity: 0; transition: opacity 1.6s ease; pointer-events: none; mix-blend-mode: screen; }
+/* round 291: no blend mode on the rays — screen-blending a full-screen layer every frame is phone poison */
+#sky-tint .rays { opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
 #sky-tint.golden .rays { opacity: .55; }
 #night-layer .tw { animation: twinkle 3.6s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: .95; } 50% { opacity: .2; } }
-/* round 290: rain sheen on demand; damp-evening asphalt mirrors the lights after dark */
+/* round 291: sheens are display-toggled, never merely transparent — a hidden <use> clone still costs layout */
 #wet-street .rain-sheen { display: none; }
-#wet-street .night-sheen { opacity: 0; transition: opacity 1.4s ease; }
-#world-svg.is-night #wet-street .night-sheen { opacity: .14; }
+#wet-street .night-sheen { display: none; }
+#world-svg.is-night #wet-street .night-sheen { display: inline; }
 /* round 289: winter ground glint — the snow twinkles where the light catches it */
 #snow-glimmer.off { display: none; }
 #snow-glimmer .gl { animation: glint 3s ease-in-out infinite; }
@@ -911,8 +910,8 @@ body { -webkit-tap-highlight-color: transparent; }
 #firefly-layer.off { display: none; }
 #firefly-layer .fly { animation: flydance 4s ease-in-out infinite; }
 @keyframes flydance {
-  0%, 100% { opacity: .05; transform: translate(0, 0); }
+  0%, 100% { opacity: .05; }
   40% { opacity: .9; }
-  55% { opacity: .45; transform: translate(7px, -9px); }
-  75% { opacity: .8; transform: translate(14px, -18px); }
+  55% { opacity: .45; }
+  75% { opacity: .8; }
 }

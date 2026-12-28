@@ -4103,6 +4103,11 @@
       <radialGradient id="balloonShine" cx=".34" cy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
       <radialGradient id="puddle"><stop offset="0" stop-color="#d3dfe8" stop-opacity=".45"/><stop offset=".8" stop-color="#9eafbe" stop-opacity=".32"/><stop offset="1" stop-color="#8ea3b4" stop-opacity="0"/></radialGradient>
       <radialGradient id="vapor"><stop offset="0" stop-color="#f3f7ff" stop-opacity=".85"/><stop offset="1" stop-color="#f3f7ff" stop-opacity="0"/></radialGradient>
+      <!-- round 291: damp-asphalt glow — a gradient strip, never a cloned street-art subtree -->
+      <linearGradient id="asphaltSheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd9a0" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#ffca7e" stop-opacity=".02"/>
+      </linearGradient>
     </defs>
     <g id="sky" class="camlock">
       ${Object.keys(stops).map((k) => `<rect class="sky-${k}" width="${SCREEN_W}" height="640" fill="url(#sky-${k})"/>`).join("")}
@@ -4149,21 +4154,23 @@
       </radialGradient>`).join("")}
       <linearGradient id="goldGrad" x2="0" y2="1"><stop stop-color="#fff4e2"/><stop offset=".6" stop-color="#ffd196"/><stop offset="1" stop-color="#c3a1ac"/></linearGradient>
       <linearGradient id="dawnGrad" x2="0" y2="1"><stop stop-color="#e3def8"/><stop offset=".6" stop-color="#ffdbd0"/><stop offset="1" stop-color="#9e9ac3"/></linearGradient>
-      <!-- round 286: golden-hour god rays, blurred soft, screened over the scene -->
+      <!-- round 286/291: golden-hour god rays, filter-free — layered strokes fake the softness for free -->
       <linearGradient id="rayGrad" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#ffe9bd" stop-opacity=".5"/>
         <stop offset=".7" stop-color="#ffd9a0" stop-opacity=".12"/>
         <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
       </linearGradient>
-      <filter id="rayBlur" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
     </defs><g class="camlock">
       <rect class="tint-gold" width="${SCREEN_W}" height="640" fill="url(#goldGrad)"/>
       <rect class="tint-dawn" width="${SCREEN_W}" height="640" fill="url(#dawnGrad)"/>
-      <g class="rays" filter="url(#rayBlur)" fill="url(#rayGrad)">
-        <path d="M120 -20 L240 -20 L560 640 L380 640 Z"/>
-        <path d="M330 -20 L410 -20 L820 640 L700 640 Z"/>
-        <path d="M540 -20 L660 -20 L1120 640 L980 640 Z"/>
-        <path d="M820 -20 L880 -20 L1260 640 L1180 640 Z"/>
+      <g class="rays" fill="none" stroke="url(#rayGrad)" stroke-linecap="round">
+        <path d="M180 -20 L470 640" stroke-width="150" opacity=".26"/>
+        <path d="M180 -20 L470 640" stroke-width="56" opacity=".3"/>
+        <path d="M370 -20 L760 640" stroke-width="92" opacity=".22"/>
+        <path d="M370 -20 L760 640" stroke-width="38" opacity=".26"/>
+        <path d="M600 -20 L1050 640" stroke-width="130" opacity=".2"/>
+        <path d="M600 -20 L1050 640" stroke-width="48" opacity=".24"/>
+        <path d="M850 -20 L1220 640" stroke-width="70" opacity=".18"/>
       </g>
       <rect id="key-light" width="${SCREEN_W}" height="640"/>
     </g></g>`;
@@ -4322,9 +4329,9 @@
         <use href="#street-art" transform="translate(0 722) scale(1 -.24)" opacity=".43"/>
         <use href="#street-art" transform="translate(2 726) scale(1 -.24)" opacity=".15"/>
       </g>
-      <!-- round 290: damp-evening asphalt — the street mirrors the lights, faintly, after dark -->
+      <!-- round 290/291: damp-evening asphalt — a cheap warm glow strip, display-toggled at night -->
       <g class="night-sheen" clip-path="url(#asphalt)">
-        <use href="#street-art" transform="translate(1 724) scale(1 -.22)"/>
+        <rect y="594" width="${ROAD_END}" height="46" fill="url(#asphaltSheen)"/>
       </g>
     </g>`;
   }
