@@ -1184,6 +1184,12 @@
         } },
       { x: 245, emoji: "📜", label: "Ask about the Rosie's story", fn: () => {
         /* round 220: the story board between the griddle and the fry station */
+        /* round 294: in NYE week the griddle keeps its own countdown */
+        if (nyeCountdown() !== null) {
+          toast("📜 The Rosie's story in New Year's week: founded in 2020 by brothers, twelfth location, open since January 17, 2026 — and the griddle does not take holidays. The smash continues.");
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+          return;
+        }
         const l = [
           "📜 The Rosie's story: founded in 2020 by brothers, now the brand's 12th location — and this one opened Saturday, January 17, 2026, smashing burgers on King St S ever since.",
           "📜 The family playbook: handcrafted smashed burgers, golden crinkle fries, shakes spun to order. Happy Belly Food Group raised it; Uptown Waterloo adopted it.",
@@ -1212,7 +1218,10 @@
         } },
       { x: 633, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("rosies") },
       { x: 690, emoji: "🛋️", label: "Take a booth", fn: () => {
-          toast("🛋️ The room is small and the booths are cozy — the reviewers say best to take out, but the smash burgers are worth the wait. And yes: the veggie smashburger is real. Family first.");
+        /* round 294: the cozy booth is prime NYE-week real estate */
+        toast(nyeCountdown() !== null
+          ? "🛋️ The cozy booth in New Year's week — half of uptown seems to be arguing about where to spend the countdown, and this booth has strong opinions. The veggie smashburger is real. Family first."
+          : "🛋️ The room is small and the booths are cozy — the reviewers say best to take out, but the smash burgers are worth the wait. And yes: the veggie smashburger is real. Family first.");
         } },
     ];
   }
