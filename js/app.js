@@ -57,6 +57,7 @@ const DEFAULT_STATE = {
   wplBag: [],    // round 92: Waterloo Public Library borrowing bag
   tableSeat: null, /* prompt 17: sharing a two-top — { room, mate } or null */
   sentPostcards: {}, /* round 68: postcard id → the message you wrote on the back */
+  outfits: [], /* round 77: up to three saved looks — { look: {...} } snapshots */
 };
 
 let state = { ...DEFAULT_STATE };
@@ -180,7 +181,11 @@ const TABS = [
   { id: "extras", icon: "👒", label: "Extras" },
   { id: "scene", icon: "🏞️", label: "Scene" },
   { id: "photo", icon: "📸", label: "Photo" },
+  { id: "outfits", icon: "🧥", label: "Outfits" }, /* round 77 */
 ];
+
+/* round 77: the fields an outfit snapshot carries (scene and pose are not outfits) */
+const LOOK_FIELDS = ["skin", "hairStyle", "hairColor", "eyes", "brows", "mouth", "blush", "lip", "top", "topColor", "bottom", "bottomColor", "shoes", "shoeColor", "extra"];
 
 const THUMB_VIEWS = {
   hair: "80 30 260 250",
@@ -270,6 +275,26 @@ function buildPanel() {
     html += itemGrid(POSES, s.pose, THUMB_VIEWS.photo,
       (p) => buildCharacter({ ...s, pose: p.id }, p.id));
     html += `<div class="toggle-row"><button class="pill on" id="btn-takephoto" style="flex:1">📸 Take a photo!</button></div>`;
+  } else if (activeTab === "outfits") {
+    /* round 77: three outfit slots — save the current look, wear it any time, in the studio or out on the street */
+    const slots = state.outfits || [];
+    const nameOf = (list, id) => { const it = list.find((x) => x.id === id); return it ? it.n : "—"; };
+    html += `<h3>Outfit slots</h3>`;
+    html += `<p class="tiny" style="margin:2px 0 8px">Save up to three looks and wear them whenever you like — the whole street sees what you wear.</p>`;
+    for (let i = 0; i < 3; i++) {
+      const o = slots[i];
+      html += `<div class="toggle-row" style="margin:6px 0;align-items:center;gap:8px">`;
+      if (o && o.look) {
+        const sum = `${nameOf(TOPS, o.look.top)} · ${nameOf(BOTTOMS, o.look.bottom)} · ${nameOf(SHOES, o.look.shoes)}`;
+        html += `<span class="tiny" style="flex:1;text-align:left">🧥 Slot ${i + 1}: ${sum}</span>
+          <button class="pill on" data-slot-wear="${i}">Wear</button>
+          <button class="pill" data-slot-clear="${i}" title="Clear this slot">🗑</button>`;
+      } else {
+        html += `<span class="tiny" style="flex:1;text-align:left">🧻 Slot ${i + 1}: empty</span>
+          <button class="pill" data-slot-save="${i}">📌 Save current look</button>`;
+      }
+      html += `</div>`;
+    }
   }
 
   panel.innerHTML = html;
@@ -287,6 +312,29 @@ function buildPanel() {
     }));
   const take = panel.querySelector("#btn-takephoto");
   if (take) take.addEventListener("click", openPhoto);
+  /* round 77: outfit slot buttons */
+  if (!state.outfits) state.outfits = [];
+  panel.querySelectorAll("[data-slot-save]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const i = +btn.dataset.slotSave;
+      const look = {};
+      LOOK_FIELDS.forEach((f) => { look[f] = state[f]; });
+      state.outfits[i] = { look };
+      save(); buildPanel();
+    }));
+  panel.querySelectorAll("[data-slot-wear]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const o = (state.outfits || [])[+btn.dataset.slotWear];
+      if (!o || !o.look) return;
+      LOOK_FIELDS.forEach((f) => { state[f] = o.look[f]; });
+      save(); renderStage(); buildPanel();
+    }));
+  panel.querySelectorAll("[data-slot-clear]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const i = +btn.dataset.slotClear;
+      state.outfits[i] = null;
+      save(); buildPanel();
+    }));
 }
 
 /* swatch rows are tagged with data-key when created */
@@ -335,7 +383,7 @@ function buildTabs() {
 /* ---------- actions ---------- */
 function randomize() {
   const pick = (n) => Math.floor(Math.random() * n);
-  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ, wplBag: state.wplBag };
+  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ, wplBag: state.wplBag, outfits: state.outfits }; /* round 77: randomize keeps the saved outfits */
   state = {
     ...DEFAULT_STATE,
     ...econ,
