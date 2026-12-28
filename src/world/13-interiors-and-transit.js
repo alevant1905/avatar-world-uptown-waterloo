@@ -358,7 +358,7 @@
       }
       showModal(`<div class="result"><div class="big-emoji">🍦🍨</div>
         <h2>Four All Ice Cream — Uptown Scoop Shop</h2>
-        <p class="mini-sub">The real Four All flavours, scooped fresh: pints, mini cups and cones — plus “Fill Your Box” if you can't choose just one.</p>
+        <p class="mini-sub">The real Four All flavours, scooped fresh: pints, mini cups and cones — plus “Fill Your Box” if you can't choose just one.${nyeCountdown() !== null ? " New Year's week, and open year-round as ever — the Fill Your Box debate (four or more, up to eight) is officially at peak intensity." : ""}</p>
         <p>What sounds good?</p>
         ${FLAVOURS.map((f, i) => `<button class="big-btn ice-order" data-i="${i}">${f[0]} ${f[1]}</button>`).join("")}
         <div style="height:8px"></div>

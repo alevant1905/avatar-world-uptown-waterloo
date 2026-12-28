@@ -703,7 +703,10 @@
             onDone: (hits) => toast(hits === 3 ? "🥢 Not a single edamame lost! The chef nods — the highest honour at the sushi bar." : "🥢 A few edamame escaped, but your chopstick form is improving. The chef encourages another go.") });
         } },
       { x: 300, emoji: "🪑", label: "Take a seat at the sushi bar", fn: () => {
-          toast("🪑 The sushi bar at Watami: watch every roll get made right in front of you. Best seat on King Street.");
+        /* round 278: in NYE week the counter seats are the best seats in the house */
+        toast(nyeCountdown() !== null
+          ? "🪑 The sushi bar at Watami in New Year's week: best seat on King Street, and the whole year seems to want a seat at the counter — every roll made fresh, right in front of you."
+          : "🪑 The sushi bar at Watami: watch every roll get made right in front of you. Best seat on King Street.");
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
