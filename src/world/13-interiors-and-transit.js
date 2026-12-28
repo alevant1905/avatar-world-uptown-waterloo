@@ -11,6 +11,15 @@
           heartBurst(inside.px, IFEET - 130);
           beep(600, 0.06); beep(720, 0.08, "sine", 0.04, 0.07);
         } },
+      { x: 295, emoji: "🧢", label: "Try on the Uptown cap", fn: () => {
+          /* round 106: the cap wall between the mirror and the racks */
+          const l = [
+            "🧢 The Uptown cap goes on, brim crooked, and suddenly you own King Street. The mirror agrees. Completely.",
+            "🧢 Cap wall: maple red, ION blue, and one with a crokinole board on it. The crokinole one wins, obviously.",
+            "🧢 You try on the cap 'just once.' The cashier clears everything else away. It's yours now.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
+        } },
       { x: 385, emoji: "👕", label: "Browse the racks", fn: () => { toast("So many Uptown originals on these racks — the Collection shelf glows to the right!"); beep(520, 0.06); } },
       { x: 512, emoji: "🧵", label: "Admire the mannequin's look", fn: () => {
           toast("🧵 The blue mannequin wears this season's Uptown look: denim, sunshine yellow, and trail-walking shoes. Iconic.");

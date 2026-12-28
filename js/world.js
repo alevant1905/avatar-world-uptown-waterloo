@@ -1486,6 +1486,15 @@
             toast(l[gardenI % l.length]); gardenI++;
           }
         } },
+      { x: 350, emoji: "🪑", label: "Sink into the reading nook", fn: () => {
+          /* round 106: the shop's reading nook — tall shelves, one armchair, zero hurry */
+          const l = [
+            "🪑 The reading nook at Chapter & Verse: one armchair, one lamp, and a 'just one more chapter' that lasts an hour.",
+            "🪑 Someone left a bookmark in the nook book — page 88, pressed maple leaf. The shop frames it every winter.",
+            "🪑 The nook chair is reserved for browsers who found something good. You qualify. Sit.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "triangle");
+        } },
       { x: 699, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("books") },
       { x: 580, emoji: "🐈", label: "Say hi to the shop cat", fn: () => {
           if (!st.done.bookCat) {
@@ -6243,6 +6252,15 @@
           toast(`${p.icon} Strike a pose — ${p.n}! Looking sharp in Willis Way Wears!`);
           heartBurst(inside.px, IFEET - 130);
           beep(600, 0.06); beep(720, 0.08, "sine", 0.04, 0.07);
+        } },
+      { x: 295, emoji: "🧢", label: "Try on the Uptown cap", fn: () => {
+          /* round 106: the cap wall between the mirror and the racks */
+          const l = [
+            "🧢 The Uptown cap goes on, brim crooked, and suddenly you own King Street. The mirror agrees. Completely.",
+            "🧢 Cap wall: maple red, ION blue, and one with a crokinole board on it. The crokinole one wins, obviously.",
+            "🧢 You try on the cap 'just once.' The cashier clears everything else away. It's yours now.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
         } },
       { x: 385, emoji: "👕", label: "Browse the racks", fn: () => { toast("So many Uptown originals on these racks — the Collection shelf glows to the right!"); beep(520, 0.06); } },
       { x: 512, emoji: "🧵", label: "Admire the mannequin's look", fn: () => {

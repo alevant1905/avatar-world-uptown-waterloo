@@ -301,6 +301,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
             toast(l[gardenI % l.length]); gardenI++;
           }
         } },
+      { x: 350, emoji: "🪑", label: "Sink into the reading nook", fn: () => {
+          /* round 106: the shop's reading nook — tall shelves, one armchair, zero hurry */
+          const l = [
+            "🪑 The reading nook at Chapter & Verse: one armchair, one lamp, and a 'just one more chapter' that lasts an hour.",
+            "🪑 Someone left a bookmark in the nook book — page 88, pressed maple leaf. The shop frames it every winter.",
+            "🪑 The nook chair is reserved for browsers who found something good. You qualify. Sit.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "triangle");
+        } },
       { x: 699, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("books") },
       { x: 580, emoji: "🐈", label: "Say hi to the shop cat", fn: () => {
           if (!st.done.bookCat) {
