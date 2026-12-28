@@ -8147,6 +8147,15 @@
       spot(700, "📋", "Read the menu board", () => {
         openTimsMenu();
       }),
+      /* round 196: the two quiet corners of the room — window seat by the door, brew timer by the counter */
+      spot(124, "🪟", "Take the window seat", () => {
+        toast("🪟 The window seat faces King St's slow parade — coffee at eye level, the whole street in your peripherals. Tim's best real estate is free.");
+        beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
+      }),
+      spot(550, "⏱️", "Check the brew timer", () => {
+        toast("⏱️ Fresh brew, made every 20 minutes — the little timer by the counter is the only supervisor in here who never takes a break.");
+        beep(523, 0.06, "triangle");
+      }),
     ];
   }
 
