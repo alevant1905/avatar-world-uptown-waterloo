@@ -3465,6 +3465,15 @@
           toast("🪵 Hand-hewn squared logs, V-notched at the corners so they lock without a single nail — gaps stuffed with wood shims and chinked with lime mortar. Two centuries of weather, still standing. +1 🪙");
           beep(196, 0.09, "sine"); beep(262, 0.07, "sine", 0.06, 0.09);
         } },
+      { x: 242, emoji: "📖", label: "Ask about the hornbook", fn: () => {
+        /* round 236: the one-room school's textbook, between the logs and the blackboard */
+        const l = [
+          "📖 A hornbook: a board holding the alphabet, covered with a thin translucent horn so it survives small hands. In a one-room school, this was the textbook.",
+          "📖 You ask about the hornbook on the desk — letters under horn, tied on with a cord. Schoolbooks were scarce, so the hornbook was the schoolbook.",
+          "📖 One hornbook per student: A-B-C under a horn cover that kept the page whole. Two centuries on, the blackboard still reads the same three letters.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(440, 0.06, "sine"); beep(554, 0.08, "sine", 0.04, 0.08);
+      } },
       { x: 310, emoji: "🖍️", label: "Read the blackboard", fn: () => {
           if (!st.done.logschoolBoard) { st.done.logschoolBoard = true; GameAPI.save(); addCoins(1); }
           toast("🖍️ 'A B C — est. 1820.' Schoolbooks were scarce, so lessons went on the board — sometimes in German, the settlers' own tongue. Jonathan Good, the first teacher, started right here. +1 🪙");
