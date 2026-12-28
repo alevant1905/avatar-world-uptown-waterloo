@@ -6891,6 +6891,16 @@
       } },
       { x: 390, emoji: "🌞", label: "Claim the poolside towel", fn: () => {
           /* round 116: one rectangle of shade between the pool and the swing */
+          /* round 247: in NYE week the towel becomes a cocoa station (the fence cat approves) */
+          if (nyeCountdown() !== null) {
+            const nyed2 = nyeCountdown();
+            toast(nyed2 === 0
+              ? "🌞 New Year's Eve poolside at number 85: the towel is down, the cocoa is out, and the whole backyard is dressed for the rink countdown — the fence cat has pre-approved the overtime."
+              : `🌞 ${nyed2} day${nyed2 === 1 ? "" : "s"} to the countdown — the poolside towel at 85 Albert doubles as a cocoa station this week. Somebody has already claimed the spot with the best view of Waterloo Park.`);
+            heartBurst(inside.px, IFEET - 110);
+            beep(494, 0.07, "triangle");
+            return;
+          }
           const l = [
             "🌞 The poolside towel at 85 Albert: one rectangle of shade, sunscreen in the air, and Waterloo Park one fence away. The floating ring keeps you company.",
             "🌞 You claim the poolside towel and immediately fall asleep. The kidney pool hums. The cat vetoes the dream.",
