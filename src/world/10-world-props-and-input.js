@@ -1187,6 +1187,11 @@
     { q: "The Big One at 1858 Caesar Bar arrives…", a: ["in a souvenir mug, with Thunderstruck blasting", "on a silver trolley", "inside a jack-in-the-box"], ok: 0, fact: "Snow crab legs, lobster tail, wings, a giant pretzel and meat skewers — $120, 45 minutes to assemble, sparkler lit as the lights dim." },
     { q: "The Waterloo Bell — 'Bell for Kepler' — was installed in…", a: ["May 2009", "May 1999", "May 2019"], ok: 0, fact: "May 2009 at King & Willis Way — 10 feet of corten steel by Royden Rabinowitch O.C., marinating at IQC before its permanent home." },
     { q: "The Princess Twin has been Uptown's picture house since…", a: ["January 2005", "January 1995", "January 2015"], ok: 0, fact: "January 2005 — converted from the Alan Rigby House of Furniture at 46 King St N, freshly renovated October 2, 2026." },
+    /* round 342: quiz pool 96 → 100 */
+    { q: "Second Cup's first Uptown Waterloo location answers from…", a: ["255 King St N", "155 King St N", "355 King St N"], ok: 0, fact: "255 King St N — run by local franchisees Anil & Minal Pablani since April 2, 2026, and the pastry case does the talking." },
+    { q: "On Fridays & Saturdays, Madras Social's kitchen runs till…", a: ["midnight", "11 pm", "1 am"], ok: 0, fact: "Till midnight Fri & Sat — Tue–Sun it serves lunch 11–3 and dinner 5–10, and rests on Mondays." },
+    { q: "The Jazz Room sets run…", a: ["two one-hour sets with a half-hour intermission", "one two-hour set", "four thirty-minute sets"], ok: 0, fact: "Two one-hour sets with a half-hour intermission — doors at 6:30, with the Grand River Jazz Society in town." },
+    { q: "At Four All Ice Cream, 'Fill Your Box' means…", a: ["four or more scoops, up to eight", "three scoops, up to six", "any size, one flavour"], ok: 0, fact: "Four or more, up to eight — the Fill Your Box debate is officially at peak intensity in New Year's week." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
