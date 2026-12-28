@@ -1137,6 +1137,11 @@
     { q: "Ethel's trivia night runs on…", a: ["Sundays, 7–9 pm", "Wednesdays, 7–10 pm", "Fridays, 9–11 pm"], ok: 0, fact: "Sundays 7–9 pm, hosted by Randy — pulled pork at 5, trivia at 7, and one table argues about the capital of Ontario until closing." },
     { q: "The MacGregor school bell lets out at…", a: ["2:50 pm", "3:30 pm", "2:15 pm"], ok: 0, fact: "2:50 pm — doors open 8:30, break at 10:30, lunch at 1:10, and Erb's old farmland out the window the whole time." },
     { q: "Oyster Sunday at Loloan pairs a dozen oysters with…", a: ["a bottle of prosecco", "a carafe of red wine", "a pot of tea"], ok: 0, fact: "Prosecco — $75 with the nam jims and toppings. 'Because Sundays are better with oysters and bubbly.'" },
+    /* round 241: quiz pool 64 → 68 */
+    { q: "Triad by the Uptown Parkade was cast in…", a: ["1981", "1991", "2001"], ok: 0, fact: "1981 — lost-wax bronze by ceramic sculptor Ann Roberts, the City of Waterloo's first public art commission." },
+    { q: "TRIO on King St N is the next evolution of…", a: ["the King Street Trio", "the Waterloo Trio", "the Erb Street Trio"], ok: 0, fact: "The King Street Trio's next evolution — one of uptown's 2026 newcomers, right on King St N." },
+    { q: "Uptown Purrk Cat Café pours at…", a: ["41 Princess St E", "31 Princess St E", "51 Princess St E"], ok: 0, fact: "41 Princess St E — where the cat café counts whiskers and the coffee counts double." },
+    { q: "Harmony Jewelry glitters at…", a: ["42 King St S", "32 King St S", "52 King St S"], ok: 0, fact: "42 King St S — between Empress of India at 34 and McCabe's Irish Pub at 44, on King Street South's hungry row." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
