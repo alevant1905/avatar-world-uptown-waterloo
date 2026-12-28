@@ -3027,6 +3027,15 @@
           if (!st.done.jazzStage) { st.done.jazzStage = true; GameAPI.save(); addCoins(1); }
           toast("🥁 The custom stage was engineered around one permanent fixture: a full-size black grand piano. Add the drum kit, combo amps and the mic ready for the quintet — an exceptional stage with superb acoustics and professional sound engineering behind every show. +1 🪙");
         } },
+      { x: 410, emoji: "🍸", label: "Admire the stained-glass bar", fn: () => {
+          /* round 117: the backlit stained-glass oak bar of the listening room */
+          const l = [
+            "🍸 The backlit stained-glass oak bar glows like a window into another decade — the Huether's food and bar service runs all afternoon during the Jams, courtesy of the hotel.",
+            "🍸 At the bar, the glass throws colour across the terrazzo floor. Someone orders a root beer float 'for the road.' The bartender pretends not to be delighted.",
+            "🍸 The stained-glass bar has lit every set since 2011 — quintets, jam sessions, sold-out Christmases. Tonight it lit you.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(494, 0.07, "triangle");
+        } },
       { x: 500, emoji: "📻", label: "Read the Season 16 poster board", fn: () => {
           if (!st.done.jazzMarquee) { st.done.jazzMarquee = true; GameAPI.save(); addCoins(1); }
           toast("📻 Sonja Gustafson, the Roy Patterson Quartet, Quisha Wint's Soulful Holiday, the Rob Fekete Quintet, Tom Reynolds — and Tom Nagy's Christmas Spectacular, sold out yet again. +1 🪙");
