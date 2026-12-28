@@ -12,6 +12,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
           if (!st.done.longhaulCut) { st.done.longhaulCut = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
           toast("💈 You take the chair. <b>Frank</b> — twenty years behind the chair, from Vogue editorials to Salon International — takes the time to understand what you want out of the cut, then the clippers hum and the cape snaps shut. Traditional cut, classic shop. +2 🪙");
         } },
+      { x: 255, emoji: "🎬", label: "Ask Frank about the road years", fn: () => {
+        /* round 216: the story between the chair and the product shelf */
+        const l = [
+          "🎬 Frank's résumé hangs over the chair in story form: twenty years, Vogue editorials, recognition from GQ, a decade running a shop in England — and Salon International in the mix.",
+          "🎬 'Working and teaching in shops across the globe,' Frank says, cape snapping shut. The England decade came first; 26 Regina St N came home.",
+          "🎬 You ask about the editorial years. Frank smiles: 'Every head is a shoot day.' The clippers hum their approval.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 320, emoji: "🧴", label: "Browse the shelf", fn: () => {
           toast("🧴 The shelf: <b>Captain Fawcett</b> pomades and tonics — in store only, “not available online” — plus the Mercantile's hand-curated pre-loved garments, from jackets to knives. “Items in it for the long haul. No carts, no online shop. If you see something you like, please come in.”");
         } },
