@@ -2616,6 +2616,9 @@
       if (!stt.done.bellRing) {
         stt.done.bellRing = true; GameAPI.save(); addCoins(2);
         toast("🔔 You ring the Waterloo Bell — the call to gather rolls across Public Square. Buskers look up, the rink skips a beat, and somewhere a telescope keeps orbiting. +2 🪙");
+      } else if (nyeCountdown() !== null) {
+        /* round 280: the call to gather, in NYE week */
+        toast("🔔 BRRRONG! The asymmetric Bell hums — head, body and legs all finding their balance again. In New Year's week the call to gather rings a little louder: the Square gathers at 6, and uptown gathers at 9.");
       } else {
         toast("🔔 BRRRONG! The asymmetric Bell hums — head, body and legs all finding their balance again. The square answers.");
       }
