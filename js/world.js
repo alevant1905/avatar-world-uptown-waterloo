@@ -949,6 +949,12 @@
         } },
       { x: 282, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("secondcup") },
       { x: 320, emoji: "🥐", label: "Check the pastry case", fn: () => {
+          /* round 296: New Year's week adds one sentence to the case */
+          if (nyeCountdown() !== null) {
+            toast("🥐 New Year's week at Second Cup — Uptown's first location since April 2, 2026 is running the full case: scones, muffins, cookies, banana loaf, and the Cake Slice of the Day at $9.45. Celebrate early, celebrate caffeinated.");
+            beep(494, 0.06, "triangle");
+            return;
+          }
           toast("🥐 The case: scones, muffins, croissants, cookies and banana loaf — plus breakfast sandwiches on naan or an English muffin, and the Cake Slice of the Day at $9.45.");
         } },
       { x: 375, emoji: "🪟", label: "Watch King St N roll by", fn: () => {
@@ -3180,6 +3186,12 @@
           toast("🎤 Poetry open mic, silent book club, and chill events most weekend nights — the Midnight Run is a licensed live music venue too. +1 🪙");
         } },
       { x: 700, emoji: "🌙", label: "Watch the evening settle over King St", fn: () => {
+          /* round 296: New Year's week from the window */
+          if (nyeCountdown() !== null) {
+            toast("🌙 New Year's week from the Midnight Run window: King Street twinkling, the vintage lamps glowing, the quiet corner fully booked. Everyone in here is writing down one resolution and ordering a second pastry.");
+            beep(330, 0.08, "sine");
+            return;
+          }
           toast("🌙 From the window: King Street at night, the patio tables emptying, the vintage lamps glowing. Study here, or just breathe — that's the whole menu.");
           beep(330, 0.08, "sine");
         } },
@@ -3241,6 +3253,12 @@
         } },
       { x: 270, emoji: "🕰️", label: "Look out at the 1913 clock tower", fn: () => {
           /* round 114: the post office clock tower beside 35 King St N */
+          /* round 296: in New Year's week the tower has one message */
+          if (nyeCountdown() !== null) {
+            toast("🕰️ New Year's week beside the 1913 clock tower: Old Firehall's case is full, the cookie sandwiches are stacked, and the tower ticks on like it's seen every December sweet tooth this street has produced. Because it has.");
+            beep(660, 0.06, "sine");
+            return;
+          }
           const l = [
             "🕰️ From the café window: the 1913 post office clock tower keeps perfect time over King St N. Uptown's sweet tooth has been winning here since December 2025 — the tower approves.",
             "🕰️ The clock tower has watched every hour of this street since 1913. Tonight it reads: ice cream o'clock.",

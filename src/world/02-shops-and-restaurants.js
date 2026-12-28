@@ -8,6 +8,12 @@
         } },
       { x: 282, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("secondcup") },
       { x: 320, emoji: "🥐", label: "Check the pastry case", fn: () => {
+          /* round 296: New Year's week adds one sentence to the case */
+          if (nyeCountdown() !== null) {
+            toast("🥐 New Year's week at Second Cup — Uptown's first location since April 2, 2026 is running the full case: scones, muffins, cookies, banana loaf, and the Cake Slice of the Day at $9.45. Celebrate early, celebrate caffeinated.");
+            beep(494, 0.06, "triangle");
+            return;
+          }
           toast("🥐 The case: scones, muffins, croissants, cookies and banana loaf — plus breakfast sandwiches on naan or an English muffin, and the Cake Slice of the Day at $9.45.");
         } },
       { x: 375, emoji: "🪟", label: "Watch King St N roll by", fn: () => {
