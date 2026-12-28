@@ -449,6 +449,14 @@ l="${roof}"/>
     return `${puddles}<g class="camlock"><rect class="rain-dim" width="${SCREEN_W}" height="640" fill="#b3bec8"/><rect class="rain-dim" y="538" width="${SCREEN_W}" height="102" fill="#b9c2ca"/></g>${drops}<g class="camlock"><rect class="flash" width="${SCREEN_W}" height="640" fill="#eaf2ff" opacity="0"/></g>`;
   }
 
+  /* round 289: winter ground glint — the snow sparkles where the light hits it */
+  function snowGlimmer() {
+    return weatherTiles((i) => {
+      const x = (i * 269 + 60) % WEATHER_P, y = 545 + (i * i * 13 + i * 71) % 80;
+      return `<circle class="gl" cx="${x}" cy="${y}" r="${(0.8 + (i % 3) * 0.5).toFixed(1)}" fill="#ffffff" opacity=".8" style="animation-duration:${(2.2 + (i % 4) * 0.8).toFixed(1)}s;animation-delay:-${(((i * 83) % 40) / 10).toFixed(1)}s"/>`;
+    });
+  }
+
   /* round 287: summer fireflies at night — the park stretch blinks along the treeline */
   function fireflies() {
     let s = "";
@@ -544,6 +552,7 @@ l="${roof}"/>
       `<g id="player-g">${FIG_SHADOW}<g id="player-facing"><g id="player-bob">${umbrellaSvg(st.rain)}${figure(st)}</g></g></g>` +
       trafficLayer() + seasonalPetals() + daylight() +
       `<g id="snowfall" class="${st.winter ? "" : "off"}">${snowfall()}</g>` +
+      `<g id="snow-glimmer" class="${st.winter ? "" : "off"}" pointer-events="none">${snowGlimmer()}</g>` +
       `<g id="rain-layer" class="${st.rain ? "" : "off"}">${buildRainLayer()}</g>` +
       `<g id="firefly-layer" class="${st.night && !st.winter ? "" : "off"}" pointer-events="none">${fireflies()}</g>` +
       vignette(); /* round 285: the grade sits on the very top */

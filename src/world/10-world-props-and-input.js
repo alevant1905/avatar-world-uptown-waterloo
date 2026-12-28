@@ -8,6 +8,8 @@
     if (pt) pt.classList.toggle("off", on);
     const ff2 = document.querySelector("#firefly-layer"); /* round 287: winter sends the fireflies home */
     if (ff2) ff2.classList.toggle("off", !(GameAPI.state.night && !on));
+    const sg = document.querySelector("#snow-glimmer"); /* round 289: the snow sparkles in Winterloo */
+    if (sg) sg.classList.toggle("off", !on);
     $("#world-svg").classList.toggle("is-winter", on);
     syncSprites(); syncSky(); refreshStreetScene();
     const b = $("#btn-season");
