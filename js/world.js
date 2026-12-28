@@ -4074,7 +4074,9 @@
     let stars = "";
     for (let i = 0; i < 110; i++) {
       const x = (i * 379 + 130) % SCREEN_W, y = 6 + (i * i * 31 + i * 173) % 300;
-      stars += `<circle cx="${x}" cy="${y}" r="${(0.4 + (i * 7 % 10) / 14).toFixed(2)}" opacity="${(0.2 + (i * 13 % 10) / 16).toFixed(2)}"/>`;
+      /* round 286: every fourth star twinkles on its own clock */
+      const tw = i % 4 === 0 ? ` class="tw" style="animation-delay:-${((i * 13) % 36) / 10}s"` : "";
+      stars += `<circle${tw} cx="${x}" cy="${y}" r="${(0.4 + (i * 7 % 10) / 14).toFixed(2)}" opacity="${(0.2 + (i * 13 % 10) / 16).toFixed(2)}"/>`;
     }
     return `
     <defs>
@@ -4143,9 +4145,22 @@
       </radialGradient>`).join("")}
       <linearGradient id="goldGrad" x2="0" y2="1"><stop stop-color="#fff4e2"/><stop offset=".6" stop-color="#ffd196"/><stop offset="1" stop-color="#c3a1ac"/></linearGradient>
       <linearGradient id="dawnGrad" x2="0" y2="1"><stop stop-color="#e3def8"/><stop offset=".6" stop-color="#ffdbd0"/><stop offset="1" stop-color="#9e9ac3"/></linearGradient>
+      <!-- round 286: golden-hour god rays, blurred soft, screened over the scene -->
+      <linearGradient id="rayGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe9bd" stop-opacity=".5"/>
+        <stop offset=".7" stop-color="#ffd9a0" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="rayBlur" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16"/></filter>
     </defs><g class="camlock">
       <rect class="tint-gold" width="${SCREEN_W}" height="640" fill="url(#goldGrad)"/>
       <rect class="tint-dawn" width="${SCREEN_W}" height="640" fill="url(#dawnGrad)"/>
+      <g class="rays" filter="url(#rayBlur)" fill="url(#rayGrad)">
+        <path d="M120 -20 L240 -20 L560 640 L380 640 Z"/>
+        <path d="M330 -20 L410 -20 L820 640 L700 640 Z"/>
+        <path d="M540 -20 L660 -20 L1120 640 L980 640 Z"/>
+        <path d="M820 -20 L880 -20 L1260 640 L1180 640 Z"/>
+      </g>
       <rect id="key-light" width="${SCREEN_W}" height="640"/>
     </g></g>`;
   }

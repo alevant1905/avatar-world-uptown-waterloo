@@ -889,3 +889,8 @@ body { -webkit-tap-highlight-color: transparent; }
 .haze-band { pointer-events: none; transition: opacity 1.4s ease; }
 #world-svg.is-night .haze-band { opacity: .38; }
 .grade-vignette { pointer-events: none; }
+/* round 286: golden-hour god rays fade in with the mood; a quarter of the stars twinkle */
+#sky-tint .rays { opacity: 0; transition: opacity 1.6s ease; pointer-events: none; mix-blend-mode: screen; }
+#sky-tint.golden .rays { opacity: .55; }
+#night-layer .tw { animation: twinkle 3.6s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .95; } 50% { opacity: .2; } }
