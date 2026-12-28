@@ -612,7 +612,7 @@
   /* ---------------- trophy cabinet ---------------- */
   const TROPHY_SHELF = [
     { key: "explore6", icon: "🗺️", n: "Uptown Explorer", d: "Stroll all six districts of Uptown Waterloo." },
-    { key: "finds", icon: "🕵️", n: "Street Detective", d: "Uncover all eleven street secrets." }, /* round 51: the count grew from eight to eleven in round 43 */
+    { key: "finds", icon: "🕵️", n: "Street Detective", d: "Uncover all twelve street secrets." }, /* round 51: eight to eleven; round 93: the kite made twelve */
     { key: "uptownLocal", icon: "🏡", n: "Uptown Local", d: "Collect the special moments hiding around town." },
     { key: "dogtricks", icon: "🐶", n: "Good Doggo", d: "Teach the pup its first four tricks." },
     { key: "fashionDog", icon: "🎀", n: "Fashion Dogo", d: "A trick-starred pup in a red bandana — maximum dapper." },
@@ -3164,6 +3164,11 @@
       title: "Slow, patient, 1816",
       text: "You lean by the mill creek and listen — the water wheel turns the way it did in 1816: slow, patient, and it makes the best flour in the region. Probably.",
       again: "The wheel turns. The creek agrees." },
+    /* round 93: the twelfth secret — the kite that is 'nowhere in this telling' turns up on King St */
+    { id: "kite", x: 12200, icon: "🪁", label: "Chase the kite", coins: 2,
+      title: "The kite, caught at last",
+      text: "The kite that is 'nowhere in this telling' tumbles out of the poplar on King Street — tangled but harmless, and someone downstairs is already running it back up. The wind keeps the receipt. +2 🪙 — caught mid-flight, the way stories should be.",
+      again: "The poplar holds the kite's place. The wind is still holding its receipt." },
   ];
 
   /* ---------------- round 41: the photo walk — photo-op zones along the whole loop ---------------- */
