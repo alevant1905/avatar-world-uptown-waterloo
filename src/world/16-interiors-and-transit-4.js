@@ -542,7 +542,7 @@
     const deck = [...EMO, ...EMO].sort(() => Math.random() - 0.5);
     let flipped = [], moves = 0, matched = 0, lock = false;
     showModal(`<h2>🚊 ION Memory Match</h2>
-      <p class="mini-sub">Match all 6 pairs of transit-town tokens. The stationmaster tips based on how few moves you use!</p>
+      <p class="mini-sub">Match all 6 pairs of transit-town tokens. The stationmaster tips based on how few moves you use!${nyeCountdown() !== null ? " New Year's week: one of the pairs is a paper hat, and it matches with everything." : ""}</p>
       <div class="mem-grid" id="mem-grid">${deck.map((e, i) =>
         `<button class="mem-card" data-i="${i}"><span class="mem-face">❔</span></button>`).join("")}</div>
       <p class="tinfo" style="justify-content:center;gap:18px;margin-top:10px"><span id="mem-moves">Moves: 0</span><span id="mem-found">Pairs: 0/6</span></p>`);
