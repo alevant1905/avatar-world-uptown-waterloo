@@ -170,9 +170,14 @@
     return [
       ifDoor("Step back onto King Street"),
       { x: 150, emoji: "🔔", label: "Ring the school bell", fn: () => {
-          beep(880, 0.12, "triangle"); beep(880, 0.12, "triangle", 0.2, 0.32);
-          if (!st.done.macBell) { st.done.macBell = true; GameAPI.save(); addCoins(1); }
+        beep(880, 0.12, "triangle"); beep(880, 0.12, "triangle", 0.2, 0.32);
+        if (!st.done.macBell) { st.done.macBell = true; GameAPI.save(); addCoins(1); }
+        /* round 310: New Year's week — the last bell of the year rings louder */
+        if (nyeCountdown() !== null) {
+          toast("🔔 BRRRING! New Year's week at MacGregor — the last bell of the year rings a little louder: 8:30 doors, break at 10:30, lunch at 1:10, out at 2:50, and the holidays officially begin.");
+        } else {
           toast("🔔 BRRRING! 8:30 — doors open, office at 8:00. Break at 10:30, lunch at 1:10, out at 2:50. +1 🪙");
+        }
         } },
       { x: 215, emoji: "🕰️", label: "Ask about two centuries of school", fn: () => {
         /* round 227: the school's long memory, between the bell and the blackboard */

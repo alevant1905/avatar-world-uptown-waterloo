@@ -411,6 +411,12 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
     return [
       ifDoor("Step back onto Public Square"),
       { x: 260, emoji: "📖", label: "Flip through a picture book", fn: () => {
+          /* round 310: New Year's week — the picture book reads one more page */
+          if (nyeCountdown() !== null) {
+            toast("📖 New Year's week at Chapter & Verse: the picture book about the heron on Herbertville Creek gets read one more page — the resident cat supervises, with strong opinions about every genre, especially this one.");
+            beep(500, 0.06);
+            return;
+          }
           const l = [
             "📖 A picture book about a heron on Herbertville Creek. You read three pages to nobody in particular. Ten out of ten.",
             "📖 A cookbook of Waterloo County recipes. The sticky bun page has flour thumbprints — reviews from the past.",
