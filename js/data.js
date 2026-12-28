@@ -529,6 +529,14 @@ const EXTRAS = [
     <path d="M182 112 L238 112 L242 124 L178 124 Z" fill="#ffd166"/>
     <circle cx="210" cy="42" r="10" fill="#ffd166"/>
     <path d="M168 132 Q210 116 252 132 Q254 144 210 140 Q166 144 168 132 Z" fill="#e5533d"/>` },
+  /* round 240: a Winterloo beanie for the January 1–23 window — non-collection, so the collar trophy is untouched */
+  { id: "wlooBeanie", n: "Winterloo Beanie", locked: true, fn: () => `
+    <path d="M172 128 Q172 56 210 56 Q248 56 248 128 Z" fill="#3a86ff"/>
+    <path d="M190 62 L190 126" stroke="#5ca8ff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M210 58 L210 126" stroke="#5ca8ff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M230 62 L230 126" stroke="#5ca8ff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="210" cy="50" r="12" fill="#ffffff"/>
+    <rect x="166" y="120" width="88" height="20" rx="10" fill="#ffffff"/>` },
 ];
 
 /* ---------- SCENES ---------- */
@@ -633,5 +641,6 @@ const UPTOWN_SHOP = [
   { id: "dogSweater",  price: 7 },
   { id: "dogBoots",    price: 4 },
   { id: "nyeHat",      price: 9 }, /* round 192: New Year's Eve hat — back every Dec 27–31 */
+  { id: "wlooBeanie",  price: 9 }, /* round 240: Winterloo beanie — back every Jan 1–23 */
 ];
 const COLLECTION_IDS = UPTOWN_SHOP.filter((i) => i.collection).map((i) => i.id);
