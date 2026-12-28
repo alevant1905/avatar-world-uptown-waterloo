@@ -1446,6 +1446,12 @@
         } },
       { x: 385, emoji: "🗺️", label: "Peek at the Map Room", fn: () => {
           /* round 113: the Map Room upstairs — private parties, reservations in advance */
+          /* round 306: New Year's week — the Map Room keeps one more celebration */
+          if (nyeCountdown() !== null) {
+            toast("🗺️ New Year's week in the Map Room: the calendar upstairs already counts engagements, toasts and one thesis defense — and December 31 gets its own entry, written in cocktail pen.");
+            beep(523, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🗺️ The Map Room upstairs: private parties and menu consultations in advance — the kind of room where a birthday turns into an event and the cocktails arrive with a story.",
             "🗺️ 'The Map Room?' — the host points upstairs. Private parties, reserved ahead, and the best view of the kitchen pass from anywhere in the building.",
@@ -8545,6 +8551,12 @@
         beep(500, 0.06);
       }),
       spot(190, "🎙️", "Speak from the podium", () => {
+        /* round 306: New Year's week — the podium gets one more item */
+        if (nyeCountdown() !== null) {
+          toast("🎙️ New Year's week at the podium: 'Item one — the leaf shades on Public Square are officially leaf-tastic, and item two: the countdown at 6 on December 31 is motion, seconded, and carried unanimously.' The chamber echoes politely.");
+          heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "triangle"); beep(494, 0.09, "sine", 0.04, 0.08);
+          return;
+        }
         toast("🎙️ You try the mayor's podium. 'Item one: the leaf shades on Public Square are officially leaf-tastic.' The chamber echoes politely.");
         heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "triangle"); beep(494, 0.09, "sine", 0.04, 0.08);
       }),

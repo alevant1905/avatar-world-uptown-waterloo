@@ -703,6 +703,12 @@
         beep(500, 0.06);
       }),
       spot(190, "🎙️", "Speak from the podium", () => {
+        /* round 306: New Year's week — the podium gets one more item */
+        if (nyeCountdown() !== null) {
+          toast("🎙️ New Year's week at the podium: 'Item one — the leaf shades on Public Square are officially leaf-tastic, and item two: the countdown at 6 on December 31 is motion, seconded, and carried unanimously.' The chamber echoes politely.");
+          heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "triangle"); beep(494, 0.09, "sine", 0.04, 0.08);
+          return;
+        }
         toast("🎙️ You try the mayor's podium. 'Item one: the leaf shades on Public Square are officially leaf-tastic.' The chamber echoes politely.");
         heartBurst(inside.px, IFEET - 120); beep(392, 0.07, "triangle"); beep(494, 0.09, "sine", 0.04, 0.08);
       }),
