@@ -1177,6 +1177,11 @@
     { q: "Unique Boutique has dressed Young St E since…", a: ["2000", "1990", "2010"], ok: 0, fact: "Since 2000 — the boutique the uptown fashion row acknowledges on its way to the collection rails." },
     { q: "Fuwa Fuwa whips its soft serve at…", a: ["80 King St S", "8 King St S", "18 King St S"], ok: 0, fact: "80 King St S — between Lee & Me Boutique at 75 and The Bingsu at 92 on the South end's dessert crawl." },
     { q: "Pilot Coffee keeps its kettles at…", a: ["114 King St S", "14 King St S", "414 King St S"], ok: 0, fact: "114 King St S — just up the street from the Duke of Wellington at 100, on the long quiet stretch of King Street South." },
+    /* round 300: quiz pool 88 → 92 */
+    { q: "Madras Social opened its doors on…", a: ["September 20, 2026", "June 1, 2026", "December 20, 2025"], ok: 0, fact: "September 20, 2026, at 8 Erb St W — a South Indian kitchen & bar just off King, home of the live dosa counter." },
+    { q: "Madras Social's kitchen takes its rest day on…", a: ["Mondays", "Tuesdays", "Sundays"], ok: 0, fact: "Closed Mondays — Tue–Sun it runs lunch 11–3 and dinner 5–10, with Friday & Saturday going till midnight." },
+    { q: "Second Cup's first Uptown Waterloo location opened on…", a: ["April 2, 2026", "April 2, 2020", "January 2, 2026"], ok: 0, fact: "April 2, 2026, at 255 King St N — owned & operated by local franchisees Anil & Minal Pablani; Second Cup itself has been brewing since 1975." },
+    { q: "Old Firehall Dessert Café has fed the uptown sweet tooth since…", a: ["December 2025", "December 2020", "June 2025"], ok: 0, fact: "Since December 2025, at 35 King St N beside the 1913 clock tower — gelato, cookie sandwiches and shakes built on Kawartha's." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
