@@ -289,6 +289,12 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
           dawbOnce("dawbTimeline", "🟣 1924 Waterloo College · 1960 Waterloo Lutheran University · 1970 this building opens · 1973 Wilfrid Laurier University · 2007 the DAWB, renovated.") },
       { x: 333, emoji: "🤫", label: "Ask about the quiet study floors", fn: () => {
           /* round 109: floors 3 to 5 — the quiet study rooms the regulars keep coming back to */
+          /* round 309: New Year's week — the quiet floors keep one more silence */
+          if (nyeCountdown() !== null) {
+            toast("🤫 New Year's week on the DAWB quiet floors: highlighters pause, the thesis paragraph waits politely, and even the silence agrees — some years deserve a good bookend.");
+            beep(440, 0.06, "sine");
+            return;
+          }
           const l = [
             "🤫 Floors 3 to 5: the quiet study rooms. A student gives you a respectful thumbs-up. The silence here is community-built.",
             "🤫 The quiet study floors hum with highlighters and quiet triumph. Somewhere on 4, a thesis paragraph finally works.",

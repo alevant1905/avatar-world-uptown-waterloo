@@ -198,6 +198,12 @@
         } },
       { x: 580, emoji: "🍲", label: "Read the community dinner flyer", fn: () => {
           /* round 114: the December Community Dinner — hot meal, entertainment, prizes */
+          /* round 309: New Year's week — the flyer gets one more read */
+          if (nyeCountdown() !== null) {
+            toast("🍲 New Year's week at MacGregor: the December Community Dinner flyer is up by the office — hot meal, entertainment, prizes — and every student reads it twice, because December is officially almost over.");
+            beep(494, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🍲 The December Community Dinner flyer is up by the office: hot meal, entertainment, prizes — the whole school eating together. The bell rings in sympathy.",
             "🍲 Community dinner at MacGregor: the kind of night where grade 6 teaches grade 8 the table manners and everyone wins a prize. Flyers already up.",

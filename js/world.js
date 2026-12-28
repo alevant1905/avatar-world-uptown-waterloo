@@ -1648,6 +1648,12 @@
           dawbOnce("dawbTimeline", "🟣 1924 Waterloo College · 1960 Waterloo Lutheran University · 1970 this building opens · 1973 Wilfrid Laurier University · 2007 the DAWB, renovated.") },
       { x: 333, emoji: "🤫", label: "Ask about the quiet study floors", fn: () => {
           /* round 109: floors 3 to 5 — the quiet study rooms the regulars keep coming back to */
+          /* round 309: New Year's week — the quiet floors keep one more silence */
+          if (nyeCountdown() !== null) {
+            toast("🤫 New Year's week on the DAWB quiet floors: highlighters pause, the thesis paragraph waits politely, and even the silence agrees — some years deserve a good bookend.");
+            beep(440, 0.06, "sine");
+            return;
+          }
           const l = [
             "🤫 Floors 3 to 5: the quiet study rooms. A student gives you a respectful thumbs-up. The silence here is community-built.",
             "🤫 The quiet study floors hum with highlighters and quiet triumph. Somewhere on 4, a thesis paragraph finally works.",
@@ -2183,6 +2189,12 @@
         } },
       { x: 580, emoji: "🍲", label: "Read the community dinner flyer", fn: () => {
           /* round 114: the December Community Dinner — hot meal, entertainment, prizes */
+          /* round 309: New Year's week — the flyer gets one more read */
+          if (nyeCountdown() !== null) {
+            toast("🍲 New Year's week at MacGregor: the December Community Dinner flyer is up by the office — hot meal, entertainment, prizes — and every student reads it twice, because December is officially almost over.");
+            beep(494, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🍲 The December Community Dinner flyer is up by the office: hot meal, entertainment, prizes — the whole school eating together. The bell rings in sympathy.",
             "🍲 Community dinner at MacGregor: the kind of night where grade 6 teaches grade 8 the table manners and everyone wins a prize. Flyers already up.",
