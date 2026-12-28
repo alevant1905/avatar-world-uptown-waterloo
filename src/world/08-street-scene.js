@@ -180,7 +180,7 @@
     if (!st.done.communityGarden) {
       showModal(`<div class="result"><div class="big-emoji">🌱🍅</div>
         <h2>Uptown Community Garden</h2>
-        <p class="mini-sub">Raised beds shared by the whole street — tomatoes, beans, marigolds, and one very political zucchini. The watering can is your way in.</p>
+        <p class="mini-sub">Raised beds shared by the whole street — tomatoes, beans, marigolds, and one very political zucchini. The watering can is your way in.${nyeCountdown() !== null ? " New Year's week: the zucchini has opinions about the countdown, and they are all in favour." : ""}</p>
         <button class="big-btn" id="cg-water">💧 Water the plots</button>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Just admiring</button></div>`);
@@ -197,7 +197,7 @@
     if (!st.pet) {
       showModal(`<div class="result"><div class="big-emoji">🐾🌳</div>
         <h2>Paws & Reflect Dog Park</h2>
-        <p class="mini-sub">The best off-leash spot in Waterloo Park — fenced, shady, and permanently empty. It's waiting for a pup. Eby Farmstead has one who looks ready.</p>
+        <p class="mini-sub">The best off-leash spot in Waterloo Park — fenced, shady, and permanently empty. It's waiting for a pup. Eby Farmstead has one who looks ready.${nyeCountdown() !== null ? " New Year's week: even the pups are counting down to the fireworks they are absolutely not supposed to chase." : ""}</p>
         <button class="big-btn" id="rok">We'll think about it 🐶</button></div>`);
       $("#rok").addEventListener("click", closeModal);
       return;
