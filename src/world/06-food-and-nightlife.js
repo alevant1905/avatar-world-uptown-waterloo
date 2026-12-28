@@ -7,6 +7,14 @@
           toast("🍹 Build Your Own: choose everything down to the rim and every garnish in between — celery salt, dill, a shrimpy on the rim, beef skewers, wings, pickles. 'A Caesar lover's dream come true.' +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 250, emoji: "🛋️", label: "Peek at the upstairs lounge", fn: () => {
+          if (!st.done.cyLounge) { st.done.cyLounge = true; GameAPI.save(); addCoins(1); toast("🛋️ The upstairs lounge — Piper & Libby Walker's quiet second floor. Every December it becomes the holiday lounge, mugs in hand while the street glittered below. +1 🪙"); }
+          else {
+            const l = ["🛋️ The lounge keeps its own hours: December, holiday mode, always.", "🛋️ Up here the Caesar hums lower. The downtown lights do the rest."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          beep(440, 0.06, "sine"); beep(554, 0.08, "sine", 0.05, 0.08);
+        } },
       { x: 310, emoji: "🧱", label: "Scan the 48 signature Caesars", fn: () => {
           if (!st.done.cyWall) { st.done.cyWall = true; GameAPI.save(); addCoins(1); }
           toast("🧱 The signature wall: 48 Caesars — Korean Beef, Feeling Dill, Bacon Bomb, Scorpion (extra hot), Lucky Irish, Smashville, Maple BBQ, Beet Drop (vegan), Everything Caesar… and the 1858 Flight, $18.58, new every month. +1 🪙");
