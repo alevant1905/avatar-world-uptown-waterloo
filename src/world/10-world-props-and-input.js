@@ -442,6 +442,8 @@
     { x: 24000, key: "momCoffeeDrift", text: "☕ The espresso machine at Second Cup hisses like it's part of the traffic, the sidewalk sign is already chalked for tomorrow, and the school bell rings somewhere behind the fence. The community garden's watering cans pause to sniff the drift. Uptown runs on this." },
     /* round 172: the next-widest gap — the Waterloo Park path between the maples and the Splash Pad */
     { x: 26200, key: "momAntCrumb", text: "🐜 An ant crosses the park path carrying a crumb of Seven Shores sticky bun with the focus of a marathoner. You give it the wide walk and a tiny cheerleading section. Nobody rushes a bun rescue in Waterloo Park." },
+    /* round 173: the next-widest gap — King St S between the poplars and the streetlamps */
+    { x: 11050, key: "momPoplarLeaf", cond: (st) => !st.winter, text: "🍂 A poplar leaf detaches from the King St S row, spirals down the block, and lands on a parked car's hood with the weight of a gavel. The car alarm considers protesting, then stands down. King St S closes court for the day." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
