@@ -9220,6 +9220,15 @@ Object.assign(ROOM_LIVE, {
           heartBurst(inside.px, IFEET - 120);
           beep(587, 0.07, "triangle"); beep(784, 0.08, "triangle", 0.04, 0.08);
         } },
+      { x: 495, emoji: "🍵", label: "Pour the green tea", fn: () => {
+          /* round 119: the tea service between the slicing board and the counter */
+          const l = [
+            "🍵 The teapot at the sushi bar: pour for your neighbour, and your neighbour pours for you. That's the way. Uptown manners, Japanese precision.",
+            "🍵 Green tea, poured slow — the chef refills your cup before you notice it's empty. The bar sees everything.",
+            "🍵 You pour the tea for the whole counter at once. Someone at the end says arigato. The tea travels further than expected.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(659, 0.06, "sine");
+        } },
       { x: 560, emoji: "🍣", label: "Order at the counter", fn: () => openWatami() },
       { x: 612, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("watami") },
       { x: 660, emoji: "🍲", label: "Warm miso break", fn: () => {
