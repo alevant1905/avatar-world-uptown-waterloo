@@ -64,6 +64,21 @@
             sfx.hit();
           }
         } },
+      { x: 335, emoji: "📻", label: "Up to the record-listening lounge", fn: () => {
+          /* round 96: the lounge the elevator toast already promised — headphones on, the world off */
+          const st = GameAPI.state;
+          if (!st.done.huetherLounge) {
+            st.done.huetherLounge = true; GameAPI.save();
+            addCoins(1);
+            toast("📻 Up the back stairs to the record-listening lounge: headphones on, the world off. The house record is something with a trumpet on the cover, and the trumpet is having a moment. +1 🪙 — the lounge's tip jar is a milk crate.");
+            heartBurst(inside.px, IFEET - 140);
+            beep(392, 0.08, "triangle"); beep(494, 0.1, "triangle", 0.05, 0.09);
+          } else {
+            const l = ["📻 The lounge keeps a 45 on the turntable, side B. It keeps spinning out of respect.", "📻 The listening-lounge rule: one record, two songs, no skipping. Uptown patience, set to vinyl.", "📻 From the lounge chair: the ceiling's high, the trumpet's warm, and King Street is just a rumour through the floor."];
+            toast(l[gardenI % l.length]); gardenI++;
+            beep(330, 0.08, "sine");
+          }
+        } },
       { x: 380, emoji: "🛎️", label: "Ring the reception bell", fn: () => {
           if (GameAPI.state.night) {
             toast("🛎️ Ding-dong… The night clerk looks up from the crossword: “Quiet night at the Huether. Just the radio jazz and the elevator's hum. Take the long way to Room 1906.”");
