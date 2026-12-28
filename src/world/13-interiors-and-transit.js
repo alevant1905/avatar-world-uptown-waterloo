@@ -112,6 +112,19 @@
           toast("🎡 The replica's 12-foot water wheel turns slow and steady. The original mill's wheel was 18 feet — powered by Beaver Creek, now Laurel Creek, which still flows under Waterloo Public Square.");
           beep(196, 0.12, "sine"); beep(147, 0.16, "sine", 0.04, 0.14);
         } },
+      { x: 320, emoji: "🐓", label: "Watch the weather vane", fn: () => {
+          /* round 92: the mill's weather vane — 'on a windy day it spins like it's showing off' */
+          const st = GameAPI.state;
+          if (!st.done.vaneWatch) { st.done.vaneWatch = true; GameAPI.save(); addCoins(1); }
+          let line;
+          if (st.winter) line = "🐓 The weather vane points hard north — Winterloo proper. The creek breeze says so, and the vane agrees.";
+          else if (st.rain) line = "🐓 The weather vane spins like it's showing off — rainy day on King Street, and the vane is having the time of its life.";
+          else if (st.night) line = "🐓 Night falls on the mill: the vane settles, the water wheel keeps turning, and the stars file in politely.";
+          else line = "🐓 A fine Uptown day — the vane points with the confidence of something that has never been anywhere.";
+          toast(line);
+          heartBurst(inside.px, IFEET - 130);
+          beep(587, 0.07, "triangle"); beep(440, 0.09, "sine", 0.05, 0.08);
+        } },
       { x: 470, emoji: "⚙️", label: "Watch the millstones turn", fn: () => {
           toast("⚙️ The great stones turn — wheat in, flour out! Farmers called it “the best mill site west of the Grand River”, and while their grain was ground they traded news by the basement fireplace.");
           heartBurst(inside.px, IFEET - 130);
