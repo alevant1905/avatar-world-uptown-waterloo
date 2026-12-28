@@ -1437,11 +1437,21 @@
     }
   }
 
+  /* round 163: the real calendar visits the porch too */
+  function homeCalendarLine() {
+    const days = nyeCountdown();
+    if (days === null) return "";
+    return days === 0
+      ? `<p class="tiny">🗓️ Real-calendar note: TODAY is New Year's Eve — the rink countdown is at 6 pm and Crown Bar's doors open at 9. The porch light stays on early for everyone heading uptown.</p>`
+      : `<p class="tiny">🗓️ Real-calendar note: New Year's Eve is in ${days} day${days === 1 ? "" : "s"} — someone has already claimed the good hot-chocolate mugs for the morning after.</p>`;
+  }
+
   /* ---------------- home: 85 Albert St ---------------- */
   function openHome() {
     showModal(`<div class="result"><div class="big-emoji">🏠💛</div>
       <h2>Welcome home — 85 Albert St!</h2>
       <p class="mini-sub">The porch light is on, the flower pots are watered, and your look is saved. This is the best porch on Albert Street.</p>
+      ${homeCalendarLine()}
       <button class="big-btn" id="in-home">🚪 Step inside our house</button>
       <button class="big-btn" id="home-deco">🛋️ Decorate our room</button>
       <button class="big-btn" id="home-portrait">${GameAPI.state.done.familyPortrait ? "🖼️ Admire the family portrait" : "🖼️ Hang a family portrait"}</button>
