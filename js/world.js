@@ -10144,7 +10144,8 @@ function tableChat(id) {
   const lines = TABLE_CHATS[s.mate] || [];
   const line = lines.length ? lines[tableChatN % lines.length].replace("{p}", spot.place) : "the company is good enough that no words are needed.";
   tableChatN++;
-  toast(`💬 ${tableMateName(s.mate)}: “${line}”`);
+  /* round 345: New Year's week — every table chat drifts toward midnight */
+  toast(`💬 ${tableMateName(s.mate)}: “${line}”${nyeCountdown() !== null ? " …and in New Year's week the chat drifts toward midnight, the way all uptown conversations do this week." : ""}`);
   heartBurst(inside.px, IFEET - 120);
   beep(523, 0.06, "triangle"); beep(659, 0.07, "triangle", 0.04, 0.07);
   if (tableChatN % 3 === 0) setTimeout(() => addCoins(1), 1200); /* the chat line gets its moment first */
