@@ -1699,7 +1699,12 @@
           <button class="big-btn" id="rok">Many happy returns! 🎈</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       } else {
-        toast("🎂 The party bunting is still up on the porch. Birthdays are a state of mind!");
+        /* round 248: in NYE week the porch bunting gets a countdown bunting */
+        if (nyeCountdown() !== null) {
+          toast("🎂 The porch bunting is still up — and in New Year's week it doubles as countdown bunting. Birthdays are a state of mind, and so is every day uptown.");
+        } else {
+          toast("🎂 The party bunting is still up on the porch. Birthdays are a state of mind!");
+        }
         closeModal();
       }
     });
