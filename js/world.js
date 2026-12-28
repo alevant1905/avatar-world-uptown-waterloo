@@ -11448,7 +11448,7 @@ Object.assign(ROOM_LIVE, {
   function openCafe() {
     playTiming({
       emoji: "☕", title: "Latte Art at King St. Café", verb: "Pour",
-      howto: "Stop the milk stream in the green zone. Perfect pours make perfect latte art!",
+      howto: "Stop the milk stream in the green zone. Perfect pours make perfect latte art!" + (nyeCountdown() !== null ? " This week the barista is pouring snowflakes — nobody has managed one yet." : ""),
       rounds: 4, per: 2, bonus: 4, speed: 1.6, flag: "cafe", resultEmoji: "🥛☕",
     });
   }
