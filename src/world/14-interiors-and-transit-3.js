@@ -138,6 +138,15 @@ l rung!</h2>
       ranges: [{ days: [1, 2, 3, 4, 5], open: 500, close: 870 }] },
     { name: "Old Firehall Dessert Café — 35 King St N", hours: "Sun 10am–10pm · Mon–Thu 10am–11pm · Fri & Sat 10am–1am",
       ranges: [{ days: [0], open: 600, close: 1320 }, { days: [1, 2, 3, 4], open: 600, close: 1380 }, { days: [5, 6], open: 600, close: 1500 }] },
+    /* round 148: four more real shops join the board — library, record store, café and scoop shop */
+    { name: "Waterloo Public Library — 35 Albert St", hours: "Mon–Thu 9:30–9 · Fri & Sat 9:30–5:30 · Sun 1–4",
+      ranges: [{ days: [1, 2, 3, 4], open: 570, close: 1260 }, { days: [5, 6], open: 570, close: 1050 }, { days: [0], open: 780, close: 960 }] },
+    { name: "Rebel Rebel Vinyl & Vintage — 78 King St N", hours: "Mon–Tue 12–6 · Wed–Sat 12–7 · Sun 12–5",
+      ranges: [{ days: [1, 2], open: 720, close: 1080 }, { days: [3, 4, 5, 6], open: 720, close: 1140 }, { days: [0], open: 720, close: 1020 }] },
+    { name: "Midnight Run Café — 84 King St N", hours: "Mon 8:30–7 · Tue–Sat 8:30–8 · Sun 8:30–7",
+      ranges: [{ days: [0, 1], open: 510, close: 1140 }, { days: [2, 3, 4, 5, 6], open: 510, close: 1200 }] },
+    { name: "Four All Ice Cream — 75 King St S", hours: "Closed Mondays · Tue–Thu 2–9 · Fri & Sat 12–10 · Sun 12–9",
+      ranges: [{ days: [2, 3, 4], open: 840, close: 1260 }, { days: [5, 6], open: 720, close: 1320 }, { days: [0], open: 720, close: 1260 }] },
   ];
   function hoursOpenAt(store, now) {
     const day = now.getDay();
@@ -154,7 +163,7 @@ l rung!</h2>
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
   /* round 143: closed-door courtesy — the real hours, whispered at the door */
-  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7 }; /* round 144: the dessert café joins the real-hours engine */
+  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7, library: 8, rebel: 9, midnightrun: 10, icecream: 11 }; /* round 148: the library, record store, café and scoop shop join the real-hours engine */
   function hoursNote(game) {
     const i = HOURS_BY_GAME[game];
     if (i === undefined) return "";

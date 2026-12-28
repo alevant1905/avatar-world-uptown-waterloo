@@ -341,7 +341,8 @@
         <button class="big-btn" id="ice-about">🐄 The Four All story — founder, Guernsey milk &amp; the 4+4 board</button>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Just browsing</button>
-        <p class="tiny">75 King St. S, Unit 56 — entrance on Willis Way · (519) 888-8387 · fourall.ca · open year-round.</p></div>`);
+        <p class="tiny">75 King St. S, Unit 56 — entrance on Willis Way · (519) 888-8387 · fourall.ca · open year-round.</p>
+        ${hoursNote("icecream")}</div>`);
       document.querySelectorAll(".ice-order").forEach((btn) =>
         btn.addEventListener("click", () => {
           addCoins(3);

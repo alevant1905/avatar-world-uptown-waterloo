@@ -812,6 +812,7 @@
     showModal(`<div class="result"><div class="big-emoji">💿👗</div>
       <h2>Rebel Rebel Vinyl &amp; Vintage</h2>
       <p class="mini-sub"><b>78 King St N, Uptown Waterloo</b> — the record store and vintage shop: crates of <b>vinyl</b>, CDs and DVDs, plus <b>vintage fashion</b> on the racks. A <b>Record Store Day Canada</b> pledge store, rated <b>4.9★</b> by the people who dig. Hours: <b>Mon–Tue 12–6 · Wed–Sat 12–7 · Sun 12–5</b>.</p>
+      ${hoursNote("rebel")}
       <button class="big-btn" id="in-rebel">🚪 Step inside &amp; listen</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rebel-about">📻 About the shop</button>

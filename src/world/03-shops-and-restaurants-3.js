@@ -442,6 +442,7 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
     showModal(`<div class="result"><div class="big-emoji">📚🏛️</div>
       <h2>Waterloo Public Library — 35 Albert St</h2>
       <p class="mini-sub">Uptown's main library, right here on Albert Street between number 85 and the Carnegie. Cards are <b>free</b> for Waterloo Region residents, you can borrow <b>up to 150 items</b> — books to ice skates — and fines are <b>gone for good</b>. Open Mon–Thu 9:30–9, Fri &amp; Sat 9:30–5:30, Sun 1–4.</p>
+      ${hoursNote("library")}
       ${mysteryClueLeft("library") ? '<button class="big-btn" id="my-lib">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
       ${mysteryActive() && st.mystery.clues.length >= 4 ? '<button class="big-btn" id="my-theory">✍️ Tell the librarian what you think happened</button><div style="height:8px"></div>' : ""}
       <button class="big-btn" id="wpl-card">${st.done.wplCard ? `🎒 Your borrowing bag (${bagN})` : "🪪 Get your FREE library card"}</button>

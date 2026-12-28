@@ -52,6 +52,7 @@
     showModal(`<div class="result"><div class="big-emoji">🌙☕</div>
       <h2>Midnight Run Café — 84 King St N</h2>
       <p class="mini-sub">Uptown's cozy, slightly-European café and live music venue in the historic King Street block: low lighting, quiet corners, heavy chairs (on purpose) and a vintage soul. A favourite spot to study, meet friends, or catch a poetry open mic — and open later than most coffee shops, 8:30 am to 7 or 8 pm every day. 4.5 stars from 600+ neighbours.</p>
+      ${hoursNote("midnightrun")}
       <button class="big-btn" id="in-midnightrun">🚪 Step inside the café</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="mr-menu">☕ The drinks &amp; the bagel counter</button>
