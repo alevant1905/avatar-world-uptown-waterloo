@@ -261,6 +261,11 @@
       title: "Slow, patient, 1816",
       text: "You lean by the mill creek and listen — the water wheel turns the way it did in 1816: slow, patient, and it makes the best flour in the region. Probably.",
       again: "The wheel turns. The creek agrees." },
+    /* round 169: the fourteenth secret — a scarf with a second act, by the garden */
+    { id: "scarf", x: 23800, icon: "🧣", label: "Rescue the snagged scarf", coins: 2,
+      title: "The scarf's second act",
+      text: "A woolly scarf, deep green, is snagged on a fence near the community garden — dropped mid-stroll, waiting for its second act. You fold it neat and tuck it behind the fence post for its owner to find. Somewhere, a neighbour is already feeling cold. +2 🪙 for the good deed.",
+      again: "The fence post keeps the scarf's secret. Winter keeps its opinions." },
     /* round 154: the thirteenth secret — a lost mitten by the poplars */
     { id: "mitten", x: 10900, icon: "🧤", label: "Pick up the lost mitten", coins: 2,
       title: "One mitten, two halves",
