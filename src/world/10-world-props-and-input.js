@@ -440,6 +440,8 @@
       } },
     /* round 171: the widest gap on the board — mid-block on King St N between the school bell and the garden rows */
     { x: 24000, key: "momCoffeeDrift", text: "☕ The espresso machine at Second Cup hisses like it's part of the traffic, the sidewalk sign is already chalked for tomorrow, and the school bell rings somewhere behind the fence. The community garden's watering cans pause to sniff the drift. Uptown runs on this." },
+    /* round 172: the next-widest gap — the Waterloo Park path between the maples and the Splash Pad */
+    { x: 26200, key: "momAntCrumb", text: "🐜 An ant crosses the park path carrying a crumb of Seven Shores sticky bun with the focus of a marathoner. You give it the wide walk and a tiny cheerleading section. Nobody rushes a bun rescue in Waterloo Park." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
