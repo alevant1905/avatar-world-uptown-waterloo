@@ -148,6 +148,11 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 320, emoji: "👗", label: "Flip through the racks", fn: () => {
           toast("👗 Tops, sweaters, dresses, outerwear, shoes &amp; bags — a curated collection from <b>50+ brands</b>: <b>Free People</b>, <b>Gentle Fawn</b>, <b>Dolce Vita</b>, <b>Pixie Mood</b> and <b>Z Supply</b>, with new stock arriving almost weekly.");
         } },
+      /* round 202: the shoe wall between the racks and the jewellery counter */
+      { x: 385, emoji: "👟", label: "Find the shoe wall", fn: () => {
+          toast("👟 Shoes & bags share the curated racks — Free People to Pixie Mood, one aisle — and the full-length mirror by the fitting rooms gives every purchase its final verdict.");
+          beep(494, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.05, 0.07);
+        } },
       { x: 450, emoji: "💎", label: "Try some Pilgrim jewellery", fn: () => {
           if (!st.done.leeandmeJewellery) { st.done.leeandmeJewellery = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
           toast("💎 <b>Pilgrim jewellery</b> at the counter — delicate gold-tone chains, stacking rings and the little statement earrings everyone in uptown is wearing. And right here: the checkout, where Lee wraps every bag by hand. +1 🪙");
