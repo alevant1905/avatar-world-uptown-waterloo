@@ -94,7 +94,7 @@ function openPostcardSend(f) {
     <h2>Send a postcard</h2>
     <p class="mini-sub">${postcardSvg(f.id)}</p>
     <p style="margin:4px 0"><b>${f.title}</b> — Uptown Waterloo</p>
-    <textarea id="pcmsg" rows="3" maxlength="120" placeholder="Wish you were here..." style="width:100%;box-sizing:border-box;border-radius:8px;padding:8px;font:inherit;text-align:left">${pcEsc(before)}</textarea>
+    <textarea id="pcmsg" rows="3" maxlength="120" placeholder="${nyeCountdown() !== null ? "Happy New Year from uptown..." : "Wish you were here..."}" style="width:100%;box-sizing:border-box;border-radius:8px;padding:8px;font:inherit;text-align:left">${pcEsc(before)}</textarea>
     <div style="height:8px"></div>
     <button class="big-btn" id="pcgo">📮 Seal &amp; send</button>
     <div style="height:8px"></div>
