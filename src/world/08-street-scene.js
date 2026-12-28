@@ -87,6 +87,15 @@
           if (!st.done.logschoolBoard) { st.done.logschoolBoard = true; GameAPI.save(); addCoins(1); }
           toast("🖍️ 'A B C — est. 1820.' Schoolbooks were scarce, so lessons went on the board — sometimes in German, the settlers' own tongue. Jonathan Good, the first teacher, started right here. +1 🪙");
         } },
+      { x: 385, emoji: "🌬️", label: "Listen to the park wind", fn: () => {
+          /* round 115: the wind through the chinks — shims and lime mortar, two centuries on */
+          const l = [
+            "🌬️ Stand still and listen: the park wind moves through the chinks — wood shims and lime mortar keeping the weather out since 1820. The logs hum, low and old.",
+            "🌬️ The wind has a job here: it tests the V-notched corners every gust and reports back to the trees. The corners hold. They always hold.",
+            "🌬️ Two centuries of weather, one steady hum. The log schoolhouse doesn't creak — it breathes.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(262, 0.08, "sine"); beep(196, 0.1, "sine", 0.05, 0.09);
+        } },
       { x: 460, emoji: "🪟", label: "Peek out the window", fn: () => {
           toast("🪟 From this window you'd see open farmland toward King & Central — less than a mile to the stone school that became MacGregor. Silver Lake glitters the other way.");
           beep(523, 0.06, "triangle");

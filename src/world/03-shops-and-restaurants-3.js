@@ -262,6 +262,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 240, emoji: "📣", label: "Read the student association poster", fn: () =>
           dawbOnce("csStudents", "📣 The Communications Student Association is run by students, for students in the program. New members welcome!") },
       { x: 411, emoji: "💬", label: "Talk to Sylvia Hoang, program assistant", fn: openSylvia },
+      { x: 325, emoji: "🔢", label: "Decode a Laurier room number", fn: () => {
+          /* round 115: the DAWB directory rule — first digit is the floor */
+          const l = [
+            "🔢 The rule on the directory board: the first digit is the floor. DAWB 3-134 is the third floor, room 134 — the Communication Studies home. You decode 5-106 (Faculty of Arts) without looking up. Show-off.",
+            "🔢 1-102 is Graduate Admissions, 3-134 is Comm Studies, and the quiet study rooms live on 3 to 5. The building reads like a map once you know the trick.",
+            "🔢 You decode your own locker number using the Laurier rule. It works. The directory board approves silently.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
+        } },
       { x: 632, emoji: "📋", label: "See what the department studies", fn: () => {
           showModal(`<div class="result"><div class="big-emoji">📋📡</div>
             <h2>What we study</h2>
