@@ -389,8 +389,11 @@
         } },
       { x: 356, emoji: "🛋️", label: "Slide into the booth", fn: mortySitDown },
       { x: 445, emoji: "📺", label: "Grab a seat for the game", fn: () => {
+          /* round 277: the coin pays first, then the room talks about the 31st */
           if (!st.done.mortyBar) { st.done.mortyBar = true; GameAPI.save(); addCoins(1); }
-          toast("📺 Sports on the TVs, beer singles from $3.99, and a loud-casual room that's good for groups. This is what a neighbourhood pub is for. +1 🪙");
+          toast(nyeCountdown() !== null
+            ? "📺 Sports on the TVs, beer singles from $3.99 — and in New Year's week the room is full of people deciding that the first sauce of the year is serious business. Somebody orders a pound, split unevenly, as the kitchen allows."
+            : "📺 Sports on the TVs, beer singles from $3.99, and a loud-casual room that's good for groups. This is what a neighbourhood pub is for. +1 🪙");
         } },
       { x: 517, emoji: "🍟", label: "Eye the pub-favourite sides", fn: () => {
           if (!st.done.mortySides) { st.done.mortySides = true; GameAPI.save(); addCoins(1); toast("🍟 The sides board: All Dressed Fries $14.99, Spinach Dip $16.99, Traditional Poutine $12.99 — the table that shares everything, in fry form. +1 🪙"); }
