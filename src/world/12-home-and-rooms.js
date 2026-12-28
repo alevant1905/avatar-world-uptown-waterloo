@@ -20,18 +20,21 @@
       spot(500, "🛏️", "Fluff the quilt", "🛏️ Emy's quilt is stitched in paint-splattered patterns. One favourite brush got used on it once. It worked."),
       spot(380, "🎨", "Mix a new colour", "🎨 Emy squeezes out a new colour on the palette: 'Uptown Waterloo in October.' The maple leaves approved the mixture on first sniff."),
       spot(640, "🖼️", "Hang the week's work", "🖼️ The week's paintings go on the line by the window — seven canvases and one that is only, so far, a very confident smear. It hangs."),
+      spot(130, "🎨", "Line up the paint tubes", "🎨 Emy's paint tubes stand in rainbow order by the easel — cadmium yellow first, 'because it's the colour of Uptown at 4 pm.' The lineup takes one minute and is worth it."), /* round 101 */
     ];
     if (id === "vilda") return [
       spot(320, "🎸", "Strum the guitar", "🎸 Vilda strums three chords and declares the next song 'basically finished.' The guitar agrees."),
       spot(520, "🎹", "Play the keyboard", "🎹 The keyboard plays a wobbly scale that somehow turns into the theme song of your day. 10/10."),
       spot(150, "📝", "Scribble a song title", "📝 Vilda scribbles a song title on the notepad by the door: 'The Water Tower Shuffle.' It gets demoed twice before dinner. Both takes go on the family mixtape."),
       spot(660, "🥁", "Tap out the drum machine", "🥁 The drum machine counts in with four polite clicks, then Vilda finds the pocket. The neighbours tap along through the floor. It counts as a duet."),
+      spot(420, "🎧", "Play back yesterday's demo", "🎧 Vilda plays yesterday's demo back on the laptop speaker. The bridge is better than she remembered. She records one more take and names the file 'final_FINAL_v3'."), /* round 101 */
     ];
     if (id === "athena") return [
       spot(130, "📚", "Pick a shelf book", "📚 Athena pulls a dragon-and-dog story off the shelf. 'This one's a classic,' she says, already three chapters deep."),
       spot(330, "⚽", "Nudge the soccer ball", "⚽ The soccer ball rolls into a goal made of two school shoes. The rebound keeper (a sock) makes the save."),
       spot(520, "🐉", "Start the next dragon adventure", "🐉 Page one of the next dragon adventure: the dragon has lost its roar and is borrowing the cat's purr. The cat is not amused. The book is glowing."),
       spot(660, "🧦", "Retire the sock keeper", "🧦 The rebound keeper (a sock) has made 400 saves in service. It is retired to the shelf of honour with full Uptown honours. The new keeper is a mitten. It has potential."),
+      spot(230, "👟", "Lace up the soccer cleats", "👟 Athena laces up the soccer cleats by the door, toes in, ready to run. The grass stains on them are championship-grade."), /* round 101 */
     ];
     if (id === "bath2") return [
       spot(420, "🛁", "Test the oval tub", "🛁 The oval tub at 85 Albert: deep, warm, and officially designated 'the good bath.' Bubbles are family property."),
