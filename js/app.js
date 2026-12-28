@@ -70,6 +70,7 @@ const DEFAULT_STATE = {
   civicNotes: [], /* round 79: notes dropped in the City Hall suggestion box — { text, day } */
   dailyChallenge: { date: "", done: false }, /* round 81: today's Uptown challenge — which day it was set, and whether it's solved */
   timeCapsule: { text: "", sealed: "" }, /* round 87: the rec-room time capsule at 85 Albert — a sealed note to the future */
+  nyResolution: { text: "", made: "" }, /* round 346: the rec-room New Year's resolution board at 85 Albert */
 };
 
 let state = { ...DEFAULT_STATE };

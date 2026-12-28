@@ -7520,6 +7520,52 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* round 346: New Year's week — the rec-room resolution board at 85 Albert */
+  function openResolution() {
+    const st = GameAPI.state;
+    if (!st.nyResolution || typeof st.nyResolution !== "object") st.nyResolution = { text: "", made: "" };
+    const r = st.nyResolution;
+    if (r.text) {
+      showModal(`<div class="result"><div class="big-emoji">🎯✨</div>
+        <h2>The New Year's resolution board</h2>
+        <p class="mini-sub">Pinned on <b>${pcEsc(r.made)}</b> — the board keeps its promises, gently.</p>
+        <p class="mini-sub" style="font-style:italic">“${pcEsc(r.text)}”</p>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="res-new">📝 Pin a new one</button>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Back to the rec room</button></div>`);
+      $("#res-new").addEventListener("click", openResolutionWrite);
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
+    openResolutionWrite();
+  }
+  function openResolutionWrite() {
+    showModal(`<div class="result"><div class="big-emoji">🎯📝</div>
+      <h2>Pin your New Year's resolution</h2>
+      <p class="mini-sub">The corkboard by the billiards table in the rec room at 85 Albert. Up to 120 characters — resolutions that fit are resolutions that keep.</p>
+      <textarea id="res-text" maxlength="120" rows="3" style="width:100%;box-sizing:border-box;font:inherit" placeholder="This year I will…"></textarea>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="res-pin">📌 Pin it</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Maybe later</button></div>`);
+    $("#res-pin").addEventListener("click", () => {
+      const st = GameAPI.state;
+      const txt = (($("#res-text") || { value: "" }).value || "").trim().slice(0, 120);
+      if (!txt) { toast("🎯 The board waits for a resolution — write something first."); return; }
+      const d = new Date();
+      st.nyResolution = { text: txt, made: d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) };
+      GameAPI.save();
+      sfx.buy();
+      showModal(`<div class="result"><div class="big-emoji">🎯✅</div>
+        <h2>Pinned!</h2>
+        <p class="mini-sub">The thumbtack goes in, the board takes its place beside the time capsule, and the whole rec room pretends not to be rooting for you.</p>
+        <button class="big-btn" id="rok">Back to the rec room</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    });
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   function homeHotspots() {
     const st = GameAPI.state;
     /* round 66: floor + room navigation for 85 Albert St */
@@ -7651,6 +7697,7 @@
           beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
         { x: 375, emoji: "🫙", label: "The rec-room time capsule", fn: openTimeCapsule }, /* round 87 */
+        ...(nyeCountdown() !== null ? [{ x: 412, emoji: "🎯", label: "Pin your New Year's resolution", fn: openResolution }] : []), /* round 346 */
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => {
           /* round 259: the cabinet celebrates the countdown too */
           toast(nyeCountdown() !== null
