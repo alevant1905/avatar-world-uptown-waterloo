@@ -212,12 +212,34 @@ l rung!</h2>
     return html;
   }
 
+  /* round 159: the marquee reads the real clock — what's on next, right now */
+  function princessNextShowingHTML() {
+    try {
+      const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      let best = null;
+      for (const f of films) {
+        for (const t of (f.times || [])) {
+          const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(t).trim());
+          if (!m) continue;
+          let h = +m[1] % 12; if (/PM/i.test(m[3])) h += 12;
+          const mins = h * 60 + +m[2];
+          if (mins >= nowMin && (!best || mins < best.mins)) best = { mins, title: f.title, t };
+        }
+      }
+      if (!best) return `<p class="tiny">🕐 It's ${fmtClock(now)} right now — that's a wrap for today on the Twin screen. The marquee dims; King Street doesn't.</p>`;
+      return `<p class="tiny">🕐 It's ${fmtClock(now)} right now — next showing on the Twin screen: <b>${best.title}</b> at ${best.t}. Row F is always there.</p>`;
+    } catch (e) { return ""; }
+  }
+
   function openPrincessTwin() {
     const st = GameAPI.state;
     showModal(`<div class="result"><div class="big-emoji">🎬🍿</div>
       <h2>Princess Twin Cinemas — 46 King St N</h2>
       <p class="mini-sub">Uptown's independent picture house: the <b>Original Princess</b> (6 Princess St W, est. 1985 — 177 seats above a historic brewery, behind the Huether Hotel) and the <b>Princess Twin</b> around the block (46 King St N, screening since January 2005 — converted from the Alan Rigby House of Furniture). <b>Fresh from the renovation announced complete on October 2, 2026:</b> brand-new <b>rocker-style seats</b> with more legroom and side aisles, <b>26-foot screens</b> and <b>7.1 sound</b> — and the cinema holds a real <b>4.7★</b> from hundreds of Uptown reviews. Tonight at the Twin:</p>
       ${princessListingsHTML()}
+      ${princessNextShowingHTML()}
       <p class="tiny">Live listings from princesscinemas.com · updated ${princessData.updated || "recently"} · 519-884-5112 · dinner & a movie at the Princess Cafe · the Odeon Gallery exhibits local artists monthly</p>
       ${st.done.cinemaTicket ? '<p class="tiny">Your stub is in the souvenir box. The projectionist nods respectfully.</p>' : ''}
       <button class="big-btn" id="pt-lobby">🚪 Step into the lobby</button>
