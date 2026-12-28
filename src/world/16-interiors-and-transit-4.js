@@ -904,6 +904,6 @@
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d) }, /* rounds 142–145: real-hours board, door notes and the GRT bulletin, testable */
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d), nye: () => nyeCountdown() }, /* rounds 142–146: real-hours board, door notes, GRT bulletin and the calendar countdown, testable */
   };
 })();

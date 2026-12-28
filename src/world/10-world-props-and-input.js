@@ -424,7 +424,22 @@
     { x: 28680, key: "momCreekTalk", cond: (st) => !st.winter, text: "🌿 The Laurel Trail bends with the creek and the water talks to itself — a quick conversation about where the heron was right. You walk on so as not to interrupt." },
     /* round 135: the stretch between the record crates and the bandana pup */
     { x: 6390, key: "momSandwichBoard", text: "🪧 A sandwich board on King St N announces something wonderful — the chalk is fresh, the arrow is emphatic, and three strangers have already changed their plans." },
+    /* round 146: the real calendar knocks — the New Year's Eve countdown at the Square */
+    { x: 15560, key: "momNyeCountdown", cond: () => nyeCountdown() !== null, text: () => {
+        const days = nyeCountdown();
+        const when = days === 0 ? "TODAY is New Year's Eve" : days === 1 ? "New Year's Eve is tomorrow" : `New Year's Eve is in ${days} days`;
+        return `🎆 ${when} — the Public Square rink lights up for the countdown at 6 pm: DJ King Kadeem, hot chocolate for the first 100 visitors, and the uptown countdown moves to Crown Bar & Social at 9. Mark it on your calendar.`;
+      } },
   ];
+
+  /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
+  function nyeCountdown() {
+    const n = new Date();
+    if (n.getMonth() + 1 !== 12) return null;
+    const days = 31 - n.getDate();
+    if (days < 0 || n.getDate() < 27) return null;
+    return days;
+  }
 
   function momentsWatch() {
     const st = GameAPI.state;
@@ -436,7 +451,7 @@
       if (Math.abs(player.x - m.x) > 42) continue;
       st.done[m.key] = true; GameAPI.save();
       if (m.coins) addCoins(m.coins);
-      toast(m.text);
+      toast(typeof m.text === "function" ? m.text() : m.text); /* round 146: moments can read the real calendar */
       const momCount = Object.keys(st.done).filter((k) => k.indexOf("mom") === 0).length;
       if (momCount >= 40 && !st.done.momentMaster) { /* round 54: raised from 20 — there are 70 moments to find now */
         st.done.momentMaster = true; GameAPI.save(); updateHUD();

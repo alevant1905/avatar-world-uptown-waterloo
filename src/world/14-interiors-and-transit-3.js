@@ -97,8 +97,13 @@ l rung!</h2>
 
   /* round 122: what's actually on in Uptown right now — verified winter 2026 info */
   function uptownNow() {
+    const nyed = nyeCountdown(); /* round 146: the real calendar gets a word */
+    const calLine = nyed === null ? "" : nyed === 0
+      ? `<p class="payout">🗓️ Real-calendar note: TODAY is New Year's Eve — the rink countdown starts at 6 pm, and Crown Bar's doors open at 9. Uptown has been waiting for this day.</p>`
+      : `<p class="payout">🗓️ Real-calendar note: New Year's Eve is in ${nyed} day${nyed === 1 ? "" : "s"} — December 31, 6–9 pm at the Public Square rink, and the uptown countdown moves to Crown Bar at 9. The ice is being resurfaced as you read this.</p>`;
     showModal(`<div class="result"><div class="big-emoji">❄️🕰️</div>
       <h2>Uptown Now — Winter 2026</h2>
+      ${calLine}
       <p class="mini-sub"><b>New Year's Eve Celebration</b> — Thursday <b>December 31, 6–9 p.m.</b> at the Waterloo Public Square ice rink (75 King St S): free &amp; family-friendly — outdoor skating under the stars, <b>DJ King Kadeem</b>, a hot-chocolate &amp; topping station (the first 100 visitors get a complimentary hot drink) and a Fun Zone with giant inflatable games.</p>
       <p class="tiny"><b>NYE 2026 at Crown Bar &amp; Social</b> — the uptown countdown also moves to 56 King St N: Thursday <b>December 31</b>, doors <b>9 p.m.</b>, 19+ — <b>DJ Whiteout &amp; DJ T-Smoove</b> keeping the dance floor packed all night, tiered tickets (crownsocial.ca).</p>
       <p class="tiny"><b>Skate Night Date Night</b> — Wednesday evenings in January &amp; February 2027: the free rink, DJ King Kadeem with a new playlist theme each week, the <b>Hissing Goose Coffee Roasters</b> food truck (first 50 get a complimentary hot drink), and skate rentals at <b>McPhail's Cycle and Sport, 95 King St N</b>. <b>Winterloo 2027</b> — Saturday <b>January 23, 2027</b> uptown-wide: ice-carving demonstrations, snowy activities and family entertainment — then browse the King St S shops.</p>

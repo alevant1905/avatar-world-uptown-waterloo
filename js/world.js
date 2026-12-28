@@ -4515,7 +4515,22 @@
     { x: 28680, key: "momCreekTalk", cond: (st) => !st.winter, text: "🌿 The Laurel Trail bends with the creek and the water talks to itself — a quick conversation about where the heron was right. You walk on so as not to interrupt." },
     /* round 135: the stretch between the record crates and the bandana pup */
     { x: 6390, key: "momSandwichBoard", text: "🪧 A sandwich board on King St N announces something wonderful — the chalk is fresh, the arrow is emphatic, and three strangers have already changed their plans." },
+    /* round 146: the real calendar knocks — the New Year's Eve countdown at the Square */
+    { x: 15560, key: "momNyeCountdown", cond: () => nyeCountdown() !== null, text: () => {
+        const days = nyeCountdown();
+        const when = days === 0 ? "TODAY is New Year's Eve" : days === 1 ? "New Year's Eve is tomorrow" : `New Year's Eve is in ${days} days`;
+        return `🎆 ${when} — the Public Square rink lights up for the countdown at 6 pm: DJ King Kadeem, hot chocolate for the first 100 visitors, and the uptown countdown moves to Crown Bar & Social at 9. Mark it on your calendar.`;
+      } },
   ];
+
+  /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
+  function nyeCountdown() {
+    const n = new Date();
+    if (n.getMonth() + 1 !== 12) return null;
+    const days = 31 - n.getDate();
+    if (days < 0 || n.getDate() < 27) return null;
+    return days;
+  }
 
   function momentsWatch() {
     const st = GameAPI.state;
@@ -4527,7 +4542,7 @@
       if (Math.abs(player.x - m.x) > 42) continue;
       st.done[m.key] = true; GameAPI.save();
       if (m.coins) addCoins(m.coins);
-      toast(m.text);
+      toast(typeof m.text === "function" ? m.text() : m.text); /* round 146: moments can read the real calendar */
       const momCount = Object.keys(st.done).filter((k) => k.indexOf("mom") === 0).length;
       if (momCount >= 40 && !st.done.momentMaster) { /* round 54: raised from 20 — there are 70 moments to find now */
         st.done.momentMaster = true; GameAPI.save(); updateHUD();
@@ -7505,8 +7520,13 @@
 
   /* round 122: what's actually on in Uptown right now — verified winter 2026 info */
   function uptownNow() {
+    const nyed = nyeCountdown(); /* round 146: the real calendar gets a word */
+    const calLine = nyed === null ? "" : nyed === 0
+      ? `<p class="payout">🗓️ Real-calendar note: TODAY is New Year's Eve — the rink countdown starts at 6 pm, and Crown Bar's doors open at 9. Uptown has been waiting for this day.</p>`
+      : `<p class="payout">🗓️ Real-calendar note: New Year's Eve is in ${nyed} day${nyed === 1 ? "" : "s"} — December 31, 6–9 pm at the Public Square rink, and the uptown countdown moves to Crown Bar at 9. The ice is being resurfaced as you read this.</p>`;
     showModal(`<div class="result"><div class="big-emoji">❄️🕰️</div>
       <h2>Uptown Now — Winter 2026</h2>
+      ${calLine}
       <p class="mini-sub"><b>New Year's Eve Celebration</b> — Thursday <b>December 31, 6–9 p.m.</b> at the Waterloo Public Square ice rink (75 King St S): free &amp; family-friendly — outdoor skating under the stars, <b>DJ King Kadeem</b>, a hot-chocolate &amp; topping station (the first 100 visitors get a complimentary hot drink) and a Fun Zone with giant inflatable games.</p>
       <p class="tiny"><b>NYE 2026 at Crown Bar &amp; Social</b> — the uptown countdown also moves to 56 King St N: Thursday <b>December 31</b>, doors <b>9 p.m.</b>, 19+ — <b>DJ Whiteout &amp; DJ T-Smoove</b> keeping the dance floor packed all night, tiered tickets (crownsocial.ca).</p>
       <p class="tiny"><b>Skate Night Date Night</b> — Wednesday evenings in January &amp; February 2027: the free rink, DJ King Kadeem with a new playlist theme each week, the <b>Hissing Goose Coffee Roasters</b> food truck (first 50 get a complimentary hot drink), and skate rentals at <b>McPhail's Cycle and Sport, 95 King St N</b>. <b>Winterloo 2027</b> — Saturday <b>January 23, 2027</b> uptown-wide: ice-carving demonstrations, snowy activities and family entertainment — then browse the King St S shops.</p>
@@ -10675,6 +10695,6 @@ Object.assign(ROOM_LIVE, {
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d) }, /* rounds 142–145: real-hours board, door notes and the GRT bulletin, testable */
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d), nye: () => nyeCountdown() }, /* rounds 142–146: real-hours board, door notes, GRT bulletin and the calendar countdown, testable */
   };
 })();
