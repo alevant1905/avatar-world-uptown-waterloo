@@ -7484,10 +7484,13 @@
       ${first ? '<p class="payout">+2 🪙 — a real Uptown local now has the map in their head.</p>' : ''}
       <button class="big-btn" id="pt-twin">🎬 What's on at the Princess Twin?</button>
       <div style="height:8px"></div>
+      <button class="big-btn" id="kiosk-hours">🕐 What's open right now?</button>
+      <div style="height:8px"></div>
       <button class="big-btn" id="kiosk-now">❄️ Uptown Now — winter 2026</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Stroll it later.</button></div>`);
     $("#pt-twin").addEventListener("click", openPrincessTwin);
+    $("#kiosk-hours").addEventListener("click", openHoursBoard);
     $("#kiosk-now").addEventListener("click", uptownNow);
     $("#rok").addEventListener("click", closeModal);
   }
@@ -7501,6 +7504,54 @@
       <p class="tiny"><b>Skate Night Date Night</b> — Wednesday evenings in January &amp; February 2027: the free rink, DJ King Kadeem with a new playlist theme each week, the <b>Hissing Goose Coffee Roasters</b> food truck (first 50 get a complimentary hot drink), and skate rentals at <b>McPhail's Cycle and Sport, 95 King St N</b>. <b>Winterloo 2027</b> — Saturday <b>January 23, 2027</b> uptown-wide: ice-carving demonstrations, snowy activities and family entertainment — then browse the King St S shops.</p>
       <p class="tiny"><b>GRT winter holiday service, Dec 21 – Jan 3:</b> modified tables across the region. Christmas Day: ION route 301 runs every 30 minutes instead of 10 — last trains depart Conestoga at <b>7:10 p.m.</b> and Fairway at <b>7:00 p.m.</b>; routes 7, 51, 201 &amp; 302 run every 30 minutes until 6 p.m., and many routes don't run at all. New Year's Eve: extended service on 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus.</p>
       <p class="tiny"><b>Uptown's 2026 newcomers (as they are now):</b> Second Cup on King St N — the chain's first Uptown Waterloo location, opened April 2026, run by local franchisees Anil &amp; Minal Pablani · Madras Social, a South Indian kitchen &amp; bar (grand opening September 20, 2026) · Crown Bar &amp; Social at 56 King St N (the room that was The Drink) · TRIO (the King Street Trio's next evolution) · Loloan Lobby Bar, 14 Princess St W · Stacked Burger &amp; Chicken and Jersey Mike's on King St N · Fire Wheels BBQ · Plutus Greek, 247 King St N · The Long Haul Barber Co., Regina St N (est. 2026) · Lee &amp; Me Boutique, 75 King St S (enter from Willis Way) · Denise Boutique in the Bauer Lofts · Rosie's Burgers on King St S (opened January 17, 2026).</p>
+      <button class="big-btn" id="rok">Back to the directory</button></div>`);
+    $("#rok").addEventListener("click", () => { closeModal(); openKioskGuide(); });
+  }
+
+  /* round 142: real hours, real clock — what's actually open right now in Uptown */
+  const UPTOWN_HOURS = [
+    { name: "Ethel's Lounge — 114 King St N", hours: "Sun & Mon 11am–midnight · Tue–Thu 11am–1am · Fri & Sat 11am–2am",
+      ranges: [{ days: [0, 1], open: 660, close: 1440 }, { days: [2, 3, 4], open: 660, close: 1500 }, { days: [5, 6], open: 660, close: 1560 }] },
+    { name: "Words Worth Books — 96 King St S", hours: "Mon–Wed 9–6 · Thu–Fri 9–8 · Sat 9–6 · Sun 12–5",
+      ranges: [{ days: [1, 2, 3], open: 540, close: 1080 }, { days: [4, 5], open: 540, close: 1200 }, { days: [6], open: 540, close: 1080 }, { days: [0], open: 720, close: 1020 }] },
+    { name: "Poppy's Bagel & Bakery — 35 King St N", hours: "Sun 8:30–3 · Mon–Thu 7:30–5 · Fri–Sat 7:30–5 · late Fri & Sat 11:30pm–3am",
+      ranges: [{ days: [0], open: 510, close: 900 }, { days: [1, 2, 3, 4], open: 450, close: 1020 }, { days: [5, 6], open: 450, close: 1020 }, { days: [5, 6], open: 1410, close: 1620 }] },
+    { name: "Carry-On Comics & Books — 32 King St N", hours: "Mon 12–5 · Tue 12–5 · Wed & Thu 11–6 · Fri & Sat 11–5 · Sun 12–4",
+      ranges: [{ days: [1, 2], open: 720, close: 1020 }, { days: [3, 4], open: 660, close: 1080 }, { days: [5, 6], open: 660, close: 1020 }, { days: [0], open: 720, close: 960 }] },
+    { name: "Abe Erb — 15 King St S", hours: "Mon closed · Tue–Thu 4–10pm · Fri 4pm–12am · Sat 11:30am–12am · Sun 11:30am–9pm",
+      ranges: [{ days: [2, 3, 4], open: 960, close: 1320 }, { days: [5], open: 960, close: 1440 }, { days: [6], open: 690, close: 1440 }, { days: [0], open: 690, close: 1260 }] },
+    { name: "1858 Caesar Bar — 90 King St N", hours: "Mon–Wed 11:30–9 · Thu 11:30–10 · Fri–Sat 11:30–11 · Sun 11:30–8",
+      ranges: [{ days: [1, 2, 3], open: 690, close: 1260 }, { days: [4], open: 690, close: 1320 }, { days: [5, 6], open: 690, close: 1380 }, { days: [0], open: 690, close: 1200 }] },
+    { name: "MacGregor Public School — 32 Central St", hours: "School hours 8:20–2:30, Monday to Friday",
+      ranges: [{ days: [1, 2, 3, 4, 5], open: 500, close: 870 }] },
+  ];
+  function hoursOpenAt(store, now) {
+    const day = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    for (const r of store.ranges) {
+      if (r.days.includes(day) && mins >= r.open && mins < Math.min(r.close, 1440)) return true;
+      if (r.close > 1440 && r.days.includes((day + 6) % 7) && mins < r.close - 1440) return true; /* yesterday's late-night spill */
+    }
+    return false;
+  }
+  function fmtClock(d) {
+    let h = d.getHours(); const m = d.getMinutes();
+    const ap = h >= 12 ? "pm" : "am"; h = h % 12; if (h === 0) h = 12;
+    return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
+  }
+  function openHoursBoard() {
+    const now = new Date();
+    const dayName = now.toLocaleDateString(undefined, { weekday: "long" });
+    const rows = UPTOWN_HOURS.map((s) => {
+      const open = hoursOpenAt(s, now);
+      return `<div class="trophy-row ${open ? "earned" : ""}">${open ? "🟢" : "🔴"} <b>${s.name}</b><span>${open ? "Open now" : "Closed"} · ${s.hours}</span></div>`;
+    }).join("");
+    showModal(`<div class="result">
+      <h2>🕐 What's open right now?</h2>
+      <p class="mini-sub">It's ${dayName}, ${fmtClock(now)} in Uptown Waterloo. The board reads the real hours of the real shops — no guessing, no "probably open."</p>
+      ${rows}
+      <p class="tiny">Closed doesn't mean gone — and in this game every door is open. But out on King Street, the lights tell the truth. 🌃</p>
+      <div style="height:8px"></div>
       <button class="big-btn" id="rok">Back to the directory</button></div>`);
     $("#rok").addEventListener("click", () => { closeModal(); openKioskGuide(); });
   }
@@ -10586,6 +10637,6 @@ Object.assign(ROOM_LIVE, {
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]) },
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d) }, /* round 142: the real-hours board, testable */
   };
 })();
