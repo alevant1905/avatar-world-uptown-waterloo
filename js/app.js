@@ -8,6 +8,7 @@ const SAVE_KEY = "avatarWorldMiniSave_v1";
 const DEFAULT_STATE = {
   clockOn: false, /* prompt 8: the optional day-passes clock */
   clockMin: 540,  /* 9:00 */
+  clockSynced: false, /* round 158: the clock's first run syncs Uptown to the player's real time */
   projects: {},   /* prompt 10: neighbourhood projects — id → coins pledged */
   mystery: { step: 0, clues: [], guess: null }, /* prompt 11: The Missing Page */
   skin: 1,

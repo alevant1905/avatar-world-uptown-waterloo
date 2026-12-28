@@ -830,7 +830,20 @@
           const st = GameAPI.state;
           st.clockOn = !st.clockOn; GameAPI.save();
           updateClockLabel();
-          toast(st.clockOn ? "🕘 The clock is running — one Uptown day lasts twelve minutes." : "🕘 Clock paused.");
+          if (!st.clockOn) { toast("🕘 Clock paused."); return; }
+          /* round 158: the first run of the clock syncs Uptown to your real time — once */
+          if (!st.clockSynced) {
+            const n = new Date();
+            st.clockMin = n.getHours() * 60 + n.getMinutes();
+            st.clockSynced = true;
+            st.night = clockPhase(st.clockMin) === "night"; /* round 158: the real sky decides */
+            GameAPI.save();
+            updateClockLabel(); updateNightUI(); updateSkyUI();
+            const h12 = n.getHours() % 12 === 0 ? 12 : n.getHours() % 12;
+            toast(`🕘 Uptown time now matches your real time — it's ${h12}:${String(n.getMinutes()).padStart(2, "0")} ${n.getHours() < 12 ? "am" : "pm"} where you are, and the sky over King Street agrees.`);
+            return;
+          }
+          toast("🕘 The clock is running — one Uptown day lasts twelve minutes.");
         });
         $("#btn-photo-world").addEventListener("click", () => {
           $("#world-mode").classList.add("photo-mode");
