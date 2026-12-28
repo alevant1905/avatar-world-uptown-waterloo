@@ -4552,6 +4552,18 @@
     return days;
   }
 
+  /* round 155: the real calendar rings in the new year — once per new year, on January 1st */
+  function nyGreetWatch() {
+    const st = GameAPI.state;
+    const n = new Date();
+    if (n.getMonth() + 1 !== 1 || n.getDate() !== 1) return;
+    const key = "newyear" + n.getFullYear();
+    if (st.done[key]) return;
+    st.done[key] = true; GameAPI.save();
+    toast(`🎆 HAPPY NEW YEAR ${n.getFullYear()}! The brooms are sweeping up New Year's Eve, the rink is waiting for its first skaters of the year, and Uptown Waterloo is ready for every single day of it. Winterloo is next — mark January 23.`);
+    beep(523, 0.12, "sine"); beep(659, 0.12, "sine", 0.05, 0.12); beep(784, 0.16, "sine", 0.05, 0.24);
+  }
+
   /* round 147: the real calendar — days until Winterloo 2027 (Jan 1–23, 2027 only), or null */
   function winterlooCountdown() {
     const n = new Date();
@@ -4807,6 +4819,7 @@
     busWatch();
     checkLocal();
     momentsWatch();
+    nyGreetWatch(); /* round 155: the game itself rings in the new year */
     huntWatch();
     luckyWatch();
     dogWatch();
