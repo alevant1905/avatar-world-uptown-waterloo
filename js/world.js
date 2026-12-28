@@ -74,6 +74,7 @@
     { x: 15050, icon: "🪑", label: "Marlowe — the fountain-side neighbour", game: "marlowe" }, /* prompt 12: no id — a person, not a passport spot */
     { x: 16360, icon: "🎡", label: "Wheel of Uptown — one free spin a day", game: "wheel" }, /* round 136: no id — a cart, not a passport spot */
     { x: 14600, icon: "🗺️", label: "The Uptown Treasure Hunt — a map on the lamppost", game: "hunt" }, /* round 137: no id — a map, not a passport spot */
+    { x: 26780, icon: "🦆", label: "Rock-Paper-Scissors with the Lake Duck", game: "duckrock" }, /* round 139: no id — a duck, not a passport spot */
     { id: "timhortons", x: 23095, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
     { id: "starbucks", x: 13905, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
     { id: "wordsworth", x: 11615, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
@@ -4893,7 +4894,7 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt, duckrock: openDuckRock });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
@@ -4969,6 +4970,62 @@
         else if (prize === "bun") { st.buns++; GameAPI.save(); toast("🥮 A sticky bun for your gift box — locals feel very strongly about these."); }
         else toast("🌈 'Almost' pays in applause. The loudest prize on the wheel.");
       }, 2700);
+    });
+  }
+
+  /* ---------------- round 139: rock-paper-scissors with the Silver Lake duck ---------------- */
+  const DUCK_THROWS = [
+    { id: "rock", duck: "✊ The duck throws rock — and looks very proud of itself." },
+    { id: "paper", duck: "🖐️ The duck spreads its wings — paper, technically. The duck counts wings as fingers." },
+    { id: "scissors", duck: "✌️ The duck pinches its bill — scissors! Nobody knows how." },
+  ];
+  const DUCK_BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
+  function openDuckRock() {
+    const st = GameAPI.state;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    const rec = typeof st.duckDay === "string" && st.duckDay.startsWith(today + "|") ? st.duckDay.split("|")[1] : "";
+    const rest = rec === "win" || rec === "loss";
+    showModal(`<div class="result"><div class="big-emoji">🦆</div>
+      <h2>Rock-Paper-Scissors with the Lake Duck</h2>
+      <p class="mini-sub">Silver Lake's most competitive duck has never lost a matchup. Today might be the day that changes — one throw decides it, and draws go to a rematch.</p>
+      ${rest
+        ? `<p>${rec === "win" ? "🏆 Today's matchup: you win. The duck is preening now, dignity intact." : "🦆 Today's matchup: the duck wins. It did the victorious spin — one full rotation, tail feathers flared."} Come back tomorrow — the lake always has another duck.</p>`
+        : `${rec === "draw" ? `<p>🤝 Today's matchup: a draw — and the duck insists on a rematch. The lake respects persistence.</p>` : ""}
+      <p id="dr-result" class="tiny">Pick your throw. The duck is stretching a wing.</p>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="dr-rock">✊ Rock</button>
+      <div style="height:6px"></div>
+      <button class="big-btn" id="dr-paper">🖐️ Paper</button>
+      <div style="height:6px"></div>
+      <button class="big-btn" id="dr-scissors">✌️ Scissors</button>`}
+      <div style="height:6px"></div>
+      <button class="big-btn" id="dr-close">Back to the boardwalk</button>
+    </div>`);
+    $("#dr-close").addEventListener("click", closeModal);
+    if (rest) return;
+    ["rock", "paper", "scissors"].forEach((k) => {
+      $("#dr-" + k).addEventListener("click", () => {
+        const duckPick = DUCK_THROWS[Math.floor(Math.random() * DUCK_THROWS.length)];
+        let outcome;
+        if (k === duckPick.id) outcome = "draw";
+        else if (DUCK_BEATS[k] === duckPick.id) outcome = "win";
+        else outcome = "loss";
+        st.duckDay = today + "|" + outcome; GameAPI.save();
+        const res = $("#dr-result");
+        if (outcome === "win") {
+          res.textContent = duckPick.duck + " 🎉 You beat the lake duck! It files a formal quack of protest, then offers a flipper-shake. +2 🪙";
+          addCoins(2); beep(523, 0.07, "sine"); beep(784, 0.1, "sine", 0.05, 0.1);
+          ["rock", "paper", "scissors"].forEach((b) => { $("#dr-" + b).disabled = true; });
+        } else if (outcome === "loss") {
+          res.textContent = duckPick.duck + " 🦆 The duck wins — the victorious spin, tail feathers flared. The lake applauds in ripples. Rematch tomorrow?";
+          beep(196, 0.15, "sine");
+          ["rock", "paper", "scissors"].forEach((b) => { $("#dr-" + b).disabled = true; });
+        } else {
+          res.textContent = duckPick.duck + " 🤝 Dead even. The duck's eyes narrow: rematch. The duck has never lost here. (It hasn't played anyone here.)";
+          beep(392, 0.08, "triangle"); beep(392, 0.08, "triangle", 0.06, 0.12);
+        }
+      });
     });
   }
 
