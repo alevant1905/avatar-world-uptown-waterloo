@@ -11,6 +11,14 @@
           if (!st.done.wwFiction) { st.done.wwFiction = true; GameAPI.save(); addCoins(1); }
           toast("🍁 Face-out tables of the best in new Canadian & international fiction, backed by a carefully considered backlist. Tell the staff what you're after and they'll pull it. +1 🪙");
         } },
+      { x: 280, emoji: "📖", label: "Wander the backlist shelves", fn: () => {
+          if (!st.done.wwBacklist) { st.done.wwBacklist = true; GameAPI.save(); addCoins(1); toast("📖 The carefully considered backlist — the quiet shelves where books wait for their next reader. Forty-two years of good instincts, spine out. +1 🪙"); }
+          else {
+            const l = ["📖 You pull a decade-old paperback; the bookclub sticker is still on the first page. Somebody never finished it.", "📖 The backlist hums. Every shelf here earned its spot."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          beep(494, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.05, 0.08);
+        } },
       { x: 340, emoji: "🕵️", label: "Prowl the Mystery section", fn: () => {
           if (!st.done.wwMystery) { st.done.wwMystery = true; GameAPI.save(); addCoins(1); }
           toast("🕵️ The top-notch Mystery section — the one Words Worth is famous for. Every new crime novel, sorted by the only question that matters: 'would I stay up reading this?' +1 🪙");
