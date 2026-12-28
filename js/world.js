@@ -10948,7 +10948,7 @@ Object.assign(ROOM_LIVE, {
     const rows = BUSKER_SONGS.map((sg, i) => `<button class="big-btn" id="bksong-${i}">🎺 Request: ${sg.t}</button>`).join("");
     showModal(`<div class="result"><div class="big-emoji">🎷🎶</div>
       <h2>The busker fans out a worn setlist</h2>
-      <p class="mini-sub">Three tunes on the case, one request each — or skip the manners and just jam.</p>
+      <p class="mini-sub">Three tunes on the case, one request each — or skip the manners and just jam.${nyeCountdown() !== null ? " In New Year's week there's a countdown set in the hat, too — the Square gathers at 6." : ""}</p>
       ${rows}
       <div style="height:8px"></div>
       <button class="big-btn" id="bkjam">🎲 Just jam</button>
