@@ -5905,7 +5905,7 @@
     const rest = rec === "win" || rec === "loss";
     showModal(`<div class="result"><div class="big-emoji">🦆</div>
       <h2>Rock-Paper-Scissors with the Lake Duck</h2>
-      <p class="mini-sub">Silver Lake's most competitive duck has never lost a matchup. Today might be the day that changes — one throw decides it, and draws go to a rematch.</p>
+      <p class="mini-sub">Silver Lake's most competitive duck has never lost a matchup. Today might be the day that changes — one throw decides it, and draws go to a rematch.${nyeCountdown() !== null ? " New Year's week: the duck has been training — it counts wings as fingers, and it is counting down to midnight too." : ""}</p>
       ${rest
         ? `<p>${rec === "win" ? "🏆 Today's matchup: you win. The duck is preening now, dignity intact." : "🦆 Today's matchup: the duck wins. It did the victorious spin — one full rotation, tail feathers flared."} Come back tomorrow — the lake always has another duck.</p>`
         : `${rec === "draw" ? `<p>🤝 Today's matchup: a draw — and the duck insists on a rematch. The lake respects persistence.</p>` : ""}
