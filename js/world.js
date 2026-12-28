@@ -4575,6 +4575,8 @@
     { x: 11450, key: "momBenchBook", text: "📖 Outside Words Worth, a reader leaves a book on the bench — open to the best page, with a note that says 'you're welcome in advance.' Someone else is already reaching for it." },
     /* round 182: the King St W corridor approaching KCI */
     { x: 13102, key: "momArtRoomGlow", text: "🎨 The King St W corridor toward KCI still glows after the bell — Stella's art-room hallway smells like poster paint and floor wax, and every wall in there is next year's canvas." },
+    /* round 183: the Huether's daytime stretch — both neighbours are night moments */
+    { x: 21836, key: "momHuetherSun", text: "☀️ The Huether's 1855 brick holds the midday sun on King St N like it's been doing it for a century and a half — because it has. Café 1842 cups clink outside, and somewhere inside a piano clears its throat." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
