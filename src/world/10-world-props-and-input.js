@@ -1148,6 +1148,11 @@
     { q: "Grillies at 50 King St N never closes — it's open…", a: ["24/7", "till midnight", "weekends only"], ok: 0, fact: "Around the clock at 50 King St N — uptown's always-on grill, right between Snow Day Bingsu at 57 and Hop House at 49." },
     { q: "Luster & Oak at 2 King St S is a shop for…", a: ["vintage & consignment", "bikes & skates", "records & comics"], ok: 0, fact: "Vintage & consignment at 2 King St S — on King Street South's doorstep, where last season's treasures get their second act." },
     { q: "Words Worth Books has been reading to King St S since…", a: ["1984", "1974", "1994"], ok: 0, fact: "Since 1984 at 96 King St S — the shelves outlasted two decades of coffee shops opening and closing up the street." },
+    /* round 260: quiz pool 72 → 76 */
+    { q: "Carry-On Comics & Books at 32 King St N has been trading since…", a: ["1980", "1970", "1990"], ok: 0, fact: "Since 1980 — the North End's comics and books shop, block-mates with Poppy's Bagel and the Old Firehall at 35." },
+    { q: "The Old Post Office at 35 King St N dates from…", a: ["1913", "1893", "1933"], ok: 0, fact: "1913 — it shares the number 35 block with Poppy's Bagel and the Old Firehall, and keeps its century quietly." },
+    { q: "Beertown, Piper Arms and Nougat Bakery all call ___ home", a: ["75 King St S", "25 King St S", "175 King St S"], ok: 0, fact: "75 King St S — three uptown favourites at one address, next to Lee & Me Boutique (entrance via Willis Way)." },
+    { q: "The pub holding down 100 King St S is…", a: ["the Duke of Wellington", "The Drink", "McCabe's"], ok: 0, fact: "The Duke of Wellington at 100 King St S — between Words Worth Books at 96 and Pilot Coffee at 114." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
