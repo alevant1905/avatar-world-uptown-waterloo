@@ -5748,6 +5748,9 @@
 
   /* ----- inside: 85 Albert St ----- */
   /* ----- inside: the backyard at 85 Albert St ----- */
+  /* round 88: pats given to the fence cat this session */
+  let homeCatN = 0;
+
   function backyardHotspots() {
     const st = GameAPI.state;
     return [
@@ -5772,6 +5775,25 @@
         beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08);
       } },
       { x: 540, emoji: "🌳", label: "Through the park gate", fn: () => { toast("🌳 The back gate at 85 Albert opens straight onto Waterloo Park — Silver Lake with its ducks (or its skaters come winter), the Manulife Clocktower, the Clay & Glass Gallery and Perimeter Institute at the park's edge, trails along the creek, and the whole green heartbeat of Uptown one lawn away."); } },
+      { x: 175, emoji: "🐈", label: st.done.homeCat ? "Say hi to the resident cat" : "The neighbour's cat is on the fence", fn: () => {
+        /* round 88: the neighbour's cat vetoes the pool from the fence — three pats and it moves in */
+        homeCatN++;
+        let line;
+        if (st.done.homeCat) {
+          const l = ["🐈 The resident cat naps in a sunbeam, supervising the garden from a professional distance.", "🐈 The resident cat files its weekly report: naps are going well, sunbeams are where expected.", "🐈 The resident cat headbutts your knee — staff privileges, confirmed again."];
+          line = l[gardenI % l.length]; gardenI++;
+        } else if (homeCatN === 1) {
+          line = "🐈 The neighbour's cat sits on the fence at 85 Albert, tail curled, vetoing the pool from a height. It allows exactly one pat.";
+        } else if (homeCatN === 2) {
+          line = "🐈 Two pats in. The purr engages like a small engine. The veto is beginning to look decorative.";
+        } else {
+          st.done.homeCat = true; GameAPI.save(); addCoins(2); rerenderInside(); /* round 88: the label flips to resident cat on the spot */
+          line = "🐈 Third pat — the cat leaps down, stretches, and moves in. Official adoption: the fence cat of 85 Albert is now the resident cat. +2 🪙 — it pays its rent in purrs.";
+        }
+        toast(line);
+        heartBurst(inside.px, IFEET - 100);
+        beep(660, 0.05, "sine"); beep(880, 0.07, "sine", 0.04, 0.06);
+      } },
       { x: 250, emoji: "🥕", label: st.done.garden ? (st.done.harvest ? "Admire the garden" : "Harvest the garden") : "Visit the garden patch", fn: () => {
         if (!st.done.garden) { toast("🥕 The patch is neat and ready — plant some seeds at home first (Tend the garden patch)!"); return; }
         if (!st.done.harvest) {
