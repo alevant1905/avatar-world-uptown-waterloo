@@ -6140,12 +6140,14 @@
       spot(410, "👕", "Fold a stack", "👕 You fold a mountain of towels into cubes so neat the family stares. Socks remain unmanaged. As intended."),
       spot(262, "🪟", "Look out the laundry window", "🪟 From the laundry window at 85 Albert: Albert Street rooftops, a sparrow on the wire, and the whole slow afternoon of Uptown."),
       spot(620, "🧦", "Man the drying rack", "🧦 The drying rack does its quiet work in the window light. One sock has escaped to become a legend."),
+      spot(336, "🧦", "Match a sock to its pair", "🧦 The sock drawer at 85 Albert: one orphan sock is finally matched to its pair after three weeks of solitary service. They go back to duty together."), /* round 104 */
     ];
     if (id === "bedroom") return [
       spot(240, "🛏️", "Make the bed", "🛏️ The bed at 85 Albert gets the hospital-corner treatment. Sleep: officially scheduled."),
       spot(385, "🌆", "Look out over King Street", "🌆 From our bedroom window: King Street rooftops, the water tower, and the whole slow sparkle of Uptown Waterloo."),
       spot(540, "⏰", "Wind the clock radio", "⏰ The clock radio gets wound and starts humming a morning playlist from another decade. Alex and Stella agree, unanimously, on 'not yet.' The radio respects the veto."),
       spot(660, "🛌", "Deploy the extra blanket", "🛌 The extra blanket lives in the bottom drawer, folded like a flag. Deployment authorized. This is what blanket emergencies are for — and there is always one."),
+      spot(310, "📖", "Add a line to the dream journal", "📖 The dream journal on the nightstand gets one more line: 'Uptown, but the fountain is chocolate.' Alex votes yes. The fountain is duly unimpressed."), /* round 104 */
     ];
     if (id === "alex") return [
       spot(210, "🖥️", "Check Alex's desk", "🖥️ Alex's office: one monitor, one cold-coffee rescue mission, and a to-do list that respects the coffee more."),
@@ -6164,6 +6166,7 @@
       spot(150, "💧", "Test the shower pressure", "💧 The shower at 85 Albert runs like Waterloo Park rain on a July afternoon. The squeegee lives here now; it has opinions about mirrors."),
       spot(715, "🧺", "Stack the good towels", "🧺 The good towels live on the stool — folded into squares sharp enough to cut Uptown cake. Nobody uses the scratchy ones. Nobody."),
       spot(560, "🪥", "Line up the toothbrushes", "🪥 The toothbrushes stand in a neat row by the sink — each one a different colour, none of them touching. Order at 85 Albert, one small cup at a time."),
+      spot(475, "🎤", "Sing in the shower", "🎤 The shower at 85 Albert doubles as the best acoustics in Waterloo. One song, fully drenched, zero regrets. The squeegee listens respectfully."), /* round 104 */
     ];
     return [];
   }
