@@ -9086,6 +9086,12 @@
         heartBurst(inside.px, IFEET - 120); beep(392, 0.06);
       }),
       spot(520, "🖼️", "Visit the Odeon Gallery", () => {
+        /* round 334: New Year's week — the gallery hangs the countdown */
+        if (nyeCountdown() !== null) {
+          toast("🖼️ New Year's week at the Odeon Gallery: the new work is already up — countdown confetti, a maple-leaf midnight, and one canvas that is just a very confident gold streak. The Twin's love letter to Uptown's art scene, framed for the New Year.");
+          heartBurst(inside.px, IFEET - 120); beep(587, 0.06, "triangle");
+          return;
+        }
         toast("🖼️ The Odeon Gallery hangs new work by local artists every month — the Princess Twin's love letter to Uptown's art scene.");
         heartBurst(inside.px, IFEET - 120); beep(587, 0.06, "triangle");
       }),
