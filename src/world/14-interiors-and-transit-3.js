@@ -124,6 +124,8 @@ l rung!</h2>
       ranges: [{ days: [1, 2, 3], open: 690, close: 1260 }, { days: [4], open: 690, close: 1320 }, { days: [5, 6], open: 690, close: 1380 }, { days: [0], open: 690, close: 1200 }] },
     { name: "MacGregor Public School — 32 Central St", hours: "School hours 8:20–2:30, Monday to Friday",
       ranges: [{ days: [1, 2, 3, 4, 5], open: 500, close: 870 }] },
+    { name: "Old Firehall Dessert Café — 35 King St N", hours: "Sun 10am–10pm · Mon–Thu 10am–11pm · Fri & Sat 10am–1am",
+      ranges: [{ days: [0], open: 600, close: 1320 }, { days: [1, 2, 3, 4], open: 600, close: 1380 }, { days: [5, 6], open: 600, close: 1500 }] },
   ];
   function hoursOpenAt(store, now) {
     const day = now.getDay();
@@ -140,7 +142,7 @@ l rung!</h2>
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
   /* round 143: closed-door courtesy — the real hours, whispered at the door */
-  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6 };
+  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7 }; /* round 144: the dessert café joins the real-hours engine */
   function hoursNote(game) {
     const i = HOURS_BY_GAME[game];
     if (i === undefined) return "";

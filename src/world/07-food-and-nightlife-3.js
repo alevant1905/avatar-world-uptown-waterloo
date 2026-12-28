@@ -136,6 +136,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍨🍪</div>
       <h2>Old Firehall Dessert Café — 35 King St N</h2>
       <p class="mini-sub">Beside the 1913 post office with its clock tower, Uptown's sweet spot since December 2025: handcrafted gelato, high-quality ice cream, gourmet ice cream cookie sandwiches and signature milkshakes built on Kawartha's. Modern, welcoming, and dangerously good — a single scoop is $6.50 and the cookie sandwiches are $10.99.</p>
+      ${hoursNote("oldfirehall")}
       <button class="big-btn" id="in-oldfirehall">🚪 Step into the dessert café</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="of-menu">🍨 The full menu &amp; prices</button>
