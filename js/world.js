@@ -7764,8 +7764,9 @@
     return html;
   }
 
-  /* round 159: the marquee reads the real clock — what's on next, right now */
-  function princessNextShowingHTML() {
+  /* round 159: the marquee reads the real clock — what's on next, right now.
+     round 160: split into a plain-text line the lobby hotspots can reuse. */
+  function princessNextShowingText() {
     try {
       const films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || [];
       const now = new Date();
@@ -7780,9 +7781,16 @@
           if (mins >= nowMin && (!best || mins < best.mins)) best = { mins, title: f.title, t };
         }
       }
-      if (!best) return `<p class="tiny">🕐 It's ${fmtClock(now)} right now — that's a wrap for today on the Twin screen. The marquee dims; King Street doesn't.</p>`;
-      return `<p class="tiny">🕐 It's ${fmtClock(now)} right now — next showing on the Twin screen: <b>${best.title}</b> at ${best.t}. Row F is always there.</p>`;
+      if (!best) return `It's ${fmtClock(now)} right now — that's a wrap for today on the Twin screen.`;
+      return `It's ${fmtClock(now)} right now — next showing on the Twin screen: ${best.title} at ${best.t}.`;
     } catch (e) { return ""; }
+  }
+  function princessNextShowingHTML() {
+    const t = princessNextShowingText();
+    if (!t) return "";
+    return /wrap/.test(t)
+      ? `<p class="tiny">🕐 ${t} The marquee dims; King Street doesn't.</p>`
+      : `<p class="tiny">🕐 ${t} Row F is always there.</p>`;
   }
 
   function openPrincessTwin() {
@@ -7890,13 +7898,15 @@
     return [
       ifDoor("Step back onto King St"),
       spot(170, "🎟️", "Ask the box office about tonight", () => {
-        toast(`🎟️ The usher peers through the glass: "${tonight}. Row F, centre — the good seats."`);
+        const nx = princessNextShowingText(); /* round 160: the usher reads the real clock too */
+        toast(`🎟️ The usher peers through the glass: "${tonight}. Row F, centre — the good seats.${nx ? " " + nx : ""}"`);
         beep(523, 0.06, "triangle");
       }),
       /* round 80: with a stub in hand, the show is yours to watch */
       ...(st.done.cinemaTicket ? [spot(235, "🎬", "Use your ticket — tonight's show", watchTonight)] : []),
       spot(300, "📋", "Read tonight's listings board", () => {
-        toast(`🎬 Tonight at the Twin: ${tonight}. The bulbs blink twice — showtime's in an hour.`);
+        const nx = princessNextShowingText(); /* round 160: the board reads the real clock */
+        toast(`🎬 Tonight at the Twin: ${tonight}.${nx ? " " + nx : ""}`);
         beep(440, 0.06, "triangle"); beep(554, 0.08, "sine", 0.04, 0.07);
       }),
       spot(407, "🎞️", "Watch the trailer reel", watchTrailerReel),
