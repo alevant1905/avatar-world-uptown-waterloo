@@ -374,6 +374,15 @@
           toast("🍗 The famous wings — big, juicy, seasoned perfectly, drenched in just the right sauce. Breaded or unbreaded, from $15.99, six to a pound. You get Honey Garlic. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 230, emoji: "📜", label: "Ask about the day the tables walked", fn: () => {
+        /* round 232: the 2000 move, between the wing toss and the sauce wall */
+        const l = [
+          "📜 July 27, 2000: no movers' budget, so family, friends, staff and regulars grabbed the tables and chairs and walked them ~300 steps up the street to 272 King St N. The booths still remember the walk.",
+          "📜 You ask how the pub got to 272: it walked. July 27, 2000 — tables and chairs, ~300 steps, carried by everyone who loved the place. Morty Taylor opened the corner original in 1981.",
+          "📜 The day the tables walked: July 27, 2000. No truck, no budget — just ~300 steps and a neighbourhood's worth of arms. Three decades on, the wings are still deep.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.09);
+      } },
       { x: 290, emoji: "🌶️", label: "Read the 12-sauce wall", fn: () => {
           if (!st.done.mortySauces) { st.done.mortySauces = true; GameAPI.save(); addCoins(1); }
           toast("🌶️ The real twelve: Mild, Medium, Hot, Suicide, BBQ, Honey Garlic, Honey Mustard, Sweet Thai Chili, Chipotle, Butter Hot, Salt & Pepper Dry, Cajun Wet — and the kitchen lets you split a pound unevenly. +1 🪙");
