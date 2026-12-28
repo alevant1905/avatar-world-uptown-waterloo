@@ -4,6 +4,12 @@
     return [
       ifDoor("Step back onto King St S"),
       spot(183, "🪑", "Take the window booth", () => {
+        /* round 297: New Year's week at the booth */
+        if (nyeCountdown() !== null) {
+          toast("🪑 New Year's week at the Starbucks booth: King & Willis Way already lit up across the square, the Waterloo Bell keeping time — and the nitro tap pouring something worth toasting with.");
+          beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
+          return;
+        }
         toast("🪑 The booth by the window: perfect for people-watching King & Willis Way — the Waterloo Bell rings softly across the square.");
         beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
       }),

@@ -510,6 +510,12 @@ l rung!</h2>
       }),
       /* round 196: the two quiet corners of the room — window seat by the door, brew timer by the counter */
       spot(124, "🪟", "Take the window seat", () => {
+        /* round 297: New Year's week from the window seat */
+        if (nyeCountdown() !== null) {
+          toast("🪟 New Year's week from Tim's window seat: King St's slow parade is already in party mode — fresh brew every 20 minutes, Timbits baked all day, and a Double Double standing by for the countdown.");
+          beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
+          return;
+        }
         toast("🪟 The window seat faces King St's slow parade — coffee at eye level, the whole street in your peripherals. Tim's best real estate is free.");
         beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
       }),

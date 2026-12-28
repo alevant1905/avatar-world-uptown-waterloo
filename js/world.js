@@ -1512,6 +1512,12 @@
         } },
       { x: 255, emoji: "🧥", label: "Feel the outerwear wall", fn: () => {
           /* round 108: the outerwear wall between the denim and the racks */
+          /* round 297: New Year's week dresses the wall for one night */
+          if (nyeCountdown() !== null) {
+            toast("🧥 New Year's week at Lee & Me: the outerwear wall is stacked with everything Uptown winter deserves — and one jacket that is officially reserved for December 31. Nobody has to know which one.");
+            beep(494, 0.07, "triangle");
+            return;
+          }
           const l = [
             "🧥 The outerwear wall: coats in every colour Uptown winter deserves. You try on the grey one. The grey one was made for you. Everyone knows it.",
             "🧥 Outerwear wall check: zips up, hood on, pockets deep enough for a whole afternoon of browsing. Winterloo-approved.",
@@ -8979,6 +8985,12 @@
       }),
       /* round 196: the two quiet corners of the room — window seat by the door, brew timer by the counter */
       spot(124, "🪟", "Take the window seat", () => {
+        /* round 297: New Year's week from the window seat */
+        if (nyeCountdown() !== null) {
+          toast("🪟 New Year's week from Tim's window seat: King St's slow parade is already in party mode — fresh brew every 20 minutes, Timbits baked all day, and a Double Double standing by for the countdown.");
+          beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
+          return;
+        }
         toast("🪟 The window seat faces King St's slow parade — coffee at eye level, the whole street in your peripherals. Tim's best real estate is free.");
         beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
       }),
@@ -10075,6 +10087,12 @@ Object.assign(ROOM_LIVE, {
     return [
       ifDoor("Step back onto King St S"),
       spot(183, "🪑", "Take the window booth", () => {
+        /* round 297: New Year's week at the booth */
+        if (nyeCountdown() !== null) {
+          toast("🪑 New Year's week at the Starbucks booth: King & Willis Way already lit up across the square, the Waterloo Bell keeping time — and the nitro tap pouring something worth toasting with.");
+          beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
+          return;
+        }
         toast("🪑 The booth by the window: perfect for people-watching King & Willis Way — the Waterloo Bell rings softly across the square.");
         beep(392, 0.06); beep(494, 0.08, "sine", 0.04, 0.07);
       }),

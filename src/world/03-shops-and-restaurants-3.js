@@ -165,6 +165,12 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
         } },
       { x: 255, emoji: "🧥", label: "Feel the outerwear wall", fn: () => {
           /* round 108: the outerwear wall between the denim and the racks */
+          /* round 297: New Year's week dresses the wall for one night */
+          if (nyeCountdown() !== null) {
+            toast("🧥 New Year's week at Lee & Me: the outerwear wall is stacked with everything Uptown winter deserves — and one jacket that is officially reserved for December 31. Nobody has to know which one.");
+            beep(494, 0.07, "triangle");
+            return;
+          }
           const l = [
             "🧥 The outerwear wall: coats in every colour Uptown winter deserves. You try on the grey one. The grey one was made for you. Everyone knows it.",
             "🧥 Outerwear wall check: zips up, hood on, pockets deep enough for a whole afternoon of browsing. Winterloo-approved.",
