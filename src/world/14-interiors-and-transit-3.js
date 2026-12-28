@@ -190,7 +190,7 @@ l rung!</h2>
     }).join("");
     showModal(`<div class="result">
       <h2>🕐 What's open right now?</h2>
-      <p class="mini-sub">It's ${dayName}, ${fmtClock(now)} in Uptown Waterloo. The board reads the real hours of the real shops — no guessing, no "probably open."</p>
+      <p class="mini-sub">It's ${dayName}, ${fmtClock(now)} in Uptown Waterloo. The board reads the real hours of the real shops — no guessing, no "probably open."${nyeCountdown() !== null ? " New Year's week: the board keeps the real hours — and the real ones know December 31 is coming." : ""}</p>
       ${rows}
       <p class="tiny">Closed doesn't mean gone — and in this game every door is open. But out on King Street, the lights tell the truth. 🌃</p>
       <div style="height:8px"></div>
