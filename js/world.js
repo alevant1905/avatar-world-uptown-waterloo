@@ -4565,6 +4565,8 @@
     { x: 2690, key: "momAlbertStride", text: "🎒 On the Albert Street sidewalk between Carnegie Green and the DAWB, a Laurier student executes the perfect campus power-walk — latte steady, backpack high, deadline aware. This stretch of sidewalk has seen a thousand all-nighters and raised them well." },
     /* round 176: the quiet pocket between Carry-On Comics and the King & Regina corner */
     { x: 7940, key: "momKingNBreath", text: "🧱 Mid-block on King St N between the comic shop and the King & Regina corner, the sidewalk slows down for a breath — one block of calm between two blocks of uptown buzz. Even the windows pause to enjoy the view." },
+    /* round 177: the campus-to-downtown stretch between the Science Building lawn and the zebra stripes */
+    { x: 3860, key: "momCampusMarch", text: "🎓 Between the Science Building lawn and the zebra stripes, a pack of Laurier students crosses in loose formation — coffees in hand, backpacks in wedge. Campus march mode: engaged. The zebra stripes have seen this drill before." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
