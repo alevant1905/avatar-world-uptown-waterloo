@@ -1527,6 +1527,9 @@
           ];
           toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
         } },
+      { x: 521, emoji: "🤫", label: "Respect the quiet floor", fn: () =>
+          /* round 207: the hush between Sylvia's desk and the department board */
+          dawbOnce("csQuiet", "🤫 You slow to a whisper on the Comm Studies floor — home is 3-134, and the quiet study rooms run from 3 to 5. Somewhere down the hall, a page turns like a secret.") },
       { x: 632, emoji: "📋", label: "See what the department studies", fn: () => {
           showModal(`<div class="result"><div class="big-emoji">📋📡</div>
             <h2>What we study</h2>
