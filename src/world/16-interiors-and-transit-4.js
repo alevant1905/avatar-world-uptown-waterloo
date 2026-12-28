@@ -327,11 +327,16 @@
   function openSkate() {
     /* round 269: in NYE week the rink how-to reads like a party announcement */
     const nyed = nyeCountdown();
+    const wloo = winterlooCountdown(); /* round 351: the Winterloo bridge — Jan 1–23, 2027 */
     playTiming({
       emoji: "⛸️", title: "Winterloo Skates", verb: "Spin",
       howto: nyed !== null
         ? "New Year's week on the Public Square rink — time your jumps in the green zone and you'll land them right on the beat when the countdown starts at 6!"
-        : "Time your jumps on the Public Square rink — land them in the green zone!",
+        : wloo !== null
+          ? wloo === 0
+            ? "Today is Winterloo 2027 on the Public Square rink — the whole uptown festival is on the ice with you. Land those spins!"
+            : `Winterloo 2027 is in ${wloo} day${wloo === 1 ? "" : "s"} — the Public Square rink is your warm-up for Saturday, January 23, uptown-wide. Land those spins!`
+          : "Time your jumps on the Public Square rink — land them in the green zone!",
       rounds: 4, per: 2, bonus: 4, speed: 1.9, flag: "skate", resultEmoji: "❄️⛸️",
     });
   }
