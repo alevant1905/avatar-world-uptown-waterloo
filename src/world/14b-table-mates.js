@@ -864,6 +864,11 @@ function tableWatch(id) {
   if (st.night) pool.push("The lamps come on down King Street one by one — this corner of the two-top is the best seat in the house.");
   /* round 341: New Year's week — the window reports the countdown too */
   if (nyeCountdown() !== null) pool.push("New Year's week from the two-top: uptown is twinkling, the Square is getting its last tidy, and every table in town suddenly wants this one.");
+  /* round 348: the Winterloo bridge — Jan 1–23, 2027, uptown is getting ready */
+  const wloo = winterlooCountdown();
+  if (wloo !== null) pool.push(wloo === 0
+    ? "Today is Winterloo 2027 from the two-top: ice-carving demonstrations, snowy activities and family entertainment uptown-wide — and this table has the best view of the crowd."
+    : `Winterloo 2027 is in ${wloo} day${wloo === 1 ? "" : "s"} from the two-top — Saturday, January 23, uptown-wide. The Snow King's reign at the Carnegie Green gazebo is being planned, and every venue is already in the directory map.`);
   const line = pool[tableWatchN % pool.length];
   tableWatchN++;
   toast(`👀 From the two-top: ${line}`);
