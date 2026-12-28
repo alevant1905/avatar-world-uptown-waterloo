@@ -7766,21 +7766,21 @@
      .github/workflows/showtimes.yml refreshes showtimes.json daily; the game
      fetches it at boot and falls back to this embedded copy offline. */
   const PRINCESS_FALLBACK = {
-    updated: "2026-12-24",
+    updated: "2026-12-28",
     today: {
-      date: "Thu, Dec 24",
+      date: "Mon, Dec 28",
       twin: { films: [
-        { title: "Dune: Part Three", rating: "PG", runtime: "2h 30m", synopsis: "Paul Atreides joins forces with the Fremen, caught in the storm of the prophecy and the conspiracy that shattered his family.", note: "Action · Adventure — the Dune saga on the big screen", times: ["12:00 PM", "3:15 PM", "6:30 PM"] },
-        { title: "The Debut", rating: "R", runtime: "1h 45m", synopsis: "A shy New Jersey housewife is cast in a community-theatre musical — and becomes a zealous method actor under a domineering director.", note: "Dir. Jesse Eisenberg · Julianne Moore, Paul Giamatti, Halle Bailey · 6× Golden Globe nominee", times: ["2:00 PM", "4:30 PM", "7:00 PM"] },
+        { title: "Dune: Part Three", rating: "PG", runtime: "2h 30m", synopsis: "Paul Atreides joins forces with the Fremen, caught in the storm of the prophecy and the conspiracy that shattered his family.", note: "Action · Adventure — the Dune saga on the big screen", times: ["11:45 AM", "3:00 PM", "6:15 PM", "9:30 PM"] },
+        { title: "The Debut", rating: "R", runtime: "1h 45m", synopsis: "A shy New Jersey housewife is cast in a community-theatre musical — and becomes a zealous method actor under a domineering director.", note: "Dir. Jesse Eisenberg · Julianne Moore, Paul Giamatti, Halle Bailey · 6× Golden Globe nominee", times: ["11:50 AM", "2:20 PM", "4:50 PM", "7:20 PM", "9:50 PM"] },
       ] },
       original: { films: [
-        { title: "The Muppet Christmas Carol", rating: "G", runtime: "1h 26m", note: "The holiday classic at the Original Cinema, 6 Princess St W", times: ["7:00 PM"] },
       ] },
     },
     week: [
-      { date: "Fri, Dec 25", films: ["The Debut — 12:10 PM, 2:35 PM, 5:00 PM, 7:30 PM", "Dune: Part Three — 12:20 PM, 3:30 PM, 6:45 PM"] },
-      { date: "Sat, Dec 26", films: ["Dune: Part Three — 11:45 AM, 3:00 PM, 6:15 PM, 9:30 PM", "The Debut — 11:50 AM, 2:20 PM, 4:50 PM, 7:20 PM, 9:50 PM"] },
-      { date: "Sun, Dec 27", films: ["Dune: Part Three — 11:45 AM, 3:00 PM, 6:15 PM, 9:30 PM", "The Debut — 11:50 AM, 2:20 PM, 4:50 PM, 7:20 PM, 9:50 PM"] },
+      { date: "Mon, Dec 28", films: ["Dune: Part Three — 11:45 AM, 3:00 PM, 6:15 PM, 9:30 PM", "The Debut — 11:50 AM, 2:20 PM, 4:50 PM, 7:20 PM, 9:50 PM"] },
+      { date: "Tue, Dec 29", films: ["Dune: Part Three — 11:45 AM, 3:00 PM, 6:15 PM, 9:30 PM", "The Debut — 11:50 AM, 2:20 PM, 4:50 PM, 7:20 PM, 9:50 PM"] },
+      { date: "Wed, Dec 30", films: ["Dune: Part Three — 11:45 AM, 3:00 PM, 6:15 PM, 9:30 PM", "The Debut — 11:50 AM, 2:20 PM, 4:50 PM, 7:20 PM, 9:50 PM"] },
+      { date: "Thu, Dec 31", films: ["The Debut — 11:50 AM, 2:20 PM, 4:50 PM, 7:20 PM", "Dune: Part Three — 12:05 PM, 3:15 PM, 6:30 PM"] },
     ],
   };
   let princessData = PRINCESS_FALLBACK;
