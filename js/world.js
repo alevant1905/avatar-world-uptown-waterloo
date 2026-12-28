@@ -3474,6 +3474,11 @@
       title: "Purple and gold, standing",
       text: "Photo outside the DAWB: five floors, quiet study rooms from 3 to 5, and a Hawk Shop hoodie wave in the concourse window. Laurier purple, forever.",
       again: "The DAWB stands at attention. The study rooms approve." },
+    /* round 153: the Science Building atrium joins the photo walk */
+    { id: "science", x: 3900, icon: "📸", label: "Photo op — the Science Building atrium",
+      title: "Under the atrium glass",
+      text: "Photo in the Science Building's glowing atrium at Laurier's 75 University Ave W — the glass roof, the hum of curiosity, and somewhere upstairs a kettle is always on.",
+      again: "The atrium glows. The kettle approves." },
     { id: "busstop", x: 8850, icon: "📸", label: "Photo op — the King St bus stop",
       title: "The No. 20 waves back",
       text: "Photo at the King St bus stop — the No. 20 hums up to the curb and the driver gives a friendly two-beep hello just for you. The timetable reads like poetry; you're in the frame like a local.",
@@ -8003,7 +8008,7 @@ function postcardSvg(id) {
     carnegie: ["#ffd9a0", "#9ccf7f"], gazebo: ["#bfe6ff", "#8fd07c"], dawb: ["#cfd8ff", "#a8b8d8"],
     fountain: ["#ffe9b0", "#9ccf7f"], market: ["#d9f2d0", "#8fd07c"], ion: ["#cfe8ff", "#b8c4cc"],
     huether: ["#ffe0c0", "#a8b8d8"], logschool: ["#e8f4d9", "#9ccf7f"], boardwalk: ["#cfe8ff", "#4a90c2"],
-    mural: ["#f4ede0", "#c9bfa8"],
+    mural: ["#f4ede0", "#c9bfa8"], science: ["#d8e8f4", "#a8b8d8"], /* round 153 */
   }[id] || ["#cfe8ff", "#9ccf7f"];
   let scene = "";
   if (id === "carnegie") scene = `<rect x="22" y="26" width="76" height="42" fill="#d8b98a"/><rect x="22" y="22" width="76" height="6" fill="#b89a6a"/><path d="M52 68 v-16 q8 -10 16 0 v16 Z" fill="#7a5c3e"/><rect x="30" y="36" width="10" height="12" fill="#7ab8d8"/><rect x="80" y="36" width="10" height="12" fill="#7ab8d8"/>`;
@@ -8016,6 +8021,7 @@ function postcardSvg(id) {
   else if (id === "logschool") scene = `<rect x="32" y="40" width="56" height="28" fill="#8a6244"/><rect x="32" y="44" width="56" height="4" fill="#6b4a30"/><rect x="32" y="52" width="56" height="4" fill="#6b4a30"/><rect x="32" y="60" width="56" height="4" fill="#6b4a30"/><path d="M28 40 L60 22 L92 40 Z" fill="#5a4632"/><rect x="74" y="26" width="6" height="10" fill="#6b4a30"/><circle cx="80" cy="20" r="3" fill="#e8e0d0"/><circle cx="84" cy="15" r="2.5" fill="#e8e0d0"/>`;
   else if (id === "boardwalk") scene = `<rect x="0" y="44" width="120" height="36" fill="#4a90c2"/><path d="M8 80 L40 44" stroke="#b98a5a" stroke-width="10"/><path d="M18 80 L48 46" stroke="#a87a4e" stroke-width="3"/><circle cx="88" cy="56" r="6" fill="#fff"/><circle cx="94" cy="50" r="4" fill="#fff"/><path d="M97 49 l5 2 -5 2 Z" fill="#e0a02a"/>`;
   else if (id === "mural") scene = `<rect x="18" y="20" width="84" height="48" fill="#e8e0d0"/><circle cx="38" cy="38" r="9" fill="#ef476f"/><path d="M58 48 L68 28 L78 48 Z" fill="#06d6a0"/><rect x="84" y="30" width="14" height="14" fill="#ffd166"/><path d="M24 58 q10 -8 20 0 q10 8 20 0 q10 -8 20 0" stroke="#4cc9f0" stroke-width="3" fill="none"/>`;
+  else if (id === "science") scene = `<rect x="28" y="26" width="64" height="42" fill="#9fb8cc"/><path d="M28 26 L60 12 L92 26 Z" fill="#c8dcea"/><rect x="36" y="34" width="10" height="12" fill="#e8f4fa"/><rect x="55" y="34" width="10" height="12" fill="#e8f4fa"/><rect x="74" y="34" width="10" height="12" fill="#e8f4fa"/>`; /* round 153: the atrium glass */
   /* round 63: Winterloo postcards — a snow quilt on every roof and flakes in the air */
   const snow = GameAPI.state.winter ? `<g class="pc-snow"><rect width="120" height="5" fill="#fff" opacity=".92"/><circle cx="14" cy="16" r="2" fill="#fff"/><circle cx="38" cy="10" r="1.6" fill="#fff"/><circle cx="62" cy="14" r="2.2" fill="#fff"/><circle cx="86" cy="9" r="1.6" fill="#fff"/><circle cx="106" cy="18" r="2" fill="#fff"/><circle cx="26" cy="30" r="1.5" fill="#fff"/><circle cx="94" cy="32" r="1.8" fill="#fff"/><circle cx="52" cy="24" r="1.4" fill="#fff"/><rect y="74" width="120" height="6" fill="#fff" opacity=".85"/></g>` : "";
   return `<svg class="pc-card${GameAPI.state.winter ? " pc-winter" : ""}" viewBox="0 0 120 80" width="104" style="border-radius:6px;flex:none"><rect width="120" height="80" fill="${S[0]}"/><rect y="62" width="120" height="18" fill="${S[1]}"/>${scene}${snow}<rect x="1.5" y="1.5" width="117" height="77" fill="none" stroke="#fff" stroke-width="3" rx="5"/></svg>`;

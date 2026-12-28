@@ -282,6 +282,11 @@
       title: "Purple and gold, standing",
       text: "Photo outside the DAWB: five floors, quiet study rooms from 3 to 5, and a Hawk Shop hoodie wave in the concourse window. Laurier purple, forever.",
       again: "The DAWB stands at attention. The study rooms approve." },
+    /* round 153: the Science Building atrium joins the photo walk */
+    { id: "science", x: 3900, icon: "📸", label: "Photo op — the Science Building atrium",
+      title: "Under the atrium glass",
+      text: "Photo in the Science Building's glowing atrium at Laurier's 75 University Ave W — the glass roof, the hum of curiosity, and somewhere upstairs a kettle is always on.",
+      again: "The atrium glows. The kettle approves." },
     { id: "busstop", x: 8850, icon: "📸", label: "Photo op — the King St bus stop",
       title: "The No. 20 waves back",
       text: "Photo at the King St bus stop — the No. 20 hums up to the curb and the driver gives a friendly two-beep hello just for you. The timetable reads like poetry; you're in the frame like a local.",
