@@ -5178,6 +5178,11 @@
     { q: "The bus that hums up to the King St bus stop is…", a: ["the No. 20", "the No. 16", "the No. 30"], ok: 0, fact: "The No. 20 — the timetable reads like poetry, and the driver gives a friendly two-beep hello." },
     { q: "Dr. Sperling keeps office hours in…", a: ["Laurier's Science Building", "the Carnegie Library", "the Huether Hotel"], ok: 0, fact: "The Science Building at 75 University Ave W — the glass atrium, and somewhere upstairs a kettle is always on." },
     { q: "The backyard at 85 Albert St opens onto…", a: ["Waterloo Park", "the Public Square", "Silver Lake"], ok: 0, fact: "Waterloo Park — and the kidney-shaped pool is right where the grass ends." },
+    /* round 178: four more from the repo's established facts */
+    { q: "Daldongnae Korean BBQ fires up its grills at…", a: ["51 King St N", "85 King St N", "35 King St N"], ok: 0, fact: "51 King St N — where the corn cheese bubbles and the table grill does the cooking. The Roost answers at 85, the bagels at 35." },
+    { q: "The sign over Loloan Lobby Bar says 'Ingat' — it means…", a: ["Take care", "Come back soon", "One more round"], ok: 0, fact: "Ingat — take care. The kitchen translates it as: stay another hour." },
+    { q: "A trim at The Long Haul Barber Co. happens at…", a: ["26 Regina St N", "10 Regina St N", "32 King St N"], ok: 0, fact: "26 Regina St N — near the King & Regina corner, where the community board keeps its latest story." },
+    { q: "The Silver Lake plaque calls Waterloo Park…", a: ["the jewel of the city", "the crown of King Street", "the mill's backyard"], ok: 0, fact: "The jewel of the city — boardwalk, accessible playground, and a splash pad in summer." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
