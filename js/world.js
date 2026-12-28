@@ -933,6 +933,15 @@
       { x: 320, emoji: "🥐", label: "Check the pastry case", fn: () => {
           toast("🥐 The case: scones, muffins, croissants, cookies and banana loaf — plus breakfast sandwiches on naan or an English muffin, and the Cake Slice of the Day at $9.45.");
         } },
+      { x: 375, emoji: "🪟", label: "Watch King St N roll by", fn: () => {
+          /* round 111: the window seat between the pastry case and the menu board */
+          const l = [
+            "🪟 The window seat: latte in hand, King St N rolling past — the ION, a dog with places to be, and the whole slow parade of uptown.",
+            "🪟 From the Second Cup window, every passer-by looks like they're heading to something good. They probably are.",
+            "🪟 The window seat is the café's best real estate, and it knows it. You take it. The street approves.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(494, 0.06, "triangle");
+        } },
       { x: 430, emoji: "📜", label: "Read the menu board", fn: () => {
           if (!st.done.secondcupMenu) { st.done.secondcupMenu = true; GameAPI.save(); addCoins(1); }
           toast("📜 Real prices on the board: Espresso $3.45 · Brewed Coffee $3.25 (Fairly Traded, 99% Rainforest Alliance) · Cappuccino $5.75 · Flash Cold Brew $5.35 · FroCho $6.95. +1 🪙");
@@ -989,6 +998,15 @@
       { x: 246, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("madras") },
       { x: 300, emoji: "🥥", label: "Read the tiffin board", fn: () => {
           toast("🥥 Tiffin tales, welcome all day: Medu Vada $9.00, Sambar Vada $11.00, Steamed Idli $9.00 — the plate comes with two soft, fresh idlis — and the KGF Thatte Idli $11.00 for the boldly hungry.");
+        } },
+      { x: 365, emoji: "👀", label: "Watch the live dosa counter", fn: () => {
+          /* round 111: the catering team's live dosa counter — idli burgers and medu vada bruschetta */
+          const l = [
+            "👀 The live dosa counter sizzles — the catering team's idli burgers and medu vada bruschetta are the stuff of legend at every Uptown event. Today it's your turn to watch from the best seat.",
+            "👀 At the dosa counter, the batter hits the tava with a hiss and the whole room turns to watch. It's theatre. You're front row.",
+            "👀 The dosa counter never really stops — events, pop-ups, catering runs. Somewhere between the hiss and the serve, uptown gets fed.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle");
         } },
       { x: 430, emoji: "🍚", label: "See the biryani arrive", fn: () => {
           if (!st.done.madrasBiryani) { st.done.madrasBiryani = true; GameAPI.save(); addCoins(1); sfx.buy(); }
