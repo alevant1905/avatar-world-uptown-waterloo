@@ -157,8 +157,9 @@ function openPhotoAlbum() {
     const seen = st.done["shot" + f.id];
     /* round 60: a taken photo gets its postcard; the secret ones stay words.
        round 68: a taken postcard can also be written on and sent. */
+    const shotDay = (st.shotDates || {})[f.id]; /* round 168: the album prints the day each photo was taken */
     return seen
-      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}${sent[f.id] ? `<br><span class="mini-sub">✉️ sent: "${pcEsc(sent[f.id])}"</span>` : ""}</span><button class="big-btn" style="flex:none;padding:6px 10px" id="pcsend-${f.id}">${sent[f.id] ? "✉️ Again" : "✉️ Send"}</button></p>`
+      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}${shotDay ? `<br><span class="mini-sub">📅 Taken ${shotDay}</span>` : ""}${sent[f.id] ? `<br><span class="mini-sub">✉️ sent: "${pcEsc(sent[f.id])}"</span>` : ""}</span><button class="big-btn" style="flex:none;padding:6px 10px" id="pcsend-${f.id}">${sent[f.id] ? "✉️ Again" : "✉️ Send"}</button></p>`
       : `<p style="margin:3px 0">⬜ A photo op somewhere on the loop — keep walking</p>`;
   }).join("");
   showModal(`<div class="result"><div class="big-emoji">📸📖</div>

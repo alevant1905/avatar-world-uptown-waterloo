@@ -3527,7 +3527,11 @@
     const st = GameAPI.state;
     const key = "shot" + f.id;
     if (st.done[key]) { toast(`${f.icon} ${f.again}`); sfx.hit(); return; }
-    st.done[key] = true; GameAPI.save();
+    st.done[key] = true;
+    /* round 168: every photo is dated the day it was taken — like a real photo */
+    if (!st.shotDates) st.shotDates = {};
+    st.shotDates[f.id] = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    GameAPI.save();
     sfx.hit();
     heartBurst(f.x, FEET - 110);
     addCoins(1);
@@ -4286,7 +4290,9 @@
     const pc = $("#photo-caption");
     if (!pc || pc.hidden) return;
     const d = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
-    const label = `✦ ${d[0]} · Uptown Waterloo ✦`;
+    /* round 168: photos are timestamped like real photos — the real date rides along */
+    const stamp = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const label = `✦ ${d[0]} · Uptown Waterloo · ${stamp} ✦`;
     if (pc.textContent !== label) pc.textContent = label;
   }
 
@@ -8264,8 +8270,9 @@ function openPhotoAlbum() {
     const seen = st.done["shot" + f.id];
     /* round 60: a taken photo gets its postcard; the secret ones stay words.
        round 68: a taken postcard can also be written on and sent. */
+    const shotDay = (st.shotDates || {})[f.id]; /* round 168: the album prints the day each photo was taken */
     return seen
-      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}${sent[f.id] ? `<br><span class="mini-sub">✉️ sent: "${pcEsc(sent[f.id])}"</span>` : ""}</span><button class="big-btn" style="flex:none;padding:6px 10px" id="pcsend-${f.id}">${sent[f.id] ? "✉️ Again" : "✉️ Send"}</button></p>`
+      ? `<p style="margin:6px 0;display:flex;gap:10px;align-items:center">${postcardSvg(f.id)}<span>✅ <b>${f.title}</b> — ${f.again}${shotDay ? `<br><span class="mini-sub">📅 Taken ${shotDay}</span>` : ""}${sent[f.id] ? `<br><span class="mini-sub">✉️ sent: "${pcEsc(sent[f.id])}"</span>` : ""}</span><button class="big-btn" style="flex:none;padding:6px 10px" id="pcsend-${f.id}">${sent[f.id] ? "✉️ Again" : "✉️ Send"}</button></p>`
       : `<p style="margin:3px 0">⬜ A photo op somewhere on the loop — keep walking</p>`;
   }).join("");
   showModal(`<div class="result"><div class="big-emoji">📸📖</div>

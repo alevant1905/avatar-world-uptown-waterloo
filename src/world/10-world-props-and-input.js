@@ -180,7 +180,9 @@
     const pc = $("#photo-caption");
     if (!pc || pc.hidden) return;
     const d = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
-    const label = `✦ ${d[0]} · Uptown Waterloo ✦`;
+    /* round 168: photos are timestamped like real photos — the real date rides along */
+    const stamp = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const label = `✦ ${d[0]} · Uptown Waterloo · ${stamp} ✦`;
     if (pc.textContent !== label) pc.textContent = label;
   }
 

@@ -334,7 +334,11 @@
     const st = GameAPI.state;
     const key = "shot" + f.id;
     if (st.done[key]) { toast(`${f.icon} ${f.again}`); sfx.hit(); return; }
-    st.done[key] = true; GameAPI.save();
+    st.done[key] = true;
+    /* round 168: every photo is dated the day it was taken — like a real photo */
+    if (!st.shotDates) st.shotDates = {};
+    st.shotDates[f.id] = new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    GameAPI.save();
     sfx.hit();
     heartBurst(f.x, FEET - 110);
     addCoins(1);
