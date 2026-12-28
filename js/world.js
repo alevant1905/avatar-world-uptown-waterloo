@@ -4573,6 +4573,8 @@
     { x: 4672, key: "momWingDrift", text: "🍗 Half a block before Morty's door, the air itself orders — a drift of those delicious wings makes every passerby double-take. The sidewalk votes: yes, and make it spicy." },
     /* round 181: the King St S stretch between the maple row and Words Worth Books */
     { x: 11450, key: "momBenchBook", text: "📖 Outside Words Worth, a reader leaves a book on the bench — open to the best page, with a note that says 'you're welcome in advance.' Someone else is already reaching for it." },
+    /* round 182: the King St W corridor approaching KCI */
+    { x: 13102, key: "momArtRoomGlow", text: "🎨 The King St W corridor toward KCI still glows after the bell — Stella's art-room hallway smells like poster paint and floor wax, and every wall in there is next year's canvas." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
