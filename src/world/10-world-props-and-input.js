@@ -1736,9 +1736,15 @@
   function openBake(step) {
     const st = GameAPI.state;
     if (step === 0) {
+      /* round 256: in NYE week the buns get an extra-batch greeting */
+      const nyed = nyeCountdown();
+      const bakeSub = "Warm kitchen, big bowl, and the sticky bun recipe the neighbour gave us. Three steps: mix, bake, glaze!" +
+        (nyed === null ? "" : nyed === 0
+          ? " Extra batch tonight — New Year's Eve is a bun kind of night."
+          : ` New Year's Eve is in ${nyed} day${nyed === 1 ? "" : "s"} — the buns are practising their swirls.`);
       showModal(`<div class="result"><div class="big-emoji">🥣🥮</div>
         <h2>Sticky bun kitchen — 85 Albert St</h2>
-        <p class="mini-sub">Warm kitchen, big bowl, and the sticky bun recipe the neighbour gave us. Three steps: mix, bake, glaze!</p>
+        <p class="mini-sub">${bakeSub}</p>
         <button class="big-btn" id="bake-1">🥣 Step 1 — Mix the dough</button>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Maybe later</button></div>`);
