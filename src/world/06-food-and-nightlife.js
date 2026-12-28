@@ -253,7 +253,7 @@
       <p class="mini-sub">${mortyMeal
         ? (left ? `On the table: <b>${left} of ${mortyMeal.size.pcs}</b> wings — <b>${mortyMeal.sauce}</b>, sauce on the knuckles.` : "On the table: the scraped-clean plate. The napkins say thank you.")
         : "On the table: nothing yet. The twelve sauces are watching."}
-        ${crew.length ? `At the far bench: <b>${crew.join(", ")}</b>.` : "The far bench is empty."}</p>
+        ${crew.length ? `At the far bench: <b>${crew.join(", ")}</b>.` : "The far bench is empty."}${nyeCountdown() !== null ? " New Year's week: the booth is the best seat in the pub — order the famous wings, invite the crew, and watch the countdown roll in through the front windows." : ""}</p>
       ${mortyMeal && left ? `<button class="big-btn" id="morty-eat">🍗 Eat a wing (${mortyMeal.sauce})</button><div style="height:8px"></div>` : ""}
       ${!mortyMeal ? `<button class="big-btn" id="morty-order">🍗 Order the famous wings</button><div style="height:8px"></div>` : ""}
       <button class="big-btn" id="morty-guests">👥 ${crew.length ? "Friends at the booth" : "Invite friends to the booth"}</button>
