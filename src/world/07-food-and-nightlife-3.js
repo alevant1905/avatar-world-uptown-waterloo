@@ -15,6 +15,14 @@
           if (!st.done.abeGames) { st.done.abeGames = true; GameAPI.save(); addCoins(1); }
           toast("🎱 The games corner: pool, darts, foosball, cornhole, crokinole, mini golf and video games. You rack 'em up — the break is always satisfying. +1 🪙");
         } },
+      { x: 470, emoji: "🛝", label: "Flick a frame of crokinole", fn: () => {
+          /* round 89: the games corner's crokinole board — flick, score, defend the centre hole */
+          playTiming({
+            emoji: "🛝", title: "Crokinole at the Games Corner", verb: "Flick",
+            howto: "Flick the disc down the board — land it in the green ring and keep it out of the centre hole!",
+            rounds: 4, per: 1, bonus: 3, speed: 2.0, flag: "abeCrokinole", resultEmoji: "🛝✨",
+          });
+        } },
       { x: 530, emoji: "🍔", label: "Order The Big Abe", fn: () => {
           if (!st.done.abeFood) { st.done.abeFood = true; GameAPI.save(); addCoins(1); }
           toast("🍔 The Big Abe — double smash, American cheese, bacon-onion jam and Abe sauce. Big, messy, and worth every bite. $23.95 with house-cut fries. +1 🪙");
