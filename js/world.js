@@ -5159,6 +5159,11 @@
     { q: "The Original Princess cinema above the old brewery seats…", a: ["177", "250", "96"], ok: 0, fact: "177 seats at 6 Princess St W, est. 1985 — behind the Huether Hotel." },
     { q: "Abraham Erb settled in what would become Waterloo in…", a: ["1786", "1806", "1816"], ok: 1, fact: "Erb settled in 1806; his 1816 mill drew farmers from miles around." },
     { q: "The DAWB opened in 1970 under a different name — the…", a: ["Central Teaching Building", "Faculty Club", "Normal School Annex"], ok: 0, fact: "The Central Teaching Building — five floors, Hawk Shop in the concourse, quiet study rooms 3 to 5." },
+    /* round 170: four more from the repo's established facts */
+    { q: "Starbucks on King St waits at…", a: ["95 King St S, by Willis Way", "109 King St N", "14 King St N"], ok: 0, fact: "Starbucks at 95 King St S where King meets Willis Way — Tim Hortons answers the call at 109 King St N." },
+    { q: "The bus that hums up to the King St bus stop is…", a: ["the No. 20", "the No. 16", "the No. 30"], ok: 0, fact: "The No. 20 — the timetable reads like poetry, and the driver gives a friendly two-beep hello." },
+    { q: "Dr. Sperling keeps office hours in…", a: ["Laurier's Science Building", "the Carnegie Library", "the Huether Hotel"], ok: 0, fact: "The Science Building at 75 University Ave W — the glass atrium, and somewhere upstairs a kettle is always on." },
+    { q: "The backyard at 85 Albert St opens onto…", a: ["Waterloo Park", "the Public Square", "Silver Lake"], ok: 0, fact: "Waterloo Park — and the kidney-shaped pool is right where the grass ends." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
