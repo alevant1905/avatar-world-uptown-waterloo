@@ -2,8 +2,13 @@
           checkHolidayTrophy();
           return;
         }
-        const l = ["🎄 The tree sparks politely. Someone stuck a glowstick in the star once. It stays.", "🎄 Under the tree: three gifts, one bike with training wheels, and a sock for the pup. Priorities.", "🎄 The tree hums faintly festive. It's fine. Probably fine."];
-        toast(l[gardenI % l.length]); gardenI++;
+        /* round 266: in NYE week the tree counts down with the house */
+        if (nyeCountdown() !== null) {
+          toast("🎄 Admiring the tree in New Year's week — every bauble from every year of the street, and someone has hung one fresh ornament for the year that's about to wrap. The glowstick stays. It has tenure.");
+        } else {
+          const l = ["🎄 The tree sparks politely. Someone stuck a glowstick in the star once. It stays.", "🎄 Under the tree: three gifts, one bike with training wheels, and a sock for the pup. Priorities.", "🎄 The tree hums faintly festive. It's fine. Probably fine."];
+          toast(l[gardenI % l.length]); gardenI++;
+        }
       } },
       ...(st.pet ? [{ x: 660, emoji: "🎾", label: "Teach the pup a trick", fn: openTricks }] : []),
       { x: 640, emoji: "🎱", label: "Down to the rec room (basement)", fn: () => goFloor("base") },
