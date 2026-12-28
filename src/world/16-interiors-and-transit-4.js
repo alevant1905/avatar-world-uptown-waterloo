@@ -152,6 +152,10 @@
     if (m === 12 && d === 31) {
       return `<p class="mini-sub">🎆 <b>New Year's Eve — extended service, right now</b></p><p class="tiny">${nye}</p><p class="tiny">And at 6 p.m. the Public Square rink lights up for the countdown — DJ King Kadeem, hot chocolate for the first 100 visitors, and the uptown countdown moves to Crown Bar &amp; Social at 9 p.m.</p>`;
     }
+    /* round 162: New Year's Day — the holiday tables run through Jan 3 */
+    if (m === 1 && d <= 3) {
+      return `<p class="mini-sub">🎆 <b>Happy New Year — holiday service wraps up January 3</b></p><p class="tiny">New Year's Eve had extended service (7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus), and the modified tables across the region run through January 3.</p><p class="tiny">The driver pours the coffee twice. So does the hot-chocolate station at the rink — Winterloo is coming.</p>`;
+    }
     return `<p class="mini-sub">🚌 <b>GRT winter holiday service — Dec 21 – Jan 3</b></p><p class="tiny">Modified tables across the region. ${xmas}</p><p class="tiny">${nye}</p><p class="tiny">Ask the driver — he reads the schedule like sheet music.</p>`;
   }
 
