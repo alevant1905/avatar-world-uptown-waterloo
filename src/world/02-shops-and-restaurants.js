@@ -257,6 +257,15 @@
       { x: 190, emoji: "🫓", label: "Watch the pita made to order", fn: () => {
           toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
         } },
+      { x: 252, emoji: "🫒", label: "Read the Plutus story", fn: () => {
+          /* round 113: the god of abundance by the door */
+          const l = [
+            "🫒 Plutus is the Greek god of abundance and wealth — and the shop's belief is simple: 'the food you eat today is an investment in tomorrow.' Scratch-made, small batches, all day long.",
+            "🫒 The name says it: abundance. Halal meats handled separately, vegetarian items too — abundance with care attached.",
+            "🫒 'An investment in tomorrow' — the sign by the pita station means it: four simple ingredients, no fillers, no preservatives.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "triangle");
+        } },
       { x: 315, emoji: "🍗", label: "Order at the grill", fn: () => {
           if (!st.done.plutusOrder) { st.done.plutusOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
           toast("🥙 You order the <b>Chicken Souvlaki Plate — $21.88</b>: grilled marinated chicken over rice and lemon potatoes with Greek salad, ladolemono and scratch-made tzatziki. The gyro plate ($21.88) is house-ground beef &amp; lamb, crisped fresh. +2 🪙");

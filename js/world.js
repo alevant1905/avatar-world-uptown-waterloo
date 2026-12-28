@@ -1180,6 +1180,15 @@
       { x: 190, emoji: "🫓", label: "Watch the pita made to order", fn: () => {
           toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
         } },
+      { x: 252, emoji: "🫒", label: "Read the Plutus story", fn: () => {
+          /* round 113: the god of abundance by the door */
+          const l = [
+            "🫒 Plutus is the Greek god of abundance and wealth — and the shop's belief is simple: 'the food you eat today is an investment in tomorrow.' Scratch-made, small batches, all day long.",
+            "🫒 The name says it: abundance. Halal meats handled separately, vegetarian items too — abundance with care attached.",
+            "🫒 'An investment in tomorrow' — the sign by the pita station means it: four simple ingredients, no fillers, no preservatives.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "triangle");
+        } },
       { x: 315, emoji: "🍗", label: "Order at the grill", fn: () => {
           if (!st.done.plutusOrder) { st.done.plutusOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
           toast("🥙 You order the <b>Chicken Souvlaki Plate — $21.88</b>: grilled marinated chicken over rice and lemon potatoes with Greek salad, ladolemono and scratch-made tzatziki. The gyro plate ($21.88) is house-ground beef &amp; lamb, crisped fresh. +2 🪙");
@@ -1294,6 +1303,15 @@
         } },
       { x: 320, emoji: "📜", label: "Read the signature board", fn: () => {
           toast("📜 The signatures are postcards from hotel bars: <b>Pho Thoi Trang $18</b> (The Metropole, Hanoi — bourbon, pho spices, nam plaa, Thai basil, bird's eye chili) · <b>Mona Lisa $20</b> (The Bamboo Bar, Bangkok) · <b>Pegu Club $16</b> (Strand Hotel, Yangon — created for the British officers of Burma) · and the Butterfly Pea Flower Martini that turns blue to violet with the lychee sidecar.");
+        } },
+      { x: 385, emoji: "🗺️", label: "Peek at the Map Room", fn: () => {
+          /* round 113: the Map Room upstairs — private parties, reservations in advance */
+          const l = [
+            "🗺️ The Map Room upstairs: private parties and menu consultations in advance — the kind of room where a birthday turns into an event and the cocktails arrive with a story.",
+            "🗺️ 'The Map Room?' — the host points upstairs. Private parties, reserved ahead, and the best view of the kitchen pass from anywhere in the building.",
+            "🗺️ The Map Room keeps its own calendar: engagements, toasts, one table that celebrated a thesis defense. Every map leads to a good night.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle");
         } },
       { x: 450, emoji: "🛋️", label: "Take a booth", fn: () => {
           toast("🛋️ Elegant booths and button-tufted banquettes, seats around 40 — with a well-placed window over the kitchen, and the <b>Map Room</b> upstairs for private parties (reservations &amp; menu consultation in advance). Dinner from 5 p.m.; the bar runs till 1 a.m. Friday &amp; Saturday.");

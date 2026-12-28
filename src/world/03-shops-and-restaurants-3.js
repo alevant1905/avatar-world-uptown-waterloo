@@ -74,6 +74,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 320, emoji: "📜", label: "Read the signature board", fn: () => {
           toast("📜 The signatures are postcards from hotel bars: <b>Pho Thoi Trang $18</b> (The Metropole, Hanoi — bourbon, pho spices, nam plaa, Thai basil, bird's eye chili) · <b>Mona Lisa $20</b> (The Bamboo Bar, Bangkok) · <b>Pegu Club $16</b> (Strand Hotel, Yangon — created for the British officers of Burma) · and the Butterfly Pea Flower Martini that turns blue to violet with the lychee sidecar.");
         } },
+      { x: 385, emoji: "🗺️", label: "Peek at the Map Room", fn: () => {
+          /* round 113: the Map Room upstairs — private parties, reservations in advance */
+          const l = [
+            "🗺️ The Map Room upstairs: private parties and menu consultations in advance — the kind of room where a birthday turns into an event and the cocktails arrive with a story.",
+            "🗺️ 'The Map Room?' — the host points upstairs. Private parties, reserved ahead, and the best view of the kitchen pass from anywhere in the building.",
+            "🗺️ The Map Room keeps its own calendar: engagements, toasts, one table that celebrated a thesis defense. Every map leads to a good night.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle");
+        } },
       { x: 450, emoji: "🛋️", label: "Take a booth", fn: () => {
           toast("🛋️ Elegant booths and button-tufted banquettes, seats around 40 — with a well-placed window over the kitchen, and the <b>Map Room</b> upstairs for private parties (reservations &amp; menu consultation in advance). Dinner from 5 p.m.; the bar runs till 1 a.m. Friday &amp; Saturday.");
         } },
