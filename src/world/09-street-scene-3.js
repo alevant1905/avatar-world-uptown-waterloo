@@ -447,6 +447,17 @@ l="${roof}"/>
     return `${puddles}<g class="camlock"><rect class="rain-dim" width="${SCREEN_W}" height="640" fill="#b3bec8"/><rect class="rain-dim" y="538" width="${SCREEN_W}" height="102" fill="#b9c2ca"/></g>${drops}<g class="camlock"><rect class="flash" width="${SCREEN_W}" height="640" fill="#eaf2ff" opacity="0"/></g>`;
   }
 
+  /* round 287: summer fireflies at night — the park stretch blinks along the treeline */
+  function fireflies() {
+    let s = "";
+    for (let i = 0; i < 30; i++) {
+      const x = 24900 + (i * 479 + 130) % 4900;
+      const y = 350 + (i * i * 37 + i * 91) % 200;
+      s += `<circle class="fly" cx="${x}" cy="${y}" r="${(1 + (i % 3) * 0.4).toFixed(1)}" fill="#ffe9a0" style="animation-delay:-${(((i * 137) % 90) / 10).toFixed(1)}s;animation-duration:${(3.2 + (i % 5) * 0.7).toFixed(1)}s"/>`;
+    }
+    return s;
+  }
+
   /* a few loose leaves on the breeze in the warm months */
   function seasonalPetals() {
     const cols = ["#7f9a45", "#a8a04a", "#5f7f38", "#b98a3a"];
@@ -532,6 +543,7 @@ l="${roof}"/>
       trafficLayer() + seasonalPetals() + daylight() +
       `<g id="snowfall" class="${st.winter ? "" : "off"}">${snowfall()}</g>` +
       `<g id="rain-layer" class="${st.rain ? "" : "off"}">${buildRainLayer()}</g>` +
+      `<g id="firefly-layer" class="${st.night && !st.winter ? "" : "off"}" pointer-events="none">${fireflies()}</g>` +
       vignette(); /* round 285: the grade sits on the very top */
     placeDog();
     lightFigures();

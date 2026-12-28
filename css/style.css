@@ -894,3 +894,12 @@ body { -webkit-tap-highlight-color: transparent; }
 #sky-tint.golden .rays { opacity: .55; }
 #night-layer .tw { animation: twinkle 3.6s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: .95; } 50% { opacity: .2; } }
+/* round 287: summer fireflies over the park stretch — blink and drift on one clock */
+#firefly-layer.off { display: none; }
+#firefly-layer .fly { animation: flydance 4s ease-in-out infinite; }
+@keyframes flydance {
+  0%, 100% { opacity: .05; transform: translate(0, 0); }
+  40% { opacity: .9; }
+  55% { opacity: .45; transform: translate(7px, -9px); }
+  75% { opacity: .8; transform: translate(14px, -18px); }
+}

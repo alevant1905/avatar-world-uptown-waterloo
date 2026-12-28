@@ -6,6 +6,8 @@
     if (wl) wl.classList.toggle("off", !on);
     if (sf) sf.classList.toggle("off", !on);
     if (pt) pt.classList.toggle("off", on);
+    const ff2 = document.querySelector("#firefly-layer"); /* round 287: winter sends the fireflies home */
+    if (ff2) ff2.classList.toggle("off", !(GameAPI.state.night && !on));
     $("#world-svg").classList.toggle("is-winter", on);
     syncSprites(); syncSky(); refreshStreetScene();
     const b = $("#btn-season");
@@ -21,6 +23,8 @@
     syncSky(); refreshStreetScene();
     const rl = document.querySelector("#rain-layer");
     if (rl) rl.classList.toggle("lightning", on && GameAPI.state.rain);
+    const ff = document.querySelector("#firefly-layer"); /* round 287: fireflies only after dark, never in winter */
+    if (ff) ff.classList.toggle("off", !(on && !GameAPI.state.winter));
     const mm = document.querySelector("#minimap");
     if (mm) mm.classList.toggle("dim", on);
     const b = $("#btn-night");
