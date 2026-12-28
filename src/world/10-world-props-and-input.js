@@ -493,6 +493,12 @@
     return days;
   }
 
+  /* round 347: resolution season — New Year's week plus the first days of January, so a pinned resolution stays pinned */
+  function resolutionSeason() {
+    const n = new Date();
+    return n.getFullYear() === 2027 && n.getMonth() === 0 && n.getDate() <= 7;
+  }
+
   /* round 155: the real calendar rings in the new year — once per new year, on January 1st */
   function nyGreetWatch() {
     const st = GameAPI.state;

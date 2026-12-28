@@ -782,7 +782,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
         { x: 375, emoji: "🫙", label: "The rec-room time capsule", fn: openTimeCapsule }, /* round 87 */
-        ...(nyeCountdown() !== null ? [{ x: 412, emoji: "🎯", label: "Pin your New Year's resolution", fn: openResolution }] : []), /* round 346 */
+        ...((nyeCountdown() !== null || resolutionSeason()) ? [{ x: 412, emoji: "🎯", label: "Pin your New Year's resolution", fn: openResolution }] : []), /* round 346, extended round 347 */
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => {
           /* round 259: the cabinet celebrates the countdown too */
           toast(nyeCountdown() !== null

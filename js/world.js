@@ -5167,6 +5167,12 @@
     return days;
   }
 
+  /* round 347: resolution season — New Year's week plus the first days of January, so a pinned resolution stays pinned */
+  function resolutionSeason() {
+    const n = new Date();
+    return n.getFullYear() === 2027 && n.getMonth() === 0 && n.getDate() <= 7;
+  }
+
   /* round 155: the real calendar rings in the new year — once per new year, on January 1st */
   function nyGreetWatch() {
     const st = GameAPI.state;
@@ -7697,7 +7703,7 @@
           beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
         { x: 375, emoji: "🫙", label: "The rec-room time capsule", fn: openTimeCapsule }, /* round 87 */
-        ...(nyeCountdown() !== null ? [{ x: 412, emoji: "🎯", label: "Pin your New Year's resolution", fn: openResolution }] : []), /* round 346 */
+        ...((nyeCountdown() !== null || resolutionSeason()) ? [{ x: 412, emoji: "🎯", label: "Pin your New Year's resolution", fn: openResolution }] : []), /* round 346, extended round 347 */
         { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => {
           /* round 259: the cabinet celebrates the countdown too */
           toast(nyeCountdown() !== null
