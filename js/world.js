@@ -5295,6 +5295,11 @@
     { q: "Rebel Rebel Vinyl & Vintage digs into…", a: ["78 King St N", "88 King St N", "68 King St N"], ok: 0, fact: "78 King St N — records and vintage, with a listening station that never quite stops spinning." },
     { q: "The Roost answers the call at…", a: ["85 King St N", "75 King St N", "95 King St N"], ok: 0, fact: "85 King St N — Daldongnae fires up the grills at 51, and the bagels wait at 35." },
     { q: "The Huether Hotel keeps its bell at…", a: ["59 King St N", "69 King St N", "49 King St N"], ok: 0, fact: "59 King St N — built 1855 on the site of Waterloo's first brewery, and the Jazz Room plays inside." },
+    /* round 217: quiz pool 52 → 56 */
+    { q: "Madras Social opened its doors on…", a: ["September 20, 2026", "January 17, 2026", "April 2, 2026"], ok: 0, fact: "September 20, 2026 at 8 Erb St W — just off King, where the cardamom and cumin drift north up the street." },
+    { q: "Rosie's Burgers opened on King Street South on…", a: ["January 17, 2026", "September 4, 2025", "December 2025"], ok: 0, fact: "January 17, 2026 — smash burgers at 15 King St S, Unit 5, and the smash has been pressing happy since." },
+    { q: "Before it was The Crown, 56 King St N was…", a: ["The Drink Uptown", "The Silver Lake", "Café 1842"], ok: 0, fact: "The Drink Uptown — for years, until September 4, 2025, when over 2,500 students packed the grand-opening weekend for The Crown." },
+    { q: "The Marsland building, home of Loloan Lobby Bar, started life as…", a: ["a bowling alley", "a brewery", "a train station"], ok: 0, fact: "A seven-storey former bowling alley beside the MacGregor Albert heritage district — now home to Suite 509 and its Bali-inspired lobby bar." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
