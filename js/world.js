@@ -4254,6 +4254,9 @@
     /* round 100: the quiet stretch of Albert between the porch and the bus stop — two more */
     { x: 3200, key: "momAlbertMailbox", cond: (st) => !st.winter, text: "📬 The mailboxes on Albert fill up at the same time every evening — a whole street's news arriving together. One is already half-open with a letter from home." },
     { x: 5100, key: "momAlbertGarden", cond: (st) => !st.winter, text: "🌷 An Albert Street front garden leans over the picket fence, sunflowers turning to follow you down the sidewalk. Polite, but persistent. You wave back." },
+    /* round 105: the two biggest remaining gaps on King Street */
+    { x: 13500, key: "momHerbWindow", text: "🪟 A King Street window slides open and someone waters the herbs on the sill. The whole street smells like basil for exactly one minute. Worth the wait." },
+    { x: 17500, key: "momLeafSkate", cond: (st) => !st.winter, text: "🍂 A gust on King St S flips a leaf across the sidewalk like a tiny skateboard. It lands a perfect 360 and stays down. Show-off." },
   ];
 
   function momentsWatch() {
