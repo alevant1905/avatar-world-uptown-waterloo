@@ -737,12 +737,25 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
         } },
       { x: 425, emoji: "🍽️", label: "Set the table for dinner", fn: () => {
           /* round 97: the dining middle of the open concept */
+          /* round 265: in NYE week it's the big table */
+          if (nyeCountdown() !== null) {
+            toast("🍽️ You set the table for dinner at number 85 — in New Year's week it's the big table: good napkins, the fancy glasses, and a seat kept warm for whoever grabs the good chair first.");
+            beep(440, 0.07, "triangle");
+            return;
+          }
           const l = ["🍽️ You set the table for dinner at number 85: plates, forks, and the good napkins — someone's birthday is coming.", "🍽️ The dining table is the open-concept middle ground: kitchen talk on one side, living-room laughs on the other.", "🍽️ You wipe the table. Someone left a ketchup map of the street. You fold it nicely."];
           toast(l[gardenI % l.length]); gardenI++;
           beep(440, 0.07, "triangle");
         } },
       { x: 517, emoji: "🛋️", label: "Sink into the living-room couch", fn: () => {
           /* round 97: the living side of the open concept */
+          /* round 265: NYE week claims the perfect middle cushion */
+          if (nyeCountdown() !== null) {
+            toast("🛋️ The living-room couch in New Year's week: blankets deployed, the perfect middle cushion claimed, and the countdown plan on the coffee table — rink at 6 or stay-home cozy. Both are winning options.");
+            heartBurst(inside.px, IFEET - 120);
+            beep(330, 0.09, "sine");
+            return;
+          }
           const l = ["🛋️ The living-room couch at 85 Albert: one cushion permanently cold, one permanently warm, and the perfect one in the middle.", "🛋️ You sink in. The couch agrees with your decision to stay.", "🛋️ Blanket-fort inventory: two blankets, one couch cushion, and the pup supervising."];
           toast(l[gardenI % l.length]); gardenI++;
           heartBurst(inside.px, IFEET - 120);
@@ -754,6 +767,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           st.done.fridgeSnack = true; GameAPI.save();
           addCoins(1);
           toast("🧊 You open the fridge: lemonade, leftovers — and a shiny coin taped inside by the neighbour's prankster kid. +1 🪙");
+        } else if (nyeCountdown() !== null) {
+          /* round 265: NYE fridge — the coin already paid, now it's party prep */
+          toast("🧊 The kitchen fridge in New Year's week: lemonade, garden veg, tomorrow's sticky bun — and the party tray on shelves two, fully labelled. The neighbour's prankster kid has declared a truce until January 1st.");
         } else {
           toast("🧊 The fridge is stocked: lemonade, garden veg, and tomorrow's sticky bun.");
         }
