@@ -2028,6 +2028,14 @@
           if (!st.done.carnegieCards) { st.done.carnegieCards = true; GameAPI.save(); addCoins(1); }
           toast("🗂️ Every book in Waterloo on index cards — pull a drawer, read the card, find the shelf. No screens, no fines, just the small brass handles. +1 🪙");
         } },
+      { x: 360, emoji: "💡", label: "Read under the banker's lamp", fn: () => {
+          if (!st.done.carnegieLamp) { st.done.carnegieLamp = true; GameAPI.save(); addCoins(1); toast("💡 Green glass, brass stem, warm pool of light — the banker's lamp is the 1905 reading room's favourite sentence, and you just read it. +1 🪙"); }
+          else {
+            const l = ["💡 You tilt the shade; the light pools again. Some traditions are just good lighting.", "💡 The lamp hums its one note. Nobody minds — it's the quietest band in Waterloo."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          beep(660, 0.05, "sine"); beep(524, 0.08, "sine", 0.05, 0.07);
+        } },
       { x: 420, emoji: "🪟", label: "Study the stained glass", fn: () => {
           if (!st.done.carnegieGlass) { st.done.carnegieGlass = true; GameAPI.save(); addCoins(1); }
           toast("🪟 The stained-glass window east of the door — red, gold, blue and green, exactly where Charles Moogk designed it. At dusk it throws colour across the reading room floor. +1 🪙");
