@@ -1115,6 +1115,15 @@
       { x: 460, emoji: "📺", label: "Take in the social vibes", fn: () => {
           toast("📺 8–10 p.m. is social vibes: food, drinks, games and music in a relaxed room, with a weekly rotating DJ setting the tone. This is the student bar Waterloo said it was waiting for.");
         } },
+      { x: 520, emoji: "🎓", label: "Ask about opening weekend", fn: () => {
+        /* round 233: the rebrand's big night, between the social room and the DJ board */
+        const l = [
+          "🎓 September 4, 2025: The Drink Uptown closed and The Crown reopened — over 2,500 students packed the grand-opening weekend. The rebrand stuck.",
+          "🎓 You ask about opening night: September 4, 2025 — 2,500+ students through the doors that first weekend, and the dance floor has been busy ever since.",
+          "🎓 'The Crown?' — the room that was The Drink Uptown, reopened September 4, 2025 with more seating upstairs and a bigger dance floor. Waterloo answered all at once.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 580, emoji: "🎧", label: "Check the DJ lineup", fn: () => {
           if (!st.done.crownDJ) { st.done.crownDJ = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("🎧 THE WEEKLY every Friday with DJ T-Smoove &amp; Isaac; Saturday Social with DJ Whiteout; and on December 31, NYE 2026 — doors 9 p.m., 19+, DJ Whiteout &amp; DJ T-Smoove all night. +1 🪙");
