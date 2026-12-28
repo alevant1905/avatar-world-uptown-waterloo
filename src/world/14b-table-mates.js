@@ -862,6 +862,8 @@ function tableWatch(id) {
   if (st.winter) pool.push("Snow comes down soft over the rooftops — the whole street looks like a postcard signed 'Uptown'.");
   if (st.rain) pool.push("Rain streaks the window — the best excuse ever invented for staying another hour.");
   if (st.night) pool.push("The lamps come on down King Street one by one — this corner of the two-top is the best seat in the house.");
+  /* round 341: New Year's week — the window reports the countdown too */
+  if (nyeCountdown() !== null) pool.push("New Year's week from the two-top: uptown is twinkling, the Square is getting its last tidy, and every table in town suddenly wants this one.");
   const line = pool[tableWatchN % pool.length];
   tableWatchN++;
   toast(`👀 From the two-top: ${line}`);
