@@ -6761,6 +6761,37 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* round 82: the trailer reel — three coming attractions before the feature, pure Uptown fiction */
+  function watchTrailerReel() {
+    const st = GameAPI.state;
+    const first = !st.done.trailerReel;
+    if (first) { st.done.trailerReel = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+    const frames = [
+      { icon: "🌊", t: "COASTAL", s: "One wave. One summer. One very determined seagull." },
+      { icon: "🌾", t: "THE MILL", s: "A period drama about flour, fate and a very old stone." },
+      { icon: "🚈", t: "NIGHT SHIFT", s: "The last train out of Uptown. Nothing gets off without a story." },
+    ];
+    const strip = frames.map((f, i) => `
+      <g transform="translate(${8 + i * 102}, 10)">
+        <rect width="94" height="74" rx="6" fill="#241a38" stroke="#3a2c5e" stroke-width="2"/>
+        <text x="47" y="30" text-anchor="middle" font-size="16">${f.icon}</text>
+        <text x="47" y="48" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#ffd166">${f.t}</text>
+        <text x="47" y="62" text-anchor="middle" font-family="Arial" font-size="6" fill="#f2d9c8">${f.s.slice(0, 30)}</text>
+      </g>`).join("");
+    showModal(`<div class="result"><div class="big-emoji">🎞️✨</div>
+      <h2>The trailer reel — coming attractions</h2>
+      <svg viewBox="0 0 320 118" style="width:100%;max-width:340px;display:block;margin:8px auto">
+        <rect width="320" height="118" rx="8" fill="#14101c"/>
+        ${Array.from({ length: 8 }, (_, i) => `<rect x="${6 + i * 40}" y="2" width="10" height="7" rx="2" fill="#3a2c5e"/><rect x="${6 + i * 40}" y="109" width="10" height="7" rx="2" fill="#3a2c5e"/>`).join("")}
+        ${strip}
+      </svg>
+      <p class="mini-sub">${first ? "The lights drop a shade. The reel threads itself. Three coming attractions, and the crowd leans in." : "The reel rolls again — same three, same sparkle. The crowd pretends to be surprised."}</p>
+      <p class="tiny">🎬 Fictional coming attractions, projected with love — the real reel changes with tonight's listings.</p>
+      ${first ? '<p class="payout">+1 🪙 — the projectionist counts you as one of the faithful.</p>' : ""}
+      <button class="big-btn" id="rok">Roll the real feature.</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
+  }
+
   /* round 80: your ticket, your show — tonight's real listing, row F centre */
   function watchTonight() {
     const st = GameAPI.state;
@@ -6811,6 +6842,7 @@
         toast(`🎬 Tonight at the Twin: ${tonight}. The bulbs blink twice — showtime's in an hour.`);
         beep(440, 0.06, "triangle"); beep(554, 0.08, "sine", 0.04, 0.07);
       }),
+      spot(407, "🎞️", "Watch the trailer reel", watchTrailerReel),
       spot(360, "🎥", "Peep into Theatre 1", () => {
         let films = [];
         try { films = (princessData.today && princessData.today.twin && princessData.today.twin.films) || []; } catch (e) { /* default stands */ }
