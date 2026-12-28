@@ -497,9 +497,12 @@
       <div style="height:8px"></div>
       <button class="big-btn" id="ch-projects">🏗️ See the Neighbourhood Projects board</button>
       <div style="height:8px"></div>
+      <button class="big-btn" id="ch-note">✉️ Drop a note in the suggestion box</button>
+      <div style="height:8px"></div>
       <button class="big-btn" id="rok">Just admiring the doors</button></div>`);
     $("#in-ch").addEventListener("click", () => enterInterior("cityhall"));
     $("#ch-projects").addEventListener("click", openProjects); /* prompt 10 */
+    $("#ch-note").addEventListener("click", openCivicNote); /* round 79 */
     $("#ch-agenda").addEventListener("click", () => {
       const items = [
         "🗳️ Item 1: extend the fountain's night lights through the summer concert season.",
@@ -524,6 +527,41 @@
       }
     });
     $("#rok").addEventListener("click", closeModal);
+  }
+
+  /* ---------------- round 79: the civic suggestion box — council meets Mondays, and it reads ---------------- */
+  const CIVIC_REACTIONS = [
+    "📋 The clerk stamps your note: 'Received with thanks — tabled at Monday's council.'",
+    "📋 Your note goes up beside the fountain-lights item. Council reads it with the good pens.",
+    "📋 The suggestion box hums approvingly. Somewhere in the gallery, a motion is seconded.",
+    "📋 Your note is pinned beside the agenda: 'Community voice — noted, cherished, actioned eventually.'",
+  ];
+  let civicI = 0;
+  function openCivicNote() {
+    const st = GameAPI.state;
+    if (!st.civicNotes) st.civicNotes = [];
+    const recent = st.civicNotes.slice(-3).reverse()
+      .map((n) => `<p class="tiny" style="margin:4px 0;text-align:left">✉️ "${pcEsc(n.text)}" <span class="mini-sub">— tabled ${pcEsc(n.day)}</span></p>`).join("");
+    showModal(`<div class="result"><div class="big-emoji">✉️🏛️</div>
+      <h2>The Civic Suggestion Box</h2>
+      <p class="mini-sub">Council meets most Mondays and every meeting is open to everyone — opinions about benches included. One note at a time, one hundred characters or fewer.</p>
+      <textarea id="cvmsg" rows="3" maxlength="100" placeholder="Uptown, in one hundred characters or fewer..." style="width:100%;box-sizing:border-box;border-radius:8px;padding:8px;font:inherit;text-align:left"></textarea>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="cvgo">📮 Drop it in</button>
+      ${recent ? `<div style="height:10px"></div><p class="mini-sub" style="margin:0 0 2px">Recently tabled:</p>${recent}` : ""}
+      <div style="height:10px"></div>
+      <button class="big-btn" id="cvback">← Back to City Hall</button></div>`);
+    $("#cvgo").addEventListener("click", () => {
+      const msg = ($("#cvmsg").value || "").trim();
+      if (!msg) { toast("✉️ The box waits for words — write your note first!"); return; }
+      st.civicNotes.push({ text: msg.slice(0, 100), day: new Date().toLocaleDateString() });
+      if (st.civicNotes.length > 5) st.civicNotes.shift();
+      GameAPI.save(); sfx.hit();
+      const line = CIVIC_REACTIONS[civicI % CIVIC_REACTIONS.length]; civicI++;
+      closeModal();
+      toast(`${line} Your note: "${st.civicNotes[st.civicNotes.length - 1].text}"`);
+    });
+    $("#cvback").addEventListener("click", openCityHall);
   }
 
   function cityhallHotspots() {

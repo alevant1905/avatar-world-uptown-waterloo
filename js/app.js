@@ -59,6 +59,7 @@ const DEFAULT_STATE = {
   sentPostcards: {}, /* round 68: postcard id → the message you wrote on the back */
   outfits: [], /* round 77: up to three saved looks — { look: {...} } snapshots */
   muralStrokes: [], /* round 78: your brushstrokes on the Laurel mural practice wall — { x, y, c } */
+  civicNotes: [], /* round 79: notes dropped in the City Hall suggestion box — { text, day } */
 };
 
 let state = { ...DEFAULT_STATE };
