@@ -2760,6 +2760,14 @@
           if (!st.done.mortyBar) { st.done.mortyBar = true; GameAPI.save(); addCoins(1); }
           toast("📺 Sports on the TVs, beer singles from $3.99, and a loud-casual room that's good for groups. This is what a neighbourhood pub is for. +1 🪙");
         } },
+      { x: 517, emoji: "🍟", label: "Eye the pub-favourite sides", fn: () => {
+          if (!st.done.mortySides) { st.done.mortySides = true; GameAPI.save(); addCoins(1); toast("🍟 The sides board: All Dressed Fries $14.99, Spinach Dip $16.99, Traditional Poutine $12.99 — the table that shares everything, in fry form. +1 🪙"); }
+          else {
+            const l = ["🍟 All Dressed means everything, and everything means you should have ordered extra napkins.", "🍟 The spinach dip arrives with chips enough to build a neighbourhood. It does."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          sfx.buy();
+        } },
       { x: 590, emoji: "🍲", label: "Order Mom's home-made chilli", fn: () => {
           if (!st.done.mortyEats) { st.done.mortyEats = true; GameAPI.save(); addCoins(1); }
           toast("🍲 Mom's Home-made Chilli $18.99 — beef, beans, corn, peppers and onions stewed hearty, with cheesy garlic bread and tortilla chips. Plus panzerotti and the 10 oz Morty Burger. +1 🪙");
