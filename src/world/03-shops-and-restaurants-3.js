@@ -26,6 +26,12 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
         } },
       { x: 385, emoji: "🪞", label: "Study yourself in the mirror", fn: () => {
           /* round 108: the barber-chair mirror — the look before the cut */
+          /* round 308: New Year's week — the mirror agrees on one last look */
+          if (nyeCountdown() !== null) {
+            toast("🪞 New Year's week in the Long Haul mirror: no judgement, only angles — and the mirror has one suggestion for the countdown: a fresh cut, because every year deserves a good chair.");
+            beep(523, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🪞 The mirror over the chair: you, pre-cut, full of potential. Frank nods once. 'We'll work with that.' It's the highest praise in the shop.",
             "🪞 Every chair has a mirror, because a good cut is a conversation — and the mirror listens in. You wave. The reflection waves back, sharper.",

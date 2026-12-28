@@ -877,9 +877,16 @@
     return [
       ifDoor("Step back onto King St N"),
       { x: 150, emoji: "🎧", label: "Drop the needle at the listening station", fn: () => {
-          toast("🎧 The turntable spins and the room fills with wax — heads down, no talking, just the groove.");
+        /* round 308: New Year's week — the listening station picks the last spin of the year */
+        if (nyeCountdown() !== null) {
+          toast("🎧 New Year's week at the listening station: the turntable spins and the room fills with wax — the crew's pick for the last spin of the year, heads down, no talking, just the groove.");
           playRiff([392, 494, 587, 494, 659, 587, 494, 392]);
           heartBurst(inside.px, IFEET - 130);
+          return;
+        }
+        toast("🎧 The turntable spins and the room fills with wax — heads down, no talking, just the groove.");
+        playRiff([392, 494, 587, 494, 659, 587, 494, 392]);
+        heartBurst(inside.px, IFEET - 130);
         } },
       { x: 235, emoji: "🎵", label: "Request a record at the turntable", fn: openRebelRequest }, /* round 94 */
       { x: 320, emoji: "📦", label: "Dig in the crates", fn: () => {

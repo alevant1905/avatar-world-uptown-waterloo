@@ -336,7 +336,12 @@
     return [
       ifDoor("Step back onto King St N"),
       { x: 190, emoji: "🫓", label: "Watch the pita made to order", fn: () => {
-          toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
+        /* round 308: New Year's week — the pita counter folds one more */
+        if (nyeCountdown() !== null) {
+          toast("🫓 New Year's week at Plutus: the pita made to order with only four simple ingredients, the spanakopita hand-folded this morning — and the catering desk is already thinking about every gathering uptown is planning for the New Year.");
+          return;
+        }
+        toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
         } },
       { x: 252, emoji: "🫒", label: "Read the Plutus story", fn: () => {
           /* round 113: the god of abundance by the door */

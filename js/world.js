@@ -877,9 +877,16 @@
     return [
       ifDoor("Step back onto King St N"),
       { x: 150, emoji: "🎧", label: "Drop the needle at the listening station", fn: () => {
-          toast("🎧 The turntable spins and the room fills with wax — heads down, no talking, just the groove.");
+        /* round 308: New Year's week — the listening station picks the last spin of the year */
+        if (nyeCountdown() !== null) {
+          toast("🎧 New Year's week at the listening station: the turntable spins and the room fills with wax — the crew's pick for the last spin of the year, heads down, no talking, just the groove.");
           playRiff([392, 494, 587, 494, 659, 587, 494, 392]);
           heartBurst(inside.px, IFEET - 130);
+          return;
+        }
+        toast("🎧 The turntable spins and the room fills with wax — heads down, no talking, just the groove.");
+        playRiff([392, 494, 587, 494, 659, 587, 494, 392]);
+        heartBurst(inside.px, IFEET - 130);
         } },
       { x: 235, emoji: "🎵", label: "Request a record at the turntable", fn: openRebelRequest }, /* round 94 */
       { x: 320, emoji: "📦", label: "Dig in the crates", fn: () => {
@@ -1277,7 +1284,12 @@
     return [
       ifDoor("Step back onto King St N"),
       { x: 190, emoji: "🫓", label: "Watch the pita made to order", fn: () => {
-          toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
+        /* round 308: New Year's week — the pita counter folds one more */
+        if (nyeCountdown() !== null) {
+          toast("🫓 New Year's week at Plutus: the pita made to order with only four simple ingredients, the spanakopita hand-folded this morning — and the catering desk is already thinking about every gathering uptown is planning for the New Year.");
+          return;
+        }
+        toast("🫓 The pita is made to order with only <b>four simple ingredients</b> — no fillers, no preservatives, no shortcuts — and the spanakopita was hand-folded this morning. Every plate, bowl, wrap and snack box meets the Plutus standard.");
         } },
       { x: 252, emoji: "🫒", label: "Read the Plutus story", fn: () => {
           /* round 113: the god of abundance by the door */
@@ -1373,6 +1385,12 @@
         } },
       { x: 385, emoji: "🪞", label: "Study yourself in the mirror", fn: () => {
           /* round 108: the barber-chair mirror — the look before the cut */
+          /* round 308: New Year's week — the mirror agrees on one last look */
+          if (nyeCountdown() !== null) {
+            toast("🪞 New Year's week in the Long Haul mirror: no judgement, only angles — and the mirror has one suggestion for the countdown: a fresh cut, because every year deserves a good chair.");
+            beep(523, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🪞 The mirror over the chair: you, pre-cut, full of potential. Frank nods once. 'We'll work with that.' It's the highest praise in the shop.",
             "🪞 Every chair has a mirror, because a good cut is a conversation — and the mirror listens in. You wave. The reflection waves back, sharper.",
