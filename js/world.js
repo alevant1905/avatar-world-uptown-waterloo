@@ -1349,6 +1349,15 @@
       { x: 560, emoji: "🪒", label: "Book the luxury face shave", fn: () => {
           toast("🪒 The <b>luxury face shave</b>: hot towel, neck shave, straight razor — “It was healing. My mind is blown… months of stress had melted away.” Reviewers also swear by the hot towel &amp; neck shave that comes with the cut. Worth every penny, they say.");
         } },
+      { x: 625, emoji: "✂️", label: "Ask about the shave menu", fn: () => {
+        /* round 237: the two edges, between the luxury shave and the house rules */
+        const l = [
+          "✂️ Two ways to put an edge on it: the classic shave and the luxury face shave — hot towel, neck shave, straight razor. Reviewers say months of stress just melt away.",
+          "✂️ You ask about the shave menu: classic and luxury — the luxury one brings the hot towel, the neck shave and the straight razor, and a review that says 'my mind is blown.'",
+          "✂️ 'Shave or trim?' — both, done properly: traditional cuts, classic shaves, and a luxury face shave reviewers call healing.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle"); beep(700, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 690, emoji: "📜", label: "Read the house rules", fn: () => {
           toast("📜 The house rules, by the door: walk-ins welcome, appointments guaranteed, clean hair for your appointment (hygiene matters here), phones on silent so everyone gets the full experience, cash and card both accepted — and a 6-hour courtesy notice for cancellations. Tips: cash is king.");
         } },
