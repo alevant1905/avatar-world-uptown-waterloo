@@ -1088,6 +1088,11 @@
     { q: "The sign over Loloan Lobby Bar says 'Ingat' — it means…", a: ["Take care", "Come back soon", "One more round"], ok: 0, fact: "Ingat — take care. The kitchen translates it as: stay another hour." },
     { q: "A trim at The Long Haul Barber Co. happens at…", a: ["26 Regina St N", "10 Regina St N", "32 King St N"], ok: 0, fact: "26 Regina St N — near the King & Regina corner, where the community board keeps its latest story." },
     { q: "The Silver Lake plaque calls Waterloo Park…", a: ["the jewel of the city", "the crown of King Street", "the mill's backyard"], ok: 0, fact: "The jewel of the city — boardwalk, accessible playground, and a splash pad in summer." },
+    /* round 189: four more from the repo's established facts */
+    { q: "Madras Social keeps its doors at…", a: ["51 King St N", "8 Erb St W, just off King", "85 King St N"], ok: 1, fact: "8 Erb St W — just off King, where the cardamom and cumin drift north up the street." },
+    { q: "Words Worth Books is at…", a: ["96 King St S", "96 King St N", "26 Regina St N"], ok: 0, fact: "96 King St S — and the bench outside always has a book left open to the best page." },
+    { q: "The old Button Factory's arts wall shows…", a: ["stamped brass buttons", "a button quilt", "giant painted buttons"], ok: 2, fact: "Giant painted buttons where real ones used to be stamped — Uptown keeps making things, just prettier ones now." },
+    { q: "Inside the DAWB, the Hawk Shop lives in the…", a: ["concourse", "atrium", "third floor"], ok: 0, fact: "The concourse — with quiet study rooms waiting on floors 3 to 5." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
