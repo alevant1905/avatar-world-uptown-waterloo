@@ -12,6 +12,15 @@
           toast("🍸 Old Fashioned $12 · Espresso Martini $14 · Negroni $13 · Aperol Spritz $11 · Whiskey Sour $13 — and tonight's off-menu creations, if you ask the bartender nicely. +1 🪙");
           beep(587, 0.06, "triangle"); beep(740, 0.08, "triangle", 0.05, 0.09);
         } },
+      { x: 310, emoji: "🪺", label: "Ask what the name means", fn: () => {
+        /* round 225: the name's quiet work, between the cocktail board and the bar */
+        const l = [
+          "🪺 The name does its work quietly: a roost is where you land, rest, and gather before the night goes on. 'Casual but a little elevated' — that's the whole philosophy, right there.",
+          "🪺 You ask about the name. 'A place to Rest,' comes the answer — no pretense, just a good pour, and the whole uptown night block says thanks.",
+          "🪺 The house was banked into its hill in 1871 and it still holds the night easy. Land, settle, order one more. The hill outside keeps watch.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(494, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 385, emoji: "🍹", label: "Chat with Jimmy & Terry at the bar", fn: () => {
           if (!st.done.roostBar) { st.done.roostBar = true; GameAPI.save(); addCoins(1); }
           toast("🍹 Jimmy & Terry — the guys behind the Roost — pour without the pretense: 'casual but a little elevated.' A place to Rest, and the whole uptown night block says thanks. +1 🪙");
