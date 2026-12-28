@@ -3794,8 +3794,13 @@
     const left = gifts.filter((g) => !st.done[g.key]);
     /* round 270: in NYE week the market stalls wave you on toward the countdown */
     const nyeNote = nyeCountdown() !== null ? " New Year's week, everyone — wrap fast, the countdown starts at 6." : "";
+    /* round 349: the Winterloo bridge — Jan 1–23, 2027, the stalls look ahead to the festival */
+    const wloo = winterlooCountdown();
+    const wlooNote = wloo === null ? "" : wloo === 0
+      ? " Today is Winterloo — the stalls are part of it, uptown-wide."
+      : ` Winterloo 2027 is in ${wloo} day${wloo === 1 ? "" : "s"} — the stalls are already looking ahead to Saturday, uptown-wide.`;
     showModal(`<h2>🎁 Holiday Market — Willis Way</h2>
-      <p class="mini-sub">${left.length ? "Wrap a gift for someone who brought Uptown a little sparkle this year. Everyone says thank you in coin." + nyeNote : "Every gift is wrapped and delivered — the whole street is glowing. Literal light strings, actually." + nyeNote}</p>
+      <p class="mini-sub">${left.length ? "Wrap a gift for someone who brought Uptown a little sparkle this year. Everyone says thank you in coin." + nyeNote + wlooNote : "Every gift is wrapped and delivered — the whole street is glowing. Literal light strings, actually." + nyeNote + wlooNote}</p>
       ${left.map((g) => `<button class="big-btn" data-gift="${g.key}">${g.icon} Gift ${g.who}</button>`).join("")}
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Back to the street</button>`);
