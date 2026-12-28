@@ -861,7 +861,7 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt, duckrock: openDuckRock, fortune: openFortune });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt, duckrock: openDuckRock, fortune: openFortune, uptownquiz: openQuiz }); /* round 156: the quiz board */
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
@@ -1005,6 +1005,81 @@
       $("#rok").addEventListener("click", closeModal);
       beep(587, 0.07, "sine"); beep(880, 0.1, "sine", 0.05, 0.1);
     });
+  }
+
+  /* ---------------- round 156: the Uptown Quiz Board — three questions a day ---------------- */
+  /* every fact here is already established elsewhere in the game */
+  const QUIZ_POOL = [
+    { q: "The Carnegie Library on Albert St was built in…", a: ["1905", "1885", "1925"], ok: 0, fact: "Built 1905 — Moogk stained glass inside, Habitat for Humanity Canada's head office since 1990." },
+    { q: "The Abraham Erb Grist Mill dates from…", a: ["1796", "1816", "1836"], ok: 1, fact: "Est. 1816 — the replica at the mill creek turns the same water in 1997." },
+    { q: "Morty's Pub has been serving Waterloo's best wings since…", a: ["1981", "1994", "2000"], ok: 0, fact: "Morty Taylor opened in 1981; the pub moved to 272 King St N on July 27, 2000." },
+    { q: "Four All ice cream is made with milk from…", a: ["Holstein cows", "Jersey cows", "Guernsey cows"], ok: 2, fact: "Guernsey milk — its protein is typically better tolerated by folks with milk sensitivities." },
+    { q: "The Huether Hotel was built in…", a: ["1855", "1842", "1880"], ok: 0, fact: "Built 1855 with additions in 1870 and 1880 — on the site of Waterloo's first brewery." },
+    { q: "Waterloo's first brewery — the Lion Brewery — was founded in…", a: ["1826", "1842", "1856"], ok: 1, fact: "Brewer Wilhelm Rebscher bought the land in 1842; Café 1842 is named for it." },
+    { q: "The 1820 Log Schoolhouse in Waterloo Park dates from…", a: ["the 1820s", "the 1850s", "the 1790s"], ok: 0, fact: "Older than King Street itself — the name is on the door." },
+    { q: "Winterloo 2027 lands on…", a: ["January 10", "January 23", "February 1"], ok: 1, fact: "Saturday, January 23, 2027 — uptown-wide." },
+    { q: "The New Year's Eve rink celebration runs…", a: ["6–9 p.m.", "noon–4 p.m.", "8–11 p.m."], ok: 0, fact: "December 31, 6–9 p.m. at the Waterloo Public Square rink — then the countdown moves to Crown Bar at 9." },
+    { q: "The DJ at the Public Square NYE countdown is…", a: ["DJ Whiteout", "King Kadeem", "DJ T-Smoove"], ok: 1, fact: "King Kadeem on the ice; Whiteout & T-Smoove hold down Crown Bar & Social." },
+    { q: "The stained glass inside the Carnegie is by…", a: ["The Moogk family", "The Gelley studio", "The Dunn workshop"], ok: 0, fact: "Moogk stained glass — it still holds the light over Albert St." },
+    { q: "Since 1990, the Carnegie has been head office for…", a: ["Habitat for Humanity Canada", "The Salvation Army", "Special Olympics"], ok: 0, fact: "Habitat for Humanity Canada — the library story and the charity story share one address." },
+  ];
+  function openQuiz() {
+    const st = GameAPI.state;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    const seed = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); /* day of the year */
+    const rec = typeof st.quizDay === "string" && st.quizDay.startsWith(today + "|") ? +st.quizDay.split("|")[1] : null;
+    if (rec !== null) {
+      showModal(`<div class="result"><div class="big-emoji">❓📌</div>
+        <h2>The Uptown Quiz Board</h2>
+        <p class="mini-sub">Today's board is chalked up: you scored <b>${rec}/3</b>. The chalk gets wiped every midnight — come back tomorrow for three new questions about the town you live in.</p>
+        <button class="big-btn" id="rok">See you tomorrow</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
+    const qs = [0, 1, 2].map((i) => QUIZ_POOL[(seed * 5 + i * 3) % QUIZ_POOL.length]);
+    let qi = 0, score = 0;
+    const showQ = () => {
+      const q = qs[qi];
+      const rot = (seed + qi) % 3; /* the right answer moves every day, and every question */
+      const order = [0, 1, 2].map((p) => (p + rot) % 3);
+      const okPos = order.indexOf(q.ok);
+      showModal(`<div class="result"><div class="big-emoji">❓</div>
+        <h2>Uptown Quiz — question ${qi + 1} of 3</h2>
+        <p class="mini-sub"><b>${q.q}</b></p>
+        ${order.map((orig, p) => `<button class="big-btn quiz-a" data-i="${p}">${q.a[orig]}</button><div style="height:6px"></div>`).join("")}
+        <p class="tiny">+1 🪙 a right answer — and every answer comes with the story behind it.</p></div>`);
+      document.querySelectorAll(".quiz-a").forEach((b) => b.addEventListener("click", () => {
+        const right = +b.dataset.i === okPos;
+        if (right) score++;
+        qi++;
+        if (qi < 3) {
+          showModal(`<div class="result"><div class="big-emoji">${right ? "✅" : "❌"}</div>
+            <h2>${right ? "Right you are!" : "Not quite —"}</h2>
+            <p>${q.fact}</p>
+            <button class="big-btn" id="quiz-next">Question ${qi + 1} of 3 →</button></div>`);
+          $("#quiz-next").addEventListener("click", showQ);
+        } else {
+          st.quizDay = today + "|" + score;
+          if (score > 0) addCoins(score);
+          GameAPI.save();
+          showModal(`<div class="result"><div class="big-emoji">📌❓</div>
+            <h2>Board's chalked: ${score}/3</h2>
+            <p>${score === 3 ? "Three for three — you know this town like a local who reads every plaque." : score === 0 ? "Zero for three — but every answer above is a reason to walk King Street again." : "Solid work — Uptown knowledge, one plaque at a time."}</p>
+            <p class="mini-sub">The chalk gets wiped at midnight. Three new questions tomorrow.</p>
+            <button class="big-btn" id="rok">Back to the street</button></div>`);
+          $("#rok").addEventListener("click", closeModal);
+        }
+      }));
+    };
+    showModal(`<div class="result"><div class="big-emoji">❓📌</div>
+      <h2>The Uptown Quiz Board</h2>
+      <p class="mini-sub">Three questions a day about the town you're standing in — every fact is real, and every answer tells the story behind it. One board a day; the chalk gets wiped at midnight.</p>
+      <button class="big-btn" id="quiz-go">Chalk me up →</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Just browsing</button></div>`);
+    $("#quiz-go").addEventListener("click", showQ);
+    $("#rok").addEventListener("click", closeModal);
   }
 
   /* ---------------- round 139: rock-paper-scissors with the Silver Lake duck ---------------- */

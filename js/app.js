@@ -59,6 +59,7 @@ const DEFAULT_STATE = {
   duckDay: "",   /* round 139: rock-paper-scissors with the Lake Duck — "date|outcome" of today's matchup */
   fortuneDay: "", /* round 140: Madame Maple's Uptown fortune — the day it was last read */
   luckyDay: "",   /* round 141: The Lucky Three — wheel + duck + fortune in one day, once per day */
+  quizDay: "",   /* round 156: the Uptown Quiz Board — "date|score" of today's three questions */
   wplBag: [],    // round 92: Waterloo Public Library borrowing bag
   tableSeat: null, /* prompt 17: sharing a two-top — { room, mate } or null */
   sentPostcards: {}, /* round 68: postcard id → the message you wrote on the back */
