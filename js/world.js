@@ -5471,6 +5471,11 @@
     { q: "The Old Post Office at 35 King St N dates from…", a: ["1913", "1893", "1933"], ok: 0, fact: "1913 — it shares the number 35 block with Poppy's Bagel and the Old Firehall, and keeps its century quietly." },
     { q: "Beertown, Piper Arms and Nougat Bakery all call ___ home", a: ["75 King St S", "25 King St S", "175 King St S"], ok: 0, fact: "75 King St S — three uptown favourites at one address, next to Lee & Me Boutique (entrance via Willis Way)." },
     { q: "The pub holding down 100 King St S is…", a: ["the Duke of Wellington", "The Drink", "McCabe's"], ok: 0, fact: "The Duke of Wellington at 100 King St S — between Words Worth Books at 96 and Pilot Coffee at 114." },
+    /* round 267: quiz pool 76 → 80 */
+    { q: "Stacked Burger & Chicken and Jersey Mike's joined uptown in 2026 on…", a: ["King St N", "King St S", "Regina St N"], ok: 0, fact: "Two of uptown's 2026 newcomers, both on King St N — the North End's burger dose, doubled." },
+    { q: "Fire Wheels BBQ is listed among uptown's…", a: ["2026 newcomers", "1975 drive-ins", "summer food-truck roster"], ok: 0, fact: "The 2026 newcomers list — alongside Madras Social, TRIO and Crown Bar & Social at 56 King St N." },
+    { q: "Denise Boutique hangs its shingle in…", a: ["the Bauer Lofts", "the Huether Hotel", "the Old Post Office"], ok: 0, fact: "The Bauer Lofts — uptown's boutique row stretches from Kindred Spirit at 34 King St N down to Lee & Me at 75 King St S." },
+    { q: "Rosie's Burgers opened its Unit 5 doors on…", a: ["January 17, 2026", "December 25, 2025", "March 1, 2026"], ok: 0, fact: "January 17, 2026, at 15 King St S — smash burgers on King Street South's hungry row, next to Abe Erb and Famoso." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
