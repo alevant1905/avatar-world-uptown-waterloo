@@ -139,6 +139,16 @@ l rung!</h2>
     const ap = h >= 12 ? "pm" : "am"; h = h % 12; if (h === 0) h = 12;
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
+  /* round 143: closed-door courtesy — the real hours, whispered at the door */
+  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6 };
+  function hoursNote(game) {
+    const i = HOURS_BY_GAME[game];
+    if (i === undefined) return "";
+    const s = UPTOWN_HOURS[i];
+    if (hoursOpenAt(s, new Date())) return "";
+    return `<p class="tiny">🌙 Real talk — it's ${fmtClock(new Date())}, and ${s.name.split(" — ")[0]} is closed right now (${s.hours}). In this game the door is always open; out on King Street, the lights tell the truth.</p>`;
+  }
+
   function openHoursBoard() {
     const now = new Date();
     const dayName = now.toLocaleDateString(undefined, { weekday: "long" });

@@ -49,6 +49,7 @@
       <h2>Carry-On Comics &amp; Books — 32 King St N</h2>
       <p class="mini-sub">Uptown's comic haven <b>since 1980</b> — 46 years of graphic novels, comics and collectibles, just across from Poppy's. Owned and run by <b>Andy Brast</b> for 35 of those years, with shop dog <b>Bella</b> on duty.</p>
       <p class="mini-sub">New releases on the spin rack, long boxes of back issues, a wall of graphic novels, POP! figurines (2 for $20 this week) — and they'll <b>order any comic for you</b>.</p>
+      ${hoursNote("carryon")}
       <button class="big-btn" id="in-carryon">🚪 Step into the comic shop</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="carryon-story">📜 46 years of Carry-On</button>
@@ -140,6 +141,7 @@
       <h2>Poppy's Bagel &amp; Bakery — 35 King St N</h2>
       <p class="mini-sub">Family-run and <b>hand-rolling Montreal-style bagels</b> — kettle-boiled, deck-baked, <b>oven-to-table</b>. The queue moves fast and the coffee is bottomless.</p>
       <p class="mini-sub">Chalk today's <b>feature bagel</b> on the board, pick your schmears, and take the Lox or the Wake and Bake to go — or eat it warm on the bench outside.</p>
+      ${hoursNote("poppy")}
       <button class="big-btn" id="in-poppy">🚪 Step into the bakery</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="poppy-menu">🥯 The bagel board</button>
@@ -230,6 +232,7 @@
       <h2>1858 Caesar Bar — 90 King St N</h2>
       <p class="mini-sub">Home of <b>Canada's national cocktail</b> — <b>48 Signature Caesars</b>, or <b>Build Your Own</b> down to the rim, the garnish skewer and every flavour in between. Cocktails | Beers | Food.</p>
       <p class="mini-sub">Owned by <b>Piper &amp; Libby Walker</b>, opened October 2025 in the former Harmony Lunch spot — nicely renovated interior, a patio, and an upstairs lounge that becomes a holiday lounge every December.</p>
+      ${hoursNote("caesar1858")}
       <button class="big-btn" id="in-caesar1858">🚪 Step into the bar</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="caesar-menu">🍹 More than Caesars</button>

@@ -1813,6 +1813,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍺✨</div>
       <h2>Ethel's Lounge — 114 King St N</h2>
       <p class="mini-sub">Legendary since 1994. The neon sign with the tipped martini glass was rescued from Ethel's, a Detroit R&B & soul club — and everything inside is made from scratch: house-smoked pulled pork and brisket, wings that are never fried, and a patio everyone in Uptown loves. Open 11 am daily, late every night.</p>
+      ${hoursNote("ethels")}
       <button class="big-btn" id="in-ethels">🚪 Step inside the lounge</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ethels-menu">📋 See the menu &amp; prices</button>
@@ -1913,6 +1914,7 @@
     showModal(`<div class="result"><div class="big-emoji">🏫📚</div>
       <h2>MacGregor Public School — 32 Central St</h2>
       <p class="mini-sub">Grades 6–8 in the heart of Waterloo, at the corner of King & Central — on the very farm where it all started. Abraham Erb built a log schoolhouse here in 1820; Jonathan Good was the first teacher. Today: 510 students, French immersion, and the Waterloo Region District School Board.</p>
+      ${hoursNote("macgregor")}
       <button class="big-btn" id="in-mac">🚪 Step inside the school</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="mac-story">📜 200 years of history</button>
@@ -2070,6 +2072,7 @@
       <h2>Words Worth Books — 96 King St S</h2>
       <p class="mini-sub">Uptown's independent bookshop <b>since 1984</b> — opened by Tricia Siemens & Chuck Erion, women-owned since 2011 when staff David Worsley & Mandy Brouse bought the store. Forty-two years at the same address on King St S, through e-readers, Amazon, the pandemic and the ION construction.</p>
       <p class="mini-sub">The best in new Canadian & international fiction, a carefully considered backlist, a <b>top-notch Mystery section</b>, a children's reading nook — and special orders for the <b>hard-to-find and the out-of-print</b> from a catalogue of 5,000,000+ titles.</p>
+      ${hoursNote("wordsworth")}
       <button class="big-btn" id="in-wordsworth">🚪 Step into the bookshop</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ww-story">📜 The Words Worth story</button>
@@ -2162,6 +2165,7 @@
       <h2>Carry-On Comics &amp; Books — 32 King St N</h2>
       <p class="mini-sub">Uptown's comic haven <b>since 1980</b> — 46 years of graphic novels, comics and collectibles, just across from Poppy's. Owned and run by <b>Andy Brast</b> for 35 of those years, with shop dog <b>Bella</b> on duty.</p>
       <p class="mini-sub">New releases on the spin rack, long boxes of back issues, a wall of graphic novels, POP! figurines (2 for $20 this week) — and they'll <b>order any comic for you</b>.</p>
+      ${hoursNote("carryon")}
       <button class="big-btn" id="in-carryon">🚪 Step into the comic shop</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="carryon-story">📜 46 years of Carry-On</button>
@@ -2253,6 +2257,7 @@
       <h2>Poppy's Bagel &amp; Bakery — 35 King St N</h2>
       <p class="mini-sub">Family-run and <b>hand-rolling Montreal-style bagels</b> — kettle-boiled, deck-baked, <b>oven-to-table</b>. The queue moves fast and the coffee is bottomless.</p>
       <p class="mini-sub">Chalk today's <b>feature bagel</b> on the board, pick your schmears, and take the Lox or the Wake and Bake to go — or eat it warm on the bench outside.</p>
+      ${hoursNote("poppy")}
       <button class="big-btn" id="in-poppy">🚪 Step into the bakery</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="poppy-menu">🥯 The bagel board</button>
@@ -2343,6 +2348,7 @@
       <h2>1858 Caesar Bar — 90 King St N</h2>
       <p class="mini-sub">Home of <b>Canada's national cocktail</b> — <b>48 Signature Caesars</b>, or <b>Build Your Own</b> down to the rim, the garnish skewer and every flavour in between. Cocktails | Beers | Food.</p>
       <p class="mini-sub">Owned by <b>Piper &amp; Libby Walker</b>, opened October 2025 in the former Harmony Lunch spot — nicely renovated interior, a patio, and an upstairs lounge that becomes a holiday lounge every December.</p>
+      ${hoursNote("caesar1858")}
       <button class="big-btn" id="in-caesar1858">🚪 Step into the bar</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="caesar-menu">🍹 More than Caesars</button>
@@ -2793,6 +2799,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍺🍻</div>
       <h2>Abe Erb — 15 King St S</h2>
       <p class="mini-sub">Uptown Waterloo's flagship pub: a sleek yet cosy lounge named for Abraham Erb, the visionary who founded Waterloo. <b>Casual. Crafted. Intentional.</b> House brews on six taps, bold cocktails, global comfort eats — and a games room worth staying late for: mini golf, pool, cornhole, darts, shuffleboard, foosball, crokinole and video games. 4.3★ from 2,000+ neighbours. Trivia every Thursday at 8 pm, and happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps.</p>
+      ${hoursNote("abeerb")}
       <button class="big-btn" id="in-abeerb">🚪 Step into the lounge</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="abe-menu">🍔 The food &amp; the taps</button>
@@ -7539,6 +7546,16 @@
     const ap = h >= 12 ? "pm" : "am"; h = h % 12; if (h === 0) h = 12;
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
+  /* round 143: closed-door courtesy — the real hours, whispered at the door */
+  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6 };
+  function hoursNote(game) {
+    const i = HOURS_BY_GAME[game];
+    if (i === undefined) return "";
+    const s = UPTOWN_HOURS[i];
+    if (hoursOpenAt(s, new Date())) return "";
+    return `<p class="tiny">🌙 Real talk — it's ${fmtClock(new Date())}, and ${s.name.split(" — ")[0]} is closed right now (${s.hours}). In this game the door is always open; out on King Street, the lights tell the truth.</p>`;
+  }
+
   function openHoursBoard() {
     const now = new Date();
     const dayName = now.toLocaleDateString(undefined, { weekday: "long" });
@@ -10637,6 +10654,6 @@ Object.assign(ROOM_LIVE, {
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d) }, /* round 142: the real-hours board, testable */
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g) }, /* rounds 142–143: the real-hours board and door notes, testable */
   };
 })();

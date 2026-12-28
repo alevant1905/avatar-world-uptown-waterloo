@@ -37,6 +37,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍺✨</div>
       <h2>Ethel's Lounge — 114 King St N</h2>
       <p class="mini-sub">Legendary since 1994. The neon sign with the tipped martini glass was rescued from Ethel's, a Detroit R&B & soul club — and everything inside is made from scratch: house-smoked pulled pork and brisket, wings that are never fried, and a patio everyone in Uptown loves. Open 11 am daily, late every night.</p>
+      ${hoursNote("ethels")}
       <button class="big-btn" id="in-ethels">🚪 Step inside the lounge</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ethels-menu">📋 See the menu &amp; prices</button>
@@ -137,6 +138,7 @@
     showModal(`<div class="result"><div class="big-emoji">🏫📚</div>
       <h2>MacGregor Public School — 32 Central St</h2>
       <p class="mini-sub">Grades 6–8 in the heart of Waterloo, at the corner of King & Central — on the very farm where it all started. Abraham Erb built a log schoolhouse here in 1820; Jonathan Good was the first teacher. Today: 510 students, French immersion, and the Waterloo Region District School Board.</p>
+      ${hoursNote("macgregor")}
       <button class="big-btn" id="in-mac">🚪 Step inside the school</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="mac-story">📜 200 years of history</button>
@@ -294,6 +296,7 @@
       <h2>Words Worth Books — 96 King St S</h2>
       <p class="mini-sub">Uptown's independent bookshop <b>since 1984</b> — opened by Tricia Siemens & Chuck Erion, women-owned since 2011 when staff David Worsley & Mandy Brouse bought the store. Forty-two years at the same address on King St S, through e-readers, Amazon, the pandemic and the ION construction.</p>
       <p class="mini-sub">The best in new Canadian & international fiction, a carefully considered backlist, a <b>top-notch Mystery section</b>, a children's reading nook — and special orders for the <b>hard-to-find and the out-of-print</b> from a catalogue of 5,000,000+ titles.</p>
+      ${hoursNote("wordsworth")}
       <button class="big-btn" id="in-wordsworth">🚪 Step into the bookshop</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ww-story">📜 The Words Worth story</button>

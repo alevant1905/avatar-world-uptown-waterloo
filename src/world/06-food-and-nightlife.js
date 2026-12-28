@@ -410,6 +410,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍺🍻</div>
       <h2>Abe Erb — 15 King St S</h2>
       <p class="mini-sub">Uptown Waterloo's flagship pub: a sleek yet cosy lounge named for Abraham Erb, the visionary who founded Waterloo. <b>Casual. Crafted. Intentional.</b> House brews on six taps, bold cocktails, global comfort eats — and a games room worth staying late for: mini golf, pool, cornhole, darts, shuffleboard, foosball, crokinole and video games. 4.3★ from 2,000+ neighbours. Trivia every Thursday at 8 pm, and happy hour weekdays 3–5 pm plus after 9 pm in Waterloo — $2 off drafts, cocktails and apps.</p>
+      ${hoursNote("abeerb")}
       <button class="big-btn" id="in-abeerb">🚪 Step into the lounge</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="abe-menu">🍔 The food &amp; the taps</button>
