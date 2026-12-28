@@ -261,6 +261,11 @@
       title: "Slow, patient, 1816",
       text: "You lean by the mill creek and listen — the water wheel turns the way it did in 1816: slow, patient, and it makes the best flour in the region. Probably.",
       again: "The wheel turns. The creek agrees." },
+    /* round 154: the thirteenth secret — a lost mitten by the poplars */
+    { id: "mitten", x: 10900, icon: "🧤", label: "Pick up the lost mitten", coins: 2,
+      title: "One mitten, two halves",
+      text: "A woolly mitten, red with a snowflake, lies on the sidewalk by the poplars on King St S. Taped to the cuff is a note: 'If found, this mitten has completed its journey. Thank it for the warmth.' You slip it into your pocket — officially off duty. +2 🪙 for the rescue.",
+      again: "The poplars keep the sidewalk tidy. No mittens today." },
     /* round 93: the twelfth secret — the kite that is 'nowhere in this telling' turns up on King St */
     { id: "kite", x: 12200, icon: "🪁", label: "Chase the kite", coins: 2,
       title: "The kite, caught at last",
