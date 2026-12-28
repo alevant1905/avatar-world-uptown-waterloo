@@ -5327,6 +5327,11 @@
     { q: "Rosie's Burgers opened on King Street South on…", a: ["January 17, 2026", "September 4, 2025", "December 2025"], ok: 0, fact: "January 17, 2026 — smash burgers at 15 King St S, Unit 5, and the smash has been pressing happy since." },
     { q: "Before it was The Crown, 56 King St N was…", a: ["The Drink Uptown", "The Silver Lake", "Café 1842"], ok: 0, fact: "The Drink Uptown — for years, until September 4, 2025, when over 2,500 students packed the grand-opening weekend for The Crown." },
     { q: "The Marsland building, home of Loloan Lobby Bar, started life as…", a: ["a bowling alley", "a brewery", "a train station"], ok: 0, fact: "A seven-storey former bowling alley beside the MacGregor Albert heritage district — now home to Suite 509 and its Bali-inspired lobby bar." },
+    /* round 223: quiz pool 56 → 60 */
+    { q: "The Original Princess cinema screens at…", a: ["6 Princess St W", "16 Princess St W", "46 Princess St W"], ok: 0, fact: "6 Princess St W — est. 1985 with 177 seats, behind the Huether Hotel. The Twin answers at 46 King St N." },
+    { q: "Gold Crown Brewery pours at…", a: ["71 King St N", "61 King St N", "81 King St N"], ok: 0, fact: "71 King St N — between the Huether's bell at 59 and the Roost at 85, on the north end's long list." },
+    { q: "Pur & Simple holds which corner?", a: ["King & Erb", "King & Regina", "King & Willis Way"], ok: 0, fact: "King & Erb — the corner kitchen in the middle of the map, between downtown's pull and uptown's stroll." },
+    { q: "Empress of India spices at…", a: ["34 King St S", "24 King St S", "44 King St S"], ok: 0, fact: "34 King St S — on King Street South's hungry row, near McCabe's Irish Pub at 44." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
