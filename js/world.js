@@ -6222,6 +6222,11 @@
           toast("🛗 Ding! Upstairs: the pub, a record-listening lounge, and the best King Street view in Uptown.");
           beep(660, 0.1); beep(520, 0.14, "sine", 0.04, 0.12);
         } },
+      { x: 630, emoji: "🎷", label: "Up to the Jazz Room", fn: () => {
+          /* round 91: the Jazz Room keeps the season running — a shortcut up from the lobby */
+          toast("🎷 Up the back stairs — the Jazz Room door is open, and the season keeps running.");
+          enterInterior("jazzroom");
+        } },
       { x: 700, emoji: "🍺", label: "Step into the Huether Pub", fn: openPub },
     ];
   }
