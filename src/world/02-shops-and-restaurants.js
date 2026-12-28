@@ -146,6 +146,15 @@
           if (!st.done.crownDance) { st.done.crownDance = true; GameAPI.save(); addCoins(1); sfx.buy(); }
           toast("🪩 At 10 p.m. the lights drop and the party starts — the dance floor is bigger than The Drink ever had, and the beat is already loaded. +1 🪙");
         } },
+      { x: 395, emoji: "🕗", label: "Ask when the room changes over", fn: () => {
+        /* round 219: the two-lives clock between the dance floor and the social room */
+        const l = [
+          "🕗 The room has two lives: Fridays & Saturdays, doors at 8 — social vibes till 10, then the lights drop and club mode runs till 2. 19+, all night.",
+          "🕗 'What time does it turn up?' — ten. Social first, club after; the Crown keeps both hours in one room on 56 King St N.",
+          "🕗 You check the clock: 8 to 10 is food, drinks and games; after ten it's the dance floor's turn. The changeover is the point.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(494, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 460, emoji: "📺", label: "Take in the social vibes", fn: () => {
           toast("📺 8–10 p.m. is social vibes: food, drinks, games and music in a relaxed room, with a weekly rotating DJ setting the tone. This is the student bar Waterloo said it was waiting for.");
         } },
