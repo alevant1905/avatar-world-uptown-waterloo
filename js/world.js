@@ -2012,7 +2012,7 @@
           st.wplBag.push({ t, due });
           GameAPI.save();
           if (!st.done.wplBook) { st.done.wplBook = true; addCoins(2); }
-          toast(`📖 Borrowed: ${t} — due ${due}, 3 weeks, renewable at any desk or online.`);
+          toast(`📖 Borrowed: ${t} — due ${due}, 3 weeks, renewable at any desk or online.${nyeCountdown() !== null ? " New Year's week reading, officially sanctioned." : ""}`);
           beep(523, 0.07); beep(659, 0.09, "sine", 0.05, 0.1);
         } },
       { x: 470, emoji: "💿", label: "Borrow a CD, DVD or vinyl", fn: () => {
