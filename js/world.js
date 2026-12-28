@@ -5495,6 +5495,11 @@
     { q: "Fire Wheels BBQ is listed among uptown's…", a: ["2026 newcomers", "1975 drive-ins", "summer food-truck roster"], ok: 0, fact: "The 2026 newcomers list — alongside Madras Social, TRIO and Crown Bar & Social at 56 King St N." },
     { q: "Denise Boutique hangs its shingle in…", a: ["the Bauer Lofts", "the Huether Hotel", "the Old Post Office"], ok: 0, fact: "The Bauer Lofts — uptown's boutique row stretches from Kindred Spirit at 34 King St N down to Lee & Me at 75 King St S." },
     { q: "Rosie's Burgers opened its Unit 5 doors on…", a: ["January 17, 2026", "December 25, 2025", "March 1, 2026"], ok: 0, fact: "January 17, 2026, at 15 King St S — smash burgers on King Street South's hungry row, next to Abe Erb and Famoso." },
+    /* round 282: quiz pool 80 → 84 */
+    { q: "Old Goat Books sets up its shelves at…", a: ["8 William St E", "8 King St N", "8 Albert St"], ok: 0, fact: "8 William St E — uptown's bookshop keeps a side-street address and a King St N heartbeat (Tim Hortons answers at 109)." },
+    { q: "The North End ramen run includes Ajisen Ramen at…", a: ["15 King St N", "25 King St N", "35 King St N"], ok: 0, fact: "15 King St N — between Champa at 21 and Katsuya at 23, on the North End's hungry stretch." },
+    { q: "Gold Crown Brewery pours at…", a: ["71 King St N", "17 King St N", "171 King St N"], ok: 0, fact: "71 King St N — right up the street from Crown Bar & Social at 56 and Snow Day Bingsu at 57." },
+    { q: "Cinnaholic and Hanoi Viet are block-mates at…", a: ["130 King St S", "30 King St S", "230 King St S"], ok: 0, fact: "130 King St S — cinnamon rolls and Vietnamese cooking, sharing a number on King Street South's far end." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
