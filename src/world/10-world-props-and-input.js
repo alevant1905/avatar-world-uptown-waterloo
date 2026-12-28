@@ -1823,7 +1823,9 @@
     playTiming({
       emoji: "🎣", title: "Fishing at Silver Lake", verb: "Reel",
       howto: GameAPI.state.winter
-        ? "You've cracked a hole in the winter ice — patient fishing, Uptown style! Press Reel when the bobber dips into the green zone. Three casts."
+        ? (nyeCountdown() !== null
+            ? "You've cracked a hole in the winter ice — New Year's week fishing, Uptown style! Press Reel when the bobber dips into the green zone. Three casts, and the lake keeps the year's secrets."
+            : "You've cracked a hole in the winter ice — patient fishing, Uptown style! Press Reel when the bobber dips into the green zone. Three casts.")
         : "A silver lake, a patient line, and the boardwalk creaking softly. Press Reel when the bobber dips into the green zone — three casts, and the perch bite!",
       rounds: 3, per: 1, bonus: 3, speed: 1.8, flag: "fishing", resultEmoji: "🐟",
       onDone: (hits) => {
