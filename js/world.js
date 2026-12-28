@@ -9441,6 +9441,17 @@ Object.assign(ROOM_LIVE, {
           toast("🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill.");
           beep(392, 0.07, "triangle"); beep(494, 0.08, "triangle", 0.04, 0.08);
         } },
+      { x: 685, emoji: "📸", label: "Photograph the grill", fn: () => {
+          /* round 120: the obligatory grill photo — every Korean BBQ table takes one */
+          const l = [
+            "📸 You photograph the grill mid-sizzle — the smoke, the corn cheese bubbling, the tongs mid-flip. The whole table leans in to look at the photo. It deserves it.",
+            "📸 Grill photo, take two: this time the meat is golden and nobody is blinking. The ssam wraps approve of the documentation.",
+            "📸 The grill photo goes to the group chat with zero commentary. That's how everyone knows dinner was perfect.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++;
+          heartBurst(inside.px, IFEET - 120);
+          beep(659, 0.06, "triangle");
+        } },
       { x: 720, emoji: "🍖", label: "Order more meat", fn: () => openDaldongnae() },
     ];
   }
