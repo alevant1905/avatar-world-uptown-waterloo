@@ -6391,6 +6391,17 @@
           heartBurst(inside.px, IFEET - 130);
           beep(587, 0.07, "triangle"); beep(440, 0.09, "sine", 0.05, 0.08);
         } },
+      { x: 400, emoji: "🪟", label: "Look out the mill window", fn: () => {
+          /* round 107: the mill window over the creek */
+          const st = GameAPI.state;
+          const line = st.winter
+            ? "🪟 From the mill window: the creek runs half-frozen, and the far bank of Waterloo Park is holding its breath. Snow on every branch."
+            : st.rain
+              ? "🪟 Rain rings the creek from the mill window — every ripple a tiny crown. The water wheel doesn't mind; it's used to being rinsed."
+              : "🪟 From the mill window: the creek hurries under the square, carrying every leaf like it's late for something. The water wheel keeps its own slow time.";
+          toast(line);
+          beep(392, 0.08, "sine");
+        } },
       { x: 470, emoji: "⚙️", label: "Watch the millstones turn", fn: () => {
           toast("⚙️ The great stones turn — wheat in, flour out! Farmers called it “the best mill site west of the Grand River”, and while their grain was ground they traded news by the basement fireplace.");
           heartBurst(inside.px, IFEET - 130);
@@ -9270,6 +9281,16 @@ Object.assign(ROOM_LIVE, {
           toast(`🍦 The flavour wall: ${FOURALL_BOARD[factI % FOURALL_BOARD.length]} — ${FOURALL_BOARD.length} pints on the board today. Decisions were made here.`);
           factI++;
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
+      { x: 340, emoji: "🗳️", label: "Vote for tomorrow's flavour", fn: () => {
+          /* round 107: the flavour vote — the board between the flavour wall and the case */
+          const l = [
+            "🗳️ You vote for Salted Caramel Swirl. The tally chart leans toward you hopefully. The board promises: 'popular votes become Fridays.'",
+            "🗳️ The flavour vote is close — two pints, two crowds, one tally stick. You cast a tiebreaking ballot for both. Diplomacy scoops.",
+            "🗳️ Tomorrow's flavour is voted by the board. Today it's 'something with sprinkles' — unanimous, historic, delicious.",
+          ];
+          toast(l[factI % l.length]); factI++;
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 430, emoji: "🍨", label: "Peek in the display case", fn: () => {
           if (!st.done.fourallCase) {

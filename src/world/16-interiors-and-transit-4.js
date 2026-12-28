@@ -89,6 +89,16 @@
           factI++;
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
+      { x: 340, emoji: "🗳️", label: "Vote for tomorrow's flavour", fn: () => {
+          /* round 107: the flavour vote — the board between the flavour wall and the case */
+          const l = [
+            "🗳️ You vote for Salted Caramel Swirl. The tally chart leans toward you hopefully. The board promises: 'popular votes become Fridays.'",
+            "🗳️ The flavour vote is close — two pints, two crowds, one tally stick. You cast a tiebreaking ballot for both. Diplomacy scoops.",
+            "🗳️ Tomorrow's flavour is voted by the board. Today it's 'something with sprinkles' — unanimous, historic, delicious.",
+          ];
+          toast(l[factI % l.length]); factI++;
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
       { x: 430, emoji: "🍨", label: "Peek in the display case", fn: () => {
           if (!st.done.fourallCase) {
             st.done.fourallCase = true; GameAPI.save();
