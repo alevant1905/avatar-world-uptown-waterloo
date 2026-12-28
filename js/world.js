@@ -9359,14 +9359,17 @@ Object.assign(ROOM_LIVE, {
       /* round 67: the Uptown Guide — every door in town, grouped by district, with you-are-here */
       function openGuide() {
         const here = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
+        /* round 76: every stop on the loop — doors, boards, cats and neighbours alike;
+           only the plumbing (crossings, corner turns) stays out */
+        const isStop = (s) => s.game !== "cross" && s.game !== "kingnorth";
         const groups = [], gmap = {};
         for (const s of SPOTS) {
-          if (!s.id || s.game === "cross" || s.game === "kingnorth") continue; /* destinations only — not crossings */
+          if (!isStop(s)) continue;
           const d = DISTRICTS.find((dd) => s.x >= dd[1] && s.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
           if (!gmap[d[0]]) { gmap[d[0]] = []; groups.push(d[0]); }
           gmap[d[0]].push(s);
         }
-        const doors = SPOTS.filter((s) => s.id && s.game !== "cross" && s.game !== "kingnorth").length;
+        const stops = SPOTS.filter(isStop).length;
         const rows = groups.map((g) => {
           const list = gmap[g].slice().sort((a, b) => a.x - b.x).map((s) => {
             const cut = s.label.indexOf(" — ");
@@ -9378,7 +9381,7 @@ Object.assign(ROOM_LIVE, {
         }).join("");
         showModal(`<div class="result"><div class="big-emoji">🗺️</div>
           <h2>The Uptown Guide</h2>
-          <p class="mini-sub">${doors} doors, ${groups.length} districts — one true loop from the porch at 85 Albert St all the way out Laurel Trail. 📍 You're standing in <b>${here[0]}</b>.</p>
+          <p class="mini-sub">${stops} stops — every door, board, cat and neighbour — across ${groups.length} districts: one true loop from the porch at 85 Albert St all the way out Laurel Trail. 📍 You're standing in <b>${here[0]}</b>.</p>
           <div style="max-height:340px;overflow-y:auto">${rows}</div>
           <div style="height:10px"></div>
           <button class="big-btn" id="rok">Back to the stroll!</button></div>`);
