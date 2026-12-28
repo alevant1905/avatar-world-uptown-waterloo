@@ -642,9 +642,21 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.05, 0.08); beep(784, 0.11, "triangle", 0.06, 0.17);
         } },
         { x: 210, emoji: "🖼️", label: "Admire the postcard wall", fn: openPostcardWall }, /* round 69: every sent postcard, framed */
-        { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => { toast("🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair."); beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); } },
+        { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => {
+          /* round 259: the rec-room tables read the week too */
+          toast(nyeCountdown() !== null
+            ? "🎱 You sink the eight-ball on the rec-room table. In New Year's week it's the countdown bracket — winner keeps the beanbag-chair trophy until January 2nd."
+            : "🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair.");
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
         { x: 375, emoji: "🫙", label: "The rec-room time capsule", fn: openTimeCapsule }, /* round 87 */
-        { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => { toast("🕹️ HIGH SCORE at the arcade cabinet: you. The whole family pretends to be surprised. Nobody beats you twice."); beep(700, 0.06, "square"); beep(880, 0.08, "square", 0.05, 0.07); } },
+        { x: 525, emoji: "🕹️", label: "One more game at the arcade", fn: () => {
+          /* round 259: the cabinet celebrates the countdown too */
+          toast(nyeCountdown() !== null
+            ? "🕹️ HIGH SCORE at the arcade cabinet — and in New Year's week the cabinet spells it out: H-A-P-P-Y N-E-W Y-E-A-R. The whole family pretends to be surprised."
+            : "🕹️ HIGH SCORE at the arcade cabinet: you. The whole family pretends to be surprised. Nobody beats you twice.");
+          beep(700, 0.06, "square"); beep(880, 0.08, "square", 0.05, 0.07);
+        } },
         { x: 450, emoji: "🥤", label: "Raid the mini fridge", fn: () => {
             const st = GameAPI.state;
             if (!st.done.recFridge) {
