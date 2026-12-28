@@ -831,6 +831,7 @@
     uptownCap: "🧢 'The Uptown Cap!' The barista at Seven Shores raises a coffee flask in salute. Local pride, worn daily.",
     nyeHat: "🎉 Somebody at Public Square starts a countdown you didn't know you were in. The hat accepts full credit — midnight is a state of mind.", /* round 192 */
     wlooBeanie: "⛸️ A skater at the rink points: 'Winterloo beanie!' You wave. The pom-pom waves back — January 23 energy, worn early.", /* round 240 */
+    wlooMuffs: "🧤 'Earmuffs!' A kid at the rink trades you one mitten for one pat. Rink cocoa always tastes better after a trade.", /* round 250 */
   };
   function outfitReaction(extra) {
     const st = GameAPI.state;
