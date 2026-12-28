@@ -410,6 +410,8 @@
 
     if (i === 3) { // the ION local on the platform
       const l = [
+        /* round 281: in NYE week the transit tip is the one everyone needs */
+        ...(nyeCountdown() !== null ? ["🚊 New Year's week tip: GRT runs extended service on the 31st — routes 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus. Ride uptown, ride home, no scramble."] : []),
         "🚊 Fun fact: the ION runs on electricity — quiet, smooth, zero exhaust. The whole corridor just glides.",
         "🚊 The platform doors ding the friendliest ding in Waterloo Region. You could set your watch to it.",
         "🚊 Want the coziest way to see Uptown? Ride the ION and watch King Street slide by the window.",
