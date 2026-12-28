@@ -5088,10 +5088,15 @@
     const wlooNote = wloo === null ? "" : wloo === 0
       ? ` <b>🎪 And one more: TODAY is Winterloo 2027 — the whole uptown is holding its breath for you.</b>`
       : ` <b>🎪 And one more: Winterloo 2027 is ${wloo} day${wloo === 1 ? "" : "s"} away — the cosmos has already booked you a Saturday on January 23.</b>`;
+    /* round 166: and the NYE window gets its own addendum (the two never overlap) */
+    const nyed = nyeCountdown();
+    const nyeNote = nyed === null ? "" : nyed === 0
+      ? ` <b>🎆 And one more: TODAY is New Year's Eve — the rink lights up at 6, Crown Bar at 9, and the cosmos is taking requests.</b>`
+      : ` <b>🎆 And one more: New Year's Eve is in ${nyed} day${nyed === 1 ? "" : "s"} — the cosmos has already reserved you a spot by the rink.</b>`;
     if (read) {
       showModal(`<div class="result"><div class="big-emoji">🔮</div>
         <h2>Madame Maple's Uptown Fortune</h2>
-        <p>${fortune}${wlooNote}</p>
+        <p>${fortune}${wlooNote}${nyeNote}</p>
         <p class="tiny">Madame Maple has already read today's fortune — it doesn't change, but the smiling does.</p>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Back to King St</button></div>`);
@@ -5109,7 +5114,7 @@
       addCoins(1);
       showModal(`<div class="result"><div class="big-emoji">🔮✨</div>
         <h2>The day is read</h2>
-        <p>${fortune}${wlooNote}</p>
+        <p>${fortune}${wlooNote}${nyeNote}</p>
         <p class="tiny">Madame Maple nods slowly. “Accurate,” says the cosmos, +1 🪙 for the reading. Come back tomorrow — the streets change their minds.</p>
         <div style="height:8px"></div>
         <button class="big-btn" id="rok">Back to King St</button></div>`);
