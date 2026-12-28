@@ -522,6 +522,13 @@ const EXTRAS = [
     <rect x="278" y="156" width="30" height="48" rx="14" fill="#06d6a0"/>
     <rect x="118" y="164" width="18" height="32" rx="9" fill="#05b083"/>
     <rect x="284" y="164" width="18" height="32" rx="9" fill="#05b083"/>` },
+  /* round 192: a shop-only hat for the New Year's Eve window — non-collection, so the collar trophy is untouched */
+  { id: "nyeHat", n: "New Year's Eve Hat", locked: true, fn: () => `
+    <path d="M172 138 L210 44 L248 138 Q210 122 172 138 Z" fill="#2b3a67"/>
+    <path d="M192 88 L228 88 L234 104 L186 104 Z" fill="#ffd166"/>
+    <path d="M182 112 L238 112 L242 124 L178 124 Z" fill="#ffd166"/>
+    <circle cx="210" cy="42" r="10" fill="#ffd166"/>
+    <path d="M168 132 Q210 116 252 132 Q254 144 210 140 Q166 144 168 132 Z" fill="#e5533d"/>` },
 ];
 
 /* ---------- SCENES ---------- */
@@ -625,5 +632,6 @@ const UPTOWN_SHOP = [
   { id: "dogHat",      price: 5 },
   { id: "dogSweater",  price: 7 },
   { id: "dogBoots",    price: 4 },
+  { id: "nyeHat",      price: 9 }, /* round 192: New Year's Eve hat — back every Dec 27–31 */
 ];
 const COLLECTION_IDS = UPTOWN_SHOP.filter((i) => i.collection).map((i) => i.id);

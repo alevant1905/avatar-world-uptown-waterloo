@@ -571,10 +571,11 @@
 
   function openShop() {
     const st = GameAPI.state;
+    /* round 192: the NYE hat is a limited-time shelf — on duty for the Dec 27–31 window only */
     const draw = () => {
       showModal(`<h2>🛍️ Willis Way Wears</h2>
         <p class="mini-sub">Spend your hard-earned coins on Uptown originals. The full <b>Uptown Collection</b> earns you a trophy! A hat-tip to Uptown's real fashion row: Kindred Spirit at 34 King St N, Lost Vessel's vintage & vinyl at 13, Luster & Oak's consignment rails at 2 King St S, and Unique Boutique on Young St E since 2000.</p>
-        <div class="shop-grid">${UPTOWN_SHOP.map((it) => {
+        <div class="shop-grid">${UPTOWN_SHOP.filter((it) => it.id !== "nyeHat" || nyeCountdown() !== null).map((it) => {
           const owned = st.unlocked.includes(it.id);
           const info = { n: shopName(it.id) };
           return `<div class="shop-card ${owned ? "owned" : ""} ${it.collection ? "coll" : ""}">

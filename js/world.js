@@ -4944,6 +4944,7 @@
     flowerCrown: "🌸 'Flower crown!' A grandmother at the Farmers' Market nods — Waterloo Park, worn on the head.",
     headphones: "🎧 'What're you listening to?' 'The ION, arriving on time.' Nobody believes you. Everybody hopes.",
     uptownCap: "🧢 'The Uptown Cap!' The barista at Seven Shores raises a coffee flask in salute. Local pride, worn daily.",
+    nyeHat: "🎉 Somebody at Public Square starts a countdown you didn't know you were in. The hat accepts full credit — midnight is a state of mind.", /* round 192 */
   };
   function outfitReaction(extra) {
     const st = GameAPI.state;
@@ -10643,10 +10644,11 @@ Object.assign(ROOM_LIVE, {
 
   function openShop() {
     const st = GameAPI.state;
+    /* round 192: the NYE hat is a limited-time shelf — on duty for the Dec 27–31 window only */
     const draw = () => {
       showModal(`<h2>🛍️ Willis Way Wears</h2>
         <p class="mini-sub">Spend your hard-earned coins on Uptown originals. The full <b>Uptown Collection</b> earns you a trophy! A hat-tip to Uptown's real fashion row: Kindred Spirit at 34 King St N, Lost Vessel's vintage & vinyl at 13, Luster & Oak's consignment rails at 2 King St S, and Unique Boutique on Young St E since 2000.</p>
-        <div class="shop-grid">${UPTOWN_SHOP.map((it) => {
+        <div class="shop-grid">${UPTOWN_SHOP.filter((it) => it.id !== "nyeHat" || nyeCountdown() !== null).map((it) => {
           const owned = st.unlocked.includes(it.id);
           const info = { n: shopName(it.id) };
           return `<div class="shop-card ${owned ? "owned" : ""} ${it.collection ? "coll" : ""}">

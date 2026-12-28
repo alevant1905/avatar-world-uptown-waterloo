@@ -829,6 +829,7 @@
     flowerCrown: "🌸 'Flower crown!' A grandmother at the Farmers' Market nods — Waterloo Park, worn on the head.",
     headphones: "🎧 'What're you listening to?' 'The ION, arriving on time.' Nobody believes you. Everybody hopes.",
     uptownCap: "🧢 'The Uptown Cap!' The barista at Seven Shores raises a coffee flask in salute. Local pride, worn daily.",
+    nyeHat: "🎉 Somebody at Public Square starts a countdown you didn't know you were in. The hat accepts full credit — midnight is a state of mind.", /* round 192 */
   };
   function outfitReaction(extra) {
     const st = GameAPI.state;
