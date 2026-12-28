@@ -563,7 +563,15 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (f === "base") {
       return [
         ifDoor("Back up to the main floor"),
-        { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => { toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no."); heartBurst(inside.px, IFEET - 120); } },
+        { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => {
+          /* round 244: the rec room knows what week it is */
+          if (nyeCountdown() !== null) {
+            toast("📺 Movie night with a countdown on deck: the TV runs the pre-show, the blanket fort is at maximum deployment, and the pup supervises snack distribution.");
+          } else {
+            toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no.");
+          }
+          heartBurst(inside.px, IFEET - 120);
+        } },
         { x: 162, emoji: "🎤", label: "Call a karaoke night", fn: () => {
           /* round 98: the rec room's second talent night */
           const l = ["🎤 Karaoke night in the rec room: the couch becomes the audience, the hairbrush becomes the microphone, and the duet choice is negotiated for an hour.", "🎤 You belt one note. The pup howls in harmony. It is, everyone agrees, a duet.", "🎤 The karaoke machine only has one button and it always plays the same song. It is always the right song."];
@@ -622,8 +630,12 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       } },
       { x: 160, emoji: "🍳", label: "Check what's simmering on the stove", fn: () => {
           /* round 97: the open-concept main floor — kitchen side */
-          const l = ["🍳 Something's simmering — tomato sauce, the Uptown way. The kitchen smells like Saturday.", "🍳 The stove clicks gently. Whatever's in the pot is better in ten minutes.", "🍳 You taste the spoon. 'Perfect,' says the spoon. The spoon is usually right."];
-          toast(l[gardenI % l.length]); gardenI++;
+          if (nyeCountdown() !== null) {
+            toast("🍳 New Year's Eve in the kitchen at number 85 — the pot is simmering for tomorrow, and someone has already claimed the good hot-chocolate mugs for the morning after.");
+          } else {
+            const l = ["🍳 Something's simmering — tomato sauce, the Uptown way. The kitchen smells like Saturday.", "🍳 The stove clicks gently. Whatever's in the pot is better in ten minutes.", "🍳 You taste the spoon. 'Perfect,' says the spoon. The spoon is usually right."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
           heartBurst(inside.px, IFEET - 120);
           beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.08);
         } },
