@@ -812,7 +812,7 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt, duckrock: openDuckRock });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt, duckrock: openDuckRock, fortune: openFortune });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
@@ -888,6 +888,57 @@
         else if (prize === "bun") { st.buns++; GameAPI.save(); toast("🥮 A sticky bun for your gift box — locals feel very strongly about these."); }
         else toast("🌈 'Almost' pays in applause. The loudest prize on the wheel.");
       }, 2700);
+    });
+  }
+
+  /* ---------------- round 140: Madame Maple's Uptown fortune — one reading a day, near the café ---------------- */
+  const FORTUNES = [
+    "🔮 “A sticky bun arrives at your table by Thursday. Guard it generously.”",
+    "🔮 “The ION you're waiting for is the one that arrives on time. Trust the schedule.”",
+    "🔮 “You will find a quarter you've been carrying for years — and spend it on the best decision of the day.”",
+    "🔮 “A stranger on King Street will compliment your shoes. Answer honestly.”",
+    "🔮 “The gazebo echo carries your laugh further than you think. Use it kindly.”",
+    "🔮 “You will win a small prize today. The wheel, the duck, or a friend — all three are the same thing.”",
+    "🔮 “An old song finds you on a quiet street. Hum along. That's the whole fortune.”",
+    "🔮 “You will take the scenic route. It is not a detour. It is the route.”",
+    "🔮 “Someone at the market remembers your order. Uptown is smaller than it looks.”",
+    "🔮 “The lake will be calm when you need it. The ducks will be chaotic anyway.”",
+    "🔮 “You will find a book you were meant to read. The backlist shelves know.”",
+    "🔮 “A porch light on Albert St is on for you. It always is.”",
+  ];
+  function openFortune() {
+    const st = GameAPI.state;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    const read = st.fortuneDay === today;
+    const fortune = FORTUNES[Math.floor(Date.now() / 86400000) % FORTUNES.length];
+    if (read) {
+      showModal(`<div class="result"><div class="big-emoji">🔮</div>
+        <h2>Madame Maple's Uptown Fortune</h2>
+        <p>${fortune}</p>
+        <p class="tiny">Madame Maple has already read today's fortune — it doesn't change, but the smiling does.</p>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Back to King St</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
+    showModal(`<div class="result"><div class="big-emoji">🔮🍁</div>
+      <h2>Madame Maple's Uptown Fortune</h2>
+      <p class="mini-sub">A folding table, a velvet scarf, and a crystal ball the size of a softball. Madame Maple has been reading the streets since the ION was still a dream — free readings, one per day, no refunds from the cosmos.</p>
+      <p class="tiny">“Sit,” says the chair you are not sitting in. “The day is already written. Let us read it together.”</p>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="ft-read">🔮 Read today's fortune</button></div>`);
+    $("#ft-read").addEventListener("click", () => {
+      st.fortuneDay = today; GameAPI.save();
+      addCoins(1);
+      showModal(`<div class="result"><div class="big-emoji">🔮✨</div>
+        <h2>The day is read</h2>
+        <p>${fortune}</p>
+        <p class="tiny">Madame Maple nods slowly. “Accurate,” says the cosmos, +1 🪙 for the reading. Come back tomorrow — the streets change their minds.</p>
+        <div style="height:8px"></div>
+        <button class="big-btn" id="rok">Back to King St</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+      beep(587, 0.07, "sine"); beep(880, 0.1, "sine", 0.05, 0.1);
     });
   }
 

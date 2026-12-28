@@ -75,6 +75,7 @@
     { x: 16360, icon: "🎡", label: "Wheel of Uptown — one free spin a day", game: "wheel" }, /* round 136: no id — a cart, not a passport spot */
     { x: 14600, icon: "🗺️", label: "The Uptown Treasure Hunt — a map on the lamppost", game: "hunt" }, /* round 137: no id — a map, not a passport spot */
     { x: 26780, icon: "🦆", label: "Rock-Paper-Scissors with the Lake Duck", game: "duckrock" }, /* round 139: no id — a duck, not a passport spot */
+    { x: 9470, icon: "🔮", label: "Madame Maple reads today's Uptown fortune", game: "fortune" }, /* round 140: no id — a fortune, not a passport spot */
     { id: "timhortons", x: 23095, icon: "🍩", label: "Tim Hortons — 109 King St N", game: "timhortons" },
     { id: "starbucks", x: 13905, icon: "🥤", label: "Starbucks — 95 King St S", game: "starbucks" },
     { id: "wordsworth", x: 11615, icon: "📚", label: "Words Worth Books — 96 King St S", game: "wordsworth" },
