@@ -1213,6 +1213,15 @@
       { x: 495, emoji: "🥗", label: "Read the salads &amp; bowls line", fn: () => {
           toast("🥗 Greek salads with Kalamata olives, premium cow &amp; goat feta and ladolemono — small $7.88, full $11.88 — and bowls from $16.08: gyro and souvlaki $16.88, roast chicken leg and spanakopita $16.08. The tzatziki is intentionally mild, low-garlic; the garlic sauce is right there if you want a stronger finish.");
         } },
+      { x: 582, emoji: "📦", label: "Ask about snack boxes & catering", fn: () => {
+        /* round 212: the catering corner between the bowls line and the juice fridge */
+        const l = [
+          "📦 Snack boxes travel well — and the catering desk handles the big events, with samples and tips on how to eat it all.",
+          "🥗 Vegetarian items get the same care as everything else — halal meats handled separately, small batches, scratch-made all day long.",
+          "🫓 The catering desk's tip: start with the pita. Four simple ingredients make the best argument.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(494, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 670, emoji: "🧃", label: "Try an in-house juice", fn: () => {
           if (!st.done.plutusJuice) { st.done.plutusJuice = true; GameAPI.save(); addCoins(1); sfx.buy(); } 
           toast("🧃 A specialty juice made in-house — reviewers say they're unlike anything they've tried before, in a good way. The spicy garlic mayo is roasted ghost peppers infused into oil: real flavour, buildable heat. +1 🪙");
