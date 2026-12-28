@@ -178,6 +178,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 560, emoji: "👗", label: "Peek in the fitting room", fn: () => {
           toast("👗 Two fitting rooms with soft curtains and a full-length mirror — the real test of any piece: how it moves when you do. “Buy it if it makes you happy; leave it if it doesn't.”");
         } },
+      { x: 625, emoji: "🧵", label: "Ask about the boutique family", fn: () => {
+        /* round 234: the family tree, between the fitting rooms and the new-stock crate */
+        const l = [
+          "🧵 The family tree: Lee's dad opened the first Denise Boutique in Bloor West Village back in 1990; Lee & Me opened in October 2020 — right in the middle of the pandemic, boutique and online shop the same month.",
+          "🧵 You ask about the sisters: Burlington's Studio relaunched in early March 2024, Hamilton followed in late March — 'we basically opened two boutiques in one month.' Waterloo is the third, October 2026.",
+          "🧵 A female-owned boutique and the baby sister of Denise — 1990 in Bloor West Village, 2020 through a pandemic, and now King St S with the entrance via Willis Way.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 690, emoji: "📦", label: "Check the new-stock crate", fn: () => {
           toast("📦 Fresh drops almost every week — that's the Lee &amp; Me rhythm: new stock lands, the regulars come browsing, and the online shop at leeandme.ca keeps selling 24/7 (free shipping on $200+). Waterloo is the third location after Burlington &amp; Hamilton.");
         } },
