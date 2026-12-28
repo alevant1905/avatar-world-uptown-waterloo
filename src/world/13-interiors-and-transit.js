@@ -92,8 +92,13 @@
             heartBurst(inside.px, IFEET - 140);
             beep(392, 0.08, "triangle"); beep(494, 0.1, "triangle", 0.05, 0.09);
           } else {
-            const l = ["📻 The lounge keeps a 45 on the turntable, side B. It keeps spinning out of respect.", "📻 The listening-lounge rule: one record, two songs, no skipping. Uptown patience, set to vinyl.", "📻 From the lounge chair: the ceiling's high, the trumpet's warm, and King Street is just a rumour through the floor."];
-            toast(l[gardenI % l.length]); gardenI++;
+            /* round 298: New Year's week — one more record before midnight */
+            if (nyeCountdown() !== null) {
+              toast("📻 New Year's week in the listening lounge: one more 45 before midnight — the trumpet on side B gets the last spin, headphones on, the world politely off until the countdown.");
+            } else {
+              const l = ["📻 The lounge keeps a 45 on the turntable, side B. It keeps spinning out of respect.", "📻 The listening-lounge rule: one record, two songs, no skipping. Uptown patience, set to vinyl.", "📻 From the lounge chair: the ceiling's high, the trumpet's warm, and King Street is just a rumour through the floor."];
+              toast(l[gardenI % l.length]); gardenI++;
+            }
             beep(330, 0.08, "sine");
           }
         } },

@@ -212,8 +212,15 @@
           toast("🥪 The Lox — cold-smoked salmon, red onion, capers, pickles, dill (ask for the jalapeño schmear) — and the Wake and Bake: fried egg, caramelized onions, tomato, spinach, cheddar, bacon schmear. +1 🪙");
         } },
       { x: 578, emoji: "🌙", label: "Check the late-night window", fn: () => {
-          if (!st.done.poLate) { st.done.poLate = true; GameAPI.save(); addCoins(1); }
-          toast("🌙 Friday & Saturday, 11:30 PM – 3 AM: while King Street is still humming, Poppy's oven stays lit. Bagels for the night owls. +1 🪙");
+        /* round 298: the first-dip rule — the payout fires before the calendar branch */
+        if (!st.done.poLate) { st.done.poLate = true; GameAPI.save(); addCoins(1); }
+        else if (nyeCountdown() !== null) {
+          toast("🌙 New Year's week at Poppy's: the late window runs Friday & Saturday, 11:30 PM – 3 AM — and the family-run oven is already thinking about the weekend ahead. Montreal-style, oven-to-table, all year.");
+          beep(523, 0.06, "sine"); beep(659, 0.08, "sine", 0.05, 0.08);
+          return;
+        }
+        toast("🌙 Friday & Saturday, 11:30 PM – 3 AM: while King Street is still humming, Poppy's oven stays lit. Bagels for the night owls. +1 🪙");
+        beep(523, 0.06, "sine"); beep(659, 0.08, "sine", 0.05, 0.08);
         } },
       { x: 668, emoji: "🛍️", label: "Read about the second counter", fn: () => {
           if (!st.done.poMall) { st.done.poMall = true; GameAPI.save(); addCoins(1); }

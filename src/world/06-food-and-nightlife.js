@@ -10,8 +10,13 @@
       { x: 250, emoji: "🛋️", label: "Peek at the upstairs lounge", fn: () => {
           if (!st.done.cyLounge) { st.done.cyLounge = true; GameAPI.save(); addCoins(1); toast("🛋️ The upstairs lounge — Piper & Libby Walker's quiet second floor. Every December it becomes the holiday lounge, mugs in hand while the street glittered below. +1 🪙"); }
           else {
-            const l = ["🛋️ The lounge keeps its own hours: December, holiday mode, always.", "🛋️ Up here the Caesar hums lower. The downtown lights do the rest."];
-            toast(l[gardenI % l.length]); gardenI++;
+            /* round 298: New Year's week — the holiday lounge is already in full swing */
+            if (nyeCountdown() !== null) {
+              toast("🛋️ New Year's week in the upstairs lounge: December mode is at full swing — mugs in hand while the street glittered below. Piper & Libby would call this the best seat in Uptown for watching the year out.");
+            } else {
+              const l = ["🛋️ The lounge keeps its own hours: December, holiday mode, always.", "🛋️ Up here the Caesar hums lower. The downtown lights do the rest."];
+              toast(l[gardenI % l.length]); gardenI++;
+            }
           }
           beep(440, 0.06, "sine"); beep(554, 0.08, "sine", 0.05, 0.08);
         } },
