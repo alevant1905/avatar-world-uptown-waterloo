@@ -60,6 +60,7 @@ const DEFAULT_STATE = {
   outfits: [], /* round 77: up to three saved looks — { look: {...} } snapshots */
   muralStrokes: [], /* round 78: your brushstrokes on the Laurel mural practice wall — { x, y, c } */
   civicNotes: [], /* round 79: notes dropped in the City Hall suggestion box — { text, day } */
+  dailyChallenge: { date: "", done: false }, /* round 81: today's Uptown challenge — which day it was set, and whether it's solved */
 };
 
 let state = { ...DEFAULT_STATE };

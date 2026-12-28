@@ -682,6 +682,55 @@
           <button class="big-btn" id="rok">Back to the street</button>`);
         $("#rok").addEventListener("click", closeModal);
       }
+      /* round 81: today's Uptown challenge — one trivia question a day, picked by the date,
+         all answers straight from the repo's own facts about town */
+      const CHALLENGES = [
+        { q: "Warm-up for the street: where is the Princess Twin?", opts: ["78 King St N", "46 King St N", "6 Princess St W"], a: 1, fact: "46 King St N — screening since January 2005, converted from the Alan Rigby House of Furniture." },
+        { q: "The Original Princess sits above a historic brewery behind the Huether Hotel. How many seats has it got?", opts: ["120", "300", "177"], a: 2, fact: "177 seats at 6 Princess St W, trading since 1985." },
+        { q: "The Twin's renovation, announced complete on October 2, 2026, brought what to the seats?", opts: ["Rocker-style seats with side aisles", "Recliners and footstools", "Nothing — the seats stayed as they were"], a: 0, fact: "Plus 26-foot screens and 7.1 sound — and a real 4.7★ from Uptown reviews." },
+        { q: "At Daldongnae the grill is built into the table. What comes with every BBQ?", opts: ["Just the meat and two sauces", "Steamed egg, corn cheese, lettuce, five sides and soybean stew", "Ramen and dumplings"], a: 1, fact: "51 King St N — the whole table is the feast." },
+        { q: "Watami Sushi on King St N is known for doing what at the bar?", opts: ["Rolling hand rolls right at the bar", "Flambéing every plate", "Carving the fish under spotlights"], a: 0, fact: "14 King St N — the hand rolls come to you warm, rolled in front of you." },
+        { q: "Four All Ice Cream works in fours. What are the four standard flavours?", opts: ["Mint, Chip, Fudge & Rainbow", "Hokey Pokey, Birthday Cake, Vanilla & Chocolate", "Vanilla Bean, Chocolate Milk, Salted Caramel & Mad Cat Espresso"], a: 2, fact: "21 flavours on the board — pints stirred in the Waterloo Region, four new rotating varieties every month." },
+        { q: "Where does Rebel Rebel Vinyl & Vintage trade?", opts: ["78 King St N", "46 King St N", "40 Albert St"], a: 0, fact: "78 King St N — records to flip through, vintage to dig in." },
+        { q: "The Carnegie on Albert St was built in 1905. What is its job these days?", opts: ["The public library", "Habitat for Humanity Canada's head office", "A cinema"], a: 1, fact: "40 Albert St with Moogk stained glass inside; the library moved on in 1966." },
+        { q: "Where is the Seven Shores Community Cafe?", opts: ["51 King St N", "85 Albert St", "10 Regina St N"], a: 2, fact: "10 Regina St N — where the regulars toast you." },
+        { q: "Morty's Pub moved up King Street in July 2000. Why?", opts: ["The movers weren't in the budget — the community moved the tables", "The landlord raised the rent", "To be closer to the park"], a: 0, fact: "Some 300 steps up King — and twelve house sauces, Mild through Cajun Wet, came along." },
+        { q: "Dr. Sperling keeps an office in the science building at which university?", opts: ["University of Waterloo", "Wilfrid Laurier University", "Conestoga College"], a: 1, fact: "Wilfrid Laurier University — the science building, office included." },
+        { q: "The old Huether bell over King Street does what?", opts: ["Calls the fire brigade", "Rings only at movie time", "Chimes the hour"], a: 2, fact: "Night owls and early risers both look up." },
+      ];
+      function openDailyChallenge() {
+        const st = GameAPI.state;
+        if (!st.dailyChallenge || typeof st.dailyChallenge !== "object") st.dailyChallenge = { date: "", done: false };
+        const d = new Date();
+        const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        const idx = Math.floor(Date.now() / 86400000) % CHALLENGES.length;
+        const c = CHALLENGES[idx];
+        if (st.dailyChallenge.date !== today) { st.dailyChallenge = { date: today, done: false }; GameAPI.save(); }
+        const done = st.dailyChallenge.done;
+        const dayName = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+        const opts = c.opts.map((o, i) => `<button class="big-btn ch-opt" data-ok="${i === c.a ? 1 : 0}">${o}</button>`).join("");
+        showModal(`<div class="result"><div class="big-emoji">📋</div>
+          <h2>Today's Uptown Challenge</h2>
+          <p class="mini-sub">${dayName} — one question, one answer, +3 🪙. A new one lands at midnight.</p>
+          <p class="mini-sub"><b>${c.q}</b></p>
+          ${opts}
+          ${done ? `<p class="tiny">✅ Solved today — ${c.fact} Come back tomorrow for the next one.</p>` : ""}
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">Back to the street</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+        document.querySelectorAll("#modal-body .ch-opt").forEach((b) => b.addEventListener("click", () => {
+          if (st.dailyChallenge.done) { toast("📋 Solved already today — the next one lands at midnight."); return; }
+          if (b.dataset.ok !== "1") { toast("❌ Not quite — Uptown double-checks its facts. Have another go."); beep(196, 0.08, "square"); return; }
+          st.dailyChallenge.done = true; GameAPI.save();
+          addCoins(3); sfx.buy(); confetti();
+          showModal(`<div class="result"><div class="big-emoji">🎉📋</div>
+            <h2>Correct!</h2>
+            <p class="mini-sub">${c.fact}</p>
+            <p class="payout">+3 🪙 — the daily challenge, solved on the first tap.</p>
+            <button class="big-btn" id="rok">See you tomorrow!</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+        }));
+      }
       if (!window.__uptownWired) {
         window.__uptownWired = true;
         $("#modal-x").onclick = closeModal;
@@ -689,6 +738,7 @@
           const o = $("#objectives"); o.hidden = !o.hidden;
         });
         $("#btn-trophies").addEventListener("click", openTrophies);
+        $("#btn-challenge").addEventListener("click", openDailyChallenge);
         $("#btn-shop-world").addEventListener("click", openShop);
         $("#btn-tablepassport").addEventListener("click", openTablePassport);
         $("#btn-photoalbum").addEventListener("click", openPhotoAlbum);
