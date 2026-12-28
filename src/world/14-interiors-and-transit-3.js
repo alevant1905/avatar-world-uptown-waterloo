@@ -88,10 +88,13 @@ l rung!</h2>
       <div style="height:8px"></div>
       <button class="big-btn" id="kiosk-now">❄️ Uptown Now — winter 2026</button>
       <div style="height:8px"></div>
+      <button class="big-btn" id="kiosk-quiz">❓ Today's Uptown Quiz — three questions</button> <!-- round 164 -->
+      <div style="height:8px"></div>
       <button class="big-btn" id="rok">Stroll it later.</button></div>`);
     $("#pt-twin").addEventListener("click", openPrincessTwin);
     $("#kiosk-hours").addEventListener("click", openHoursBoard);
     $("#kiosk-now").addEventListener("click", uptownNow);
+    $("#kiosk-quiz").addEventListener("click", openQuiz); /* round 164: the quiz board joins the directory */
     $("#rok").addEventListener("click", closeModal);
   }
 
