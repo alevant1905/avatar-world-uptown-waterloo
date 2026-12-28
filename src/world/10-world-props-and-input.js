@@ -1106,6 +1106,11 @@
     { q: "At the ION platform in the rain, four strangers form…", a: ["an umbrella club", "a busker circle", "a percussion ensemble"], ok: 0, fact: "One awning, excellent chat — and the train arrives right on schedule." },
     { q: "Madame Maple's fortune for today…", a: ["doesn't change once read", "changes every visit", "changes at midnight"], ok: 0, fact: "It doesn't change — but the smiling does." },
     { q: "On fashion row, Lost Vessel's vintage & vinyl sits at…", a: ["34 King St N", "2 King St S", "13 King St N"], ok: 2, fact: "13 King St N — Kindred Spirit answers at 34, Luster & Oak's rails at 2 King St S, and Unique Boutique has been on Young St E since 2000." },
+    /* round 201: four more from the repo's established facts */
+    { q: "Four All Ice Cream's doors open at…", a: ["96 King St S", "75 King St. S, Unit 56", "51 King St N"], ok: 1, fact: "75 King St. S, Unit 56 — Willis Way entrance, and the flavour wall decides tomorrow." },
+    { q: "At Long Haul, espresso with any service is…", a: ["complimentary", "two dollars", "only on Fridays"], ok: 0, fact: "Complimentary with any service — soft drinks too. That's the house rule." },
+    { q: "The 2007 DAWB renovation removed the…", a: ["old mail slots", "chalkboard wall", "one-way escalator"], ok: 2, fact: "The one-way escalator — now the regulars wait for the elevator, and the quiet floors keep their silence." },
+    { q: "Frank has been behind the Long Haul chair for…", a: ["twenty years", "five years", "forty years"], ok: 0, fact: "Twenty years behind the chair — from Vogue editorials to the chair at 26 Regina St N." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
