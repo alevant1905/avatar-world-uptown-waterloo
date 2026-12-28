@@ -328,6 +328,15 @@
             beep(330, 0.08, "sine");
             return;
           }
+          /* round 350: the Winterloo bridge — Jan 1–23, 2027, the green gets festival-ready */
+          const wloo = winterlooCountdown();
+          if (wloo !== null) {
+            toast(wloo === 0
+              ? "⛄ Today is Winterloo 2027: the Snow King reigns at the Carnegie Green gazebo — ice-carving demonstrations and family entertainment uptown-wide, right past this 1905 window."
+              : `⛄ Winterloo 2027 is in ${wloo} day${wloo === 1 ? "" : "s"} over Carnegie Green: the gazebo is being readied for the Snow King's reign, and the whole green is counting down to Saturday, January 23, uptown-wide.`);
+            beep(330, 0.08, "sine");
+            return;
+          }
           toast("⛄ Carnegie Green outside: the gazebo, the picnic lawns, and every Winterloo the Snow King reigning beside a 1905 library. Number 85's porch is a short stroll up Albert.");
           beep(330, 0.08, "sine");
         } },
