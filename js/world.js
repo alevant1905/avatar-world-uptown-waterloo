@@ -6942,7 +6942,17 @@
           beep(494, 0.07, "triangle");
         } },
       { x: 450, emoji: "🎠", label: "Swing high", fn: () => {
-        toast("🎠 You pump the swing at 85 Albert St — higher than the clothesline, higher than the fence. Albert Street gets very small from up here.");
+        /* round 253: the swing reads the week and the weather too */
+        const nyed = nyeCountdown();
+        if (nyed !== null) {
+          toast(nyed === 0
+            ? "🎠 New Year's Eve on the swing at number 85: one last big pump before dinner — over the fence, past the treeline, toward whatever the sky does at midnight."
+            : `🎠 ${nyed} day${nyed === 1 ? "" : "s"} of countdown left — you pump the swing at 85 Albert St higher with every day that passes. New Year's Eve is the wind-up.`);
+        } else if (st.winter) {
+          toast("🎠 The winter swing at 85 Albert creaks in a snow-dusted hush — one careful pump, snow shaking off the branch, Waterloo Park white to the treeline.");
+        } else {
+          toast("🎠 You pump the swing at 85 Albert St — higher than the clothesline, higher than the fence. Albert Street gets very small from up here.");
+        }
         heartBurst(inside.px, IFEET - 130);
         beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); beep(784, 0.1, "triangle", 0.04, 0.16);
       } },
