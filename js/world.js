@@ -3486,6 +3486,12 @@
         } },
       { x: 460, emoji: "🍸", label: "Ask for tonight's off-menu creation", fn: () => {
           /* round 118: the bartender's off-menu creations — ask nicely */
+          /* round 301: New Year's week gets the bartender's best build */
+          if (nyeCountdown() !== null) {
+            toast("🍸 New Year's week off-menu at the Roost: something bright, something bitter, and one stir too many — Jimmy builds it twice, because the first one is a practice pour for midnight.");
+            beep(587, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🍸 'What's off-menu tonight?' Jimmy considers, then builds it: something bright, something bitter, and one stir too many. 'A place to Rest,' he says, sliding it over. It tastes like a Tuesday turned around.",
             "🍸 The off-menu creation arrives in a glass with a single carved ice cube. Terry writes the name on a napkin. The napkin goes home a legend.",
@@ -3498,6 +3504,12 @@
           toast("📜 1871 residence → 1998 Fáilte Irish Pub ('fáilte' means welcome, with its Celtic bands and good pours) → Becky's Apartment → Dive Bar → 2025: Roost. Every era of uptown left a mark on this house. +1 🪙");
         } },
       { x: 655, emoji: "⛰️", label: "Look at the banked hillside", fn: () => {
+          /* round 301: New Year's week from the banked window */
+          if (nyeCountdown() !== null) {
+            toast("⛰️ New Year's week through the Roost window: the banked hill outside all white and quiet, the 1871 house holding the night easy — a place to Rest, three days from midnight.");
+            beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.08);
+            return;
+          }
           toast("⛰️ Through the window: the grassy bank the house is built into — that's what makes it a 'banked' building. In summer the hill glows; in winter it's all white and quiet.");
           beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.08);
         } },
