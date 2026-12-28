@@ -466,6 +466,8 @@
     { x: 27735, key: "momTrailHeron", text: "🌲 Mid-Laurel Trail the path goes dappled and the creek keeps a low running commentary. A heron lands, considers the afternoon, and decides the trail was excellent all along." },
     /* round 185: the sidewalk stretch between Four All and the Public Square fountain — both bracketing moments are conditional */
     { x: 14938, key: "momConeCrumbs", text: "🍦 Between Four All and the Public Square fountain, Uptown walks its slowest and sweetest block — waffle-cone crumbs, skateboard wheels ticking over the sidewalk joints, and Marlowe already saving the best fountain-side seat." },
+    /* round 186: King St S past Madras Social — sunset is west, the gust is east, this is the quiet middle */
+    { x: 18378, key: "momMadrasSpice", text: "🍛 A little past Madras Social on King St S, the evening air carries cardamom and cumin north up the street. Somebody's takeaway bag swings in time with their steps, and the poplars lean in to check the recipe." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
