@@ -103,6 +103,15 @@
           if (!st.done.mrBagels) { st.done.mrBagels = true; GameAPI.save(); addCoins(1); }
           toast("🥯 Smoked salmon & cream cheese on a sesame or whole-wheat bagel — the customer favourite — or a Montreal smoked meat sandwich. +1 🪙");
         } },
+      { x: 380, emoji: "🪑", label: "Claim a quiet corner", fn: () => {
+          /* round 121: the heavy chairs are on purpose — the quiet corner is the point */
+          const l = [
+            "🪑 The heavy chairs are on purpose: they make sitting down feel like deciding. You claim the quiet corner, laptop half-open, latte steaming. The café approves.",
+            "🪑 Quiet corner, low light, vintage lamps — the Midnight Run's favourite seat is the one nobody rushes out of. Stay another hour.",
+            "🪑 You sink into the deliberately heavy chair. The chair holds. The espresso refills itself out of respect. This is the study spot King Street kept secret.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "sine");
+        } },
       { x: 445, emoji: "🍰", label: "Peer into the pastry case", fn: () => {
           if (!st.done.mrPastries) { st.done.mrPastries = true; GameAPI.save(); addCoins(1); }
           toast("🍰 Lemon poppy seed cake, matcha cookies, and a chocolate chip cookie worth the walk down King Street. You get the last one. It's a good day. +1 🪙");
