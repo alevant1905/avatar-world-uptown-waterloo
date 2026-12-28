@@ -120,6 +120,11 @@
             sfx.hit();
           }
         } },
+      /* round 199: the coffee question between the case and the two-top — facts from the shop's own story */
+      { x: 500, emoji: "☕", label: "Ask about the coffee", fn: () => {
+          toast("☕ Mad Cat Espresso from a Cambridge roaster rotates through the board monthly — and in the case, gluten-free waffle cones wait alongside dairy-free whipped cream.");
+          beep(440, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.05, 0.07);
+        } },
       { x: 577, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("fourall") },
       { x: 640, emoji: "🌈", label: "Build a topping combo", fn: () => {
           toast("🌈 Sprinkles, chocolate chips, Oreo crumble, butterscotch… the toppings bar is where ice cream personalities are made.");
