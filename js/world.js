@@ -6957,7 +6957,14 @@
         beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); beep(784, 0.1, "triangle", 0.04, 0.16);
       } },
       { x: 560, emoji: "🐦", label: "Watch the birdbath", fn: () => {
-        toast("🐦 The birdbath visitor is doing a very important bird review. Two sparrows apply for positions.");
+        /* round 254: even the birdbath reads the week */
+        if (nyeCountdown() !== null) {
+          toast("🐦 The birdbath visitor is doing a very important year-end review. The sparrows have submitted their applications for next year — all of them filed early, like good New Year's-evers.");
+        } else if (st.winter) {
+          toast("🐦 Winter birdbath watch at number 85: steam rises off the open water, and one brave sparrow holds down the warm spot. The review board admires the commitment.");
+        } else {
+          toast("🐦 The birdbath visitor is doing a very important bird review. Two sparrows apply for positions.");
+        }
         beep(880, 0.05, "sine"); beep(988, 0.06, "sine", 0.04, 0.07);
       } },
       { x: 650, emoji: "🧺", label: "Check the laundry", fn: () => {
