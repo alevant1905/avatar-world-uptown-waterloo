@@ -1131,6 +1131,11 @@
     { q: "Gold Crown Brewery pours at…", a: ["71 King St N", "61 King St N", "81 King St N"], ok: 0, fact: "71 King St N — between the Huether's bell at 59 and the Roost at 85, on the north end's long list." },
     { q: "Pur & Simple holds which corner?", a: ["King & Erb", "King & Regina", "King & Willis Way"], ok: 0, fact: "King & Erb — the corner kitchen in the middle of the map, between downtown's pull and uptown's stroll." },
     { q: "Empress of India spices at…", a: ["34 King St S", "24 King St S", "44 King St S"], ok: 0, fact: "34 King St S — on King Street South's hungry row, near McCabe's Irish Pub at 44." },
+    /* round 229: quiz pool 60 → 64 */
+    { q: "Poppy's Bagel & Bakery bakes at…", a: ["35 King St N", "25 King St N", "45 King St N"], ok: 0, fact: "35 King St N — early risers welcome: the ovens are on before the buses are." },
+    { q: "Ethel's trivia night runs on…", a: ["Sundays, 7–9 pm", "Wednesdays, 7–10 pm", "Fridays, 9–11 pm"], ok: 0, fact: "Sundays 7–9 pm, hosted by Randy — pulled pork at 5, trivia at 7, and one table argues about the capital of Ontario until closing." },
+    { q: "The MacGregor school bell lets out at…", a: ["2:50 pm", "3:30 pm", "2:15 pm"], ok: 0, fact: "2:50 pm — doors open 8:30, break at 10:30, lunch at 1:10, and Erb's old farmland out the window the whole time." },
+    { q: "Oyster Sunday at Loloan pairs a dozen oysters with…", a: ["a bottle of prosecco", "a carafe of red wine", "a pot of tea"], ok: 0, fact: "Prosecco — $75 with the nam jims and toppings. 'Because Sundays are better with oysters and bubbly.'" },
   ];
   function openQuiz() {
     const st = GameAPI.state;
