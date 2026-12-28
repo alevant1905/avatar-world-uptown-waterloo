@@ -683,6 +683,9 @@ body.photo .stage-card { max-width: 560px; }
 .mp-or { text-align: center; color: #a58cc0; font-size: .78rem; margin: 4px 0; }
 .mp-hint { font-size: .76rem; color: #8a6f9a; margin: 6px 0 0; }
 .mp-roomline { font-weight: 700; color: #5a4636; margin: 4px 0; }
+/* round 103: the "who's here" roster rows */
+.mp-who-row { display: block; width: 100%; text-align: left; margin: 4px 0; padding: 6px 9px; border: 2px solid #d9c4e8; border-radius: 9px; background: #fffdf5; color: #5a4636; font: inherit; font-size: .8rem; cursor: pointer; }
+.mp-who-row:active { background: #f3e8ff; }
 .mp-roomline b { letter-spacing: 4px; font-size: 1.15rem; color: #7b2cbf; }
 #mp-room .big-btn, #mp-lobby .big-btn { width: 100%; }
 #mp-lobby .mp-row .big-btn { width: auto; margin: 0; padding: 10px 20px; } /* leave room for the code */

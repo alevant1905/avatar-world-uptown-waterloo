@@ -434,6 +434,55 @@
       pill.hidden = false;
       pill.textContent = `👥 ${players.size + 1}${roomCode ? " · " + roomCode : ""}`;
     } else pill.hidden = true;
+    updateWho();
+  }
+
+  /* round 103: the "who's here" roster — names + where they are, tap to wave */
+  const ROOM_NAMES = {
+    kingNorth: "King St N", home: "85 Albert St", backyard: "the backyard at 85 Albert",
+    seven: "Seven Shores Café", shop: "the Uptown shop", hotel: "the Huether", mill: "the Mill",
+    ion: "the ION", books: "the bookstore", watami: "Watami Sushi", daldongnae: "Daldongnae BBQ",
+    fourall: "Four All Ice Cream", cityhall: "City Hall", timhortons: "Tim Hortons", starbucks: "Starbucks",
+    princessTwin: "the Princess Twin", library: "the Public Library", ethels: "Ethel's Lounge",
+    dawb: "DAWB at Laurier", commstudies: "Laurier Comm Studies", macgregor: "MacGregor School",
+    logschool: "the Log Schoolhouse", roost: "the Roost", rebel: "Rebel Records",
+    secondcup: "Second Cup", madras: "Madras", crown: "the Crown", rosies: "Rosie's",
+    plutus: "Plutus", longhaul: "Long Haul Barber", loloan: "Loloan", leeandme: "Lee & Me",
+    jazzroom: "the Jazz Room", midnightrun: "Midnight Run Café", oldfirehall: "the Old Firehall",
+    abeerb: "Abe Erb", mortys: "Morty's", carnegie: "Carnegie Library",
+    wordsworth: "Words Worth Books", carryon: "Carry On Books", poppy: "Poppy's Diner",
+    caesar1858: "Caesar 1858",
+  };
+  /* street zones mirror the minimap in index.html */
+  function zoneName(x) {
+    if (x < 4210) return "Albert St 🏠";
+    if (x < 14360) return "King St east ☕";
+    if (x < 17150) return "Public Square 🎷";
+    if (x < 24380) return "King St west 🏨";
+    if (x < 29040) return "Waterloo Park 🦆";
+    return "Laurel Trail 🥾";
+  }
+  function placeName(p) {
+    if (p.ins && p.ins.id) return ROOM_NAMES[p.ins.id] || p.ins.id;
+    return zoneName(p.tx != null ? p.tx : p.x);
+  }
+  function updateWho() {
+    const box = $("#mp-who"), title = $("#mp-who-title");
+    if (!box) return;
+    if (players.size === 0) { box.innerHTML = ""; if (title) title.hidden = true; return; }
+    if (title) title.hidden = false;
+    box.innerHTML = "";
+    players.forEach((p) => {
+      const row = document.createElement("button");
+      row.className = "mp-who-row";
+      row.textContent = p.name + " — " + placeName(p);
+      row.addEventListener("click", () => {
+        send({ t: "emote", emoji: "👋" });
+        showBubble(localBubbleEl(), "👋", 2600, 30);
+        toast(`👋 You waved at ${p.name}.`);
+      });
+      box.appendChild(row);
+    });
   }
 
   function addChatLine(name, text, mine) {
@@ -522,6 +571,7 @@
     wireUI();
     ensureBC();
     setInterval(() => sendState(false), SEND_MS);
+    setInterval(() => { if (players.size > 0) updateWho(); }, 1200); /* round 103: keep the roster's locations fresh */
     rafId = requestAnimationFrame(tick);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
