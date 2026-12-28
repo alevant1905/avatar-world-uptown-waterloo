@@ -7256,6 +7256,15 @@
           toast("🎡 The replica's 12-foot water wheel turns slow and steady. The original mill's wheel was 18 feet — powered by Beaver Creek, now Laurel Creek, which still flows under Waterloo Public Square.");
           beep(196, 0.12, "sine"); beep(147, 0.16, "sine", 0.04, 0.14);
         } },
+      { x: 245, emoji: "📜", label: "Read the mill's timeline", fn: () => {
+        /* round 222: the framed timeline between the water wheel and the vane */
+        const l = [
+          "📜 The mill's timeline, framed by the wheel: Erb settles in 1806, the mill is built in 1816 and draws farmers from miles around — and in 1997 the replica rises by the creek.",
+          "📜 1806, 1816, 1997 — three dates, one creek. The original turned wheat; the replica turns water and story.",
+          "📜 You trace the timeline with a finger: the 1816 mill pulled farmers from miles around. The 1997 replica pulls everyone else.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.09);
+      } },
       { x: 320, emoji: "🐓", label: "Watch the weather vane", fn: () => {
           /* round 92: the mill's weather vane — 'on a windy day it spins like it's showing off' */
           const st = GameAPI.state;
