@@ -7906,11 +7906,22 @@
           }
         } },
       { x: 183, emoji: "☎️", label: "Call home from the red phone box", fn: () => {
-          toast("☎️ Ring-ring... “Hello? It's me — down in Uptown Waterloo, having the best day!”");
+        /* round 305: New Year's week — the red phone box gets one more call */
+        if (nyeCountdown() !== null) {
+          toast("☎️ Ring-ring... “Hello? It's me — down in Uptown Waterloo, and the whole street is getting ready for New Year's Eve. Save me a spot at the countdown!”");
           beep(440, 0.1, "square", 0.03); beep(440, 0.1, "square", 0.03, 0.18);
+          return;
+        }
+        toast("☎️ Ring-ring... “Hello? It's me — down in Uptown Waterloo, having the best day!”");
+        beep(440, 0.1, "square", 0.03); beep(440, 0.1, "square", 0.03, 0.18);
         } },
       { x: 140, emoji: "📜", label: "Read the years plaque", fn: () => {
-          toast("📜 The plaque: Rebscher's 1842 brewery on Snider land, the Huethers' Lion Brewery, Ewald House, Hotel Kent — and the Huether name back in 1987, heritage-designated in 1988.");
+        /* round 305: New Year's week — the plaque has seen decades turn */
+        if (nyeCountdown() !== null) {
+          toast("📜 New Year's week at the Huether: the plaque counts 1842 to now — brewery, Lion Brewery, Ewald House, Hotel Kent, heritage-designated since 1988 — and it has watched more years turn than most uptown landmarks.");
+          return;
+        }
+        toast("📜 The plaque: Rebscher's 1842 brewery on Snider land, the Huethers' Lion Brewery, Ewald House, Hotel Kent — and the Huether name back in 1987, heritage-designated in 1988.");
           beep(523, 0.06, "triangle");
         } },
       { x: 247, emoji: "☕", label: "Read the Café 1842 board", fn: openCafe1842 },
