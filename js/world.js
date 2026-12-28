@@ -3509,6 +3509,11 @@
       title: "The No. 20 waves back",
       text: "Photo at the King St bus stop — the No. 20 hums up to the curb and the driver gives a friendly two-beep hello just for you. The timetable reads like poetry; you're in the frame like a local.",
       again: "The bus stop poses again. The driver saves you a seat by the window." },
+    /* round 204: the crate pose — Rebel Rebel joins the photo walk */
+    { id: "rebel", x: 6350, icon: "📸", label: "Photo op — outside Rebel Rebel Vinyl & Vintage",
+      title: "The crate pose",
+      text: "Photo at 78 King St N, Rebel Rebel Vinyl & Vintage — records and vintage stacked floor to ceiling, the listening station mid-album inside, and you mid-pose between crates out here. Rare-groove energy, captured.",
+      again: "The crate pose again. Somewhere inside, the listening station flips the record." },
     { id: "cityhall", x: 12350, icon: "📸", label: "Photo op — the City Hall lawn",
       title: "Council adjourns for the photo",
       text: "Photo on the City Hall lawn — a frisbee arcs over and lands, gloriously, in a bush. The retrieval party arrives with snacks. Council adjourns for sunshine, and for you, specifically.",
