@@ -268,6 +268,15 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
           beep(784, 0.12, "triangle"); beep(988, 0.16, "triangle", 0.05, 0.14);
           enterInterior("commstudies");
         } },
+      { x: 657, emoji: "🎓", label: "Ask what DAWB stands for", fn: () => {
+        /* round 228: the name on the door, between the elevator and the directory */
+        const l = [
+          "🎓 DAWB stands for Dr. Alvin Woods Building — five floors of Laurier, one busy concourse, and a name the whole campus shortens to four letters.",
+          "🎓 You ask what the letters mean: Dr. Alvin Woods Building. Purple and gold outside, quiet study floors within.",
+          "🎓 'DAWB?' — a student translates: Dr. Alvin Woods Building. 'But everyone just says DAWB. It's faster between classes.'",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 723, emoji: "🧭", label: "Check the directory", fn: () => {
           showModal(`<div class="result"><div class="big-emoji">🧭</div>
             <h2>DAWB directory</h2>
