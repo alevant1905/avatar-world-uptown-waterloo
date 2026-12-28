@@ -171,6 +171,15 @@
           if (!st.done.macBell) { st.done.macBell = true; GameAPI.save(); addCoins(1); }
           toast("🔔 BRRRING! 8:30 — doors open, office at 8:00. Break at 10:30, lunch at 1:10, out at 2:50. +1 🪙");
         } },
+      { x: 215, emoji: "🕰️", label: "Ask about two centuries of school", fn: () => {
+        /* round 227: the school's long memory, between the bell and the blackboard */
+        const l = [
+          "🕰️ Two centuries in one corner: Erb builds a log schoolhouse here in 1820, a stone school takes over in 1842, and MacGregor carries on — grades 6 to 8, about 510 students.",
+          "🕰️ The school's memory is long: the log schoolhouse moved to Waterloo Park, the years at Central Schoolhouse carried on until 1842, and the lessons never missed a day.",
+          "🕰️ You do the math: 1820 to today, more than 200 years of school bells at King & Central. Jonathan Good started it; the blackboard keeps writing.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.09);
+      } },
       { x: 280, emoji: "🖍️", label: "Read the blackboard", fn: () => {
           if (!st.done.macBoard) { st.done.macBoard = true; GameAPI.save(); addCoins(1); }
           toast("🖍️ 'WELCOME TO GRADE 6–8!' — plus 7×8=56, a 'Bonjour!' in blue chalk, and a doodle of the Grist Mill for Friday's field trip. +1 🪙");
