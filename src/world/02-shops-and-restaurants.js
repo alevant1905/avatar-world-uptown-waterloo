@@ -171,6 +171,12 @@
         } },
       { x: 255, emoji: "🥂", label: "Ask about the guest list", fn: () => {
           /* round 112: bottle service & the guest list, by the bar */
+          /* round 320: New Year's week — the list is doing overtime */
+          if (nyeCountdown() !== null) {
+            toast("🥂 New Year's week guest list at the Crown: December 31, doors 9 p.m., 19+ with tiered tickets — and your name is on the list twice, because the bouncer believes in second chances and New Year's resolutions.");
+            beep(587, 0.06, "triangle");
+            return;
+          }
           const l = [
             "🥂 The guest list is open and the bottle service shelf gleams — drink specials from $3.99, and the Old Fashioned holder never rattles. You add your name. It counts.",
             "🥂 'Plus the list?' — the bouncer smiles like he's heard it before, because he has, exactly this many times. You're on it.",
@@ -179,8 +185,11 @@
           toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
         } },
       { x: 330, emoji: "🪩", label: "Hit the dance floor at 10", fn: () => {
-          if (!st.done.crownDance) { st.done.crownDance = true; GameAPI.save(); addCoins(1); sfx.buy(); }
-          toast("🪩 At 10 p.m. the lights drop and the party starts — the dance floor is bigger than The Drink ever had, and the beat is already loaded. +1 🪙");
+        if (!st.done.crownDance) { st.done.crownDance = true; GameAPI.save(); addCoins(1); sfx.buy(); }
+        /* round 320: New Year's week — the floor knows the score */
+        toast(nyeCountdown() !== null
+          ? "🪩 New Year's week at the Crown: December 31, the lights drop and DJ Whiteout & DJ T-Smoove run all night — the uptown countdown moves here at 9, and the dance floor is bigger than it's been all year."
+          : "🪩 At 10 p.m. the lights drop and the party starts — the dance floor is bigger than The Drink ever had, and the beat is already loaded. +1 🪙");
         } },
       { x: 395, emoji: "🕗", label: "Ask when the room changes over", fn: () => {
         /* round 219: the two-lives clock between the dance floor and the social room */
