@@ -13,7 +13,10 @@
         } },
       { x: 280, emoji: "📖", label: "Wander the backlist shelves", fn: () => {
           if (!st.done.wwBacklist) { st.done.wwBacklist = true; GameAPI.save(); addCoins(1); toast("📖 The carefully considered backlist — the quiet shelves where books wait for their next reader. Forty-two years of good instincts, spine out. +1 🪙"); }
-          else {
+          else if (nyeCountdown() !== null) {
+            /* round 303: New Year's week — the quiet shelves make one recommendation */
+            toast("📖 New Year's week in the backlist: forty-two years of good instincts, and the quiet shelves make exactly one recommendation — a book to finish before the year turns, and a sequel-shaped excuse to stay up past midnight.");
+          } else {
             const l = ["📖 You pull a decade-old paperback; the bookclub sticker is still on the first page. Somebody never finished it.", "📖 The backlist hums. Every shelf here earned its spot."];
             toast(l[gardenI % l.length]); gardenI++;
           }
@@ -100,7 +103,10 @@
         } },
       { x: 250, emoji: "🖼️", label: "Study the shop's history wall", fn: () => {
           if (!st.done.coHistory) { st.done.coHistory = true; GameAPI.save(); addCoins(1); toast("🖼️ Since 1980 — 46 years of graphic novels, comics and collectibles, and Andy Brast has run the shop for 35 of them. The walls remember every long box that passed through. +1 🪙"); }
-          else {
+          else if (nyeCountdown() !== null) {
+            /* round 303: New Year's week — the history wall counts down too */
+            toast("🖼️ New Year's week at Carry-On: forty-six years on King St N, and the history wall is already framing the next one — Bella the shop dog approves of anyone browsing the long boxes at midnight-ish.");
+          } else {
             const l = ["🖼️ Forty-six years on King St N. The shelves have moved; the comics haven't.", "🖼️ You count the years on the history wall. Andy just smiles and hands you a long box."];
             toast(l[gardenI % l.length]); gardenI++;
           }
