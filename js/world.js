@@ -5968,9 +5968,15 @@
       st.done.giftBox = true; GameAPI.save();
       addCoins(2 + bonus);
       sfx.buy();
+      /* round 252: in NYE week the neighbour's note gets a countdown wish */
+      const nyed = nyeCountdown();
+      const note = nyed !== null
+        ? `<i>"For the best porch on Albert Street — the neighbours. ${nyed === 0 ? "Happy New Year's Eve!" : "New Year's Eve in " + nyed + " day" + (nyed === 1 ? "" : "s") + " — bring your lucky mugs."}</i>`
+        : `<i>"For the best porch on Albert Street — the neighbours."</i>`;
+      const extra = nyed !== null ? " a countdown wish in gift-box form" : "";
       showModal(`<div class="result"><div class="big-emoji">🎁✨</div>
         <h2>A gift, just for you!</h2>
-        <p>A little box on the porch step with a note in looping handwriting: <i>"For the best porch on Albert Street — the neighbours."</i> Inside: <b>${2 + bonus} 🪙</b> and a warm hug in gift-box form.</p>
+        <p>A little box on the porch step with a note in looping handwriting: ${note} Inside: <b>${2 + bonus} 🪙</b> and a warm hug in gift-box form${extra}.</p>
         <button class="big-btn" id="rok">Thank you! 💛</button></div>`);
       $("#rok").addEventListener("click", closeModal);
     });
