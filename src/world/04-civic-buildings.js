@@ -92,6 +92,12 @@
             toast("🪩 The wall keeps collecting stories. The macaw has opinions about the beer taps.");
           }
         } },
+      { x: 320, emoji: "🎶", label: "Scout the live-music stage", fn: () => {
+          if (!st.done.ethelsLive) { st.done.ethelsLive = true; GameAPI.save(); addCoins(1); }
+          const l = ["🎶 Wednesday nights the stage wakes up: live music 7:30–10:30 pm, right on wing night. Today the mics are cold — but the cord stands by.", "🎶 Turk & The Hobbits play every third Wednesday. The regulars already know; they're saving the front tables.", "🎶 Someone taped a set list to the monitor: 'requests welcome, volume negotiable.' Glenn calls that the Ethel's covenant."];
+          toast(l[gardenI % l.length]); gardenI++;
+          beep(440, 0.06, "sine"); beep(554, 0.08, "sine", 0.05, 0.08);
+        } },
       { x: 380, emoji: "🍺", label: "Chat with Glenn at the bar", fn: () => {
           if (!st.done.ethelsGlenn) {
             st.done.ethelsGlenn = true; GameAPI.save(); addCoins(2);
