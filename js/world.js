@@ -6998,6 +6998,26 @@
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
+        { x: 505, emoji: "🌇", label: "Watch Albert St from the top-floor window", fn: () => {
+          /* round 243: Alex & Stella's floor window — weather-aware, like the girls' one below */
+          const st2 = GameAPI.state;
+          const nyed = nyeCountdown();
+          if (nyed !== null) {
+            toast(nyed === 0
+              ? "🎆 The countdown from the top-floor window: mugs up — the Public Square lights are blocks away and already glittering. The whole house hums like a held breath."
+              : `🎆 ${nyed} day${nyed === 1 ? "" : "s"} to go — from the top-floor window the rooftops catch the last light, and the offices down the hall stay warm a little later than usual.`);
+          } else if (st2.winter) {
+            toast("❄️ The top-floor window: Albert St half-buried, the park's treeline blue-white, and the kettle already on its third round of the day.");
+          } else if (st2.night) {
+            toast("🌌 Night from the top floor: rooftops, the park keeping its dark secrets, and two offices glowing a little longer than the street below.");
+          } else if (st2.rain) {
+            toast("🌧️ Rain on the top-floor glass — the office down the hall sounds like pages turning, and the sketchbook fills with umbrellas.");
+          } else {
+            toast("🌇 The top-floor window holds the best seat on Albert St: rooftops, the park's treeline, and enough quiet for two offices and one very good nap.");
+          }
+          heartBurst(inside.px, IFEET - 120);
+          beep(494, 0.06, "sine"); beep(587, 0.08, "sine", 0.04, 0.08);
+        } },
         { x: 572, emoji: "🚿", label: "Our bathroom", fn: () => goRoom("bath3") },
         { x: 730, emoji: "⬇️", label: "Down to the girls' floor", fn: () => goFloor("two") },
       ];
