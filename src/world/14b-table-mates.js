@@ -915,7 +915,7 @@ function tableInviteModal(id) {
   const spot = TABLE_SPOTS[id];
   showModal(`<div class="result"><div class="big-emoji">🫖☕</div>
     <h2>Share the two-top at ${spot.place}</h2>
-    <p class="mini-sub">The face-to-face two-top — the best seat in Uptown for meeting people. Who looks like they'd make good company?</p>
+    <p class="mini-sub">The face-to-face two-top — the best seat in Uptown for meeting people. Who looks like they'd make good company?${nyeCountdown() !== null ? " New Year's week: pull up a chair for someone new — the whole town is in a sharing mood." : ""}</p>
     ${TABLE_MATES.map(([seed, name]) => `<div style="height:8px"></div><button class="big-btn" id="tmate-${seed}">👋 Wave over ${name}</button>`).join("")}
     <div style="height:10px"></div>
     <button class="big-btn" id="tmate-back">← Not now</button></div>`);
