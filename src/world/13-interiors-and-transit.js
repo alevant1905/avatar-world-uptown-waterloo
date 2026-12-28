@@ -25,6 +25,15 @@
           toast("🧵 The blue mannequin wears this season's Uptown look: denim, sunshine yellow, and trail-walking shoes. Iconic.");
           beep(659, 0.07, "triangle");
         } },
+      { x: 606, emoji: "🧣", label: "Ask about today's new arrivals", fn: () => {
+        /* round 210: the new-arrivals rail between the mannequin and the counter */
+        const l = [
+          "🧣 'Just steamed,' says the boutique — the new-arrivals rail near the counter holds uptown's best colour this week, and the fitting mirror is right behind you.",
+          "🧣 You check the new-arrivals rail: a scarf the colour of the Public Square at nine, and a jacket that answers 'uptown' before you do.",
+          "🧣 The new arrivals smell like cedar and possibility. The boutique nods: 'Take your time — the mirror's free today.'",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 700, emoji: "🛍️", label: "Shop the Collection", fn: openShop },
     ];
   }
