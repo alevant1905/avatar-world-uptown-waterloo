@@ -2047,6 +2047,9 @@
           if (!st.done.ethelsSign) {
             st.done.ethelsSign = true; GameAPI.save(); addCoins(1);
             toast("🪩 Starlets, Bee Gees & Cat Stevens posters, sock-hop stools, a carved wooden macaw — and the neon rescued from Detroit's Ethel's. 'We were thrifting before it was a thing,' Glenn laughs. +1 🪙");
+          } else if (nyeCountdown() !== null) {
+            /* round 302: New Year's week — the wall keeps one more story */
+            toast("🪩 New Year's week at Ethel's: the thrifted wall keeps collecting stories — the neon rescued from Detroit's Ethel's glowing over a room already planning its favourite night of the year.");
           } else {
             toast("🪩 The wall keeps collecting stories. The macaw has opinions about the beer taps.");
           }
@@ -2260,6 +2263,12 @@
           toast("🏗️ Public library 1905–1966 · police detachment 1966–1990 · Habitat for Humanity Canada since 1990. Same red Milton brick, ever-changing mission. +1 🪙");
         } },
       { x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
+          /* round 302: New Year's week from the Carnegie window */
+          if (nyeCountdown() !== null) {
+            toast("⛄ New Year's week over Carnegie Green: the gazebo standing quiet in the cold, the picnic lawns waiting for Winterloo — and the Snow King's reign one countdown away.");
+            beep(330, 0.08, "sine");
+            return;
+          }
           toast("⛄ Carnegie Green outside: the gazebo, the picnic lawns, and every Winterloo the Snow King reigning beside a 1905 library. Number 85's porch is a short stroll up Albert.");
           beep(330, 0.08, "sine");
         } },
