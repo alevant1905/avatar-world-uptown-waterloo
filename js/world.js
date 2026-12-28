@@ -10051,6 +10051,15 @@ Object.assign(ROOM_LIVE, {
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
+      { x: 365, emoji: "🍙", label: "Watch a roll take shape", fn: () => {
+        /* round 218: the rolling station between the bar seat and the slicing board */
+        const l = [
+          "🍙 Bamboo mat, seasoned rice, one firm press — the roll takes shape right in front of you. Best seat on King Street.",
+          "🍙 The chef rolls with quiet economy: nori shining, rice packed even, knife work precise. Precision is the whole philosophy.",
+          "🍙 You try to imitate the roll. The chef laughs — kindly — and squares the last turn. Your roll is officially 'rustic.'",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle"); beep(700, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 430, emoji: "👨‍🍳", label: "Watch the chef slice", fn: () => {
           toast("👨‍🍳 The chef slices a log of salmon so thin it turns to light. Precision is the whole philosophy here.");
           heartBurst(inside.px, IFEET - 120);
