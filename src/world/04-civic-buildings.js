@@ -176,6 +176,15 @@
           if (!st.done.macDesk) { st.done.macDesk = true; GameAPI.save(); addCoins(1); }
           toast("🎒 You slide onto a desk among 510 students in grades 6–8. Notebook open, backpack on the hook, pencil freshly sharpened. +1 🪙");
         } },
+      { x: 580, emoji: "🍲", label: "Read the community dinner flyer", fn: () => {
+          /* round 114: the December Community Dinner — hot meal, entertainment, prizes */
+          const l = [
+            "🍲 The December Community Dinner flyer is up by the office: hot meal, entertainment, prizes — the whole school eating together. The bell rings in sympathy.",
+            "🍲 Community dinner at MacGregor: the kind of night where grade 6 teaches grade 8 the table manners and everyone wins a prize. Flyers already up.",
+            "🍲 'Hot meal, entertainment, prizes' — three words every student on King Street reads twice. December is coming. The flyer knows.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(494, 0.06, "triangle");
+        } },
       { x: 640, emoji: "📢", label: "Hear the announcements", fn: () => {
           if (!st.done.macPa) { st.done.macPa = true; GameAPI.save(); addCoins(1); }
           toast("📢 'A big week at MacGregor: the bus trip to the Grist Mill is Friday, and the book fair runs at lunch!' The PA crackles with pride. +1 🪙");

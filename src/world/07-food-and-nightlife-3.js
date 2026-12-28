@@ -174,6 +174,15 @@
           toast("🍨 Handcrafted gelato — cup $6.50, classic waffle cone $7.50, Belgian waffle cone $7.99. Same price whether it's gelato or ice cream. You pick salty caramel. +1 🪙");
           beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 270, emoji: "🕰️", label: "Look out at the 1913 clock tower", fn: () => {
+          /* round 114: the post office clock tower beside 35 King St N */
+          const l = [
+            "🕰️ From the café window: the 1913 post office clock tower keeps perfect time over King St N. Uptown's sweet tooth has been winning here since December 2025 — the tower approves.",
+            "🕰️ The clock tower has watched every hour of this street since 1913. Tonight it reads: ice cream o'clock.",
+            "🕰️ Beside the old post office, the tower ticks like it's in no hurry — because it isn't. Neither is the line at the case.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(660, 0.06, "sine");
+        } },
       { x: 340, emoji: "🍪", label: "Study the cookie-sandwich wall", fn: () => {
           if (!st.done.ofSandwich) { st.done.ofSandwich = true; GameAPI.save(); addCoins(1); }
           toast("🍪 It's My Birthday!!, The Tuxedo, S'Mores, Cookie Dough (the popular one), Vegan Lover, Red Velvet Dreams, Gluten Free Lovers — $10.99, or build your own. +1 🪙");
