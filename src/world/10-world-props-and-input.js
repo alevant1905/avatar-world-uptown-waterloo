@@ -416,6 +416,8 @@
     { x: 8500, key: "momReginaBoard", cond: (st) => !st.winter, text: "📌 Someone pins a new note to the community board by the King & Regina corner — a lost mitten claimed, a lemonade stand announced for Saturday. The board always has one more story." },
     /* round 131: the quiet King St S stretch between the carollers and the Dupont crosswalk */
     { x: 19200, key: "momKingSPigeon", cond: (st) => !st.winter, text: "🕊️ A King St S pigeon gives the storefront windows a full head-turn inspection — mirror check complete. The ledge is claimed, the crumb count is zero, and the pigeon is at peace." },
+    /* round 132: the restaurant row after dark — the 20400-21245 gap, both neighbours are night moments */
+    { x: 20550, key: "momBBQDrift", cond: (st) => st.night, text: "🥓 A drift of Korean BBQ smoke rolls down King St N — somewhere a grill is doing its thing and the corn cheese is bubbling. Every nose on the block agrees: dinner plans changed." },
   ];
 
   function momentsWatch() {
