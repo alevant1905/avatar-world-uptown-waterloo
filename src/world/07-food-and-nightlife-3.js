@@ -50,6 +50,12 @@
           toast("🎯 Trivia every Thursday at 8 pm (come as a team or form one at the bar) — and happy hour weekdays 3–5 plus after 9 pm in Waterloo: $2 off drafts, cocktails and apps. +1 🪙");
         } },
       { x: 700, emoji: "🌆", label: "Watch King St S from the window", fn: () => {
+          /* round 299: New Year's week from the Abe Erb window */
+          if (nyeCountdown() !== null) {
+            toast("🌆 New Year's week from the Abe Erb window: King St S heading toward the square, the fountain glinting, the ION humming past — and the whole street already warming up for the countdown.");
+            beep(330, 0.08, "sine");
+            return;
+          }
           toast("🌆 From the window: King St S heading toward the square, the fountain glinting, the ION humming past. Casual. Crafted. Intentional.");
           beep(330, 0.08, "sine");
         } },
@@ -322,6 +328,12 @@
         } },
       { x: 606, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("jazzroom") },
       { x: 560, emoji: "🪑", label: "Sink into the listening room", fn: () => {
+          /* round 299: New Year's week — the oldest room in the Huether keeps a seat warm */
+          if (nyeCountdown() !== null) {
+            toast("🪑 New Year's week in the listening room: dark stained oak, pressed tin, the stained-glass bar glowing — one of the oldest rooms in the Huether keeps a seat warm for anyone watching the year out with a drink in hand.");
+            beep(440, 0.06, "sine");
+            return;
+          }
           toast("🪑 You settle into the intimate listening room — dark stained oak panelling, a pressed-tin ceiling, the backlit stained-glass oak bar and restored terrazzo floors underfoot. When John Adlys bought the hotel in 1953 a 7-oz beer was 5 cents — he had to sell 40 to make two dollars. One of the oldest rooms in the Huether, and Waterloo Region still fills it to hear some of Canada's finest jazz.");
           beep(440, 0.06, "sine");
         } },
