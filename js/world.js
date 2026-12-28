@@ -5254,6 +5254,11 @@
     { q: "The KCI teams are called…", a: ["the Pirates", "the Raiders", "the Redcoats"], ok: 1, fact: "The Raiders — mascot Rodney Raider the pirate, colours red, yellow & black, and the whole school calls itself ONE KCI." },
     { q: "The French Immersion art course (AVI1OF) at KCI is taught by…", a: ["Ms. Marchetti", "Ms. Kowalski", "Stella Andonoff"], ok: 2, fact: "Stella Andonoff — Visual Arts and the French Immersion art course, in the room by the stairwell." },
     { q: "Ethel's Lounge keeps its doors at…", a: ["114 King St N", "142 King St N", "98 King St N"], ok: 0, fact: "114 King St N — uptown's living-room lounge, a short walk north of the Public Square." },
+    /* round 209: quiz pool 48 → 52 */
+    { q: "The Waterloo Public Library answers from…", a: ["35 Albert St", "40 Albert St", "25 Albert St"], ok: 0, fact: "35 Albert St — the Carnegie's own address is 40; uptown keeps its two great libraries one streetcar hop apart." },
+    { q: "Rebel Rebel Vinyl & Vintage digs into…", a: ["78 King St N", "88 King St N", "68 King St N"], ok: 0, fact: "78 King St N — records and vintage, with a listening station that never quite stops spinning." },
+    { q: "The Roost answers the call at…", a: ["85 King St N", "75 King St N", "95 King St N"], ok: 0, fact: "85 King St N — Daldongnae fires up the grills at 51, and the bagels wait at 35." },
+    { q: "The Huether Hotel keeps its bell at…", a: ["59 King St N", "69 King St N", "49 King St N"], ok: 0, fact: "59 King St N — built 1855 on the site of Waterloo's first brewery, and the Jazz Room plays inside." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
