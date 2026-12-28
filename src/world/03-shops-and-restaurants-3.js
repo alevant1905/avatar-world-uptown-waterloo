@@ -34,6 +34,11 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
       { x: 690, emoji: "📜", label: "Read the house rules", fn: () => {
           toast("📜 The house rules, by the door: walk-ins welcome, appointments guaranteed, clean hair for your appointment (hygiene matters here), phones on silent so everyone gets the full experience, cash and card both accepted — and a 6-hour courtesy notice for cancellations. Tips: cash is king.");
         } },
+      /* round 200: the booking etiquette by the door — six hours' courtesy and cash tips */
+      { x: 735, emoji: "📅", label: "Ask about the booking etiquette", fn: () => {
+          toast("📅 The booking etiquette: six hours' courtesy notice for cancellations, tips in cash, phones on silent — the house rules by the door keep the chair honest for everyone.");
+          beep(392, 0.06, "triangle"); beep(494, 0.08, "triangle", 0.05, 0.07);
+        } },
     ];
   }
 
