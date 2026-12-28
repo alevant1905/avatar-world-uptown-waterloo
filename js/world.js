@@ -4751,6 +4751,7 @@
     checkLocal();
     momentsWatch();
     huntWatch();
+    luckyWatch();
     dogWatch();
 
     const near = nearest();
@@ -4972,6 +4973,22 @@
         else toast("🌈 'Almost' pays in applause. The loudest prize on the wheel.");
       }, 2700);
     });
+  }
+
+  /* ---------------- round 141: The Lucky Three — wheel, duck and fortune in one day ---------------- */
+  function luckyWatch() {
+    const st = GameAPI.state;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    if (st.luckyDay === today) return;
+    const spun = st.spinDay === today;
+    const ducked = typeof st.duckDay === "string" && st.duckDay.startsWith(today + "|");
+    const read = st.fortuneDay === today;
+    if (!(spun && ducked && read)) return;
+    st.luckyDay = today; GameAPI.save();
+    addCoins(3);
+    toast("🍀 The Lucky Three! The wheel, the duck and Madame Maple all agree on one thing: today is your day. The whole street feels a little luckier now. +3 🪙");
+    beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.1); beep(784, 0.12, "sine", 0.1, 0.13);
   }
 
   /* ---------------- round 140: Madame Maple's Uptown fortune — one reading a day, near the café ---------------- */

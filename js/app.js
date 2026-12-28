@@ -58,6 +58,7 @@ const DEFAULT_STATE = {
   huntStep: 0,   /* round 137: the Uptown Treasure Hunt — clues collected, 0–5; 6 means the treasure is found */
   duckDay: "",   /* round 139: rock-paper-scissors with the Lake Duck — "date|outcome" of today's matchup */
   fortuneDay: "", /* round 140: Madame Maple's Uptown fortune — the day it was last read */
+  luckyDay: "",   /* round 141: The Lucky Three — wheel + duck + fortune in one day, once per day */
   wplBag: [],    // round 92: Waterloo Public Library borrowing bag
   tableSeat: null, /* prompt 17: sharing a two-top — { room, mate } or null */
   sentPostcards: {}, /* round 68: postcard id → the message you wrote on the back */
