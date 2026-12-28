@@ -6867,7 +6867,21 @@
         heartBurst(inside.px, IFEET - 120);
         beep(392, 0.07, "sine"); beep(523, 0.09, "sine", 0.05, 0.08);
       } },
-      { x: 540, emoji: "🌳", label: "Through the park gate", fn: () => { toast("🌳 The back gate at 85 Albert opens straight onto Waterloo Park — Silver Lake with its ducks (or its skaters come winter), the Manulife Clocktower, the Clay & Glass Gallery and Perimeter Institute at the park's edge, trails along the creek, and the whole green heartbeat of Uptown one lawn away."); } },
+      { x: 540, emoji: "🌳", label: "Through the park gate", fn: () => {
+        /* round 251: the park gate reads the week and the weather too */
+        const nyed = nyeCountdown();
+        if (nyed !== null) {
+          toast(nyed === 0
+            ? "🎆 New Year's Eve through the back gate: Waterloo Park shimmers on toward the Square — the rink countdown starts at 6, and every path home smells like cocoa. See you on the ice side."
+            : `🌳 ${nyed} day${nyed === 1 ? "" : "s"} to the countdown — through the back gate, the park trails are already strung with holiday light. One lawn, one creek path, and uptown is throwing its party coat on.`);
+          return;
+        }
+        if (st.winter) {
+          toast("🌳 Winter through the back gate: the Silver Lake boardwalk creaks under its snow, the ducks are conference-call quiet, and somewhere past the treeline the whole uptown rink is lacing up.");
+          return;
+        }
+        toast("🌳 The back gate at 85 Albert opens straight onto Waterloo Park — Silver Lake with its ducks (or its skaters come winter), the Manulife Clocktower, the Clay & Glass Gallery and Perimeter Institute at the park's edge, trails along the creek, and the whole green heartbeat of Uptown one lawn away.");
+      } },
       { x: 175, emoji: "🐈", label: st.done.homeCat ? "Say hi to the resident cat" : "The neighbour's cat is on the fence", fn: () => {
         /* round 88: the neighbour's cat vetoes the pool from the fence — three pats and it moves in */
         homeCatN++;
