@@ -10374,7 +10374,7 @@ Object.assign(ROOM_LIVE, {
   function openPub() {
     showModal(`<div class="result"><div class="big-emoji">🍺🎶</div>
       <h2>The Huether Pub</h2>
-      <p class="mini-sub">Warm light, creaky floorboards and live music on weekends. It's a family-friendly establishment in this game — the root beer floats are legendary, though!</p>
+      <p class="mini-sub">Warm light, creaky floorboards and live music on weekends. It's a family-friendly establishment in this game — the root beer floats are legendary, though!${nyeCountdown() !== null ? " New Year's week, and the creaky floorboards are already rehearsing the celebration — root beer floats raised at midnight." : ""}</p>
       <button class="big-btn" id="pub-order">🍺 Order a root beer float · 3 🪙</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="pub-listen">🎶 Listen to a song</button>
@@ -10399,7 +10399,7 @@ Object.assign(ROOM_LIVE, {
   function openCafe1842() {
     showModal(`<div class="result"><div class="big-emoji">☕🏛️</div>
       <h2>☕ Café 1842 — inside the Huether</h2>
-      <p class="mini-sub">59 King St N · the corner of King & Princess · (519) 886-3350 — the Huether's in-house café: <b>coffee, lattes, fresh-baked pastries, and a relaxed atmosphere</b> — perfect for a quiet meeting or a casual catch-up. The Jazz Room sits adjacent to the lobby and the café: follow the sound of the grand piano.</p>
+      <p class="mini-sub">59 King St N · the corner of King & Princess · (519) 886-3350 — the Huether's in-house café: <b>coffee, lattes, fresh-baked pastries, and a relaxed atmosphere</b> — perfect for a quiet meeting or a casual catch-up. The Jazz Room sits adjacent to the lobby and the café: follow the sound of the grand piano.${nyeCountdown() !== null ? " New Year's week: one London Fog, one pastry, and the best view of King Street getting ready for the countdown." : ""}</p>
       <p>🫖 <b>The espresso bar</b> — drip coffee & decaf/caffeinated tea · latte · cappuccino · americano · hot chocolate · <b>mochaccino</b> (hot chocolate with espresso) · chai latte · <b>London Fog</b> · matcha latte (sweetened matcha with steamed milk).</p>
       <p>🧊 <b>Cold &amp; sweet</b> — iced latte <b>$4.65</b> · Iced Capp <b>$3.85</b> (add espresso — <b>EXTREME</b>) · Frappuccino <b>$5.75</b> (espresso, ice cream and flavor) · milkshake <b>$6.35</b> (chocolate or vanilla) · chocolate milk <b>$3.25</b> · soft drinks <b>$2.50</b> · Monster <b>$2.95</b> · juice <b>$2.95</b> · bottled water <b>$1.95</b>.</p>
       <p>🥤 <b>Smoothies</b> — Mango Sunrise <b>$6.85</b> · Matcha Madness <b>$7.25</b> · Strawberry Cyclone <b>$7.25</b> · Nutty Bean <b>$7.25</b> (almond milk, bananas, almond butter, espresso beans, chia seeds) · Chocolate PB Paradise <b>$7.25</b> · Banana Chai <b>$6.85</b> · build-your-own <b>$6.25</b>.</p>
