@@ -10888,7 +10888,10 @@ Object.assign(ROOM_LIVE, {
     $("#player-g").style.display = "none"; /* you are on board */
     beep(330, 0.14, "square", 0.05);
     beep(262, 0.2, "square", 0.05, 0.16);
-    toast("Wheee — Route 7 to Public Square! 🚌");
+    /* round 284: in NYE week the driver turns up the holiday playlist */
+    toast(nyeCountdown() !== null
+      ? "Wheee — Route 7 to Public Square! 🚌 The driver turns up the holiday playlist — extended service kicks in on the 31st, and the whole uptown crowd knows it."
+      : "Wheee — Route 7 to Public Square! 🚌");
     const step = (t) => {
       if (!busRide) return;
       const p = Math.min(1, (t - t0) / dur);
