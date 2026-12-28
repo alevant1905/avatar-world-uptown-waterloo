@@ -6012,6 +6012,26 @@
           toast(l[gardenI % l.length]); gardenI++;
         }
       } },
+      { x: 160, emoji: "🍳", label: "Check what's simmering on the stove", fn: () => {
+          /* round 97: the open-concept main floor — kitchen side */
+          const l = ["🍳 Something's simmering — tomato sauce, the Uptown way. The kitchen smells like Saturday.", "🍳 The stove clicks gently. Whatever's in the pot is better in ten minutes.", "🍳 You taste the spoon. 'Perfect,' says the spoon. The spoon is usually right."];
+          toast(l[gardenI % l.length]); gardenI++;
+          heartBurst(inside.px, IFEET - 120);
+          beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.08);
+        } },
+      { x: 425, emoji: "🍽️", label: "Set the table for dinner", fn: () => {
+          /* round 97: the dining middle of the open concept */
+          const l = ["🍽️ You set the table for dinner at number 85: plates, forks, and the good napkins — someone's birthday is coming.", "🍽️ The dining table is the open-concept middle ground: kitchen talk on one side, living-room laughs on the other.", "🍽️ You wipe the table. Someone left a ketchup map of the street. You fold it nicely."];
+          toast(l[gardenI % l.length]); gardenI++;
+          beep(440, 0.07, "triangle");
+        } },
+      { x: 517, emoji: "🛋️", label: "Sink into the living-room couch", fn: () => {
+          /* round 97: the living side of the open concept */
+          const l = ["🛋️ The living-room couch at 85 Albert: one cushion permanently cold, one permanently warm, and the perfect one in the middle.", "🛋️ You sink in. The couch agrees with your decision to stay.", "🛋️ Blanket-fort inventory: two blankets, one couch cushion, and the pup supervising."];
+          toast(l[gardenI % l.length]); gardenI++;
+          heartBurst(inside.px, IFEET - 120);
+          beep(330, 0.09, "sine");
+        } },
       { x: 310, emoji: "🧊", label: "Open the fridge", fn: () => {
         const st = GameAPI.state;
         if (!st.done.fridgeSnack) {
