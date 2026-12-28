@@ -6872,6 +6872,21 @@
           <button class="big-btn" id="rok">Beautiful</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       } }] : []),
+      ...(nyeCountdown() !== null ? [{ x: 680, emoji: "❄️", label: "Watch New Year's Eve from the front window", fn: () => {
+        /* round 206: the real calendar gets a window seat — Dec 27–31 only */
+        const days = nyeCountdown();
+        if (days === 0) {
+          toast("🎆 New Year's Eve! Through the front window at 85 Albert: the Public Square rink is lacing up — King Kadeem on the ice from 6, then Crown Bar takes over at 9. The porch light is on early for everyone heading uptown.");
+        } else {
+          const l = [
+            `❄️ ${days} day${days === 1 ? "" : "s"} until New Year's Eve — through the front window you can watch the city get ready: the rink shovelled, the hot-chocolate mugs out. December 31, 6–9 pm at the Public Square, King Kadeem on the ice, Crown Bar from 9.`,
+            "❄️ The front window frames Albert St getting into New Year's mood — a kid practices a wave, the neighbours agree on one thing: see you at the rink.",
+            "❄️ From the window, the countdown is almost visible. Someone upstairs has already started the playlist. December 31: rink at 6, Crown at 9, and home by the slush hour.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++;
+        }
+        beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.09);
+      } }] : []),
       { x: 380, emoji: "🌻", label: "Step into the backyard", fn: () => enterInterior("backyard") },
       { x: 470, emoji: "🛋️", label: "Decorate our room", fn: openDecorate },
       { x: 565, emoji: "🎄", label: st.done.tree ? "Admire the tree" : "Light the Christmas tree", fn: () => {
