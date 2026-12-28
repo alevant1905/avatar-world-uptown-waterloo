@@ -714,7 +714,7 @@
     $("#laur-tour").addEventListener("click", () => {
       showModal(`<div class="result"><div class="big-emoji">🏛️🌳</div>
         <h2>The Atrium &amp; the Eleven Departments</h2>
-        <p class="mini-sub">The atrium is a big open space — rows of tables between trees and pillars wrapped in Laurier banners, room for around 200 people, and it tends to be loud in the best way.</p>
+        <p class="mini-sub">The atrium is a big open space — rows of tables between trees and pillars wrapped in Laurier banners, room for around 200 people, and it tends to be loud in the best way.${nyeCountdown() !== null ? " New Year's week: the atrium is extra loud in the best way — someone has started a countdown playlist between the trees." : ""}</p>
         <p class="tiny">When it opened in 1995 the building housed <b>Physics &amp; Computing, Psychology, Chemistry and Biology</b>. Today the Faculty of Science runs eleven departments from here: <b>Biology · Chemistry &amp; Biochemistry · Computer Science &amp; Physics · Data Science · Environmental Science · Geography &amp; Environmental Studies · Health Sciences · Kinesiology &amp; Physical Education · Mathematics · Psychology · Water Science &amp; Environmental Health</b>. Science advising lives on the main floor.</p>
         <button class="big-btn" id="rok">Back</button></div>`);
       $("#rok").addEventListener("click", () => { closeModal(); openLaurier(); });
