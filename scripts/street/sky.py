@@ -23,18 +23,26 @@ def fbm(w, h, cx, cy, octaves, rng, gain=.52):
     return out / tot
 
 
-def clouds(w=2400, h=420, seed=11):
-    rng = np.random.default_rng(seed); n = fbm(w, h, 7, 3, 8, rng); big = fbm(w, h, 4, 1, 3, rng); wx = fbm(w, h, 14, 6, 5, rng)
-    sx = (np.arange(w)[None, :] + (wx - .5) * 130).astype(int) % w; n = np.take_along_axis(n, np.broadcast_to(sx, n.shape), 1)      # billow the edges
-    y = np.linspace(0, 1, h)[:, None]; d = n * .72 + big * .42 - (.60 + .10 * np.abs(y - .45) * 2); d = np.clip(d / .20, 0, 1.6)
-    d *= np.clip(y / .10, 0, 1) * np.clip((1 - y) / .22, 0, 1)
-    a = np.clip(d, 0, 1) ** .8
-    above = sum(np.roll(np.roll(d, k * 5, 0), k * 5, 1) for k in range(1, 9)) / 8                 # cloud between here and the sun
-    lit = np.exp(-1.15 * above) * .75 + .25 * np.exp(-.7 * d)
-    lit = np.clip((lit - .28) / .6, 0, 1)[..., None]
-    col = np.array([150, 166, 188]) * (1 - lit) + np.array([255, 252, 246]) * lit
-    img = np.dstack([col, a * 235]).clip(0, 255).astype("uint8")
-    Image.fromarray(img, "RGBA").save(os.path.join(ART, "clouds.webp"), "WEBP", quality=80, method=6, alpha_quality=75)
+def clouds(w=2400, h=400, seed=11):
+    """A seamless bank of billows above a flatter, distant layer."""
+    rng = np.random.default_rng(seed)
+    x = np.arange(w)[None, :]
+    y = np.linspace(0, 1, h)[:, None]
+    warp = fbm(w, h, 17, 4, 6, rng, .58)
+    billows = fbm(w, h, 10, 3, 8, rng, .57)
+    sx = (x + (warp - .5) * 120).astype(int) % w
+    sy = np.clip(y * (h - 1) + (warp - .5) * 65, 0, h - 1).astype(int)
+    # Perspective compresses the lower cloud deck close to the horizon.
+    deck = fbm(w, h, 7, 10, 6, rng)
+    d = np.maximum(billows[sy, sx] - .45 - .42 * (y - .39) ** 2, 0) * 7
+    d += np.maximum(deck - .44 - 1.8 * (y - .72) ** 2, 0) * 3
+    d *= smooth(np.clip(y / .13, 0, 1)) * smooth(np.clip((1 - y) / .25, 0, 1))
+    # Optical depth along the light ray. Short steps pick out the silver edges.
+    above = sum(np.roll(d, (k, k), (0, 1)) for k in (2, 4, 7, 12, 19, 28, 40, 56)) / 8
+    lit = np.clip(1.25 * np.exp(-1.35 * above) + .55 * (d - above), 0, 1)[..., None]
+    col = np.array([132, 153, 180]) * (1 - lit) + np.array([255, 252, 245]) * lit
+    img = np.dstack([col, (1 - np.exp(-2.5 * d)) * 255]).clip(0, 255).astype("uint8")
+    Image.fromarray(img, "RGBA").save(os.path.join(ART, "clouds.webp"), "WEBP", quality=86, method=6, alpha_quality=82)
 
 
 def skyline(png, out, haze, k):

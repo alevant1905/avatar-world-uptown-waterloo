@@ -185,15 +185,15 @@ function renderStage() {
 
 /* ---------- UI: category tabs ---------- */
 const TABS = [
-  { id: "hair", icon: "💇", label: "Hair" },
-  { id: "face", icon: "🙂", label: "Face" },
-  { id: "tops", icon: "👕", label: "Tops" },
-  { id: "bottoms", icon: "👖", label: "Bottoms" },
-  { id: "shoes", icon: "👟", label: "Shoes" },
-  { id: "extras", icon: "👒", label: "Extras" },
-  { id: "scene", icon: "🏞️", label: "Scene" },
-  { id: "photo", icon: "📸", label: "Photo" },
-  { id: "outfits", icon: "🧥", label: "Outfits" }, /* round 77 */
+  { id: "hair", label: "Hair", icon: "M8 20c-3 0-5-2-5-5V11a9 9 0 0 1 18 0v4c0 3-2 5-5 5M7 13c4-1 6-4 6-7 1 3 2 4 4 5v2c0 4-2 8-5 8-2 0-4-2-5-5" },
+  { id: "face", label: "Face", icon: "M21 11c0 6-4 11-9 11S3 17 3 11a9 9 0 0 1 18 0ZM8 10v1m8-1v1m-7 4q3 3 6 0" },
+  { id: "tops", label: "Tops", icon: "M8 3c1 4 7 4 8 0l6 3-2 6-3-1v10H7V11l-3 1-2-6Z" },
+  { id: "bottoms", label: "Bottoms", icon: "M6 3h12l2 18h-6l-2-10-2 10H4ZM6 6h12m-6 0v4" },
+  { id: "shoes", label: "Shoes", icon: "M3 7c0-1 1-1 2 0 2 2 5 1 6-1l6 6c2 1 5 1 5 4v3H2v-4Zm0 9h19M12 8l-2 2m5 0-2 2" },
+  { id: "extras", label: "Extras", icon: "M2 10h7l1 2c0 4-1 6-4 6s-4-3-4-8Zm20 0h-7l-1 2c0 4 1 6 4 6s4-3 4-8Zm-12 2h4M2 10l3-5m17 5-3-5" },
+  { id: "scene", label: "Scene", icon: "M5 3h14q3 0 3 3v12q0 3-3 3H5q-3 0-3-3V6q0-3 3-3ZM3 18l5-5 3 3 5-6 6 7M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z" },
+  { id: "photo", label: "Photo", icon: "M8 7l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm8 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z" },
+  { id: "outfits", label: "Outfits", icon: "M9 7a3 3 0 1 1 4 3q-1 .4-1 1v1L3 17q-2 2 0 2h18q2 0 0-2l-9-5" },
 ];
 
 /* round 77: the fields an outfit snapshot carries (scene and pose are not outfits) */
@@ -384,7 +384,8 @@ function buildTabs() {
   const tabs = $("#tabs");
   tabs.innerHTML = TABS.map((t) =>
     `<button class="tab ${t.id === activeTab ? "on" : ""}" data-tab="${t.id}" title="${t.label}">
-      <span class="tab-icon">${t.icon}</span><span class="tab-label">${t.label}</span></button>`).join("");
+      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${t.icon}"/></svg>
+      <span class="tab-label">${t.label}</span></button>`).join("");
   tabs.querySelectorAll(".tab").forEach((btn) =>
     btn.addEventListener("click", () => {
       activeTab = btn.dataset.tab;

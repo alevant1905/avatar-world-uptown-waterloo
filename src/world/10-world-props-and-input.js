@@ -30,8 +30,6 @@
   /* round 68: golden hour + dawn sky moods */
   function updateSkyUI() {
     const m = GameAPI.state.skyMode || "day";
-    const g = document.querySelector("#sky-tint");
-    if (g) { g.classList.toggle("golden", m === "golden"); g.classList.toggle("dawn", m === "dawn"); }
     syncSky(); refreshStreetScene();
     const b = $("#btn-sky");
     if (b) b.textContent = m === "golden" ? "🌄 Dawn Sky" : m === "dawn" ? "☀️ Midday Sky" : "🌇 Golden Hour";
@@ -41,7 +39,7 @@
     const on = GameAPI.state.rain;
     const layer = document.querySelector("#rain-layer");
     if (layer) layer.classList.toggle("off", !on);
-    syncSky();
+    syncSky(); refreshStreetScene();
     const umb = document.querySelector("#player-umb");
     if (umb) umb.style.display = on ? "" : "none";
     const rl2 = document.querySelector("#rain-layer");
@@ -73,11 +71,15 @@
   }
 
   function updatePlayer() {
-    const s = SCALE * player.dir;
-    const tx = player.x - SCALE * player.dir * 210;
+    const tx = player.x - SCALE * 210;
     const ty = FEET - SCALE * 590;
     const g = document.querySelector("#player-g");
-    if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${s} ${SCALE})`);
+    if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${SCALE})`);
+    const body = document.querySelector("#player-facing");
+    if (body && body.__dir !== player.dir) {
+      body.__dir = player.dir;
+      body.setAttribute("transform", player.dir < 0 ? "translate(420 0) scale(-1 1)" : "");
+    }
   }
 
   function nearest() {
@@ -696,7 +698,8 @@
     camLocked.forEach((el) => el.setAttribute("transform", `translate(${x} 0)`));
     camTiled.forEach((el) => el.setAttribute("transform", `translate(${Math.floor(camX / WEATHER_P) * WEATHER_P} 0)`));
     $("#cloud-bank").setAttribute("transform", `translate(${(-((camX * 0.06 + t * 0.006) % CLOUD_W)).toFixed(1)} 0)`);
-    $("#par-mid").setAttribute("transform", `translate(${(camX * 0.72).toFixed(1)} 0)`);
+    /* Wrap the distant skyline before it runs out at the park end. */
+    $("#par-mid").setAttribute("transform", `translate(${(camX - (camX * 0.28) % SKYLINE_W).toFixed(1)} 0)`);
     syncArt(document.querySelector("#street-art .art-strip"), camX, camX + VIEWW);
     moveTraffic(dt, camX);
   }

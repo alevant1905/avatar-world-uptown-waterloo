@@ -54,8 +54,18 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   ];
 
   function ifMarkers(list, y = 265) {
-    return list.map((h) =>
-      `<g transform="translate(${h.x} ${y})"><g class="qmarker"><circle r="17" fill="#fff" stroke="#e0b7cf" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">${h.emoji}</text></g></g>`).join("");
+    /* Stagger close neighbours without moving a marker off its object's x. */
+    const rows = [];
+    return list.map((h) => {
+      let row = 0;
+      while (rows[row] && rows[row].some((x) => Math.abs(x - h.x) < 38)) row++;
+      (rows[row] ||= []).push(h.x);
+      return `<g transform="translate(${h.x} ${y + row * 38})" color="transparent">
+        <circle cy="2" r="16" fill="#142622" opacity=".25"/>
+        <circle r="15.5" fill="#faf8f2" fill-opacity=".94" stroke="#ffffff" stroke-width="1.5"/>
+        <circle r="16" fill="none" stroke="currentColor" stroke-width="4"/>
+        <text y="6" text-anchor="middle" font-size="17" fill="#1e302c">${h.emoji}</text></g>`;
+    }).join("");
   }
 
   function ifDoor(exitLabel = "Step outside") {
@@ -63,10 +73,13 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   }
 
   function updateInsidePlayer() {
-    const k = inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
+    /* Both guests at a shared table sit on the same floor plane. */
+    const seat = GameAPI.state.pose === "sit" && seatedTableSeat();
+    const depth = seat ? TABLE_SPOTS[seat.room].depth : 0;
+    const k = inside.id === "kingNorth" ? SCALE : ROOM_SCALE * roomK(depth);
     const s = k * inside.dir;
     const tx = inside.px - k * inside.dir * 210;
-    const ty = IFEET - k * 590;
+    const ty = (seat ? roomY(0, depth) : IFEET) - k * 590;
     const g = document.querySelector("#if-player");
     if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${s} ${k})`);
   }
@@ -121,6 +134,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const label = best ? `${best.emoji} ${best.label} — press E` : null;
     if (label !== promptFor) {
       promptFor = label;
+      const marks = $("#if-marks").children;
+      for (let i = 0; i < marks.length; i++) marks[i].setAttribute("color", inside.hotspots[i] === best ? "#145b4d" : "transparent");
       if (label) { pr.textContent = label; pr.hidden = false; } else { pr.hidden = true; }
     }
   }
@@ -156,7 +171,11 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     let bits = "";
     if (st.rain) for (let i = 0; i < 90; i++) { const x = ROOM_X + (i * 197) % ROOM_W, y = 90 + (i * 89) % 330; bits += `<line class="drop" x1="${x}" y1="${y}" x2="${x - 3}" y2="${y + 18}" stroke="#dbe7f0" stroke-width="1.2" opacity=".6" style="animation-duration:.7s;animation-delay:-${(i * 0.13 % 0.7).toFixed(2)}s"/>`; }
     if (st.winter) for (let i = 0; i < 90; i++) bits += `<circle class="flake" cx="${ROOM_X + (i * 173) % ROOM_W}" cy="${(i * 97) % 460}" r="${1.2 + i % 3 * 0.6}" fill="#fff" opacity=".9" style="animation-duration:${7 + i % 6}s;animation-delay:-${(i * 1.37 % 10).toFixed(1)}s"/>`;
-    return `<clipPath id="room-clip"><rect x="${ROOM_X}" width="${ROOM_W}" height="640"/></clipPath><g class="room-view" visibility="hidden" clip-path="url(#room-clip)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#sky-${sky})"/>${sprite("skyline", ROOM_X, 118, SKYLINE_W, 319)}${ground ? roomStreet() : ""}${bits}</g>`;
+    const glass = ground ? `<linearGradient id="room-glass" x2=".8" y2="1">
+      <stop stop-color="#d9edff" stop-opacity=".18"/><stop offset=".55" stop-color="#f5faff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#96abc5" stop-opacity=".18"/></linearGradient>
+      <rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#room-glass)"/>` : "";
+    return `<clipPath id="room-clip"><rect x="${ROOM_X}" width="${ROOM_W}" height="640"/></clipPath><g class="room-view" visibility="hidden" clip-path="url(#room-clip)"><rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#sky-${sky})"/>${sprite("skyline", ROOM_X, 118, SKYLINE_W, 319)}${ground ? roomStreet() : ""}${bits}${glass}</g>`;
   }
 
   /* the far sidewalk: what really stands across King Street, about 25 m away, lined up with the door at x 84. Elsewhere, trees and a lawn */
@@ -165,8 +184,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (at == null) {
       const band = (y, h, fill) => `<rect x="${ROOM_X}" y="${y}" width="${ROOM_W}" height="${h}" fill="${fill}"/>`, lawn = { day: ["#8ba368", "#5f7d3e"], night: ["#1d2530", "#232b22"], winter: ["#dfe8ef", "#f3f7fa"], winternight: ["#4a5470", "#69738c"] }[mood];
       const grass = `<linearGradient id="far-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lawn[0]}"/><stop offset="1" stop-color="${lawn[1]}"/></linearGradient>`;
-      if (player.x > ROAD_END) return grass + band(386, 254, "url(#far-lawn)"); /* in the park */
-      return grass + band(386, 40, "url(#far-lawn)") + band(424, 17, { day: "#b9b3a8", night: "#57493c", winter: "#d5dce3", winternight: "#6b6e80" }[mood]) + band(441, 3, "rgba(0,0,0,.35)") + band(443, 197, road);
+      const trees = GameAPI.state.winter ? "" : sprite("proj-trees", -128, 77, 520, 358) + sprite("proj-trees", 420, 124, 450, 310);
+      if (player.x > ROAD_END) return grass + band(386, 254, "url(#far-lawn)") + trees; /* in the park */
+      return grass + band(386, 40, "url(#far-lawn)") + trees + band(424, 17, { day: "#b9b3a8", night: "#57493c", winter: "#d5dce3", winternight: "#6b6e80" }[mood]) + band(441, 3, "rgba(0,0,0,.35)") + band(443, 197, road);
     }
     let out = `<rect x="${ROOM_X}" y="440" width="${ROOM_W}" height="200" fill="${road}"/>`;
     for (let i = Math.floor((at - 490) / 1040); i * 1040 < at + 1250; i++) out += `<image href="art/${mood}-${(i + TILE_N) % TILE_N}.webp" x="${(84 + (i * 1040 - at) * k).toFixed(1)}" y="${top}" width="${1040 * k + 0.6}" height="${640 * k}"/>`;
@@ -222,11 +242,32 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     },
   };
 
+  /* Only filter the static shell. Daylight spills in where the render has
+     holes for glazing. At night let the brightest bulbs glow instead. */
+  function roomLight(shell) {
+    const st = GameAPI.state;
+    const tint = st.rain ? "#c4d9ee" : st.skyMode === "golden" ? "#ffbc71" : st.skyMode === "dawn" ? "#ffc6b6" : st.winter ? "#d5eaff" : "#fff4cd";
+    const sources = st.night
+      ? `<feColorMatrix in="SourceGraphic" values="0 0 0 0 1  0 0 0 0 .71  0 0 0 0 .38  2 4 1 0 -6.08"/>`
+      : `<feFlood flood-color="${tint}" flood-opacity="${st.rain ? .17 : .34}"/>
+         <feComposite in2="SourceAlpha" operator="out"/>`;
+    return `<defs><filter id="room-light" filterUnits="userSpaceOnUse" x="${ROOM_X}" y="0" width="${ROOM_W}" height="640" color-interpolation-filters="sRGB">
+      ${sources}
+      <feGaussianBlur stdDeviation="${st.night ? 9 : 26}" result="spill"/>
+      <feColorMatrix in="SourceGraphic" type="saturate" values=".86"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="${st.night ? '.02 .16 .34 .63 1' : '.02 .20 .46 .78 1'}"/>
+        <feFuncG type="table" tableValues="${st.night ? '.025 .14 .30 .53 .99' : '.024 .21 .47 .78 1'}"/>
+        <feFuncB type="table" tableValues="${st.night ? '.055 .16 .31 .49 .94' : '.035 .23 .49 .79 1'}"/>
+      </feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="spill"/></feMerge>
+    </filter></defs><g filter="url(#room-light)">${shell}</g>`;
+  }
+
   /* one ordinary room: view, picture, people, moving parts */
   function bakedRoom(id) {
-    return roomView() + roomPic(id) + roomStaff(id) + (ROOM_LIVE[id] ? ROOM_LIVE[id]() : "") + roomNight();
+    return roomView() + roomLight(roomPic(id)) + roomFill(roomStaff(id) + (ROOM_LIVE[id] ? ROOM_LIVE[id]() : ""));
   }
-  function roomNight() { return GameAPI.state.night ? `<rect class="room-night" x="${ROOM_X}" width="${ROOM_W}" height="640" fill="#e0b483" opacity=".45"/>` : ""; }
 
   /* ----- 85 Albert St: bare white walls and four floors are separate pictures, so the paint, the floor
      and every piece of furniture stay the player's choice ----- */
@@ -244,10 +285,11 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function homeFloorMainSvg() {
     const st = GameAPI.state, r = st.room || { wall: 0, floor: 0, items: [] }, has = (id) => (r.items || []).includes(id);
     const layer = (id) => roomPic("home-" + id);
-    return roomView() + `<g class="home-shell">${layer("f" + (FLOORS[r.floor] ? r.floor : 0))}${homePaint(WALLS[r.wall] || WALLS[0])}</g>` + (has("rug") ? layer("rug") : "") + layer("base") +
+    const shell = `<g class="home-shell">${layer("f" + (FLOORS[r.floor] ? r.floor : 0))}${homePaint(WALLS[r.wall] || WALLS[0])}</g>` + (has("rug") ? layer("rug") : "") + layer("base") +
       ["art", "records", "fishtank"].filter(has).map(layer).join("") + (st.done.familyPortrait ? layer("portrait") : "") +
-      ["lamp", "sofa"].filter(has).map(layer).join("") + layer(st.done.tree ? "treelit" : "tree") + ["plant", "tv"].filter(has).map(layer).join("") +
-      (st.pet ? `<ellipse cx="664" cy="588" rx="40" ry="10" fill="#8a4a3a"/><ellipse cx="664" cy="585" rx="33" ry="7.5" fill="#e6d3b0"/><g transform="translate(664 586) scale(.62)">${lit(dogSvg("ifdog"), [-60, -120, 130, 130])}</g>` : "") + (st.mystery && st.mystery.guess ? mysteryPageSvg() : "") + roomNight();
+      ["lamp", "sofa"].filter(has).map(layer).join("") + layer(st.done.tree ? "treelit" : "tree") + ["plant", "tv"].filter(has).map(layer).join("");
+    return roomView() + roomLight(shell) + roomFill(
+      (st.pet ? `<ellipse cx="664" cy="589" rx="54" ry="14" fill="url(#figShadow)"/><ellipse cx="664" cy="588" rx="40" ry="10" fill="#774231"/><ellipse cx="664" cy="585" rx="33" ry="7.5" fill="#d8bd90"/><g transform="translate(664 586) scale(.62)">${lit(dogSvg("ifdog"), [-60, -120, 130, 130])}</g>` : "") + (st.mystery && st.mystery.guess ? mysteryPageSvg() : ""));
   }
 
   /* prompt 11: the ending of the missing-page mystery hangs framed on the back wall */
@@ -282,21 +324,49 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function ionInteriorSvg() {
     const mood = streetMood(), tiles = [18, 19, 20, 21], w = 468;
     const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
-    return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomPic("ion") + roomNight();
+    return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomLight(roomPic("ion"));
+  }
+
+  function roomFill(art) {
+    return art && GameAPI.state.night ? `<g style="filter:brightness(.78) sepia(.14)">${art}</g>` : art;
+  }
+
+  /* Diffuse contact on the floor and a fading reflection of the actual shoes on hard surfaces. */
+  function roomFooting(id) {
+    const st = GameAPI.state, carpet = id === "home" && st.houseFloor === "main" && st.room && (st.room.floor === 2 || st.room.items?.includes("rug"));
+    const reflection = carpet || id === "commstudies" || seatedTableSeat() ? "" : `
+      <linearGradient id="if-shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="if-floor" maskUnits="userSpaceOnUse" x="60" y="590" width="300" height="125">
+        <rect x="60" y="590" width="300" height="125" fill="url(#if-shine)"/>
+      </mask>
+      <g mask="url(#if-floor)"><use href="#if-bob" transform="translate(0 1180) scale(1 -1)" style="filter:blur(5px)"/></g>`;
+    return reflection + `<g fill="url(#figShadow)">
+      <ellipse cx="210" cy="589" rx="116" ry="23"/>
+      <ellipse cx="181" cy="588" rx="42" ry="10"/>
+      <ellipse cx="239" cy="588" rx="42" ry="10"/>
+    </g>`;
   }
 
   function drawRoom() {
     const { id, hotspots } = inside, outdoors = id === "kingNorth";
-    $("#inside-svg").innerHTML = INTERIORS[id].svg() + `<g id="if-marks">${ifMarkers(hotspots, outdoors ? 300 : 126)}</g>` +
-      `<g id="if-player">${outdoors ? FIG_SHADOW : `<ellipse cx="210" cy="592" rx="92" ry="14" fill="rgba(0,0,0,.22)"/>`}<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g></g>`;
+    const playerArt = `<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g>`;
+    const foreground = outdoors || id === "backyard" ? FIG_SHADOW + playerArt : roomFooting(id) + roomFill(playerArt);
+    const shade = outdoors ? "" : `
+      <radialGradient id="room-edge" cy=".52" r=".7">
+        <stop offset=".34" stop-color="#151b25" stop-opacity="0"/><stop offset=".78" stop-color="#151b25" stop-opacity=".10"/>
+        <stop offset="1" stop-color="#151b25" stop-opacity=".32"/>
+      </radialGradient>
+      <rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#room-edge)" pointer-events="none"/>`;
+    $("#inside-svg").innerHTML = INTERIORS[id].svg() + `<g id="if-player">${foreground}</g>` + shade +
+      `<g id="if-marks">${ifMarkers(hotspots, outdoors ? 300 : 126)}</g>`;
     /* show the outdoors only once the room in front of it has loaded */
     const view = $("#inside-svg .room-view"), pics = document.querySelectorAll("#inside-svg .room-pic"), show = () => view && view.setAttribute("visibility", "visible");
     if (view && pics.length) { let left = pics.length; pics.forEach((p) => { const ok = () => { if (--left <= 0) show(); }; p.addEventListener("load", ok); p.addEventListener("error", ok); }); }
     lightFigures();
   }
-  /* night, snow and sky switches also apply while you stand on King Street North */
+  /* A change outdoors also reaches the windows and the light in a room. */
   function refreshStreetScene() {
-    if (inside && inside.id === "kingNorth") rerenderInside();
+    if (inside) rerenderInside();
   }
 
   function enterInterior(id, atX) {

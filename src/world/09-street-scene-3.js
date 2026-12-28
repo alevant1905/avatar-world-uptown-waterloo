@@ -72,6 +72,8 @@ l="${roof}"/>
       /* half a pixel of overlap hides the seam between pictures */
       img.setAttribute("width", TILE_W + 0.6); img.setAttribute("height", 640);
       img.setAttribute("preserveAspectRatio", "none");
+      /* Grade each loaded image separately. Never filter the 30,160 px strip. */
+      img.setAttribute("filter", GameAPI.state.night ? "url(#streetBloom)" : "url(#sunlit)");
       img.addEventListener("load", () => {
         if (cell.__mood !== mood) { img.remove(); return; }
         img.classList.add("on");
@@ -156,51 +158,99 @@ l="${roof}"/>
       });
     });
   }
-  /* the sun is ahead and to the left, so shadows fall back and to the right */
-  const FIG_SHADOW = `<ellipse class="fig-shadow" cx="262" cy="574" rx="128" ry="17" transform="rotate(-5 210 588)" fill="url(#figShadow)"/><ellipse cx="210" cy="590" rx="62" ry="8" fill="url(#figShadow)"/>`;
+  /* The shadow stretches up the sidewalk away from the key light. The dark
+     contact under each shoe stays put even when the figure turns. */
+  const FIG_SHADOW = `<g fill="url(#figShadow)">
+    <g class="fig-shadow" transform="translate(210 590) rotate(-14)">
+      <ellipse cx="142" rx="178" ry="20"/><ellipse cx="52" rx="114" ry="12"/>
+    </g>
+    <ellipse cx="210" cy="590" rx="85" ry="15"/>
+    <ellipse cx="183" cy="589" rx="34" ry="8"/><ellipse cx="237" cy="589" rx="34" ry="8"/>
+  </g>`;
 
   /* ---------------- sky ---------------- */
   function skySvg() {
     const stops = {
-      day: ["#3f7fc1", "#8fbde2", "#e3edf0"], golden: ["#5577a8", "#eab07c", "#ffe0b0"], dawn: ["#6b78ad", "#dfa3a6", "#ffe3c4"],
-      winter: ["#8fabc4", "#c3d3df", "#e9eef0"], grey: ["#6f7d8a", "#9aa6ae", "#c3cacc"], night: ["#050817", "#0f1734", "#27315a"],
+      day: ["#3473ac", "#a2ccec", "#f5f1e6"], golden: ["#547499", "#ffba74", "#fff0c9"], dawn: ["#596eab", "#ffb7b1", "#fff0d7"],
+      winter: ["#6c92b2", "#ccdce6", "#f4f5f6"], grey: ["#657384", "#bac6cb", "#dfe3e0"], night: ["#060916", "#182442", "#554857"],
     };
     let stars = "";
     for (let i = 0; i < 110; i++) {
-      const x = (i * 379 + 130) % SCREEN_W, y = 6 + (i * 173) % 330;
-      stars += `<circle cx="${x}" cy="${y}" r="${(0.5 + (i * 7 % 10) / 11).toFixed(2)}" opacity="${(0.25 + (i * 13 % 10) / 15).toFixed(2)}"/>`;
+      const x = (i * 379 + 130) % SCREEN_W, y = 6 + (i * i * 31 + i * 173) % 300;
+      stars += `<circle cx="${x}" cy="${y}" r="${(0.4 + (i * 7 % 10) / 14).toFixed(2)}" opacity="${(0.2 + (i * 13 % 10) / 16).toFixed(2)}"/>`;
     }
     return `
     <defs>
       ${Object.keys(stops).map((k) => `<linearGradient id="sky-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${stops[k][0]}"/><stop offset=".45" stop-color="${stops[k][1]}"/><stop offset=".84" stop-color="${stops[k][2]}"/></linearGradient>`).join("")}
-      <radialGradient id="figShadow"><stop offset="0" stop-color="#0a0c14" stop-opacity=".42"/><stop offset=".6" stop-color="#0a0c14" stop-opacity=".2"/><stop offset="1" stop-color="#0a0c14" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lampglow"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient>
-      <radialGradient id="moonglow"><stop offset="0" stop-color="#e9eeff" stop-opacity=".34"/><stop offset="1" stop-color="#e9eeff" stop-opacity="0"/></radialGradient>
+      <filter id="sunlit" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values=".91"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".02 .195 .52 .82 1"/>
+          <feFuncG type="table" tableValues=".03 .225 .52 .80 .995"/>
+          <feFuncB type="table" tableValues=".052 .27 .51 .76 .96"/>
+        </feComponentTransfer>
+      </filter>
+      <filter id="streetBloom" color-interpolation-filters="sRGB">
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .75 1 .25 -1.17 0"/>
+        <feGaussianBlur stdDeviation="9"/>
+        <feBlend in2="SourceGraphic" mode="screen"/>
+      </filter>
+      <radialGradient id="figShadow"><stop offset="0" stop-color="#090e1c" stop-opacity=".58"/><stop offset=".58" stop-color="#090e1c" stop-opacity=".36"/><stop offset="1" stop-color="#090e1c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lampglow"><stop offset="0" stop-color="#fff7e2" stop-opacity=".9"/><stop offset=".24" stop-color="#ffdf9c" stop-opacity=".24"/><stop offset="1" stop-color="#ffca7e" stop-opacity="0"/></radialGradient>
+      <radialGradient id="taillight"><stop offset="0" stop-color="#ff673d" stop-opacity=".72"/><stop offset="1" stop-color="#fa231b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moonglow"><stop offset="0" stop-color="#e9eeff" stop-opacity=".75"/><stop offset=".23" stop-color="#d5deff" stop-opacity=".16"/><stop offset="1" stop-color="#939fdd" stop-opacity="0"/></radialGradient>
       <radialGradient id="moonface" cx=".4" cy=".38"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#d5d3c6"/></radialGradient>
       <radialGradient id="snowball" cx=".36" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3eaf3"/><stop offset="1" stop-color="#9fb0c8"/></radialGradient>
       <radialGradient id="balloonShine" cx=".34" cy=".28"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
-      <radialGradient id="puddle"><stop offset="0" stop-color="#d3dfe8" stop-opacity=".62"/><stop offset=".8" stop-color="#8ea3b4" stop-opacity=".42"/><stop offset="1" stop-color="#8ea3b4" stop-opacity="0"/></radialGradient>
+      <radialGradient id="puddle"><stop offset="0" stop-color="#d3dfe8" stop-opacity=".45"/><stop offset=".8" stop-color="#9eafbe" stop-opacity=".32"/><stop offset="1" stop-color="#8ea3b4" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vapor"><stop offset="0" stop-color="#f3f7ff" stop-opacity=".85"/><stop offset="1" stop-color="#f3f7ff" stop-opacity="0"/></radialGradient>
     </defs>
     <g id="sky" class="camlock">
       ${Object.keys(stops).map((k) => `<rect class="sky-${k}" width="${SCREEN_W}" height="640" fill="url(#sky-${k})"/>`).join("")}
       <g id="night-layer" class="${GameAPI.state.night ? "" : "off"}">
         <g fill="#fff">${stars}</g>
-        <g transform="translate(610 -26)"><circle cx="330" cy="92" r="120" fill="url(#moonglow)"/><circle cx="330" cy="92" r="24" fill="url(#moonface)"/>
-        <g fill="#b9b7ab" opacity=".45"><circle cx="322" cy="86" r="5"/><circle cx="337" cy="97" r="6.5"/><circle cx="329" cy="103" r="3"/><circle cx="339" cy="82" r="2.6"/></g></g>
+        <g transform="translate(835 70)"><circle r="148" fill="url(#moonglow)"/><circle r="14" fill="url(#moonface)"/>
+          <path fill="#9c9f98" opacity=".3" d="M-11 -6q5 -6 9 -3l3 5 -6 2 -1 4 -5 -2Z M4 -9q5 3 5 6l-4 3 -2 -3Z M0 3l7 -2 2 4 -7 4 -4 -2Z"/>
+        </g>
         <g id="shoot"><path d="M1160 54 L1040 104" stroke="#fff" stroke-width="1.6" opacity=".7" stroke-linecap="round"/></g>
       </g>
-      <g id="cloud-bank"><image href="art/clouds.webp" y="6" width="${CLOUD_W}" height="400"/><image href="art/clouds.webp" x="${CLOUD_W}" y="6" width="${CLOUD_W}" height="400"/></g>
+      <g id="cloud-bank"><image href="art/clouds.webp" width="${CLOUD_W}" height="400"/><image href="art/clouds.webp" x="${CLOUD_W}" width="${CLOUD_W}" height="400"/></g>
       <g class="birds" stroke="#2e3a48" stroke-width="1.5" fill="none" opacity=".55" stroke-linecap="round">
         <path d="M620 118 q5 -6 10 0 q5 -6 10 0"/><path d="M655 131 q4 -5 8 0 q4 -5 8 0"/><path d="M588 137 q4 -5 8 0 q4 -5 8 0"/><path d="M676 112 q3 -4 6 0 q3 -4 6 0"/>
       </g>
     </g>
-    <g id="par-mid">${[0, 1, 2, 3, 4].map((i) => sprite("skyline", i * SKYLINE_W, 158, SKYLINE_W + 0.6, 319)).join("")}</g>`;
+    <g id="par-mid">${[0, 1, 2].map((i) => sprite("skyline", i * SKYLINE_W, 158, SKYLINE_W + 0.6, 319)).join("")}</g>`;
   }
   function syncSky() {
     const st = GameAPI.state, sky = document.querySelector("#sky");
     if (!sky) return;
     const m = st.skyMode || "day";
-    sky.setAttribute("class", "camlock " + (st.night ? "night" : st.rain ? "grey" : m !== "day" ? m : st.winter ? "winter" : "day"));
+    const phase = st.night ? "night" : st.rain ? "grey" : m !== "day" ? m : st.winter ? "winter" : "day";
+    sky.setAttribute("class", "camlock " + phase);
+    $("#sky-tint").setAttribute("class", phase);
+    $("#key-light").setAttribute("fill", `url(#light-${phase})`);
+    $("#night-layer").setAttribute("opacity", st.rain ? ".08" : st.winter ? ".58" : "1");
+    $("#wet-street").style.display = st.rain ? "" : "none";
+  }
+
+  /* Light scattered toward the camera, strongest to the upper left. Use
+     cooler skylight for the foreground shadows during dawn and dusk. */
+  function daylight() {
+    const light = {
+      day: ["#fff4d9", .28, 0], golden: ["#ffce82", .55, .27], dawn: ["#ffded6", .49, .24],
+      winter: ["#fffbef", .34, .08], grey: ["#d5e4ef", .21, .35], night: ["#617eb5", .09, .02],
+    };
+    return `<g id="sky-tint" pointer-events="none"><defs>
+      ${Object.entries(light).map(([name, [color, alpha, y]]) => `<radialGradient id="light-${name}" cx=".09" cy="${y}" r=".85" gradientTransform="scale(.52 1)">
+        <stop stop-color="${color}" stop-opacity="${alpha}"/><stop offset=".45" stop-color="${color}" stop-opacity="${alpha * .4}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
+      </radialGradient>`).join("")}
+      <linearGradient id="goldGrad" x2="0" y2="1"><stop stop-color="#fff4e2"/><stop offset=".6" stop-color="#ffd196"/><stop offset="1" stop-color="#c3a1ac"/></linearGradient>
+      <linearGradient id="dawnGrad" x2="0" y2="1"><stop stop-color="#e3def8"/><stop offset=".6" stop-color="#ffdbd0"/><stop offset="1" stop-color="#9e9ac3"/></linearGradient>
+    </defs><g class="camlock">
+      <rect class="tint-gold" width="${SCREEN_W}" height="640" fill="url(#goldGrad)"/>
+      <rect class="tint-dawn" width="${SCREEN_W}" height="640" fill="url(#dawnGrad)"/>
+      <rect id="key-light" width="${SCREEN_W}" height="640"/>
+    </g></g>`;
   }
 
   /* ---------------- things that move or change, drawn over the pictures ---------------- */
@@ -241,7 +291,7 @@ l="${roof}"/>
       ${fallingWater(15148, 15312, 430, 524, 26)}
       ${fallingWater(26223, 26241, 470, 552, 5, 2)}${fallingWater(26269, 26287, 482, 552, 5, 2)}
       <g class="summer-only" fill="#fff" opacity=".7">${lake}</g>
-      <g class="smoke"><circle class="smoke-p" cx="2066" cy="126" r="7"/><circle class="smoke-p s2" cx="2070" cy="122" r="8"/><circle class="smoke-p s3" cx="2063" cy="120" r="6"/></g>
+      <g class="smoke" fill="url(#vapor)" transform="translate(2066 119) skewX(18)"><ellipse class="smoke-p" rx="17" ry="25"/><ellipse class="smoke-p s2" cx="3" rx="12" ry="20"/><ellipse class="smoke-p s3" cx="-3" rx="22" ry="25"/></g>
       ${done.lights >= 40 ? sprite("proj-lights", 5510, 292, 760, 120) : ""}
       ${done.trees >= 80 ? sprite("proj-trees", 12080, 246, 460, 320) : ""}
       ${done.bandstand >= 150 ? sprite("proj-bandstand", 16900, 300, 240, 270) : ""}
@@ -271,8 +321,31 @@ l="${roof}"/>
     </g>`;
   }
 
+  /* round 285: the graphics pass — atmospheric haze on the skyline, photographic vignette on top.
+     Both ride the camlock so they sit with the camera, and the haze dims itself at night. */
+  function hazeBand() {
+    return `<g class="haze-band camlock" pointer-events="none">
+      <defs><linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cfdce8" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#cfdce8" stop-opacity=".17"/>
+        <stop offset="1" stop-color="#dfe8ef" stop-opacity=".02"/>
+      </linearGradient></defs>
+      <rect y="316" width="${SCREEN_W}" height="244" fill="url(#hazeGrad)"/>
+    </g>`;
+  }
+  function vignette() {
+    return `<g class="grade-vignette camlock" pointer-events="none">
+      <defs><radialGradient id="vignetteGrad" cx=".5" cy=".42" r=".78">
+        <stop offset="0" stop-color="#0a0e19" stop-opacity="0"/>
+        <stop offset=".62" stop-color="#0a0e19" stop-opacity="0"/>
+        <stop offset="1" stop-color="#0a0e19" stop-opacity=".26"/>
+      </radialGradient></defs>
+      <rect width="${SCREEN_W}" height="640" fill="url(#vignetteGrad)"/>
+    </g>`;
+  }
+
   function buildWorld() {
-    return skySvg() + `<g id="street-art">${artStrip()}</g>` + lifeLayer();
+    return skySvg() + hazeBand() + `<g id="street-art">${artStrip()}</g>` + wetStreet() + lifeLayer();
   }
 
   /* ---------------- traffic: the lane by the curb heads west, the far lane east ---------------- */
@@ -287,7 +360,15 @@ l="${roof}"/>
     { art: "car-silver", h: 130, x: 18740, v: 172, y: 544 }, { art: "car-green", h: 130, x: 22040, v: 160, y: 544 },
   ];
   function trafficLayer() {
-    return `<g id="traffic">${TRAFFIC.map((c) => `<g class="vehicle" style="display:none">${sprite(c.art, -135, c.y, 340, c.h)}</g>`).join("")}</g>`;
+    return `<g id="traffic">${TRAFFIC.map((c) => {
+      const front = c.art === "car-blue" ? 92 : 105;
+      return `<g class="vehicle" style="display:none">${sprite(c.art, -135, c.y, 340, c.h)}
+        <g class="night-only" transform="translate(0 ${c.y + c.h - 54}) scale(${Math.sign(c.v)} 1)">
+          <ellipse cx="${front + 74}" cy="26" rx="100" ry="12" fill="url(#lampglow)" opacity=".48"/>
+          <ellipse cx="${front}" rx="44" ry="28" fill="url(#lampglow)"/>
+          <ellipse cx="${-front}" cy="-5" rx="25" ry="18" fill="url(#taillight)"/>
+        </g></g>`;
+    }).join("")}</g>`;
   }
   function moveTraffic(dt, camX) {
     const cars = document.querySelectorAll("#traffic .vehicle");
@@ -314,6 +395,18 @@ l="${roof}"/>
     if (stage >= 3) king += `${ball(471, 13)}<circle cx="2146" cy="468" r="1.5" fill="#1b1b1f"/><circle cx="2154" cy="468" r="1.5" fill="#1b1b1f"/><path d="M2150 472 l10 2.4 l-10 2.4 Z" fill="#d9782d"/>
       <path d="M2139 461 l-1.5 -14 l6 6 l5.5 -9 l5.5 9 l6 -6 l-1.5 14 Z" fill="#d8a93a" stroke="#9a7420" stroke-width=".8"/><path d="M2137 482 q13 7 26 0 l0 5 q-13 7 -26 0 Z" fill="#a52a2f"/><path d="M2157 486 l3 17 l6 -2 l-4 -16 Z" fill="#a52a2f"/>`;
     return `<g class="skater">${standing(SKATER_LOOKS[0], 15186, 556, "dance", SCALE * 0.84)}</g><g class="skater s2">${standing(SKATER_LOOKS[1], 15270, 561, "twirl", SCALE * 0.88)}</g><g transform="translate(-820 0)">${king}</g>`;
+  }
+
+  /* Re-use the actual loaded shopfronts and lamp glow as a foreshortened
+     reflection. Restrict it to the asphalt, behind pedestrians and traffic. */
+  function wetStreet() {
+    return `<g id="wet-street" style="display:none" pointer-events="none">
+      <clipPath id="asphalt"><rect y="594" width="${ROAD_END}" height="46"/></clipPath>
+      <g clip-path="url(#asphalt)">
+        <use href="#street-art" transform="translate(0 722) scale(1 -.24)" opacity=".43"/>
+        <use href="#street-art" transform="translate(2 726) scale(1 -.24)" opacity=".15"/>
+      </g>
+    </g>`;
   }
 
   /* snow and rain repeat every P px and are only drawn around the camera */
@@ -420,14 +513,11 @@ l="${roof}"/>
     svg.innerHTML = buildWorld() + npcs + questMarkers() +
       `<g id="winter-layer" class="${st.winter ? "" : "off"}">${buildWinterLayer()}</g>` +
       (st.pet ? `<g id="dog-g"><ellipse cx="4" cy="-1" rx="38" ry="6" fill="url(#figShadow)"/><g class="dog-in">${lit(dogSvg(), [-60, -120, 130, 130])}</g></g>` : "") +
-      `<g id="player-g">${FIG_SHADOW}<g id="player-bob">${umbrellaSvg(st.rain)}${figure(st)}</g></g>` +
-      trafficLayer() + seasonalPetals() +
-      `<g id="sky-tint" class="${st.skyMode && st.skyMode !== "day" ? st.skyMode : ""}"><defs>
-        <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9cf"/><stop offset=".55" stop-color="#ffcf9c"/><stop offset="1" stop-color="#f0ae88"/></linearGradient>
-        <linearGradient id="dawnGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6f4"/><stop offset=".6" stop-color="#f3cfd2"/><stop offset="1" stop-color="#b9a5cc"/></linearGradient>
-      </defs><g class="camlock"><rect class="tint-gold" width="${SCREEN_W}" height="640" fill="url(#goldGrad)"/><rect class="tint-dawn" width="${SCREEN_W}" height="640" fill="url(#dawnGrad)"/></g></g>` +
+      `<g id="player-g">${FIG_SHADOW}<g id="player-facing"><g id="player-bob">${umbrellaSvg(st.rain)}${figure(st)}</g></g></g>` +
+      trafficLayer() + seasonalPetals() + daylight() +
       `<g id="snowfall" class="${st.winter ? "" : "off"}">${snowfall()}</g>` +
-      `<g id="rain-layer" class="${st.rain ? "" : "off"}">${buildRainLayer()}</g>`;
+      `<g id="rain-layer" class="${st.rain ? "" : "off"}">${buildRainLayer()}</g>` +
+      vignette(); /* round 285: the grade sits on the very top */
     placeDog();
     lightFigures();
     updatePlayer();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#7b2cbf" />
+  <meta name="theme-color" content="#145b4d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -16,8 +16,19 @@
 </head>
 <body>
   <header>
-    <h1>🌈 Avatar Uptown Waterloo <span>Mini Studio</span></h1>
-    <p class="tagline">Be whoever you want! Create your own character.</p>
+    <h1>
+      <svg class="studio-mark" viewBox="0 0 44 48" aria-hidden="true">
+        <path fill="#145b4d" d="M0 48V22a22 22 0 0 1 44 0v26Z"/>
+        <circle cx="28" cy="13" r="5" fill="#edbd7a"/>
+        <path fill="none" stroke="#faf8f2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"
+          d="M6 38V25l10-9 10 9v13M6 25h20l6-5 6 5v13M13 38v-8h6v8m12-9v2m4-2v2M5 38h34M11 42h22"/>
+      </svg>
+      Avatar Uptown Waterloo <span>Mini Studio</span>
+    </h1>
+    <button id="btn-play" class="action primary">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 3a1 1 0 0 1 1.5-.86l12 7a1 1 0 0 1 0 1.72l-12 7A1 1 0 0 1 4 17Z"/></svg>
+      <span>Play<span class="play-place"> in Uptown Waterloo</span></span>
+    </button>
   </header>
 
   <main>
@@ -28,11 +39,22 @@
         <svg id="stage-svg" viewBox="0 0 420 640" role="img" aria-label="Your avatar"></svg>
       </div>
       <div class="actions">
-        <button id="btn-play" class="action primary">▶ Play in Uptown Waterloo</button>
-        <button id="btn-random" class="action" title="Surprise me">🎲 Randomize</button>
-        <button id="btn-photo" class="action" title="Photo mode">📸 Photo</button>
-        <button id="btn-png" class="action" title="Download as image">🖼️ Save PNG</button>
-        <button id="btn-reset" class="action" title="Start over">↩️ Reset</button>
+        <button id="btn-random" class="action" title="Surprise me" aria-label="Randomize">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.4-1.5 4.7-3.4m4.6-5.2C15.6 7.5 17 6 19 6h2m-3-3 3 3-3 3"/></svg>
+          <span>Randomize</span>
+        </button>
+        <button id="btn-photo" class="action" title="Photo mode" aria-label="Photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Photo</span>
+        </button>
+        <button id="btn-png" class="action" title="Download as image" aria-label="Save PNG">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+          <span>Save PNG</span>
+        </button>
+        <button id="btn-reset" class="action" title="Start over" aria-label="Reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6m-6 0a9 9 0 1 1 .5 5"/></svg>
+          <span>Reset</span>
+        </button>
       </div>
     </section>
 
@@ -42,10 +64,19 @@
   <!-- ===== Uptown Waterloo world mode ===== -->
   <section id="world-mode" hidden>
     <div class="world-topbar">
-      <button id="btn-studio" class="action small-action">🎨 Studio</button>
+      <button id="btn-studio" class="action small-action">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        Studio
+      </button>
       <div id="hud-coins" class="hud-pill">🪙 10</div>
-      <button id="btn-objectives" class="action small-action">📜 Objectives</button>
-      <button id="btn-mp" class="action small-action" title="Play with family — same screen or across devices">👥 Play Together</button>
+      <button id="btn-objectives" class="action small-action">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 13l3 3 5-6"/><rect x="9" y="2" width="6" height="5" rx="1.5"/></svg>
+        Objectives
+      </button>
+      <button id="btn-mp" class="action small-action" title="Play with family — same screen or across devices">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 5"/></svg>
+        Play Together
+      </button>
       <span id="mp-pill" class="hud-pill" hidden></span>
       <!-- prompt 13: town mood + extras live under More; the buttons keep their ids -->
       <div class="more-wrap">
