@@ -1845,7 +1845,9 @@
   function openBike() {
     playTiming({
       emoji: "🚲", title: "Cruising with Willis Wheels", verb: "Pedal",
-      howto: "Saddle up on Albert Street! Pedal in rhythm and cruise the whole uptown loop — past the gazebo, down King Street, and home again. Four pedals, smooth strokes, no wobbles.",
+      howto: nyeCountdown() !== null
+        ? "Saddle up on Albert Street for the New Year's week cruise! Pedal in rhythm and tour the whole uptown loop — past the gazebo, down King Street, and home again before midnight. Four pedals, smooth strokes, no wobbles."
+        : "Saddle up on Albert Street! Pedal in rhythm and cruise the whole uptown loop — past the gazebo, down King Street, and home again. Four pedals, smooth strokes, no wobbles.",
       rounds: 4, per: 1, bonus: 4, speed: 2.2, flag: "bikeRide", resultEmoji: "🚴",
     });
   }

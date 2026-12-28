@@ -6493,7 +6493,9 @@
   function openBike() {
     playTiming({
       emoji: "🚲", title: "Cruising with Willis Wheels", verb: "Pedal",
-      howto: "Saddle up on Albert Street! Pedal in rhythm and cruise the whole uptown loop — past the gazebo, down King Street, and home again. Four pedals, smooth strokes, no wobbles.",
+      howto: nyeCountdown() !== null
+        ? "Saddle up on Albert Street for the New Year's week cruise! Pedal in rhythm and tour the whole uptown loop — past the gazebo, down King Street, and home again before midnight. Four pedals, smooth strokes, no wobbles."
+        : "Saddle up on Albert Street! Pedal in rhythm and cruise the whole uptown loop — past the gazebo, down King Street, and home again. Four pedals, smooth strokes, no wobbles.",
       rounds: 4, per: 1, bonus: 4, speed: 2.2, flag: "bikeRide", resultEmoji: "🚴",
     });
   }
@@ -11651,7 +11653,7 @@ Object.assign(ROOM_LIVE, {
     if (st.pet) { openFarm(); return; }
     showModal(`<div class="result"><div class="big-emoji">🐄🐶</div>
       <h2>Eby Farmstead</h2>
-      <p class="mini-sub">The animals are hungry — and there's a little puppy here who wants a home!</p>
+      <p class="mini-sub">The animals are hungry — and there's a little puppy here who wants a home!${nyeCountdown() !== null ? " New Year's week: the puppy has already decided the countdown is its favourite event of the year." : ""}</p>
       <button class="big-btn" id="farm-play">🐄 Feed the Animals</button>
       <button class="big-btn" id="farm-adopt" ${st.done.farm ? "" : "disabled"}>🐶 Adopt a Puppy${st.done.farm ? "" : " (feed first!)"}</button>
       <p style="font-size:.75rem;color:#9a83a8;margin-top:10px">${st.done.farm ? "The puppy is ready for adoption — free of charge!" : "Play the feeding game once to unlock the adoption."}</p></div>`);

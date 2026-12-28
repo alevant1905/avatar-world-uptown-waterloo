@@ -521,7 +521,7 @@
     if (st.pet) { openFarm(); return; }
     showModal(`<div class="result"><div class="big-emoji">🐄🐶</div>
       <h2>Eby Farmstead</h2>
-      <p class="mini-sub">The animals are hungry — and there's a little puppy here who wants a home!</p>
+      <p class="mini-sub">The animals are hungry — and there's a little puppy here who wants a home!${nyeCountdown() !== null ? " New Year's week: the puppy has already decided the countdown is its favourite event of the year." : ""}</p>
       <button class="big-btn" id="farm-play">🐄 Feed the Animals</button>
       <button class="big-btn" id="farm-adopt" ${st.done.farm ? "" : "disabled"}>🐶 Adopt a Puppy${st.done.farm ? "" : " (feed first!)"}</button>
       <p style="font-size:.75rem;color:#9a83a8;margin-top:10px">${st.done.farm ? "The puppy is ready for adoption — free of charge!" : "Play the feeding game once to unlock the adoption."}</p></div>`);
