@@ -4587,6 +4587,8 @@
     { x: 12448, key: "momQuizChalk", text: "📋 Between the City Hall lawn and the Quiz Board, the chalk dust of this morning's three questions still hangs in the air. Somebody leans in to read the answer they're hoping is right, and the board keeps its secrets." },
     /* round 188: the only pocket between the Willis Way cross and the Button Factory arts wall */
     { x: 11848, key: "momLostButton", text: "🧵 On the sidewalk approaching the Button Factory's arts wall, a real navy button — four holes, one thread left — catches the light. Someone pockets it for luck. The painted buttons overhead look briefly concerned, then flattered." },
+    /* round 190: the last open pocket on the board — east of Seven Shores, west of the King & Regina corner */
+    { x: 8375, key: "momCroissantTrim", text: "💈 Half a block east of Seven Shores, the sidewalk carries window-seat crumbs toward Long Haul's chair — somebody is walking out of the café and straight into a trim, croissant still in hand. The King & Regina corner ahead is already buzzing with its next story." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
