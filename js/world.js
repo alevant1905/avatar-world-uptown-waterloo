@@ -5128,6 +5128,11 @@
     { q: "The DJ at the Public Square NYE countdown is…", a: ["DJ Whiteout", "King Kadeem", "DJ T-Smoove"], ok: 1, fact: "King Kadeem on the ice; Whiteout & T-Smoove hold down Crown Bar & Social." },
     { q: "The stained glass inside the Carnegie is by…", a: ["The Moogk family", "The Gelley studio", "The Dunn workshop"], ok: 0, fact: "Moogk stained glass — it still holds the light over Albert St." },
     { q: "Since 1990, the Carnegie has been head office for…", a: ["Habitat for Humanity Canada", "The Salvation Army", "Special Olympics"], ok: 0, fact: "Habitat for Humanity Canada — the library story and the charity story share one address." },
+    /* round 157: four more from the repo's established facts */
+    { q: "Skate rentals for Skate Night come from…", a: ["McPhail's Cycle and Sport, 95 King St N", "Willis Wheels on King St", "The Public Square rink shack"], ok: 0, fact: "McPhail's Cycle and Sport at 95 King St N rents the skates for the free rink's Wednesday nights." },
+    { q: "The live-jazz room inside the Huether Hotel is called…", a: ["The Blue Note", "The Jazz Room", "King Street Sessions"], ok: 1, fact: "The Jazz Room — follow the sound of the grand piano past Café 1842." },
+    { q: "At the Waterloo Public Library you can borrow up to… items at a time", a: ["50", "100", "150"], ok: 2, fact: "150 items — books to ice skates — and fines are gone for good." },
+    { q: "Second Cup on King St N made history in April 2026 as…", a: ["the chain's first Uptown Waterloo location", "Canada's smallest branch", "the chain's first drive-thru"], ok: 0, fact: "The chain's first Uptown Waterloo location, run by local franchisees Anil & Minal Pablani." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
