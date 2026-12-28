@@ -10697,7 +10697,10 @@ Object.assign(ROOM_LIVE, {
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 300, emoji: "🍳", label: "Steamed egg (gyeran-jjim)", fn: () => {
-          toast("🍳 The egg around the grill rim is puffed and jiggly — included with every BBQ, just like at the real place.");
+        /* round 279: in NYE week the whole table toasts */
+        toast(nyeCountdown() !== null
+          ? "🍳 The egg around the grill rim is puffed and jiggly — included with every BBQ, just like at the real place. In New Year's week the whole table raises its tongs: to the year that's wrapping, and the one that's arriving."
+          : "🍳 The egg around the grill rim is puffed and jiggly — included with every BBQ, just like at the real place.");
           beep(440, 0.06, "triangle"); beep(554, 0.07, "triangle", 0.04, 0.07);
         } },
       { x: 390, emoji: "🔥", label: grillLabel, fn: () => {
@@ -10724,7 +10727,10 @@ Object.assign(ROOM_LIVE, {
           }
         } },
       { x: 480, emoji: "🌽", label: "Corn cheese", fn: () => {
-          toast("🌽 Sweet corn + melted cheese, bubbling around the grill. People write poems about this.");
+        /* round 279: the poem writes itself on the 31st */
+        toast(nyeCountdown() !== null
+          ? "🌽 Sweet corn + melted cheese, bubbling around the grill. People write poems about this — and in New Year's week, the poems run longer."
+          : "🌽 Sweet corn + melted cheese, bubbling around the grill. People write poems about this.");
           beep(494, 0.06, "triangle"); beep(587, 0.07, "triangle", 0.04, 0.07);
         } },
       { x: 560, emoji: "🥗", label: "The banchan spread — five sides", fn: () => {
