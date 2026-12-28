@@ -115,6 +115,12 @@
         } },
       { x: 340, emoji: "🗳️", label: "Vote for tomorrow's flavour", fn: () => {
           /* round 107: the flavour vote — the board between the flavour wall and the case */
+          /* round 316: New Year's week — the ballot is unanimous for once */
+          if (nyeCountdown() !== null) {
+            toast("🗳️ New Year's week at Four All: the flavour vote is unanimous for once — 'something with sprinkles,' historic, delicious, and the tally chart leans toward you hopefully anyway.");
+            beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+            return;
+          }
           const l = [
             "🗳️ You vote for Salted Caramel Swirl. The tally chart leans toward you hopefully. The board promises: 'popular votes become Fridays.'",
             "🗳️ The flavour vote is close — two pints, two crowds, one tally stick. You cast a tiebreaking ballot for both. Diplomacy scoops.",
@@ -140,9 +146,16 @@
         } },
       { x: 577, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("fourall") },
       { x: 640, emoji: "🌈", label: "Build a topping combo", fn: () => {
-          toast("🌈 Sprinkles, chocolate chips, Oreo crumble, butterscotch… the toppings bar is where ice cream personalities are made.");
+        /* round 316: New Year's week — the toppings bar gets festive */
+        if (nyeCountdown() !== null) {
+          toast("🌈 New Year's week at the toppings bar: sprinkles, chocolate chips, Oreo crumble, butterscotch — and one scoop of 'gold' that is absolutely just butterscotch, but it counts as a resolution.");
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+          return;
+        }
+        toast("🌈 Sprinkles, chocolate chips, Oreo crumble, butterscotch… the toppings bar is where ice cream personalities are made.");
+        heartBurst(inside.px, IFEET - 120);
+        beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 720, emoji: "🛎️", label: "Order at the scoop counter", fn: () => openIceCream() },
     ];
