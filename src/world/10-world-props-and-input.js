@@ -1172,6 +1172,11 @@
     { q: "The North End ramen run includes Ajisen Ramen at…", a: ["15 King St N", "25 King St N", "35 King St N"], ok: 0, fact: "15 King St N — between Champa at 21 and Katsuya at 23, on the North End's hungry stretch." },
     { q: "Gold Crown Brewery pours at…", a: ["71 King St N", "17 King St N", "171 King St N"], ok: 0, fact: "71 King St N — right up the street from Crown Bar & Social at 56 and Snow Day Bingsu at 57." },
     { q: "Cinnaholic and Hanoi Viet are block-mates at…", a: ["130 King St S", "30 King St S", "230 King St S"], ok: 0, fact: "130 King St S — cinnamon rolls and Vietnamese cooking, sharing a number on King Street South's far end." },
+    /* round 293: quiz pool 84 → 88 */
+    { q: "Lost Vessel at 13 King St N deals in vintage &…", a: ["vinyl", "espresso", "sneakers"], ok: 0, fact: "Vintage & vinyl — one of the fashion-row originals Willis Way Wears tips its hat to, next to Kindred Spirit at 34 King St N." },
+    { q: "Unique Boutique has dressed Young St E since…", a: ["2000", "1990", "2010"], ok: 0, fact: "Since 2000 — the boutique the uptown fashion row acknowledges on its way to the collection rails." },
+    { q: "Fuwa Fuwa whips its soft serve at…", a: ["80 King St S", "8 King St S", "18 King St S"], ok: 0, fact: "80 King St S — between Lee & Me Boutique at 75 and The Bingsu at 92 on the South end's dessert crawl." },
+    { q: "Pilot Coffee keeps its kettles at…", a: ["114 King St S", "14 King St S", "414 King St S"], ok: 0, fact: "114 King St S — just up the street from the Duke of Wellington at 100, on the long quiet stretch of King Street South." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
