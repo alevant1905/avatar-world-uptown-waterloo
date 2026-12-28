@@ -2296,6 +2296,14 @@
           toast("🔥 Oven-to-table: Poppy's hand-rolls Montreal-style bagels — kettle-boiled, deck-baked, straight from the oven to the counter. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 250, emoji: "☕", label: "Refill the bottomless coffee", fn: () => {
+          if (!st.done.poCoffee) { st.done.poCoffee = true; GameAPI.save(); addCoins(1); toast("☕ The coffee is bottomless — that's not a slogan, it's a policy. Bagel warm, cup refilled, queue moving. +1 🪙"); }
+          else {
+            const l = ["☕ The pot comes back before you ask. That's the Poppy's rhythm.", "☕ Steam curls off the refill. Somewhere, a bagel is being hand-rolled."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          beep(523, 0.06, "sine"); beep(659, 0.08, "sine", 0.05, 0.08);
+        } },
       { x: 310, emoji: "🧈", label: "Browse the schmear wall", fn: () => {
           if (!st.done.poSchmear) { st.done.poSchmear = true; GameAPI.save(); addCoins(1); }
           toast("🧈 The schmear wall: plain, scallion, jalapeño — and the house pride, cinnamon brown sugar cream cheese, which demands a blueberry bagel. +1 🪙");
