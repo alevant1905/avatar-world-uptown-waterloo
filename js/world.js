@@ -421,6 +421,8 @@
     }
     if (i === 4) { // the Silver Lake local
       const l = [
+        /* round 323: in NYE week the lake has one more secret */
+        ...(nyeCountdown() !== null ? ["🦆 New Year's week tip: the lake keeps the year's secrets under the ice — and the ducks are counting down to midnight in perfect formation. Don't tell them they're showing off."] : []),
         "🦆 Silver Lake tip: the ducks have a favourite bench. Sit anywhere else and they will absolutely judge you.",
         "🛶 The boardwalk at sunset is the best 200 metres in Waterloo Park. Golden light, gentle ripples, zero rush.",
         "🌊 Legend says if you skip one stone THREE times, the lake grants a very small, very reasonable wish.",
@@ -430,6 +432,8 @@
     }
     if (i === 5) { // the Grist Mill historian
       const l = [
+        /* round 323: in NYE week the mill marks the year too */
+        ...(nyeCountdown() !== null ? ["🌾 New Year's week at the mill: the wheel keeps turning the way it has since 1816 — slow, patient, and unbothered by the calendar. Every year is just another revolution."] : []),
         "🌾 The millstone grinds the way it did in 1816 — slow, patient, and it makes the best flour in the region. Probably.",
         "🏛️ Abraham Erb founded Waterloo and built this mill first. Everything else — the streets, the shops, the sticky buns — followed.",
         "⚙️ On a windy day the weather vane spins like it's showing off. Bring a coat; the creek breeze is real.",
