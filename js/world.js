@@ -7894,12 +7894,21 @@
       } },
       { x: 275, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("seven") },
       { x: 350, emoji: "📖", label: "Story time with the regulars", fn: () => {
+          /* round 325: New Year's week picks the chapter */
+          if (nyeCountdown() !== null) {
+            toast("📖 New Year's week story time at Seven Shores: the regulars read the chapter where the new year begins — a circle of kids, one pup, and everyone agrees the next chapter starts at midnight.");
+            heartBurst(inside.px, IFEET - 120);
+            beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.07);
+            return;
+          }
           toast("📖 Story time at Seven Shores: the regulars read a chapter to a circle of kids (and one pup). Everyone claps. Everyone comes back tomorrow.");
           heartBurst(inside.px, IFEET - 120);
           beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 520, emoji: "🎵", label: "Request a song on the jukebox", fn: () => {
           const l = [
+            /* round 325: in NYE week the jukebox takes one more request */
+            ...(nyeCountdown() !== null ? ["🎵 New Year's week jukebox request: the whole cafe picks the same song — one that ends exactly at midnight. The jukebox, for once, agrees with everyone."] : []),
             "🎵 Jukebox request: a swingy standard from the Huether's tea-radio era. The whole room sways.",
             "🎵 Someone requests the sticky bun song. It's just humming, but it catches on.",
             "🎵 The jukebox clicks to side B — the Laurel Trail walkers' anthem.",
