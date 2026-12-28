@@ -891,11 +891,13 @@ body { -webkit-tap-highlight-color: transparent; }
 /* round 285: the graphics pass — horizon haze dims at night, the vignette never moves */
 .haze-band { pointer-events: none; transition: opacity 1.4s ease; }
 #world-svg.is-night .haze-band { opacity: .38; }
-.grade-vignette { pointer-events: none; }
+.grade-vignette { pointer-events: none; transition: opacity 1.4s ease; }
+#world-svg.is-night .grade-vignette { opacity: .8; } /* round 292: nights close in a touch further */
 /* round 286: golden-hour god rays fade in with the mood; a quarter of the stars twinkle */
 /* round 291: no blend mode on the rays — screen-blending a full-screen layer every frame is phone poison */
 #sky-tint .rays { opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
 #sky-tint.golden .rays { opacity: .55; }
+#sky-tint.dawn .rays { opacity: .28; } /* round 292: dawn gets the same beams, half-strength */
 #night-layer .tw { animation: twinkle 3.6s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: .95; } 50% { opacity: .2; } }
 /* round 291: sheens are display-toggled, never merely transparent — a hidden <use> clone still costs layout */
