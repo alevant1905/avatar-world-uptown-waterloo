@@ -5616,7 +5616,7 @@
         <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#f6f1e4;border:4px solid #5b4632;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2">🎡</div>
       </div>
       <h2>Wheel of Uptown</h2>
-      <p class="mini-sub">One free spin a day — the market crowd is counting on you. Coins, sticky buns, and one legendary jackpot.</p>
+      <p class="mini-sub">One free spin a day — the market crowd is counting on you. Coins, sticky buns, and one legendary jackpot.${nyeCountdown() !== null ? " New Year's week: the crowd is extra loud — the jackpot segment has been voted 'countdown prize' by acclamation." : ""}</p>
       ${spunToday ? `<p class="tiny">✅ Already spun today — the wheel is resting. Come back tomorrow for the next spin.</p>` : ""}
       <div style="height:8px"></div>
       <button class="big-btn" id="wheel-spin" ${spunToday ? "disabled" : ""}>${spunToday ? "🌙 Back tomorrow" : "🎡 Spin the wheel!"}</button>
