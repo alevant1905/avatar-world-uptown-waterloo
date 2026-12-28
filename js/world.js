@@ -443,6 +443,8 @@
     }
     if (i === 9) { // Dr. Sperling — Science Building lawn, Albert St
       const l = [
+        /* round 324: in NYE week the hypothesis writes itself */
+        ...(nyeCountdown() !== null ? ["🧪 New Year's week hypothesis: all of uptown is a study in celebration — sample size: everyone. The kettle in the Science Building office stays on for the countdown."] : []),
         "🧪 Citizen science 101: you, your backyard and a question — that's a real study. My 2025 paper was literally kids skating on backyard ice.",
         "🔬 Place-based learning: the best classroom in Uptown is outside — Silver Lake, the Grist Mill, even this lawn under the laurels.",
         "🌍 I've classroomed in Ontario, England and Tanzania — same kids, same curiosity, three continents.",
