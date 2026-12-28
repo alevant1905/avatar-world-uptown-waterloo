@@ -3579,8 +3579,10 @@
       { key: "hGiftCafe", icon: "🍪", who: "the Seven Shores crew", line: "🎁 A tin of maple shortbread for the Seven Shores crew. The sticky bun oven now smells exactly like the holidays. +2 🪙 — 'on the house,' says nobody, but close." },
     ];
     const left = gifts.filter((g) => !st.done[g.key]);
+    /* round 270: in NYE week the market stalls wave you on toward the countdown */
+    const nyeNote = nyeCountdown() !== null ? " New Year's week, everyone — wrap fast, the countdown starts at 6." : "";
     showModal(`<h2>🎁 Holiday Market — Willis Way</h2>
-      <p class="mini-sub">${left.length ? "Wrap a gift for someone who brought Uptown a little sparkle this year. Everyone says thank you in coin." : "Every gift is wrapped and delivered — the whole street is glowing. Literal light strings, actually."}</p>
+      <p class="mini-sub">${left.length ? "Wrap a gift for someone who brought Uptown a little sparkle this year. Everyone says thank you in coin." + nyeNote : "Every gift is wrapped and delivered — the whole street is glowing. Literal light strings, actually." + nyeNote}</p>
       ${left.map((g) => `<button class="big-btn" data-gift="${g.key}">${g.icon} Gift ${g.who}</button>`).join("")}
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Back to the street</button>`);
