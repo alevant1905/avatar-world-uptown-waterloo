@@ -3119,6 +3119,15 @@
           if (!st.done.roostBar) { st.done.roostBar = true; GameAPI.save(); addCoins(1); }
           toast("🍹 Jimmy & Terry — the guys behind the Roost — pour without the pretense: 'casual but a little elevated.' A place to Rest, and the whole uptown night block says thanks. +1 🪙");
         } },
+      { x: 460, emoji: "🍸", label: "Ask for tonight's off-menu creation", fn: () => {
+          /* round 118: the bartender's off-menu creations — ask nicely */
+          const l = [
+            "🍸 'What's off-menu tonight?' Jimmy considers, then builds it: something bright, something bitter, and one stir too many. 'A place to Rest,' he says, sliding it over. It tastes like a Tuesday turned around.",
+            "🍸 The off-menu creation arrives in a glass with a single carved ice cube. Terry writes the name on a napkin. The napkin goes home a legend.",
+            "🍸 Ask nicely, as the board says. You ask nicely. The bartender nods like he'd been waiting for someone to ask all week.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(587, 0.06, "triangle");
+        } },
       { x: 535, emoji: "📜", label: "Read the history panel", fn: () => {
           if (!st.done.roostHistory) { st.done.roostHistory = true; GameAPI.save(); addCoins(1); }
           toast("📜 1871 residence → 1998 Fáilte Irish Pub ('fáilte' means welcome, with its Celtic bands and good pours) → Becky's Apartment → Dive Bar → 2025: Roost. Every era of uptown left a mark on this house. +1 🪙");
