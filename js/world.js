@@ -4532,6 +4532,20 @@
     return days;
   }
 
+  /* round 147: the real calendar — days until Winterloo 2027 (Jan 1–23, 2027 only), or null */
+  function winterlooCountdown() {
+    const n = new Date();
+    if (n.getFullYear() !== 2027) return null;
+    const m = n.getMonth() + 1, d = n.getDate();
+    if (m !== 1 || d > 23) return null;
+    return 23 - d;
+  }
+  /* round 147: is tonight a Skate Night Date Night? (Wednesday, January & February 2027) */
+  function skateNightTonight() {
+    const n = new Date();
+    return n.getDay() === 3 && n.getFullYear() === 2027 && (n.getMonth() === 0 || n.getMonth() === 1);
+  }
+
   function momentsWatch() {
     const st = GameAPI.state;
     const t = $("#toast");
@@ -7524,9 +7538,16 @@
     const calLine = nyed === null ? "" : nyed === 0
       ? `<p class="payout">🗓️ Real-calendar note: TODAY is New Year's Eve — the rink countdown starts at 6 pm, and Crown Bar's doors open at 9. Uptown has been waiting for this day.</p>`
       : `<p class="payout">🗓️ Real-calendar note: New Year's Eve is in ${nyed} day${nyed === 1 ? "" : "s"} — December 31, 6–9 pm at the Public Square rink, and the uptown countdown moves to Crown Bar at 9. The ice is being resurfaced as you read this.</p>`;
+    const wloo = winterlooCountdown(); /* round 147: Winterloo 2027 joins the real calendar */
+    const wlooLine = wloo === null ? "" : wloo === 0
+      ? `<p class="payout">🎪 Real-calendar note: TODAY is Winterloo 2027 — Saturday, January 23, uptown-wide. Grab a map from the directory: every venue is in it today.</p>`
+      : `<p class="payout">🎪 Real-calendar note: Winterloo 2027 is in ${wloo} day${wloo === 1 ? "" : "s"} — Saturday, January 23, uptown-wide. Mark it on your calendar between the holidays and the new year.</p>`;
+    const skate = skateNightTonight()
+      ? `<p class="payout">⛸️ Real-calendar note: tonight is a Skate Night Date Night — Wednesday evenings in January & February 2027 at the free rink: DJ King Kadeem, the Hissing Goose food truck (first 50 get a hot drink) and skate rentals at McPhail's.</p>`
+      : "";
     showModal(`<div class="result"><div class="big-emoji">❄️🕰️</div>
       <h2>Uptown Now — Winter 2026</h2>
-      ${calLine}
+      ${calLine}${wlooLine}${skate}
       <p class="mini-sub"><b>New Year's Eve Celebration</b> — Thursday <b>December 31, 6–9 p.m.</b> at the Waterloo Public Square ice rink (75 King St S): free &amp; family-friendly — outdoor skating under the stars, <b>DJ King Kadeem</b>, a hot-chocolate &amp; topping station (the first 100 visitors get a complimentary hot drink) and a Fun Zone with giant inflatable games.</p>
       <p class="tiny"><b>NYE 2026 at Crown Bar &amp; Social</b> — the uptown countdown also moves to 56 King St N: Thursday <b>December 31</b>, doors <b>9 p.m.</b>, 19+ — <b>DJ Whiteout &amp; DJ T-Smoove</b> keeping the dance floor packed all night, tiered tickets (crownsocial.ca).</p>
       <p class="tiny"><b>Skate Night Date Night</b> — Wednesday evenings in January &amp; February 2027: the free rink, DJ King Kadeem with a new playlist theme each week, the <b>Hissing Goose Coffee Roasters</b> food truck (first 50 get a complimentary hot drink), and skate rentals at <b>McPhail's Cycle and Sport, 95 King St N</b>. <b>Winterloo 2027</b> — Saturday <b>January 23, 2027</b> uptown-wide: ice-carving demonstrations, snowy activities and family entertainment — then browse the King St S shops.</p>
@@ -10695,6 +10716,6 @@ Object.assign(ROOM_LIVE, {
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d), nye: () => nyeCountdown() }, /* rounds 142–146: real-hours board, door notes, GRT bulletin and the calendar countdown, testable */
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d), nye: () => nyeCountdown(), winterloo: () => winterlooCountdown(), skateNight: () => skateNightTonight() }, /* rounds 142–147: real-hours board, door notes, GRT bulletin and the real calendar, testable */
   };
 })();

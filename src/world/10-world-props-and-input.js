@@ -441,6 +441,20 @@
     return days;
   }
 
+  /* round 147: the real calendar — days until Winterloo 2027 (Jan 1–23, 2027 only), or null */
+  function winterlooCountdown() {
+    const n = new Date();
+    if (n.getFullYear() !== 2027) return null;
+    const m = n.getMonth() + 1, d = n.getDate();
+    if (m !== 1 || d > 23) return null;
+    return 23 - d;
+  }
+  /* round 147: is tonight a Skate Night Date Night? (Wednesday, January & February 2027) */
+  function skateNightTonight() {
+    const n = new Date();
+    return n.getDay() === 3 && n.getFullYear() === 2027 && (n.getMonth() === 0 || n.getMonth() === 1);
+  }
+
   function momentsWatch() {
     const st = GameAPI.state;
     const t = $("#toast");
