@@ -4492,6 +4492,8 @@
     { x: 17500, key: "momLeafSkate", cond: (st) => !st.winter, text: "🍂 A gust on King St S flips a leaf across the sidewalk like a tiny skateboard. It lands a perfect 360 and stays down. Show-off." },
     /* round 130: the King & Regina corner — the biggest remaining gap on King St N */
     { x: 8500, key: "momReginaBoard", cond: (st) => !st.winter, text: "📌 Someone pins a new note to the community board by the King & Regina corner — a lost mitten claimed, a lemonade stand announced for Saturday. The board always has one more story." },
+    /* round 131: the quiet King St S stretch between the carollers and the Dupont crosswalk */
+    { x: 19200, key: "momKingSPigeon", cond: (st) => !st.winter, text: "🕊️ A King St S pigeon gives the storefront windows a full head-turn inspection — mirror check complete. The ledge is claimed, the crumb count is zero, and the pigeon is at peace." },
   ];
 
   function momentsWatch() {
