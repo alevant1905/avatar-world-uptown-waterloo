@@ -7384,6 +7384,7 @@
       spot(130, "🚿", "Try the rain shower", "🚿 The shower runs like gentle rain on Waterloo Park. Somebody left the duck on the shelf. The duck stays."),
       spot(250, "🪞", "Draw in the steam-mirror", "🪞 Someone has drawn a little sailboat in the steam on the mirror. The hull reads 'S.S. Albert St.' It sets off on its second voyage the moment the steam clears."),
       spot(600, "🫧", "Blow a bubble cluster", "🫧 The oval tub produces a bubble cluster the size of the pup. It lasts exactly as long as the 'ooh' does. The duck supervises the cleanup."), /* round 99 */
+      ...(nyeCountdown() !== null ? [spot(335, "🦆", "Bubble the year out", "🦆 In New Year's week the oval tub runs one last family soak of the year — the duck is promoted to official countdown supervisor, and the bubbles are let go one by one, like wishes.")] : []), /* round 273 */
     ];
     if (id === "laundry") return [
       spot(150, "🧺", "Check the laundry", "🧺 Laundry day at 85 Albert: the dryer hums a warm little tune and every towel comes out smelling like Uptown sunshine."),
@@ -7391,6 +7392,7 @@
       spot(262, "🪟", "Look out the laundry window", "🪟 From the laundry window at 85 Albert: Albert Street rooftops, a sparrow on the wire, and the whole slow afternoon of Uptown."),
       spot(620, "🧦", "Man the drying rack", "🧦 The drying rack does its quiet work in the window light. One sock has escaped to become a legend."),
       spot(336, "🧦", "Match a sock to its pair", "🧦 The sock drawer at 85 Albert: one orphan sock is finally matched to its pair after three weeks of solitary service. They go back to duty together."), /* round 104 */
+      ...(nyeCountdown() !== null ? [spot(515, "🧺", "Fold the New Year's outfits", "🧺 The laundry room folds the New Year's outfits into neat stacks — and one lucky sock is assigned to the countdown, pending performance review.")] : []), /* round 273 */
     ];
     if (id === "bedroom") return [
       spot(240, "🛏️", "Make the bed", "🛏️ The bed at 85 Albert gets the hospital-corner treatment. Sleep: officially scheduled."),
