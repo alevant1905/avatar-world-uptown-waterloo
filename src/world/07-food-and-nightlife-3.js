@@ -7,6 +7,15 @@
           toast("🍺 A flight of four, $13.95: Abe Light, 1857 Kölsch, Transatlantic NEIPA, Buggywhip IPA — or the Men in Night stout and Malt Maverick amber. House brews, casual and crafted. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
+      { x: 230, emoji: "🏛️", label: "Ask about the name behind the taps", fn: () => {
+        /* round 230: the founder's name, between the taps and the lounge */
+        const l = [
+          "🏛️ The name says it: Abe Erb — Waterloo's founder, who settled here in 1806 and built the mill in 1816. The brews carry his name; the street carries his story.",
+          "🏛️ 'Abe Erb?' — the founder of Waterloo. Settlement in 1806, mill in 1816, and a pint in his honour at 15 King St S.",
+          "🏛️ You ask about the name. Waterloo's founder gets the taps — and 'casual and crafted' gets the rest of the page.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(392, 0.07, "sine"); beep(494, 0.09, "sine", 0.05, 0.09);
+      } },
       { x: 290, emoji: "🛋️", label: "Sink into the lounge", fn: () => {
           if (!st.done.abeLounge) { st.done.abeLounge = true; GameAPI.save(); addCoins(1); }
           toast("🛋️ Sleek yet cosy — the booth by the window is made for relaxing, sipping and connecting. Trivia teams form here on Thursdays. +1 🪙");
