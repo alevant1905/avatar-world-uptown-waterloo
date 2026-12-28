@@ -396,6 +396,17 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
         const l = ["🥕 The sunflowers turn to follow you across the yard. Polite.", "🥕 Fresh carrot sticks for lunch, straight from the patch. Crunchy.", "🥕 A bee files its weekly report: crops are looking professional."];
         toast(l[gardenI % l.length]); gardenI++;
       } },
+      { x: 390, emoji: "🌞", label: "Claim the poolside towel", fn: () => {
+          /* round 116: one rectangle of shade between the pool and the swing */
+          const l = [
+            "🌞 The poolside towel at 85 Albert: one rectangle of shade, sunscreen in the air, and Waterloo Park one fence away. The floating ring keeps you company.",
+            "🌞 You claim the poolside towel and immediately fall asleep. The kidney pool hums. The cat vetoes the dream.",
+            "🌞 Poolside etiquette at number 85: towel down, shoes off, worries left at the door. The kidney pool approves.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++;
+          heartBurst(inside.px, IFEET - 110);
+          beep(494, 0.07, "triangle");
+        } },
       { x: 450, emoji: "🎠", label: "Swing high", fn: () => {
         toast("🎠 You pump the swing at 85 Albert St — higher than the clothesline, higher than the fence. Albert Street gets very small from up here.");
         heartBurst(inside.px, IFEET - 130);
