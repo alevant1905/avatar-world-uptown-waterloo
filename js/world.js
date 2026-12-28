@@ -5856,6 +5856,11 @@
     { q: "Madras Social's kitchen takes its rest day on…", a: ["Mondays", "Tuesdays", "Sundays"], ok: 0, fact: "Closed Mondays — Tue–Sun it runs lunch 11–3 and dinner 5–10, with Friday & Saturday going till midnight." },
     { q: "Second Cup's first Uptown Waterloo location opened on…", a: ["April 2, 2026", "April 2, 2020", "January 2, 2026"], ok: 0, fact: "April 2, 2026, at 255 King St N — owned & operated by local franchisees Anil & Minal Pablani; Second Cup itself has been brewing since 1975." },
     { q: "Old Firehall Dessert Café has fed the uptown sweet tooth since…", a: ["December 2025", "December 2020", "June 2025"], ok: 0, fact: "Since December 2025, at 35 King St N beside the 1913 clock tower — gelato, cookie sandwiches and shakes built on Kawartha's." },
+    /* round 333: quiz pool 92 → 96 */
+    { q: "Crown Bar & Social at 56 King St N was formerly…", a: ["The Drink Uptown", "The Harvest Grill", "The King Street Tap"], ok: 0, fact: "The Drink Uptown — reopened as the Crown on September 4, 2025, with over 2,500 students packing the grand-opening weekend." },
+    { q: "The Big One at 1858 Caesar Bar arrives…", a: ["in a souvenir mug, with Thunderstruck blasting", "on a silver trolley", "inside a jack-in-the-box"], ok: 0, fact: "Snow crab legs, lobster tail, wings, a giant pretzel and meat skewers — $120, 45 minutes to assemble, sparkler lit as the lights dim." },
+    { q: "The Waterloo Bell — 'Bell for Kepler' — was installed in…", a: ["May 2009", "May 1999", "May 2019"], ok: 0, fact: "May 2009 at King & Willis Way — 10 feet of corten steel by Royden Rabinowitch O.C., marinating at IQC before its permanent home." },
+    { q: "The Princess Twin has been Uptown's picture house since…", a: ["January 2005", "January 1995", "January 2015"], ok: 0, fact: "January 2005 — converted from the Alan Rigby House of Furniture at 46 King St N, freshly renovated October 2, 2026." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
