@@ -1027,6 +1027,11 @@
     { q: "The live-jazz room inside the Huether Hotel is called…", a: ["The Blue Note", "The Jazz Room", "King Street Sessions"], ok: 1, fact: "The Jazz Room — follow the sound of the grand piano past Café 1842." },
     { q: "At the Waterloo Public Library you can borrow up to… items at a time", a: ["50", "100", "150"], ok: 2, fact: "150 items — books to ice skates — and fines are gone for good." },
     { q: "Second Cup on King St N made history in April 2026 as…", a: ["the chain's first Uptown Waterloo location", "Canada's smallest branch", "the chain's first drive-thru"], ok: 0, fact: "The chain's first Uptown Waterloo location, run by local franchisees Anil & Minal Pablani." },
+    /* round 161: four more from the repo's established facts */
+    { q: "The Princess Twin has been screening movies since…", a: ["January 1995", "January 2005", "January 2012"], ok: 1, fact: "Screening since January 2005 — converted from the Alan Rigby House of Furniture at 46 King St N." },
+    { q: "The Original Princess cinema above the old brewery seats…", a: ["177", "250", "96"], ok: 0, fact: "177 seats at 6 Princess St W, est. 1985 — behind the Huether Hotel." },
+    { q: "Abraham Erb settled in what would become Waterloo in…", a: ["1786", "1806", "1816"], ok: 1, fact: "Erb settled in 1806; his 1816 mill drew farmers from miles around." },
+    { q: "The DAWB opened in 1970 under a different name — the…", a: ["Central Teaching Building", "Faculty Club", "Normal School Annex"], ok: 0, fact: "The Central Teaching Building — five floors, Hawk Shop in the concourse, quiet study rooms 3 to 5." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
