@@ -212,6 +212,8 @@ l rung!</h2>
       if (orig.length) html += `<p class="tiny">🎭 Also tonight at the Original Cinema (6 Princess St W): ${orig.map((f) => `${f.title} ${(f.times || []).join(", ")}`).join(" · ")}</p>`;
       const week = (princessData.week || []).slice(0, 3);
       if (week.length) html += `<p class="tiny">📅 Coming days: ${week.map((w) => `${w.date} — ${w.films.join(" | ")}`).join(" · ")}</p>`;
+      /* round 274: in NYE week the listings wave toward the countdown */
+      if (nyeCountdown() !== null) html += `<p class="tiny">🎆 New Year's week at the Twin — catch a late show, then the countdown: Public Square rink at 6, Crown Bar & Social from 9.</p>`;
     } catch (e) { html = "<p>Check the marquee for tonight's feature.</p>"; }
     return html;
   }
