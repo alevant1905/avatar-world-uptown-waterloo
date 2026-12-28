@@ -1144,6 +1144,15 @@
           if (!st.done.rosiesOrder) { st.done.rosiesOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); }
           toast("🍔 You order <b>The Rosie</b> — $13.00, or $9.00 as a single — handcrafted, smashed thin, laced onto the heat. The griddle hisses: classics were made classic for a reason. +2 🪙");
         } },
+      { x: 245, emoji: "📜", label: "Ask about the Rosie's story", fn: () => {
+        /* round 220: the story board between the griddle and the fry station */
+        const l = [
+          "📜 The Rosie's story: founded in 2020 by brothers, now the brand's 12th location — and this one opened Saturday, January 17, 2026, smashing burgers on King St S ever since.",
+          "📜 The family playbook: handcrafted smashed burgers, golden crinkle fries, shakes spun to order. Happy Belly Food Group raised it; Uptown Waterloo adopted it.",
+          "📜 'Twelve locations and counting, 113+ in development,' says the menu — but Unit 5 on King St S is the one with the crinkle-cut attitude.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 310, emoji: "🍟", label: "Watch the fry station", fn: () => {
           toast("🍟 Crinkle-cut fries $6.00 — crispy outside, soft inside — plus rings $7.00, poutine $9.00 with good cheese curds and gravy, and half &amp; half $7.00, which is the correct answer.");
         } },
