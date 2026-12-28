@@ -512,7 +512,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function openTimeCapsuleWrite() {
     showModal(`<div class="result"><div class="big-emoji">🫙📝</div>
       <h2>Seal a note in the time capsule</h2>
-      <p class="mini-sub">A note to future-you, up from behind the billiards table in the rec room at 85 Albert. Up to 140 characters — the future is short on space.</p>
+      <p class="mini-sub">A note to future-you, up from behind the billiards table in the rec room at 85 Albert. Up to 140 characters — the future is short on space.${nyeCountdown() !== null ? " New Year's week, huh — future-you is already glad you sealed it." : ""}</p>
       <textarea id="tc-text" maxlength="140" rows="3" style="width:100%;box-sizing:border-box;font:inherit" placeholder="Dear future us…"></textarea>
       <div style="height:8px"></div>
       <button class="big-btn" id="tc-seal">🫙 Seal it</button>
