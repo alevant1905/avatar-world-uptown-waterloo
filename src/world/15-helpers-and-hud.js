@@ -732,6 +732,12 @@
         } },
       { x: 495, emoji: "🍵", label: "Pour the green tea", fn: () => {
           /* round 119: the tea service between the slicing board and the counter */
+          /* round 315: New Year's week — the tea travels one more pour */
+          if (nyeCountdown() !== null) {
+            toast("🍵 New Year's week at the Watami counter: the tea travels further than expected — poured for the whole bar at once, because every seat on King Street is part of the toast.");
+            beep(659, 0.06, "sine");
+            return;
+          }
           const l = [
             "🍵 The teapot at the sushi bar: pour for your neighbour, and your neighbour pours for you. That's the way. Uptown manners, Japanese precision.",
             "🍵 Green tea, poured slow — the chef refills your cup before you notice it's empty. The bar sees everything.",

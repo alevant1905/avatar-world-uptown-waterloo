@@ -10981,6 +10981,12 @@ Object.assign(ROOM_LIVE, {
         } },
       { x: 495, emoji: "🍵", label: "Pour the green tea", fn: () => {
           /* round 119: the tea service between the slicing board and the counter */
+          /* round 315: New Year's week — the tea travels one more pour */
+          if (nyeCountdown() !== null) {
+            toast("🍵 New Year's week at the Watami counter: the tea travels further than expected — poured for the whole bar at once, because every seat on King Street is part of the toast.");
+            beep(659, 0.06, "sine");
+            return;
+          }
           const l = [
             "🍵 The teapot at the sushi bar: pour for your neighbour, and your neighbour pours for you. That's the way. Uptown manners, Japanese precision.",
             "🍵 Green tea, poured slow — the chef refills your cup before you notice it's empty. The bar sees everything.",
@@ -11196,6 +11202,10 @@ Object.assign(ROOM_LIVE, {
             st.done.banchan = true; GameAPI.save();
             addCoins(1);
             toast("🥗 Five banchan: kimchi, seasoned spinach, crunchy radish, silverfish & bean sprouts — all free, all refillable. +1 🪙");
+          } else if (nyeCountdown() !== null) {
+            /* round 315: New Year's week — the banchan refills for the toast */
+            toast("🥗 New Year's week at Daldongnae: the banchan dishes refill themselves — that's the rule, and nobody argues with the rule, especially not at a table raising its tongs for the New Year.");
+            sfx.hit();
           } else {
             toast("🥗 The banchan dishes refill themselves — that's the rule, and nobody argues with the rule.");
             sfx.hit();
@@ -11203,8 +11213,11 @@ Object.assign(ROOM_LIVE, {
         } },
       { x: 602, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("daldongnae") },
       { x: 650, emoji: "🍲", label: "Doenjang-jjigae soybean stew", fn: () => {
-          toast("🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill.");
-          beep(392, 0.07, "triangle"); beep(494, 0.08, "triangle", 0.04, 0.08);
+        /* round 315: New Year's week — the stone pot bubbles for the countdown */
+        toast(nyeCountdown() !== null
+          ? "🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill. In New Year's week the pot bubbles a little louder, like it's keeping time."
+          : "🍲 The soybean stew bubbles in its stone pot — deep, savoury, the warm landing after the grill.");
+        beep(392, 0.07, "triangle"); beep(494, 0.08, "triangle", 0.04, 0.08);
         } },
       { x: 685, emoji: "📸", label: "Photograph the grill", fn: () => {
           /* round 120: the obligatory grill photo — every Korean BBQ table takes one */
