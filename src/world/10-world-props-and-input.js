@@ -1341,7 +1341,7 @@
     const here = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
     showModal(`<div class="result"><div class="big-emoji">🗺️</div>
       <h2>The Uptown Treasure Hunt</h2>
-      <p class="mini-sub">A map folded around a note, pinned to a lamppost on King St S. Clues collected: ${Math.min(st.huntStep, HUNT_CLUES.length)}/${HUNT_CLUES.length}.</p>
+      <p class="mini-sub">A map folded around a note, pinned to a lamppost on King St S. Clues collected: ${Math.min(st.huntStep, HUNT_CLUES.length)}/${HUNT_CLUES.length}.${nyeCountdown() !== null ? " New Year's week: the note has one extra line — 'the treasure is extra sweet this week.'" : ""}</p>
       ${done
         ? `<p>🏡 You've already found the treasure — the porch at 85 Albert St. The map is just a souvenir now. (It smells faintly of sunflowers.)</p>`
         : `<p><b>${HUNT_CLUES[st.huntStep].riddle}</b></p>
