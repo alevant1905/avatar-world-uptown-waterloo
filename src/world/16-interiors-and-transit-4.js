@@ -137,11 +137,29 @@
     return sprite("bus", -470, 456, 760, 200);
   }
 
+  /* round 145: a service bulletin that reads the real calendar — GRT's actual winter holiday schedule */
+  function grtBulletinHTML(now) {
+    const n = now || new Date();
+    const m = n.getMonth() + 1, d = n.getDate();
+    const inWindow = (m === 12 && d >= 21) || (m === 1 && d <= 3);
+    const driver = `<p class="tiny">Winter holiday service runs Dec 21 – Jan 3: on Christmas Day route 7 (with 51, 201 &amp; 302) runs every 30 minutes until 6 p.m.; New Year's Eve gets extended service. Ask the driver — he reads the schedule like sheet music.</p>`;
+    if (!inWindow) return driver;
+    const xmas = `<b>Christmas Day (Dec 25):</b> ION route 301 runs every 30 minutes instead of 10 — last trains depart Conestoga at <b>7:10 p.m.</b> and Fairway at <b>7:00 p.m.</b>; routes 7, 51, 201 &amp; 302 run every 30 minutes until 6 p.m., and many routes don't run at all.`;
+    const nye = `<b>New Year's Eve:</b> extended service on 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus.`;
+    if (m === 12 && d === 25) {
+      return `<p class="mini-sub">🎄 <b>Christmas Day — modified service, right now</b></p><p class="tiny">${xmas}</p><p class="tiny">The modified tables run across the region through Jan 3. The driver pours the coffee twice.</p>`;
+    }
+    if (m === 12 && d === 31) {
+      return `<p class="mini-sub">🎆 <b>New Year's Eve — extended service, right now</b></p><p class="tiny">${nye}</p><p class="tiny">And at 6 p.m. the Public Square rink lights up for the countdown — DJ King Kadeem, hot chocolate for the first 100 visitors, and the uptown countdown moves to Crown Bar &amp; Social at 9 p.m.</p>`;
+    }
+    return `<p class="mini-sub">🚌 <b>GRT winter holiday service — Dec 21 – Jan 3</b></p><p class="tiny">Modified tables across the region. ${xmas}</p><p class="tiny">${nye}</p><p class="tiny">Ask the driver — he reads the schedule like sheet music.</p>`;
+  }
+
   function openBus() {
     showModal(`<div class="result"><div class="big-emoji">🚌</div>
       <h2>GRT Route 7 — Uptown Waterloo</h2>
       <p>The bus rumbles up to the curb on King Street. The driver gives a nod: "Heading to Waterloo Public Square — hop aboard!"</p>
-      <p class="tiny">Winter holiday service runs Dec 21 – Jan 3: on Christmas Day route 7 (with 51, 201 &amp; 302) runs every 30 minutes until 6 p.m.; New Year's Eve gets extended service. Ask the driver — he reads the schedule like sheet music.</p>
+      ${grtBulletinHTML()}
       <p class="mini-sub" style="margin-top:8px">Ride the bus across Uptown and the driver covers your fare: +6 🪙</p>
       <button class="big-btn" id="bus-board">Board the bus 🎫</button>
       <div style="height:8px"></div>
@@ -886,6 +904,6 @@
     },
     refresh() { if (built) { buildScene(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
-    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g) }, /* rounds 142–143: the real-hours board and door notes, testable */
+    _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d) }, /* rounds 142–145: real-hours board, door notes and the GRT bulletin, testable */
   };
 })();
