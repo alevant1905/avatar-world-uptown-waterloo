@@ -513,6 +513,13 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       return [
         ifDoor("Back up to the main floor"),
         { x: 115, emoji: "🛋️", label: "Movie night on the couch", fn: () => { toast("🛋️ Movie night in the rec room: blanket fort deployed, popcorn critical condition. The TV picks everything and everyone votes no."); heartBurst(inside.px, IFEET - 120); } },
+        { x: 162, emoji: "🎤", label: "Call a karaoke night", fn: () => {
+          /* round 98: the rec room's second talent night */
+          const l = ["🎤 Karaoke night in the rec room: the couch becomes the audience, the hairbrush becomes the microphone, and the duet choice is negotiated for an hour.", "🎤 You belt one note. The pup howls in harmony. It is, everyone agrees, a duet.", "🎤 The karaoke machine only has one button and it always plays the same song. It is always the right song."];
+          toast(l[gardenI % l.length]); gardenI++;
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.05, 0.08); beep(784, 0.11, "triangle", 0.06, 0.17);
+        } },
         { x: 210, emoji: "🖼️", label: "Admire the postcard wall", fn: openPostcardWall }, /* round 69: every sent postcard, framed */
         { x: 300, emoji: "🎱", label: "Practice your billiards", fn: () => { toast("🎱 You sink the eight-ball on the rec-room table. Someone declares it the Uptown Championship. The trophy is a beanbag chair."); beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08); } },
         { x: 375, emoji: "🫙", label: "The rec-room time capsule", fn: openTimeCapsule }, /* round 87 */
@@ -528,6 +535,19 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
               toast(l[gardenI % l.length]); gardenI++;
             }
           } },
+        { x: 592, emoji: "🧩", label: "Work on the puzzle table", fn: () => {
+          /* round 98: a thousand pieces of Public Square, and one missing corner piece */
+          const st = GameAPI.state;
+          if (!st.done.recPuzzle) {
+            st.done.recPuzzle = true; GameAPI.save();
+            addCoins(1);
+            toast("🧩 The rec-room puzzle table: a thousand pieces of the Public Square fountain, and — of course — one corner piece missing. The neighbour swears it used it for a collage. +1 🪙 for patience.");
+          } else {
+            const l = ["🧩 Puzzle progress: the fountain is 93% fountain. The geese are 100% geese.", "🧩 You place piece 4,217. It fits. The rec room exhales.", "🧩 Someone started a second puzzle under the first one: a cat. It is going faster. Of course it is."];
+            toast(l[gardenI % l.length]); gardenI++;
+          }
+          beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.08);
+        } },
         { x: 660, emoji: "🎲", label: "Call a game night", fn: () => {
             toast("🎲 Game night called! The board-game crates come out: Monopoly ends in friendship — and one small betrayal.");
             heartBurst(inside.px, IFEET - 120);
