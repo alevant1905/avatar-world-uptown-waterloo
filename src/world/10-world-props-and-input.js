@@ -438,6 +438,8 @@
         const when = days === 0 ? "TODAY is New Year's Eve" : days === 1 ? "New Year's Eve is tomorrow" : `New Year's Eve is in ${days} days`;
         return `🎆 ${when} — the Public Square rink lights up for the countdown at 6 pm: DJ King Kadeem, hot chocolate for the first 100 visitors, and the uptown countdown moves to Crown Bar & Social at 9. Mark it on your calendar.`;
       } },
+    /* round 171: the widest gap on the board — mid-block on King St N between the school bell and the garden rows */
+    { x: 24000, key: "momCoffeeDrift", text: "☕ The espresso machine at Second Cup hisses like it's part of the traffic, the sidewalk sign is already chalked for tomorrow, and the school bell rings somewhere behind the fence. The community garden's watering cans pause to sniff the drift. Uptown runs on this." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
