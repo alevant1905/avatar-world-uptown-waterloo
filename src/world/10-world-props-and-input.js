@@ -424,6 +424,8 @@
     { x: 28680, key: "momCreekTalk", cond: (st) => !st.winter, text: "🌿 The Laurel Trail bends with the creek and the water talks to itself — a quick conversation about where the heron was right. You walk on so as not to interrupt." },
     /* round 135: the stretch between the record crates and the bandana pup */
     { x: 6390, key: "momSandwichBoard", text: "🪧 A sandwich board on King St N announces something wonderful — the chalk is fresh, the arrow is emphatic, and three strangers have already changed their plans." },
+    /* round 151: the next-widest gap — mid-block on King St S, between the shop cat and the maple row */
+    { x: 10175, key: "momHedgeBirds", text: "🐦 Two chickadees argue over who owns the hedge — one insists, one files a rebuttal, and a third arrives with a clearer claim than either. The hedge remains unimpressed." },
     /* round 150: the biggest gap on the board — the King St S stretch between the sunset and the carols */
     { x: 18500, key: "momKingSGust", text: "🌬️ A gust runs the length of King St S — it rattles an awning, flips a chalkboard sign, and races north toward the uptown lights like it has somewhere to be. The poplars agree with it." },
     /* round 146: the real calendar knocks — the New Year's Eve countdown at the Square */
