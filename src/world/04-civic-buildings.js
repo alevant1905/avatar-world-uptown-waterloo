@@ -181,6 +181,12 @@
         } },
       { x: 215, emoji: "🕰️", label: "Ask about two centuries of school", fn: () => {
         /* round 227: the school's long memory, between the bell and the blackboard */
+        /* round 311: New Year's week — two centuries add one more */
+        if (nyeCountdown() !== null) {
+          toast("🕰️ New Year's week at MacGregor: 1820 to now, more than 200 years of school bells at King & Central — and the count is about to tick over into another one. Jonathan Good would approve of the math.");
+          beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.09);
+          return;
+        }
         const l = [
           "🕰️ Two centuries in one corner: Erb builds a log schoolhouse here in 1820, a stone school takes over in 1842, and MacGregor carries on — grades 6 to 8, about 510 students.",
           "🕰️ The school's memory is long: the log schoolhouse moved to Waterloo Park, the years at Central Schoolhouse carried on until 1842, and the lessons never missed a day.",

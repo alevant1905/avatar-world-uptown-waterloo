@@ -14,6 +14,12 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
         } },
       { x: 255, emoji: "🎬", label: "Ask Frank about the road years", fn: () => {
         /* round 216: the story between the chair and the product shelf */
+        /* round 311: New Year's week — Frank's road story ends uptown */
+        if (nyeCountdown() !== null) {
+          toast("🎬 New Year's week at the Long Haul: twenty years, Vogue editorials, a decade in England — and Frank's road story ends where it matters most, at 26 Regina St N, chair ready for the New Year.");
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+          return;
+        }
         const l = [
           "🎬 Frank's résumé hangs over the chair in story form: twenty years, Vogue editorials, recognition from GQ, a decade running a shop in England — and Salon International in the mix.",
           "🎬 'Working and teaching in shops across the globe,' Frank says, cape snapping shut. The England decade came first; 26 Regina St N came home.",
