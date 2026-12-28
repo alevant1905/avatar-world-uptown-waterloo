@@ -87,6 +87,12 @@
         } },
       { x: 365, emoji: "👀", label: "Watch the live dosa counter", fn: () => {
           /* round 111: the catering team's live dosa counter — idli burgers and medu vada bruschetta */
+          /* round 295: in New Year's week the counter has one story to tell */
+          if (nyeCountdown() !== null) {
+            toast("👀 The live dosa counter in New Year's week — the batter hits the tava with a hiss and the whole room goes quiet for it anyway. Uptown eats celebrating.");
+            beep(523, 0.06, "triangle");
+            return;
+          }
           const l = [
             "👀 The live dosa counter sizzles — the catering team's idli burgers and medu vada bruschetta are the stuff of legend at every Uptown event. Today it's your turn to watch from the best seat.",
             "👀 At the dosa counter, the batter hits the tava with a hiss and the whole room turns to watch. It's theatre. You're front row.",
@@ -100,6 +106,12 @@
         } },
       { x: 487, emoji: "🍽️", label: "Ask about the table philosophy", fn: () => {
         /* round 221: the sharing-table creed between the dosa counter and the biryani */
+        /* round 295: New Year's week shortens the creed to one sentence */
+        if (nyeCountdown() !== null) {
+          toast("🍽️ The Madras Social rule in New Year's week: Kerala and Tamil cooking as plates for the middle of the table — book the table, skip the queue. The Baked Kari Dosa Lasagne is making its case again.");
+          beep(587, 0.06, "triangle"); beep(700, 0.08, "triangle", 0.04, 0.08);
+          return;
+        }
         const l = [
           "🍽️ The Madras Social rule: Kerala and Tamil cooking as plates for the middle of the table — 'Southern roots. Social plates.' It's a table you book, not a counter you queue at.",
           "🍽️ The mains are made for the centre: Malabar Chicken Steak $28.00, Madras Lamb Shank $36.50 — and yes, the Baked Kari Dosa Lasagne $22.00. The kitchen is not afraid of ideas.",
