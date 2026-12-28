@@ -204,7 +204,41 @@
       $("#my-busker-ok").addEventListener("click", () => { giveClue("busker", true); closeModal(); buskerJam(); });
       return;
     }
-    buskerJam();
+    buskerSetlist(); /* round 86: the setlist comes out before the jam */
+  }
+
+  /* round 86: the busker's setlist — three requests and a free jam, all original Uptown tunes */
+  const BUSKER_SONGS = [
+    { t: "King Street Shuffle", notes: [392, 440, 494, 587, 494], s: "a brass-party hornpipe for the whole of King Street — the busker's own arrangement, played with a wink" },
+    { t: "Silver Lake Serenade", notes: [330, 392, 440, 392, 330], s: "slow and glassy, like the boardwalk at dawn — the geese file a formal complaint about the tempo" },
+    { t: "ION Home", notes: [440, 494, 523, 587, 523, 494], s: "the track-hum turned tune — two stops, one echo, and a chorus the whole rail knows" },
+  ];
+  function buskerSetlist() {
+    const st = GameAPI.state;
+    const rows = BUSKER_SONGS.map((sg, i) => `<button class="big-btn" id="bksong-${i}">🎺 Request: ${sg.t}</button>`).join("");
+    showModal(`<div class="result"><div class="big-emoji">🎷🎶</div>
+      <h2>The busker fans out a worn setlist</h2>
+      <p class="mini-sub">Three tunes on the case, one request each — or skip the manners and just jam.</p>
+      ${rows}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="bkjam">🎲 Just jam</button>
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Save it for jazz night</button></div>`);
+    BUSKER_SONGS.forEach((sg, i) => {
+      $("#bksong-" + i).addEventListener("click", () => {
+        closeModal();
+        sg.notes.forEach((f, j) => beep(f, 0.09, "triangle", 0.05, j * 0.11));
+        if (!st.done["song_" + i]) {
+          st.done["song_" + i] = true; GameAPI.save();
+          addCoins(1);
+          toast(`🎺 '${sg.t}' — ${sg.s}. +1 🪙 — the tip jar thanks you in song.`);
+        } else {
+          toast(`🎺 '${sg.t}' again — ${sg.s}. The square slows down to listen anyway.`);
+        }
+      });
+    });
+    $("#bkjam").addEventListener("click", () => { closeModal(); buskerJam(); });
+    $("#rok").addEventListener("click", closeModal);
   }
   function buskerJam() {
     playTiming({
