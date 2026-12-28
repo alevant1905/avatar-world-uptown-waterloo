@@ -7161,6 +7161,13 @@
         } },
         { x: 162, emoji: "🎤", label: "Call a karaoke night", fn: () => {
           /* round 98: the rec room's second talent night */
+          /* round 263: in NYE week the one-button machine picks its New Year's song */
+          if (nyeCountdown() !== null) {
+            toast("🎤 Karaoke night in New Year's week: the one-button machine skips straight to the good song, and the couch-audience votes to keep it on repeat until midnight.");
+            heartBurst(inside.px, IFEET - 120);
+            beep(523, 0.07, "triangle"); beep(659, 0.09, "triangle", 0.05, 0.08); beep(784, 0.11, "triangle", 0.06, 0.17);
+            return;
+          }
           const l = ["🎤 Karaoke night in the rec room: the couch becomes the audience, the hairbrush becomes the microphone, and the duet choice is negotiated for an hour.", "🎤 You belt one note. The pup howls in harmony. It is, everyone agrees, a duet.", "🎤 The karaoke machine only has one button and it always plays the same song. It is always the right song."];
           toast(l[gardenI % l.length]); gardenI++;
           heartBurst(inside.px, IFEET - 120);
@@ -7184,10 +7191,13 @@
         } },
         { x: 450, emoji: "🥤", label: "Raid the mini fridge", fn: () => {
             const st = GameAPI.state;
+            /* round 263: the coin always pays first — the NYE audit waits its turn */
             if (!st.done.recFridge) {
               st.done.recFridge = true; GameAPI.save();
               addCoins(1);
               toast("🥤 The rec-room mini fridge: sodas, juice boxes — and a shiny coin taped inside the door. +1 🪙");
+            } else if (nyeCountdown() !== null) {
+              toast("🥤 Fridge audit in New Year's week: three sodas, one juice box, and the party sparkling cider saved for the 31st — labelled, in marker, DO NOT OPEN BEFORE MIDNIGHT.");
             } else {
               const l = ["🥤 Fridge audit: three sodas, one juice box, and a mystery popsicle from summer.", "🥤 You choose a soda. The fridge door closes with a satisfying thunk.", "🥤 The fridge hums a bass line. It has opinions."];
               toast(l[gardenI % l.length]); gardenI++;
