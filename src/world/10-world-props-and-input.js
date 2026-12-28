@@ -1142,6 +1142,11 @@
     { q: "TRIO on King St N is the next evolution of…", a: ["the King Street Trio", "the Waterloo Trio", "the Erb Street Trio"], ok: 0, fact: "The King Street Trio's next evolution — one of uptown's 2026 newcomers, right on King St N." },
     { q: "Uptown Purrk Cat Café pours at…", a: ["41 Princess St E", "31 Princess St E", "51 Princess St E"], ok: 0, fact: "41 Princess St E — where the cat café counts whiskers and the coffee counts double." },
     { q: "Harmony Jewelry glitters at…", a: ["42 King St S", "32 King St S", "52 King St S"], ok: 0, fact: "42 King St S — between Empress of India at 34 and McCabe's Irish Pub at 44, on King Street South's hungry row." },
+    /* round 249: quiz pool 68 → 72 */
+    { q: "Snow Day Bingsu melts on King St N at…", a: ["57 King St N", "47 King St N", "67 King St N"], ok: 0, fact: "57 King St N — the North End's bingsu stop, between Gold Crown Brewery at 71 and Grillies at 50." },
+    { q: "Grillies at 50 King St N never closes — it's open…", a: ["24/7", "till midnight", "weekends only"], ok: 0, fact: "Around the clock at 50 King St N — uptown's always-on grill, right between Snow Day Bingsu at 57 and Hop House at 49." },
+    { q: "Luster & Oak at 2 King St S is a shop for…", a: ["vintage & consignment", "bikes & skates", "records & comics"], ok: 0, fact: "Vintage & consignment at 2 King St S — on King Street South's doorstep, where last season's treasures get their second act." },
+    { q: "Words Worth Books has been reading to King St S since…", a: ["1984", "1974", "1994"], ok: 0, fact: "Since 1984 at 96 King St S — the shelves outlasted two decades of coffee shops opening and closing up the street." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
