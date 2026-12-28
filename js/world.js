@@ -4569,6 +4569,8 @@
     { x: 3860, key: "momCampusMarch", text: "🎓 Between the Science Building lawn and the zebra stripes, a pack of Laurier students crosses in loose formation — coffees in hand, backpacks in wedge. Campus march mode: engaged. The zebra stripes have seen this drill before." },
     /* round 179: the next-widest silent stretch — King St S mid-block west of Starbucks */
     { x: 13690, key: "momWindowClock", text: "🕰️ Mid-block on King St S, a wall clock in a shop window runs three minutes fast on purpose — 'so nobody is ever late for fun,' says the note taped behind it. The block has decided to trust it." },
+    /* round 180: the longest dry-weather stretch — King St N between the directory kiosk and Morty's door */
+    { x: 4672, key: "momWingDrift", text: "🍗 Half a block before Morty's door, the air itself orders — a drift of those delicious wings makes every passerby double-take. The sidewalk votes: yes, and make it spicy." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
