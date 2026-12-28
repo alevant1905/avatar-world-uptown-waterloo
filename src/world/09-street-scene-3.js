@@ -234,7 +234,9 @@ l="${roof}"/>
     $("#sky-tint").setAttribute("class", phase);
     $("#key-light").setAttribute("fill", `url(#light-${phase})`);
     $("#night-layer").setAttribute("opacity", st.rain ? ".08" : st.winter ? ".58" : "1");
-    $("#wet-street").style.display = st.rain ? "" : "none";
+    /* round 290: rain sheen toggles its own layer — the night sheen rides .is-night */
+    const rs = document.querySelector("#wet-street .rain-sheen");
+    if (rs) rs.style.display = st.rain ? "" : "none";
   }
 
   /* Light scattered toward the camera, strongest to the upper left. Use
@@ -417,11 +419,15 @@ l="${roof}"/>
   /* Re-use the actual loaded shopfronts and lamp glow as a foreshortened
      reflection. Restrict it to the asphalt, behind pedestrians and traffic. */
   function wetStreet() {
-    return `<g id="wet-street" style="display:none" pointer-events="none">
+    return `<g id="wet-street" pointer-events="none">
       <clipPath id="asphalt"><rect y="594" width="${ROAD_END}" height="46"/></clipPath>
-      <g clip-path="url(#asphalt)">
+      <g class="rain-sheen" clip-path="url(#asphalt)">
         <use href="#street-art" transform="translate(0 722) scale(1 -.24)" opacity=".43"/>
         <use href="#street-art" transform="translate(2 726) scale(1 -.24)" opacity=".15"/>
+      </g>
+      <!-- round 290: damp-evening asphalt — the street mirrors the lights, faintly, after dark -->
+      <g class="night-sheen" clip-path="url(#asphalt)">
+        <use href="#street-art" transform="translate(1 724) scale(1 -.22)"/>
       </g>
     </g>`;
   }

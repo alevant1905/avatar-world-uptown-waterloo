@@ -899,6 +899,10 @@ body { -webkit-tap-highlight-color: transparent; }
 #sky-tint.golden .rays { opacity: .55; }
 #night-layer .tw { animation: twinkle 3.6s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: .95; } 50% { opacity: .2; } }
+/* round 290: rain sheen on demand; damp-evening asphalt mirrors the lights after dark */
+#wet-street .rain-sheen { display: none; }
+#wet-street .night-sheen { opacity: 0; transition: opacity 1.4s ease; }
+#world-svg.is-night #wet-street .night-sheen { opacity: .14; }
 /* round 289: winter ground glint — the snow twinkles where the light catches it */
 #snow-glimmer.off { display: none; }
 #snow-glimmer .gl { animation: glint 3s ease-in-out infinite; }
