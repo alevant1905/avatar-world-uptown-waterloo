@@ -313,6 +313,24 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
+  /* round 78: the mural practice wall — six brush colours, twelve strokes at a time */
+  const MURAL_COLORS = ["#ef476f", "#ffd166", "#06d6a0", "#4cc9f0", "#f78c6b", "#b388eb"];
+  let muralColorI = 0;
+  function muralRepaint() {
+    const cv = $("#mural-canvas");
+    if (cv) {
+      const strokes = GameAPI.state.muralStrokes || [];
+      cv.innerHTML = `<rect x="0" y="118" width="320" height="22" fill="#d8cbb0"/>` +
+        strokes.map((s) => `<circle cx="${s.x}" cy="${s.y}" r="7" fill="${s.c}" opacity=".85"/><circle cx="${s.x - 2}" cy="${s.y - 2}" r="2.4" fill="#fff" opacity=".55"/>`).join("");
+    }
+    const pal = $("#mural-palette");
+    if (pal) pal.querySelectorAll("[data-mc]").forEach((b) => {
+      const on = +b.dataset.mc === muralColorI;
+      b.classList.toggle("on", on);
+      b.style.border = on ? "2px solid #2a1a14" : "2px solid transparent";
+    });
+  }
+
   function openMural() {
     showModal(`<div class="result"><div class="big-emoji">🎨🍁</div>
       <h2>The Laurel Community Mural</h2>
@@ -323,6 +341,13 @@
           ? "Local artists paint a new panel every season — the rain has the colours running together into a tie-dye, and the artists love it."
           : "Local artists paint a new panel every season. Right now it's screaming “hello” in every colour imaginable."}</p>
       ${mysteryClueLeft("mural") ? '<button class="big-btn" id="my-mural">🔍 Ask about the missing scrapbook page</button><div style="height:8px"></div>' : ""}
+      <div style="margin:10px 0;text-align:left">
+        <p class="tiny" style="margin:4px 0">🖌️ The practice wall beside the mural is yours — tap it to leave a brushstroke (twelve at a time), and pick your colour:</p>
+        <svg id="mural-canvas" viewBox="0 0 320 140" style="width:100%;max-width:340px;display:block;border-radius:8px;border:2px solid #d8cbb0;background:#efe7d6;cursor:crosshair"></svg>
+        <div class="toggle-row" id="mural-palette" style="margin-top:6px"></div>
+        <button class="big-btn small" id="mural-wipe" style="margin-top:6px">🧽 Wipe your strokes</button>
+      </div>
+      <div style="height:8px"></div>
       <button class="big-btn" id="mural-admire">✨ Admire it for a while</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="mural-bitsy">🐈 Sneak up on the orange cat</button>
@@ -341,6 +366,33 @@
     /* prompt 11: a kid painting the new panel swears the wind pinned a page to the easel */
     const myMural = $("#my-mural");
     if (myMural) myMural.addEventListener("click", () => { giveClue("mural"); openMural(); });
+    /* round 78: the practice wall — your brushstrokes stay on it between visits */
+    const cv = $("#mural-canvas");
+    if (cv) {
+      cv.addEventListener("click", (e) => {
+        const st2 = GameAPI.state;
+        if (!st2.muralStrokes) st2.muralStrokes = [];
+        const r = cv.getBoundingClientRect();
+        const w = r.width || 320, h = r.height || 140;
+        const x = Math.max(6, Math.min(314, Math.round(((e.clientX - r.left) * 320) / w)));
+        const y = Math.max(6, Math.min(134, Math.round(((e.clientY - r.top) * 140) / h)));
+        st2.muralStrokes.push({ x, y, c: MURAL_COLORS[muralColorI] });
+        if (st2.muralStrokes.length > 12) st2.muralStrokes.shift();
+        GameAPI.save();
+        muralRepaint();
+        sfx.hit();
+      });
+      const pal = $("#mural-palette");
+      pal.innerHTML = MURAL_COLORS.map((c, i) => `<button class="pill ${i === muralColorI ? "on" : ""}" data-mc="${i}" style="background:${c};color:#fff;border:2px solid ${i === muralColorI ? "#2a1a14" : "transparent"}" aria-label="brush colour"></button>`).join("");
+      pal.querySelectorAll("[data-mc]").forEach((b) =>
+        b.addEventListener("click", () => { muralColorI = +b.dataset.mc; muralRepaint(); }));
+      $("#mural-wipe").addEventListener("click", () => {
+        GameAPI.state.muralStrokes = []; GameAPI.save();
+        muralRepaint();
+        toast("🧽 You wipe the practice wall clean. Every muralist erases — the real wall keeps its colours forever.");
+      });
+      muralRepaint();
+    }
     $("#mural-admire").addEventListener("click", () => {
       heartBurst(player.x, FEET - 140);
       beep(523, 0.07, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);

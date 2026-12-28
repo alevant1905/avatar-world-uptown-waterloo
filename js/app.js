@@ -58,6 +58,7 @@ const DEFAULT_STATE = {
   tableSeat: null, /* prompt 17: sharing a two-top — { room, mate } or null */
   sentPostcards: {}, /* round 68: postcard id → the message you wrote on the back */
   outfits: [], /* round 77: up to three saved looks — { look: {...} } snapshots */
+  muralStrokes: [], /* round 78: your brushstrokes on the Laurel mural practice wall — { x, y, c } */
 };
 
 let state = { ...DEFAULT_STATE };
