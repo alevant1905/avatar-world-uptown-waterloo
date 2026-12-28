@@ -63,18 +63,21 @@
       spot(540, "⏰", "Wind the clock radio", "⏰ The clock radio gets wound and starts humming a morning playlist from another decade. Alex and Stella agree, unanimously, on 'not yet.' The radio respects the veto."),
       spot(660, "🛌", "Deploy the extra blanket", "🛌 The extra blanket lives in the bottom drawer, folded like a flag. Deployment authorized. This is what blanket emergencies are for — and there is always one."),
       spot(310, "📖", "Add a line to the dream journal", "📖 The dream journal on the nightstand gets one more line: 'Uptown, but the fountain is chocolate.' Alex votes yes. The fountain is duly unimpressed."), /* round 104 */
+      ...(nyeCountdown() !== null ? [spot(462, "🌆", "Plan the countdown from the window", "🌆 From our bedroom window in New Year's week: King Street already twinkling, the water tower standing guard. Alex and Stella agree on one thing — the countdown plan goes on the fridge tomorrow.")] : []), /* round 272 */
     ];
     if (id === "alex") return [
       spot(210, "🖥️", "Check Alex's desk", "🖥️ Alex's office: one monitor, one cold-coffee rescue mission, and a to-do list that respects the coffee more."),
       spot(420, "✅", "Cross something off the to-do list", "✅ Alex crosses something off the to-do list with excessive satisfaction. The pen does a little victory lap. Two items remain, both 'urgent-ish.'"),
       spot(600, "🪴", "Water the desk plant", "🪴 The desk plant at 85 Albert has grown one whole new leaf since last week's watering. Alex names it 'Progress' and refuses to explain further."),
       spot(700, "📎", "Staple one document, triumphantly", "📎 Alex staples one document with the seriousness of a courtroom stapling. The staple is perfect. The document is impressed. The to-do list forgives one item."), /* round 99 */
+      ...(nyeCountdown() !== null ? [spot(315, "✅", "Refile the to-do list", "✅ Alex re-files the to-do list for the New Year — December 31 goes in the 'celebrate' column, and it is by far the largest item on it.")] : []), /* round 272 */
     ];
     if (id === "stella") return [
       spot(210, "💻", "Peek at Stella's desk", "💻 Stella's office: laptop open to 'Uptown ideas #47,' a blooming plant, and a very supportive book stack."),
       spot(420, "✏️", "Sketch Uptown ideas #48", "✏️ Stella sketches Uptown ideas #48: a gondola across the Public Square fountain in winter. 'It's for next year,' she says. The fountain pretends not to hear."),
       spot(600, "📚", "Pull a book from the support stack", "📚 The support stack leans in sympathetically as a book comes off it. Stella reads two pages under the desk lamp and underlines one sentence twice. The sentence underlines back."),
       spot(700, "🖼️", "Pin idea #48 to the board", "🖼️ Idea #48 — the winter gondola — goes on the board with one pushpin and two pieces of tape. The board now holds 48 ideas and zero doubt."), /* round 99 */
+      ...(nyeCountdown() !== null ? [spot(315, "✏️", "Sketch Uptown ideas #49", "✏️ Stella sketches Uptown ideas #49: countdown confetti made of maple leaves. 'It's for next year,' she says. Idea #48 pretends not to have heard.")] : []), /* round 272 */
     ];
     if (id === "bath3") return [
       spot(390, "🚿", "Our bathroom tour", "🚿 Our bathroom at 85 Albert: glass shower, big mirror, towels folded like little Uptown flags."),
@@ -82,6 +85,7 @@
       spot(715, "🧺", "Stack the good towels", "🧺 The good towels live on the stool — folded into squares sharp enough to cut Uptown cake. Nobody uses the scratchy ones. Nobody."),
       spot(560, "🪥", "Line up the toothbrushes", "🪥 The toothbrushes stand in a neat row by the sink — each one a different colour, none of them touching. Order at 85 Albert, one small cup at a time."),
       spot(475, "🎤", "Sing in the shower", "🎤 The shower at 85 Albert doubles as the best acoustics in Waterloo. One song, fully drenched, zero regrets. The squeegee listens respectfully."), /* round 104 */
+      ...(nyeCountdown() !== null ? [spot(270, "🛁", "Fold the New Year's towels", "🛁 The good towels in our bathroom get folded into party hats for New Year's week. Nobody complains. This is the 85 Albert standard.")] : []), /* round 272 */
     ];
     return [];
   }
