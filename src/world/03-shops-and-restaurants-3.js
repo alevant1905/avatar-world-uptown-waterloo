@@ -604,6 +604,12 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
         } },
       { x: 300, emoji: "🖥️", label: "Search the catalogue", fn: () => {
           /* round 109: the catalogue computer — every shelf in Uptown, searchable */
+          /* round 319: New Year's week — the catalogue knows one more title */
+          if (nyeCountdown() !== null) {
+            toast("🖥️ New Year's week at the catalogue computer: it finds it in four keystrokes — 'books to read on the couch of January 1' — and the shelf is two rows over, right where the warm window seat is.");
+            beep(660, 0.06, "sine");
+            return;
+          }
           const l = [
             "🖥️ The catalogue computer finds it in four keystrokes: title, author, 'available.' The shelf is two rows over. The library grins.",
             "🖥️ You search the catalogue for 'dragon stories with dogs on the cover.' Zero results, somehow. The librarian suggests 'ask at the desk.' You do.",
