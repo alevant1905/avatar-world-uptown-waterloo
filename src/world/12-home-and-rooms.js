@@ -37,6 +37,7 @@
       spot(420, "🛁", "Test the oval tub", "🛁 The oval tub at 85 Albert: deep, warm, and officially designated 'the good bath.' Bubbles are family property."),
       spot(130, "🚿", "Try the rain shower", "🚿 The shower runs like gentle rain on Waterloo Park. Somebody left the duck on the shelf. The duck stays."),
       spot(250, "🪞", "Draw in the steam-mirror", "🪞 Someone has drawn a little sailboat in the steam on the mirror. The hull reads 'S.S. Albert St.' It sets off on its second voyage the moment the steam clears."),
+      spot(600, "🫧", "Blow a bubble cluster", "🫧 The oval tub produces a bubble cluster the size of the pup. It lasts exactly as long as the 'ooh' does. The duck supervises the cleanup."), /* round 99 */
     ];
     if (id === "laundry") return [
       spot(150, "🧺", "Check the laundry", "🧺 Laundry day at 85 Albert: the dryer hums a warm little tune and every towel comes out smelling like Uptown sunshine."),
@@ -54,11 +55,13 @@
       spot(210, "🖥️", "Check Alex's desk", "🖥️ Alex's office: one monitor, one cold-coffee rescue mission, and a to-do list that respects the coffee more."),
       spot(420, "✅", "Cross something off the to-do list", "✅ Alex crosses something off the to-do list with excessive satisfaction. The pen does a little victory lap. Two items remain, both 'urgent-ish.'"),
       spot(600, "🪴", "Water the desk plant", "🪴 The desk plant at 85 Albert has grown one whole new leaf since last week's watering. Alex names it 'Progress' and refuses to explain further."),
+      spot(700, "📎", "Staple one document, triumphantly", "📎 Alex staples one document with the seriousness of a courtroom stapling. The staple is perfect. The document is impressed. The to-do list forgives one item."), /* round 99 */
     ];
     if (id === "stella") return [
       spot(210, "💻", "Peek at Stella's desk", "💻 Stella's office: laptop open to 'Uptown ideas #47,' a blooming plant, and a very supportive book stack."),
       spot(420, "✏️", "Sketch Uptown ideas #48", "✏️ Stella sketches Uptown ideas #48: a gondola across the Public Square fountain in winter. 'It's for next year,' she says. The fountain pretends not to hear."),
       spot(600, "📚", "Pull a book from the support stack", "📚 The support stack leans in sympathetically as a book comes off it. Stella reads two pages under the desk lamp and underlines one sentence twice. The sentence underlines back."),
+      spot(700, "🖼️", "Pin idea #48 to the board", "🖼️ Idea #48 — the winter gondola — goes on the board with one pushpin and two pieces of tape. The board now holds 48 ideas and zero doubt."), /* round 99 */
     ];
     if (id === "bath3") return [
       spot(390, "🚿", "Our bathroom tour", "🚿 Our bathroom at 85 Albert: glass shower, big mirror, towels folded like little Uptown flags."),
