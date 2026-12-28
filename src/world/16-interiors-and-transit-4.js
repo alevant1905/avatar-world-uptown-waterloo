@@ -296,9 +296,13 @@
     });
   }
   function openSkate() {
+    /* round 269: in NYE week the rink how-to reads like a party announcement */
+    const nyed = nyeCountdown();
     playTiming({
       emoji: "⛸️", title: "Winterloo Skates", verb: "Spin",
-      howto: "Time your jumps on the Public Square rink — land them in the green zone!",
+      howto: nyed !== null
+        ? "New Year's week on the Public Square rink — time your jumps in the green zone and you'll land them right on the beat when the countdown starts at 6!"
+        : "Time your jumps on the Public Square rink — land them in the green zone!",
       rounds: 4, per: 2, bonus: 4, speed: 1.9, flag: "skate", resultEmoji: "❄️⛸️",
     });
   }
