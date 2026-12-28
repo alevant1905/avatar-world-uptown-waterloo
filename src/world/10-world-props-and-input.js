@@ -811,10 +811,83 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); } });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
+  }
+
+  /* ---------------- round 136: the Wheel of Uptown — one free spin a day at the market ---------------- */
+  const WHEEL_SEGS = [
+    { emoji: "🪙", color: "#e8b04a", prize: "coins2" },
+    { emoji: "🥮", color: "#d96c4f", prize: "bun" },
+    { emoji: "💰", color: "#7fae6e", prize: "coins5" },
+    { emoji: "🎡", color: "#b56ec9", prize: "jackpot" },
+    { emoji: "🌈", color: "#5b9bd5", prize: "almost" },
+    { emoji: "⭐", color: "#e07a5f", prize: "coins2" },
+  ];
+  const WHEEL_WEIGHTS = { coins2: 25, bun: 20, coins5: 16, jackpot: 7, almost: 32 };
+  function openWheel() {
+    const st = GameAPI.state;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    const spunToday = st.spinDay === today;
+    const segCss = WHEEL_SEGS.map((s, i) => `${s.color} ${i * 60}deg ${(i + 1) * 60}deg`).join(", ");
+    const labels = WHEEL_SEGS.map((s, i) =>
+      `<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(${i * 60 + 30}deg) translateY(-82px);font-size:22px">${s.emoji}</span>`).join("");
+    showModal(`<div class="result">
+      <div style="position:relative;width:230px;height:230px;margin:6px auto 2px">
+        <div style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:2;font-size:18px">🔻</div>
+        <div id="wheel" style="position:absolute;left:5px;top:5px;width:220px;height:220px;border-radius:50%;background:conic-gradient(${segCss});border:5px solid #5b4632">${labels}</div>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#f6f1e4;border:4px solid #5b4632;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2">🎡</div>
+      </div>
+      <h2>Wheel of Uptown</h2>
+      <p class="mini-sub">One free spin a day — the market crowd is counting on you. Coins, sticky buns, and one legendary jackpot.</p>
+      ${spunToday ? `<p class="tiny">✅ Already spun today — the wheel is resting. Come back tomorrow for the next spin.</p>` : ""}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="wheel-spin" ${spunToday ? "disabled" : ""}>${spunToday ? "🌙 Back tomorrow" : "🎡 Spin the wheel!"}</button>
+      <div style="height:6px"></div>
+      <button class="big-btn" id="wheel-close">Back to the market</button>
+    </div>`);
+    let spinTimer = null;
+    modalCleanup = () => { if (spinTimer) clearTimeout(spinTimer); };
+    $("#wheel-close").addEventListener("click", closeModal);
+    const spinBtn = $("#wheel-spin");
+    if (spunToday) return;
+    spinBtn.addEventListener("click", () => {
+      if (st.spinDay === today) return;
+      st.spinDay = today; GameAPI.save();
+      spinBtn.disabled = true; spinBtn.textContent = "🎡 Spinning…";
+      let r = Math.random() * Object.values(WHEEL_WEIGHTS).reduce((a, b) => a + b, 0);
+      let prize = "almost";
+      for (const k in WHEEL_WEIGHTS) { r -= WHEEL_WEIGHTS[k]; if (r < 0) { prize = k; break; } }
+      const cand = WHEEL_SEGS.map((s, i) => ({ s, i })).filter((o) => o.s.prize === prize);
+      const seg = cand[Math.floor(Math.random() * cand.length)];
+      const target = 360 * 5 - (seg.i * 60 + 30);
+      const wheelEl = $("#wheel");
+      wheelEl.style.transition = "transform 2.6s cubic-bezier(0.15, 0.6, 0.1, 1)";
+      wheelEl.style.transform = `rotate(${target}deg)`;
+      beep(440, 0.05, "square", 0.03); beep(554, 0.05, "square", 0.03, 0.12);
+      spinTimer = setTimeout(() => {
+        const head = prize === "jackpot" ? "🎡 JACKPOT!" : prize === "coins5" ? "💰 Five!" : prize === "coins2" ? "🪙 Two!" : prize === "bun" ? "🥮 A sticky bun!" : "🌈 Almost!";
+        const line = prize === "coins2" ? "Two coins drop into your pocket. The wheel is feeling generous today."
+          : prize === "coins5" ? "Five coins! The tomato pyramid applauds."
+          : prize === "jackpot" ? "Eight coins and confetti! The market announcer says your name — they don't know it, but they say it."
+          : prize === "bun" ? "A sticky bun, warm from the cart. Gift it to a local — they'll lose their heads (gently)."
+          : "The wheel lands on 'Almost!' — and the crowd applauds anyway. That's the Uptown way.";
+        showModal(`<div class="result"><div class="big-emoji">${head.split(" ")[0]}</div>
+          <h2>${head}</h2>
+          <p>${line}</p>
+          <div style="height:8px"></div>
+          <button class="big-btn" id="rok">One more spin tomorrow!</button></div>`);
+        $("#rok").addEventListener("click", closeModal);
+        if (prize === "coins2") addCoins(2);
+        else if (prize === "coins5") addCoins(5);
+        else if (prize === "jackpot") { addCoins(8); confetti(); sfx.trophy(); }
+        else if (prize === "bun") { st.buns++; GameAPI.save(); toast("🥮 A sticky bun for your gift box — locals feel very strongly about these."); }
+        else toast("🌈 'Almost' pays in applause. The loudest prize on the wheel.");
+      }, 2700);
+    });
   }
 
   /* ---------------- round 71: the community bulletin board on Public Square ----------------
