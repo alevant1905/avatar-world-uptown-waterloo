@@ -465,6 +465,16 @@ l rung!</h2>
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [
       ifDoor("Step back onto King St"),
+      /* round 238: the early-bird corner between the window seat and the soup */
+      spot(212, "🕔", "Ask about the early birds", () => {
+        const l = [
+          "🕔 You ask about the early birds — 'see you at 5 AM too!' is practically the house greeting. The 109 King St N crew has heard it all.",
+          "🕔 The 5 a.m. crowd nods at you: Double Doubles before the street wakes up. 'Fresh brew, made every 20 minutes' covers the whole morning.",
+          "🕔 'Eggs 'til 4, buddy!' — and coffee 'til the timer says so. Tim's on King St N keeps its own hours.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++;
+        beep(440, 0.06, "triangle"); beep(554, 0.08, "triangle", 0.04, 0.08);
+      }),
       spot(300, "🍲", "Smell the soup of the day", () => {
         toast("🍲 Cream of Broccoli today, with Canadian potato wedges on the side. The steam fogs the sneeze-guard a little.");
         beep(392, 0.06); beep(330, 0.08, "sine", 0.04, 0.07);
