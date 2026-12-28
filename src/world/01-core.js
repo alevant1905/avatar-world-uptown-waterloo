@@ -625,6 +625,7 @@
     { key: "passport", icon: "🛂", n: "Uptown Passport", d: "Collect a stamp at every spot in Uptown Waterloo." },
     { key: "postmaster", icon: "📮", n: "The Postmaster", d: "Send a postcard from every photo op in Uptown." }, /* round 70 */
     { key: "historian", icon: "📕", n: "Town Historian", d: "Read all nine chapters of the Uptown Storybook." }, /* round 75; the count grew from eight to nine in round 84 */
+    { key: "legend", icon: "🌟", n: "Uptown Legend", d: "Earn every other trophy on the shelf — the whole town's worth." }, /* round 85 */
   ];
 
   /* ---------------- round 109: Uptown Passport — a stamp at every spot ---------------- */
@@ -655,6 +656,17 @@
 
   function openTrophies() {
     const st = GameAPI.state;
+    /* round 85: the capstone — every other trophy on the shelf makes you an Uptown Legend */
+    if (!st.done.legend && TROPHY_SHELF.filter((t) => t.key !== "legend").every((t) => st.done[t.key])) {
+      st.done.legend = true; GameAPI.save();
+      addCoins(8); confetti(); sfx.trophy();
+      showModal(`<div class="trophy"><div class="cup">🌟</div>
+        <h2>THE UPTOWN LEGEND!</h2>
+        <p>Every trophy on the shelf, every district strolled, every story read, every postcard sent — the whole town's worth, earned one walk at a time. From the porch at 85 Albert St to the Laurel mural: Uptown Waterloo is officially yours. The shelf glows, the gazebo echoes, and the donation jar tips +8 🪙 one last time.</p>
+        <button class="big-btn" id="rok">Stand in the spotlight!</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
     const n = TROPHY_SHELF.filter((t) => st.done[t.key]).length;
     showModal(`<h2>🏆 Trophy Cabinet</h2>
       <p class="mini-sub">Shelf earned: ${n}/${TROPHY_SHELF.length} — every spot tells a Uptown story.</p>
