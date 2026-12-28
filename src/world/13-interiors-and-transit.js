@@ -27,6 +27,12 @@
         } },
       { x: 606, emoji: "🧣", label: "Ask about today's new arrivals", fn: () => {
         /* round 210: the new-arrivals rail between the mannequin and the counter */
+        /* round 304: New Year's week — the rail gets one more colour */
+        if (nyeCountdown() !== null) {
+          toast("🧣 New Year's week at Willis Way Wears: the new-arrivals rail holds one more colour — the red that answers 'uptown' at midnight, and the fitting mirror stays free all week.");
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+          return;
+        }
         const l = [
           "🧣 'Just steamed,' says the boutique — the new-arrivals rail near the counter holds uptown's best colour this week, and the fitting mirror is right behind you.",
           "🧣 You check the new-arrivals rail: a scarf the colour of the Public Square at nine, and a jacket that answers 'uptown' before you do.",
@@ -152,6 +158,12 @@
         } },
       { x: 245, emoji: "📜", label: "Read the mill's timeline", fn: () => {
         /* round 222: the framed timeline between the water wheel and the vane */
+        /* round 304: New Year's week — the timeline gains one frame */
+        if (nyeCountdown() !== null) {
+          toast("📜 New Year's week by the mill: Erb settles in 1806, the mill rises in 1816, the replica by the creek in 1997 — and the timeline is ready for its next entry whenever you are.");
+          beep(196, 0.12, "sine");
+          return;
+        }
         const l = [
           "📜 The mill's timeline, framed by the wheel: Erb settles in 1806, the mill is built in 1816 and draws farmers from miles around — and in 1997 the replica rises by the creek.",
           "📜 1806, 1816, 1997 — three dates, one creek. The original turned wheat; the replica turns water and story.",
