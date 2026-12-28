@@ -884,6 +884,15 @@
           if (!st.done.rebelArr) { st.done.rebelArr = true; GameAPI.save(); addCoins(1); }
           toast("🆕 New arrivals this week: Guaraldi for the Halloween crowd, Portland punk classics, jazz 45s, used records the bins don't list — plus CDs and DVDs. +1 🪙");
         } },
+      { x: 540, emoji: "💿", label: "Browse the CD &amp; DVD bins", fn: () => {
+          /* round 122: the bins beside the vintage rack — vinyl AND discs */
+          const l = [
+            "💿 The CD & DVD bins: Rebel is vinyl first, but the disc shelves keep their own treasure — soundtracks, compilations, and one DVD nobody can explain.",
+            "💿 You flip through the CD bins and find a gem with a cracked case. The staff pull a clean replacement from back without being asked. That's the crew.",
+            "💿 Vinyl for the soul, discs for the road — Rebel stocks both, and the bins are organized 'mostly.' Mostly counts.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++; beep(494, 0.06, "triangle");
+        } },
       { x: 600, emoji: "👗", label: "Flip through the vintage rack", fn: () => {
           toast("👗 The vintage side of the shop: denim jackets, band tees and retro dresses — Rebel Rebel has always been vinyl AND vintage.");
         } },
