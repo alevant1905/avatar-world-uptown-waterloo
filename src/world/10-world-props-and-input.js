@@ -1632,7 +1632,12 @@
         toast("🌷 The porch pots at number 85 drink up: geraniums, already. The neighbour peeks out: 'Best watering on the street!' +1 🪙.");
         closeModal();
       } else {
-        toast("🌷 The porch pots are happy and watered. Geraniums appreciate consistency.");
+        /* round 258: the porch pots read the week too */
+        if (nyeCountdown() !== null) {
+          toast("🌷 The porch pots are happy and watered — and in New Year's week the neighbour adds one evergreen sprig for luck. Geraniums appreciate consistency.");
+        } else {
+          toast("🌷 The porch pots are happy and watered. Geraniums appreciate consistency.");
+        }
         closeModal();
       }
     });

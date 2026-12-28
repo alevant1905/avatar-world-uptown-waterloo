@@ -5950,7 +5950,12 @@
         toast("🌷 The porch pots at number 85 drink up: geraniums, already. The neighbour peeks out: 'Best watering on the street!' +1 🪙.");
         closeModal();
       } else {
-        toast("🌷 The porch pots are happy and watered. Geraniums appreciate consistency.");
+        /* round 258: the porch pots read the week too */
+        if (nyeCountdown() !== null) {
+          toast("🌷 The porch pots are happy and watered — and in New Year's week the neighbour adds one evergreen sprig for luck. Geraniums appreciate consistency.");
+        } else {
+          toast("🌷 The porch pots are happy and watered. Geraniums appreciate consistency.");
+        }
         closeModal();
       }
     });
@@ -6985,7 +6990,10 @@
         }
       } },
       ...(st.pet ? [{ x: 730, emoji: "🐶", label: "Tuck the pup in", fn: () => {
-        toast("🐶 The pup curls up in its new doghouse — one ear out, one ear in, dreaming of sticky buns.");
+        /* round 258: even the pup knows what week it is */
+        toast(nyeCountdown() !== null
+          ? "🐶 The pup curls up in its new doghouse — one ear out, one ear in, dreaming of sticky buns. New Year's Eve is a lot to process, even for a pup."
+          : "🐶 The pup curls up in its new doghouse — one ear out, one ear in, dreaming of sticky buns.");
         heartBurst(inside.px, IFEET - 100);
         beep(392, 0.1, "sine"); beep(330, 0.12, "sine", 0.04, 0.12);
       } }] : []),
