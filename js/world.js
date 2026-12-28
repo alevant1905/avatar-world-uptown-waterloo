@@ -1254,6 +1254,15 @@
           if (!st.done.plutusOrder) { st.done.plutusOrder = true; GameAPI.save(); addCoins(2); sfx.buy(); } 
           toast("🥙 You order the <b>Chicken Souvlaki Plate — $21.88</b>: grilled marinated chicken over rice and lemon potatoes with Greek salad, ladolemono and scratch-made tzatziki. The gyro plate ($21.88) is house-ground beef &amp; lamb, crisped fresh. +2 🪙");
         } },
+      { x: 378, emoji: "🕐", label: "Ask about the late-night hours", fn: () => {
+        /* round 235: the late kitchen, between the grill and the two-top */
+        const l = [
+          "🕐 Plutus runs every day 10 a.m. to 2 a.m. — Friday and Saturday till 3. Late Greek food on King St N is the whole point.",
+          "🕐 You ask when the kitchen stops: 2 a.m. most nights, 3 a.m. Friday & Saturday — the 4.6★ kind of waiting.",
+          "🕐 The clock says late: open every day 10 a.m. to 2 a.m., till 3 on the weekend. Souvlaki doesn't sleep.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(440, 0.06, "sine"); beep(554, 0.08, "sine", 0.04, 0.08);
+      } },
       { x: 441, emoji: "🫖", label: "Share this two-top", fn: () => shareTable("plutus") },
       { x: 495, emoji: "🥗", label: "Read the salads &amp; bowls line", fn: () => {
           toast("🥗 Greek salads with Kalamata olives, premium cow &amp; goat feta and ladolemono — small $7.88, full $11.88 — and bowls from $16.08: gyro and souvlaki $16.88, roast chicken leg and spanakopita $16.08. The tzatziki is intentionally mild, low-garlic; the garlic sauce is right there if you want a stronger finish.");
