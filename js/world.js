@@ -4571,6 +4571,8 @@
     { x: 13690, key: "momWindowClock", text: "🕰️ Mid-block on King St S, a wall clock in a shop window runs three minutes fast on purpose — 'so nobody is ever late for fun,' says the note taped behind it. The block has decided to trust it." },
     /* round 180: the longest dry-weather stretch — King St N between the directory kiosk and Morty's door */
     { x: 4672, key: "momWingDrift", text: "🍗 Half a block before Morty's door, the air itself orders — a drift of those delicious wings makes every passerby double-take. The sidewalk votes: yes, and make it spicy." },
+    /* round 181: the King St S stretch between the maple row and Words Worth Books */
+    { x: 11450, key: "momBenchBook", text: "📖 Outside Words Worth, a reader leaves a book on the bench — open to the best page, with a note that says 'you're welcome in advance.' Someone else is already reaching for it." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
