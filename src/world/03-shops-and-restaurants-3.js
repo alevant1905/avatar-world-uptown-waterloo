@@ -355,6 +355,11 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
           ];
           toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "triangle");
         } },
+      /* round 197: bookstore time on the left wall — the clock that runs slow on purpose */
+      { x: 160, emoji: "🕰️", label: "Check the shop clock", fn: () => {
+          toast("🕰️ The shop clock runs a little slow — in a bookstore, that's practically a policy. Nobody has complained since 1984.");
+          beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
+        } },
       { x: 699, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("books") },
       { x: 580, emoji: "🐈", label: "Say hi to the shop cat", fn: () => {
           if (!st.done.bookCat) {
