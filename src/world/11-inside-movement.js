@@ -719,6 +719,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           st.done.mirror = true; GameAPI.save();
           addCoins(1);
           toast("🪞 The hall mirror at number 85 gives a thumbs-up reflection: 'Uptown classic.' +1 🪙 — the neighbour pays compliments in coin.");
+        } else if (nyeCountdown() !== null) {
+          /* round 268: the hall mirror checks the countdown-fit, coin already paid */
+          toast("🪞 The hall mirror at number 85 in New Year's week checks the full countdown fit — outfit approved, paper crown approved. 'Uptown classic,' it says, but louder.");
         } else {
           const l = ["🪞 Today's mirror verdict: main character energy.", "🪞 The mirror agrees — this look goes off.", "🪞 You wink. The wink winks back. 10/10."];
           toast(l[gardenI % l.length]); gardenI++;
