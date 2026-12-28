@@ -498,6 +498,26 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
           heartBurst(inside.px, IFEET - 120);
           beep(440, 0.06, "triangle"); beep(587, 0.08, "triangle", 0.05, 0.07);
         } },
+        { x: 505, emoji: "❄️", label: "Watch Albert St from the window", fn: () => {
+          /* round 242: the girls'-floor window — weather-aware, like the mill's vane */
+          const st2 = GameAPI.state;
+          const nyed = nyeCountdown();
+          if (nyed !== null) {
+            toast(nyed === 0
+              ? "❄️ New Year's Eve from the upstairs window: the city's putting on its party coat. Downstairs, the rec room is already arguing about the playlist."
+              : `❄️ ${nyed} day${nyed === 1 ? "" : "s"} until New Year's Eve — from the upstairs window, Albert St is already twinkling. Someone tapes a paper snowflake to the glass; it stays all week.`);
+          } else if (st2.winter) {
+            toast("❄️ Snow on Albert St — the girls'-floor window frames the whole quiet thing. Someone has already started a snow angel where the pool will be in July.");
+          } else if (st2.night) {
+            toast("❄️ Albert St at night from upstairs: porch light on, the park dark and patient, and the whole house keeping its own small weather.");
+          } else if (st2.rain) {
+            toast("❄️ Rain drumming on the window — the kind of afternoon that ends in a blanket fort downstairs and a board game that ends in one small betrayal.");
+          } else {
+            toast("❄️ From the window: Albert St doing its slow, kind parade. The gazebo is visible if you lean. The park is visible if you lean harder.");
+          }
+          heartBurst(inside.px, IFEET - 120);
+          beep(523, 0.06, "triangle"); beep(659, 0.08, "triangle", 0.04, 0.08);
+        } },
         { x: 572, emoji: "🛁", label: "Family washroom — shower & oval tub", fn: () => goRoom("bath2") },
         { x: 664, emoji: "🧺", label: "Laundry closet", fn: () => goRoom("laundry") },
         { x: 706, emoji: "⬇️", label: "Down to the main floor", fn: () => goFloor("main") },
