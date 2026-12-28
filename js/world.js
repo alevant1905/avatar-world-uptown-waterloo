@@ -1619,6 +1619,15 @@
           toast("🕰️ The shop clock runs a little slow — in a bookstore, that's practically a policy. Nobody has complained since 1984.");
           beep(392, 0.06, "sine"); beep(494, 0.08, "sine", 0.05, 0.07);
         } },
+      { x: 505, emoji: "📚", label: "Browse the local shelf", fn: () => {
+        /* round 211: the local authors shelf between the staff pick and the shop cat */
+        const l = [
+          "📚 The local authors shelf: three memoirs about winter, one novel set entirely on King Street in November, and a poetry pamphlet that smells faintly of the Grist Mill.",
+          "📚 You flip through the local shelf — a history of bridges, a mystery at the log schoolhouse, and a cookbook that argues about gravy. Correctly.",
+          "📚 The local shelf is small and well-read. Someone dog-eared the bridge chapter. The shop pretends not to see.",
+        ];
+        toast(l[gardenI % l.length]); gardenI++; beep(500, 0.06); beep(590, 0.08, "triangle", 0.04, 0.08);
+      } },
       { x: 699, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("books") },
       { x: 580, emoji: "🐈", label: "Say hi to the shop cat", fn: () => {
           if (!st.done.bookCat) {
