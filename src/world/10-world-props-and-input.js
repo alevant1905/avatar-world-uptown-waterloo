@@ -412,6 +412,8 @@
     /* round 105: the two biggest remaining gaps on King Street */
     { x: 13500, key: "momHerbWindow", text: "🪟 A King Street window slides open and someone waters the herbs on the sill. The whole street smells like basil for exactly one minute. Worth the wait." },
     { x: 17500, key: "momLeafSkate", cond: (st) => !st.winter, text: "🍂 A gust on King St S flips a leaf across the sidewalk like a tiny skateboard. It lands a perfect 360 and stays down. Show-off." },
+    /* round 130: the King & Regina corner — the biggest remaining gap on King St N */
+    { x: 8500, key: "momReginaBoard", cond: (st) => !st.winter, text: "📌 Someone pins a new note to the community board by the King & Regina corner — a lost mitten claimed, a lemonade stand announced for Saturday. The board always has one more story." },
   ];
 
   function momentsWatch() {
