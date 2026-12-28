@@ -7159,6 +7159,11 @@
           heartBurst(inside.px, IFEET - 130);
           beep(587, 0.07, "triangle"); beep(440, 0.09, "sine", 0.05, 0.08);
         } },
+      /* round 203: the creek under the floor — between the vane and the window */
+      { x: 360, emoji: "💧", label: "Listen to the creek", fn: () => {
+          toast("💧 Under the floor, the creek keeps its low running commentary — the same water the 1816 mill turned, the same water the 1997 replica turns, going nowhere but on.");
+          beep(262, 0.08, "sine"); beep(196, 0.1, "sine", 0.06, 0.09);
+        } },
       { x: 400, emoji: "🪟", label: "Look out the mill window", fn: () => {
           /* round 107: the mill window over the creek */
           const st = GameAPI.state;
