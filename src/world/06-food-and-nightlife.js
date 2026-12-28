@@ -131,6 +131,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍗🍺</div>
       <h2>Morty's Pub — 272 King St N</h2>
       <p class="mini-sub">Serving Waterloo's best wings and community <b>since 1981</b> — Morty Taylor opened the doors on the corner of King Street & University Avenue with 76 seats, and it became the comfortable local hangout it always is. On July 27, 2000 the pub moved to 272 King St N — movers weren't in the budget, so the day before, family, friends, staff and loyal customers grabbed tables and chairs and <b>walked them ~300 steps up the street</b>. Three decades on: still independent, still family-owned, still tens of millions of wings deep. 4.2★ from 2,400+ neighbours, sports on the TVs and a patio out back. Step inside and you'll find the real room: a winding, cramped layout, vintage beer signs and sports jerseys on the walls, posters beside the televisions, and secluded booths where the regulars have been eating wings since the tables walked up the street in 2000.</p>
+      ${hoursNote("mortys")}
       <button class="big-btn" id="in-mortys">🚪 Step into the pub</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="morty-menu">🍗 The famous wings &amp; the menu</button>

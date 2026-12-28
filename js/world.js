@@ -2522,6 +2522,7 @@
     showModal(`<div class="result"><div class="big-emoji">🍗🍺</div>
       <h2>Morty's Pub — 272 King St N</h2>
       <p class="mini-sub">Serving Waterloo's best wings and community <b>since 1981</b> — Morty Taylor opened the doors on the corner of King Street & University Avenue with 76 seats, and it became the comfortable local hangout it always is. On July 27, 2000 the pub moved to 272 King St N — movers weren't in the budget, so the day before, family, friends, staff and loyal customers grabbed tables and chairs and <b>walked them ~300 steps up the street</b>. Three decades on: still independent, still family-owned, still tens of millions of wings deep. 4.2★ from 2,400+ neighbours, sports on the TVs and a patio out back. Step inside and you'll find the real room: a winding, cramped layout, vintage beer signs and sports jerseys on the walls, posters beside the televisions, and secluded booths where the regulars have been eating wings since the tables walked up the street in 2000.</p>
+      ${hoursNote("mortys")}
       <button class="big-btn" id="in-mortys">🚪 Step into the pub</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="morty-menu">🍗 The famous wings &amp; the menu</button>
@@ -7588,6 +7589,11 @@
       ranges: [{ days: [0, 1], open: 510, close: 1140 }, { days: [2, 3, 4, 5, 6], open: 510, close: 1200 }] },
     { name: "Four All Ice Cream — 75 King St S", hours: "Closed Mondays · Tue–Thu 2–9 · Fri & Sat 12–10 · Sun 12–9",
       ranges: [{ days: [2, 3, 4], open: 840, close: 1260 }, { days: [5, 6], open: 720, close: 1320 }, { days: [0], open: 720, close: 1260 }] },
+    /* round 149: the pub and the café inside the Huether join the board */
+    { name: "Morty's Pub — 272 King St N", hours: "Sun–Wed 11:30–11 · Thu–Sat 11:30–12",
+      ranges: [{ days: [0, 1, 2, 3], open: 690, close: 1380 }, { days: [4, 5, 6], open: 690, close: 1440 }] },
+    { name: "Café 1842 (inside the Huether) — 59 King St N", hours: "Sun–Wed 8am–11 · Thu 8am–midnight · Fri–Sat 8am–1am",
+      ranges: [{ days: [0, 1, 2, 3], open: 480, close: 1380 }, { days: [4], open: 480, close: 1440 }, { days: [5, 6], open: 480, close: 1500 }] },
   ];
   function hoursOpenAt(store, now) {
     const day = now.getDay();
@@ -7604,7 +7610,7 @@
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
   /* round 143: closed-door courtesy — the real hours, whispered at the door */
-  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7, library: 8, rebel: 9, midnightrun: 10, icecream: 11 }; /* round 148: the library, record store, café and scoop shop join the real-hours engine */
+  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7, library: 8, rebel: 9, midnightrun: 10, icecream: 11, mortys: 12, cafe1842: 13 }; /* rounds 148–149: fourteen shops on the board, every door honest */
   function hoursNote(game) {
     const i = HOURS_BY_GAME[game];
     if (i === undefined) return "";
@@ -9123,6 +9129,7 @@ Object.assign(ROOM_LIVE, {
       <p>🕰️ <b>Why "1842"?</b> — in 1842 brewer <b>Wilhelm Rebscher</b> bought this land from <b>Elias Snider</b> and ran Waterloo's first brewery here until 1856; Adam & Christopher Huether took over and renamed it the <b>Lion Brewery</b>. The café is named for the brewery's founding year — the same decade the vaulted cavern under our feet was dug.</p>
       <p>👵 <b>The family fight Sonia won</b> — "Some of us wanted it, some of us didn't, but eventually we won out," says Sonia Adlys of the café's creation. The café keeps the lighter menu — pastries, soups, salads, pizza — against the pub's heartier fare, and the espresso selection got a recent upgrade worth seeking out.</p>
       <p class="tiny">Hours: Sun–Wed 8am–11pm · Thu 8am–midnight · Fri–Sat 8am–1am · (519) 886-3350 · huetherhotel.com.</p>
+      ${hoursNote("cafe1842")}
       <button class="big-btn" id="rok">One London Fog, for the piano across the hall.</button></div>`);
     $("#rok").addEventListener("click", closeModal);
   }

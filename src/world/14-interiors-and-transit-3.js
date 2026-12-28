@@ -147,6 +147,11 @@ l rung!</h2>
       ranges: [{ days: [0, 1], open: 510, close: 1140 }, { days: [2, 3, 4, 5, 6], open: 510, close: 1200 }] },
     { name: "Four All Ice Cream — 75 King St S", hours: "Closed Mondays · Tue–Thu 2–9 · Fri & Sat 12–10 · Sun 12–9",
       ranges: [{ days: [2, 3, 4], open: 840, close: 1260 }, { days: [5, 6], open: 720, close: 1320 }, { days: [0], open: 720, close: 1260 }] },
+    /* round 149: the pub and the café inside the Huether join the board */
+    { name: "Morty's Pub — 272 King St N", hours: "Sun–Wed 11:30–11 · Thu–Sat 11:30–12",
+      ranges: [{ days: [0, 1, 2, 3], open: 690, close: 1380 }, { days: [4, 5, 6], open: 690, close: 1440 }] },
+    { name: "Café 1842 (inside the Huether) — 59 King St N", hours: "Sun–Wed 8am–11 · Thu 8am–midnight · Fri–Sat 8am–1am",
+      ranges: [{ days: [0, 1, 2, 3], open: 480, close: 1380 }, { days: [4], open: 480, close: 1440 }, { days: [5, 6], open: 480, close: 1500 }] },
   ];
   function hoursOpenAt(store, now) {
     const day = now.getDay();
@@ -163,7 +168,7 @@ l rung!</h2>
     return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
   }
   /* round 143: closed-door courtesy — the real hours, whispered at the door */
-  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7, library: 8, rebel: 9, midnightrun: 10, icecream: 11 }; /* round 148: the library, record store, café and scoop shop join the real-hours engine */
+  const HOURS_BY_GAME = { ethels: 0, wordsworth: 1, poppy: 2, carryon: 3, abeerb: 4, caesar1858: 5, macgregor: 6, oldfirehall: 7, library: 8, rebel: 9, midnightrun: 10, icecream: 11, mortys: 12, cafe1842: 13 }; /* rounds 148–149: fourteen shops on the board, every door honest */
   function hoursNote(game) {
     const i = HOURS_BY_GAME[game];
     if (i === undefined) return "";
