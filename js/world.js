@@ -8400,7 +8400,7 @@
       <h2>The Laurel Community Mural</h2>
       <p class="mini-sub">A hand-painted wall of colour at the east end of the trail — a big red poppy, a golden sun, green hills and a winding blue creek, all flowing into one giant maple leaf.</p>
       <p class="mini-sub">${GameAPI.state.winter
-        ? "Local artists paint a new panel every season — right now it's the Winterloo edition: icy blues, frosty hills and a snow-dusted maple leaf."
+        ? "Local artists paint a new panel every season — right now it's the Winterloo edition: icy blues, frosty hills and a snow-dusted maple leaf." + (nyeCountdown() !== null ? " New Year's week: the artists have added one gold streak across the whole wall — for the countdown." : "")
         : GameAPI.state.rain
           ? "Local artists paint a new panel every season — the rain has the colours running together into a tie-dye, and the artists love it."
           : "Local artists paint a new panel every season. Right now it's screaming “hello” in every colour imaginable."}</p>
