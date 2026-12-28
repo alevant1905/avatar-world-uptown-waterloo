@@ -406,6 +406,9 @@
     { x: 9750, key: "momShopCat", cond: (st) => !st.winter, text: "🐈 An Uptown cat holds court on a King Street windowsill — unbothered, tail curled like a full stop at the end of a good sentence. It allows exactly one head pat." },
     { x: 23050, key: "momChalk", cond: (st) => !st.winter, text: "🖍️ A hopscotch court in sidewalk chalk outside MacGregor — someone's recess legacy. You give it one honest hop. The chalk numbers approve." },
     { x: 28000, key: "momWinterTrail", cond: (st) => st.winter, text: "❄️ Snow on Laurel Trail muffles the whole valley — your boot crunch is the only sound. A fox track crosses the path, heading somewhere warm. Uptown, but wilder." },
+    /* round 100: the quiet stretch of Albert between the porch and the bus stop — two more */
+    { x: 3200, key: "momAlbertMailbox", cond: (st) => !st.winter, text: "📬 The mailboxes on Albert fill up at the same time every evening — a whole street's news arriving together. One is already half-open with a letter from home." },
+    { x: 5100, key: "momAlbertGarden", cond: (st) => !st.winter, text: "🌷 An Albert Street front garden leans over the picket fence, sunflowers turning to follow you down the sidewalk. Polite, but persistent. You wave back." },
   ];
 
   function momentsWatch() {
