@@ -5210,6 +5210,11 @@
     { q: "Words Worth Books is at…", a: ["96 King St S", "96 King St N", "26 Regina St N"], ok: 0, fact: "96 King St S — and the bench outside always has a book left open to the best page." },
     { q: "The old Button Factory's arts wall shows…", a: ["stamped brass buttons", "a button quilt", "giant painted buttons"], ok: 2, fact: "Giant painted buttons where real ones used to be stamped — Uptown keeps making things, just prettier ones now." },
     { q: "Inside the DAWB, the Hawk Shop lives in the…", a: ["concourse", "atrium", "third floor"], ok: 0, fact: "The concourse — with quiet study rooms waiting on floors 3 to 5." },
+    /* round 191: four more from the repo's established facts */
+    { q: "Carry-On Comics & Books keeps its pull-list at…", a: ["32 King St N", "51 King St N", "96 King St S"], ok: 0, fact: "32 King St N — heroes and paperbacks in the quiet pocket west of the King & Regina corner." },
+    { q: "Seven Shores keeps its window seats at…", a: ["26 Regina St N", "10 Regina St N", "32 King St N"], ok: 1, fact: "10 Regina St N — the window seats are booked, but the community board always has one more story." },
+    { q: "Marlowe's favourite hour by the Public Square fountain is…", a: ["high noon", "the lights at nine", "closing time"], ok: 1, fact: "Stay until nine — the fountain lights are the fountain-side neighbour's favourite hour." },
+    { q: "Overnight, the Community Bulletin Board…", a: ["re-pins itself with fresh stories", "folds up and goes home", "loses a pin forever"], ok: 0, fact: "It re-pins itself — the town's stories rotate, and nobody has ever seen it sweep." },
   ];
   function openQuiz() {
     const st = GameAPI.state;
