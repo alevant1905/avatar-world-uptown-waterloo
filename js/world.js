@@ -786,6 +786,8 @@
     ];
     /* round 49: Stella notices an Artist's Beret */
     if (GameAPI.state.unlocked.includes("artistBeret")) lines.unshift("🎨 Oh — a beret with a paintbrush tucked in! You came to the art room dressed for it. In my class that counts as a warm-up. The kettle's already on.");
+    /* round 329: New Year's week — the art room plans one more piece */
+    if (nyeCountdown() !== null) lines.push("🎆 New Year's week in the art room: the drying rack fills with countdown sketches — one burst of confetti per student, and the kettle stays on until the last one is signed.");
     let li = 0;
     closeModal();
     showModal(`<div class="result"><div style="text-align:center">${stellaFig("wave", 150)}</div>
