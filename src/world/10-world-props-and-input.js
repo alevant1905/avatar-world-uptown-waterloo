@@ -1323,6 +1323,27 @@
   let bulletinN = 0; /* session only — the board re-pins itself on every read */
   function openBulletin() {
     const st = GameAPI.state;
+    /* round 245: in the final week of the year the board pins New Year's Eve notices only —
+       every line below is something the town already says elsewhere */
+    const nye = nyeCountdown();
+    if (nye !== null) {
+      const pins = [
+        "🎆 New Year's Eve countdown at the Public Square rink: December 31, 6–9 p.m., with DJ King Kadeem on the ice — hot chocolate for the first 100 visitors.",
+        "🍸 At 9 p.m. the uptown countdown moves to Crown Bar & Social. Two countdowns, one night.",
+        "🚌 GRT runs extended service on New Year's Eve: routes 7, 8, 12, 51, 53, 61, 201, 202, 204, 205, 206 and the 302 ION bus.",
+        "⛸️ And when the confetti settles: Winterloo is next — mark Saturday, January 23, 2027.",
+      ];
+      const head = nye === 0 ? "It's tonight!" : nye === 1 ? "One day to go!" : `${nye} days to go!`;
+      bulletinN++;
+      showModal(`<div class="result"><div class="big-emoji">🎆</div>
+        <h2>The Community Bulletin Board</h2>
+        <p class="mini-sub">New Year's Eve week in uptown Waterloo — ${head}</p>
+        ${pins.map((p) => `<p style="margin:8px 0;text-align:left">${p}</p>`).join("")}
+        <div style="height:10px"></div>
+        <button class="big-btn" id="rok">See you on the Square!</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+      return;
+    }
     /* winter talks about the rink first — the board reads the weather */
     const pool = st.winter ? [BULLETIN[1]].concat(BULLETIN.filter((_, i) => i !== 1)) : BULLETIN;
     const pins = [0, 1, 2].map((k) => pool[(bulletinN * 3 + k) % pool.length]);
