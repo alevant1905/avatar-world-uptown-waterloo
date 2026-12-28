@@ -55,6 +55,7 @@ const DEFAULT_STATE = {
   houseRoom: null,    // round 66: current room on the upper floors
   giftDay: "",   // daily gift box at 85 Albert St
   spinDay: "",   /* round 136: the Wheel of Uptown — the day of the free spin */
+  huntStep: 0,   /* round 137: the Uptown Treasure Hunt — clues collected, 0–5; 6 means the treasure is found */
   wplBag: [],    // round 92: Waterloo Public Library borrowing bag
   tableSeat: null, /* prompt 17: sharing a two-top — { room, mate } or null */
   sentPostcards: {}, /* round 68: postcard id → the message you wrote on the back */

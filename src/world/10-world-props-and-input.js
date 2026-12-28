@@ -667,6 +667,7 @@
     busWatch();
     checkLocal();
     momentsWatch();
+    huntWatch();
     dogWatch();
 
     const near = nearest();
@@ -811,7 +812,7 @@
   /* open a street door and stamp the passport, exactly as before */
   function openSpot(spot) {
     if (spot.game === "cross") { crossStreet(spot.to); return; }
-    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel });
+    const table = ({ dawb: openDawb, cafe: openCafe, bus: openBus, seven: openSeven, watami: openWatami, daldongnae: openDaldongnae, busker: openBusker, memory: openMemory, market: openMarket, farmHub: openFarmHub, shop: openShop, home: openHome, skate: openSkate, hotel: openHotel, mill: openMill, ionride: openIonRide, splash: openSplash, icecream: openIceCream, mural: openMural, fish: openFishing, bike: openBike, marlowe: openMarlowe, bulletin: openBulletin, shopcat: openShopCat, snowcone: openSnowCone, sled: openSled, holidayMarket: openHolidayMarket, dogpark: openDogPark, books: openBookstore, laurier: openLaurier, kci: openKci, rebel: openRebel, secondcup: openSecondCup, madras: openMadras, crown: openCrown, rosies: openRosies, plutus: openPlutus, longhaul: openLongHaul, loloan: openLoloan, leeandme: openLeeAndMe, communityGarden: openCommunityGarden, cityhall: openCityHall, timhortons: openTimHortons, starbucks: openStarbucks, kioskGuide: openKioskGuide, princessTwin: () => enterInterior("princessTwin"), library: openLibrary, ethels: openEthels, macgregor: openMacGregor, logschool: openLogSchool, roost: openRoost, jazzroom: openJazzRoom, midnightrun: openMidnightRun, oldfirehall: openOldFirehall, abeerb: openAbeErb, mortys: openMortys, carnegie: openCarnegie, wordsworth: openWordsWorth, carryon: openCarryOn, poppy: openPoppy, caesar1858: openCaesar1858, bell: openBell, triad: openTriad, laureltrail: openLaurelTrail, kingnorth: () => { kingNorthAt = null; enterInterior("kingNorth", 190); }, wheel: openWheel, hunt: openHunt });
     const open = table[spot.game] || (() => {});
     open();
     if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
@@ -888,6 +889,53 @@
         else toast("🌈 'Almost' pays in applause. The loudest prize on the wheel.");
       }, 2700);
     });
+  }
+
+  /* ---------------- round 137: the Uptown Treasure Hunt — five riddles, one porch ---------------- */
+  const HUNT_CLUES = [
+    { x: 950, riddle: "“Five clues hide around Uptown. The first waits where the old red-brick library keeps its green lamps and a silence like snowfall.”", found: "🗺️ Clue one, from Carnegie Green (+2 🪙)! The note inside reads: 'Where a corten-steel bell keeps the square's time — and a telescope's namesake — look again.'" },
+    { x: 15820, riddle: "'Where a corten-steel bell keeps the square's time — and a telescope's namesake — look again.'", found: "🔔 Clue two, from the Waterloo Bell (+2 🪙)! 'Where the boardwalk creaks and the lake keeps its silver secrets, dig a little deeper.'" },
+    { x: 26680, riddle: "'Where the boardwalk creaks and the lake keeps its silver secrets, dig a little deeper.'", found: "🐟 Clue three, from Silver Lake (+2 🪙)! 'Where the water wheel still turns and Waterloo's first industry hums, one more turn remains.'" },
+    { x: 27337, riddle: "'Where the water wheel still turns and Waterloo's first industry hums, one more turn remains.'", found: "🌾 Clue four, from the Grist Mill (+2 🪙)! 'Where the trail forks and the valley echoes in three languages, the last clue waits.'" },
+    { x: 29130, riddle: "'Where the trail forks and the valley echoes in three languages, the last clue waits.'", found: "🌲 Clue five, from the Laurel Trail (+2 🪙)! The final note reads: 'The treasure was never far from home. Back to the porch at 85 Albert St — dig where the sunflowers nod.'" },
+    { x: 1898, riddle: "'The treasure was never far from home. Back to the porch at 85 Albert St — dig where the sunflowers nod.'", found: "" },
+  ];
+  function huntWatch() {
+    const st = GameAPI.state;
+    if (typeof st.huntStep !== "number") st.huntStep = 0;
+    if (st.huntStep >= HUNT_CLUES.length) return;
+    const c = HUNT_CLUES[st.huntStep];
+    if (Math.abs(player.x - c.x) > 70) return;
+    st.huntStep++; GameAPI.save();
+    if (st.huntStep < HUNT_CLUES.length) {
+      addCoins(2);
+      toast(c.found + " Next: " + HUNT_CLUES[st.huntStep].riddle);
+      beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.1);
+    } else {
+      addCoins(15); confetti(); sfx.trophy();
+      showModal(`<div class="trophy"><div class="cup">🗺️💛</div>
+        <h2>THE UPTOWN TREASURE!</h2>
+        <p>Under the sunflowers at the porch of 85 Albert St: a shoebox. Inside — a passport full of stamps, a sticky-bun recipe card, five well-folded riddles, and a note in a familiar hand: <i>"The treasure was always the walk. Come back tomorrow — Uptown hides new things every day."</i></p>
+        <p class="payout">+15 🪙 — and the whole street applauds from its porches.</p>
+        <button class="big-btn" id="rok">Home sweet treasure!</button></div>`);
+      $("#rok").addEventListener("click", closeModal);
+    }
+  }
+  function openHunt() {
+    const st = GameAPI.state;
+    if (typeof st.huntStep !== "number") st.huntStep = 0;
+    const done = st.huntStep >= HUNT_CLUES.length;
+    const here = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
+    showModal(`<div class="result"><div class="big-emoji">🗺️</div>
+      <h2>The Uptown Treasure Hunt</h2>
+      <p class="mini-sub">A map folded around a note, pinned to a lamppost on King St S. Clues collected: ${Math.min(st.huntStep, HUNT_CLUES.length)}/${HUNT_CLUES.length}.</p>
+      ${done
+        ? `<p>🏡 You've already found the treasure — the porch at 85 Albert St. The map is just a souvenir now. (It smells faintly of sunflowers.)</p>`
+        : `<p><b>${HUNT_CLUES[st.huntStep].riddle}</b></p>
+           <p class="tiny">You're standing in <b>${here[0]}</b>. The clue is wherever the riddle points — walk there, and it will find you.</p>`}
+      <div style="height:8px"></div>
+      <button class="big-btn" id="rok">Back to the street</button></div>`);
+    $("#rok").addEventListener("click", closeModal);
   }
 
   /* ---------------- round 71: the community bulletin board on Public Square ----------------
