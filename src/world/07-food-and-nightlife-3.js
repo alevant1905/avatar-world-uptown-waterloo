@@ -11,6 +11,14 @@
           if (!st.done.abeLounge) { st.done.abeLounge = true; GameAPI.save(); addCoins(1); }
           toast("🛋️ Sleek yet cosy — the booth by the window is made for relaxing, sipping and connecting. Trivia teams form here on Thursdays. +1 🪙");
         } },
+      { x: 350, emoji: "🎯", label: "Throw a few darts", fn: () => {
+          /* round 102: the dartboard between the lounge and the games corner — five darts, find the zone */
+          playTiming({
+            emoji: "🎯", title: "Darts at Abe Erb", verb: "Throw",
+            howto: "Five darts — time your throw and land it in the scoring zone. Bullseye bragging rights included.",
+            rounds: 5, per: 1, bonus: 2, speed: 2.2, flag: "abeDarts", resultEmoji: "🎯✨",
+          });
+        } },
       { x: 410, emoji: "🎱", label: "Challenge someone to pool", fn: () => {
           if (!st.done.abeGames) { st.done.abeGames = true; GameAPI.save(); addCoins(1); }
           toast("🎱 The games corner: pool, darts, foosball, cornhole, crokinole, mini golf and video games. You rack 'em up — the break is always satisfying. +1 🪙");
