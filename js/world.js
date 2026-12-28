@@ -4579,6 +4579,8 @@
     { x: 21836, key: "momHuetherSun", text: "☀️ The Huether's 1855 brick holds the midday sun on King St N like it's been doing it for a century and a half — because it has. Café 1842 cups clink outside, and somewhere inside a piano clears its throat." },
     /* round 184: the middle of Laurel Trail — frog is nights, snow-hush is winters, daylight needed its own */
     { x: 27735, key: "momTrailHeron", text: "🌲 Mid-Laurel Trail the path goes dappled and the creek keeps a low running commentary. A heron lands, considers the afternoon, and decides the trail was excellent all along." },
+    /* round 185: the sidewalk stretch between Four All and the Public Square fountain — both bracketing moments are conditional */
+    { x: 14938, key: "momConeCrumbs", text: "🍦 Between Four All and the Public Square fountain, Uptown walks its slowest and sweetest block — waffle-cone crumbs, skateboard wheels ticking over the sidewalk joints, and Marlowe already saving the best fountain-side seat." },
   ];
 
   /* round 146: the real calendar — days until New Year's Eve (Dec 27–31 only), or null off-season */
