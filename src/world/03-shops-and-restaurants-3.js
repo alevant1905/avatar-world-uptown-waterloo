@@ -257,7 +257,10 @@ pre-loved garments and accessories, from jackets to knives: “Items in it for t
           sfx.coin();
           toast("🧪 Dr. Sperling high-fives you at the door: \"Every backyard is a laboratory!\" +2 🪙");
         } else {
-          toast("🧪 Dr. Sperling waves from her desk — citizen science never sleeps.");
+          /* round 327: New Year's week — the kettle joins the countdown */
+          toast(nyeCountdown() !== null
+            ? "🧪 New Year's week at Dr. Sperling's desk: citizen science never sleeps, and the kettle stays on for the countdown. The whiteboard has one new hypothesis — uptown, sample size: everyone."
+            : "🧪 Dr. Sperling waves from her desk — citizen science never sleeps.");
         }
         closeModal();
       });
