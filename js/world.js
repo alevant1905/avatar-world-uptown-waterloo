@@ -7939,6 +7939,9 @@
             st.done.hotChoc = true; GameAPI.save();
             addCoins(2);
             toast("🍫 Hot chocolate at Seven Shores with a mountain of marshmallows. The regulars toast you. +2 🪙 — 'for the marshmallow budget.'");
+          } else if (nyeCountdown() !== null) {
+            /* round 326: New Year's week — the marshmallows make one more heart */
+            toast("🍫 New Year's week hot chocolate at Seven Shores: the marshmallows arrange themselves into a heart, and the regulars toast you — because in Uptown, every cup is a countdown in a mug.");
           } else {
             const l = ["🍫 Second hot chocolate? At Seven Shores that's called 'doing inventory.'", "🍫 The marshmallows arrange themselves into a heart. Nobody knows how.", "🍫 Cocoa weather outside — the window seat is fully booked by mugs."];
             toast(l[factI % l.length]); factI++;
