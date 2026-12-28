@@ -4498,6 +4498,8 @@
     { x: 20550, key: "momBBQDrift", cond: (st) => st.night, text: "🥓 A drift of Korean BBQ smoke rolls down King St N — somewhere a grill is doing its thing and the corn cheese is bubbling. Every nose on the block agrees: dinner plans changed." },
     /* round 133: the stretch between the Huether and the Roost — jazz leaks out after dark */
     { x: 22250, key: "momJazzDrift", cond: (st) => st.night, text: "🎷 Jazz leaks out of the Huether's doors and pools on the King St N sidewalk — a trumpet note or two, then the hush of a crowd that doesn't want the set to end." },
+    /* round 134: the quiet middle of Laurel Trail — the creek gets a moment */
+    { x: 28680, key: "momCreekTalk", cond: (st) => !st.winter, text: "🌿 The Laurel Trail bends with the creek and the water talks to itself — a quick conversation about where the heron was right. You walk on so as not to interrupt." },
   ];
 
   function momentsWatch() {
