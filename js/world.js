@@ -6968,7 +6968,14 @@
         beep(880, 0.05, "sine"); beep(988, 0.06, "sine", 0.04, 0.07);
       } },
       { x: 650, emoji: "🧺", label: "Check the laundry", fn: () => {
-        toast("🧺 Laundry day on Albert Street: sheets in the breeze, the neighbour's polka-dot one definitely won the wash-day contest.");
+        /* round 255: laundry day reads the week too */
+        if (nyeCountdown() !== null) {
+          toast("🧺 Laundry day on Albert Street — and in New Year's week it's the big reset: fresh sheets for the New Year, and the neighbour's polka-dot one has claimed the top of the line for luck.");
+        } else if (st.winter) {
+          toast("🧺 Winter laundry on Albert Street: the line is stiff with frost, the sheets crackle like small flags, and everything dries smelling like clean snow.");
+        } else {
+          toast("🧺 Laundry day on Albert Street: sheets in the breeze, the neighbour's polka-dot one definitely won the wash-day contest.");
+        }
       } },
       ...(st.pet ? [{ x: 730, emoji: "🐶", label: "Tuck the pup in", fn: () => {
         toast("🐶 The pup curls up in its new doghouse — one ear out, one ear in, dreaming of sticky buns.");
