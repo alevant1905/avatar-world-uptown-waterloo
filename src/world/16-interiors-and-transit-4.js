@@ -645,8 +645,8 @@
           <button class="big-btn" id="rok">Back to the stroll!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
-      /* round 74: the Uptown Storybook — eight chapters of town history, each one unlocked
-         by visiting the place it tells about (the passport already knows who has been where) */
+      /* round 74: the Uptown Storybook — nine chapters of town history (round 84 grew it from eight),
+         each one unlocked by visiting the place it tells about (the passport already knows who has been where) */
       const STORY_CHAPTERS = [
         { need: "mill", where: "the Grist Mill", icon: "🌾", t: "Erb's Mill — 1806 & 1816", text: "Abraham Erb settled here in 1806 and built the mill in 1816 — Waterloo's first industry. Farmers came from miles around for the flour. The mill on Caroline Street is the 1997 replica; the story is the original." },
         { need: "logschool", where: "the Log Schoolhouse", icon: "🛖", t: "The Log Schoolhouse — 1820", text: "Older than every building on King Street combined, the 1820 log schoolhouse holds still for the camera like it has all the time in the world. It does." },
@@ -656,6 +656,7 @@
         { need: "mortys", where: "Morty's Pub", icon: "🍗", t: "The Pub That Moved — 2000", text: "On July 27, 2000, movers weren't in the budget — so the whole community moved Morty's tables some 300 steps up King Street. Twelve house sauces, Mild through Cajun Wet, came along." },
         { need: "triad", where: "the Triad plinth", icon: "🕯️", t: "Triad — 1981", text: "Dual, Interface & Reunited by Ann Roberts, 1981. The plinth on King Street stands empty, and at night the candles glow soft and gold. The whole street keeps a light on for Triad." },
         { need: "fish", where: "the Silver Lake dock", icon: "🌳", t: "The Jewel — Waterloo Park", text: "Waterloo Park is called the jewel of the city: Silver Lake with its boardwalk, an accessible playground, a splash pad in summer — and ducks in an orderly queue. The geese have strong opinions." },
+        { need: "princesstwin", where: "the Princess Twin", icon: "🎬", t: "The Twin — 2005", text: "Screening since January 2005, the Princess Twin was converted from the Alan Rigby House of Furniture — stadium seating, first-run indies and blockbusters alike. Fresh from the renovation announced complete on October 2, 2026: rocker seats with side aisles, 26-foot screens and 7.1 sound. Around the block, the Original Princess has kept 177 seats above a historic brewery since 1985." },
       ];
       function openStorybook() {
         const st = GameAPI.state;
@@ -667,7 +668,7 @@
           addCoins(8); confetti(); sfx.trophy();
           showModal(`<div class="trophy"><div class="cup">📕</div>
             <h2>THE TOWN HISTORIAN!</h2>
-            <p>Eight chapters, eight places, one whole town's story — Erb's mill to the Laurel mural. You didn't just walk Uptown Waterloo, you <i>read</i> it. The archive thanks you, and the donation jar tips +8 🪙.</p>
+            <p>Nine chapters, nine places, one whole town's story — Erb's mill to the Twin's marquee. You didn't just walk Uptown Waterloo, you <i>read</i> it. The archive thanks you, and the donation jar tips +8 🪙.</p>
             <button class="big-btn" id="rok">Shelve the storybook!</button></div>`);
           $("#rok").addEventListener("click", closeModal);
           return;
