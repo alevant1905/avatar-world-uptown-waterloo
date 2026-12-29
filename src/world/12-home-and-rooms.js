@@ -66,6 +66,7 @@
       spot(660, "🛌", "Deploy the extra blanket", "🛌 The extra blanket lives in the bottom drawer, folded like a flag. Deployment authorized. This is what blanket emergencies are for — and there is always one."),
       spot(310, "📖", "Add a line to the dream journal", "📖 The dream journal on the nightstand gets one more line: 'Uptown, but the fountain is chocolate.' Alex votes yes. The fountain is duly unimpressed."), /* round 104 */
       ...(nyeCountdown() !== null ? [spot(462, "🌆", "Plan the countdown from the window", "🌆 From our bedroom window in New Year's week: King Street already twinkling, the water tower standing guard. Alex and Stella agree on one thing — the countdown plan goes on the fridge tomorrow.")] : []), /* round 272 */
+      ...(winterlooCountdown() !== null ? [spot(462, "🎪", "Watch the uptown Winterloo prep", "🎪 From the bedroom window, uptown is getting festival-ready for Winterloo 2027 — Saturday, January 23, uptown-wide. Alex and Stella agree on one thing: ice-carving demonstration, the rink, and hot chocolate — in that order.")] : []), /* round 353 */
     ];
     if (id === "alex") return [
       spot(210, "🖥️", "Check Alex's desk", "🖥️ Alex's office: one monitor, one cold-coffee rescue mission, and a to-do list that respects the coffee more."),
