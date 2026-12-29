@@ -235,7 +235,9 @@
     /* round 284: in NYE week the driver turns up the holiday playlist */
     toast(nyeCountdown() !== null
       ? "Wheee — Route 7 to Public Square! 🚌 The driver turns up the holiday playlist — extended service kicks in on the 31st, and the whole uptown crowd knows it."
-      : "Wheee — Route 7 to Public Square! 🚌");
+      : winterlooCountdown() !== null
+        ? "Wheee — Route 7 to Public Square! 🚌 The driver points at the Winterloo banner — Saturday, January 23, uptown-wide, and the whole bus is already in the festival mood."
+        : "Wheee — Route 7 to Public Square! 🚌");
     const step = (t) => {
       if (!busRide) return;
       const p = Math.min(1, (t - t0) / dur);
