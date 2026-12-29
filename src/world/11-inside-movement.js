@@ -918,6 +918,21 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
         }
         beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.09);
       } }] : []),
+      ...(winterlooCountdown() !== null ? [{ x: 680, emoji: "🎪", label: "Watch uptown prep for Winterloo from the front window", fn: () => {
+        /* round 352: the Winterloo bridge — Jan 1–23, 2027, the window counts down too */
+        const wloo = winterlooCountdown();
+        if (wloo === 0) {
+          toast("🎪 Today is Winterloo 2027! Through the front window at 85 Albert: uptown-wide festival — ice-carving demonstrations, snowy activities and family entertainment, and the Snow King reigning at the Carnegie Green gazebo.");
+        } else {
+          const l = [
+            `🎪 ${wloo} day${wloo === 1 ? "" : "s"} until Winterloo 2027 — through the front window you can watch uptown getting festival-ready. Saturday, January 23, uptown-wide: ice carving, the directory map, and the Snow King's reign at the gazebo.`,
+            "🎪 From the window, Albert St drifts past toward the Square — someone has taped a Winterloo date to the glass. January 23. It stays there all month.",
+            "🎪 From the front window the whole uptown winter reads like one long warm-up: skate nights on Wednesdays, the market on Willis Way, and Winterloo on the 23rd.",
+          ];
+          toast(l[gardenI % l.length]); gardenI++;
+        }
+        beep(523, 0.07, "sine"); beep(659, 0.09, "sine", 0.05, 0.09);
+      } }] : []),
       { x: 380, emoji: "🌻", label: "Step into the backyard", fn: () => enterInterior("backyard") },
       { x: 470, emoji: "🛋️", label: "Decorate our room", fn: openDecorate },
       { x: 565, emoji: "🎄", label: st.done.tree ? "Admire the tree" : "Light the Christmas tree", fn: () => {
