@@ -56,6 +56,15 @@
             beep(330, 0.08, "sine");
             return;
           }
+          /* round 355: the Winterloo bridge — Jan 1–23, 2027, from the Abe Erb window */
+          const wloo = winterlooCountdown();
+          if (wloo !== null) {
+            toast(wloo === 0
+              ? "🌆 Today is Winterloo 2027 from the Abe Erb window: King St S heading toward the square, the festival uptown-wide, the ION humming past — a perfect afternoon for it."
+              : `🌆 Winterloo 2027 is in ${wloo} day${wloo === 1 ? "" : "s"} from the Abe Erb window: King St S heading toward the square, the fountain glinting — and uptown is getting festival-ready for Saturday, January 23.`);
+            beep(330, 0.08, "sine");
+            return;
+          }
           toast("🌆 From the window: King St S heading toward the square, the fountain glinting, the ION humming past. Casual. Crafted. Intentional.");
           beep(330, 0.08, "sine");
         } },
