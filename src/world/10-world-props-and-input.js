@@ -592,6 +592,7 @@
     const depth = inside && inside.id!=="kingNorth" && !(GameAPI.state.pose==="sit" && (inside.id==="mortys" || seatedTableSeat()));
     const dy = depth ? e.clientY-drag.startClientY : 0;
     if (!drag.moved && Math.hypot(e.clientX-drag.startClientX,dy)<5) return;
+    if (!drag.moved) leaveSofa("You");
     press = null; drag.moved = true;
     const scale=svgMap(svg).scale;
     const dx = (e.clientX - drag.startClientX) / scale;
@@ -606,7 +607,7 @@
     }
   }
   function dragEnd(e) {
-    if (e && drag?.moved && drag.room===inside) bedDrop(e,"You");
+    if (e && drag?.moved && drag.room===inside && !sofaDrop(e,"You")) bedDrop(e,"You");
     if (drag && drag.moved) {
       const st = GameAPI.state;
       if (!st.done.dragStroll) {
@@ -749,6 +750,7 @@
     if (e.target.closest("#pocket-pal")) { closeKit(); hideCast(); grabPal(e); return; }
     const item = e.target.closest("[data-item]");
     if (item) { grabItem(e, item); return; }
+    if (e.target.closest("[data-wish]")) { showShelf(); return; }
     const companion = e.target.closest("[data-companion]");
     if (companion) { grabCompanion(e, companion); return; }
     hideCast(); closeKit();
@@ -954,6 +956,8 @@
     cancelWalk();
     if (railRide) return;
     if (inside) {
+      if (isLounging("You")) { leaveSofa("You"); return; }
+      if (inside.id==="loft") { showShelf("decor"); return; }
       if (inClub()) { clubAction(({juice:"blend",prize:"claw",dream:"bed"})[inside.id]); return; }
       /* prompt 17: while seated at a shared two-top, the table hub is in reach */
       const vspot = seatedTablePrompt();

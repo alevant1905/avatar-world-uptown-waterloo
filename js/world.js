@@ -5364,6 +5364,7 @@
     const depth = inside && inside.id!=="kingNorth" && !(GameAPI.state.pose==="sit" && (inside.id==="mortys" || seatedTableSeat()));
     const dy = depth ? e.clientY-drag.startClientY : 0;
     if (!drag.moved && Math.hypot(e.clientX-drag.startClientX,dy)<5) return;
+    if (!drag.moved) leaveSofa("You");
     press = null; drag.moved = true;
     const scale=svgMap(svg).scale;
     const dx = (e.clientX - drag.startClientX) / scale;
@@ -5378,7 +5379,7 @@
     }
   }
   function dragEnd(e) {
-    if (e && drag?.moved && drag.room===inside) bedDrop(e,"You");
+    if (e && drag?.moved && drag.room===inside && !sofaDrop(e,"You")) bedDrop(e,"You");
     if (drag && drag.moved) {
       const st = GameAPI.state;
       if (!st.done.dragStroll) {
@@ -5521,6 +5522,7 @@
     if (e.target.closest("#pocket-pal")) { closeKit(); hideCast(); grabPal(e); return; }
     const item = e.target.closest("[data-item]");
     if (item) { grabItem(e, item); return; }
+    if (e.target.closest("[data-wish]")) { showShelf(); return; }
     const companion = e.target.closest("[data-companion]");
     if (companion) { grabCompanion(e, companion); return; }
     hideCast(); closeKit();
@@ -5726,6 +5728,8 @@
     cancelWalk();
     if (railRide) return;
     if (inside) {
+      if (isLounging("You")) { leaveSofa("You"); return; }
+      if (inside.id==="loft") { showShelf("decor"); return; }
       if (inClub()) { clubAction(({juice:"blend",prize:"claw",dream:"bed"})[inside.id]); return; }
       /* prompt 17: while seated at a shared two-top, the table hub is in reach */
       const vspot = seatedTablePrompt();
@@ -7251,7 +7255,8 @@
   ];
   let activeActor = "You", castDrag = null, castRoom, playerReaction = 0;
   const positions = new Map();
-  const castNames = () => Object.keys(castLooks).filter(name => GameAPI.state.cast[name]?.on);
+  const roster=()=>[...Object.keys(castLooks),...STUDIO_FRIENDS.filter(name=>GameAPI.state.cast[name]?.look)];
+  const castNames = () => roster().filter(name => GameAPI.state.cast[name]?.on);
   const castScale = () => !inside || inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
   const heroX = () => inside ? inside.px : player.x;
   const castWidth = () => inside ? INTERIORS[inside.id].width || 780 : W;
@@ -7265,8 +7270,9 @@
     const n = hero ? playerReaction : GameAPI.state.cast[name].reaction;
     const [,icon,pose,eyes,mouth] = reactions[n] || reactions[0];
     const look = actorLook(name);
+    if (isLounging(name)) return figure(look,illustrated()?"lounge":"sit");
     const art = figure(n ? {...look,eyes,mouth} : look, n ? pose : (hero ? look.pose : "stand"));
-    return `<g class="acting-${pose}">${art}</g>` + (n ? `<g class="emotion" pointer-events="none">
+    return `<g class="acting-${pose}">${art}</g>` + (n && name!==inside?.date?.name ? `<g class="emotion" pointer-events="none">
       <circle cx="210" cy="-16" r="49" fill="white" stroke="#ba84da" stroke-width="6"/>
       <text x="210" y="9" text-anchor="middle" font-size="70">${icon}</text></g>` : "");
   }
@@ -7278,7 +7284,14 @@
       const x = castLimit(heroX()+i*gap);
       if (taken.every(other=>Math.abs(x-other)>gap*.8)) return x;
     }
-    return castLimit(heroX()+gap);
+    // When the front row fills up, stagger arrivals in the widest open gap.
+    const bounds=[55,...taken.sort((a,b)=>a-b),castWidth()-55];
+    let widest=0, spot=heroX()+gap;
+    for (let i=1;i<bounds.length;i++) {
+      const dx=bounds[i]-bounds[i-1];
+      if (dx>widest) { widest=dx; spot=bounds[i]-dx/2; }
+    }
+    return castLimit(spot);
   }
   function placeCompanion(name) {
     const pos = positions.get(name);
@@ -7293,11 +7306,11 @@
     if (castRoom !== inside) { positions.clear(); castRoom = inside; castDrag = null; hideCast(); }
     document.querySelectorAll("[data-companion]").forEach(el=>el.remove());
     for (const name of castNames()) {
-      const pos = positions.get(name) || {x:nextToHero(name), y:560};
+      const pos = positions.get(name) || {x:nextToHero(name), y:inside && positions.size>=3?435:560};
       anchor.insertAdjacentHTML("beforebegin",`<g data-companion="${name}">
         <ellipse cx="210" cy="590" rx="116" ry="16" fill="#371d43" opacity=".26"/>
         <rect x="82" y="50" width="256" height="540" fill="transparent"/>
-        ${actorArt(name)}</g>`);
+        ${actorArt(name)}${wishBadge(name)}</g>`);
       pos.node = anchor.previousElementSibling;
       positions.set(name,pos);
       placeCompanion(name);
@@ -7307,7 +7320,7 @@
   function followCast(dt) {
     if (speaker) followSpeech();
     for (const [name,pos] of positions) {
-      if (name === castDrag?.name) continue;
+      if (name === castDrag?.name || isLounging(name)) continue;
       const display = busRide || railRide ? "none" : "";
       if (pos.node.style.display !== display) pos.node.style.display = display;
       const distance = Math.abs(pos.x-heroX());
@@ -7341,6 +7354,7 @@
     if (!pt || !d.start) return;
     const dx=pt.x-d.start.x, dy=pt.y-d.start.y;
     if (!d.moved && Math.hypot(dx,dy)<8) return;
+    if (!d.moved) leaveSofa(d.name);
     d.moved=true;
     hideCast();
     const pos=positions.get(d.name);
@@ -7356,7 +7370,7 @@
       Object.assign(positions.get(d.name), {x:d.pos.x,y:d.pos.y});
       placeCompanion(d.name);
     } else if (!d.moved) { activeActor=d.name; showCast(); }
-    else bedDrop(e,d.name);
+    else if (!sofaDrop(e,d.name)) bedDrop(e,d.name);
   }
   function hideCast() {
     $("#cast-tray").hidden=true;
@@ -7374,7 +7388,7 @@
     const target=hero ? $(inside ? "#if-player" : "#player-g") : positions.get(activeActor)?.node;
     const box=target?.getBoundingClientRect();
     tray.classList.toggle("align-right", !!box && box.left < tray.offsetWidth+16 && box.right < innerWidth-tray.offsetWidth);
-    tray.innerHTML=`<div class="cast-row">${["You",...Object.keys(castLooks)].map(name=>{
+    tray.innerHTML=`<div class="cast-row">${["You",...roster()].map(name=>{
       const look=actorLook(name);
       return `<button data-actor="${name}" aria-pressed="${name===activeActor}">
         <svg viewBox="66 21 288 266" aria-hidden="true">${avatarHead(look,HAIR_STYLES[look.hairStyle].id)}</svg>
@@ -7406,9 +7420,12 @@
       GameAPI.refreshEditor();
     } else if (btn.id==="cast-gather") {
       positions.clear();
+      if (inside?.sofaSeats) inside.sofaSeats={};
       if (!castNames().length) for (const name of Object.keys(castLooks)) st.cast[name]={...st.cast[name],on:true};
     } else if (btn.id==="cast-dismiss") {
+      if (inside?.date?.name===activeActor) { delete inside.date; syncClub(); }
       actor.on=false;
+      if (inside?.sofaSeats) delete inside.sofaSeats[activeActor];
       positions.delete(activeActor);
       for (const item of Object.values(st.playItems)) if (item.place==="cast-"+activeActor) item.place="bag";
       activeActor="You";
@@ -7536,6 +7553,7 @@
   }
   function sayLine(name,words) {
     const bubble=$("#play-bubble");
+    document.querySelectorAll(".is-speaking").forEach(n=>n.classList.remove("is-speaking"));
     bubble.textContent=words;
     bubble.hidden=!words;
     speaker=words?name:null;
@@ -7545,6 +7563,7 @@
     const el=speaker==="You" ? $(inside?"#if-player":"#player-g") : positions.get(speaker)?.node;
     const bubble=$("#play-bubble");
     if (!el?.isConnected || busRide || railRide) { sayLine(null,""); return; }
+    if (!el.classList.contains("is-speaking")) el.classList.add("is-speaking");
     const m=el.getScreenCTM();
     if (!m) return;
     const point=new DOMPoint(210,35).matrixTransform(m);
@@ -7553,13 +7572,20 @@
     bubble.style.top=Math.max(60+bubble.offsetHeight,point.y-8)+"px";
   }
   function closeKit() {
-    $("#play-tray").hidden=true;
+    const tray=$("#play-tray");
+    if (tray.dataset.shelf) {
+      delete tray.dataset.shelf;
+      tray.replaceChildren();
+    }
+    $("#open-bag").setAttribute("aria-expanded","false");
+    tray.hidden=true;
     $("#open-kit").setAttribute("aria-expanded","false");
     cancelKitDrag();
   }
   const miniArt=(view,markup)=>`<svg aria-hidden="true" viewBox="${view}">${markup}</svg>`;
   function openKit() {
     if (busRide || railRide || !$("#modal").hidden) return;
+    if (shelfOpen()) closeKit();
     hideCast(); cancelWalk();
     const tray=$("#play-tray");
     tray.hidden=false;
@@ -7623,6 +7649,7 @@
     if (!btn || kitDrag || e.currentTarget.hidden) return;
     const data=btn.dataset;
     if (btn.id==="kit-close") { closeKit(); return; }
+    if (shelfOpen()) { shelfTap(btn); return; }
     if (btn.id==="kit-actor") {
       const names=["You",...castNames()];
       if (names.length===1) { closeKit(); showCast(); return; }
@@ -7657,7 +7684,7 @@
     openKit();
   }
   function startKitDrag(e) {
-    const btn=e.target.closest("[data-look],[data-layer],#serve-stack");
+    const btn=e.target.closest("[data-look],[data-layer],#serve-stack,[data-pack],[data-guest]");
     if (!btn || carryingDrag || castDrag || drag || !e.isPrimary || e.button!==0) return;
     kitDrag={btn,id:e.pointerId,x:e.clientX,y:e.clientY,room:inside};
     btn.setPointerCapture(e.pointerId);
@@ -7680,6 +7707,7 @@
     d.ghost.style.transform=`translate(${e.clientX-40}px,${e.clientY-42}px)`;
     const name=kitDropName(e);
     $(".kit-target")?.classList.remove("kit-target");
+    if (d.btn.dataset.guest || playItems[d.btn.dataset.pack]?.decor) return;
     if (d.btn.dataset.layer) $("#serve-stack").classList.add("kit-target");
     else if (d.btn.id==="serve-stack" && palPos && petAtPoint(e)) palPos.node.classList.add("kit-target");
     else if (name) (name==="You" ? $(inside?"#if-bob":"#player-bob") : positions.get(name).node).classList.add("kit-target");
@@ -7693,6 +7721,10 @@
     if (!d || d.id!==e.pointerId) return;
     cancelKitDrag();
     if (!d.ghost) return;
+    if (shelfOpen()) {
+      if (d.room===inside && $("#modal").hidden && e.type==="pointerup") shelfDrop(d.btn,e);
+      return;
+    }
     // Replace the captured button before a release can also count as a tap.
     const name=kitDropName(e);
     if (d.room===inside && $("#modal").hidden && e.type==="pointerup") {
@@ -7829,13 +7861,16 @@
       <g class="toy-art">${inHand(state.place) ? "" : '<ellipse rx="22" ry="4" fill="#1c130e" opacity=".24"/>'}${item.art(state.used)}</g></g>`;
   }
   const inHand = place => place==="hand" || place.startsWith("cast-");
-  function handTransform(place) {
-    if (!illustrated()) return "translate(304 372) scale(1.65)";
+  function handTransform(place,left) {
+    if (!illustrated()) return left?"translate(116 372) scale(1.65)":"translate(304 372) scale(1.65)";
     const n = place==="hand" ? playerReaction : GameAPI.state.cast[place.slice(5)]?.reaction;
     const pose = POSES.find(p=>p.id===(n ? reactions[n][2] : place==="hand" ? GameAPI.state.pose : "stand"));
-    const [a,b]=(pose?.right || [16,10]).map(v=>v*Math.PI/180);
-    const x=261+60*Math.sin(a)+63*Math.sin(b), y=321+60*Math.cos(a)+63*Math.cos(b);
-    const angle=(pose?.tilt || 0)*Math.PI/180;
+    const seated=isLounging(place==="hand"?"You":place.slice(5));
+    const angles=seated?[14,-26]:left?pose?.left:pose?.right;
+    const [a,b]=(angles || [16,10]).map(v=>v*Math.PI/180);
+    const reach=60*Math.sin(a)+63*Math.sin(b);
+    const x=left?159-reach:261+reach, y=321+60*Math.cos(a)+63*Math.cos(b);
+    const angle=(seated?0:pose?.tilt || 0)*Math.PI/180;
     return `translate(${210+(x-210)*Math.cos(angle)-(y-420)*Math.sin(angle)} ${445+(x-210)*Math.sin(angle)+(y-420)*Math.cos(angle)}) scale(2.35)`;
   }
   function drawItems() {
@@ -7843,13 +7878,14 @@
     const hand = $(inside ? "#if-player" : "#player-facing");
     if (!hand) return;
     // The small play pieces stay reachable on top of the larger scenery.
-    for (const id of Object.keys(playItems).sort((a,b)=>(playItems[b].size || 1)-(playItems[a].size || 1))) {
+    const order=id=>playItems[id].behind?0:id==="table"?1:playItems[id].decor?2:3;
+    for (const id of Object.keys(playItems).sort((a,b)=>order(a)-order(b))) {
       const item = itemState(id);
       if (inHand(item.place)) {
         const owner = item.place === "hand" ? hand : positions.get(item.place.slice(5))?.node;
         if (!owner) continue;
         owner.insertAdjacentHTML("beforeend", itemMarkup(id));
-        owner.lastElementChild.setAttribute("transform", handTransform(item.place));
+        owner.lastElementChild.setAttribute("transform", handTransform(item.place,item.left));
       } else if (inside && item.place === inside.id && Number.isFinite(item.x) && Number.isFinite(item.y)) {
         const layer = playItems[id].behind ? $("#inside-svg [data-companion]") || $("#if-player") : $("#if-marks");
         layer.insertAdjacentHTML("beforebegin", itemMarkup(id));
@@ -7857,21 +7893,34 @@
       }
     }
   }
-  function moveItem(id, place, x, y, used = !!itemState(id).used) {
+  function moveItem(id, place, x, y, used = !!itemState(id).used, preferLeft) {
     const state = GameAPI.state;
     const items = { ...state.playItems };
+    const item={used,place,x,y};
     if (inHand(place)) {
-      for (const key of Object.keys(items)) {
-        if (items[key].place === place) items[key] = { ...items[key], place: "bag" };
-      }
+      const held=Object.keys(items).filter(key=>key!==id && items[key].place===place);
+      const full=left=>held.find(key=>!!items[key].left===left);
+      let left=preferLeft ?? false;
+      if (full(left) && !full(!left)) left=!left;
+      const swap=full(left);
+      if (swap) items[swap]={used:items[swap].used,place:"bag"};
+      if (left) item.left=true;
+    } else if (inside && place===inside.id && (!playItems[id].decor || id==="cake") && onTable(x,y)) {
+      Object.assign(item,positionOnTable(x),{onTable:true});
     }
-    items[id] = { used, place, x, y };
-    state.playItems = items;
-    GameAPI.save(); drawItems();
+    if (id==="table") moveWithTable(items,place,x,y);
+    if (id==="sofa" && inside?.sofaSeats) {
+      for (const name of Object.keys(inside.sofaSeats)) leaveSofa(name);
+    }
+    items[id]=item;
+    state.playItems=items;
+    GameAPI.save(); drawItems(); giveWish(id,place);
   }
   function useItem(id) {
     const item = itemState(id);
+    if (furniture[id]) { useFurniture(id); return; }
     if (!playItems[id].decor && !inHand(item.place)) { moveItem(id, "hand"); return; }
+    if (id==="wand") { starMagic(item.place); return; }
     if (id==="smoothie") { sipJuice(item.place); return; }
     if (snackSlots.includes(id)) { tasteStack(id); return; }
     if (id === "ball") {
@@ -7897,7 +7946,7 @@
     const rows = visible.map(([id, item]) => {
       const place = itemState(id).place;
       const label = decor ? (place === inside.id ? "Pack up" : "Place") : place === "hand" ? "Put away" : place === "bag" ? "Hold" : inHand(place) ? "From "+place.slice(5) : "Bring here";
-      return `<button data-pack="${id}"><svg viewBox="-36 -68 72 74" aria-hidden="true">${item.art(itemState(id).used)}</svg>
+      return `<button data-pack="${id}"><svg viewBox="${item.thumb||'-36 -68 72 74'}" aria-hidden="true">${item.art(itemState(id).used)}</svg>
         <b>${item.name}</b><small>${label}</small></button>`;
     });
     const action = held && (itemState(held).used ? playItems[held].again : playItems[held].action);
@@ -7935,21 +7984,40 @@
     if (!d.moved && Math.hypot(e.clientX-d.x, e.clientY-d.y) < 7) return;
     const pt = scenePoint(e, d.svg);
     if (!pt) return;
-    if (!d.moved) { d.svg.appendChild(d.node); d.moved = true; }
+    if (!d.moved) {
+      d.svg.appendChild(d.node); d.moved=true;
+      if (d.id==="table") {
+        d.cups=[];
+        for (const node of d.svg.querySelectorAll("[data-item]")) {
+          const item=itemState(node.dataset.item);
+          if (!item.onTable || item.place!==inside.id) continue;
+          d.svg.appendChild(node);
+          d.cups.push({node,dx:item.x-itemState("table").x,scale:playItems[node.dataset.item].size||1});
+        }
+      }
+    }
     const size=playItems[d.id].size;
-    const margin=size ? size*30 : 26;
     if (size && !d.offset) {
       const start=scenePoint({clientX:d.x,clientY:d.y}, d.svg);
       d.offset={x:itemState(d.id).x-start.x, y:itemState(d.id).y-start.y};
     }
-    d.px = Math.max(margin, Math.min(castWidth()-margin, pt.x+(d.offset?.x || 0)));
-    d.py = Math.max(size ? (d.id==="picnic" ? 445 : 220+size*45) : 165, Math.min(590, pt.y+(d.offset?.y ?? 20)));
+    if (size) {
+      const point=propPoint(d.id,pt.x+d.offset.x,pt.y+d.offset.y);
+      d.px=point.x; d.py=point.y;
+      for (const cup of d.cups || []) {
+        cup.node.setAttribute("transform",`translate(${point.x+cup.dx} ${point.y-100}) scale(${cup.scale})`);
+      }
+    } else {
+      d.px=Math.max(26,Math.min(castWidth()-26,pt.x));
+      d.py=Math.max(165,Math.min(590,pt.y+20));
+    }
     d.node.setAttribute("transform", `translate(${d.px} ${d.py}) scale(${size || castScale() * 2.35})`);
   }
   function recipient(d) {
     const k=castScale();
     let target=null, distance=154*k;
     for (const [place,x,y] of [["hand",heroX(),inside?.feetY ?? FEET], ...Array.from(positions,([name,p])=>["cast-"+name,p.x,p.y])]) {
+      if (inside?.sleeper===(place==="hand"?"You":place.slice(5))) continue;
       if (Math.abs(d.px-x)<distance && d.py>y-545*k && d.py<y-55*k) {
         target=place; distance=Math.abs(d.px-x);
       }
@@ -7964,14 +8032,24 @@
     if (!d.moved) { useItem(d.id); return; }
     const bag = $("#open-bag").getBoundingClientRect();
     if (e.clientX>=bag.left && e.clientX<=bag.right && e.clientY>=bag.top && e.clientY<=bag.bottom) {
-      moveItem(d.id,"bag"); sfx.hit(); return;
+      moveItem(d.id,"bag");
+      if (shelfOpen()) showShelf($("#play-tray").dataset.shelf);
+      sfx.hit(); return;
     }
-    if (playItems[d.id].decor) { moveItem(d.id,inside.id,d.px,d.py); return; }
+    if (playItems[d.id].decor) {
+      moveItem(d.id,inside.id,d.px,d.py);
+      if (shelfOpen()) showShelf($("#play-tray").dataset.shelf);
+      return;
+    }
+    placeToy(d);
+  }
+  function placeToy(d) {
     if (snackSlots.includes(d.id) && petAt(d.px,d.py)) {
       const layers=GameAPI.state.snacks[d.id];
       delete GameAPI.state.snacks[d.id]; delete GameAPI.state.playItems[d.id];
       GameAPI.save(); drawItems(); feedPal(layers); return;
     }
+    if (onTable(d.px,d.py)) { moveItem(d.id,inside.id,d.px,d.py); return; }
     if (inside?.id==="dream" && (d.id.startsWith("plush") || d.id==="bear") &&
         d.px>398 && d.px<770 && d.py>170 && d.py<504) {
       moveItem(d.id,"dream",d.px>580?675:490,342,true);
@@ -7980,7 +8058,10 @@
     const owner = recipient(d);
     if (owner) {
       const feet = owner==="hand" ? inside?.feetY ?? FEET : positions.get(owner.slice(5)).y;
-      moveItem(d.id,owner);
+      const friend=owner==="hand"?null:positions.get(owner.slice(5));
+      const dir=friend?(friend.x>heroX()?-1:1):inside?.dir||player.dir;
+      const left=(d.px-(friend?.x??heroX()))*dir<0;
+      moveItem(d.id,owner,undefined,undefined,undefined,left);
       if (d.id==="smoothie" && d.py<feet-290*castScale()) sipJuice(owner);
       else if (snackSlots.includes(d.id) && d.py<feet-290*castScale()) tasteStack(d.id);
       else sfx.hit();
@@ -8008,6 +8089,7 @@
   function frameInside(dt, walking) {
     const speed = inside.id === "kingNorth" ? walkSpeed(dt) : 280;
     let moving = walking || !!(drag && drag.moved);
+    if (walking || keys.left || keys.right) leaveSofa("You");
     /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
     const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
     /* prompt 17: sharing a two-top, you stay at your chair — pinned to it every frame */
@@ -11656,7 +11738,7 @@ Object.assign(ROOM_LIVE, {
   }
 
   // The Clubhouse is a portable playset. It has no real street address.
-  const clubRooms={juice:"Smoothies", dream:"Sleepover", prize:"Claw game"};
+  const clubRooms={loft:"My Loft", juice:"Smoothies", dream:"Sleepover", prize:"Claw game"};
   const fruitOrders=[[0,1],[2,3],[0,3],[1,2],[0,2],[1,3]];
   const clubState=()=>GameAPI.state.clubhouse;
   const clubOrder=()=>fruitOrders[clubState().drinks%fruitOrders.length];
@@ -11670,6 +11752,11 @@ Object.assign(ROOM_LIVE, {
     available:()=>!!clubState().cup};
 
   function clubWall(id) {
+    if (id==="loft") {
+      furnishLoft();
+      const {theme,night}=GameAPI.state.loft;
+      return PocketArt.loft(theme,night);
+    }
     const {dark,won}=clubState(), name=inside.sleeper;
     const head=name ? `<g transform="translate(487 192) scale(.47)">${figure({...actorLook(name),eyes:3,mouth:0})}</g>` : "";
     const treats=id==="juice"?["cocoa","sundae","flowers"].map(key=>playItems[key].art(false)):null;
@@ -11681,14 +11768,18 @@ Object.assign(ROOM_LIVE, {
   function visitClub(id) {
     if (!$("#modal").hidden || busRide || railRide || !Object.hasOwn(clubRooms,id)) return;
     if (inside && !inClub()) leaveMapRoom();
-    enterInterior(id,id==="prize"?221:311);
+    enterInterior(id,id==="prize"?221:id==="loft"?273:311);
   }
   function syncClub() {
     const nav=$("#club-nav");
     nav.hidden=!inClub();
-    if (nav.hidden) return;
+    if (nav.hidden) {
+      $("#club-roof")?.remove(); $("#club-garden")?.remove(); return;
+    }
+    if (!$("#club-roof")) $("#inside-svg").insertAdjacentHTML("beforebegin",PocketArt.exterior());
     const st=clubState();
     const tips={
+      loft:"Drag furniture or tap it. Open Bag for more.",
       juice:st.cup?"Tap your drink or share it with a friend.":
         `Match the two fruits, then blend! · ${st.drinks} served`,
       dream:inside.sleeper ? (st.dark?"Sweet dreams! Tap the bed to wake up.":"Tap the lamp to turn out the lights.") :
@@ -11697,7 +11788,8 @@ Object.assign(ROOM_LIVE, {
     };
     nav.innerHTML=`<button data-visit-club="exit" aria-label="Back to street">←<span> Street</span></button>`+
       Object.entries(clubRooms).map(([id,label])=>`<button data-visit-club="${id}" aria-pressed="${inside.id===id}">${label}</button>`).join("")+
-      `<div class="club-hint">${tips[inside.id]}</div>`;
+      (inside.id==="loft"?`<button id="club-date">${inside.date?wishText():"★ Play date"}</button>${inside.date?'<button id="date-close" aria-label="End play date">✕</button>':""}`:
+        `<div class="club-hint">${tips[inside.id]}</div>`);
     const sleeper=inside.sleeper;
     $("#if-player").classList.toggle("club-nap",sleeper==="You");
     for (const [name,p] of positions) p.node.classList.toggle("club-nap",name===sleeper);
@@ -11768,6 +11860,12 @@ Object.assign(ROOM_LIVE, {
       const item=["cocoa","sundae","flowers"][+action.slice(-1)];
       moveItem(item,"hand",undefined,undefined,false);
       inside.drawer=null; refreshClub(); sfx.hit(); return;
+    }
+    if (inside.id==="loft") {
+      const loft=GameAPI.state.loft;
+      if (action==="paint") loft.theme=(loft.theme+1)%4;
+      else if (action==="sky") loft.night=!loft.night;
+      GameAPI.save(); refreshClub(); sfx.hit(); return;
     }
     if (inside.id==="juice") {
       const mix=inside.mix ||= [];
@@ -11866,6 +11964,286 @@ Object.assign(ROOM_LIVE, {
     $("#club-cord").setAttribute("d","M0 149V"+y);
     $("#club-grip").setAttribute("transform","translate(0 "+y+")");
   }
+
+  // Props use the existing inventory so they can travel between rooms.
+  const furniture={
+    sofa:   ["Sofa",375,500,170,184,true],
+    table:  ["Tea table",570,565,112,120,false],
+    mirror: ["Salon",690,495,109,292,true],
+    glow:   ["Lamp",110,501,80,246,true],
+    tank:   ["Fish tank",110,445,110,150,true],
+    canvas: ["Painting",111,318,88,135,true],
+    dance:  ["Dance",108,574,78,126,false],
+    fern:   ["Plant",179,520,119,196,true]
+  };
+  for (const [id,[name,x,y,w,h,behind]] of Object.entries(furniture)) {
+    playItems[id]={name,x,y,decor:true,size:1,behind,art:PocketArt.furnishings[id],
+      thumb:`${-w-6} ${-h-5} ${w*2+12} ${h+13}`};
+  }
+  function furnishLoft() {
+    const st=GameAPI.state;
+    if (st.loft.furnished) return;
+    for (const [id,[,x,y]] of Object.entries(furniture)) {
+      if (!st.playItems[id] && !["fern","canvas","glow"].includes(id)) st.playItems[id]={place:"loft",x,y,used:false};
+    }
+    st.loft.furnished=true;
+    GameAPI.save();
+  }
+  function propPoint(id,x,y) {
+    const data=furniture[id], size=playItems[id].size;
+    const margin=data?data[3]*.83:size*30;
+    const floor=data?(id==="canvas"?207:data[2]-72):id==="picnic"?445:220+size*45;
+    return {x:Math.max(margin, Math.min(castWidth()-margin,x)),y:Math.max(floor,Math.min(id==="canvas"?405:582,y))};
+  }
+  function onTable(x,y) {
+    const t=itemState("table");
+    return inside && t.place===inside.id && Math.abs(t.x-x)<115 && Math.abs(t.y-100-y)<61;
+  }
+  function positionOnTable(x) {
+    const t=itemState("table");
+    return {x:t.x+Math.max(-85,Math.min(85,x-t.x)),y:t.y-100};
+  }
+  function moveWithTable(items,target,x,y) {
+    const table=items.table;
+    if (!table) return;
+    for (const item of Object.values(items)) {
+      if (item.onTable && item.place===table.place) {
+        if (target===table.place && target!=="bag") {
+          item.x+=x-table.x; item.y=y-100;
+        } else delete item.onTable;
+      }
+    }
+  }
+  function isLounging(name) { return inside?.sofaSeats?.[name]!=null; }
+  function leaveSofa(name) {
+    if (!isLounging(name)) return;
+    delete inside.sofaSeats[name];
+    if (name==="You") inside.feetY=IFEET;
+    else if (positions.has(name)) positions.get(name).y=560;
+    redrawActors();
+  }
+  function seatPerson(name,x) {
+    const seat=itemState("sofa");
+    if (!inside || inside.id!==seat.place || inside.sleeper===name) return;
+    if (name==="You" && (seatedTableSeat() || (inside.id==="mortys" && GameAPI.state.pose==="sit"))) return;
+    const seats=inside.sofaSeats ||= {};
+    const side=x<seat.x?-1:1;
+    const taken=Object.values(seats);
+    if (taken.includes(side) && taken.includes(-side) && !isLounging(name)) {
+      toast("Both seats are taken. Drag a friend off the sofa first."); return;
+    }
+    cancelWalk();
+    if (isLounging(name)) { leaveSofa(name); return; }
+    seats[name]=taken.includes(side)?-side:side;
+    const px=seat.x+seats[name]*71;
+    if (name==="You") { inside.px=px; inside.feetY=seat.y; playerReaction=0; updateInsidePlayer(); }
+    else { Object.assign(positions.get(name),{x:px,y:seat.y}); GameAPI.state.cast[name].reaction=0; GameAPI.save(); }
+    redrawActors(); sfx.hit();
+  }
+  function sofaDrop(e,name) {
+    const seat=itemState("sofa");
+    if (!inside || seat.place!==inside.id || e.type!=="pointerup") return false;
+    const pt=scenePoint(e,$("#inside-svg"));
+    if (!pt || Math.abs(pt.x-seat.x)>166 || pt.y>seat.y+20 || pt.y<seat.y-193) return false;
+    seatPerson(name,pt.x); return true;
+  }
+  function useFurniture(id) {
+    if (id==="sofa") { seatPerson("You",heroX()); return; }
+    if (id==="mirror") {
+      hideCast(); kitMode="hair"; kitActor=activeActor; openKit();
+    }
+    const item=itemState(id);
+    item.used=!item.used;
+    if (id==="dance") {
+      const n=item.used?4:0;
+      if (n && inside.sofaSeats) {
+        for (const name of Object.keys(inside.sofaSeats)) leaveSofa(name);
+      }
+      playerReaction=n;
+      for (const name of castNames()) GameAPI.state.cast[name].reaction=n;
+      if (n) confetti();
+      redrawActors();
+    } else drawItems();
+    GameAPI.save(); sfx.hit();
+  }
+
+  // A shallow drawer leaves the rest of the scene available for drops.
+  function shelfOpen() {
+    const tray=$("#play-tray");
+    return !tray.hidden && !!tray.dataset.shelf;
+  }
+  function showShelf(tab="toys") {
+    if (busRide || railRide || !$("#modal").hidden) return;
+    cancelWalk(); hideCast();
+    const tray=$("#play-tray"), decor=inside && inside.id!=="kingNorth";
+    if (!decor && tab==="decor") tab="toys";
+    const scroll=tray.dataset.shelf===tab ? tray.querySelector(".kit-choices")?.scrollLeft || 0 : 0;
+    tray.dataset.shelf=tab;
+    tray.hidden=false;
+    $("#open-bag").setAttribute("aria-expanded","true");
+    $("#open-kit").setAttribute("aria-expanded","false");
+    const tabs=[["toys","Toys"],...(decor?[["decor","Decorate"]]:[]),["friends","Friends"]];
+    let buttons;
+    if (tab==="friends") {
+      buttons=roster().map(name=>{
+        const look=actorLook(name);
+        return `<button data-guest="${name}" aria-pressed="${positions.has(name)}">${miniArt("44 0 332 304",avatarHead(look,HAIR_STYLES[look.hairStyle].id))}<span>${positions.has(name)?"✓ ":"+"}${name}</span></button>`;
+      }).join("");
+    } else {
+      const ids=Object.keys(playItems).filter(id=>{
+        const item=playItems[id];
+        return !!item.decor===(tab==="decor") && (!item.available || item.available()) &&
+          (!snackSlots.includes(id) || GameAPI.state.snacks[id]?.length);
+      });
+      ids.sort((a,b)=>Number(!!furniture[b])-Number(!!furniture[a]));
+      if (tab==="toys" && currentWish()) ids.unshift(...ids.splice(ids.indexOf(currentWish()),1));
+      buttons=ids.map(id=>{
+        const prop=playItems[id],state=itemState(id);
+        const here=prop.decor?state.place===inside.id:state.place==="hand";
+        return `<button data-pack="${id}" aria-pressed="${here}" title="${here?"Put away":prop.name}">${miniArt(prop.thumb||"-36 -68 72 74",prop.art(state.used))}<span>${prop.name}</span></button>`;
+      }).join("");
+    }
+    const hint=tab==="toys" && currentWish()?wishText()+". Tap or drag it over!":tab==="friends"?"Drag a friend into the scene. Make more in Studio → Outfits.":
+      tab==="decor"?"Drag furniture into place. Drag it back to Bag to pack it.":
+      "Drag a toy to either hand, a friend or a table. Tap to hold or pack.";
+    tray.innerHTML=`<div class="kit-pages">
+      ${tabs.map(([id,label])=>`<button id="${id}-page" data-shelf-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join("")}
+      <button id="shelf-all">All items</button><button id="kit-close" aria-label="Close bag">✕</button></div>
+      <div class="kit-body"><button class="shelf-step" data-scroll="-1" aria-label="Previous">‹</button>
+      <div class="kit-choices">${buttons}</div><button class="shelf-step" data-scroll="1" aria-label="Next">›</button></div>
+      <small>${hint}</small>`;
+    const strip=tray.querySelector(".kit-choices");
+    strip.scrollLeft=currentWish() && tab==="toys"?0:scroll;
+    if (strip.scrollWidth<=strip.clientWidth) tray.querySelectorAll(".shelf-step").forEach(btn=>btn.hidden=true);
+  }
+  function inviteGuest(name,point) {
+    const st=GameAPI.state;
+    if (!roster().includes(name)) return;
+    activeActor=name;
+    st.cast[name]={...st.cast[name],on:true};
+    if (inside?.sleeper===name) inside.sleeper=null;
+    if (isLounging(name)) delete inside.sofaSeats[name];
+    const k=castScale();
+    const x=point?castLimit(point.x):nextToHero(name);
+    const y=point?Math.min(583,Math.max(k===SCALE?509:435,point.y+k*267)):inside && positions.size>=3?435:560;
+    positions.set(name,{x,y});
+    GameAPI.save(); redrawActors(); sfx.hit();
+  }
+  function shelfTap(btn) {
+    const tab=$("#play-tray").dataset.shelf;
+    if (btn.dataset.shelfTab) { showShelf(btn.dataset.shelfTab); return; }
+    if (btn.id==="shelf-all") { closeKit(); openBag(tab==="decor"); return; }
+    if (btn.dataset.scroll) {
+      const row=$("#play-tray .kit-choices");
+      row.scrollBy({left:Number(btn.dataset.scroll)*row.clientWidth*.82,behavior:"smooth"}); return;
+    }
+    if (btn.dataset.guest) { inviteGuest(btn.dataset.guest); closeKit(); return; }
+    const id=btn.dataset.pack;
+    if (!id) return;
+    if (id===currentWish()) {
+      moveItem(id,"cast-"+inside.date.name);
+      if (currentWish()) showShelf();
+      return;
+    }
+    const prop=playItems[id], item=itemState(id);
+    if (prop.decor) {
+      const x=Math.max(0,$("#inside-svg").viewBox.baseVal.x)+prop.x;
+      moveItem(id,item.place===inside.id?"bag":inside.id,x,prop.y);
+    } else moveItem(id,item.place==="hand"?"bag":"hand");
+    closeKit();
+  }
+  function shelfDrop(btn,e) {
+    const pt=scenePoint(e,$(inside?"#inside-svg":"#world-svg"));
+    const tab=$("#play-tray").dataset.shelf;
+    if (!pt || pt.y<100 || pt.y>640 || $("#play-tray").contains(document.elementFromPoint(e.clientX,e.clientY))) {
+      showShelf(tab); return;
+    }
+    const name=btn.dataset.guest, id=btn.dataset.pack;
+    if (name) {
+      inviteGuest(name,pt);
+      if (!sofaDrop(e,name)) bedDrop(e,name);
+    } else if (playItems[id].decor) {
+      const loc=propPoint(id,pt.x,pt.y+(furniture[id]?.[4]||playItems[id].size*44)/2);
+      moveItem(id,inside.id,loc.x,loc.y);
+    } else {
+      placeToy({id,px:pt.x,py:pt.y+20});
+    }
+    if (shelfOpen()) showShelf(tab);
+  }
+
+  // A short pretend-play challenge. Leaving the loft ends the visit.
+  const wishPool=["bear","ball","flowers","book","sundae","cocoa","camera","lantern"];
+  const currentWish=()=>inside?.date?.queue[0];
+  function wishText() {
+    const d=inside.date;
+    return `${d.name} wants the ${playItems[currentWish()].name} · ${4-d.queue.length}/3`;
+  }
+  function wishBadge(name) {
+    if (inside?.date?.name!==name) return "";
+    const icon=playItems[currentWish()].art(false);
+    return `<g data-wish="${currentWish()}" cursor="pointer" transform="translate(210 -15)">
+      <ellipse rx="74" ry="67" fill="white" stroke="#e96e9e" stroke-width="8"/>
+      <circle cy="73" r="10" fill="white" stroke="#e96e9e" stroke-width="5"/>
+      <g transform="translate(0 45) scale(1.55)">${icon}</g></g>`;
+  }
+  function startDate() {
+    if (inside?.id!=="loft") return;
+    if (inside.date) { showShelf(); return; }
+    const name=positions.has(activeActor)?activeActor:castNames()[0] || "Pip";
+    const pool=wishPool.slice();
+    const queue=Array.from({length:3},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    leaveSofa("You");
+    inside.date={name,queue};
+    inviteGuest(name,{x:445,y:374});
+    if (Math.abs(heroX()-445)<146) { inside.px=266; updateInsidePlayer(); }
+    GameAPI.state.cast[name].reaction=0; GameAPI.save();
+    cancelWalk(); sayLine(null,""); redrawActors(); syncClub(); showShelf();
+  }
+  function stopDate() {
+    if (!inside?.date) return;
+    delete inside.date;
+    closeKit(); redrawActors(); syncClub();
+  }
+  function giveWish(id,owner) {
+    if (!currentWish() || id!==currentWish() || owner!=="cast-"+inside.date.name) return;
+    const {queue,name}=inside.date;
+    queue.shift();
+    if (queue.length) {
+      sfx.hit(); redrawActors(); syncClub();
+      return;
+    }
+    const st=GameAPI.state;
+    st.playdates++;
+    st.cast[name].reaction=2;
+    delete inside.date;
+    GameAPI.save(); closeKit(); redrawActors(); syncClub();
+    confetti(); sfx.trophy();
+    if (st.playdates===1) {
+      moveItem("wand","hand");
+      sayLine(name,"A star wand for you! Tap it!");
+    } else {
+      sayLine(name,"Let's play again!"); addCoins(5);
+    }
+  }
+  playItems.wand={
+    name:"Star wand",action:"Sparkle",available:()=>GameAPI.state.playdates>0,
+    art:()=>`<g stroke-linejoin="round" stroke-linecap="round"><path d="M-14 -3L8 -41" stroke="#573869" stroke-width="11"/>
+      <path d="M-14 -3L8 -41" stroke="#f9a3d0" stroke-width="6"/>
+      <path d="M9 -65L15 -52L30 -50L19 -39L23 -24L9 -31L-5 -24L-2 -39L-13 -50L3 -52Z" fill="#ffe577" stroke="#794270" stroke-width="3"/>
+      <circle cx="7" cy="-46" r="4" fill="white"/></g>`
+  };
+  function starMagic(place) {
+    const name=place==="hand"?"You":place.slice(5);
+    const st=GameAPI.state;
+    const actor=actorLook(name);
+    const colour=(actor.topColor+1)%OUTFIT_COLORS.length;
+    changeClothes(name,{topColor:colour,shoeColor:colour});
+    confetti();
+    sayLine(null,"");
+    if (inside?.id==="loft") {
+      st.loft.theme=(st.loft.theme+1)%4; GameAPI.save(); refreshClub();
+    }
+  }
   function starbucksHotspots() {
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
@@ -11963,7 +12341,7 @@ Object.assign(ROOM_LIVE, {
   }
 
   const INTERIORS = {
-    juice:clubInterior('juice'), dream:clubInterior('dream'), prize:clubInterior('prize'),
+    loft:clubInterior('loft'), juice:clubInterior('juice'), dream:clubInterior('dream'), prize:clubInterior('prize'),
     cityAtrium: { svg: () => bakedRoom("cityAtrium"), hotspots: () => [
       ifDoor("Step outside City Hall"),
       { x: 212, emoji: "📋", label: "Visit the service counter", fn: openCityHall },
@@ -13502,7 +13880,7 @@ Object.assign(ROOM_LIVE, {
       if (!built) { buildScene(); built = true; }
       updateHUD();
       updateClockLabel(); /* prompt 8: show the saved clock state */
-      if (club) visitClub('juice');
+      if (club) visitClub('loft');
       else if (!GameAPI.state.done.intro) {
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
@@ -13552,17 +13930,23 @@ Object.assign(ROOM_LIVE, {
           $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
         });
       }
-      $("#open-bag").onclick = () => { hideCast(); closeKit(); openBag(); };
+      $("#open-bag").onclick = () => {
+        if (shelfOpen()) { closeKit(); return; }
+        closeKit(); showShelf();
+      };
       $("#town-map").onclick = townMap;
-      $("#club-open").onclick=()=>visitClub("juice");
+      $("#club-open").onclick=()=>visitClub("loft");
       $("#club-nav").onclick=e=>{
+        if (e.target.closest("#club-date")) { startDate(); return; }
+        if (e.target.closest("#date-close")) { stopDate(); return; }
         const id=e.target.closest("button")?.dataset.visitClub;
         if (id==="exit") exitInterior();
         else if (id && id!==inside?.id) visitClub(id);
       };
       $("#btn-pals").onclick = openPals;
       $("#open-kit").onclick = () => {
-        if (!$("#play-tray").hidden) { closeKit(); return; }
+        if (shelfOpen()) closeKit();
+        else if (!$("#play-tray").hidden) { closeKit(); return; }
         kitActor=activeActor; openKit();
       };
       const tray=$("#play-tray");

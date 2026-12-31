@@ -240,7 +240,8 @@ const cuts = [
     return kind==="bottom" ? legs(id,c,"#f6c39f") : shoes(id,c,"#f6c39f");
   }
   function doll(s,poseId) {
-    const pose = POSES.find(p => p.id===poseId) || POSES[0];
+    const seated=poseId==="lounge";
+    const pose = POSES.find(p => p.id===(seated?"sit":poseId)) || POSES[0];
     const cut = HAIR_STYLES[s.hairStyle].id, skin = SKINS[s.skin].c;
     const color = i => OUTFIT_COLORS[i].c;
     const extra = EXTRAS.find(e => e.id===s.extra)?.fn() || "";
@@ -253,8 +254,8 @@ const cuts = [
     return `<g class="char" stroke-linejoin="round">
       <g transform="rotate(${pose.tilt||0} 210 420)">
         <g transform="${headAt}">${face(s,cut,true)}</g>
-        ${legs(s.top==="dress"?"none":s.bottom,s.bottom==="none"?"#634873":color(s.bottomColor),skin)}
-        ${shoes(s.shoes,color(s.shoeColor),skin)}
+        <g transform="${seated?"translate(0 128) scale(1 .68)":""}">${legs(s.top==="dress"?"none":s.bottom,s.bottom==="none"?"#634873":color(s.bottomColor),skin)}</g>
+        <g transform="${seated?"translate(0 -48)":""}">${shoes(s.shoes,color(s.shoeColor),skin)}</g>
         ${front?"":arms}
         ${top(s.top,color(s.topColor))}
         ${line("M210 266V288",skin,44)}

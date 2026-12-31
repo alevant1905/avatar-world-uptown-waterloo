@@ -86,7 +86,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   ];
   let activeActor = "You", castDrag = null, castRoom, playerReaction = 0;
   const positions = new Map();
-  const castNames = () => Object.keys(castLooks).filter(name => GameAPI.state.cast[name]?.on);
+  const roster=()=>[...Object.keys(castLooks),...STUDIO_FRIENDS.filter(name=>GameAPI.state.cast[name]?.look)];
+  const castNames = () => roster().filter(name => GameAPI.state.cast[name]?.on);
   const castScale = () => !inside || inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
   const heroX = () => inside ? inside.px : player.x;
   const castWidth = () => inside ? INTERIORS[inside.id].width || 780 : W;
@@ -100,8 +101,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const n = hero ? playerReaction : GameAPI.state.cast[name].reaction;
     const [,icon,pose,eyes,mouth] = reactions[n] || reactions[0];
     const look = actorLook(name);
+    if (isLounging(name)) return figure(look,illustrated()?"lounge":"sit");
     const art = figure(n ? {...look,eyes,mouth} : look, n ? pose : (hero ? look.pose : "stand"));
-    return `<g class="acting-${pose}">${art}</g>` + (n ? `<g class="emotion" pointer-events="none">
+    return `<g class="acting-${pose}">${art}</g>` + (n && name!==inside?.date?.name ? `<g class="emotion" pointer-events="none">
       <circle cx="210" cy="-16" r="49" fill="white" stroke="#ba84da" stroke-width="6"/>
       <text x="210" y="9" text-anchor="middle" font-size="70">${icon}</text></g>` : "");
   }
@@ -113,7 +115,14 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       const x = castLimit(heroX()+i*gap);
       if (taken.every(other=>Math.abs(x-other)>gap*.8)) return x;
     }
-    return castLimit(heroX()+gap);
+    // When the front row fills up, stagger arrivals in the widest open gap.
+    const bounds=[55,...taken.sort((a,b)=>a-b),castWidth()-55];
+    let widest=0, spot=heroX()+gap;
+    for (let i=1;i<bounds.length;i++) {
+      const dx=bounds[i]-bounds[i-1];
+      if (dx>widest) { widest=dx; spot=bounds[i]-dx/2; }
+    }
+    return castLimit(spot);
   }
   function placeCompanion(name) {
     const pos = positions.get(name);
@@ -128,11 +137,11 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (castRoom !== inside) { positions.clear(); castRoom = inside; castDrag = null; hideCast(); }
     document.querySelectorAll("[data-companion]").forEach(el=>el.remove());
     for (const name of castNames()) {
-      const pos = positions.get(name) || {x:nextToHero(name), y:560};
+      const pos = positions.get(name) || {x:nextToHero(name), y:inside && positions.size>=3?435:560};
       anchor.insertAdjacentHTML("beforebegin",`<g data-companion="${name}">
         <ellipse cx="210" cy="590" rx="116" ry="16" fill="#371d43" opacity=".26"/>
         <rect x="82" y="50" width="256" height="540" fill="transparent"/>
-        ${actorArt(name)}</g>`);
+        ${actorArt(name)}${wishBadge(name)}</g>`);
       pos.node = anchor.previousElementSibling;
       positions.set(name,pos);
       placeCompanion(name);
@@ -142,7 +151,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function followCast(dt) {
     if (speaker) followSpeech();
     for (const [name,pos] of positions) {
-      if (name === castDrag?.name) continue;
+      if (name === castDrag?.name || isLounging(name)) continue;
       const display = busRide || railRide ? "none" : "";
       if (pos.node.style.display !== display) pos.node.style.display = display;
       const distance = Math.abs(pos.x-heroX());
@@ -176,6 +185,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (!pt || !d.start) return;
     const dx=pt.x-d.start.x, dy=pt.y-d.start.y;
     if (!d.moved && Math.hypot(dx,dy)<8) return;
+    if (!d.moved) leaveSofa(d.name);
     d.moved=true;
     hideCast();
     const pos=positions.get(d.name);
@@ -191,7 +201,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       Object.assign(positions.get(d.name), {x:d.pos.x,y:d.pos.y});
       placeCompanion(d.name);
     } else if (!d.moved) { activeActor=d.name; showCast(); }
-    else bedDrop(e,d.name);
+    else if (!sofaDrop(e,d.name)) bedDrop(e,d.name);
   }
   function hideCast() {
     $("#cast-tray").hidden=true;
@@ -209,7 +219,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const target=hero ? $(inside ? "#if-player" : "#player-g") : positions.get(activeActor)?.node;
     const box=target?.getBoundingClientRect();
     tray.classList.toggle("align-right", !!box && box.left < tray.offsetWidth+16 && box.right < innerWidth-tray.offsetWidth);
-    tray.innerHTML=`<div class="cast-row">${["You",...Object.keys(castLooks)].map(name=>{
+    tray.innerHTML=`<div class="cast-row">${["You",...roster()].map(name=>{
       const look=actorLook(name);
       return `<button data-actor="${name}" aria-pressed="${name===activeActor}">
         <svg viewBox="66 21 288 266" aria-hidden="true">${avatarHead(look,HAIR_STYLES[look.hairStyle].id)}</svg>
@@ -241,9 +251,12 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       GameAPI.refreshEditor();
     } else if (btn.id==="cast-gather") {
       positions.clear();
+      if (inside?.sofaSeats) inside.sofaSeats={};
       if (!castNames().length) for (const name of Object.keys(castLooks)) st.cast[name]={...st.cast[name],on:true};
     } else if (btn.id==="cast-dismiss") {
+      if (inside?.date?.name===activeActor) { delete inside.date; syncClub(); }
       actor.on=false;
+      if (inside?.sofaSeats) delete inside.sofaSeats[activeActor];
       positions.delete(activeActor);
       for (const item of Object.values(st.playItems)) if (item.place==="cast-"+activeActor) item.place="bag";
       activeActor="You";
@@ -371,6 +384,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   }
   function sayLine(name,words) {
     const bubble=$("#play-bubble");
+    document.querySelectorAll(".is-speaking").forEach(n=>n.classList.remove("is-speaking"));
     bubble.textContent=words;
     bubble.hidden=!words;
     speaker=words?name:null;
@@ -380,6 +394,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const el=speaker==="You" ? $(inside?"#if-player":"#player-g") : positions.get(speaker)?.node;
     const bubble=$("#play-bubble");
     if (!el?.isConnected || busRide || railRide) { sayLine(null,""); return; }
+    if (!el.classList.contains("is-speaking")) el.classList.add("is-speaking");
     const m=el.getScreenCTM();
     if (!m) return;
     const point=new DOMPoint(210,35).matrixTransform(m);
@@ -388,13 +403,20 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     bubble.style.top=Math.max(60+bubble.offsetHeight,point.y-8)+"px";
   }
   function closeKit() {
-    $("#play-tray").hidden=true;
+    const tray=$("#play-tray");
+    if (tray.dataset.shelf) {
+      delete tray.dataset.shelf;
+      tray.replaceChildren();
+    }
+    $("#open-bag").setAttribute("aria-expanded","false");
+    tray.hidden=true;
     $("#open-kit").setAttribute("aria-expanded","false");
     cancelKitDrag();
   }
   const miniArt=(view,markup)=>`<svg aria-hidden="true" viewBox="${view}">${markup}</svg>`;
   function openKit() {
     if (busRide || railRide || !$("#modal").hidden) return;
+    if (shelfOpen()) closeKit();
     hideCast(); cancelWalk();
     const tray=$("#play-tray");
     tray.hidden=false;
@@ -458,6 +480,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (!btn || kitDrag || e.currentTarget.hidden) return;
     const data=btn.dataset;
     if (btn.id==="kit-close") { closeKit(); return; }
+    if (shelfOpen()) { shelfTap(btn); return; }
     if (btn.id==="kit-actor") {
       const names=["You",...castNames()];
       if (names.length===1) { closeKit(); showCast(); return; }
@@ -492,7 +515,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     openKit();
   }
   function startKitDrag(e) {
-    const btn=e.target.closest("[data-look],[data-layer],#serve-stack");
+    const btn=e.target.closest("[data-look],[data-layer],#serve-stack,[data-pack],[data-guest]");
     if (!btn || carryingDrag || castDrag || drag || !e.isPrimary || e.button!==0) return;
     kitDrag={btn,id:e.pointerId,x:e.clientX,y:e.clientY,room:inside};
     btn.setPointerCapture(e.pointerId);
@@ -515,6 +538,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     d.ghost.style.transform=`translate(${e.clientX-40}px,${e.clientY-42}px)`;
     const name=kitDropName(e);
     $(".kit-target")?.classList.remove("kit-target");
+    if (d.btn.dataset.guest || playItems[d.btn.dataset.pack]?.decor) return;
     if (d.btn.dataset.layer) $("#serve-stack").classList.add("kit-target");
     else if (d.btn.id==="serve-stack" && palPos && petAtPoint(e)) palPos.node.classList.add("kit-target");
     else if (name) (name==="You" ? $(inside?"#if-bob":"#player-bob") : positions.get(name).node).classList.add("kit-target");
@@ -528,6 +552,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (!d || d.id!==e.pointerId) return;
     cancelKitDrag();
     if (!d.ghost) return;
+    if (shelfOpen()) {
+      if (d.room===inside && $("#modal").hidden && e.type==="pointerup") shelfDrop(d.btn,e);
+      return;
+    }
     // Replace the captured button before a release can also count as a tap.
     const name=kitDropName(e);
     if (d.room===inside && $("#modal").hidden && e.type==="pointerup") {
@@ -664,13 +692,16 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       <g class="toy-art">${inHand(state.place) ? "" : '<ellipse rx="22" ry="4" fill="#1c130e" opacity=".24"/>'}${item.art(state.used)}</g></g>`;
   }
   const inHand = place => place==="hand" || place.startsWith("cast-");
-  function handTransform(place) {
-    if (!illustrated()) return "translate(304 372) scale(1.65)";
+  function handTransform(place,left) {
+    if (!illustrated()) return left?"translate(116 372) scale(1.65)":"translate(304 372) scale(1.65)";
     const n = place==="hand" ? playerReaction : GameAPI.state.cast[place.slice(5)]?.reaction;
     const pose = POSES.find(p=>p.id===(n ? reactions[n][2] : place==="hand" ? GameAPI.state.pose : "stand"));
-    const [a,b]=(pose?.right || [16,10]).map(v=>v*Math.PI/180);
-    const x=261+60*Math.sin(a)+63*Math.sin(b), y=321+60*Math.cos(a)+63*Math.cos(b);
-    const angle=(pose?.tilt || 0)*Math.PI/180;
+    const seated=isLounging(place==="hand"?"You":place.slice(5));
+    const angles=seated?[14,-26]:left?pose?.left:pose?.right;
+    const [a,b]=(angles || [16,10]).map(v=>v*Math.PI/180);
+    const reach=60*Math.sin(a)+63*Math.sin(b);
+    const x=left?159-reach:261+reach, y=321+60*Math.cos(a)+63*Math.cos(b);
+    const angle=(seated?0:pose?.tilt || 0)*Math.PI/180;
     return `translate(${210+(x-210)*Math.cos(angle)-(y-420)*Math.sin(angle)} ${445+(x-210)*Math.sin(angle)+(y-420)*Math.cos(angle)}) scale(2.35)`;
   }
   function drawItems() {
@@ -678,13 +709,14 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const hand = $(inside ? "#if-player" : "#player-facing");
     if (!hand) return;
     // The small play pieces stay reachable on top of the larger scenery.
-    for (const id of Object.keys(playItems).sort((a,b)=>(playItems[b].size || 1)-(playItems[a].size || 1))) {
+    const order=id=>playItems[id].behind?0:id==="table"?1:playItems[id].decor?2:3;
+    for (const id of Object.keys(playItems).sort((a,b)=>order(a)-order(b))) {
       const item = itemState(id);
       if (inHand(item.place)) {
         const owner = item.place === "hand" ? hand : positions.get(item.place.slice(5))?.node;
         if (!owner) continue;
         owner.insertAdjacentHTML("beforeend", itemMarkup(id));
-        owner.lastElementChild.setAttribute("transform", handTransform(item.place));
+        owner.lastElementChild.setAttribute("transform", handTransform(item.place,item.left));
       } else if (inside && item.place === inside.id && Number.isFinite(item.x) && Number.isFinite(item.y)) {
         const layer = playItems[id].behind ? $("#inside-svg [data-companion]") || $("#if-player") : $("#if-marks");
         layer.insertAdjacentHTML("beforebegin", itemMarkup(id));
@@ -692,21 +724,34 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       }
     }
   }
-  function moveItem(id, place, x, y, used = !!itemState(id).used) {
+  function moveItem(id, place, x, y, used = !!itemState(id).used, preferLeft) {
     const state = GameAPI.state;
     const items = { ...state.playItems };
+    const item={used,place,x,y};
     if (inHand(place)) {
-      for (const key of Object.keys(items)) {
-        if (items[key].place === place) items[key] = { ...items[key], place: "bag" };
-      }
+      const held=Object.keys(items).filter(key=>key!==id && items[key].place===place);
+      const full=left=>held.find(key=>!!items[key].left===left);
+      let left=preferLeft ?? false;
+      if (full(left) && !full(!left)) left=!left;
+      const swap=full(left);
+      if (swap) items[swap]={used:items[swap].used,place:"bag"};
+      if (left) item.left=true;
+    } else if (inside && place===inside.id && (!playItems[id].decor || id==="cake") && onTable(x,y)) {
+      Object.assign(item,positionOnTable(x),{onTable:true});
     }
-    items[id] = { used, place, x, y };
-    state.playItems = items;
-    GameAPI.save(); drawItems();
+    if (id==="table") moveWithTable(items,place,x,y);
+    if (id==="sofa" && inside?.sofaSeats) {
+      for (const name of Object.keys(inside.sofaSeats)) leaveSofa(name);
+    }
+    items[id]=item;
+    state.playItems=items;
+    GameAPI.save(); drawItems(); giveWish(id,place);
   }
   function useItem(id) {
     const item = itemState(id);
+    if (furniture[id]) { useFurniture(id); return; }
     if (!playItems[id].decor && !inHand(item.place)) { moveItem(id, "hand"); return; }
+    if (id==="wand") { starMagic(item.place); return; }
     if (id==="smoothie") { sipJuice(item.place); return; }
     if (snackSlots.includes(id)) { tasteStack(id); return; }
     if (id === "ball") {
@@ -732,7 +777,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const rows = visible.map(([id, item]) => {
       const place = itemState(id).place;
       const label = decor ? (place === inside.id ? "Pack up" : "Place") : place === "hand" ? "Put away" : place === "bag" ? "Hold" : inHand(place) ? "From "+place.slice(5) : "Bring here";
-      return `<button data-pack="${id}"><svg viewBox="-36 -68 72 74" aria-hidden="true">${item.art(itemState(id).used)}</svg>
+      return `<button data-pack="${id}"><svg viewBox="${item.thumb||'-36 -68 72 74'}" aria-hidden="true">${item.art(itemState(id).used)}</svg>
         <b>${item.name}</b><small>${label}</small></button>`;
     });
     const action = held && (itemState(held).used ? playItems[held].again : playItems[held].action);
@@ -770,21 +815,40 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (!d.moved && Math.hypot(e.clientX-d.x, e.clientY-d.y) < 7) return;
     const pt = scenePoint(e, d.svg);
     if (!pt) return;
-    if (!d.moved) { d.svg.appendChild(d.node); d.moved = true; }
+    if (!d.moved) {
+      d.svg.appendChild(d.node); d.moved=true;
+      if (d.id==="table") {
+        d.cups=[];
+        for (const node of d.svg.querySelectorAll("[data-item]")) {
+          const item=itemState(node.dataset.item);
+          if (!item.onTable || item.place!==inside.id) continue;
+          d.svg.appendChild(node);
+          d.cups.push({node,dx:item.x-itemState("table").x,scale:playItems[node.dataset.item].size||1});
+        }
+      }
+    }
     const size=playItems[d.id].size;
-    const margin=size ? size*30 : 26;
     if (size && !d.offset) {
       const start=scenePoint({clientX:d.x,clientY:d.y}, d.svg);
       d.offset={x:itemState(d.id).x-start.x, y:itemState(d.id).y-start.y};
     }
-    d.px = Math.max(margin, Math.min(castWidth()-margin, pt.x+(d.offset?.x || 0)));
-    d.py = Math.max(size ? (d.id==="picnic" ? 445 : 220+size*45) : 165, Math.min(590, pt.y+(d.offset?.y ?? 20)));
+    if (size) {
+      const point=propPoint(d.id,pt.x+d.offset.x,pt.y+d.offset.y);
+      d.px=point.x; d.py=point.y;
+      for (const cup of d.cups || []) {
+        cup.node.setAttribute("transform",`translate(${point.x+cup.dx} ${point.y-100}) scale(${cup.scale})`);
+      }
+    } else {
+      d.px=Math.max(26,Math.min(castWidth()-26,pt.x));
+      d.py=Math.max(165,Math.min(590,pt.y+20));
+    }
     d.node.setAttribute("transform", `translate(${d.px} ${d.py}) scale(${size || castScale() * 2.35})`);
   }
   function recipient(d) {
     const k=castScale();
     let target=null, distance=154*k;
     for (const [place,x,y] of [["hand",heroX(),inside?.feetY ?? FEET], ...Array.from(positions,([name,p])=>["cast-"+name,p.x,p.y])]) {
+      if (inside?.sleeper===(place==="hand"?"You":place.slice(5))) continue;
       if (Math.abs(d.px-x)<distance && d.py>y-545*k && d.py<y-55*k) {
         target=place; distance=Math.abs(d.px-x);
       }
@@ -799,14 +863,24 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     if (!d.moved) { useItem(d.id); return; }
     const bag = $("#open-bag").getBoundingClientRect();
     if (e.clientX>=bag.left && e.clientX<=bag.right && e.clientY>=bag.top && e.clientY<=bag.bottom) {
-      moveItem(d.id,"bag"); sfx.hit(); return;
+      moveItem(d.id,"bag");
+      if (shelfOpen()) showShelf($("#play-tray").dataset.shelf);
+      sfx.hit(); return;
     }
-    if (playItems[d.id].decor) { moveItem(d.id,inside.id,d.px,d.py); return; }
+    if (playItems[d.id].decor) {
+      moveItem(d.id,inside.id,d.px,d.py);
+      if (shelfOpen()) showShelf($("#play-tray").dataset.shelf);
+      return;
+    }
+    placeToy(d);
+  }
+  function placeToy(d) {
     if (snackSlots.includes(d.id) && petAt(d.px,d.py)) {
       const layers=GameAPI.state.snacks[d.id];
       delete GameAPI.state.snacks[d.id]; delete GameAPI.state.playItems[d.id];
       GameAPI.save(); drawItems(); feedPal(layers); return;
     }
+    if (onTable(d.px,d.py)) { moveItem(d.id,inside.id,d.px,d.py); return; }
     if (inside?.id==="dream" && (d.id.startsWith("plush") || d.id==="bear") &&
         d.px>398 && d.px<770 && d.py>170 && d.py<504) {
       moveItem(d.id,"dream",d.px>580?675:490,342,true);
@@ -815,7 +889,10 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     const owner = recipient(d);
     if (owner) {
       const feet = owner==="hand" ? inside?.feetY ?? FEET : positions.get(owner.slice(5)).y;
-      moveItem(d.id,owner);
+      const friend=owner==="hand"?null:positions.get(owner.slice(5));
+      const dir=friend?(friend.x>heroX()?-1:1):inside?.dir||player.dir;
+      const left=(d.px-(friend?.x??heroX()))*dir<0;
+      moveItem(d.id,owner,undefined,undefined,undefined,left);
       if (d.id==="smoothie" && d.py<feet-290*castScale()) sipJuice(owner);
       else if (snackSlots.includes(d.id) && d.py<feet-290*castScale()) tasteStack(d.id);
       else sfx.hit();
@@ -843,6 +920,7 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   function frameInside(dt, walking) {
     const speed = inside.id === "kingNorth" ? walkSpeed(dt) : 280;
     let moving = walking || !!(drag && drag.moved);
+    if (walking || keys.left || keys.right) leaveSofa("You");
     /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
     const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
     /* prompt 17: sharing a two-top, you stay at your chair — pinned to it every frame */

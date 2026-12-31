@@ -280,5 +280,95 @@ const PocketArt = (() => {
     const dark=id==="dream" && state.dark;
     return wall(id,dark)+(id==="juice"?kitchen(state.mix,state.order,state.drawer,state.treats):id==="dream"?dreamRoom(dark,head):arcade(state.won));
   }
-  return {clubRoom,toys,toy,fruit,drink,landscape,uprightLandscape,building,layer,stack,pal,present};
+  // A toy apartment with a skylight and four paint schemes.
+  function loft(theme,night) {
+    const [paper,trim,shade]=[
+      ["#ffe5db","#ff9eb5","#a8dfd5"],["#d5f7ed","#78cbd3","#bba7ee"],
+      ["#ebe0ff","#b6a2e9","#ffbd8c"],["#fff3c8","#ffbe79","#a2deaf"]
+    ][theme];
+    const sky=night?"#43447b":"#8be0fb";
+    const window=rect(-178,0,356,244,"#fff9de",44)+rect(-164,13,328,214,sky,34)+
+      (night?oval(73,68,36,36,"#ffe494","none")+oval(87,56,32,32,sky,"none")+
+        repeat(13,i=>group(-136+i*22,40+i*37%84,star,.35)):
+        oval(75,68,37,37,"#ffec80","none")+group(-57,87,cloud,.93)+group(109,107,cloud,.76))+
+      repeat(7,i=>group(-162+i*46,215,rect(0,-55-(i*43)%55,46,58+(i*43)%55,night?"#68609c":i%2?"#a7bedc":"#9fd6dd",5,"none")+
+        repeat(4,j=>rect(8+(j%2)*19,-42+Math.floor(j/2)*18,10,11,night?"#ffebaf":"#ecffff",2,"none"))))+
+      line("M-60 15V226M60 15V226M-163 127H163","#fff9f0",9)+rect(-189,224,378,18,"#fff7db",8)+
+      [1,-1].map(k=>`<g transform="scale(${k} 1)">${path("M-202 -8H-83Q-100 71 -161 137L-129 240Q-158 257 -204 239Z",trim)+
+      line("M-168 12Q-169 55 -187 105M-137 12Q-146 74 -173 111","#fff7",7)+rect(-209,120,55,24,"#ffdc87",9)+group(-170,132,star,.85)}</g>`).join("");
+    const side=group(0,0,rect(-97,0,194,218,"#fff8f2",23)+rect(-84,12,168,192,shade,12)+
+      oval(34,64,26,26,"#fff198","none")+path("M-83 130L-28 62L43 154L84 111V198H-83Z",trim,"none")+
+      path("M-84 176L-20 142L10 166L84 95V199H-84Z","#fff4da","none")+group(-46,45,cloud,.52));
+    const mat=oval(390,527,349,79,"#be755f66","none")+oval(390,519,347,76,shade)+
+      oval(390,519,325,64,"none","#fffcdb",7)+repeat(17,i=>group(102+i*36,520+Math.sin(i*1.5)*19,star,.55));
+    const light=night?"#ffe780":"#fffada";
+    return rect(-303,0,1386,640,paper,0,"none")+repeat(32,i=>rect(-303+i*44,0,20,345,"#ffffff4a",1,"none"))+
+      rect(-303,335,1386,122,shade,1,"none")+repeat(33,i=>rect(-302+i*44,349,32,93,"#fff4",7,"#55335022",2))+
+      rect(-303,327,1386,16,"#fffbea",6)+rect(-303,437,1386,19,"#ffefcf",4)+
+      rect(-303,456,1386,200,"#dfa377",1,"none")+
+      repeat(4,i=>repeat(9,j=>rect(-398+j*184+i%2*92,459+i*50,181,47,(i+j)%3?"#ffd7a6":"#ffdfbd",5,"none")))+
+      group(-152,149,side)+group(931,149,side)+group(390,98,window)+mat+
+      repeat(4,i=>group(-290+i*342,17,line("M0 0Q171 161 342 0",ink,4)+
+        repeat(8,j=>group(21+j*43,18+63*Math.sin((j+.5)*Math.PI/8),
+          oval(0,0,20,20,"#fff7a74a","none")+oval(0,0,10,12,j%2?light:"#ffb4cb",ink,2)))))+
+      (night?rect(-303,0,1386,640,"#322b7647",0,"none"):"")+
+      tap("paint","Change the wallpaper",group(91,148,rect(-66,-33,132,66,"#fff9db",29)+repeat(3,i=>oval(-34+i*34,0,15,15,["#ff91b6","#77dbcd","#c19cf5"][i],ink,2))))+
+      tap("sky","Day or night",group(674,145,rect(-45,-35,90,70,night?"#494887":"#a8ebff",31)+oval(0,0,23,23,"#ffe57f")+(night?oval(9,-7,21,20,"#494887","none"):group(15,17,cloud,.4))));
+  }
+
+  // The origin of each movable piece is the middle of its base.
+  const furnishings={
+    sofa:alt=>{
+      const c=alt?"#73d7d0":"#ff94b6",p=alt?"#bbf5d8":"#ffc2cf";
+      return oval(0,-6,163,16,"#7751643b","none")+[-119,119].map(x=>rect(x-12,-39,24,39,"#bb8164",8)).join("")+
+        rect(-147,-176,294,136,c,41)+[-68,68].map(x=>rect(x-64,-161,128,95,p,23)+oval(x,-117,8,7,c,ink,2)).join("")+
+        rect(-156,-84,312,68,c,23)+rect(-131,-99,262,48,p,20)+line("M0 -97V-52",ink,3)+
+        [-141,141].map(x=>rect(x-27,-122,54,100,c,23)+oval(x,-100,25,20,p)+group(x,-59,star,.94)).join("");
+    },
+    table:alt=>oval(0,-5,106,12,"#8c625c3b","none")+[-69,69].map(x=>rect(x-11,-87,22,87,"#c58a64",9)).join("")+
+      rect(-89,-78,178,38,alt?"#fb9aaf":"#86cabb",11)+oval(0,-59,7,7,"#ffda75")+
+      rect(-112,-108,224,36,"#dc945e",16)+rect(-112,-113,224,27,alt?"#ffe0e6":"#fff2bf",13)+line("M-90 -102H88","#ffffffab",5),
+    mirror:on=>oval(0,-5,92,13,"#68467344","none")+rect(-87,-286,174,276,"#eb94b1",52)+
+      rect(-72,-271,144,218,on?"#f8e7ff":"#baeeff",48)+line("M-41 -153L22 -223M-26 -128L31 -194","#fff9",13)+
+      [-76,76].map(x=>repeat(5,i=>oval(x,-229+i*39,10,10,on?"#fff197":"#ffffeb",ink,2))).join("")+
+      rect(-98,-82,196,77,"#ffbfd2",15)+rect(-107,-91,214,24,"#fff9e8",10)+
+      group(0,-39,star,1.19)+rect(-66,-132,34,40,"#9ddfd9",8)+rect(-60,-148,22,16,"#ffdf78",5)+
+      rect(42,-117,25,25,"#ae8ddd",4)+path("M46 -117V-142L62 -151V-117Z","#ff6888"),
+    tank:fed=>rect(-103,-137,206,131,"#c6f7ff",17)+path("M-97 -109Q-72 -118 -42 -108T14 -108T97 -111V-21H-97Z","#6dd8ef","none")+
+      line("M-69 -17Q-42 -48 -77 -76M69 -19Q38 -36 63 -61","#4ca48c",9)+
+      repeat(12,i=>oval(-90+i*16,-18,11,9,i%2?"#ffc3da":"#ffe2a4",ink,2))+
+      `<g class="tank-fish">${group(fed?15:-18,fed?-87:-60,path("M-16 -2L-41 -16V15Z","#ff8069")+oval(0,0,24,17,"#ffab52")+
+        oval(10,-4,4,4,ink,"none")+line("M-6 -12V11","#fff7cf",7))}</g>`+
+      repeat(4,i=>oval(51+(i%2)*11,-72-i*11,4,4,"none","white",2))+
+      (fed?repeat(6,i=>oval(-60+i*21,-97+(i%2)*11,4,4,"#bb7358","none")):"")+
+      rect(-109,-144,218,22,"#9390dc",10)+rect(-108,-20,216,20,"#9286d9",9),
+    glow:on=>(on?oval(0,-176,120,122,"#fff78a66","none"):"")+oval(0,-10,53,12,"#dea476")+rect(-8,-199,16,184,"#fff1b3",7)+
+      oval(0,-138,22,27,on?"#fff58a":"white")+path("M-76 -146L-47 -243H47L76 -146Q48 -121 26 -143Q0 -121 -26 -143Q-48 -121 -76 -146Z",on?"#ffc371":"#b8a9ef")+
+      group(0,-194,star,1.7)+line("M48 -143V-92",ink,3)+oval(48,-89,9,10,"#ffe481"),
+    dance:on=>rect(-76,-122,152,118,"#8d66bf",20)+rect(-71,-117,142,103,"#a690ee",19)+
+      [-39,39].map(x=>oval(x,-55,29,29,"#554b7d")+oval(x,-55,18,18,on?"#f9a9d1":"#98ecdf")+oval(x,-55,9,9,"#fff7d1")).join("")+
+      repeat(9,i=>rect(-51+i*12,-92-(on?(i*7)%17:4),8,(on?(i*7)%17:4)+4,i%2?"#fff895":"#aafae2",3,"none"))+
+      (on?sign(0,-139,"♪  ♫  ♪",38):""),
+    fern:on=>repeat(5,i=>group(0,-58,`<g transform="rotate(${-57+i*29})">${path("M0 0Q-65 -71 0 -128Q61 -88 0 0Z",i%2?"#61c19b":"#84d490")+line("M0 -17V-99","#439677",4)}</g>`))+
+      (on?repeat(4,i=>group(-75+i*49,-122-(i%2)*34,star,.85)):"")+path("M-57 -78H57L45 -8Q0 5 -45 -8Z","#ff998e")+
+      rect(-64,-88,128,25,"#ffe8ad",9)+line("M-28 -35Q0 -12 28 -35",ink,4),
+    canvas:night=>rect(-86,-133,172,133,"#c18d68",12)+rect(-77,-124,154,115,night?"#7466b9":"#a1e9ff",8)+
+      oval(34,-96,17,17,"#fff287","none")+path("M-73 -36L-23 -98L1 -66L19 -85L73 -33V-14H-73Z",night?"#aca0ff":"#6fbca4","none")+
+      (night?group(-41,-95,star,.7):group(-34,-89,cloud,.55))
+  };
+  // Fill the space around the playset on a tall phone with a roof and garden.
+  function exterior() {
+    return `<svg aria-hidden="true" id="club-roof" viewBox="0 0 780 350">
+      ${group(88,119,cloud,1.35)+group(611,86,cloud,1.7)+rect(601,116,67,147,"#c87c86",8)+rect(589,103,91,26,"#ffe4ad",9)}
+      ${path("M-32 339L390 70L812 339V371H-32Z","#ef9ab0")+repeat(5,i=>line(`M${350-i*67} ${133+i*42}H${430+i*67}`,"#c96787",7))}
+      ${line("M-23 342L390 73L803 342",ink,35)+line("M-23 342L390 73L803 342","#fff1c8",24)}
+      ${oval(390,233,78,78,"#fff5de")+oval(390,233,63,63,"#9cdded")+line("M390 170V297M327 233H453","#fff6dd",11)}
+      ${rect(-5,326,790,24,"#fff0c7",7)}
+    </svg><svg aria-hidden="true" id="club-garden" viewBox="0 0 780 530">
+      ${path("M293 0H487L691 530H89Z","#ffe4b1","none")+repeat(4,i=>line(`M${292-18*i} ${10+32*i}H${488+18*i}`,"#e9aa7f",5))}
+      ${repeat(12,i=>group(i<6?i*49:538+(i-6)*50,39+19*(i%2),leaf,1.7))}
+      ${repeat(22,i=>group(i<11?i*25:525+(i-11)*25,16+(i*23)%73,star,.6+(i%2)*.25))}
+    </svg>`;
+  }
+  return {exterior,loft,furnishings,clubRoom,toys,toy,fruit,drink,landscape,uprightLandscape,building,layer,stack,pal,present};
 })();

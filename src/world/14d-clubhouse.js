@@ -1,6 +1,6 @@
 
   // The Clubhouse is a portable playset. It has no real street address.
-  const clubRooms={juice:"Smoothies", dream:"Sleepover", prize:"Claw game"};
+  const clubRooms={loft:"My Loft", juice:"Smoothies", dream:"Sleepover", prize:"Claw game"};
   const fruitOrders=[[0,1],[2,3],[0,3],[1,2],[0,2],[1,3]];
   const clubState=()=>GameAPI.state.clubhouse;
   const clubOrder=()=>fruitOrders[clubState().drinks%fruitOrders.length];
@@ -14,6 +14,11 @@
     available:()=>!!clubState().cup};
 
   function clubWall(id) {
+    if (id==="loft") {
+      furnishLoft();
+      const {theme,night}=GameAPI.state.loft;
+      return PocketArt.loft(theme,night);
+    }
     const {dark,won}=clubState(), name=inside.sleeper;
     const head=name ? `<g transform="translate(487 192) scale(.47)">${figure({...actorLook(name),eyes:3,mouth:0})}</g>` : "";
     const treats=id==="juice"?["cocoa","sundae","flowers"].map(key=>playItems[key].art(false)):null;
@@ -25,14 +30,18 @@
   function visitClub(id) {
     if (!$("#modal").hidden || busRide || railRide || !Object.hasOwn(clubRooms,id)) return;
     if (inside && !inClub()) leaveMapRoom();
-    enterInterior(id,id==="prize"?221:311);
+    enterInterior(id,id==="prize"?221:id==="loft"?273:311);
   }
   function syncClub() {
     const nav=$("#club-nav");
     nav.hidden=!inClub();
-    if (nav.hidden) return;
+    if (nav.hidden) {
+      $("#club-roof")?.remove(); $("#club-garden")?.remove(); return;
+    }
+    if (!$("#club-roof")) $("#inside-svg").insertAdjacentHTML("beforebegin",PocketArt.exterior());
     const st=clubState();
     const tips={
+      loft:"Drag furniture or tap it. Open Bag for more.",
       juice:st.cup?"Tap your drink or share it with a friend.":
         `Match the two fruits, then blend! · ${st.drinks} served`,
       dream:inside.sleeper ? (st.dark?"Sweet dreams! Tap the bed to wake up.":"Tap the lamp to turn out the lights.") :
@@ -41,7 +50,8 @@
     };
     nav.innerHTML=`<button data-visit-club="exit" aria-label="Back to street">←<span> Street</span></button>`+
       Object.entries(clubRooms).map(([id,label])=>`<button data-visit-club="${id}" aria-pressed="${inside.id===id}">${label}</button>`).join("")+
-      `<div class="club-hint">${tips[inside.id]}</div>`;
+      (inside.id==="loft"?`<button id="club-date">${inside.date?wishText():"★ Play date"}</button>${inside.date?'<button id="date-close" aria-label="End play date">✕</button>':""}`:
+        `<div class="club-hint">${tips[inside.id]}</div>`);
     const sleeper=inside.sleeper;
     $("#if-player").classList.toggle("club-nap",sleeper==="You");
     for (const [name,p] of positions) p.node.classList.toggle("club-nap",name===sleeper);
@@ -112,6 +122,12 @@
       const item=["cocoa","sundae","flowers"][+action.slice(-1)];
       moveItem(item,"hand",undefined,undefined,false);
       inside.drawer=null; refreshClub(); sfx.hit(); return;
+    }
+    if (inside.id==="loft") {
+      const loft=GameAPI.state.loft;
+      if (action==="paint") loft.theme=(loft.theme+1)%4;
+      else if (action==="sky") loft.night=!loft.night;
+      GameAPI.save(); refreshClub(); sfx.hit(); return;
     }
     if (inside.id==="juice") {
       const mix=inside.mix ||= [];

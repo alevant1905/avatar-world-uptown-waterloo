@@ -54,6 +54,8 @@ const DEFAULT_STATE = {
   snacks: {},
   pals: { found:[], active:null, hats:{}, best:0 },
   palHearts: {},
+  playdates: 0,
+  loft: { theme:0, night:false, furnished:false },
   clubhouse: { won:[], drinks:0, dark:false, sleepover:false, cup:null },
   artStyle: "illustrated",
   cast: {},
@@ -101,6 +103,7 @@ const TABS = [
 ];
 
 /* round 77: the fields an outfit snapshot carries (scene and pose are not outfits) */
+const STUDIO_FRIENDS = ["Mika","Indy","Lou"];
 const LOOK_FIELDS = ["skin", "hairStyle", "hairColor", "eyes", "brows", "mouth", "blush", "lip", "top", "topColor", "bottom", "bottomColor", "shoes", "shoeColor", "extra"];
 
 const THUMB_VIEWS = {
@@ -182,6 +185,12 @@ function buildPanel() {
   } else if (activeTab === "outfits") {
     /* round 77: three outfit slots — save the current look, wear it any time, in the studio or out on the street */
     const slots = state.outfits || [];
+    html = `<h3>My friends</h3>
+      <p class="tiny">Design a character here, then save them to the Cast. Choose a different look for yourself and play together.</p>
+      <div class="studio-friends">${STUDIO_FRIENDS.map((name,i)=>{
+        const look=state.cast[name]?.look;
+        return `<button type="button" data-friend-slot="${i}">${look?`<svg viewBox="56 8 308 290" aria-hidden="true">${avatarHead(look,HAIR_STYLES[look.hairStyle].id)}</svg>`:"<b>＋</b>"}${look?"Update":"Create"} ${name}</button>`;
+      }).join("")}</div>`;
     const nameOf = (list, id) => { const it = list.find((x) => x.id === id); return it ? it.n : "—"; };
     html += `<h3>Outfit slots</h3>`;
     html += `<p class="tiny" style="margin:2px 0 8px">Save up to three looks and wear them whenever you like — the whole street sees what you wear.</p>`;
@@ -217,6 +226,13 @@ function buildPanel() {
   const take = panel.querySelector("#btn-takephoto");
   if (take) take.addEventListener("click", openPhoto);
   /* round 77: outfit slot buttons */
+  panel.querySelectorAll("[data-friend-slot]").forEach(button=>{
+    button.onclick=()=>{
+      const name=STUDIO_FRIENDS[+button.dataset.friendSlot];
+      state.cast[name]={...state.cast[name],look:Object.fromEntries(LOOK_FIELDS.map(key=>[key,state[key]]))};
+      save(); buildPanel();
+    };
+  });
   if (!state.outfits) state.outfits = [];
   panel.querySelectorAll("[data-slot-save]").forEach((btn) =>
     btn.addEventListener("click", () => {

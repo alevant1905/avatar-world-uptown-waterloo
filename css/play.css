@@ -545,3 +545,66 @@ body:has(.pal-book,.pal-welcome,.pop-game) #toast { visibility:hidden; }
 }
 /* These transforms are positioned directly by the game, including on the first frame. */
 #inside-svg :is(#if-player,[data-companion],[data-item],#pocket-pal,#club-crane,#club-grip) { transition-property:none; }
+
+/* Studio friends and the in-scene inventory */
+.studio-friends { display:flex; gap:6px; margin:9px 0 18px; }
+.studio-friends button { display:grid; place-items:center; flex:1; border:2px solid var(--line); border-radius:18px;
+  background:white; color:var(--ink); cursor:pointer; font:700 13px "Trebuchet MS",sans-serif; padding:5px; }
+.studio-friends button:hover { background:#ffedfa; border-color:#ff88aa; }
+.studio-friends svg,.studio-friends b { display:block; height:60px; width:68px; line-height:60px; font-size:32px; }
+#play-tray[data-shelf] .kit-body button:is([data-guest],[data-pack]) {
+  cursor:grab; user-select:none; min-width:max-content; flex-basis:70px; touch-action:pan-x;
+}
+#play-tray[data-shelf] .kit-body button[aria-pressed=true] { background:#ffdfed; color:#842751; border-color:#ff8bb7; }
+#play-tray[data-shelf] .shelf-step { padding:4px 9px 7px; font-size:24px; line-height:1.1; }
+#play-tray[data-shelf] .kit-body svg { height:56px; }
+#cast-tray .cast-row:has([data-actor]) { overflow-x:auto; scrollbar-width:thin; }
+#cast-tray [data-actor] { min-width:56px; }
+#open-bag[aria-expanded=true] { background:#ffdf75; color:#66315a; }
+@media (prefers-reduced-motion:no-preference) {
+  #inside-svg .tank-fish { animation:swim 3.2s ease-in-out infinite alternate; }
+  @keyframes swim { from { transform:translate(-18px,3px); } to { transform:translate(29px,-4px); } }
+}
+@media (max-width:1050px) {
+  #club-nav:not([hidden]) { font-size:13px; gap:3px; }
+  #club-nav button { padding:9px; }
+  .club-hint { max-width:255px; }
+}
+@media (max-width:720px) {
+  #club-nav:not([hidden]) { width:min(445px,99vw); }
+  #club-nav button { padding:6px; font-size:clamp(10px,3.05vw,13px); }
+  .club-hint { max-width:100%; }
+  #play-tray[data-shelf] .kit-pages button { font-size:12px; padding:6px; }
+}
+@media (max-height:520px),(max-width:900px) {
+  #play-tray[data-shelf] .kit-body svg { height:40px; width:44px; }
+  #play-tray[data-shelf] .kit-body button:is([data-guest],[data-pack]) { flex-basis:55px; }
+  #cast-tray .cast-row:has([data-actor]) { min-width:0; }
+  #cast-tray [data-actor] { min-width:49px; }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #world-mode:has(#inside:not([hidden])) #play-tray[data-shelf] { top:calc(4px + env(safe-area-inset-top)); }
+  #world-mode:has(#inside:not([hidden])):has(#play-tray[data-shelf]:not([hidden])) :is(.world-topbar,#quest-banner) { visibility:hidden; }
+}
+
+#club-nav #club-date { background:#ffdd75; color:#663347; }
+#club-nav #date-close { background:#ffe0e9; }
+body:has([data-wish]) #play-tray[data-shelf=toys] .kit-choices button:first-child { border-color:#f59043; background:#ffedb6; }
+@media (max-width:720px) {
+  #club-nav:has(#club-date) { width:min(490px,98vw); }
+  #club-nav #club-date { order:2; }
+  #club-nav #date-close { order:3; }
+}
+
+.is-speaking .emotion,#club-roof,#club-garden { display:none; }
+@media (max-width:599px) and (orientation:portrait) {
+  #world-mode:has(#club-nav:not([hidden])) #inside { background:linear-gradient(#8cdaf8,#e1f8ff 49%,#a1df9a 50%,#ceefb9); }
+  #club-roof,#club-garden { display:block; position:absolute; width:100%; left:0; pointer-events:none; }
+  #club-roof { bottom:calc(50% + 41.02564vw - 2px); }
+  #club-garden { top:calc(50% + 41.02564vw - 1px); }
+}
+
+#world-mode:has(#play-tray[data-shelf="decor"]:not([hidden])) #inside-svg :is(#if-player,[data-companion],#pocket-pal,#pal-present) {
+  opacity:.32; pointer-events:none;
+}
+#world-mode:has(#play-tray[data-shelf="decor"]:not([hidden])) #inside-svg :is(#if-player,[data-companion]) * { pointer-events:none; }

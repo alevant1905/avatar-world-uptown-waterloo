@@ -713,7 +713,7 @@
       if (!built) { buildScene(); built = true; }
       updateHUD();
       updateClockLabel(); /* prompt 8: show the saved clock state */
-      if (club) visitClub('juice');
+      if (club) visitClub('loft');
       else if (!GameAPI.state.done.intro) {
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
@@ -763,17 +763,23 @@
           $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
         });
       }
-      $("#open-bag").onclick = () => { hideCast(); closeKit(); openBag(); };
+      $("#open-bag").onclick = () => {
+        if (shelfOpen()) { closeKit(); return; }
+        closeKit(); showShelf();
+      };
       $("#town-map").onclick = townMap;
-      $("#club-open").onclick=()=>visitClub("juice");
+      $("#club-open").onclick=()=>visitClub("loft");
       $("#club-nav").onclick=e=>{
+        if (e.target.closest("#club-date")) { startDate(); return; }
+        if (e.target.closest("#date-close")) { stopDate(); return; }
         const id=e.target.closest("button")?.dataset.visitClub;
         if (id==="exit") exitInterior();
         else if (id && id!==inside?.id) visitClub(id);
       };
       $("#btn-pals").onclick = openPals;
       $("#open-kit").onclick = () => {
-        if (!$("#play-tray").hidden) { closeKit(); return; }
+        if (shelfOpen()) closeKit();
+        else if (!$("#play-tray").hidden) { closeKit(); return; }
         kitActor=activeActor; openKit();
       };
       const tray=$("#play-tray");
