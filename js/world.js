@@ -7461,6 +7461,8 @@
   const lines = ["Hi!", "Let's play!", "I'm hungry!", "Yum!", "Surprise!", "Your turn!",
     /* round 357: the story tray gets a fuller vocabulary */
     "Follow me!", "Photo time!", "Best day ever!", "Race you!", "Look at this!", "High five!"];
+  /* round 358: New Year's week joins the story tray's vocabulary */
+  function storyLines() { return nyeCountdown() !== null ? [...lines, "Happy New Year!"] : lines; }
   let kitMode="dress", kitActor="You", kitDrag=null, cooking=["cake"], speaker=null;
   const previousClothes = new Map();
   function availableLooks() {
@@ -7550,7 +7552,7 @@
     } else {
       tools=`<form id="say-form"><input id="say-text" maxlength="42" autocomplete="off" placeholder="Write a line for ${kitActor}" aria-label="Story dialogue"><button>Say</button>
         <button type="button" id="clear-speech">Clear</button></form>
-        <div class="line-options">${lines.map((text,i)=>`<button data-line="${i}">${text}</button>`).join("")}</div>`;
+        <div class="line-options">${storyLines().map((text,i)=>`<button data-line="${i}">${text}</button>`).join("")}</div>`;
       tip="Dialogue appears only on your screen.";
     }
     tray.innerHTML=`<div class="kit-pages">
@@ -7585,7 +7587,7 @@
       cooking.push(data.layer); sfx.hit();
     } else if (btn.id==="unstack") cooking.pop();
     else if (btn.id==="serve-stack") serveStack(kitActor);
-    else if (data.line!=null) { sayLine(kitActor,lines[+data.line]); closeKit(); return; }
+    else if (data.line!=null) { sayLine(kitActor,storyLines()[+data.line]); closeKit(); return; }
     else if (btn.id==="clear-speech") { sayLine(null,""); return; }
     else return;
     const oldX=$(".kit-choices").scrollLeft;
