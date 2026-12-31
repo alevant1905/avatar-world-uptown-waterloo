@@ -267,6 +267,9 @@
 #play-tray .kit-choices.hair .hair-dyes { display:flex; flex-wrap:wrap; gap:5px; }
 #play-tray .kit-choices.hair .hair-swatch { width:30px; height:30px; border-radius:50%; border:3px solid #fff; box-shadow:0 2px 4px #703d6959; padding:0; flex:none; }
 #play-tray .kit-choices.hair .hair-swatch[aria-pressed="true"] { border-color:#fa94af; transform:scale(1.12); }
+/* round 365: the skin row — six tones, labelled */
+#play-tray .kit-choices.hair .skin-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+#play-tray .kit-choices.hair .skin-row span { font-size:12px; font-weight:800; color:#893563; margin-right:2px; }
 #say-text { min-width:0; flex:1; height:38px; padding:0 12px; border-radius:14px; font:16px "Trebuchet MS",sans-serif; border:2px solid #dbc0f2; }
 #play-tray .line-options { overflow-x:auto; scrollbar-width:thin; }
 #play-tray .line-options button { padding:7px 9px; font-size:13px; white-space:nowrap; background:#ffdfed; color:#893563; flex:1; }

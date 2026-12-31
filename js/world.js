@@ -7565,8 +7565,9 @@
       /* round 364: the hair page — every cut and every dye in the salon, for whoever the kit is pointed at */
       const cur=actorLook(kitActor);
       tools=`<div class="hair-cuts">${HAIR_STYLES.map((h,i)=>`<button data-hair="${i}" ${cur.hairStyle===i?'aria-pressed="true"':''}>${h.n}</button>`).join("")}</div>
-        <div class="hair-dyes">${HAIR_COLORS.map((h,i)=>`<button class="hair-swatch" data-haircol="${i}" title="${h.n}" aria-label="${h.n}" ${cur.hairColor===i?'aria-pressed="true"':''} style="background:${h.c}"></button>`).join("")}</div>`;
-      tip="Pick a cut and a colour for "+kitActor+" — the Undo on the Dress-up page brings the old hair back.";
+        <div class="hair-dyes">${HAIR_COLORS.map((h,i)=>`<button class="hair-swatch" data-haircol="${i}" title="${h.n}" aria-label="${h.n}" ${cur.hairColor===i?'aria-pressed="true"':''} style="background:${h.c}"></button>`).join("")}</div>
+        <div class="skin-row"><span>Skin</span>${SKINS.map((s,i)=>`<button class="hair-swatch" data-skin="${i}" title="${s.n}" aria-label="${s.n}" ${cur.skin===i?'aria-pressed="true"':''} style="background:${s.c}"></button>`).join("")}</div>`;
+      tip="Pick a cut, a colour and a skin tone for "+kitActor+" — the Undo on the Dress-up page brings the old look back.";
     } else {
       tools=`<form id="say-form"><input id="say-text" maxlength="42" autocomplete="off" placeholder="Write a line for ${kitActor}" aria-label="Story dialogue"><button>Say</button>
         <button type="button" id="clear-speech">Clear</button></form>
@@ -7610,6 +7611,8 @@
     /* round 364: the hair page — cuts and dyes flow through changeClothes, so Undo covers them too */
     else if (data.hair!=null) { changeClothes(kitActor,{hairStyle:+data.hair}); }
     else if (data.haircol!=null) { changeClothes(kitActor,{hairColor:+data.haircol}); }
+    /* round 365: skin tones join the salon page */
+    else if (data.skin!=null) { changeClothes(kitActor,{skin:+data.skin}); }
     /* round 362: the pose page — same six poses the Cast tray uses, one tap away in the kit */
     else if (data.pose!=null) {
       const n=+data.pose;
