@@ -7553,6 +7553,8 @@
       tip="Drag a look onto anyone or tap to dress "+(kitActor==="You"?"yourself":kitActor)+".";
     } else if (kitMode==="snack") {
       tools=Object.entries(toppings).map(([key,label])=>`<button data-layer="${key}">${miniArt("-32 -30 64 48",PocketArt.layer[key])}<span>${label}</span></button>`).join("")+
+        /* round 363: the base toggle — pancakes or waffles, the cook's choice */
+        `<button id="base-toggle" class="kit-back">${cooking[0]==="waffle"?"🧇":"🥞"}<span>${cooking[0]==="waffle"?"Waffle":"Pancake"} base</span></button>`+
         `<button id="unstack" class="kit-back" ${cooking.length===1?"disabled":""}>↶<span>Undo</span></button>`;
       tip="Tap to stack. Drag the plate to a friend or table. Tap a held plate to eat.";
     } else if (kitMode==="pose") {
@@ -7596,6 +7598,8 @@
       if (cooking.length===6) { toast("Stack full! Serve it or undo a layer."); return; }
       cooking.push(data.layer); sfx.hit();
     } else if (btn.id==="unstack") cooking.pop();
+    /* round 363: swap the base under whatever is already stacked — breakfast is brave today */
+    else if (btn.id==="base-toggle") { cooking[0]=cooking[0]==="cake"?"waffle":"cake"; sfx.hit(); }
     else if (btn.id==="serve-stack") serveStack(kitActor);
     /* round 362: the pose page — same six poses the Cast tray uses, one tap away in the kit */
     else if (data.pose!=null) {

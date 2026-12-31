@@ -93,6 +93,8 @@ const PocketArt = (() => {
   const berry = oval(0,-3,6,6,"#fb5282",ink,1.6)+path("M-6 -9L0 -7L6 -9L1 -12Z","#44be8e",ink,1);
   const layer = {
     cake:rect(-25,-7,50,10,"#e69a49",5,ink,1.6)+oval(0,-6,25,6,"#ffd680",ink,1.6)+line("M-18 -6Q-14 -9 -5 -9","#fff3ba",2),
+    /* round 363: the waffle iron joins the kitchen — grid and all */
+    waffle:rect(-25,-7,50,10,"#e8b054",5,ink,1.6)+repeat(4,i=>line(`M${-16+i*11} -6V2`,"#c98a2e",2))+repeat(2,i=>line(`M-23 ${-4+i*5}H23`,"#c98a2e",2)),
     cream:path("M-24 0Q-28 -7 -13 -9Q-11 -14 3 -15Q7 -9 17 -10Q31 -8 23 0Q14 5 8 0Q-1 5 -9 0Q-18 4 -24 0","#fffbee",ink,1.6),
     berries:group(-13,-1,berry)+group(0,-5,berry)+group(13,-1,berry),
     banana:repeat(3,i=>oval(-13+i*13,i===1?-6:-2,8,5,"#fff89e","#d3914a",1.4)+oval(-13+i*13,i===1?-6:-2,2,1.3,"#d3914a","none")),
