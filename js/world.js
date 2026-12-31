@@ -7555,6 +7555,10 @@
       tools=Object.entries(toppings).map(([key,label])=>`<button data-layer="${key}">${miniArt("-32 -30 64 48",PocketArt.layer[key])}<span>${label}</span></button>`).join("")+
         `<button id="unstack" class="kit-back" ${cooking.length===1?"disabled":""}>↶<span>Undo</span></button>`;
       tip="Tap to stack. Drag the plate to a friend or table. Tap a held plate to eat.";
+    } else if (kitMode==="pose") {
+      /* round 362: the pose page — six story poses for whoever the kit is pointed at */
+      tools=reactions.map(([label,icon],i)=>`<button data-pose="${i}">${icon}<span>${label}</span></button>`).join("");
+      tip="Strike a pose for the story — poses appear only on your screen.";
     } else {
       tools=`<form id="say-form"><input id="say-text" maxlength="42" autocomplete="off" placeholder="Write a line for ${kitActor}" aria-label="Story dialogue"><button>Say</button>
         <button type="button" id="clear-speech">Clear</button></form>
@@ -7562,7 +7566,7 @@
       tip="Dialogue appears only on your screen.";
     }
     tray.innerHTML=`<div class="kit-pages">
-      ${[["dress","Dress up"],["snack","Pancakes"],["talk","Dialogue"]].map(([id,label])=>`<button data-kit="${id}" aria-pressed="${kitMode===id}">${label}</button>`).join("")}
+      ${[["dress","Dress up"],["snack","Pancakes"],["pose","Poses"],["talk","Dialogue"]].map(([id,label])=>`<button data-kit="${id}" aria-pressed="${kitMode===id}">${label}</button>`).join("")}
       <button id="kit-close" aria-label="Close play tray">✕</button></div>
       <div class="kit-body">
       <button class="kit-person" id="kit-actor" title="Change character">${actor}<span>${kitActor} ↻</span></button>
@@ -7593,6 +7597,13 @@
       cooking.push(data.layer); sfx.hit();
     } else if (btn.id==="unstack") cooking.pop();
     else if (btn.id==="serve-stack") serveStack(kitActor);
+    /* round 362: the pose page — same six poses the Cast tray uses, one tap away in the kit */
+    else if (data.pose!=null) {
+      const n=+data.pose;
+      if (kitActor==="You") playerReaction=n;
+      else if (GameAPI.state.cast[kitActor]) GameAPI.state.cast[kitActor].reaction=n;
+      GameAPI.save(); redrawActors(); sfx.hit();
+    }
     else if (data.line!=null) { sayLine(kitActor,storyLines()[+data.line]); closeKit(); return; }
     else if (btn.id==="clear-speech") { sayLine(null,""); return; }
     else return;
