@@ -16,30 +16,30 @@ const PocketArt = (() => {
   function landscape() {
     const skylines=repeat(19,i=>group(i*56-10,24+(i*41)%62,
       rect(0,0,49,132,"#99c9e7",6,"none")+repeat(6,j=>rect(9+j%2*20,12+Math.floor(j/2)*20,11,13,"#c6eff9",2,"none"))));
-    const road="M-16 240H824C992 240 998 505 810 505H-16";
+    const road="M-16 185H856C965 185 965 357 856 357H104C-5 357 -5 526 104 526H976";
     return `<svg class="town-land" viewBox="0 0 960 550" preserveAspectRatio="none" aria-hidden="true">
       ${rect(0,0,960,550,"#a1e5ff",0,"none")}
       ${oval(817,54,42,42,"#fff29a","none")+skylines}
       ${group(146,57,cloud)+group(735,38,cloud,.85)+group(460,68,cloud,1.25)}
       ${path("M0 120Q115 68 298 119Q454 53 600 130Q798 57 960 118V550H0Z","#98e4a1","none")}
-      ${line(road,"#78c892",104)+line(road,"#fff6c7",95)+line(road,"#9285ad",70)}
-      <path d="${road}" fill="none" stroke="#f9eada" stroke-width="5" stroke-dasharray="27 18"/>
-      ${repeat(5,i=>rect(448,211+i*12,64,7,"#fff9ec",2,"none"))}
-      ${repeat(10,i=>group([18,235,474,720,923][i%5],i<5?180:447,tree,i%3===0?.8:1.07))}
-      ${repeat(9,i=>group([0,192,407,632,864][i%5],i<5?189:451,leaf,.82))}
+      ${line(road,"#78c892",58)+line(road,"#fff6c7",51)+line(road,"#9285ad",38)}
+      <path d="${road}" fill="none" stroke="#f9eada" stroke-width="3" stroke-dasharray="19 14"/>
+      ${repeat(5,i=>rect(451,168+i*8,58,4,"#fff9ec",2,"none"))}
+      ${repeat(15,i=>group([18,235,463,685,916][i%5],145+Math.floor(i/5)*171,tree,i%3===0?.8:1.07))}
+      ${repeat(15,i=>group([0,192,407,632,864][i%5],155+Math.floor(i/5)*171,leaf,.82))}
       ${repeat(28,i=>group(27+i*168%930,i%2?299+i%3*7:167+i%5*6,oval(0,0,4,4,"#fff7d8","none")))}
-      <g class="map-bus">${group(32,219,rect(0,1,85,35,"#ffb351",10)+rect(6,6,71,16,"#afecf5",4)+line("M22 7V21M40 7V21M60 7V21",ink,3)+oval(18,36,7,7,"#fff")+oval(68,36,7,7,"#fff"))}</g>
+      <g class="map-bus">${group(22,169,rect(0,1,85,35,"#ffb351",10)+rect(6,6,71,16,"#afecf5",4)+line("M22 7V21M40 7V21M60 7V21",ink,3)+oval(18,36,7,7,"#fff")+oval(68,36,7,7,"#fff"),.74)}</g>
     </svg>`;
   }
   function uprightLandscape() {
-    const road="M-20 206H345Q391 206 391 295T345 384H62Q21 384 21 473T62 562H345Q391 562 391 650T345 738H-20";
+    const road="M-20 162H345Q391 162 391 220T345 278H62Q21 278 21 336T62 394H345Q391 394 391 452T345 510H62Q21 510 21 568T62 626H345Q391 626 391 684T345 742H-20";
     return `<svg class="town-land upright" viewBox="0 0 410 760" preserveAspectRatio="none" aria-hidden="true">
       ${rect(0,0,410,760,"#95e1ae",0,"none")}
       ${path("M0 0H410V133Q327 95 230 131Q113 76 0 126Z","#a1e5ff","none")}
       ${group(53,80,cloud,.84)+group(329,96,cloud,.69)}
       ${line(road,"#fff0b9",50)+line(road,"#9085af",36)}
       <path d="${road}" stroke="#fff9df" stroke-width="3" fill="none" stroke-dasharray="18 13"/>
-      ${repeat(4,i=>group(203,163+i*177,tree,.77)+group(188,171+i*177,leaf,.8))}
+      ${repeat(6,i=>group(203,134+i*116,tree,.68)+group(188,139+i*116,leaf,.72))}
       ${repeat(20,i=>group(48+(i*37)%302,246+(i%3)*178,oval(0,0,4,4,"#fff5c4","none")))}
     </svg>`;
   }
@@ -108,5 +108,177 @@ const PocketArt = (() => {
     const plate=oval(0,-5,30,6,"#abe9e8",ink,2)+oval(0,-7,27,4,"#fffcef",ink,1.3);
     return plate+layers.map((key,i)=>group(0,-10-i*8,layer[key])).join("");
   }
-  return {landscape,uprightLandscape,building,layer,stack};
+  // Pals share a hand-drawn body with different ears, faces and markings.
+  function pal(kind,c,hat="",happy=false,heart=false) {
+    const pair=f=>f+`<g transform="scale(-1 1)">${f}</g>`;
+    const cream="#fff6e6", pink="#ff9fb2";
+    const ears={
+      bun:pair(group(19,-79,oval(0,0,11,26,c)+oval(0,-1,5,17,pink,"none"))),
+      bear:pair(oval(27,-69,14,14,c)+oval(27,-69,8,8,cream,"none")),
+      kitten:pair(path("M12 -71L32 -89Q38 -86 39 -55Z",c)+path("M23 -72L31 -79L34 -66Z",pink,"none")),
+      fox:pair(path("M5 -64L35 -94Q40 -65 31 -52Z",c)+path("M17 -67L31 -82L31 -61Z",cream,"none")),
+      frog:pair(oval(22,-71,16,16,c)+oval(22,-73,7,6,"#ffffff91","none")),
+      lamb:pair(oval(37,-56,14,9,c)+oval(36,-55,8,4,pink,"none")),
+      panda:pair(oval(27,-69,14,14,ink)),
+      pup:pair(path("M8 -63Q29 -96 41 -66T40 -35Q29 -32 30 -43Z","#aa665d")),
+      axolotl:pair(path("M30 -63Q57 -88 48 -60Q67 -54 49 -45Q63 -31 31 -38Z","#fc789e")),
+      chick:path("M-5 -71Q-18 -97 0 -83Q15 -99 8 -73",c),
+      uni:pair(path("M16 -61L30 -88Q44 -82 35 -55Z",c))+path("M-10 -69L0 -105L10 -69Z","#ffc76e")+line("M-4 -88L6 -84",ink,2),
+      penguin:path("M0 -71Q-12 -85 -4 -86L3 -81L12 -85L9 -72",c)
+    };
+    const body=oval(0,-22,28,20,c)+oval(0,-15,17,12,cream,"none")+
+      pair(oval(19,-7,10,6,kind==="chick"?"#ffbe5b":c)+oval(25,-26,7,10,c));
+    const head=path("M-37 -43Q-43 -80 0 -79Q43 -80 37 -43C36 -18 -36 -18 -37 -43Z",c);
+    const detail={
+      fox:pair(path("M-1 -30Q18 -63 35 -52Q39 -28 0 -26Z",cream,"none")),
+      kitten:pair(line("M28 -43L43 -47M28 -37L43 -34",ink,2)),
+      panda:pair(oval(17,-47,13,14,"#82637a","none")),
+      penguin:pair(path("M-1 -61Q24 -80 33 -49Q37 -27 -1 -25Z",cream,"none")),
+      uni:path("M-35 -61Q-39 -87 -13 -81Q6 -90 20 -76Q40 -69 28 -60Q15 -70 -6 -62Q-27 -71 -35 -61","#c499ff"),
+      lamb:repeat(5,i=>oval(i*12-24,-69-Math.sin(i*.8)*8,10,9,cream,ink,1.5)),
+      pup:oval(-17,-52,16,20,"#be7964","none"),
+      bear:oval(0,-38,13,9,cream,"none"),
+      axolotl:pair(oval(10,-68,4,3,"#fff8","none")),
+      frog:pair(oval(4,-55,1.6,2,ink,"none"))
+    }[kind] || "";
+    const eyes=happy ? pair(line("M10 -47Q16 -55 22 -47",ink,4)) :
+      pair(oval(16,-48,6,7,ink,"none")+oval(14,-51,2.4,2.4,"white","none"));
+    const mouth=["chick","penguin"].includes(kind)?path("M-8 -42L0 -46L8 -42L0 -36Z","#ffad46",ink,2):
+      happy ? path("M-6 -41H6Q0 -27 -6 -41","#ff6375",ink,2) :
+      line("M-7 -40Q-4 -35 0 -40Q4 -35 7 -40",ink,2.3);
+    const headwear={
+      bow:path("M0 -75Q-29 -98 -23 -65Q-19 -57 0 -70Q30 -53 24 -78Q21 -91 0 -75Z","#ff629c")+oval(0,-73,6,6,"#ffe87a"),
+      crown:path("M-22 -90L-9 -82L0 -96L9 -82L22 -90L17 -70H-17Z","#ffda4c")+oval(0,-79,4,5,"#ff73ac",ink,2),
+      star:group(-20,-70,star,.9),
+      cap:path("M-28 -71Q-30 -101 2 -99Q24 -99 25 -73Z","#64ded2")+rect(-9,-78,46,10,"#4db6b5",5)
+    }[hat]||"";
+    const charm=heart?line("M-21 -28Q0 -12 21 -28","#de3f74",5)+
+      path("M0 -20C-10 -30 -16 -16 0 -8C16 -16 10 -30 0 -20","#ff417b","#ffe470",2)+oval(-4,-20,2,1.5,"white","none"):"";
+    return `<g class="pal-body">${body+charm+ears[kind]+head+detail+pair(oval(26,-39,6,3.5,"#ff779aaa","none"))+eyes+mouth+headwear}</g>`;
+  }
+  function present(c) {
+    return `<g class="parcel">${rect(-34,-47,68,45,c,8)+rect(-38,-58,76,19,c,6)+
+      rect(-7,-58,14,55,"#fff5b7",2)+path("M0 -61Q-30 -89 -26 -64Q-24 -55 0 -58Q29 -53 26 -71Q18 -82 0 -61Z","#ff618b")+
+      group(0,-33,star,.9)+group(-40,-69,star,.57)+group(39,-29,star,.45)}
+      <rect x="-50" y="-90" width="100" height="94" fill="transparent"/></g>`;
+  }
+
+  // A folding toy house. Each wall and its working fixtures share one coordinate space.
+  const sign=(x,y,label,size=20,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="${size}" font-weight="900">${label}</text>`;
+  const tap=(id,label,art)=>`<g data-club="${id}" role="button" aria-label="${label}" tabindex="0"><title>${label}</title>${art}</g>`;
+  const candy=(x,y,w,label,fill)=>group(x,y,rect(-w/2,-20,w,44,"#be6f89",20)+rect(-w/2,-24,w,43,fill,20)+sign(0,5,label,19));
+  function wall(id,dark) {
+    const [paper,trim,carpet]=dark?["#75669e","#474679","#9789cd"]:({
+      juice:["#fff4ca","#92dfce","#fd9d9c"], dream:["#ffdcf0","#c5aefc","#8fe0e4"], prize:["#ddd2ff","#89d8f3","#ff9fc7"]
+    })[id];
+    const window=rect(-100,0,200,248,"#fff8ef",78)+rect(-88,12,176,222,dark?"#423e80":"#a2e9ff",70)+
+      oval(22,70,32,32,"#fff096","none")+(dark?oval(34,56,31,32,"#423e80","none")+group(-38,94,star,.6):group(-29,102,cloud,.9)+group(40,138,cloud,.85))+
+      path("M-86 173Q-52 135 5 179Q50 134 86 167C86 254 -85 261 -86 173",dark?"#7062aa":"#96e7bc","none")+
+      line("M0 13V234M-87 127H87","#fff9ec",10)+rect(-114,230,228,19,"#fff7e0",9);
+    const plant=oval(0,0,66,13,"#81477432","none")+line("M0 -65Q-8 -111 -43 -154M4 -59L36 -181M3 -66L0 -200","#437970",6)+
+      path("M0 -110C-167 -126 -96 -229 -48 -167Q-72 -220 -18 -218Q-50 -294 8 -276Q65 -301 26 -211C109 -251 72 -161 35 -147Q125 -209 88 -137Q70 -100 0 -110","#6bd0a0")+
+      line("M-58 -154L-28 -136M5 -253V-209M67 -150L46 -136","#cdf0a4",7)+
+      path("M-57 -85H57L43 -12Q37 4 -36 -5Z",carpet)+rect(-65,-106,130,29,"#fff2ca",9)+group(0,-45,star,.84);
+    return rect(-303,0,1386,640,paper,0,"none")+
+      repeat(25,i=>rect(i*57-303,0,26,355,"#fff9f344",0,"none"))+
+      rect(-303,327,1386,123,trim,0,"none")+repeat(30,i=>rect(-300+i*48,336,38,91,"#fff8f738",12,"#58315930",2))+
+      rect(-303,316,1386,20,"#fff9e9",5)+rect(-303,426,1386,24,"#ffefd1",5)+
+      rect(-303,450,1386,210,dark?"#9c7da8":"#f4c699",0,"none")+
+      repeat(4,i=>line("M-303 "+(455+i*52)+"h1386","#78475a44",3)+repeat(7,j=>rect(j*240-340+i%2*120,457+i*52,234,46,"#fff2cb55",10,"none")))+
+      oval(390,533,368,76,carpet)+oval(390,530,350,64,"#ffffff28","#fff1d8",6)+
+      repeat(12,i=>group(100+i*52,529+Math.sin(i*1.5)*27,star,.48))+
+      group(-135,97,window)+group(915,97,window)+group(-105,496,plant,.83)+group(910,496,plant,1.06)+
+      repeat(5,i=>group(-263+i*300,26,line("M0 0Q150 104 300 0",ink,4)+
+        repeat(6,j=>group(25+j*50,14+42*Math.sin((j+.5)/6*Math.PI),path("M-18 0H18L0 35Z",[trim,"#ffc16d","#ffa4c4"][j%3])))));
+  }
+  const fruitColours=["#ff718d","#ffac4e","#8ed763","#9684fb"];
+  function fruit(i) {
+    const c=fruitColours[i];
+    const face=oval(-9,1,2.5,3.5,ink,"none")+oval(9,1,2.5,3.5,ink,"none")+line("M-4 5Q0 11 4 5",ink,2)+oval(-14,7,4,2,"#ffb6bd","none")+oval(14,7,4,2,"#ffb6bd","none");
+    const stem=path("M0 -15Q-24 -31 -10 -34L0 -27Q20 -40 14 -28Z","#7eca77");
+    return (i===0?path("M0 25C-18 25 -41 -24 -9 -21L0 -18C43 -34 19 25 0 25",c):
+      i===2?path("M0 -21C37 -38 29 27 6 23L0 21C-27 34 -42 -37 0 -21",c):oval(0,0,24,24,c))+
+      (i===3?path("M-10 -22L-4 -26L3 -21L10 -23L5 -15L-4 -14Z","#7460c8"):stem)+
+      line("M-15 -9L-11 -13","#fff5da",4)+face;
+  }
+  function drink(pair) {
+    return line("M0 -32L5 -55L17 -58",ink,6)+line("M0 -32L5 -55L17 -58","#77eece",3)+
+      path("M-21 -39H21L16 -4Q0 1 -16 -4Z",fruitColours[pair[0]])+
+      path("M-19 -38H19L17 -22Q8 -17 0 -22Q-9 -28 -17 -22Z",fruitColours[pair[1]],"none")+
+      rect(-24,-44,48,8,"#fff5df",4)+group(0,-21,star,.56)+line("M-13 -31L-11 -18","#fff9ed",3);
+  }
+  function kitchen(mix,order,drawer,treats) {
+    const stocked=repeat(4,i=>tap("fruit"+i,["Strawberry","Orange","Apple","Blueberry"][i],group(65+88*(i%2),205+89*Math.floor(i/2),
+      rect(-43,-43,86,85,"transparent",0,"none")+group(0,1,fruit(i),1.25))));
+    const fridge=rect(8,116,204,349,"#53b3c4",31)+rect(8,109,204,336,"#86ece1",31)+
+      rect(18,142,184,197,"#fffbe3",18)+rect(20,244,180,10,"#bce7f2",4)+
+      rect(18,347,184,86,"#73d9cd",19)+rect(78,359,68,12,"#fff4e0",6)+
+      group(50,391,star,.83)+sign(115,415,"fresh",21)+stocked;
+    const table=rect(416,342,360,123,"#ec8c86",16)+rect(406,327,380,28,"#fff5db",12)+repeat(3,i=>{
+      const open=drawer===i;
+      const panel=rect(0,0,105,92,open?"#9d5561":"#ffb49a",13)+
+        rect(28,open?68:10,49,12,"#fff2ce",6)+(open?"":rect(9,37,86,46,"#ffdac0",8,"#a84c7944")+group(52,59,star,.78));
+      return group(430+i*112,359,tap("drawer"+i,open?"Close drawer":"Open drawer",panel)+
+        (open?tap("snack"+i,["Take cocoa","Take sundae","Take tulips"][i],rect(4,2,96,64,"transparent",0,"none")+group(52,63,treats[i],.96)):""));
+    });
+    const blender=path("M620 173Q699 147 669 229Q655 257 620 253","#cdeffb")+path("M625 192Q673 170 652 224L630 232Z","#fff6df")+
+      path("M485 150H645L622 271H509Z","#dffbff")+path("M505 214Q533 190 626 215L616 260H514Z",mix.length?fruitColours[mix[0]]:"#b5e7f2","none")+
+      mix.map((i,j)=>group(535+j*59,223-j*14,fruit(i))).join("")+line("M507 169L511 192","white",8)+
+      rect(480,135,170,25,"#face64",12)+rect(497,266,144,62,"#ff829d",17)+candy(569,298,120,"BLEND","#ffe481");
+    return fridge+table+tap("blend","Blend a smoothie",blender)+tap("undo","Remove last fruit",candy(720,294,68,"↶","#fff3da"))+
+      group(339,173,rect(-102,-56,204,121,"#bd835a",18)+rect(-95,-49,190,107,"#385d69",15)+sign(0,-19,"TODAY’S MIX",17,"#fff9dc")+
+      group(-46,19,fruit(order[0]),.94)+sign(0,25,"+",26,"white")+group(46,19,fruit(order[1]),.94));
+  }
+  function dreamRoom(dark,head) {
+    const curtains=rect(393,162,383,323,"#aa87ee",42)+rect(406,174,357,295,"#fff1e5",32)+
+      repeat(7,i=>rect(417+i*48,190,46,215,"#ffbddf",22,"#d682b9",2))+
+      rect(451,199,268,142,"#fffcef",38)+rect(465,210,240,114,"#fce8ef",34,"#ffd1dd",3);
+    const quilt=rect(387,338,391,149,"#7862bd",33)+rect(390,331,385,130,"#b69cfe",28)+
+      repeat(5,i=>group(439+i*72,407,star,1.25))+rect(388,331,389,42,"#fff4cc",19)+
+      repeat(10,i=>oval(410+i*38,352,6,6,"#f3b29c","none"))+
+      rect(413,469,44,28,"#835fa7",9)+rect(710,469,44,28,"#835fa7",9);
+    const bed=tap("bed",head?"Wake up":"Tuck in",curtains+head+quilt+
+      candy(582,469,152,head?"Wake up":"Tuck in","#ffcfed")+(head?sign(696,233,"z Z",30)+sign(732,196,"Z",38):""));
+    const cupboard=rect(11,139,207,328,"#e994ac",22)+rect(8,134,209,321,"#fdb5be",24)+rect(16,150,192,202,"#b5709c",14)+
+      line("M21 183H205","#fff2cd",8)+repeat(3,i=>group(54+i*58,223,
+        line("M0 0V-22Q18 -44 0 -44Q-9 -43 -8 -36",ink,4)+
+        path("M-19 -18Q0 0 19 -18L40 -2L30 22L20 17L34 96Q0 109 -34 96L-20 17L-30 22L-39 -2Z",["#85ecd9","#ffdd79","#beabff"][i])+group(0,27,star,.79)))+
+      candy(113,403,172,"Try a look","#fff4cd");
+    const lamp=line("M306 0V115",ink,5)+oval(306,175,65,66,"#fff8b666","none")+oval(306,179,27,35,dark?"#a1a4eb":"#ffef78")+
+      path("M246 171L265 116Q303 89 346 116L365 171Q358 195 335 180Q305 196 279 180Q256 193 246 171Z","#8ee2e0")+group(306,146,star,1.2);
+    return bed+tap("closet","Try a look",cupboard)+tap("lamp","Toggle night light",lamp)+
+      (dark?'<g pointer-events="none">'+repeat(26,i=>group(-260+i*51,98+(i*151)%180,star,.35+(i%3)*.12))+'</g>':"");
+  }
+  const toys=[
+    ["Peach bun","bun","#ffb4bc"],["Lilac cub","bear","#c9acf8"],["Sunny cat","kitten","#ffdd72"],
+    ["Mint pup","pup","#8ee5be"],["Sky chick","chick","#8fdaff"]
+  ];
+  function toy(i,awake=false) {
+    const [,kind,c]=toys[i];
+    return group(0,-1,pal(kind,c,awake?"bow":"",awake,true),.55);
+  }
+  function arcade(won) {
+    const box=rect(306,114,468,367,"#bc5b97",35)+rect(302,103,468,362,"#ff84ae",35)+
+      rect(323,151,426,218,"#85cfef",26)+rect(333,160,406,204,"#ccf5fa",24,"none")+
+      group(425,250,cloud)+group(660,220,cloud,.91)+
+      repeat(8,i=>group(378+i*44,198+(i*73)%110,star,.5))+
+      rect(332,351,410,22,"#ae89df",7)+
+      repeat(5,i=>`<g data-plush="${i}">${group(370+i*83,350,toy(i),1.38)}</g>`)+
+      `<g id="club-crane" transform="translate(370 0)">
+        <path id="club-cord" d="M0 149V186" stroke="${ink}" stroke-width="7"/>
+        <g id="club-grip" transform="translate(0 186)">
+        ${line("M-4 0L-32 27L-19 48M4 0L32 27L19 48",ink,13)+line("M-4 0L-32 27L-19 48M4 0L32 27L19 48","#fff5df",7)+oval(0,1,16,14,"#fa9cbc")}
+        <g id="club-catch"></g></g></g>`+
+      rect(300,97,472,62,"#ffafc9",25)+sign(534,138,"PLUSH PARADE",29)+
+      repeat(3,i=>group(327+i*25,129,star,.65)+group(691+i*25,129,star,.65))+
+      candy(535,417,205,"DROP CLAW","#ffed82")+group(360,415,star,1.4)+group(710,415,star,1.4);
+    const shelf=rect(8,113,269,136,"#725494",26)+rect(12,105,261,135,"#fff3cc",24)+sign(142,142,"My prizes",24)+
+      repeat(5,i=>group(41+51*i,211,won.includes(i)?toy(i):oval(0,-21,20,23,"#d5c1e4","#af90c4",2)+sign(0,-13,"?",26,"#fff")));
+    return tap("claw","Drop claw",box)+tap("prizes","Open my bag",shelf);
+  }
+  function clubRoom(id,state,head) {
+    const dark=id==="dream" && state.dark;
+    return wall(id,dark)+(id==="juice"?kitchen(state.mix,state.order,state.drawer,state.treats):id==="dream"?dreamRoom(dark,head):arcade(state.won));
+  }
+  return {clubRoom,toys,toy,fruit,drink,landscape,uprightLandscape,building,layer,stack,pal,present};
 })();

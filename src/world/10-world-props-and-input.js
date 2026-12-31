@@ -605,7 +605,8 @@
       if (nx !== inside.px) { if (dx > 0.5) inside.dir = 1; else if (dx < -0.5) inside.dir = -1; inside.px = nx; }
     }
   }
-  function dragEnd() {
+  function dragEnd(e) {
+    if (e && drag?.moved && drag.room===inside) bedDrop(e,"You");
     if (drag && drag.moved) {
       const st = GameAPI.state;
       if (!st.done.dragStroll) {
@@ -734,9 +735,18 @@
     else beginWalk(e, down.el);
   }
   function onAvatarPointerDown(e) {
-    if (!modeOn || kitDrag || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
+    if (!modeOn || palGrab || kitDrag || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
     if (!$("#more-menu").hidden || $("#world-mode").classList.contains("photo-mode")) return;
     cancelWalk();
+    const fixture=e.target.closest("[data-club]");
+    if (fixture) {
+      const key=fixture.dataset.club;
+      if (key.startsWith("fruit")) startFruit(e,key);
+      else clubAction(key);
+      return;
+    }
+    if (e.target.closest("#pal-present")) { closeKit(); hideCast(); discoverPal(); return; }
+    if (e.target.closest("#pocket-pal")) { closeKit(); hideCast(); grabPal(e); return; }
     const item = e.target.closest("[data-item]");
     if (item) { grabItem(e, item); return; }
     const companion = e.target.closest("[data-companion]");
@@ -849,8 +859,9 @@
     const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
     clockTick(dt, t);
     const walking = walkStep(dt);
-    followCast(dt);
+    followCast(dt); framePal(dt);
     if (inside) {
+      if (inClub()) clubFrame(dt,walking);
       frameInside(dt, walking);
       rafId = requestAnimationFrame(frame);
       return;
@@ -943,6 +954,7 @@
     cancelWalk();
     if (railRide) return;
     if (inside) {
+      if (inClub()) { clubAction(({juice:"blend",prize:"claw",dream:"bed"})[inside.id]); return; }
       /* prompt 17: while seated at a shared two-top, the table hub is in reach */
       const vspot = seatedTablePrompt();
       if (vspot && Math.abs(inside.px - vspot.x) < 52) { sfx.hit(); vspot.fn(); return; }

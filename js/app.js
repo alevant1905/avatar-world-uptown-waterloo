@@ -52,6 +52,9 @@ const DEFAULT_STATE = {
   pose: "stand",
   playItems: {},
   snacks: {},
+  pals: { found:[], active:null, hats:{}, best:0 },
+  palHearts: {},
+  clubhouse: { won:[], drinks:0, dark:false, sleepover:false, cup:null },
   artStyle: "illustrated",
   cast: {},
   room: { wall: 0, floor: 0, items: [] },
@@ -452,13 +455,13 @@ window.GameAPI = {
   refreshEditor() { renderStage(); buildPanel(); },
 };
 
-function enterWorld() {
+function enterWorld(club=false) {
   $("main").hidden = true;
   $("header").hidden = true;
   $("footer").hidden = true;
   $("#world-mode").hidden = false;
   UptownWorld.refresh();
-  UptownWorld.enter();
+  UptownWorld.enter(club);
 }
 function enterStudio() {
   UptownWorld.exit();
@@ -468,6 +471,7 @@ function enterStudio() {
   $("footer").hidden = false;
 }
 
-$("#btn-play").addEventListener("click", enterWorld);
+$("#btn-play").addEventListener("click", ()=>enterWorld());
+$("#studio-club").addEventListener("click", ()=>enterWorld(true));
 $("#btn-studio").addEventListener("click", enterStudio);
 window.__enterStudio = enterStudio; // used by the "home" interaction in world mode

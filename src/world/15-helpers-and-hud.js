@@ -95,6 +95,7 @@
   }
 
   const INTERIORS = {
+    juice:clubInterior('juice'), dream:clubInterior('dream'), prize:clubInterior('prize'),
     cityAtrium: { svg: () => bakedRoom("cityAtrium"), hotspots: () => [
       ifDoor("Step outside City Hall"),
       { x: 212, emoji: "📋", label: "Visit the service counter", fn: openCityHall },

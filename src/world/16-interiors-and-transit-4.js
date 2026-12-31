@@ -708,16 +708,17 @@
 
   /* ---------------- public API ---------------- */
   window.UptownWorld = {
-    enter() {
+    enter(club=false) {
       modeOn = true;
       if (!built) { buildScene(); built = true; }
       updateHUD();
       updateClockLabel(); /* prompt 8: show the saved clock state */
-      if (!GameAPI.state.done.intro) {
+      if (club) visitClub('juice');
+      else if (!GameAPI.state.done.intro) {
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
           <h2>Welcome to Uptown Waterloo!</h2>
-          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Invite friends with <b>Cast</b>. Use <b>Play</b> to dress up, make pancakes and tell stories. Pick a building on the <b>Map</b> to step inside.</p>
+          <p>Open the bouncing present outside your house to meet your first pal! Find 11 more with the <b>Map</b>.<br><br>Drag characters or tap to walk. Invite friends with <b>Cast</b> and make breakfast or dress up with <b>Play</b>.</p>
           <button class="big-btn" id="rok">Let's go!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
@@ -738,6 +739,17 @@
         window.addEventListener("pointermove", dragMove);
         window.addEventListener("pointermove", slideItem);
         window.addEventListener("pointermove", moveCompanion);
+        window.addEventListener("pointermove",moveFruit);
+        window.addEventListener("pointerup",releaseFruit);
+        window.addEventListener("pointercancel",releaseFruit);
+        $("#inside-svg").addEventListener("keydown",e=>{
+          if (e.target.dataset.club && (e.key==="Enter" || e.key===" ")) {
+            e.preventDefault(); e.stopPropagation(); clubAction(e.target.dataset.club);
+          }
+        });
+        window.addEventListener("pointermove", dragPal);
+        window.addEventListener("pointerup", releasePal);
+        window.addEventListener("pointercancel", releasePal);
         window.addEventListener("pointerup", dropCompanion);
         window.addEventListener("pointercancel", dropCompanion);
         window.addEventListener("pointerup", dropItem);
@@ -753,6 +765,13 @@
       }
       $("#open-bag").onclick = () => { hideCast(); closeKit(); openBag(); };
       $("#town-map").onclick = townMap;
+      $("#club-open").onclick=()=>visitClub("juice");
+      $("#club-nav").onclick=e=>{
+        const id=e.target.closest("button")?.dataset.visitClub;
+        if (id==="exit") exitInterior();
+        else if (id && id!==inside?.id) visitClub(id);
+      };
+      $("#btn-pals").onclick = openPals;
       $("#open-kit").onclick = () => {
         if (!$("#play-tray").hidden) { closeKit(); return; }
         kitActor=activeActor; openKit();
