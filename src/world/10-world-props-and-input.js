@@ -569,7 +569,7 @@
     if (!r.width || !r.height) return false;
     const m = svgMap(svg);
     const px = mode === "world" ? player.x : inside.px;
-    const feet = mode === "world" ? FEET : IFEET;
+    const feet = mode === "world" ? FEET : inside.feetY ?? IFEET;
     const small = mode === "world" || inside.id === "kingNorth";
     const lx = (e.clientX - m.left - m.ox) / m.scale;
     const ly = (e.clientY - m.top - m.oy) / m.scale;
@@ -577,7 +577,8 @@
     return Math.abs(ax - px) < (small ? 45 : 85) && ly > feet - (small ? 165 : 380) && ly < feet + 20;
   }
   function startDrag(e, mode) {
-    drag = { mode, startClientX: e.clientX, startPX: mode === "world" ? player.x : inside.px, lastClientX: e.clientX, moved: false };
+    drag = { mode, startClientX:e.clientX, startClientY:e.clientY, startPX:mode==="world" ? player.x : inside.px,
+      startFeet:inside?.feetY ?? IFEET, room:inside, moved:false };
     try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { /* jsdom / older browsers */ }
     if (e.preventDefault) e.preventDefault();
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
@@ -587,10 +588,14 @@
     if (!drag) return;
     const mode = drag.mode;
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
-    if (!drag.moved && Math.abs(e.clientX - drag.startClientX) < 5) return;
-    press = null;
-    const dx = (e.clientX - drag.startClientX) / svgMap(svg).scale;
-    if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
+    if (drag.room!==inside) { drag=null; return; }
+    const depth = inside && inside.id!=="kingNorth" && !(GameAPI.state.pose==="sit" && (inside.id==="mortys" || seatedTableSeat()));
+    const dy = depth ? e.clientY-drag.startClientY : 0;
+    if (!drag.moved && Math.hypot(e.clientX-drag.startClientX,dy)<5) return;
+    press = null; drag.moved = true;
+    const scale=svgMap(svg).scale;
+    const dx = (e.clientX - drag.startClientX) / scale;
+    if (depth) inside.feetY=Math.max(438,Math.min(580,drag.startFeet+dy/scale));
     if (mode === "world") {
       const nx = Math.max(60, Math.min(W - 60, drag.startPX + dx));
       if (nx !== player.x) { if (dx > 0.5) player.dir = 1; else if (dx < -0.5) player.dir = -1; player.x = nx; }
@@ -729,14 +734,14 @@
     else beginWalk(e, down.el);
   }
   function onAvatarPointerDown(e) {
-    if (!modeOn || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
+    if (!modeOn || kitDrag || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
     if (!$("#more-menu").hidden || $("#world-mode").classList.contains("photo-mode")) return;
     cancelWalk();
     const item = e.target.closest("[data-item]");
     if (item) { grabItem(e, item); return; }
     const companion = e.target.closest("[data-companion]");
     if (companion) { grabCompanion(e, companion); return; }
-    hideCast();
+    hideCast(); closeKit();
     const mode = inside ? "inside" : "world";
     const avatar = !e.target.closest("[data-hotspot]") && hitAvatar(e, mode);
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, room: inside, avatar, el: e.target };

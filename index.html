@@ -10,10 +10,10 @@
   <meta name="apple-mobile-web-app-title" content="Uptown Waterloo" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="icon" type="image/png" href="icon-180.png" />
-  <link rel="manifest" href="manifest.json?v=uptown-4" />
+  <link rel="manifest" href="manifest.json?v=uptown-5" />
   <title>Avatar Uptown Waterloo</title>
-  <link rel="stylesheet" href="css/style.css?v=uptown-4" />
-  <link rel="stylesheet" href="css/play.css?v=uptown-4" />
+  <link rel="stylesheet" href="css/style.css?v=uptown-5" />
+  <link rel="stylesheet" href="css/play.css?v=uptown-5" />
 </head>
 <body>
   <header>
@@ -155,6 +155,20 @@
         <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="M9 10v1m8-1v1m-8 4q4 5 8 0"/></svg>Cast
       </button>
       <div id="cast-tray" hidden></div>
+      <div id="play-bubble" role="status" hidden></div>
+      <div id="play-tray" hidden></div>
+      <div id="story-tools">
+        <button type="button" id="open-kit" aria-label="Play tray" aria-expanded="false" title="Dress up, make pancakes or tell a story">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27 21 12" stroke="#5c3463" stroke-width="7"/><path d="M6 27 21 12" stroke="#ffe7ff" stroke-width="3"/>
+            <path d="M18 3l4 5 7 1-4 6 1 6-7-3-6 3 1-7-5-5 7-1z" fill="#ffe378" stroke="#693660" stroke-width="2"/>
+            <path d="M5 4v7M2 7h6m17 16v6m-3-3h6" stroke="white" stroke-width="2"/></svg>Play
+        </button>
+        <button type="button" id="town-map" aria-label="Town map" title="Visit a place">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8l9-3 8 3 9-3v19l-9 3-8-3-9 3Z" fill="#ecffff" stroke="#554173" stroke-width="2"/>
+            <path d="M12 7v16l8 3V8" fill="#83daca"/><path d="M6 21l6-5 8 4 6-6" fill="none" stroke="#ffac45" stroke-width="3"/>
+            <path d="M17 19Q5 5 17 3Q29 5 17 19Z" fill="#ff6185" stroke="#663557" stroke-width="2"/><circle cx="17" cy="9" r="2" fill="white"/></svg>Map
+        </button>
+      </div>
       <button id="open-bag" type="button" aria-label="My bag">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag
       </button>
@@ -176,12 +190,13 @@
     Uptown Waterloo · Dress up, explore and tell your own stories.
   </footer>
 
-  <script src="js/avatar-art.js?v=uptown-4"></script>
-  <script src="js/data.js?v=uptown-4"></script>
-  <script src="js/avatar.js?v=uptown-4"></script>
-  <script src="js/play-art.js?v=uptown-4"></script>
-  <script src="js/app.js?v=uptown-4"></script>
-  <script src="js/world.js?v=uptown-4"></script>
-  <script src="js/multiplayer.js?v=uptown-4"></script>
+  <script src="js/avatar-art.js?v=uptown-5"></script>
+  <script src="js/data.js?v=uptown-5"></script>
+  <script src="js/avatar.js?v=uptown-5"></script>
+  <script src="js/play-art.js?v=uptown-5"></script>
+  <script src="js/pocket-art.js?v=uptown-5"></script>
+  <script src="js/app.js?v=uptown-5"></script>
+  <script src="js/world.js?v=uptown-5"></script>
+  <script src="js/multiplayer.js?v=uptown-5"></script>
 </body>
 </html>

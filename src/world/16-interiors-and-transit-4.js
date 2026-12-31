@@ -691,8 +691,9 @@
       if (e.key === "Escape") closeModal();
       return;
     }
+    if (e.key==="Escape" && !$("#play-tray").hidden) { closeKit(); return; }
     if (e.target.closest?.("input,textarea,select,[contenteditable=true]")) return;
-    if (e.key === "Escape") { hideCast(); cancelWalk(); return; }
+    if (e.key === "Escape") { hideCast(); closeKit(); sayLine(null,""); cancelWalk(); return; }
     if (["ArrowLeft", "a", "A"].includes(e.key)) { keys.left = true; e.preventDefault(); }
     if (["ArrowRight", "d", "D"].includes(e.key)) { keys.right = true; e.preventDefault(); }
     if (["e", "E", "Enter", " "].includes(e.key)) {
@@ -716,7 +717,7 @@
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
           <h2>Welcome to Uptown Waterloo!</h2>
-          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Open <b>Cast</b> to invite friends and pose together. Drag toys from your hand to a friend or onto a table.</p>
+          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Invite friends with <b>Cast</b>. Use <b>Play</b> to dress up, make pancakes and tell stories. Pick a building on the <b>Map</b> to step inside.</p>
           <button class="big-btn" id="rok">Let's go!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
@@ -750,7 +751,17 @@
           $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
         });
       }
-      $("#open-bag").onclick = () => { hideCast(); openBag(); };
+      $("#open-bag").onclick = () => { hideCast(); closeKit(); openBag(); };
+      $("#town-map").onclick = townMap;
+      $("#open-kit").onclick = () => {
+        if (!$("#play-tray").hidden) { closeKit(); return; }
+        kitActor=activeActor; openKit();
+      };
+      const tray=$("#play-tray");
+      tray.onclick=kitClick;
+      tray.onpointerdown=startKitDrag;
+      tray.onpointermove=moveKitDrag;
+      tray.onpointerup=tray.onpointercancel=finishKitDrag;
       $("#open-cast").onclick = () => $("#cast-tray").hidden ? showCast() : hideCast();
       $("#cast-tray").onclick = castAction;
       mmMarker = $("#mm-marker");
@@ -999,7 +1010,7 @@
       }
     },
     exit() {
-      cancelWalk(); dragEnd(); hideCast(); playerReaction=0;
+      cancelWalk(); dragEnd(); hideCast(); closeKit(); sayLine(null,""); previousClothes.clear(); playerReaction=0;
       modeOn = false;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = null; keys.left = keys.right = false;

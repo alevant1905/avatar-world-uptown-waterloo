@@ -5341,7 +5341,7 @@
     if (!r.width || !r.height) return false;
     const m = svgMap(svg);
     const px = mode === "world" ? player.x : inside.px;
-    const feet = mode === "world" ? FEET : IFEET;
+    const feet = mode === "world" ? FEET : inside.feetY ?? IFEET;
     const small = mode === "world" || inside.id === "kingNorth";
     const lx = (e.clientX - m.left - m.ox) / m.scale;
     const ly = (e.clientY - m.top - m.oy) / m.scale;
@@ -5349,7 +5349,8 @@
     return Math.abs(ax - px) < (small ? 45 : 85) && ly > feet - (small ? 165 : 380) && ly < feet + 20;
   }
   function startDrag(e, mode) {
-    drag = { mode, startClientX: e.clientX, startPX: mode === "world" ? player.x : inside.px, lastClientX: e.clientX, moved: false };
+    drag = { mode, startClientX:e.clientX, startClientY:e.clientY, startPX:mode==="world" ? player.x : inside.px,
+      startFeet:inside?.feetY ?? IFEET, room:inside, moved:false };
     try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) { /* jsdom / older browsers */ }
     if (e.preventDefault) e.preventDefault();
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
@@ -5359,10 +5360,14 @@
     if (!drag) return;
     const mode = drag.mode;
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
-    if (!drag.moved && Math.abs(e.clientX - drag.startClientX) < 5) return;
-    press = null;
-    const dx = (e.clientX - drag.startClientX) / svgMap(svg).scale;
-    if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
+    if (drag.room!==inside) { drag=null; return; }
+    const depth = inside && inside.id!=="kingNorth" && !(GameAPI.state.pose==="sit" && (inside.id==="mortys" || seatedTableSeat()));
+    const dy = depth ? e.clientY-drag.startClientY : 0;
+    if (!drag.moved && Math.hypot(e.clientX-drag.startClientX,dy)<5) return;
+    press = null; drag.moved = true;
+    const scale=svgMap(svg).scale;
+    const dx = (e.clientX - drag.startClientX) / scale;
+    if (depth) inside.feetY=Math.max(438,Math.min(580,drag.startFeet+dy/scale));
     if (mode === "world") {
       const nx = Math.max(60, Math.min(W - 60, drag.startPX + dx));
       if (nx !== player.x) { if (dx > 0.5) player.dir = 1; else if (dx < -0.5) player.dir = -1; player.x = nx; }
@@ -5501,14 +5506,14 @@
     else beginWalk(e, down.el);
   }
   function onAvatarPointerDown(e) {
-    if (!modeOn || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
+    if (!modeOn || kitDrag || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
     if (!$("#more-menu").hidden || $("#world-mode").classList.contains("photo-mode")) return;
     cancelWalk();
     const item = e.target.closest("[data-item]");
     if (item) { grabItem(e, item); return; }
     const companion = e.target.closest("[data-companion]");
     if (companion) { grabCompanion(e, companion); return; }
-    hideCast();
+    hideCast(); closeKit();
     const mode = inside ? "inside" : "world";
     const avatar = !e.target.closest("[data-hotspot]") && hitAvatar(e, mode);
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, room: inside, avatar, el: e.target };
@@ -7286,6 +7291,7 @@
     }
   }
   function followCast(dt) {
+    if (speaker) followSpeech();
     for (const [name,pos] of positions) {
       if (name === castDrag?.name) continue;
       const display = busRide || railRide ? "none" : "";
@@ -7338,6 +7344,7 @@
     $("#open-cast").setAttribute("aria-expanded","false");
   }
   function showCast() {
+    closeKit();
     if (busRide || railRide || !$("#modal").hidden) return;
     cancelWalk();
     const tray=$("#cast-tray"), friends=GameAPI.state.cast;
@@ -7374,6 +7381,7 @@
       else actor.reaction=n;
     } else if (btn.id==="cast-swap") {
       const look=actorLook(activeActor);
+      previousClothes.delete("You"); previousClothes.delete(activeActor);
       actor.look=Object.fromEntries(LOOK_FIELDS.map(key=>[key,st[key]]));
       LOOK_FIELDS.forEach(key=>st[key]=look[key]);
       GameAPI.refreshEditor();
@@ -7387,6 +7395,249 @@
       activeActor="You";
     }
     GameAPI.save(); redrawActors(); showCast(); sfx.hit();
+  }
+
+
+  /* The picture map is a set of shortcuts to existing walk-in doors. */
+  const mapDoors = [
+    ["home","Home","home"], ["wpl","Library","library"], ["princesstwin","Cinema","princessTwin"], ["seven","Café","seven"],
+    ["boutique","Boutique","shop"], ["icecream","Ice cream","fourall"], ["books","Bookshop","books"], ["mill","Mill","mill"]
+  ];
+  function townMap() {
+    if (busRide || railRide || !$("#modal").hidden) return;
+    hideCast(); closeKit();
+    showModal(`<section class="town-page">
+      <h2>Uptown Waterloo</h2>
+      <div class="town-map">${PocketArt.landscape()}${PocketArt.uprightLandscape()}
+        ${mapDoors.map(([id,name,room])=>`<button data-door="${id}" aria-label="Visit ${name}" ${inside?.id===room?'aria-current="location"':""}>
+          ${PocketArt.building(room)}<span>${name}</span></button>`).join("")}
+      </div>
+      <div class="map-bottom"><button id="map-street" class="pill">Back to street</button><button id="map-guide" class="pill on">All places</button></div>
+    </section>`);
+    function leaveRoom() {
+      closeModal();
+      if (!inside) return;
+      kingNorthAt=null;
+      if (seatedTableSeat() || (inside.id==="mortys" && GameAPI.state.pose==="sit")) {
+        GameAPI.state.tableSeat=null; GameAPI.state.pose="stand"; GameAPI.save();
+      }
+      exitInterior();
+    }
+    $(".town-map").onclick = e=>{
+      const btn=e.target.closest("[data-door]");
+      if (!btn) return;
+      const spot=SPOTS.find(s=>s.id===btn.dataset.door);
+      const room=mapDoors.find(([id])=>id===btn.dataset.door)[2];
+      leaveRoom();
+      player.x=spot.x; dogX=spot.x-62;
+      updatePlayer();
+      enterInterior(room);
+      if (SPOT_ID_SET.has(spot.id)) stampPassport(spot);
+    };
+    $("#map-street").onclick=leaveRoom;
+    $("#map-guide").onclick=()=>{ leaveRoom(); $("#btn-guide").click(); };
+  }
+
+  // Outfit changes only affect clothing. A character keeps their face and hair.
+  const playLooks = [
+    ["Berry","dress",0,"shorts",8,"flats",9,"bow"],
+    ["Skater","hoodie",3,"jeans",8,"hightops",2,"cap"],
+    ["Sunny","tank",2,"shorts",4,"sandals",0,"shades"],
+    ["Comfy","sweater",7,"joggers",6,"sneakers",9,"headphones"],
+    ["Denim","jacket",5,"skirt",7,"boots",10,"beret"],
+    ["Fairy","dress",6,"shorts",8,"flats",7,"fairyWings"]
+  ].map(([name,top,topColor,bottom,bottomColor,shoes,shoeColor,extra])=>({
+    name,look:{top,topColor,bottom,bottomColor,shoes,shoeColor,extra}
+  }));
+  const snackSlots = ["plate1","plate2","plate3","plate4"];
+  const toppings = {cake:"Pancake",cream:"Cream",berries:"Berries",banana:"Banana",fudge:"Fudge",sprinkles:"Sprinkles"};
+  const lines = ["Hi!", "Let's play!", "I'm hungry!", "Yum!", "Surprise!", "Your turn!"];
+  let kitMode="dress", kitActor="You", kitDrag=null, cooking=["cake"], speaker=null;
+  const previousClothes = new Map();
+  function availableLooks() {
+    const all=playLooks.slice();
+    (GameAPI.state.outfits || []).forEach((slot,i)=>{
+      if (!slot?.look) return;
+      const look=Object.fromEntries(Object.keys(playLooks[0].look).map(key=>[key,slot.look[key]]));
+      all.push({name:"Look "+(i+1),look});
+    });
+    return all;
+  }
+  function changeClothes(name, look) {
+    if (!look) return;
+    const old=actorLook(name);
+    previousClothes.set(name,Object.fromEntries(Object.keys(look).map(key=>[key,old[key]])));
+    const st=GameAPI.state;
+    if (name==="You") { Object.assign(st,look); GameAPI.refreshEditor(); }
+    else st.cast[name].look={...st.cast[name].look,...look};
+    GameAPI.save(); redrawActors(); sfx.buy();
+  }
+  function serveStack(name,point) {
+    const st=GameAPI.state;
+    const slot=snackSlots.find(key=>!st.snacks[key]?.length);
+    if (!slot) { toast("Four plates are out. Finish a stack to make another."); return; }
+    st.snacks[slot]=cooking.slice();
+    cooking=["cake"];
+    if (point) moveItem(slot,inside.id,point.x,point.y);
+    else moveItem(slot,name==="You"?"hand":"cast-"+name);
+    sfx.hit();
+  }
+  function tasteStack(id) {
+    const st=GameAPI.state, place=itemState(id).place;
+    const layers=st.snacks[id];
+    if (!layers?.length) return;
+    const name=place==="hand"?"You":place.slice(5);
+    layers.splice(-2);
+    if (!layers.length) { delete st.snacks[id]; delete st.playItems[id]; }
+    const reaction=layers.length?2:3;
+    if (name==="You") playerReaction=reaction;
+    else st.cast[name].reaction=reaction;
+    GameAPI.save(); redrawActors(); sfx.hit();
+    sayLine(name, layers.length ? "Yum!" : "Delicious!");
+  }
+  function sayLine(name,words) {
+    const bubble=$("#play-bubble");
+    bubble.textContent=words;
+    bubble.hidden=!words;
+    speaker=words?name:null;
+    if (speaker) followSpeech();
+  }
+  function followSpeech() {
+    const el=speaker==="You" ? $(inside?"#if-player":"#player-g") : positions.get(speaker)?.node;
+    const bubble=$("#play-bubble");
+    if (!el?.isConnected || busRide || railRide) { sayLine(null,""); return; }
+    const m=el.getScreenCTM();
+    if (!m) return;
+    const point=new DOMPoint(210,35).matrixTransform(m);
+    const half=bubble.offsetWidth/2+6;
+    bubble.style.left=Math.max(half,Math.min(innerWidth-half,point.x))+"px";
+    bubble.style.top=Math.max(60+bubble.offsetHeight,point.y-8)+"px";
+  }
+  function closeKit() {
+    $("#play-tray").hidden=true;
+    $("#open-kit").setAttribute("aria-expanded","false");
+    cancelKitDrag();
+  }
+  const miniArt=(view,markup)=>`<svg aria-hidden="true" viewBox="${view}">${markup}</svg>`;
+  function openKit() {
+    if (busRide || railRide || !$("#modal").hidden) return;
+    hideCast(); cancelWalk();
+    const tray=$("#play-tray");
+    tray.hidden=false;
+    $("#open-kit").setAttribute("aria-expanded","true");
+    if (kitActor!=="You" && !positions.has(kitActor)) kitActor="You";
+    const look=actorLook(kitActor);
+    const actor=miniArt("62 14 296 268",avatarHead(look,HAIR_STYLES[look.hairStyle].id));
+    let tools, tip;
+    if (kitMode==="dress") {
+      tools=availableLooks().map(({name,look:outfit},i)=>
+        `<button data-look="${i}" title="${name}">${miniArt("85 276 250 328",buildCharacter({...look,...outfit},"stand"))}<span>${name}</span></button>`
+      ).join("")+`<button class="kit-back" id="revert-clothes" ${previousClothes.has(kitActor)?"":"disabled"}>↶<span>Undo</span></button>`;
+      tip="Drag a look onto anyone or tap to dress "+(kitActor==="You"?"yourself":kitActor)+".";
+    } else if (kitMode==="snack") {
+      tools=Object.entries(toppings).map(([key,label])=>`<button data-layer="${key}">${miniArt("-32 -30 64 48",PocketArt.layer[key])}<span>${label}</span></button>`).join("")+
+        `<button id="unstack" class="kit-back" ${cooking.length===1?"disabled":""}>↶<span>Undo</span></button>`;
+      tip="Tap to stack. Drag the plate to a friend or table. Tap a held plate to eat.";
+    } else {
+      tools=`<form id="say-form"><input id="say-text" maxlength="42" autocomplete="off" placeholder="Write a line for ${kitActor}" aria-label="Story dialogue"><button>Say</button>
+        <button type="button" id="clear-speech">Clear</button></form>
+        <div class="line-options">${lines.map((text,i)=>`<button data-line="${i}">${text}</button>`).join("")}</div>`;
+      tip="Dialogue appears only on your screen.";
+    }
+    tray.innerHTML=`<div class="kit-pages">
+      ${[["dress","Dress up"],["snack","Pancakes"],["talk","Dialogue"]].map(([id,label])=>`<button data-kit="${id}" aria-pressed="${kitMode===id}">${label}</button>`).join("")}
+      <button id="kit-close" aria-label="Close play tray">✕</button></div>
+      <div class="kit-body">
+      <button class="kit-person" id="kit-actor" title="Change character">${actor}<span>${kitActor} ↻</span></button>
+      <div class="kit-choices ${kitMode}">${tools}</div>
+      ${kitMode==="snack"?`<button id="serve-stack">${miniArt("-34 -69 68 74",PocketArt.stack(cooking))}<span>Serve</span></button>`:""}</div>
+      <small>${tip}</small>`;
+    if (kitMode==="talk") $("#say-form").onsubmit=e=>{
+      e.preventDefault();
+      const text=$("#say-text").value.trim();
+      if (text) { sayLine(kitActor,text); closeKit(); }
+    };
+  }
+  function kitClick(e) {
+    const btn=e.target.closest("button");
+    if (!btn || kitDrag) return;
+    const data=btn.dataset;
+    if (btn.id==="kit-close") { closeKit(); return; }
+    if (btn.id==="kit-actor") {
+      const names=["You",...castNames()];
+      if (names.length===1) { closeKit(); showCast(); return; }
+      kitActor=names[(names.indexOf(kitActor)+1)%names.length];
+    } else if (data.kit) kitMode=data.kit;
+    else if (data.look!=null) changeClothes(kitActor,availableLooks()[+data.look].look);
+    else if (btn.id==="revert-clothes") {
+      changeClothes(kitActor,previousClothes.get(kitActor)); previousClothes.delete(kitActor);
+    } else if (data.layer) {
+      if (cooking.length===6) { toast("Stack full! Serve it or undo a layer."); return; }
+      cooking.push(data.layer); sfx.hit();
+    } else if (btn.id==="unstack") cooking.pop();
+    else if (btn.id==="serve-stack") serveStack(kitActor);
+    else if (data.line!=null) { sayLine(kitActor,lines[+data.line]); closeKit(); return; }
+    else if (btn.id==="clear-speech") { sayLine(null,""); return; }
+    else return;
+    const oldX=$(".kit-choices").scrollLeft;
+    openKit();
+    if (!data.kit) $(".kit-choices").scrollLeft=oldX;
+  }
+  function startKitDrag(e) {
+    const btn=e.target.closest("[data-look],[data-layer],#serve-stack");
+    if (!btn || carryingDrag || castDrag || drag || !e.isPrimary || e.button!==0) return;
+    kitDrag={btn,id:e.pointerId,x:e.clientX,y:e.clientY,room:inside};
+    btn.setPointerCapture(e.pointerId);
+  }
+  function kitDropName(e) {
+    const pt=scenePoint(e,$(inside?"#inside-svg":"#world-svg"));
+    if (!pt) return null;
+    const target=recipient({px:pt.x,py:pt.y});
+    return target==="hand" ? "You" : target?.slice(5);
+  }
+  function moveKitDrag(e) {
+    const d=kitDrag;
+    if (!d || d.id!==e.pointerId || (!d.ghost && Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)) return;
+    if (!d.ghost) {
+      d.ghost=document.createElement("div");
+      d.ghost.className="kit-ghost";
+      d.ghost.append(d.btn.querySelector("svg").cloneNode(true));
+      document.body.append(d.ghost);
+    }
+    d.ghost.style.transform=`translate(${e.clientX-40}px,${e.clientY-42}px)`;
+    const name=kitDropName(e);
+    $(".kit-target")?.classList.remove("kit-target");
+    if (d.btn.dataset.layer) $("#serve-stack").classList.add("kit-target");
+    else if (name) (name==="You" ? $(inside?"#if-bob":"#player-bob") : positions.get(name).node).classList.add("kit-target");
+  }
+  function cancelKitDrag() {
+    kitDrag?.ghost?.remove(); kitDrag=null;
+    $(".kit-target")?.classList.remove("kit-target");
+  }
+  function finishKitDrag(e) {
+    const d=kitDrag;
+    if (!d || d.id!==e.pointerId) return;
+    cancelKitDrag();
+    if (!d.ghost) return;
+    // Replace the captured button before a release can also count as a tap.
+    const name=kitDropName(e);
+    if (d.room===inside && $("#modal").hidden && e.type==="pointerup") {
+      if (d.btn.dataset.layer) {
+        const plate=$("#serve-stack")?.getBoundingClientRect();
+        if (plate && e.clientX>=plate.left && e.clientX<=plate.right && e.clientY>=plate.top && e.clientY<=plate.bottom) {
+          if (cooking.length<6) { cooking.push(d.btn.dataset.layer); sfx.hit(); }
+          else toast("Stack full! Serve it or undo a layer.");
+        }
+      } else if (name) {
+        kitActor=name;
+        if (d.btn.id==="serve-stack") serveStack(name);
+        else changeClothes(name,availableLooks()[+d.btn.dataset.look].look);
+      } else if (d.btn.id==="serve-stack" && inside && inside.id!=="kingNorth") {
+        const pt=scenePoint(e,$("#inside-svg"));
+        if (pt && pt.y>220 && pt.y<590) serveStack(null,{x:Math.max(30,Math.min(castWidth()-30,pt.x)),y:Math.min(555,pt.y+15)});
+      }
+    }
+    openKit();
   }
 
 
@@ -7490,6 +7741,9 @@
       art: () => '<circle cy="-24" r="23" fill="#ce6025"/><path d="M-18 -37Q3 -52 18 -33Q2 -38 -18 -24" fill="#e88840"/><path d="M-21 -33Q0 -25 21 -15M9 -45L-9 -3M-6 -46Q-2 -29 -21 -12M21 -37Q2 -22 6 -3" stroke="#492615" fill="none" stroke-width="1.8"/>'
     }
   };
+  for (const id of snackSlots) {
+    playItems[id]={name:"Pancakes", action:"Take a bite", art:()=>PocketArt.stack(GameAPI.state.snacks[id] || [])};
+  }
   let carryingDrag = null;
   const itemState = id => GameAPI.state.playItems?.[id] || { place: "bag" };
   function itemMarkup(id) {
@@ -7542,6 +7796,7 @@
   function useItem(id) {
     const item = itemState(id);
     if (!playItems[id].decor && !inHand(item.place)) { moveItem(id, "hand"); return; }
+    if (snackSlots.includes(id)) { tasteStack(id); return; }
     if (id === "ball") {
       const art = $('[data-item="ball"] .toy-art');
       art?.animate?.([{transform:"translateY(0)"},{transform:"translateY(124px)",offset:.44},{transform:"translateY(0)"}], {duration:540,easing:"ease-in-out"});
@@ -7560,7 +7815,9 @@
   function openBag(decor = false) {
     const held = Object.keys(playItems).find(id => itemState(id).place === "hand");
     const canDecorate = inside && inside.id !== "kingNorth";
-    const rows = Object.entries(playItems).filter(([,item])=>!!item.decor===decor).map(([id, item]) => {
+    const visible = Object.entries(playItems).filter(([id,item])=>
+      !!item.decor===decor && (!snackSlots.includes(id) || GameAPI.state.snacks[id]?.length));
+    const rows = visible.map(([id, item]) => {
       const place = itemState(id).place;
       const label = decor ? (place === inside.id ? "Pack up" : "Place") : place === "hand" ? "Put away" : place === "bag" ? "Hold" : inHand(place) ? "From "+place.slice(5) : "Bring here";
       return `<button data-pack="${id}"><svg viewBox="-36 -68 72 74" aria-hidden="true">${item.art(itemState(id).used)}</svg>
@@ -7615,7 +7872,7 @@
   function recipient(d) {
     const k=castScale();
     let target=null, distance=154*k;
-    for (const [place,x,y] of [["hand",heroX(),560], ...Array.from(positions,([name,p])=>["cast-"+name,p.x,p.y])]) {
+    for (const [place,x,y] of [["hand",heroX(),inside?.feetY ?? FEET], ...Array.from(positions,([name,p])=>["cast-"+name,p.x,p.y])]) {
       if (Math.abs(d.px-x)<distance && d.py>y-545*k && d.py<y-55*k) {
         target=place; distance=Math.abs(d.px-x);
       }
@@ -7634,7 +7891,12 @@
     }
     if (playItems[d.id].decor) { moveItem(d.id,inside.id,d.px,d.py); return; }
     const owner = recipient(d);
-    if (owner) { moveItem(d.id,owner); sfx.hit(); }
+    if (owner) {
+      const feet = owner==="hand" ? inside?.feetY ?? FEET : positions.get(owner.slice(5)).y;
+      moveItem(d.id,owner);
+      if (snackSlots.includes(d.id) && d.py<feet-290*castScale()) tasteStack(d.id);
+      else sfx.hit();
+    }
     else if (inside && inside.id!=="kingNorth") moveItem(d.id,inside.id,d.px,Math.max(222,Math.min(555,d.py)));
     else drawItems();
   }
@@ -7646,7 +7908,7 @@
     const k = inside.id === "kingNorth" ? SCALE : ROOM_SCALE * roomK(depth);
     const s = k * inside.dir;
     const tx = inside.px - k * inside.dir * 210;
-    const ty = (seat ? roomY(0, depth) : IFEET) - k * 590;
+    const ty = (seat ? roomY(0, depth) : inside.feetY ?? IFEET) - k * 590;
     const g = document.querySelector("#if-player");
     if (g) g.setAttribute("transform", `translate(${tx} ${ty}) scale(${s} ${k})`);
   }
@@ -7664,6 +7926,7 @@
     const seat17 = GameAPI.state.tableSeat;
     const tableSeated = GameAPI.state.pose === "sit" && seat17 && TABLE_SPOTS[seat17.room] && seat17.room === inside.id;
     if (tableSeated) inside.px = TABLE_SPOTS[seat17.room].playerX;
+    if (walking || keys.left || keys.right || tableSeated || mortySeated) inside.feetY=IFEET;
     if (!mortySeated && !tableSeated && keys.left) { inside.px -= speed * dt; inside.dir = -1; moving = true; }
     if (!mortySeated && !tableSeated && keys.right) { inside.px += speed * dt; inside.dir = 1; moving = true; }
     const roomW = (INTERIORS[inside.id] && INTERIORS[inside.id].width) || 780;
@@ -7949,6 +8212,7 @@
 
   function enterInterior(id, atX) {
     if (busRide || !INTERIORS[id]) return;
+    closeKit(); sayLine(null,"");
     if (inside && inside.id !== id) $("#toast").classList.remove("show");
     closeModal();
     inside = { id, px: atX != null ? atX : 150, dir: 1, hotspots: INTERIORS[id].hotspots() };
@@ -7962,6 +8226,7 @@
   }
 
   function exitInterior() {
+    closeKit(); sayLine(null,"");
     $("#historic-plan").hidden = true;
     $("#inside").hidden = true;
     $("#inside-svg").innerHTML = "";
@@ -12649,8 +12914,9 @@ Object.assign(ROOM_LIVE, {
       if (e.key === "Escape") closeModal();
       return;
     }
+    if (e.key==="Escape" && !$("#play-tray").hidden) { closeKit(); return; }
     if (e.target.closest?.("input,textarea,select,[contenteditable=true]")) return;
-    if (e.key === "Escape") { hideCast(); cancelWalk(); return; }
+    if (e.key === "Escape") { hideCast(); closeKit(); sayLine(null,""); cancelWalk(); return; }
     if (["ArrowLeft", "a", "A"].includes(e.key)) { keys.left = true; e.preventDefault(); }
     if (["ArrowRight", "d", "D"].includes(e.key)) { keys.right = true; e.preventDefault(); }
     if (["e", "E", "Enter", " "].includes(e.key)) {
@@ -12674,7 +12940,7 @@ Object.assign(ROOM_LIVE, {
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
           <h2>Welcome to Uptown Waterloo!</h2>
-          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Open <b>Cast</b> to invite friends and pose together. Drag toys from your hand to a friend or onto a table.</p>
+          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Invite friends with <b>Cast</b>. Use <b>Play</b> to dress up, make pancakes and tell stories. Pick a building on the <b>Map</b> to step inside.</p>
           <button class="big-btn" id="rok">Let's go!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
@@ -12708,7 +12974,17 @@ Object.assign(ROOM_LIVE, {
           $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
         });
       }
-      $("#open-bag").onclick = () => { hideCast(); openBag(); };
+      $("#open-bag").onclick = () => { hideCast(); closeKit(); openBag(); };
+      $("#town-map").onclick = townMap;
+      $("#open-kit").onclick = () => {
+        if (!$("#play-tray").hidden) { closeKit(); return; }
+        kitActor=activeActor; openKit();
+      };
+      const tray=$("#play-tray");
+      tray.onclick=kitClick;
+      tray.onpointerdown=startKitDrag;
+      tray.onpointermove=moveKitDrag;
+      tray.onpointerup=tray.onpointercancel=finishKitDrag;
       $("#open-cast").onclick = () => $("#cast-tray").hidden ? showCast() : hideCast();
       $("#cast-tray").onclick = castAction;
       mmMarker = $("#mm-marker");
@@ -12957,7 +13233,7 @@ Object.assign(ROOM_LIVE, {
       }
     },
     exit() {
-      cancelWalk(); dragEnd(); hideCast(); playerReaction=0;
+      cancelWalk(); dragEnd(); hideCast(); closeKit(); sayLine(null,""); previousClothes.clear(); playerReaction=0;
       modeOn = false;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = null; keys.left = keys.right = false;

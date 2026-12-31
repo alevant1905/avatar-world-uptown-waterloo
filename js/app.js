@@ -51,6 +51,7 @@ const DEFAULT_STATE = {
   // photo poses + room decorating (85 Albert St)
   pose: "stand",
   playItems: {},
+  snacks: {},
   artStyle: "illustrated",
   cast: {},
   room: { wall: 0, floor: 0, items: [] },
