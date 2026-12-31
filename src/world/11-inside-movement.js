@@ -321,6 +321,8 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
       const look=Object.fromEntries(Object.keys(playLooks[0].look).map(key=>[key,slot.look[key]]));
       all.push({name:"Look "+(i+1),look});
     });
+    /* round 360: New Year's week puts the party look on the rail */
+    if (nyeCountdown() !== null) all.push({name:"Countdown",look:{top:"uglySweater",topColor:2,bottom:"jeans",bottomColor:1,shoes:"hightops",shoeColor:0,extra:"festBadge"}});
     return all;
   }
   function changeClothes(name, look) {
