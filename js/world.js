@@ -7445,13 +7445,22 @@
     ["Sunny","tank",2,"shorts",4,"sandals",0,"shades"],
     ["Comfy","sweater",7,"joggers",6,"sneakers",9,"headphones"],
     ["Denim","jacket",5,"skirt",7,"boots",10,"beret"],
-    ["Fairy","dress",6,"shorts",8,"flats",7,"fairyWings"]
+    ["Fairy","dress",6,"shorts",8,"flats",7,"fairyWings"],
+    /* round 357: six more uptown originals — the wardrobe was borrowing the whole closet */
+    ["Flannel Core","flannel",1,"jeans",2,"boots",4,"none"],
+    ["Maple Pride","mapleSweat",0,"leggings",5,"sneakers",3,"tote"],
+    ["Ski Lodge","uglySweater",6,"joggers",1,"boots",2,"beanie"],
+    ["Trail Blazer","windbreaker",8,"shorts",3,"hightops",5,"backpack"],
+    ["Gallery Day","dress",2,"none",0,"flats",6,"necklace"],
+    ["Cozy Classic","sweater",4,"skirt",9,"boots",7,"scarf"]
   ].map(([name,top,topColor,bottom,bottomColor,shoes,shoeColor,extra])=>({
     name,look:{top,topColor,bottom,bottomColor,shoes,shoeColor,extra}
   }));
   const snackSlots = ["plate1","plate2","plate3","plate4"];
   const toppings = {cake:"Pancake",cream:"Cream",berries:"Berries",banana:"Banana",fudge:"Fudge",sprinkles:"Sprinkles"};
-  const lines = ["Hi!", "Let's play!", "I'm hungry!", "Yum!", "Surprise!", "Your turn!"];
+  const lines = ["Hi!", "Let's play!", "I'm hungry!", "Yum!", "Surprise!", "Your turn!",
+    /* round 357: the story tray gets a fuller vocabulary */
+    "Follow me!", "Photo time!", "Best day ever!", "Race you!", "Look at this!", "High five!"];
   let kitMode="dress", kitActor="You", kitDrag=null, cooking=["cake"], speaker=null;
   const previousClothes = new Map();
   function availableLooks() {
