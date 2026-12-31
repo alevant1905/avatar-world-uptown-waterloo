@@ -45,7 +45,7 @@ l rung!</h2>
   let princessData = PRINCESS_FALLBACK;
 
   function loadShowtimes() {
-    if (typeof fetch !== "function") return;
+    if (location.protocol === "file:" || typeof fetch !== "function") return;
     fetch("showtimes.json?t=" + Date.now())
       .then((r) => (r && r.ok ? r.json() : null))
       .then((d) => {

@@ -2015,6 +2015,7 @@
           toast(`📖 Borrowed: ${t} — due ${due}, 3 weeks, renewable at any desk or online.${nyeCountdown() !== null ? " New Year's week reading, officially sanctioned." : ""}`);
           beep(523, 0.07); beep(659, 0.09, "sine", 0.05, 0.1);
         } },
+      { x: 416, emoji: "🪜", label: "Lower level and study rooms", fn: visitLibraryRooms },
       { x: 470, emoji: "💿", label: "Borrow a CD, DVD or vinyl", fn: () => {
           if (!st.done.wplCard) {
             toast("💿 The AV wall lends CDs, DVDs, vinyl — even Daisy books &amp; readers for blind and low-vision patrons. A free card unlocks it all.");
@@ -2266,14 +2267,14 @@
     showModal(`<div class="result"><div class="big-emoji">🏛️📚</div>
       <h2>Carnegie Library — 40 Albert St</h2>
       <p class="mini-sub">Opened to the public <b>November 1, 1905</b> with Andrew Carnegie's $10,000 grant — asked for by Mayor David Bean. Red pressed brick from Milton, sandstone from the Credit River Valley, Classical Revival by architect Charles Moogk: Waterloo's only historic public building with a virtually unchanged façade. The cornerstone (laid Nov 12, 1903) still reads "Carnegie" and "1903." It stood behind Carnegie Green for 61 years as the public library — today it's Habitat for Humanity Canada's head office. Step back into its 1905 reading room.</p>
-      <button class="big-btn" id="in-carnegie">🚪 Step into the 1905 reading room</button>
+      <button class="big-btn" id="in-carnegie">🚪 Enter the 1905 vestibule</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="carnegie-story">📜 The full Carnegie story</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="carnegie-today">🏢 What 40 Albert St is today</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Admire the façade</button></div>`);
-    $("#in-carnegie").addEventListener("click", () => enterInterior("carnegie"));
+    $("#in-carnegie").addEventListener("click", () => enterInterior("carnegieEntry", 340));
     $("#carnegie-story").addEventListener("click", openCarnegieStory);
     $("#carnegie-today").addEventListener("click", openCarnegieToday);
     $("#rok").addEventListener("click", closeModal);
@@ -2303,17 +2304,57 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function carnegieHotspots() {
+  // The two rows follow the historic plan, viewed from the front steps.
+  const carnegiePlan = {
+    carnegieReference: "Reference room", carnegieStacks: "Stack room", carnegieOffice: "Librarian’s room",
+    carnegie: "General reading room", carnegieLobby: "Delivery lobby", carnegieKids: "Children’s room",
+    carnegieEntry: "Vestibule"
+  };
+  function openCarnegiePlan() {
+    const rooms = Object.entries(carnegiePlan).map(([id, name]) =>
+      `<button data-visit="${id}" aria-current="${inside.id === id ? "location" : "false"}">${name}</button>`);
+    showModal(`<div class="archive-map">
+      <h2>Carnegie Library</h2>
+      <p>1905 layout · Select a room to visit</p>
+      <div class="archive-rooms">${rooms.join("")}</div>
+      <button id="archive-out">Front steps · Albert Street ↓</button>
+    </div>`);
+    document.querySelectorAll("[data-visit]").forEach(el => {
+      el.onclick = () => enterInterior(el.dataset.visit, 390);
+    });
+    $("#archive-out").onclick = () => { closeModal(); exitInterior(); };
+  }
+  const carnegieRoutes = {
+    carnegieEntry: () => [ifDoor("Front steps to Albert Street"),
+      roomLink(390,"🪜","Up to the delivery lobby","carnegieLobby",390)],
+    carnegieLobby: () => [
+      roomLink(84,"📖","General reading room","carnegie",90),
+      roomLink(390,"📚","Look behind the desk into the stacks","carnegieStacks",390),
+      roomLink(490,"🪜","Down to the vestibule","carnegieEntry",390),
+      roomLink(696,"🧸","Children’s room","carnegieKids",84)],
+    carnegie: () => [
+      roomLink(84,"🚪","Back to the lobby","carnegieLobby",84),
+      roomLink(700,"📚","Go to the reference room","carnegieReference",695)],
+    carnegieKids: () => [
+      roomLink(84,"🚪","Back to the lobby","carnegieLobby",696),
+      roomLink(700,"🗝️","View the librarian’s room","carnegieOffice",84)],
+    carnegieStacks: () => [roomLink(390,"🚪","Back to the desk","carnegieLobby",390),
+      { x: 184, emoji: "📚", label: "Browse the collection", fn: openCarnegieStory }],
+    carnegieOffice: () => [roomLink(84,"🚪","Back to the children’s room","carnegieKids",700),
+      { x: 350, emoji: "📜", label: "Read the library’s story", fn: openCarnegieStory }],
+    carnegieReference: () => [roomLink(695,"🚪","Back to the reading room","carnegie",700)]
+  };
+
+  function carnegieHotspots(id) {
     const st = GameAPI.state;
-    return [
-      ifDoor("Step back onto Albert St"),
-      { x: 180, emoji: "🕯️", label: "Take a seat at the 1905 reading desk", fn: () => {
+    const activities = [
+      { room: "carnegie", x: 222, emoji: "🕯️", label: "Take a seat at the 1905 reading desk", fn: () => {
           if (!st.done.carnegieDesks) { st.done.carnegieDesks = true; GameAPI.save(); addCoins(1); }
           toast("🕯️ Oak desks, green glass banker's lamps, and a silence like snowfall — this is how 40 Albert St felt in 1905. You borrow nothing and read everything. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
-      { x: 142, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carnegie") },
-      { x: 240, emoji: "🏛️", label: "Ask how old the room is", fn: () => {
+      { room: "carnegie", x: 142, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carnegie") },
+      { room: "carnegieEntry", x: 240, emoji: "🏛️", label: "Ask how old the room is", fn: () => {
         /* round 231: the library's age, between the reading desk and the card catalogue */
         const l = [
           "🏛️ You ask how old the room is: 1905 — the Carnegie at 40 Albert St has been keeping light and stories ever since, and Habitat for Humanity Canada has called it head office since 1990.",
@@ -2322,11 +2363,11 @@
         ];
         toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.09);
       } },
-      { x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
+      { room: "carnegieLobby", x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
           if (!st.done.carnegieCards) { st.done.carnegieCards = true; GameAPI.save(); addCoins(1); }
           toast("🗂️ Every book in Waterloo on index cards — pull a drawer, read the card, find the shelf. No screens, no fines, just the small brass handles. +1 🪙");
         } },
-      { x: 360, emoji: "💡", label: "Read under the banker's lamp", fn: () => {
+      { room: "carnegieReference", x: 350, emoji: "💡", label: "Read under the banker's lamp", fn: () => {
           if (!st.done.carnegieLamp) { st.done.carnegieLamp = true; GameAPI.save(); addCoins(1); toast("💡 Green glass, brass stem, warm pool of light — the banker's lamp is the 1905 reading room's favourite sentence, and you just read it. +1 🪙"); }
           else {
             const l = ["💡 You tilt the shade; the light pools again. Some traditions are just good lighting.", "💡 The lamp hums its one note. Nobody minds — it's the quietest band in Waterloo."];
@@ -2334,23 +2375,23 @@
           }
           beep(660, 0.05, "sine"); beep(524, 0.08, "sine", 0.05, 0.07);
         } },
-      { x: 420, emoji: "🪟", label: "Study the stained glass", fn: () => {
+      { room: "carnegie", x: 420, emoji: "🪟", label: "Study the stained glass", fn: () => {
           if (!st.done.carnegieGlass) { st.done.carnegieGlass = true; GameAPI.save(); addCoins(1); }
           toast("🪟 The stained-glass window east of the door — red, gold, blue and green, exactly where Charles Moogk designed it. At dusk it throws colour across the reading room floor. +1 🪙");
         } },
-      { x: 520, emoji: "🎖️", label: "Read the honour roll", fn: () => {
+      { room: "carnegie", x: 560, emoji: "🎖️", label: "Read the honour roll", fn: () => {
           if (!st.done.carnegieRoll) { st.done.carnegieRoll = true; GameAPI.save(); addCoins(1); }
           toast("🎖️ The bronze honour roll on the south façade: IN MEMORIAM. Waterloo names its fallen here, every day, in the library it built for them. +1 🪙");
         } },
-      { x: 615, emoji: "📖", label: "Join the story hour", fn: () => {
+      { room: "carnegieKids", x: 615, emoji: "📖", label: "Join the story hour", fn: () => {
           if (!st.done.carnegieStories) { st.done.carnegieStories = true; GameAPI.save(); addCoins(1); }
           toast("📖 Story hour — the first one was back in 1922. Little chairs, big picture books, and the whole family library of Waterloo singing along. +1 🪙");
         } },
-      { x: 700, emoji: "🏗️", label: "Read today's plaque", fn: () => {
+      { room: "carnegieEntry", x: 690, emoji: "🏗️", label: "Read today's plaque", fn: () => {
           if (!st.done.carnegieToday) { st.done.carnegieToday = true; GameAPI.save(); addCoins(1); }
           toast("🏗️ Public library 1905–1966 · police detachment 1966–1990 · Habitat for Humanity Canada since 1990. Same red Milton brick, ever-changing mission. +1 🪙");
         } },
-      { x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
+      { room: "carnegie", x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
           /* round 302: New Year's week from the Carnegie window */
           if (nyeCountdown() !== null) {
             toast("⛄ New Year's week over Carnegie Green: the gazebo standing quiet in the cold, the picnic lawns waiting for Winterloo — and the Snow King's reign one countdown away.");
@@ -2370,6 +2411,7 @@
           beep(330, 0.08, "sine");
         } },
     ];
+    return [...carnegieRoutes[id](), ...activities.filter(h => h.room === id)].sort((a,b) => a.x - b.x);
   }
 
   /* ---------------- Words Worth Books — 96 King St S (round 101) ---------------- */
@@ -3488,7 +3530,7 @@
   function jazzRoomHotspots() {
     const st = GameAPI.state;
     return [
-      ifDoor("Back to the Huether lobby"),
+      roomLink(84, "🚪", "Back to the Huether lobby", "hotel", 630),
       { x: 220, emoji: "🎹", label: "Sit at the grand piano", fn: () => {
           if (!st.done.jazzPiano) { st.done.jazzPiano = true; GameAPI.save(); addCoins(1); }
           toast("🎹 The full-size black grand piano — the stage's permanent fixture — is still warm. You play eight bars of a Real Book standard under the pressed-tin ceiling; the dark stained oak sends it back twice. +1 🪙");
@@ -4158,6 +4200,10 @@
      changes on top: people, traffic, sky, weather, quest props and showtimes. */
   const TILE_W = 1040, TILE_N = 29, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
 
+  // Keep each baked scene on the same revision as the world script.
+  const ART_QUERY = document.currentScript ? new URL(document.currentScript.src).search : "";
+  const streetTile = (mood, i) => `art/${mood}-${i}.webp${ART_QUERY}`;
+
   function streetMood() {
     const st = GameAPI.state;
     return ((st.winter ? "winter" : "") + (st.night ? "night" : "")) || "day";
@@ -4196,8 +4242,8 @@
         setTimeout(() => { if (cell.__mood === mood) while (cell.firstChild && cell.firstChild !== img) cell.firstChild.remove(); }, 1000);
       });
       /* a missing picture falls back to the daytime street */
-      img.addEventListener("error", () => { if (img.getAttribute("href") !== `art/day-${i}.webp`) img.setAttribute("href", `art/day-${i}.webp`); });
-      img.setAttribute("href", `art/${mood}-${i}.webp`);
+      img.addEventListener("error", () => { if (img.getAttribute("href") !== streetTile("day", i)) img.setAttribute("href", streetTile("day", i)); });
+      img.setAttribute("href", streetTile(mood, i));
       cell.appendChild(img);
     }
   }
@@ -4205,7 +4251,7 @@
   /* pictures that come in a day and a night version; the skyline has a winter one too */
   function spriteHref(name) {
     const st = GameAPI.state;
-    return `art/${name}-${st.night ? "night" : st.winter && name === "skyline" ? "winter" : "day"}.webp`;
+    return `art/${name}-${st.night ? "night" : st.winter && name === "skyline" ? "winter" : "day"}.webp${ART_QUERY}`;
   }
   function sprite(name, x, y, w, h) {
     return `<image data-sprite="${name}" href="${spriteHref(name)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
@@ -4224,10 +4270,14 @@
   function lit(markup, vb) { /* any drawing that should take part in the street's light; vb = its box */
     let i = figs.findIndex((f) => f.markup === markup);
     if (i < 0) i = figs.push({ markup, vb }) - 1;
-    return `<g class="fig" data-fig="${i}">${markup}</g>`;
+    // Keep cache keys stable across room visits, but scope live SVG paint ids
+    // to one instance while its cached picture is being decoded.
+    const drawing = markup.includes("avatar-paint-") ? markup.replaceAll("avatar-paint-", avatarPrefix()) : markup;
+    return `<g class="fig" data-fig="${i}">${drawing}</g>`;
   }
   function figure(state, pose = "stand") {
-    return lit(buildCharacter(state, pose, true).replace('class="char"', ""), [0, 0, 420, 640]);
+    if (illustrated()) return PlayArt.doll(state, pose).replace('class="char"', 'class="doll"');
+    return lit(buildCharacter(state, pose, true, "avatar-paint-").replace('class="char"', ""), [0, 0, 420, 640]);
   }
   function litPicture(i, night, done) {
     const key = i + (night ? "n" : "d"), { markup, vb: [x, y, w, h] } = figs[i];
@@ -4235,10 +4285,10 @@
     const k = 640 / h, box = `x="${x}" y="${y}" width="${w}" height="${h}"`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * k}" height="640" viewBox="${x} ${y} ${w} ${h}"><defs>
       <filter id="f" filterUnits="userSpaceOnUse" ${box} color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="${8 / k}" result="round"/>
-        <feDiffuseLighting in="round" surfaceScale="${10 / k}" diffuseConstant="1.18" lighting-color="#fff3df" result="light"><feDistantLight azimuth="222" elevation="50"/></feDiffuseLighting>
-        <feColorMatrix in="SourceGraphic" type="saturate" values=".78" result="soft"/>
-        <feComposite in="soft" in2="light" operator="arithmetic" k1="1.1" k2=".02" result="shaded"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="${6 / k}" result="round"/>
+        <feDiffuseLighting in="round" surfaceScale="${5 / k}" diffuseConstant="1.2" lighting-color="#fff3e2" result="light"><feDistantLight azimuth="222" elevation="54"/></feDiffuseLighting>
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".86" result="soft"/>
+        <feComposite in="soft" in2="light" operator="arithmetic" k1=".74" k2=".32" result="shaded"/>
         <feComposite in="shaded" in2="SourceAlpha" operator="in"/>
       </filter></defs><g filter="url(#f)">${markup}</g></svg>`;
     const img = new Image();
@@ -4287,7 +4337,7 @@
   /* ---------------- sky ---------------- */
   function skySvg() {
     const stops = {
-      day: ["#3473ac", "#a2ccec", "#f5f1e6"], golden: ["#547499", "#ffba74", "#fff0c9"], dawn: ["#596eab", "#ffb7b1", "#fff0d7"],
+      day: illustrated() ? ["#75cdff", "#acdefc", "#ffeddb"] : ["#3473ac", "#a2ccec", "#f5f1e6"], golden: ["#547499", "#ffba74", "#fff0c9"], dawn: ["#596eab", "#ffb7b1", "#fff0d7"],
       winter: ["#6c92b2", "#ccdce6", "#f4f5f6"], grey: ["#657384", "#bac6cb", "#dfe3e0"], night: ["#060916", "#182442", "#554857"],
     };
     let stars = "";
@@ -4300,13 +4350,31 @@
     return `
     <defs>
       ${Object.keys(stops).map((k) => `<linearGradient id="sky-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${stops[k][0]}"/><stop offset=".45" stop-color="${stops[k][1]}"/><stop offset=".84" stop-color="${stops[k][2]}"/></linearGradient>`).join("")}
-      <filter id="sunlit" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values=".91"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues=".02 .195 .52 .82 1"/>
-          <feFuncG type="table" tableValues=".03 .225 .52 .80 .995"/>
-          <feFuncB type="table" tableValues=".052 .27 .51 .76 .96"/>
+      <filter id="storybook-light" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="1.34"/>
+        <feComponentTransfer result="colour">
+          <feFuncR type="table" tableValues=".22 .31 .52 .69 .81 .94 1"/>
+          <feFuncG type="table" tableValues=".16 .29 .47 .66 .8 .94 1"/>
+          <feFuncB type="table" tableValues=".29 .37 .54 .68 .8 .92 .99"/>
         </feComponentTransfer>
+        <feComponentTransfer>
+          <feFuncR type="discrete" tableValues=".06 .17 .28 .39 .5 .61 .72 .83 .94 1"/>
+          <feFuncG type="discrete" tableValues=".06 .17 .28 .39 .5 .61 .72 .83 .94 1"/>
+          <feFuncB type="discrete" tableValues=".06 .17 .28 .39 .5 .61 .72 .83 .94 1"/>
+        </feComponentTransfer>
+        <feComposite in2="colour" operator="arithmetic" k2=".36" k3=".64"/>
+      </filter>
+      <filter id="sunlit" color-interpolation-filters="sRGB">
+        <!-- Scatter only bright sunlit surfaces, retaining detail in the shadows. -->
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 .88  0 0 0 0 .63  .44 1.4 .16 0 -1.55"/>
+        <feGaussianBlur stdDeviation="8" result="halation"/>
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".84"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".016 .168 .46 .82 1"/>
+          <feFuncG type="table" tableValues=".028 .195 .47 .79 .99"/>
+          <feFuncB type="table" tableValues=".046 .226 .46 .73 .95"/>
+        </feComponentTransfer>
+        <feBlend in2="halation" mode="screen"/>
       </filter>
       <filter id="streetBloom" color-interpolation-filters="sRGB">
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .75 1 .25 -1.17 0"/>
@@ -4364,7 +4432,7 @@
      cooler skylight for the foreground shadows during dawn and dusk. */
   function daylight() {
     const light = {
-      day: ["#fff4d9", .28, 0], golden: ["#ffce82", .55, .27], dawn: ["#ffded6", .49, .24],
+      day: ["#ffe4ac", .32, 0], golden: ["#ffce82", .55, .27], dawn: ["#ffded6", .49, .24],
       winter: ["#fffbef", .34, .08], grey: ["#d5e4ef", .21, .35], night: ["#617eb5", .09, .02],
     };
     return `<g id="sky-tint" pointer-events="none"><defs>
@@ -4654,8 +4722,9 @@
   function npcState(seed) {
     const p = (n) => seed * 7919 % n;
     return {
+      portrait: "local" + (seed % 4),
       skin: p(SKINS.length), hairStyle: 1 + p(HAIR_STYLES.length - 1), hairColor: [1, 0, 2, 4, 9, 3, 0, 1][seed % 8], /* natural shades for the townspeople */
-      eyes: p(4), brows: p(3), mouth: p(4), blush: seed % 2 === 0,
+      eyes: 0, brows: 0, mouth: 0, blush: seed % 2 === 0,
       top: TOPS[p(TOPS.length)].id, topColor: p(OUTFIT_COLORS.length),
       bottom: BOTTOMS[1 + p(BOTTOMS.length - 1)].id, bottomColor: p(OUTFIT_COLORS.length),
       shoes: SHOES[p(SHOES.length)].id, shoeColor: p(OUTFIT_COLORS.length),
@@ -4678,7 +4747,11 @@
     svg.innerHTML = buildWorld() + npcs + questMarkers() +
       `<g id="winter-layer" class="${st.winter ? "" : "off"}">${buildWinterLayer()}</g>` +
       (st.pet ? `<g id="dog-g"><ellipse cx="4" cy="-1" rx="38" ry="6" fill="url(#figShadow)"/><g class="dog-in">${lit(dogSvg(), [-60, -120, 130, 130])}</g></g>` : "") +
-      `<g id="player-g">${FIG_SHADOW}<g id="player-facing"><g id="player-bob">${umbrellaSvg(st.rain)}${figure(st)}</g></g></g>` +
+      `<g id="player-g">${FIG_SHADOW}
+        <g class="fig-shadow" opacity=".32" pointer-events="none">
+          <use href="#player-facing" transform="translate(210 590) matrix(1 0 -.56 .14 0 0) translate(-210 -590)" style="filter:brightness(0) blur(6px)"/>
+        </g>
+        <g id="player-facing"><g id="player-bob">${umbrellaSvg(st.rain)}${actorArt("You")}</g></g></g>` +
       trafficLayer() + seasonalPetals() + daylight() +
       `<g id="snowfall" class="${st.winter ? "" : "off"}">${snowfall()}</g>` +
       `<g id="snow-glimmer" class="${st.winter ? "" : "off"}" pointer-events="none">${snowGlimmer()}</g>` +
@@ -4686,7 +4759,9 @@
       `<g id="firefly-layer" class="${st.night && !st.winter ? "" : "off"}" pointer-events="none">${fireflies()}</g>` +
       vignette(); /* round 285: the grade sits on the very top */
     placeDog();
+    if (!inside) drawCast();
     lightFigures();
+    drawItems();
     updatePlayer();
     updateNightUI();
     updateSkyUI();
@@ -5284,6 +5359,8 @@
     if (!drag) return;
     const mode = drag.mode;
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    if (!drag.moved && Math.abs(e.clientX - drag.startClientX) < 5) return;
+    press = null;
     const dx = (e.clientX - drag.startClientX) / svgMap(svg).scale;
     if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
     if (mode === "world") {
@@ -5310,10 +5387,132 @@
     const isvg = $("#inside-svg");
     if (isvg) isvg.style.cursor = "";
   }
+  /* Point to a door, a local or a floor position. The normal frame loop
+     walks there, so camera tracking, weather and nearby events keep running. */
+  let trip = null, press = null;
+  function cancelWalk() {
+    trip = press = null;
+    $("#walk-target")?.remove();
+  }
+  function scenePoint(e, svg) {
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(m.inverse());
+  }
+  function roomTarget(x, y, el) {
+    const marker = el.closest("[data-hotspot]");
+    if (marker) return inside.hotspots[Number(marker.dataset.hotspot)];
+    // A generous hit area for the small, sometimes staggered, room icons.
+    let best = null, distance = 25;
+    const group = $("#if-marks");
+    const offset = group.transform.baseVal.numberOfItems ? group.transform.baseVal.getItem(0).matrix.f : 0;
+    for (const node of group.children) {
+      const pos = node.transform.baseVal.getItem(0).matrix;
+      const d = Math.hypot(x - pos.e, y - pos.f - offset);
+      if (d < distance) { best = inside.hotspots[Number(node.dataset.hotspot)]; distance = d; }
+    }
+    if (best || y < 165 || y > 495) return best;
+    distance = inside.id === "kingNorth" ? 65 : 40;
+    for (const h of inside.hotspots) {
+      if (Math.abs(x - h.x) < distance) { best = h; distance = Math.abs(x - h.x); }
+    }
+    return best;
+  }
+  function streetTarget(x, y) {
+    if (y < 220 || y > FEET + 6) return null;
+    if (y >= FEET - 180) {
+      const person = NPCS.findIndex(n => Math.abs(n.x - x) < 26);
+      if (person >= 0) return { kind: "npc", o: NPCS[person], i: person };
+    }
+    const entries = nearbyAll(x).filter(e => e.kind !== "npc");
+    return entries[0] || null;
+  }
+  function beginWalk(e, el) {
+    if (busRide || railRide || !modeOn || !$("#modal").hidden || $("#world-mode").classList.contains("photo-mode")) return;
+    const svg = $(inside ? "#inside-svg" : "#world-svg");
+    const pt = scenePoint(e, svg);
+    if (!pt) return;
+    const choice = inside ? roomTarget(pt.x, pt.y, el) : streetTarget(pt.x, pt.y);
+    const roomW = inside && (INTERIORS[inside.id].width || 780);
+    const dest = inside ? choice?.x : choice?.o.x;
+    const x = inside ? Math.max(46, Math.min(roomW - 46, dest ?? pt.x)) : Math.max(60, Math.min(W - 60, dest ?? pt.x));
+    if (inside && GameAPI.state.pose === "sit" && (inside.id === "mortys" || seatedTableSeat())) {
+      interact(); return;
+    }
+    trip = { room: inside, x, choice };
+    const ns = "http://www.w3.org/2000/svg";
+    const mark = document.createElementNS(ns, "g");
+    mark.id = "walk-target";
+    mark.setAttribute("transform", "translate(" + x + " " + ((inside ? IFEET : FEET) + 5) + ")");
+    mark.innerHTML = '<ellipse rx="24" ry="7" fill="#166852" fill-opacity=".65" stroke="white" stroke-width="2"/><ellipse rx="7" ry="2.5" fill="white"/>';
+    svg.appendChild(mark);
+  }
+  function walkStep(dt) {
+    if (!trip) return false;
+    if (trip.room !== inside || keys.left || keys.right || drag || !$("#modal").hidden || busRide || railRide) {
+      cancelWalk(); return false;
+    }
+    const { choice } = trip;
+    const actor = inside || player, key = inside ? "px" : "x";
+    if (!inside && choice?.kind === "npc") trip.x = choice.o.x;
+    const delta = trip.x - actor[key], distance = Math.abs(delta);
+    const step = dt * (inside && inside.id !== "kingNorth" ? 365 : 480);
+    if (distance > 0) actor.dir = Math.sign(delta);
+    if (distance > step) {
+      actor[key] += actor.dir * step;
+      $("#walk-target")?.setAttribute("transform", "translate(" + trip.x + " " + ((inside ? IFEET : FEET) + 5) + ")");
+      return true;
+    }
+    actor[key] = trip.x;
+    cancelWalk();
+    if (choice) {
+      if (inside) {
+        if (inside.hotspots.includes(choice)) { sfx.hit(); choice.fn(); }
+      } else if (choice.kind !== "quest" || questSpots().some(q => q.qid === choice.o.qid)) tapEntry(choice);
+    }
+    return false;
+  }
+  function tapEntry(choice) {
+    // E keeps the full place menu available. A tap goes through a walk-in door.
+    if (choice.kind === "spot") {
+      const spot = choice.o;
+      const room = spot.game === "cityhall" ? "cityAtrium" : spot.game === "carnegie" ? "carnegieEntry" : spot.game;
+      if (INTERIORS[room] && room !== "kingNorth" && room !== "ion") {
+        enterInterior(room, room === "carnegieEntry" ? 340 : undefined);
+        if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
+        return;
+      }
+    }
+    doEntry(choice);
+  }
+  function finishPress(e) {
+    const down = press;
+    if (!down || down.id !== e.pointerId) return;
+    press = null;
+    if (down.room !== inside || Math.hypot(e.clientX-down.x, e.clientY-down.y) > 12) return;
+    if (down.avatar) {
+      if (!$("#modal").hidden) return;
+      const entries = inside ? [] : nearbyAll();
+      if (entries.length === 1) tapEntry(entries[0]);
+      else interact();
+    }
+    else beginWalk(e, down.el);
+  }
   function onAvatarPointerDown(e) {
-    if (!modeOn || drag || !$("#modal").hidden) return;
+    if (!modeOn || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
+    if (!$("#more-menu").hidden || $("#world-mode").classList.contains("photo-mode")) return;
+    cancelWalk();
+    const item = e.target.closest("[data-item]");
+    if (item) { grabItem(e, item); return; }
+    const companion = e.target.closest("[data-companion]");
+    if (companion) { grabCompanion(e, companion); return; }
+    hideCast();
     const mode = inside ? "inside" : "world";
-    if (hitAvatar(e, mode)) startDrag(e, mode);
+    const avatar = !e.target.closest("[data-hotspot]") && hitAvatar(e, mode);
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, room: inside, avatar, el: e.target };
+    if (avatar) startDrag(e, mode);
   }
 
   /* round 87: the viewport breathes with the screen. The vertical field stays
@@ -5328,7 +5527,7 @@
     if (!svg) return;
     const w = svg.clientWidth, h = svg.clientHeight;
     if (!w || !h) return;
-    const nw = Math.max(980, Math.min(2100, Math.round(640 * (w / h))));
+    const nw = Math.max(w < h ? 460 : 980, Math.min(2100, Math.round(640 * (w / h))));
     if (nw !== VIEWW) { VIEWW = nw; fitDirty = true; }
   }
   if (typeof window.ResizeObserver === "function") {
@@ -5416,13 +5615,15 @@
   function frame(t) {
     const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
     clockTick(dt, t);
+    const walking = walkStep(dt);
+    followCast(dt);
     if (inside) {
-      frameInside(dt);
+      frameInside(dt, walking);
       rafId = requestAnimationFrame(frame);
       return;
     }
     const speed = walkSpeed(dt);
-    let moving = !!(drag && drag.moved);
+    let moving = walking || !!(drag && drag.moved);
     if (keys.left) { player.x -= speed * dt; player.dir = -1; moving = true; }
     if (keys.right) { player.x += speed * dt; player.dir = 1; moving = true; }
     player.x = Math.max(60, Math.min(W - 60, player.x));
@@ -5479,6 +5680,7 @@
       : near.kind === "npc"
         ? `${near.o.emoji} ${near.o.name ? "Talk to " + near.o.name : "Talk"} — press E`
         : "🐶 Pet the pup — press E";
+    if (trip) label = trip.choice ? "Walking to " + entryLabel(trip.choice) : null;
     if (label !== promptFor) {
       promptFor = label;
       if (label) { pr.textContent = label; pr.hidden = false; } else { pr.hidden = true; }
@@ -5505,6 +5707,7 @@
   }
 
   function interact() {
+    cancelWalk();
     if (railRide) return;
     if (inside) {
       /* prompt 17: while seated at a shared two-top, the table hub is in reach */
@@ -5563,14 +5766,14 @@
 
   /* every spot, quest, npc and find within the same distances nearest() uses,
      nearest first, in { kind, o, i } format. The dog is left out. */
-  function nearbyAll() {
+  function nearbyAll(x = player.x) {
     const out = [];
     const spots = GameAPI.state.winter ? SPOTS.concat([RINK_SPOT, HOLIDAY_SPOT, ...WINTER_SPOTS]) : SPOTS;
-    for (const sp of spots) { const d = Math.abs(player.x - sp.x); if (d < 58) out.push({ kind: "spot", o: sp, d }); }
-    for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
-    NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
-    for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
-    for (const p of PHOTO_SPOTS) { const d = Math.abs(player.x - p.x); if (d < 44) out.push({ kind: "photo", o: p, d }); }
+    for (const sp of spots) { const d = Math.abs(x - sp.x); if (d < 58) out.push({ kind: "spot", o: sp, d }); }
+    for (const q of questSpots()) { const d = Math.abs(x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
+    NPCS.forEach((n, i) => { const d = Math.abs(x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
+    for (const f of FINDS) { const d = Math.abs(x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
+    for (const p of PHOTO_SPOTS) { const d = Math.abs(x - p.x); if (d < 44) out.push({ kind: "photo", o: p, d }); }
     out.sort((a, b) => a.d - b.d);
     return out;
   }
@@ -5601,6 +5804,7 @@
 
   /* round 145: walk over a zebra crossing and come out on the other side of the street */
   function crossStreet(to) {
+    cancelWalk();
     const veil = $("#world-svg"), st = GameAPI.state;
     beep(660, 0.05, "square", 0.03); beep(660, 0.05, "square", 0.03, 0.12);
     veil.classList.add("crossing");
@@ -7000,11 +7204,13 @@
   function ifMarkers(list, y = 265) {
     /* Stagger close neighbours without moving a marker off its object's x. */
     const rows = [];
-    return list.map((h) => {
+    return list.map((h, index) => {
       let row = 0;
       while (rows[row] && rows[row].some((x) => Math.abs(x - h.x) < 38)) row++;
       (rows[row] ||= []).push(h.x);
-      return `<g transform="translate(${h.x} ${y + row * 38})" color="transparent">
+      return `<g transform="translate(${h.x} ${y + row * 38})" color="transparent" data-hotspot="${index}">
+        <title>${String(h.label).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>
+        <circle r="20" fill="transparent"/>
         <circle cy="2" r="16" fill="#142622" opacity=".25"/>
         <circle r="15.5" fill="#faf8f2" fill-opacity=".94" stroke="#ffffff" stroke-width="1.5"/>
         <circle r="16" fill="none" stroke="currentColor" stroke-width="4"/>
@@ -7014,6 +7220,423 @@
 
   function ifDoor(exitLabel = "Step outside") {
     return { x: 84, emoji: "🚪", label: exitLabel, fn: exitInterior };
+  }
+
+  /* Cast members keep their own outfits. Only their positions are local to a scene. */
+  const castLooks = {
+    Pip: {skin:3,hairStyle:4,hairColor:0,top:"hoodie",topColor:2,bottom:"shorts",bottomColor:8,shoes:"hightops",shoeColor:3,extra:"roundGlasses"},
+    Rue: {skin:1,hairStyle:6,hairColor:8,top:"jacket",topColor:5,bottom:"joggers",bottomColor:8,shoes:"sneakers",shoeColor:2,extra:"none"},
+    Sky: {skin:4,hairStyle:8,hairColor:5,top:"dress",topColor:6,bottom:"none",shoes:"boots",shoeColor:7,extra:"tiara"}
+  };
+  const reactions = [
+    ["Stand","🙂","stand"], ["Hello","👋","wave",4,0], ["Laugh","😆","cheer",2,1],
+    ["Love","💗","heart",2,0], ["Dance","💃","dance",1,4], ["Surprise","😮","highfive",0,1]
+  ];
+  let activeActor = "You", castDrag = null, castRoom, playerReaction = 0;
+  const positions = new Map();
+  const castNames = () => Object.keys(castLooks).filter(name => GameAPI.state.cast[name]?.on);
+  const castScale = () => !inside || inside.id === "kingNorth" ? SCALE : ROOM_SCALE;
+  const heroX = () => inside ? inside.px : player.x;
+  const castWidth = () => inside ? INTERIORS[inside.id].width || 780 : W;
+  const castLimit = x => Math.max(65, Math.min(castWidth()-65,x));
+  function actorLook(name) {
+    if (name === "You") return GameAPI.state;
+    return { ...DEFAULT_STATE, ...castLooks[name], ...GameAPI.state.cast[name]?.look };
+  }
+  function actorArt(name) {
+    const hero = name === "You";
+    const n = hero ? playerReaction : GameAPI.state.cast[name].reaction;
+    const [,icon,pose,eyes,mouth] = reactions[n] || reactions[0];
+    const look = actorLook(name);
+    const art = figure(n ? {...look,eyes,mouth} : look, n ? pose : (hero ? look.pose : "stand"));
+    return `<g class="acting-${pose}">${art}</g>` + (n ? `<g class="emotion" pointer-events="none">
+      <circle cx="210" cy="-16" r="49" fill="white" stroke="#ba84da" stroke-width="6"/>
+      <text x="210" y="9" text-anchor="middle" font-size="70">${icon}</text></g>` : "");
+  }
+  function nextToHero(name) {
+    const gap = 336 * castScale();
+    const taken = [heroX(), ...Array.from(positions, ([who,p])=>who===name?heroX():p.x)];
+    for (const i of [1,-1,2,-2,3,-3,4,-4]) {
+      const x = castLimit(heroX()+i*gap);
+      if (taken.every(other=>Math.abs(x-other)>gap*.8)) return x;
+    }
+    return castLimit(heroX()+gap);
+  }
+  function placeCompanion(name) {
+    const pos = positions.get(name);
+    const k = castScale() * .94;
+    const dir = pos.x > heroX() ? -1 : 1;
+    const transform = `translate(${pos.x} ${pos.y}) scale(${dir*k} ${k}) translate(-210 -590)`;
+    if (pos.node.getAttribute("transform") !== transform) pos.node.setAttribute("transform",transform);
+  }
+  function drawCast() {
+    const anchor = $(inside ? "#if-player" : "#player-g");
+    if (!anchor) return;
+    if (castRoom !== inside) { positions.clear(); castRoom = inside; castDrag = null; hideCast(); }
+    document.querySelectorAll("[data-companion]").forEach(el=>el.remove());
+    for (const name of castNames()) {
+      const pos = positions.get(name) || {x:nextToHero(name), y:560};
+      anchor.insertAdjacentHTML("beforebegin",`<g data-companion="${name}">
+        <ellipse cx="210" cy="590" rx="116" ry="16" fill="#371d43" opacity=".26"/>
+        <rect x="82" y="50" width="256" height="540" fill="transparent"/>
+        ${actorArt(name)}</g>`);
+      pos.node = anchor.previousElementSibling;
+      positions.set(name,pos);
+      placeCompanion(name);
+    }
+  }
+  function followCast(dt) {
+    for (const [name,pos] of positions) {
+      if (name === castDrag?.name) continue;
+      const display = busRide || railRide ? "none" : "";
+      if (pos.node.style.display !== display) pos.node.style.display = display;
+      const distance = Math.abs(pos.x-heroX());
+      if (distance > castScale()*1450) {
+        pos.x=nextToHero(name); pos.y=560;
+      } else if (distance > castScale()*1100) {
+        pos.x += (nextToHero(name)-pos.x) * Math.min(1, dt*7);
+      }
+      placeCompanion(name);
+    }
+  }
+  function redrawActors() {
+    const hero = $(inside ? "#if-bob" : "#player-bob");
+    if (hero) hero.innerHTML = (inside ? "" : umbrellaSvg(GameAPI.state.rain)) + actorArt("You");
+    drawCast(); lightFigures(); drawItems();
+  }
+  function grabCompanion(e,node) {
+    const svg = e.currentTarget, name = node.dataset.companion;
+    castDrag = {name, svg, start:scenePoint(e,svg), pos:{...positions.get(name)}, id:e.pointerId};
+    svg.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }
+  function moveCompanion(e) {
+    const d=castDrag;
+    if (!d || d.id!==e.pointerId) return;
+    const pt=scenePoint(e,d.svg);
+    if (!pt || !d.start) return;
+    const dx=pt.x-d.start.x, dy=pt.y-d.start.y;
+    if (!d.moved && Math.hypot(dx,dy)<8) return;
+    d.moved=true;
+    hideCast();
+    const pos=positions.get(d.name);
+    pos.x=castLimit(d.pos.x+dx);
+    pos.y=Math.max(castScale()===SCALE ? 500 : 430, Math.min(602,d.pos.y+dy));
+    placeCompanion(d.name);
+  }
+  function dropCompanion(e) {
+    const d=castDrag;
+    if (!d || d.id!==e.pointerId) return;
+    castDrag=null;
+    if (e.type==="pointercancel") {
+      Object.assign(positions.get(d.name), {x:d.pos.x,y:d.pos.y});
+      placeCompanion(d.name);
+    } else if (!d.moved) { activeActor=d.name; showCast(); }
+  }
+  function hideCast() {
+    $("#cast-tray").hidden=true;
+    $("#open-cast").setAttribute("aria-expanded","false");
+  }
+  function showCast() {
+    if (busRide || railRide || !$("#modal").hidden) return;
+    cancelWalk();
+    const tray=$("#cast-tray"), friends=GameAPI.state.cast;
+    tray.hidden=false;
+    $("#open-cast").setAttribute("aria-expanded","true");
+    const hero=activeActor==="You";
+    const selected=hero ? playerReaction : friends[activeActor].reaction || 0;
+    const target=hero ? $(inside ? "#if-player" : "#player-g") : positions.get(activeActor)?.node;
+    const box=target?.getBoundingClientRect();
+    tray.classList.toggle("align-right", !!box && box.left < tray.offsetWidth+16 && box.right < innerWidth-tray.offsetWidth);
+    tray.innerHTML=`<div class="cast-row">${["You",...Object.keys(castLooks)].map(name=>{
+      const look=actorLook(name);
+      return `<button data-actor="${name}" aria-pressed="${name===activeActor}">
+        <svg viewBox="66 21 288 266" aria-hidden="true">${avatarHead(look,HAIR_STYLES[look.hairStyle].id)}</svg>
+        ${name}${name!=="You" && !friends[name]?.on?"<b>+</b>":""}</button>`;
+    }).join("")}</div>
+    <div class="cast-row">${reactions.map(([label,icon],i)=>`<button data-reaction="${i}" aria-pressed="${i===selected}" title="${label}" aria-label="${label}">${icon}</button>`).join("")}</div>
+    <div class="cast-row">${hero ? '<button id="cast-gather">Gather friends</button>' :
+      '<button id="cast-swap">Swap looks</button><button id="cast-dismiss">Send home</button>'}
+      <button id="tray-close" aria-label="Close cast">✕</button></div>
+    <small>Tap + to invite. Drag friends or give them a toy.</small>`;
+  }
+  function castAction(e) {
+    const btn=e.target.closest("button");
+    if (!btn) return;
+    if (btn.id==="tray-close") { hideCast(); return; }
+    const st=GameAPI.state, actor=st.cast[activeActor];
+    if (btn.dataset.actor) {
+      activeActor=btn.dataset.actor;
+      if (activeActor!=="You") st.cast[activeActor]={...st.cast[activeActor],on:true};
+    } else if (btn.dataset.reaction) {
+      const n=Number(btn.dataset.reaction);
+      if (activeActor==="You") playerReaction=n;
+      else actor.reaction=n;
+    } else if (btn.id==="cast-swap") {
+      const look=actorLook(activeActor);
+      actor.look=Object.fromEntries(LOOK_FIELDS.map(key=>[key,st[key]]));
+      LOOK_FIELDS.forEach(key=>st[key]=look[key]);
+      GameAPI.refreshEditor();
+    } else if (btn.id==="cast-gather") {
+      positions.clear();
+      if (!castNames().length) for (const name of Object.keys(castLooks)) st.cast[name]={...st.cast[name],on:true};
+    } else if (btn.id==="cast-dismiss") {
+      actor.on=false;
+      positions.delete(activeActor);
+      for (const item of Object.values(st.playItems)) if (item.place==="cast-"+activeActor) item.place="bag";
+      activeActor="You";
+    }
+    GameAPI.save(); redrawActors(); showCast(); sfx.hit();
+  }
+
+
+  // One of each play item. A place is the bag, the player's hand, or a room.
+  const playItems = {
+    cake: {
+      name:"Party cake", decor:true, size:1.8, x:473, y:519,
+      art: out => `<g stroke="#713d64" stroke-width="2" stroke-linejoin="round">
+        <ellipse cy="-5" rx="31" ry="5" fill="#a8ebee"/>
+        <path d="M-24 -28H24V-9Q22 -2 0 -3Q-22 -2 -24 -9Z" fill="#fff2cf"/>
+        <path d="M-24 -18Q0 -10 24 -18V-13Q0 -6 -24 -13Z" fill="#ff799b" stroke="none"/>
+        <path d="M-24 -28Q-19 -40 24 -28V-20Q19 -14 16 -22Q3 -16 0 -22Q-11 -10 -15 -23Q-24 -18 -24 -24Z" fill="#ffa2cc"/>
+        <ellipse cy="-29" rx="24" ry="6" fill="#ffdae8"/>
+        ${[-12,0,12].map(x=>`<rect x="${x-2.5}" y="-44" width="5" height="16" rx="2" fill="#91e8de"/>
+          ${out?"":`<path transform="translate(${x} -46)" d="M0 -11Q-8 -2 0 0Q8 -2 0 -11Z" fill="#fff779" stroke="#ff9152"/>`}`).join("")}</g>`
+    },
+    balloons: {
+      name:"Balloons", decor:true, size:3.6, x:543, y:427,
+      art: pink => `<g stroke="#603d72" stroke-width="1.15">
+        <path d="M-16 -32Q-13 -13 0 -4L16 -32M0 -44V-4" fill="none"/>
+        ${[-16,16,0].map((x,i)=>`<g transform="translate(${x} ${i===2?-50:-38})">
+          <path d="M0 13C-18 2 -12 -13 0 -13C12 -13 18 2 0 13Z" fill="${(pink?["#ad8eec","#79dcfa","#8cefca"]:["#ff95bc","#ffd36b","#ff7398"])[i]}"/>
+          <path d="M-7 -4Q-5 -9 -1 -9" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join("")}
+        <rect x="-5" y="-6" rx="2" width="10" height="6" fill="#f7b475"/></g>`
+    },
+    chest: {
+      name:"Toy chest", decor:true, size:3.2, x:312, y:551,
+      art: open => `<g stroke="#674365" stroke-width="1.4">
+        ${open?`<rect x="-28" y="-43" width="56" height="24" rx="4" fill="#5b9fff"/>
+          <path d="M-20 -23L-22 -38L-14 -37L-10 -47L-3 -39L6 -41L4 -31Z" fill="#ffe37e"/>
+          <g transform="translate(12 -18) scale(.62)">${playItems.bear.art(false)}</g>`:""}
+        <rect x="-27" y="-25" rx="4" width="54" height="24" fill="#84e7e0"/>
+        <path d="M-19 -6V-20H18V-6Z" fill="#b2fcf7" stroke="none"/>
+        ${open?"":'<rect x="-29" y="-31" width="58" height="10" rx="3" fill="#f985af"/>'}
+        <rect x="-5" y="-24" width="10" height="9" rx="2" fill="#ffdf77"/></g>`
+    },
+    picnic: {
+      name:"Picnic rug", decor:true, size:5.2, x:390, y:575, behind:true,
+      art: sunny => `<g transform="translate(0 -14) scale(1 .38)" fill="${sunny?"#9ae7dc":"#ff95af"}" stroke-linecap="round">
+        <rect x="-32" y="-29" width="64" height="58" rx="9" stroke="#724772" stroke-width="1.5"/>
+        <path d="M-24 -27V27M-12 -27V27M0 -27V27M12 -27V27M24 -27V27" stroke="#fff7" stroke-width="6"/>
+        <path d="M-29 -20H29M-29 -7H29M-29 7H29M-29 20H29" stroke="#fff7" stroke-width="7"/>
+        <rect x="-29" y="-25" width="58" height="50" rx="6" stroke="#fff" stroke-dasharray="2 2" stroke-width="1" fill="none"/></g>`
+    },
+
+    bear: {
+      name:"Pocket bear", action:"Cuddle", again:"Wake up",
+      art: sleepy => `<g fill="#d79667" stroke="#6c3e48" stroke-width="2.5">
+        <circle cx="-14" cy="-48" r="8"/><circle cx="14" cy="-48" r="8"/>
+        <ellipse cy="-16" rx="16" ry="14"/><ellipse cy="-36" rx="21" ry="17"/>
+        <circle cx="-13" cy="-7" r="7"/><circle cx="13" cy="-7" r="7"/>
+        <ellipse cy="-31" rx="9" ry="6" fill="#ffe9c3" stroke="none"/>
+        <path d="M-3 -34H3L0 -31Z" fill="#59334a"/>
+        ${sleepy ? '<path d="M-14 -39q4 5 8 0M6 -39q4 5 8 0" fill="none"/>' : '<circle cx="-10" cy="-39" r="1.7"/><circle cx="10" cy="-39" r="1.7"/>'}
+        <path d="M0 -17C-9 -28 -13 -13 0 -9C13 -13 9 -28 0 -17" fill="#ff6789" stroke="none"/></g>`
+    },
+    sundae: {
+      name:"Sundae", action:"Taste", again:"Add scoops",
+      art: eaten => `<g stroke="#713b58" stroke-width="2.5">
+        ${eaten?"":'<circle cy="-42" r="13" fill="#ff9bcd"/><circle cy="-55" r="5" fill="#eb3767"/>'}
+        <circle cx="-10" cy="-29" r="12" fill="#9cf4d2"/><circle cx="10" cy="-29" r="12" fill="#ffda92"/>
+        <path d="M-23 -26H23Q21 -9 4 -9V-5L12 -2H-12L-4 -5V-9Q-21 -9 -23 -26Z" fill="#aae6ff"/>
+        <path d="M-15 -21L-10 -15" stroke="white" stroke-linecap="round"/></g>`
+    },
+    lantern: {
+      name:"Star lamp", action:"Light up", again:"Switch off",
+      art: lit => `${lit?'<circle cy="-32" r="34" fill="#fff484" opacity=".38"/>':""}
+        <path d="M-13 -3H13L6 -19H-6Z" fill="#976abf" stroke="#624271" stroke-width="3"/>
+        <path fill="${lit?"#fffa7c":"#ebc4fc"}" stroke="#865696" stroke-width="2.5" stroke-linejoin="round" d="M0 -59L8 -42L27 -39L14 -26L17 -7L0 -16L-17 -7L-14 -26L-27 -39L-8 -42Z"/>
+        <path d="M-9 -35v3m18 -3v3m-13 4q4 4 8 0" stroke="#642952" stroke-linecap="round" stroke-width="3" fill="none"/>`
+    },
+    camera: {
+      name:"Camera", action:"Flash", again:"Reset",
+      art: flash => `<rect x="-23" y="-35" rx="7" width="46" height="33" fill="#ff779b" stroke="#653454" stroke-width="3"/>
+        <path fill="#653454" d="M-16 -35V-41H-5V-35Z"/>
+        <circle cy="-18" r="11" fill="#604785" stroke="#fff" stroke-width="3"/><circle cx="-3" cy="-21" r="3" fill="#8ecaff"/>
+        ${flash?'<path d="M16 -50L20 -39L31 -35L20 -31L16 -20L12 -31L1 -35L12 -39Z" fill="#fffba1" stroke="#ef9e2c" stroke-width="2"/>':""}`
+    },
+
+    cocoa: {
+      name: "Hot cocoa", action: "Sip", again: "Refill",
+      art: used => `<path d="M13 -27 Q34 -33 23 -14 L14 -10" fill="none" stroke="#b2d6d4" stroke-width="5"/>
+        <path fill="#277476" d="M-19 -30H18L15 -5Q14 2 -13 -3Z"/><path fill="#80c5c0" d="M-17 -27L-13 -7L-8 -5L-10 -25Z"/>
+        <ellipse cy="-29" rx="18" ry="6" fill="${used ? "#c2e0da" : "#653727"}" stroke="#ecf5ef" stroke-width="2"/>
+        ${used ? "" : '<path d="M-6 -38 Q-11 -43 -5 -49 M4 -38 Q10 -44 5 -52" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2.5"/>'}`
+    },
+    book: {
+      name: "Storybook", action: "Open", again: "Close",
+      art: open => open ? '<path fill="#81382a" d="M-29 -32H29V-2H-29Z"/><path fill="#fff1ca" d="M0 -28Q-10 -35 -26 -33V-5Q-10 -7 0 -2Q12 -7 26 -5V-33Q12 -35 0 -28"/><path stroke="#b28b62" fill="none" d="M0 -28V-3M-22 -26L-4 -23M-22 -20L-4 -17M-22 -14L-4 -11M5 -16L22 -19M5 -10L22 -13"/><circle cx="13" cy="-25" r="4" fill="#d68042"/>' :
+        '<path fill="#732825" d="M-16 -43H15V-1H-16Z"/><path fill="#bd5141" d="M-11 -43H15V-5H-11Z"/><path fill="#ffdf8b" d="M1 -36L4 -29L11 -27L5 -21L6 -14L1 -18L-6 -14L-5 -21L-10 -27L-3 -29Z"/><path stroke="#fff1ca" stroke-width="3" d="M-13 -4H15"/>'
+    },
+    flowers: {
+      name: "Tulips", action: "Bloom", again: "Close",
+      art: bloom => `<path d="M0 -12L-10 -47M0 -12V-56M0 -12L11 -43" stroke="#36674b" stroke-width="3" fill="none"/>
+        <path fill="#638b44" d="M0 -13Q-22 -25 -17 -37Q-5 -28 0 -13Q4 -35 19 -33Q16 -20 0 -13"/>
+        ${[-10,0,11].map((x,i)=>`<path transform="translate(${x} ${[-43,-53,-40][i]}) scale(${bloom ? 1.2 : .65} 1)" fill="${["#f0b333","#e85a49","#ed847c"][i]}" d="M-7 -12L-3 -7L0 -13L3 -7L7 -12Q9 10 0 6Q-9 10 -7 -12"/>`).join("")}
+        <path fill="#a54f32" d="M-12 -20H12L9 -1H-9Z"/><path fill="#dc8355" d="M-14 -23H14V-16H-14Z"/>`
+    },
+    ball: {
+      name: "Basketball", action: "Bounce",
+      art: () => '<circle cy="-24" r="23" fill="#ce6025"/><path d="M-18 -37Q3 -52 18 -33Q2 -38 -18 -24" fill="#e88840"/><path d="M-21 -33Q0 -25 21 -15M9 -45L-9 -3M-6 -46Q-2 -29 -21 -12M21 -37Q2 -22 6 -3" stroke="#492615" fill="none" stroke-width="1.8"/>'
+    }
+  };
+  let carryingDrag = null;
+  const itemState = id => GameAPI.state.playItems?.[id] || { place: "bag" };
+  function itemMarkup(id) {
+    const item = playItems[id], state = itemState(id);
+    const shape = item.decor ? "" : '<rect x="-32" y="-60" width="64" height="66" fill="transparent"/>';
+    return `<g data-item="${id}"><title>${item.name}</title>${shape}
+      <g class="toy-art">${inHand(state.place) ? "" : '<ellipse rx="22" ry="4" fill="#1c130e" opacity=".24"/>'}${item.art(state.used)}</g></g>`;
+  }
+  const inHand = place => place==="hand" || place.startsWith("cast-");
+  function handTransform(place) {
+    if (!illustrated()) return "translate(304 372) scale(1.65)";
+    const n = place==="hand" ? playerReaction : GameAPI.state.cast[place.slice(5)]?.reaction;
+    const pose = POSES.find(p=>p.id===(n ? reactions[n][2] : place==="hand" ? GameAPI.state.pose : "stand"));
+    const [a,b]=(pose?.right || [16,10]).map(v=>v*Math.PI/180);
+    const x=261+60*Math.sin(a)+63*Math.sin(b), y=321+60*Math.cos(a)+63*Math.cos(b);
+    const angle=(pose?.tilt || 0)*Math.PI/180;
+    return `translate(${210+(x-210)*Math.cos(angle)-(y-420)*Math.sin(angle)} ${445+(x-210)*Math.sin(angle)+(y-420)*Math.cos(angle)}) scale(2.35)`;
+  }
+  function drawItems() {
+    document.querySelectorAll("#world-svg [data-item],#inside-svg [data-item]").forEach(el => el.remove());
+    const hand = $(inside ? "#if-player" : "#player-facing");
+    if (!hand) return;
+    // The small play pieces stay reachable on top of the larger scenery.
+    for (const id of Object.keys(playItems).sort((a,b)=>(playItems[b].size || 1)-(playItems[a].size || 1))) {
+      const item = itemState(id);
+      if (inHand(item.place)) {
+        const owner = item.place === "hand" ? hand : positions.get(item.place.slice(5))?.node;
+        if (!owner) continue;
+        owner.insertAdjacentHTML("beforeend", itemMarkup(id));
+        owner.lastElementChild.setAttribute("transform", handTransform(item.place));
+      } else if (inside && item.place === inside.id && Number.isFinite(item.x) && Number.isFinite(item.y)) {
+        const layer = playItems[id].behind ? $("#inside-svg [data-companion]") || $("#if-player") : $("#if-marks");
+        layer.insertAdjacentHTML("beforebegin", itemMarkup(id));
+        layer.previousElementSibling.setAttribute("transform", `translate(${item.x} ${item.y}) scale(${playItems[id].size || 1})`);
+      }
+    }
+  }
+  function moveItem(id, place, x, y, used = !!itemState(id).used) {
+    const state = GameAPI.state;
+    const items = { ...state.playItems };
+    if (inHand(place)) {
+      for (const key of Object.keys(items)) {
+        if (items[key].place === place) items[key] = { ...items[key], place: "bag" };
+      }
+    }
+    items[id] = { used, place, x, y };
+    state.playItems = items;
+    GameAPI.save(); drawItems();
+  }
+  function useItem(id) {
+    const item = itemState(id);
+    if (!playItems[id].decor && !inHand(item.place)) { moveItem(id, "hand"); return; }
+    if (id === "ball") {
+      const art = $('[data-item="ball"] .toy-art');
+      art?.animate?.([{transform:"translateY(0)"},{transform:"translateY(124px)",offset:.44},{transform:"translateY(0)"}], {duration:540,easing:"ease-in-out"});
+    } else {
+      item.used = !item.used;
+      if (item.used && ["cocoa","sundae","bear"].includes(id)) {
+        const expression = id==="bear" ? 3 : 2;
+        if (item.place==="hand") playerReaction=expression;
+        else GameAPI.state.cast[item.place.slice(5)].reaction=expression;
+        redrawActors();
+      } else drawItems();
+      GameAPI.save();
+    }
+    sfx.hit();
+  }
+  function openBag(decor = false) {
+    const held = Object.keys(playItems).find(id => itemState(id).place === "hand");
+    const canDecorate = inside && inside.id !== "kingNorth";
+    const rows = Object.entries(playItems).filter(([,item])=>!!item.decor===decor).map(([id, item]) => {
+      const place = itemState(id).place;
+      const label = decor ? (place === inside.id ? "Pack up" : "Place") : place === "hand" ? "Put away" : place === "bag" ? "Hold" : inHand(place) ? "From "+place.slice(5) : "Bring here";
+      return `<button data-pack="${id}"><svg viewBox="-36 -68 72 74" aria-hidden="true">${item.art(itemState(id).used)}</svg>
+        <b>${item.name}</b><small>${label}</small></button>`;
+    });
+    const action = held && (itemState(held).used ? playItems[held].again : playItems[held].action);
+    showModal(`<div class="result"><h2>My bag</h2>
+      ${canDecorate ? `<div class="bag-tabs"><button class="pill ${decor?"":"on"}" id="toys-page">Toys</button>
+        <button class="pill ${decor?"on":""}" id="decor-page">Decorate</button></div>` : ""}
+      <p class="mini-sub">${decor ? "Drag decorations into place. Tap to change them or drag back to the Bag." :
+        "Tap to hold or use a toy. Drag it to a friend, a table or the floor."}</p>
+      <div class="bag-grid">${rows.join("")}</div>
+      ${held && !decor ? `<button class="big-btn" id="use-held">${action} · ${playItems[held].name}</button>` : ""}</div>`);
+    if (canDecorate) {
+      $("#toys-page").onclick = () => openBag(false);
+      $("#decor-page").onclick = () => openBag(true);
+    }
+    for (const button of document.querySelectorAll("[data-pack]")) button.onclick = () => {
+      const id = button.dataset.pack;
+      const prop = playItems[id];
+      if (prop.decor) {
+        const x = $("#inside-svg").viewBox.baseVal.x;
+        moveItem(id, itemState(id).place === inside.id ? "bag" : inside.id, Math.max(0,x)+prop.x, prop.y);
+      } else moveItem(id, held === id ? "bag" : "hand");
+      closeModal();
+    };
+    if (held && !decor) $("#use-held").onclick = () => { closeModal(); useItem(held); };
+  }
+  function grabItem(e, node) {
+    const svg = e.currentTarget;
+    carryingDrag = { id: node.dataset.item, room: inside, svg, node, x: e.clientX, y: e.clientY, pointer: e.pointerId };
+    svg.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }
+  function slideItem(e) {
+    const d = carryingDrag;
+    if (!d || d.pointer !== e.pointerId || d.room !== inside) return;
+    if (!d.moved && Math.hypot(e.clientX-d.x, e.clientY-d.y) < 7) return;
+    const pt = scenePoint(e, d.svg);
+    if (!pt) return;
+    if (!d.moved) { d.svg.appendChild(d.node); d.moved = true; }
+    const size=playItems[d.id].size;
+    const margin=size ? size*30 : 26;
+    if (size && !d.offset) {
+      const start=scenePoint({clientX:d.x,clientY:d.y}, d.svg);
+      d.offset={x:itemState(d.id).x-start.x, y:itemState(d.id).y-start.y};
+    }
+    d.px = Math.max(margin, Math.min(castWidth()-margin, pt.x+(d.offset?.x || 0)));
+    d.py = Math.max(size ? (d.id==="picnic" ? 445 : 220+size*45) : 165, Math.min(590, pt.y+(d.offset?.y ?? 20)));
+    d.node.setAttribute("transform", `translate(${d.px} ${d.py}) scale(${size || castScale() * 2.35})`);
+  }
+  function recipient(d) {
+    const k=castScale();
+    let target=null, distance=154*k;
+    for (const [place,x,y] of [["hand",heroX(),560], ...Array.from(positions,([name,p])=>["cast-"+name,p.x,p.y])]) {
+      if (Math.abs(d.px-x)<distance && d.py>y-545*k && d.py<y-55*k) {
+        target=place; distance=Math.abs(d.px-x);
+      }
+    }
+    return target;
+  }
+  function dropItem(e) {
+    const d = carryingDrag;
+    if (!d || d.pointer !== e.pointerId) return;
+    carryingDrag = null;
+    if (e.type !== "pointerup" || d.room !== inside || !$("#modal").hidden) { drawItems(); return; }
+    if (!d.moved) { useItem(d.id); return; }
+    const bag = $("#open-bag").getBoundingClientRect();
+    if (e.clientX>=bag.left && e.clientX<=bag.right && e.clientY>=bag.top && e.clientY<=bag.bottom) {
+      moveItem(d.id,"bag"); sfx.hit(); return;
+    }
+    if (playItems[d.id].decor) { moveItem(d.id,inside.id,d.px,d.py); return; }
+    const owner = recipient(d);
+    if (owner) { moveItem(d.id,owner); sfx.hit(); }
+    else if (inside && inside.id!=="kingNorth") moveItem(d.id,inside.id,d.px,Math.max(222,Math.min(555,d.py)));
+    else drawItems();
   }
 
   function updateInsidePlayer() {
@@ -7029,12 +7652,12 @@
   }
 
   /* the last label must not follow you through a door */
-  function clearPrompt() { promptFor = null; $("#prompt").hidden = true; }
+  function clearPrompt() { cancelWalk(); promptFor = null; $("#prompt").hidden = true; }
 
   let wideView = 0;
-  function frameInside(dt) {
+  function frameInside(dt, walking) {
     const speed = inside.id === "kingNorth" ? walkSpeed(dt) : 280;
-    let moving = !!(drag && drag.moved);
+    let moving = walking || !!(drag && drag.moved);
     /* prompt 15: seated at Morty's booth, you stay seated — the wings come to you */
     const mortySeated = inside.id === "mortys" && GameAPI.state.pose === "sit";
     /* prompt 17: sharing a two-top, you stay at your chair — pinned to it every frame */
@@ -7075,7 +7698,7 @@
     if (vspot && Math.abs(inside.px - vspot.x) < 52) best = vspot;
     else for (const h of inside.hotspots) { const d = Math.abs(inside.px - h.x); if (d < bd) { bd = d; best = h; } }
     const pr = $("#prompt");
-    const label = best ? `${best.emoji} ${best.label} — press E` : null;
+    const label = trip ? (trip.choice ? trip.choice.emoji + " " + trip.choice.label : null) : best ? `${best.emoji} ${best.label} — press E` : null;
     if (label !== promptFor) {
       promptFor = label;
       const marks = $("#if-marks").children;
@@ -7095,7 +7718,7 @@
   /* the 3D camera: 157 px per metre on the player's line, 8.5 m away, eyes at 1.45 m */
   const roomK = (depth) => 8.5 / (8.5 + depth), roomY = (z, depth) => 332.35 + (1.45 - z) * 157 * roomK(depth);
 
-  function roomPic(name) { return `<image class="room-pic" href="art/rooms/${name}.webp" x="${ROOM_X}" width="${ROOM_W}" height="640"/>`; }
+  function roomPic(name) { return `<image class="room-pic" href="art/rooms/${name}.webp${ART_QUERY}" x="${ROOM_X}" width="${ROOM_W}" height="640"/>`; }
 
   /* the point across King Street from x, worked out from the zebra crossings on either side of it (null off King) */
   function acrossKing(x) {
@@ -7133,7 +7756,7 @@
       return grass + band(386, 40, "url(#far-lawn)") + trees + band(424, 17, { day: "#b9b3a8", night: "#57493c", winter: "#d5dce3", winternight: "#6b6e80" }[mood]) + band(441, 3, "rgba(0,0,0,.35)") + band(443, 197, road);
     }
     let out = `<rect x="${ROOM_X}" y="440" width="${ROOM_W}" height="200" fill="${road}"/>`;
-    for (let i = Math.floor((at - 490) / 1040); i * 1040 < at + 1250; i++) out += `<image href="art/${mood}-${(i + TILE_N) % TILE_N}.webp" x="${(84 + (i * 1040 - at) * k).toFixed(1)}" y="${top}" width="${1040 * k + 0.6}" height="${640 * k}"/>`;
+    for (let i = Math.floor((at - 490) / 1040); i * 1040 < at + 1250; i++) out += `<image href="${streetTile(mood, (i + TILE_N) % TILE_N)}" x="${(84 + (i * 1040 - at) * k).toFixed(1)}" y="${top}" width="${1040 * k + 0.6}" height="${640 * k}"/>`;
     return out;
   }
 
@@ -7197,12 +7820,15 @@
          <feComposite in2="SourceAlpha" operator="out"/>`;
     return `<defs><filter id="room-light" filterUnits="userSpaceOnUse" x="${ROOM_X}" y="0" width="${ROOM_W}" height="640" color-interpolation-filters="sRGB">
       ${sources}
-      <feGaussianBlur stdDeviation="${st.night ? 9 : 26}" result="spill"/>
-      <feColorMatrix in="SourceGraphic" type="saturate" values=".86"/>
+      <feGaussianBlur stdDeviation="${st.night ? 12 : 34}" result="spill"/>
+      <!-- Local contrast brings out the grain of wood and fabric in the baked room. -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="soft"/>
+      <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.38" k3="-.38"/>
+      <feColorMatrix type="saturate" values=".89"/>
       <feComponentTransfer>
-        <feFuncR type="table" tableValues="${st.night ? '.02 .16 .34 .63 1' : '.02 .20 .46 .78 1'}"/>
-        <feFuncG type="table" tableValues="${st.night ? '.025 .14 .30 .53 .99' : '.024 .21 .47 .78 1'}"/>
-        <feFuncB type="table" tableValues="${st.night ? '.055 .16 .31 .49 .94' : '.035 .23 .49 .79 1'}"/>
+        <feFuncR type="table" tableValues="${st.night ? '.02 .16 .34 .63 1' : '.02 .17 .45 .8 1'}"/>
+        <feFuncG type="table" tableValues="${st.night ? '.025 .14 .30 .53 .99' : '.026 .18 .45 .78 .99'}"/>
+        <feFuncB type="table" tableValues="${st.night ? '.055 .16 .31 .49 .94' : '.046 .21 .46 .76 .96'}"/>
       </feComponentTransfer>
       <feMerge><feMergeNode/><feMergeNode in="spill"/></feMerge>
     </filter></defs><g filter="url(#room-light)">${shell}</g>`;
@@ -7267,7 +7893,7 @@
   /* the ION: Uptown slides past the windows */
   function ionInteriorSvg() {
     const mood = streetMood(), tiles = [18, 19, 20, 21], w = 468;
-    const town = (dx) => tiles.map((t, i) => `<image href="art/${mood}-${t}.webp" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
+    const town = (dx) => tiles.map((t, i) => `<image href="${streetTile(mood, t)}" x="${dx + i * w}" y="142" width="${w + 0.6}" height="288"/>`).join("");
     return roomView(false) + `<g clip-path="url(#room-clip)"><g class="ion-town">${town(ROOM_X)}${town(ROOM_X + tiles.length * w)}</g></g>` + roomLight(roomPic("ion"));
   }
 
@@ -7292,8 +7918,14 @@
   }
 
   function drawRoom() {
+    const plan = $("#historic-plan");
+    plan.hidden = !Object.hasOwn(carnegiePlan, inside.id);
+    if (!plan.hidden) {
+      plan.textContent = "Floor plan · " + carnegiePlan[inside.id];
+      plan.onclick = openCarnegiePlan;
+    }
     const { id, hotspots } = inside, outdoors = id === "kingNorth";
-    const playerArt = `<g id="if-bob">${figure(GameAPI.state, GameAPI.state.pose || "stand")}</g>`;
+    const playerArt = `<g id="if-bob">${actorArt("You")}</g>`;
     const foreground = outdoors || id === "backyard" ? FIG_SHADOW + playerArt : roomFooting(id) + roomFill(playerArt);
     const shade = outdoors ? "" : `
       <radialGradient id="room-edge" cy=".52" r=".7">
@@ -7303,10 +7935,12 @@
       <rect x="${ROOM_X}" width="${ROOM_W}" height="640" fill="url(#room-edge)" pointer-events="none"/>`;
     $("#inside-svg").innerHTML = INTERIORS[id].svg() + `<g id="if-player">${foreground}</g>` + shade +
       `<g id="if-marks">${ifMarkers(hotspots, outdoors ? 300 : 126)}</g>`;
+    drawCast();
     /* show the outdoors only once the room in front of it has loaded */
     const view = $("#inside-svg .room-view"), pics = document.querySelectorAll("#inside-svg .room-pic"), show = () => view && view.setAttribute("visibility", "visible");
     if (view && pics.length) { let left = pics.length; pics.forEach((p) => { const ok = () => { if (--left <= 0) show(); }; p.addEventListener("load", ok); p.addEventListener("error", ok); }); }
     lightFigures();
+    drawItems();
   }
   /* A change outdoors also reaches the windows and the light in a room. */
   function refreshStreetScene() {
@@ -7315,6 +7949,7 @@
 
   function enterInterior(id, atX) {
     if (busRide || !INTERIORS[id]) return;
+    if (inside && inside.id !== id) $("#toast").classList.remove("show");
     closeModal();
     inside = { id, px: atX != null ? atX : 150, dir: 1, hotspots: INTERIORS[id].hotspots() };
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
@@ -7327,10 +7962,12 @@
   }
 
   function exitInterior() {
+    $("#historic-plan").hidden = true;
     $("#inside").hidden = true;
     $("#inside-svg").innerHTML = "";
     $("#inside-svg").setAttribute("viewBox", "0 0 780 640");
     inside = null;
+    redrawActors();
     clearPrompt();
     wideView = 0; fitDirty = true;
     /* prompt 7: leaving a King St N shop's room returns you to that shop on King Street North */
@@ -8211,11 +8848,7 @@
           toast("🛗 Ding! Upstairs: the pub, a record-listening lounge, and the best King Street view in Uptown.");
           beep(660, 0.1); beep(520, 0.14, "sine", 0.04, 0.12);
         } },
-      { x: 630, emoji: "🎷", label: "Up to the Jazz Room", fn: () => {
-          /* round 91: the Jazz Room keeps the season running — a shortcut up from the lobby */
-          toast("🎷 Up the back stairs — the Jazz Room door is open, and the season keeps running.");
-          enterInterior("jazzroom");
-        } },
+      roomLink(630, "🎷", "Enter the Jazz Room off the lobby", "jazzroom"),
       { x: 700, emoji: "🍺", label: "Step into the Huether Pub", fn: openPub },
     ];
   }
@@ -8678,7 +9311,7 @@
       <h2>Waterloo City Hall — 100 Regina St S</h2>
       <p class="mini-sub">The <b>City Centre</b> at <b>100 Regina Street South</b>: the <b>council chambers are on the 3rd floor</b> and council meets <b>most Mondays</b> — every meeting is open to everyone, with gallery seating and free parking. Service counters run <b>Mon–Fri 8:30–4:30</b> (☎ 519-886-1550), the secure drop box waits on the William Street side, and the gender-neutral public washrooms stay open <b>8 a.m.–10 p.m.</b> seven days a week.</p>
       <p class="tiny">🏛️ The building: City Hall went up in <b>1987</b> and gained its <b>green roof in 2005</b> — the first Victorian town hall, designed in 1873 by village architect David W. Gingrich for $10,000, served Waterloo for 95 years on the site where <b>Marsland Centre</b> now stands. Free 2-hour parking in the City Centre Lot; the ION's Waterloo Public Square station is 300 m away.</p>
-      <button class="big-btn" id="in-ch">🚪 Step into the council chamber</button>
+      <button class="big-btn" id="in-ch">🚪 Step into the atrium</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ch-agenda">🗳️ Peek at tonight's agenda</button>
       <div style="height:8px"></div>
@@ -8689,7 +9322,7 @@
       <button class="big-btn" id="ch-note">✉️ Drop a note in the suggestion box</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Just admiring the doors</button></div>`);
-    $("#in-ch").addEventListener("click", () => enterInterior("cityhall"));
+    $("#in-ch").addEventListener("click", () => enterInterior("cityAtrium"));
     $("#ch-projects").addEventListener("click", openProjects); /* prompt 10 */
     $("#ch-note").addEventListener("click", openCivicNote); /* round 79 */
     $("#ch-agenda").addEventListener("click", () => {
@@ -8757,7 +9390,7 @@
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [
-      ifDoor("Step back onto Regina Street"),
+      roomLink(84, "🛗", "Return to the City Hall atrium", "cityAtrium", 421),
       spot(145, "📋", "Read the service-counter plaque", () => {
         toast("📋 The plaque: service counters open Monday to Friday, 8:30 to 4:30 — customer service ☎ 519-886-1550 — and the secure drop box on the William Street side never sleeps.");
         beep(500, 0.06);
@@ -8828,7 +9461,7 @@
   let princessData = PRINCESS_FALLBACK;
 
   function loadShowtimes() {
-    if (typeof fetch !== "function") return;
+    if (location.protocol === "file:" || typeof fetch !== "function") return;
     fetch("showtimes.json?t=" + Date.now())
       .then((r) => (r && r.ok ? r.json() : null))
       .then((d) => {
@@ -10484,7 +11117,43 @@ Object.assign(ROOM_LIVE, {
     return hs;
   }
 
+  function roomLink(x, emoji, label, to, at = 150) {
+    return { x, emoji, label, fn: () => enterInterior(to, at) };
+  }
+  function visitLibraryRooms() {
+    showModal(`<div class="result"><h2>Main Library</h2>
+      <p>Lower level</p>
+      <button class="big-btn" data-library="libraryHall">Auditorium</button>
+      <button class="big-btn" data-library="libraryBoard">Board Room</button>
+      <p>Study spaces</p>
+      <button class="big-btn" data-library="libraryStudy">Study Room</button></div>`);
+    for (const el of document.querySelectorAll("[data-library]")) {
+      el.onclick = () => enterInterior(el.dataset.library);
+    }
+  }
+
   const INTERIORS = {
+    cityAtrium: { svg: () => bakedRoom("cityAtrium"), hotspots: () => [
+      ifDoor("Step outside City Hall"),
+      { x: 212, emoji: "📋", label: "Visit the service counter", fn: openCityHall },
+      roomLink(421, "🛗", "Council chambers · floor 3", "cityhall"),
+      roomLink(675, "🪜", "Take the stairs to the gallery", "cityhall", 649)
+    ] },
+    libraryBoard: { svg: () => bakedRoom("libraryBoard"), hotspots: () => [
+      roomLink(84, "⬆️", "Back to the main library", "library", 416),
+      { x: 390, emoji: "🧠", label: "Host an Uptown quiz", fn: openQuiz },
+      roomLink(695, "🚪", "Go to the auditorium", "libraryHall")
+    ] },
+    libraryHall: { svg: () => bakedRoom("libraryHall"), hotspots: () => [
+      roomLink(84, "⬆️", "Back to the main library", "library", 416),
+      { x: 390, emoji: "🃏", label: "Play a memory game", fn: openMemory },
+      roomLink(695, "🚪", "Go to the Board Room", "libraryBoard")
+    ] },
+    libraryStudy: { svg: () => bakedRoom("libraryStudy"), hotspots: () => [
+      roomLink(84, "🚪", "Back to the main library", "library", 416),
+      { x: 250, emoji: "📖", label: "Open a storybook", fn: () => moveItem("book","hand",undefined,undefined,true) },
+      { x: 610, emoji: "👜", label: "Unpack at the study table", fn: openBag }
+    ] },
     kingNorth: { width: KING_N_X1 - KING_N_X0, svg: kingNorthSvg, hotspots: kingNorthHotspots },
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
     seven: { svg: () => bakedRoom("seven"), hotspots: sevenHotspots },
@@ -10522,7 +11191,10 @@ Object.assign(ROOM_LIVE, {
     oldfirehall: { svg: () => bakedRoom("oldfirehall"), hotspots: oldFirehallHotspots },
     abeerb: { svg: () => bakedRoom("abeerb"), hotspots: abeErbHotspots },
     mortys: { svg: () => bakedRoom("mortys"), hotspots: mortysHotspots },
-    carnegie: { svg: () => bakedRoom("carnegie"), hotspots: carnegieHotspots },
+    ...Object.fromEntries(Object.keys(carnegiePlan).map(id => [id, {
+      svg: () => bakedRoom(id), hotspots: () => carnegieHotspots(id)
+    }])),
+
     wordsworth: { svg: () => bakedRoom("wordsworth"), hotspots: wordsWorthHotspots },
     carryon: { svg: () => bakedRoom("carryon"), hotspots: carryOnHotspots },
     poppy: { svg: () => bakedRoom("poppy"), hotspots: poppyHotspots },
@@ -10642,7 +11314,7 @@ Object.assign(ROOM_LIVE, {
 
   /* ---------------- shared UI: modal, toast, coins, objectives ---------------- */
   let modalCleanup = null;
-  function showModal(html) { $("#modal-body").innerHTML = html; $("#modal").hidden = false; }
+  function showModal(html) { cancelWalk(); keys.left = keys.right = false; $("#modal-body").innerHTML = html; $("#modal").hidden = false; }
   function closeModal() {
     if (modalCleanup) { modalCleanup(); modalCleanup = null; }
     $("#modal").hidden = true; $("#modal-body").innerHTML = "";
@@ -11973,12 +12645,18 @@ Object.assign(ROOM_LIVE, {
   /* ---------------- input ---------------- */
   function onKeyDown(e) {
     if (!modeOn) return;
+    if (!$("#modal").hidden) {
+      if (e.key === "Escape") closeModal();
+      return;
+    }
+    if (e.target.closest?.("input,textarea,select,[contenteditable=true]")) return;
+    if (e.key === "Escape") { hideCast(); cancelWalk(); return; }
     if (["ArrowLeft", "a", "A"].includes(e.key)) { keys.left = true; e.preventDefault(); }
     if (["ArrowRight", "d", "D"].includes(e.key)) { keys.right = true; e.preventDefault(); }
     if (["e", "E", "Enter", " "].includes(e.key)) {
-      if ($("#modal").hidden) { interact(); e.preventDefault(); }
+      if (!e.repeat && (e.key.toLowerCase() === "e" || !e.target.closest?.("button"))) { interact(); e.preventDefault(); }
     }
-    if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+
   }
   function onKeyUp(e) {
     if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = false;
@@ -11996,7 +12674,7 @@ Object.assign(ROOM_LIVE, {
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
           <h2>Welcome to Uptown Waterloo!</h2>
-          <p>Stroll with the ← → arrows, or press your avatar and drag it anywhere. Press <b>E</b> near spots and locals to talk.</p>
+          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Open <b>Cast</b> to invite friends and pose together. Drag toys from your hand to a friend or onto a table.</p>
           <button class="big-btn" id="rok">Let's go!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
@@ -12015,6 +12693,14 @@ Object.assign(ROOM_LIVE, {
         $("#world-svg").addEventListener("pointerdown", onAvatarPointerDown);
         $("#inside-svg").addEventListener("pointerdown", onAvatarPointerDown);
         window.addEventListener("pointermove", dragMove);
+        window.addEventListener("pointermove", slideItem);
+        window.addEventListener("pointermove", moveCompanion);
+        window.addEventListener("pointerup", dropCompanion);
+        window.addEventListener("pointercancel", dropCompanion);
+        window.addEventListener("pointerup", dropItem);
+        window.addEventListener("pointercancel", dropItem);
+        window.addEventListener("pointerup", finishPress);
+        window.addEventListener("pointercancel", cancelWalk);
         window.addEventListener("pointerup", dragEnd);
         window.addEventListener("pointercancel", dragEnd);
         $("#world-svg").addEventListener("pointermove", (e) => {
@@ -12022,37 +12708,63 @@ Object.assign(ROOM_LIVE, {
           $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
         });
       }
-      $("#t-use").addEventListener("click", () => { if ($("#modal").hidden) interact(); });
+      $("#open-bag").onclick = () => { hideCast(); openBag(); };
+      $("#open-cast").onclick = () => $("#cast-tray").hidden ? showCast() : hideCast();
+      $("#cast-tray").onclick = castAction;
+      mmMarker = $("#mm-marker");
+      const use = () => { if ($("#modal").hidden && !trip) interact(); };
+      $("#t-use").onclick = () => { if ($("#modal").hidden) interact(); };
+      $("#prompt").onclick = use;
+      document.querySelectorAll(".mm-zone").forEach((btn, i) => {
+        btn.onclick = () => { if ($("#modal").hidden) openGuide(i); };
+      });
       /* round 67: the Uptown Guide — every door in town, grouped by district, with you-are-here */
-      function openGuide() {
-        const here = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
-        /* round 76: every stop on the loop — doors, boards, cats and neighbours alike;
-           only the plumbing (crossings, corner turns) stays out */
-        const isStop = (s) => s.game !== "cross" && s.game !== "kingnorth";
-        const groups = [], gmap = {};
-        for (const s of SPOTS) {
-          if (!isStop(s)) continue;
-          const d = DISTRICTS.find((dd) => s.x >= dd[1] && s.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
-          if (!gmap[d[0]]) { gmap[d[0]] = []; groups.push(d[0]); }
-          gmap[d[0]].push(s);
+      function openGuide(zone) {
+        const districts = [...document.querySelectorAll(".mm-zone")];
+        const ends = districts.map(el => Number(el.style.flexGrow));
+        for (let i = 1; i < ends.length; i++) ends[i] += ends[i-1];
+        const names = districts.map(el => el.textContent.trim());
+        const stops = SPOTS.filter(s => s.game !== "cross" && s.game !== "kingnorth").sort((a,b) => a.x - b.x);
+        const canTravel = !inside && !busRide && !railRide;
+        const here = ends.findIndex(end => player.x < end);
+        showModal(`<div class="travel-guide">
+          <h2>Explore Uptown</h2>
+          <p>${canTravel ? "Choose a stop to travel there. Tap the door or press E when you arrive." : "Return to the street to travel."}</p>
+          <input id="stop-search" type="search" placeholder="Find a place or address" aria-label="Find a place or address">
+          <div class="stop-filters"><button data-zone="-1">All</button>${names.map((n,i) => `<button data-zone="${i}">${n}</button>`).join("")}</div>
+          <div class="stop-list"></div>
+        </div>`);
+        const input = $("#stop-search"), list = $(".stop-list");
+        function renderStops() {
+          const q = input.value.trim().toLowerCase();
+          $(".stop-filters").querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", Number(el.dataset.zone) === zone));
+          list.replaceChildren();
+          stops.forEach(s => {
+            const i = ends.findIndex(end => s.x < end);
+            if ((zone !== -1 && i !== zone) || !(s.label+" "+names[i]).toLowerCase().includes(q)) return;
+            const btn = document.createElement("button");
+            btn.disabled = !canTravel;
+            const title = document.createElement("b"), detail = document.createElement("small");
+            title.textContent = s.icon+"  "+s.label.split(" — ")[0];
+            detail.textContent = [names[i], ...s.label.split(" — ").slice(1)].join(" · ");
+            btn.append(title, detail);
+            btn.onclick = () => {
+              if (inside || busRide || railRide) return;
+              closeModal(); crossStreet(s.x);
+            };
+            list.appendChild(btn);
+          });
+          if (!list.childElementCount) list.textContent = "No matches. Try another name or address.";
+          list.scrollTop = 0;
         }
-        const stops = SPOTS.filter(isStop).length;
-        const rows = groups.map((g) => {
-          const list = gmap[g].slice().sort((a, b) => a.x - b.x).map((s) => {
-            const cut = s.label.indexOf(" — ");
-            const name = cut < 0 ? s.label : s.label.slice(0, cut);
-            const rest = cut < 0 ? "" : `<span class="mini-sub"> — ${s.label.slice(cut + 3)}</span>`;
-            return `<p style="margin:3px 0;text-align:left">${s.icon} <b>${name}</b>${rest}</p>`;
-          }).join("");
-          return `<h3 style="margin:12px 0 4px">${g === here[0] ? "📍 " : ""}${g}</h3>${list}`;
-        }).join("");
-        showModal(`<div class="result"><div class="big-emoji">🗺️</div>
-          <h2>The Uptown Guide</h2>
-          <p class="mini-sub">${stops} stops — every door, board, cat and neighbour — across ${groups.length} districts: one true loop from the porch at 85 Albert St all the way out Laurel Trail. 📍 You're standing in <b>${here[0]}</b>.</p>
-          <div style="max-height:340px;overflow-y:auto">${rows}</div>
-          <div style="height:10px"></div>
-          <button class="big-btn" id="rok">Back to the stroll!</button></div>`);
-        $("#rok").addEventListener("click", closeModal);
+        zone = Number.isInteger(zone) ? zone : -1;
+        $(".stop-filters").onclick = e => {
+          if (!e.target.matches("button")) return;
+          zone = Number(e.target.dataset.zone); renderStops();
+        };
+        input.oninput = () => { zone = -1; renderStops(); };
+        renderStops();
+        $(".stop-filters").querySelector('[data-zone="'+(zone < 0 ? here : zone)+'"]')?.scrollIntoView({block:"nearest",inline:"nearest"});
       }
       /* round 74: the Uptown Storybook — town history, one chapter per unlocked place (round 84 grew it
          from eight to nine; round 95 added a tenth chapter unlocked by solving the Missing Page) */
@@ -12245,13 +12957,14 @@ Object.assign(ROOM_LIVE, {
       }
     },
     exit() {
+      cancelWalk(); dragEnd(); hideCast(); playerReaction=0;
       modeOn = false;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = null; keys.left = keys.right = false;
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     },
-    refresh() { if (built) { buildScene(); } updateHUD(); },
+    refresh() { if (built) { buildScene(); if (inside) rerenderInside(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
     _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d), nye: () => nyeCountdown(), winterloo: () => winterlooCountdown(), skateNight: () => skateNightTonight() }, /* rounds 142–147: real-hours board, door notes, GRT bulletin and the real calendar, testable */
   };

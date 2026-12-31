@@ -79,7 +79,43 @@
     return hs;
   }
 
+  function roomLink(x, emoji, label, to, at = 150) {
+    return { x, emoji, label, fn: () => enterInterior(to, at) };
+  }
+  function visitLibraryRooms() {
+    showModal(`<div class="result"><h2>Main Library</h2>
+      <p>Lower level</p>
+      <button class="big-btn" data-library="libraryHall">Auditorium</button>
+      <button class="big-btn" data-library="libraryBoard">Board Room</button>
+      <p>Study spaces</p>
+      <button class="big-btn" data-library="libraryStudy">Study Room</button></div>`);
+    for (const el of document.querySelectorAll("[data-library]")) {
+      el.onclick = () => enterInterior(el.dataset.library);
+    }
+  }
+
   const INTERIORS = {
+    cityAtrium: { svg: () => bakedRoom("cityAtrium"), hotspots: () => [
+      ifDoor("Step outside City Hall"),
+      { x: 212, emoji: "📋", label: "Visit the service counter", fn: openCityHall },
+      roomLink(421, "🛗", "Council chambers · floor 3", "cityhall"),
+      roomLink(675, "🪜", "Take the stairs to the gallery", "cityhall", 649)
+    ] },
+    libraryBoard: { svg: () => bakedRoom("libraryBoard"), hotspots: () => [
+      roomLink(84, "⬆️", "Back to the main library", "library", 416),
+      { x: 390, emoji: "🧠", label: "Host an Uptown quiz", fn: openQuiz },
+      roomLink(695, "🚪", "Go to the auditorium", "libraryHall")
+    ] },
+    libraryHall: { svg: () => bakedRoom("libraryHall"), hotspots: () => [
+      roomLink(84, "⬆️", "Back to the main library", "library", 416),
+      { x: 390, emoji: "🃏", label: "Play a memory game", fn: openMemory },
+      roomLink(695, "🚪", "Go to the Board Room", "libraryBoard")
+    ] },
+    libraryStudy: { svg: () => bakedRoom("libraryStudy"), hotspots: () => [
+      roomLink(84, "🚪", "Back to the main library", "library", 416),
+      { x: 250, emoji: "📖", label: "Open a storybook", fn: () => moveItem("book","hand",undefined,undefined,true) },
+      { x: 610, emoji: "👜", label: "Unpack at the study table", fn: openBag }
+    ] },
     kingNorth: { width: KING_N_X1 - KING_N_X0, svg: kingNorthSvg, hotspots: kingNorthHotspots },
     home: { svg: homeInteriorSvg, hotspots: homeHotspots },
     seven: { svg: () => bakedRoom("seven"), hotspots: sevenHotspots },
@@ -117,7 +153,10 @@
     oldfirehall: { svg: () => bakedRoom("oldfirehall"), hotspots: oldFirehallHotspots },
     abeerb: { svg: () => bakedRoom("abeerb"), hotspots: abeErbHotspots },
     mortys: { svg: () => bakedRoom("mortys"), hotspots: mortysHotspots },
-    carnegie: { svg: () => bakedRoom("carnegie"), hotspots: carnegieHotspots },
+    ...Object.fromEntries(Object.keys(carnegiePlan).map(id => [id, {
+      svg: () => bakedRoom(id), hotspots: () => carnegieHotspots(id)
+    }])),
+
     wordsworth: { svg: () => bakedRoom("wordsworth"), hotspots: wordsWorthHotspots },
     carryon: { svg: () => bakedRoom("carryon"), hotspots: carryOnHotspots },
     poppy: { svg: () => bakedRoom("poppy"), hotspots: poppyHotspots },
@@ -237,7 +276,7 @@
 
   /* ---------------- shared UI: modal, toast, coins, objectives ---------------- */
   let modalCleanup = null;
-  function showModal(html) { $("#modal-body").innerHTML = html; $("#modal").hidden = false; }
+  function showModal(html) { cancelWalk(); keys.left = keys.right = false; $("#modal-body").innerHTML = html; $("#modal").hidden = false; }
   function closeModal() {
     if (modalCleanup) { modalCleanup(); modalCleanup = null; }
     $("#modal").hidden = true; $("#modal-body").innerHTML = "";

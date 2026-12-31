@@ -307,7 +307,7 @@
   function jazzRoomHotspots() {
     const st = GameAPI.state;
     return [
-      ifDoor("Back to the Huether lobby"),
+      roomLink(84, "🚪", "Back to the Huether lobby", "hotel", 630),
       { x: 220, emoji: "🎹", label: "Sit at the grand piano", fn: () => {
           if (!st.done.jazzPiano) { st.done.jazzPiano = true; GameAPI.save(); addCoins(1); }
           toast("🎹 The full-size black grand piano — the stage's permanent fixture — is still warm. You play eight bars of a Real Book standard under the pressed-tin ceiling; the dark stained oak sends it back twice. +1 🪙");

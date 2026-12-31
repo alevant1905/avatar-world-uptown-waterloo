@@ -587,6 +587,8 @@
     if (!drag) return;
     const mode = drag.mode;
     const svg = $(mode === "world" ? "#world-svg" : "#inside-svg");
+    if (!drag.moved && Math.abs(e.clientX - drag.startClientX) < 5) return;
+    press = null;
     const dx = (e.clientX - drag.startClientX) / svgMap(svg).scale;
     if (Math.abs(e.clientX - drag.lastClientX) > 1) { drag.moved = true; drag.lastClientX = e.clientX; }
     if (mode === "world") {
@@ -613,10 +615,132 @@
     const isvg = $("#inside-svg");
     if (isvg) isvg.style.cursor = "";
   }
+  /* Point to a door, a local or a floor position. The normal frame loop
+     walks there, so camera tracking, weather and nearby events keep running. */
+  let trip = null, press = null;
+  function cancelWalk() {
+    trip = press = null;
+    $("#walk-target")?.remove();
+  }
+  function scenePoint(e, svg) {
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(m.inverse());
+  }
+  function roomTarget(x, y, el) {
+    const marker = el.closest("[data-hotspot]");
+    if (marker) return inside.hotspots[Number(marker.dataset.hotspot)];
+    // A generous hit area for the small, sometimes staggered, room icons.
+    let best = null, distance = 25;
+    const group = $("#if-marks");
+    const offset = group.transform.baseVal.numberOfItems ? group.transform.baseVal.getItem(0).matrix.f : 0;
+    for (const node of group.children) {
+      const pos = node.transform.baseVal.getItem(0).matrix;
+      const d = Math.hypot(x - pos.e, y - pos.f - offset);
+      if (d < distance) { best = inside.hotspots[Number(node.dataset.hotspot)]; distance = d; }
+    }
+    if (best || y < 165 || y > 495) return best;
+    distance = inside.id === "kingNorth" ? 65 : 40;
+    for (const h of inside.hotspots) {
+      if (Math.abs(x - h.x) < distance) { best = h; distance = Math.abs(x - h.x); }
+    }
+    return best;
+  }
+  function streetTarget(x, y) {
+    if (y < 220 || y > FEET + 6) return null;
+    if (y >= FEET - 180) {
+      const person = NPCS.findIndex(n => Math.abs(n.x - x) < 26);
+      if (person >= 0) return { kind: "npc", o: NPCS[person], i: person };
+    }
+    const entries = nearbyAll(x).filter(e => e.kind !== "npc");
+    return entries[0] || null;
+  }
+  function beginWalk(e, el) {
+    if (busRide || railRide || !modeOn || !$("#modal").hidden || $("#world-mode").classList.contains("photo-mode")) return;
+    const svg = $(inside ? "#inside-svg" : "#world-svg");
+    const pt = scenePoint(e, svg);
+    if (!pt) return;
+    const choice = inside ? roomTarget(pt.x, pt.y, el) : streetTarget(pt.x, pt.y);
+    const roomW = inside && (INTERIORS[inside.id].width || 780);
+    const dest = inside ? choice?.x : choice?.o.x;
+    const x = inside ? Math.max(46, Math.min(roomW - 46, dest ?? pt.x)) : Math.max(60, Math.min(W - 60, dest ?? pt.x));
+    if (inside && GameAPI.state.pose === "sit" && (inside.id === "mortys" || seatedTableSeat())) {
+      interact(); return;
+    }
+    trip = { room: inside, x, choice };
+    const ns = "http://www.w3.org/2000/svg";
+    const mark = document.createElementNS(ns, "g");
+    mark.id = "walk-target";
+    mark.setAttribute("transform", "translate(" + x + " " + ((inside ? IFEET : FEET) + 5) + ")");
+    mark.innerHTML = '<ellipse rx="24" ry="7" fill="#166852" fill-opacity=".65" stroke="white" stroke-width="2"/><ellipse rx="7" ry="2.5" fill="white"/>';
+    svg.appendChild(mark);
+  }
+  function walkStep(dt) {
+    if (!trip) return false;
+    if (trip.room !== inside || keys.left || keys.right || drag || !$("#modal").hidden || busRide || railRide) {
+      cancelWalk(); return false;
+    }
+    const { choice } = trip;
+    const actor = inside || player, key = inside ? "px" : "x";
+    if (!inside && choice?.kind === "npc") trip.x = choice.o.x;
+    const delta = trip.x - actor[key], distance = Math.abs(delta);
+    const step = dt * (inside && inside.id !== "kingNorth" ? 365 : 480);
+    if (distance > 0) actor.dir = Math.sign(delta);
+    if (distance > step) {
+      actor[key] += actor.dir * step;
+      $("#walk-target")?.setAttribute("transform", "translate(" + trip.x + " " + ((inside ? IFEET : FEET) + 5) + ")");
+      return true;
+    }
+    actor[key] = trip.x;
+    cancelWalk();
+    if (choice) {
+      if (inside) {
+        if (inside.hotspots.includes(choice)) { sfx.hit(); choice.fn(); }
+      } else if (choice.kind !== "quest" || questSpots().some(q => q.qid === choice.o.qid)) tapEntry(choice);
+    }
+    return false;
+  }
+  function tapEntry(choice) {
+    // E keeps the full place menu available. A tap goes through a walk-in door.
+    if (choice.kind === "spot") {
+      const spot = choice.o;
+      const room = spot.game === "cityhall" ? "cityAtrium" : spot.game === "carnegie" ? "carnegieEntry" : spot.game;
+      if (INTERIORS[room] && room !== "kingNorth" && room !== "ion") {
+        enterInterior(room, room === "carnegieEntry" ? 340 : undefined);
+        if (spot.id && SPOT_ID_SET.has(spot.id)) stampPassport(spot);
+        return;
+      }
+    }
+    doEntry(choice);
+  }
+  function finishPress(e) {
+    const down = press;
+    if (!down || down.id !== e.pointerId) return;
+    press = null;
+    if (down.room !== inside || Math.hypot(e.clientX-down.x, e.clientY-down.y) > 12) return;
+    if (down.avatar) {
+      if (!$("#modal").hidden) return;
+      const entries = inside ? [] : nearbyAll();
+      if (entries.length === 1) tapEntry(entries[0]);
+      else interact();
+    }
+    else beginWalk(e, down.el);
+  }
   function onAvatarPointerDown(e) {
-    if (!modeOn || drag || !$("#modal").hidden) return;
+    if (!modeOn || drag || castDrag || carryingDrag || !$("#modal").hidden || !e.isPrimary || e.button !== 0 || busRide || railRide) return;
+    if (!$("#more-menu").hidden || $("#world-mode").classList.contains("photo-mode")) return;
+    cancelWalk();
+    const item = e.target.closest("[data-item]");
+    if (item) { grabItem(e, item); return; }
+    const companion = e.target.closest("[data-companion]");
+    if (companion) { grabCompanion(e, companion); return; }
+    hideCast();
     const mode = inside ? "inside" : "world";
-    if (hitAvatar(e, mode)) startDrag(e, mode);
+    const avatar = !e.target.closest("[data-hotspot]") && hitAvatar(e, mode);
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, room: inside, avatar, el: e.target };
+    if (avatar) startDrag(e, mode);
   }
 
   /* round 87: the viewport breathes with the screen. The vertical field stays
@@ -631,7 +755,7 @@
     if (!svg) return;
     const w = svg.clientWidth, h = svg.clientHeight;
     if (!w || !h) return;
-    const nw = Math.max(980, Math.min(2100, Math.round(640 * (w / h))));
+    const nw = Math.max(w < h ? 460 : 980, Math.min(2100, Math.round(640 * (w / h))));
     if (nw !== VIEWW) { VIEWW = nw; fitDirty = true; }
   }
   if (typeof window.ResizeObserver === "function") {
@@ -719,13 +843,15 @@
   function frame(t) {
     const dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
     clockTick(dt, t);
+    const walking = walkStep(dt);
+    followCast(dt);
     if (inside) {
-      frameInside(dt);
+      frameInside(dt, walking);
       rafId = requestAnimationFrame(frame);
       return;
     }
     const speed = walkSpeed(dt);
-    let moving = !!(drag && drag.moved);
+    let moving = walking || !!(drag && drag.moved);
     if (keys.left) { player.x -= speed * dt; player.dir = -1; moving = true; }
     if (keys.right) { player.x += speed * dt; player.dir = 1; moving = true; }
     player.x = Math.max(60, Math.min(W - 60, player.x));
@@ -782,6 +908,7 @@
       : near.kind === "npc"
         ? `${near.o.emoji} ${near.o.name ? "Talk to " + near.o.name : "Talk"} — press E`
         : "🐶 Pet the pup — press E";
+    if (trip) label = trip.choice ? "Walking to " + entryLabel(trip.choice) : null;
     if (label !== promptFor) {
       promptFor = label;
       if (label) { pr.textContent = label; pr.hidden = false; } else { pr.hidden = true; }
@@ -808,6 +935,7 @@
   }
 
   function interact() {
+    cancelWalk();
     if (railRide) return;
     if (inside) {
       /* prompt 17: while seated at a shared two-top, the table hub is in reach */
@@ -866,14 +994,14 @@
 
   /* every spot, quest, npc and find within the same distances nearest() uses,
      nearest first, in { kind, o, i } format. The dog is left out. */
-  function nearbyAll() {
+  function nearbyAll(x = player.x) {
     const out = [];
     const spots = GameAPI.state.winter ? SPOTS.concat([RINK_SPOT, HOLIDAY_SPOT, ...WINTER_SPOTS]) : SPOTS;
-    for (const sp of spots) { const d = Math.abs(player.x - sp.x); if (d < 58) out.push({ kind: "spot", o: sp, d }); }
-    for (const q of questSpots()) { const d = Math.abs(player.x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
-    NPCS.forEach((n, i) => { const d = Math.abs(player.x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
-    for (const f of FINDS) { const d = Math.abs(player.x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
-    for (const p of PHOTO_SPOTS) { const d = Math.abs(player.x - p.x); if (d < 44) out.push({ kind: "photo", o: p, d }); }
+    for (const sp of spots) { const d = Math.abs(x - sp.x); if (d < 58) out.push({ kind: "spot", o: sp, d }); }
+    for (const q of questSpots()) { const d = Math.abs(x - q.x); if (d < 58) out.push({ kind: "quest", o: q, d }); }
+    NPCS.forEach((n, i) => { const d = Math.abs(x - n.x); if (d < 46) out.push({ kind: "npc", o: n, i, d }); });
+    for (const f of FINDS) { const d = Math.abs(x - f.x); if (d < 44) out.push({ kind: "find", o: f, d }); }
+    for (const p of PHOTO_SPOTS) { const d = Math.abs(x - p.x); if (d < 44) out.push({ kind: "photo", o: p, d }); }
     out.sort((a, b) => a.d - b.d);
     return out;
   }
@@ -904,6 +1032,7 @@
 
   /* round 145: walk over a zebra crossing and come out on the other side of the street */
   function crossStreet(to) {
+    cancelWalk();
     const veil = $("#world-svg"), st = GameAPI.state;
     beep(660, 0.05, "square", 0.03); beep(660, 0.05, "square", 0.03, 0.12);
     veil.classList.add("crossing");

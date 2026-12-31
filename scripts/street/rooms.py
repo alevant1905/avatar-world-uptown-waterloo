@@ -34,6 +34,17 @@ def _():
     door(r, 84, label="OPEN", frame="#5d4433"); table(b, -1.35, 1.6, .3, stuff=[(cup, 0, 0)]); chair(b, -1.9, 1.6, 1); chair(b, -0.8, 1.6, 3); window(r, px(195, B_), 1.75, .75, 2.4, 3, 2, "#6b4a32")
     # window seat with cushions
     x = px(180, B_); b.box(wood("#7a5538", .5), x - .75, x + .95, 2.25, 2.9, 0, .45); b.box(fabric("#8a6a4a"), x - .73, x + .93, 2.28, 2.88, .45, .53); [cushion(b, x + dx, 2.72, .69, c) for dx, c in ((-.45, "#c9743a"), (0, "#5a7a4a"), (.5, "#d9b04a"))]; hanging_plant(b, x - .4, 2.5, 2.25); hanging_plant(b, x + .75, 2.45, 2.35, seed=5)
+    # The white support pier and chalk calendar next to the shared table.
+    b.box(paint("#f8f6ee"), -2.12,-1.96,2.04,2.21,0,3.05)
+    x = px(355,B_); chalk = plain("#e9e2cb")
+    b.box(wood("#9a7149"), x-.49,x+.49,B_-.052,B_,1.81,2.63)
+    b.box(plain("#27332f"),x-.45,x+.45,B_-.06,B_-.052,1.85,2.59)
+    text(b,"seven shores",x,B_-.066,2.49,.11,chalk,"script",.78,.002)
+    for i in range(8): b.box(chalk,x-.413+i*.118,x-.407+i*.118,B_-.063,B_-.06,1.89,2.4)
+    for i in range(6): b.box(chalk,x-.413,x+.413,B_-.063,B_-.06,1.89+i*.102,1.896+i*.102)
+    for i in (1,5,9,18,20,24,30):
+        u=x-.356+i%7*.118
+        b.ball(plain("#e9bd78"),(u,B_-.067,2.35-i//7*.102),.022,8)
     # community board, book swap, jukebox
     x = px(268, B_); b.box(wood("#6b4a32"), x - .06 - .42, x + .48, B_ - .04, B_, 1.35, 2.3); b.box(plain("#b98a58", .95), x - .44, x + .44, B_ - .05, B_ - .03, 1.39, 2.26); rr = random.Random(3); [b.box(plain(rr.choice(["#f7f3e6", "#ffe9a8", "#cfe4f0", "#f6cfd6", "#d6ecd0"]), .8), x + u, x + u + .15, B_ - .054, B_ - .05, z, z + .17) for u in (-.4, -.2, .02, .24) for z in (1.45, 1.7, 1.96)]; text(b, "UPTOWN NEWS", x, B_ - .056, 2.2, .07, plain("#4a3322"), "sans", .8, .001)
     shelf(b, px(330, B_) - .28, px(330, B_) + .32, 0, 1.5, 4, .3, "books", back=wood("#5d4230"), seed=3); text(b, "BOOK SWAP", px(330, B_) + .02, 2.59, 1.58, .09, plain("#f1e6cc"), "sans", .55, .002); b.box(wood("#5d4230"), px(330, B_) - .28, px(330, B_) + .32, 2.6, 2.63, 1.5, 1.66)
@@ -43,7 +54,7 @@ def _():
     [b.lathe(clear(), px(625, 1.6) + dx, 1.62, [(.05, 1.05), (.055, 1.27), (.04, 1.3)], 16) for dx in (0,)]; b.ball(plain("#f6f1e6", .8), (px(625, 1.6), 1.62, 1.13), .045, 10); board(b, px(618, B_), 2.27, 1.7, .95, "MENU", [("Urban Farmer", "$14"), ("Pancakes", "$14"), ("Soup of the day", "$8 / $12"), ("Fresh rolls", "$16"), ("Sticky buns, baked in-house", "daily")]); shelf(b, 1.85, 3.7, 1.15, 1.72, 1, .24, "mugs", seed=9); shelf(b, 1.85, 3.7, 1.42, 1.45, 1, .24, "jars", seed=4, sides=False)
     table(b, px(395, .9) + .1, 1.35, .36, stuff=[(cup, -.1, 0), (plate, .14, .05)]); chair(b, px(395, .9) - .42, 1.4, 1); chair(b, px(395, .9) + .62, 1.4, 3); [picture(b, px(745, B_) + dx, z, .26, .26, c, seed=i) for i, (dx, z, c) in enumerate(((.0, 2.35, "#c9a06a"), (.34, 2.35, "#8fb0a0"), (.0, 1.98, "#d9a0a0"), (.34, 1.98, "#a0b8d0")))]
     # the long communal table and the kids' nook at the sides
-    table(b, -3.2, .9, w=1.9, d=.8, top=wood("#a9794c", .35, .2), stuff=[(cup, -.5, 0), (plate, .3, .1)]); [chair(b, -3.9 + i * .7, 1.55, 0) for i in range(3)]; [chair(b, -3.9 + i * .7, .3, 2, k=1.0) for i in range(3)]; plant(b, 4.15, 2.4, 1.6, seed=3); [pendant(b, x, 1.2, 2.25, "dome", "#5a7a52") for x in (-3.2, -1.2, .7, 2.6)]; r.close()
+    table(b, -3.2, .9, w=1.9, d=.8, top=wood("#a9794c", .35, .2), stuff=[(cup, -.5, 0), (plate, .3, .1)]); [chair(b, -3.9 + i * .7, 1.55, 0, ("#785237","#37574c","#674635")[i]) for i in range(3)]; [chair(b, -3.9 + i * .7, .3, 2, ("#3a5a56","#b78552","#73482a")[i], k=.96+i*.045) for i in range(3)]; plant(b, 4.15, 2.4, 1.6, seed=3); [pendant(b, x, 1.2, 2.25, "dome", "#5a7a52") for x in (-3.2, -1.2, .7, 2.6)]; r.close()
 
 
 def jukebox(b, x, y):
@@ -67,10 +78,17 @@ def _():
     # reception
     c0, c1 = px(285, 1.6), px(505, 1.6); mb = stone("#5a2f2a", (9, 9), .12, .001, .3); counter(b, c0, c1, 1.55, .6, 1.08, pn, mb, panel=.55, foot=True); m = metal("#c9a24e", .2); x = px(380, 1.7); b.lathe(m, x, 1.72, [(.0, 1.08), (.075, 1.08), (.07, 1.1), (.05, 1.14), (.012, 1.165), (.012, 1.18), (0, 1.185)], 20); b.lathe(m, c0 + .25, 1.8, [(.07, 1.08), (.02, 1.12), (.02, 1.4)], 14); b.lathe(cloth("#2f5a44"), c0 + .25, 1.8, [(.15, 1.38), (.08, 1.58)], 18); light(b, "POINT", (c0 + .25, 1.75, 1.36), 7, "#ffd9a0", .05); b.box(leather("#4a2018"), x + .3, x + .72, 1.62, 1.92, 1.08, 1.13)
     x = px(395, B_); b.box(pn, x - .62, x + .62, B_ - .1, B_, 1.35, 2.15); [(b.box(plain("#241410", .9), x - .56 + i * .19, x - .4 + i * .19, B_ - .11, B_ - .1, 1.42 + j * .23, 1.6 + j * .23), b.box(m, x - .485 + i * .19, x - .475 + i * .19, B_ - .12, B_ - .11, 1.46 + j * .23, 1.55 + j * .23)) for i in range(6) for j in range(3)]; b.box(m, x - .55, x + .55, B_ - .06, B_, 2.3, 2.52); text(b, "RECEPTION", x, B_ - .065, 2.41, .15, plain("#3a1a18"), "roman", 1.0, .003); text(b, "EST. 1855", x, B_ - .02, 2.68, .12, m, "roman", .8, .01)
+    # The Jazz Room is reached directly off the main lobby.
+    x = px(634,B_)
+    b.box(pn,x-.29,x+.29,B_-.14,B_,0,2.2)
+    b.box(plain("#201610"),x-.24,x+.24,B_-.15,B_-.13,.02,2.13)
+    for i in range(3):
+        b.box(glow("#b1613c",.68),x-.195+i*.14,x-.085+i*.14,B_-.16,B_-.15,1.1,1.94)
+    text(b,"JAZZ",x,B_-.17,.89,.14,m,"roman",.46,.002)
     # the brass elevator and the pub door
     x = px(566, B_); b.box(m, x - .62, x + .62, B_ - .07, B_, 0, 2.38); b.box(plain("#2a1a12", .7), x - .5, x + .5, B_ - .075, B_ - .06, .02, 2.2); [b.box(m, a, a + .025, B_ - .1, B_ - .075, .02, 2.2) for a in np.arange(x - .5, x + .5, .085)]; [b.tube(m, (x - .5 + k * .17, B_ - .11, .1 + j * .55), (x - .33 + k * .17, B_ - .11, .1 + (j + 1) * .55 if k % 2 else .1 + (j - 0) * .55 + .275), .006, n=4) for k in range(6) for j in range(3)]; b.lathe(m, x, B_ - .08, [], 3); [b.box(m, x - .3, x + .3, B_ - .09, B_ - .07, 2.45, 2.62)]; text(b, "2 · 1 · B", x, B_ - .1, 2.535, .1, plain("#3a1a18"), "roman", .5, .002)
     x = px(712, B_); b.box(pn, x - .6, x + .6, B_ - .08, B_, 0, 2.42); b.box(wood("#5a3322", .4), x - .48, x + .48, B_ - .1, B_ - .06, .03, 2.12); o = [(x - .3, B_ - .105, 1.0), (x + .3, B_ - .105, 1.0)] + [(a, B_ - .105, z) for a, z in K.arch_top(x - .3, x + .3, 1.7, .22)]; b.poly(glow("#c9742a", 1.5), o); [b.box(wood("#4a281a"), x - .012 + d, x + .012 + d, B_ - .115, B_ - .1, 1.0, 1.9) for d in (-.15, 0, .15)]; b.box(paint("#1f3a2e", .4), x - .62, x + .62, B_ - .16, B_ - .08, 2.22, 2.52); text(b, "THE HUETHER PUB", x, B_ - .165, 2.37, .13, m, "slab", 1.1, .006)
-    [sconce(b, px(q, B_), 2.0) for q in (330, 478, 640)]; armchair(b, 3.95, 1.5, "#5a2a34"); plant(b, 4.2, 2.45, 1.5); rug(b, .2, .35, 5.2, 1.25, "#7a2430", "#d9b06a", "#3a1a20"); chandelier(b, -.05, 1.1, 2.55); chandelier(b, 3.0, 1.1, 2.6, .7); r.close()
+    [sconce(b, px(q, B_), 2.0) for q in (330, 478)]; armchair(b, 3.95, 1.5, "#5a2a34"); plant(b, 4.2, 2.45, 1.5); rug(b, .2, .35, 5.2, 1.25, "#7a2430", "#d9b06a", "#3a1a20"); chandelier(b, -.05, 1.1, 2.55); chandelier(b, 3.0, 1.1, 2.6, .7); r.close()
 
 
 def chandelier(b, x, y, z=2.5, k=1.0, h=3.15):
@@ -199,8 +217,26 @@ def L_cat(bb, x, y, z, c="#c9752e", k=1.0):
 def _():
     dk = wood("#6b4630", .45); r = Room("#efe4cc", boards("#a57a50", .14), wains=None, base="#ffffff"); b = r.b; door(r, 84, frame="#efeade", label="KING ST S"); x = px(172, B_); poster(b, x + .02, 1.95, .62, .95, ["40 YEARS", "1984 - 2024"], "#6e1d2a", "#f7efdd", face="book", art="#d9b04a"); x = px(236, 1.4); table(b, x, 1.45, w=1.15, d=.7, top=wood("#8a5f3c", .4)); rr = random.Random(5); [[b.box(plain(rr.choice(K.GOODS), .5), x - .48 + i * .26, x - .28 + i * .26, 1.2 + j * .28, 1.4 + j * .28, .74 + k * .035, .74 + k * .035 + .032) for k in range(rr.randrange(2, 6))] for i in range(4) for j in range(2)]; b.box(paint("#6e1d2a", .5), x - .35, x + .35, 1.08, 1.1, .5, .7); text(b, "NEW ARRIVALS", x, 1.07, .6, .08, plain("#f7efdd"), "book", .6, .001)
     shelf(b, px(290, B_), px(400, B_), 0, 2.35, 6, .32, "books", dk, back=wood("#4a3322"), seed=3); b.box(paint("#23302a", .5), px(290, B_), px(400, B_), B_ - .34, B_ - .3, 2.35, 2.6); text(b, "MYSTERY", px(345, B_), B_ - .35, 2.475, .17, plain("#e9c86a"), "book", 1.1, .002)
-    x0, x1 = px(410, B_), px(500, B_); shelf(b, x0, x1, 0, 1.3, 3, .32, "books", paint("#4a9a8a", .5), seed=9); b.box(paint("#e8a33a", .5), x0, x1, B_ - .33, B_ - .3, 1.32, 1.58); text(b, "CHILDREN'S", (x0 + x1) / 2, B_ - .34, 1.45, .13, plain("#ffffff"), "round", .85, .002); rug(b, px(448, 1.5), 1.6, 1.1, 1.0, "#e8a33a", "#4a9ac0", "#c9583c", True); [b.ball(fabric(c), (px(448, 1.5) + d, 1.65, .16), .21, 16, (1, 1, .72)) for d, c in ((-.25, "#c9583c"), (.25, "#4a7ab0"))]; [picture(b, (x0 + x1) / 2 + d, 2.05, .36, .46, c, seed=i, frame="#ffffff") for i, (d, c) in enumerate(((-.24, "#8fc4d8"), (.24, "#f0c98a")))]
-    x = px(548, 1.6); counter(b, x - .55, x + .55, 1.55, .55, 1.0, dk, wood("#b98a5a", .3), panel=.5); till(b, x + .2, 1.68, 1.0); goods(b, x - .5, x - .1, 1.7, 1.95, 1.0, "books", 4); board(b, px(548, B_), 2.1, 1.0, .7, "SPECIAL ORDERS", ["hard-to-find & out-of-print", "holds for pickup"], "wood"); board(b, px(634, B_), 1.95, .78, .95, "BOOK CLUBS", ["Blomkvist Wannabes", "2nd Thu · 7 pm", "", "Spec-Fics and Chill", "last Wed · 7 pm"], "cream"); shelf(b, px(676, B_), px(790, B_), 0, 2.35, 6, .32, "books", dk, back=wood("#4a3322"), seed=14); b.box(paint("#6e1d2a", .5), px(676, B_), px(790, B_), B_ - .34, B_ - .3, 2.35, 2.6); text(b, "STAFF PICKS", px(733, B_), B_ - .35, 2.475, .15, plain("#f7efdd"), "book", 1.1, .002)
+    x0, x1 = px(410, B_), px(500, B_); shelf(b, x0, x1, 0, 1.3, 3, .32, "books", paint("#4a9a8a", .5), seed=9); b.box(paint("#e8a33a", .5), x0, x1, B_ - .33, B_ - .3, 1.32, 1.58); text(b, "CHILDREN'S", (x0 + x1) / 2, B_ - .34, 1.45, .13, plain("#ffffff"), "round", .85, .002); rug(b, px(448, 1.5), 1.6, 1.1, 1.0, "#e8a33a", "#4a9ac0", "#c9583c", True); [b.ball(fabric(c), (px(448, 1.5) + d, 1.65, .16), .21, 16, (1, 1, .72)) for d, c in ((-.25, "#c9583c"), (.25, "#4a7ab0"))]
+    # Children's nook. Keep the book bin under its existing hotspot.
+    x = (x0+x1)/2; y = B_-.035; bark = paint("#715033")
+    b.tube(bark,(x-.31,y,1.5),(x-.26,y,2.46),.072,.038,12)
+    for i in range(6):
+        u=x-.42+i*.17; z=2.45+.2*math.sin(i*.7)
+        b.tube(bark,(x-.29,y,1.81+i*.061),(u,y,z),.034,.01,8)
+        b.ball(paint(("#708344","#96ad63","#648168")[i%3]),(u,y,z),.17,12,(1,.1,.84))
+    b.tube(bark,(x-.28,y,1.95),(x+.32,y,2.03),.023,.017,8)
+    b.ball(plain("#b47244"),(x+.12,y,2.16),.118,18,(1,.21,1.29))
+    for u in (x+.068,x+.172):
+        b.ball(plain("#ffefce"),(u,y-.024,2.21),.049,14,(1,.22,1))
+        b.ball(plain("#241915"),(u,y-.034,2.21),.023,12,(1,.25,1))
+    fairy(b,[(x-.63,2.83),(x+.63,2.78)],12,sag=.18)
+    for i in range(7):
+        u=x+(i-3)*.146
+        b.box(dk,u-.074,u+.074,2.05-.014*(i-3)**2,2.49,.06,.31)
+    for i,c in enumerate(("#ba5435","#47838b","#d59932")): cushion(b,x+(i-1)*.28,2.3,.46,c,.25)
+
+    x = px(548, 1.6); counter(b, x - .55, x + .55, 1.55, .55, 1.0, dk, wood("#b98a5a", .3), panel=.5); till(b, x + .2, 1.68, 1.0); goods(b, x - .5, x - .1, 1.7, 1.95, 1.0, "books", 4); board(b, px(548, B_), 2.1, .68, .7, "SPECIAL ORDERS", ["hard-to-find & out-of-print", "holds for pickup"], "wood"); board(b, px(632, B_), 1.95, .61, .95, "BOOK CLUBS", ["Blomkvist Wannabes", "2nd Thu · 7 pm", "", "Spec-Fics and Chill", "last Wed · 7 pm"], "cream"); shelf(b, px(676, B_), px(790, B_), 0, 2.35, 6, .32, "books", dk, back=wood("#4a3322"), seed=14); b.box(paint("#6e1d2a", .5), px(676, B_), px(790, B_), B_ - .34, B_ - .3, 2.35, 2.6); text(b, "STAFF PICKS", px(733, B_), B_ - .35, 2.475, .15, plain("#f7efdd"), "book", 1.1, .002)
     clock(b, -3.3, 2.72, r=.16); window(r, -3.72, 1.0, .8, 2.4, 2, 2, "#efeade"); shelf(b, 3.4, 4.5, 0, 2.35, 6, .32, "books", dk, back=wood("#4a3322"), seed=19); armchair(b, -3.5, 1.6, "#5a6a52", cushions=((0, "#d9b04a"),)); plant(b, -4.2, 2.2, 1.3); [pendant(b, q, 1.0, 2.35, "dome", "#6e1d2a") for q in (-2.4, -.4, 1.6, 3.4)]; table(b, 2.3, 0.85, .3, stuff=[(candle, 0, 0)]); chair(b, 1.75, 0.85, 1); chair(b, 2.85, 0.85, 3); r.close()
 
 
@@ -230,16 +266,29 @@ def fan(b, x, y): m = metal("#c9ccd0", .25); b.tube(m, (x, y, 0), (x, y, 1.1), .
 # ================================================================ civic rooms
 @room("library", light=.75)
 def _():
-    cb = brick("#b89a80", "#a68a70", "#c9b9a4"); wd = wood("#b98a56", .45); r = Room("#eee6d6", K.pavers("#8a8f8a", (.5, .5), 0, .004, .05), panels_ceiling(), hw=4.9, h=3.2, base="#8a6a48"); b = r.b; gn = paint("#1f6f54", .4); door(r, 84, w=1.05, frame="#3a3d3e", label="ALBERT ST");
+    cb = brick("#b89a80", "#a68a70", "#c9b9a4"); wd = wood("#b98a56", .45); r = Room("#eee6d6", fabric("#777772"), panels_ceiling(), hw=4.9, h=3.2, base="#8a6a48"); b = r.b; gn = paint("#1f6f54", .4); door(r, 84, w=1.05, frame="#3a3d3e", label="ALBERT ST");
     table(b, -2.3, 1.5, square=True, w=1.1, d=.6, top=wood("#8a6a48", .4), stuff=[(cup, -.3, 0), (candle, .38, -.24)]); goods(b, -2.7, -1.9, 1.35, 1.65, .74, "books", 5, .22); chair(b, -2.95, 1.55, 1, "#8a6a48"); chair(b, -1.65, 1.55, 3, "#8a6a48"); clock(b, -1.6, 2.85, r=.16); table(b, 2.6, 1.15, square=True, w=1.0, d=.5, h=.8, top=wood("#8a6a48", .4)); goods(b, 2.2, 3.0, 1.0, 1.3, .8, "books", 6, .26); board(b, 3.45, 1.9, .95, .4, "NEW ARRIVALS", [], "green");
     
     x = px(146, 2.6); b.box(metal("#2a2d30", .4), x - .14, x + .14, 2.72, B_, 1.15, 1.75); b.box(plain("#111214", .3), x - .11, x - .04, 2.68, 2.72, 1.25, 1.66); [b.box(metal("#c9ccd0", .3), x + .0 + i * .035, x + .025 + i * .035, 2.7, 2.72, 1.42 + j * .05, 1.455 + j * .05) for i in range(3) for j in range(4)]; b.box(paint("#24508f", .4), x - .17, x + .17, 2.8, B_, 1.8, 1.98); text(b, "PHONE", x, 2.79, 1.89, .085, plain("#ffffff"), "sans", .3, .001)
-    x0, x1 = px(205, 1.5), px(312, 1.5); counter(b, x0, x1, 1.55, .6, 1.02, wd, wood("#8a5f3c", .35), panel=.5); till(b, x1 - .3, 1.7, 1.02); goods(b, x0 + .1, x0 + .6, 1.75, 2.0, 1.02, "books", 3); board(b, px(250, B_), 2.3, 1.3, .6, "FREE LIBRARY CARDS", ["up to 150 items · fine-free"], "green")
+    x0, x1 = px(205, 1.5), px(312, 1.5); counter(b, x0, x1, 1.55, .6, 1.02, wd, wood("#8a5f3c", .35), panel=.5); till(b, x1 - .3, 1.7, 1.02); goods(b, x0 + .1, x0 + .6, 1.75, 2.0, 1.02, "books", 3); board(b, px(239, B_), 2.3, .88, .56, "LIBRARY CARDS", ["fine-free"], "green")
     [shelf(b, px(q, B_) - .48, px(q, B_) + .48, 0, 2.25, 6, .34, "books", wd, back=wood("#8a6a48"), seed=q) for q in (344, 400)]; b.box(gn, px(344, B_) - .48, px(400, B_) + .48, B_ - .35, B_ - .32, 2.28, 2.5); text(b, "FICTION", px(372, B_), B_ - .36, 2.39, .16, plain("#ffffff"), "sans", 1.2, .002)
     x0, x1 = px(434, B_), px(508, B_); shelf(b, x0, x1, .9, 2.2, 4, .22, "records", wd, back=wood("#8a6a48"), seed=6); b.box(paint("#c9742e", .5), x0, x1, B_ - .24, B_ - .21, 2.22, 2.42); text(b, "CDs · DVDs · VINYL", (x0 + x1) / 2, B_ - .25, 2.32, .1, plain("#ffffff"), "sans", .8, .002); b.box(wd, x0 + .05, x1 - .05, 2.2, 2.6, 0, .72); goods(b, x0 + .1, x1 - .1, 2.25, 2.55, .72, "records", 9)
     x = px(572, 1.7); rug(b, x, 1.75, 1.5, 1.2, "#3f8fc4", "#ffd23e", "#c9423a", True); shelf(b, px(526, B_), px(622, B_), 0, 1.15, 3, .32, "books", paint("#e8a33a", .5), seed=15); [b.ball(fabric(c), (x + d, 1.7, .17), .23, 16, (1, 1, .7)) for d, c in ((-.38, "#c9423a"), (.38, "#4a9a5a"))]; bunting(b, px(520, B_), px(630, B_), 2.75); text(b, "CHILDREN'S", px(574, B_), B_ - .02, 2.2, .2, plain("#c9423a"), "round", 1.2, .015); teddy(b, x, 1.95, .0); [picture(b, px(550 + i * 48, B_), 1.65, .42, .5, c, seed=i, frame="#ffffff") for i, c in enumerate(("#e8b0a0", "#a0cbe0"))]
-    x0, x1 = px(640, B_), px(716, B_); b.box(wood("#5d4230", .5), x0 - .05, x1 + .05, B_ - .05, B_, 0, 2.3); b.box(plain("#e9dcc0", .8), x0 + .06, x1 - .06, B_ - .055, B_ - .05, 1.1, 1.95); rr = random.Random(2); [b.tube(plain("#7a5a3a", .8), (rr.uniform(x0 + .1, x1 - .1), B_ - .06, rr.uniform(1.15, 1.9)), (rr.uniform(x0 + .1, x1 - .1), B_ - .06, rr.uniform(1.15, 1.9)), .004, n=4) for _ in range(12)]; text(b, "ELLIS W. LITTLE\nHISTORY ROOM", (x0 + x1) / 2, B_ - .06, 2.13, .11, plain("#f3e6cb"), "roman", .75, .002); table(b, (x0 + x1) / 2, 2.3, w=.8, d=.45, top=wood("#6b4630", .35)); goods(b, (x0 + x1) / 2 - .3, (x0 + x1) / 2 + .3, 2.2, 2.42, .74, "books", 4)
+    x0, x1 = px(640, B_), px(716, B_); b.box(wood("#5d4230", .5), x0 - .05, x1 + .05, B_ - .05, B_, 0, 2.3); b.box(plain("#e9dcc0", .8), x0 + .06, x1 - .06, B_ - .055, B_ - .05, 1.1, 1.95); rr = random.Random(2); [b.tube(plain("#7a5a3a", .8), (rr.uniform(x0 + .1, x1 - .1), B_ - .06, rr.uniform(1.15, 1.9)), (rr.uniform(x0 + .1, x1 - .1), B_ - .06, rr.uniform(1.15, 1.9)), .004, n=4) for _ in range(12)]; text(b, "ELLIS W. LITTLE\nHISTORY ROOM", (x0 + x1) / 2, B_ - .07, 2.13, .10, plain("#f3e6cb"), "sans", .75, .002); table(b, (x0 + x1) / 2, 2.3, w=.8, d=.45, top=wood("#6b4630", .35)); goods(b, (x0 + x1) / 2 - .3, (x0 + x1) / 2 + .3, 2.2, 2.42, .74, "books", 4)
     for i in range(3): x = px(742, 2.0) + i * .66; b.box(wd, x - .32, x + .32, 1.75, 2.3, .7, .74); [b.box(wd, a, a + .03, 1.75, 2.3, 0, 1.15) for a in (x - .32, x + .29)]; monitor(b, x, 2.12, .74); chair(b, x, 1.45, 2, "#8a6a48")
+    # Site photographs show the continuous lighting, piers and rear stair.
+    pier = stone("#c0ae91",(.42,.2))
+    for x in (-3.46,px(416,B_),4.32):
+        b.box(pier,x-.11,x+.11,2.35,2.62,0,3.2)
+    for x in (-2.55,0,2.55): panel_light(b,x,2.25,2.36,.16,3.2,33)
+    x=px(416,B_)
+    b.box(gn,x-.61,x+.61,2.23,2.32,2.53,2.77)
+    text(b,"LOWER LEVEL",x,2.215,2.65,.127,plain("#ffffff"),"sans",1.02,.004)
+    for i in range(7):
+        x=-4.86+i*.235; z=.18*(i+1)
+        b.box(wood("#936c48"),x,x+.24,1.98,2.89,0,z)
+        b.tube(metal("#424c4d"),(x,1.98,z),(x,1.98,z+.88),.016,n=8)
+    b.tube(wood("#75563f"),(-4.86,1.98,1.06),(-3.45,1.98,2.14),.038)
     bloom(b, -3.95, 2.3); sofa(b, -3.9, 1.3, 1.4, "#3f6b70"); [panel_light(b, q, .8, 1.5, .3, 3.2, 50) for q in (-3.3, -1.1, 1.1, 3.3)]; plant(b, 4.45, 2.6, 1.6); r.close()
 
 
@@ -261,22 +310,284 @@ def bloom(b, x, y):
     for i in range(26): a = x + rr.uniform(-.7, .6); z = rr.uniform(1.35, 2.7); c = plain(rr.choice(["#e9742e", "#d9435a", "#f0c03a", "#f4efe4", "#7a5ab0", "#4a9ac0"]), .25); [b.ball(c, (a + .055 * math.cos(t), B_ - .06, z + .055 * math.sin(t)), .042, 8, (1, .4, 1)) for t in np.arange(0, 6.2, 1.05)]; b.ball(plain("#f0d060", .4), (a, B_ - .085, z), .03, 8)
 
 
+# Waterloo Carnegie Library, historic first floor. Each view faces a different
+# wall as needed to expose the connected spaces in a side-scrolling scene.
+def historic_shell():
+    oak = wood("#64432b", .39, .14, 2)
+    r = Room("#e4d6b6", boards("#8a5434", .084), tin("#ede1c9"), hw=4.85,
+             h=3.5, wains=oak, wh=1.03, base="#422c1d")
+    return r, r.b, oak
+
+
+def historic_window(r, x):
+    window(r,x,1.14,.84,3.0,3,4,"#533324",rise=.55)
+    b=r.b; oak=wood("#51321e"); z=2.45
+    for i in range(18):
+        a=i*math.pi/18; c=a+math.pi/18
+        b.tube(oak,(x+.57*math.cos(a),B_-.025,z+.55*math.sin(a)),
+               (x+.57*math.cos(c),B_-.025,z+.55*math.sin(c)),.052,n=8)
+    for side in (-1,1):
+        u=x+side*.58
+        b.box(oak,u-.055,u+.055,B_-.08,B_,.8,2.46)
+    b.box(oak,x-.61,x+.61,B_-.08,B_,2.4,2.47)
+
+
+def historic_door(r, at, name):
+    door(r,at,frame="#462d20",leaf="#704529",glassy=False,label=name,lw=1.32,panels=True)
+
+
+def cards(b,x):
+    oak=wood("#794626"); brass=metal("#d9b164",.26)
+    b.box(oak,x-.39,x+.39,2.31,2.85,0,1.6)
+    for i in range(4):
+        for j in range(8):
+            u=x-.36+i*.184; z=.16+j*.176
+            b.box(wood("#9e6438"),u,u+.175,2.285,2.31,z,z+.165)
+            b.box(brass,u+.04,u+.135,2.269,2.285,z+.055,z+.112)
+            b.box(plain("#dbc49e"),u+.052,u+.124,2.26,2.27,z+.065,z+.102)
+
+
+def reading_desk(b,x,y,w):
+    table(b,x,y,w=w,d=.75,top=wood("#79482b",.34))
+    brass=metal("#bd9146",.26)
+    for d in (-.3*w,.3*w):
+        b.lathe(brass,x+d,y,[(.083,.74),(.068,.77),(.014,.79),(.016,1.06)],18)
+        b.along_x(plain("#15573a",.18,.8),[(y-.12,1.01),(y-.05,1.13),(y+.055,1.13),(y+.12,1.01)],x+d-.17,x+d+.17)
+        light(b,"POINT",(x+d,y,.98),5,"#ffe5b3",.06)
+        chair(b,x+d,y-.53,2,"#573622")
+        for i in (-1,1):
+            b.box(plain("#eee0c6"),x+d+.065*i-.06,x+d+.065*i+.06,y-.28,y-.09,.74,.755)
+
+
+@room("carnegieEntry", light=.66)
+def _():
+    r,b,oak=historic_shell()
+    door(r,84,frame="#4e3020",label="ALBERT ST",lw=1.14)
+    historic_door(r,390,"DELIVERY LOBBY")
+    historic_window(r,-3.85); historic_window(r,3.85)
+    for i in range(3):
+        depth=1.22+i*.34
+        b.box(stone("#d5c0a2"),-1.02,1.02,depth,2.91,0,.13*(i+1))
+        b.box(wood("#6b4128"),-1.05,1.05,depth-.025,depth+.33,.13*(i+1),.13*(i+1)+.03)
+    for side in (-1,1):
+        x=side*1.04
+        for i in range(8):
+            y=1.22+i*.21; z=.92+i*.061
+            b.tube(oak,(x,y,0),(x,y,z),.043,n=10)
+        b.tube(oak,(x,1.22,.92),(x,2.69,1.35),.055,n=10)
+        b.ball(metal("#bf9350",.29),(x,1.22,.99),.08,12)
+        sconce(b,side*1.04,2.72)
+    board(b,px(240,B_),1.92,.84,.94,"CARNEGIE",["LIBRARY","1905"],"wood")
+    board(b,px(690,B_),2,1.35,.97,"40 ALBERT ST",["WATERLOO"],"wood")
+    rug(b,0,.6,3.82,.93,"#892f2a","#bda067")
+    chandelier(b,0,1.21,2.71,.8,3.5)
+    r.close()
+
+
+@room("carnegieLobby", light=.69)
+def _():
+    r,b,oak = historic_shell()
+    historic_door(r,84,"READING ROOM"); historic_door(r,696,"CHILDREN")
+    for x in (-3.93,0,3.93): historic_window(r,x)
+    for x in (-1.86,-.66,.69,1.34):
+        shelf(b,x,x+.56,0,2.39,7,.3,"books",oak,back=wood("#422a1a"),seed=round(160+x*20))
+    for x in (-1.27,1.31): sconce(b,x,2.51)
+    cards(b,px(300,2.65))
+    # The closed stacks stood behind the curved service desk.
+    for i in range(22):
+        a=(i-11)*.098; c=a+.098
+        for z,h,rad,mat in ((0,.96,1.96,oak),(.05,.095,2.0,wood("#412817")),
+                            (.82,.05,2.0,wood("#a16a40")),(.96,.082,2.04,wood("#815131",.26))):
+            def pt(t,d): return (d*math.sin(t),3.02-d*math.cos(t))
+            poly=[pt(a,rad),pt(c,rad),pt(c,1.63),pt(a,1.63)]
+            b.poly(mat,[(x,y,z+h) for x,y in poly])
+            for u,v in zip(poly,poly[1:]+poly[:1]):
+                b.poly(mat,[(*u,z),(*v,z),(*v,z+h),(*u,z+h)])
+        x,y=pt(a,1.98)
+        b.tube(oak,(x,y,.13),(x,y,.84),.032,n=8)
+    for x in (-.41,.42):
+        b.lathe(metal("#b79148",.28),x,1.24,[(.09,1.04),(.03,1.1),(.02,1.26)],14)
+        b.ball(glow("#fff0bc",1.62),(x,1.24,1.34),.085,16)
+    chandelier(b,0,1.0,2.61,1.08,3.5)
+    rug(b,0,.28,4.2,1.15,"#7b3328","#c5a46b","#422c1c")
+    r.close()
+
+
+@room("carnegieStacks", light=.64)
+def _():
+    r,b,oak = historic_shell(); historic_door(r,390,"DELIVERY LOBBY")
+    for s in (-1,1):
+        historic_window(r,s*1.51)
+        for j in range(3):
+            u=s*(2.05+j*.98)
+            shelf(b,u-.45,u+.45,0,2.47,7,.32,"books",oak,y=1.24+.52*(2-j),back=wood("#44301e"),seed=55+s*(j+1))
+        shelf(b,s*.96-.32,s*.96+.32,0,1.44,4,.34,"books",oak,seed=55+s)
+        chandelier(b,s*1.46,.7,2.54,.84,3.5)
+    r.close()
+
+
+@room("carnegieKids", light=.85)
+def _():
+    r,b,oak=historic_shell()
+    historic_door(r,84,"DELIVERY LOBBY"); historic_door(r,700,"LIBRARIAN")
+    for x in (-3.9,-1.67,0,1.67,3.9): historic_window(r,x)
+    for i in range(3):
+        shelf(b,-2.14+i*1.43,-.76+i*1.43,0,1.06,3,.27,"books",oak,seed=22+i)
+    rug(b,.5,1.13,3.6,1.98,"#8a3a34","#d9c08a")
+    for x in (-1.85,.1):
+        table(b,x,1.38,.46,.54,oak)
+        for s in (-1,1): chair(b,x+s*.6,1.38,s+2,"#6b432d",k=.72)
+        for i in range(3): b.box(plain(K.GOODS[i]),x-.16,x+.08,1.26,1.51,.54+i*.03,.57+i*.03)
+    armchair(b,px(615,1.48),1.56,"#793435",.94,cushions=((0,"#d9b04a"),))
+    chandelier(b,-.96,1.05,2.58,.92,3.5); chandelier(b,1.52,1.05,2.58,.92,3.5)
+    r.close()
+
+
+@room("carnegieOffice", light=.78)
+def _():
+    r,b,oak=historic_shell(); historic_door(r,84,"CHILDREN")
+    historic_window(r,.3); historic_window(r,3.14)
+    cards(b,-1.52); shelf(b,1.24,2.52,0,2.39,6,.33,"books",oak,seed=17)
+    counter(b,-1.22,.93,1.21,.82,.77,oak,wood("#784628"),panel=.47)
+    typewriter(b,-.3,1.58,.77)
+    chair(b,-.16,2.38,0,"#492c1a"); chair(b,1.72,1.48,3,"#492c1a")
+    clock(b,-1.56,2.4); plant(b,3.36,1.95,1.55)
+    chandelier(b,0,1,2.68,1,3.5)
+    r.close()
+
+
+@room("carnegieReference", light=.74)
+def _():
+    r,b,oak=historic_shell(); historic_door(r,695,"READING ROOM")
+    for x in (-3.82,-.84,.84): historic_window(r,x)
+    for x in (-3.05,-2.27,3.53):
+        shelf(b,x,x+.76,0,2.42,7,.31,"books",oak,seed=round(80+x*10))
+    reading_desk(b,-.35,1.48,2.74)
+    cards(b,1.50)
+    chandelier(b,-.28,.8,2.58,.92,3.5)
+    r.close()
+
+
 @room("carnegie", light=.8)
 def _():
-    ok = wood("#6b4224", .4); r = Room("#d9c79a", boards("#7a4f30", .09), plaster("#efe4c8", .1), hw=4.8, h=3.3, wains=ok, wh=1.05, base="#4e2f1a"); b = r.b; door(r, 84, w=1.0, frame="#4e2f1a", label="ALBERT ST"); clock(b, -2.07, 2.6, r=.17); sconce(b, -.51, 1.95); x = px(182, 1.4); table(b, x, 1.45, w=1.35, d=.75, top=ok); [b.lathe(metal("#c9a24e", .2), x + d, 1.5, [(.08, .74), (.02, .77), (.02, 1.02)], 14) or b.along_x(plain("#1f7a4a", .1, .8), [(1.36, 1.03), (1.42, 1.13), (1.58, 1.13), (1.64, 1.03)], x + d - .17, x + d + .17) or light(b, "POINT", (x + d, 1.5, 1.0), 6, "#ffe0a0", .05) for d in (-.36, .36)]; chair(b, x - .35, .98, 2, "#4e2f1a"); chair(b, x + .35, .98, 2, "#4e2f1a"); goods(b, x - .1, x + .14, 1.4, 1.66, .74, "books", 3)
-    x0, x1 = px(262, B_), px(342, B_); b.box(ok, x0, x1, B_ - .42, B_, 0, 1.75); [(b.box(wood("#8a5a34", .4), x0 + .05 + i * .19, x0 + .22 + i * .19, B_ - .44, B_ - .42, .3 + j * .17, .44 + j * .17), b.box(metal("#c9a24e", .25), x0 + .1 + i * .19, x0 + .17 + i * .19, B_ - .452, B_ - .44, .37 + j * .17, .41 + j * .17)) for i in range(int((x1 - x0 - .08) / .19)) for j in range(8)]; text(b, "CARD CATALOGUE", (x0 + x1) / 2, B_ - .02, 1.95, .12, metal("#7a5a2a", .3), "roman", 1.0, .008); b.lathe(metal("#c9a24e", .3), (x0 + x1) / 2, B_ - .2, [(.12, 1.75), (.02, 1.8), (.1, 1.95), (0, 2.05)], 16)
+    ok = wood("#6b4224", .4); r = Room("#d9c79a", boards("#7a4f30", .09), plaster("#efe4c8", .1), hw=4.8, h=3.3, wains=ok, wh=1.05, base="#4e2f1a"); b = r.b;
+    historic_door(r,84,"DELIVERY LOBBY"); historic_door(r,700,"REFERENCE")
+    historic_window(r,-3.98); historic_window(r,3.91)
+    reading_desk(b,-1.44,1.57,2.16)
+    for x in (-3.02,-1.94,-.88): chandelier(b,x,1.38,2.58,.52,3.3)
+    chandelier(b,1.58,1.05,2.58,.85,3.3)
+    table(b,px(142,1.05),1.05,.3,stuff=[(candle,0,0)])
+    for x,t in ((98,1),(187,3)): chair(b,px(x,1.05),1.05,t,"#593922")
+    for x in (-1.82,1.08):
+        shelf(b,x,x+.89,0,2.09,6,.34,"books",ok,seed=round(x*10))
     # the stained glass
     x = px(422, B_); r.hole(x - .55, x + .55, .95, 2.75, .55); fr = ok; o = K.arch_top(x - .55, x + .55, 2.2, .55, 20); [b.poly(ok, [K.top_y((x + (p[0] - x) * 1.16, 2.2 + (p[1] - 2.2) * 1.16), B_ - .05), K.top_y((x + (q[0] - x) * 1.16, 2.2 + (q[1] - 2.2) * 1.16), B_ - .05), K.top_y(q, B_ - .05), K.top_y(p, B_ - .05)]) for p, q in zip(o, o[1:])]; [b.box(ok, a, c, B_ - .05, B_, .9, 2.2) for a, c in ((x - .64, x - .55), (x + .55, x + .64))]; b.box(ok, x - .7, x + .7, B_ - .1, B_, .85, .95); rr = random.Random(5); cols = ["#c9302a", "#e0a02a", "#2f5ab0", "#2f8a5a", "#7a3f9a", "#3f9ac0", "#e9c86a"]
     for i in range(8):
         for j in range(13):
             a, c = x - .55 + i * .1375, x - .55 + (i + 1) * .1375; z0, z1 = .95 + j * .1385, .95 + (j + 1) * .1385; mx = (a + c) / 2 - x; zt = 2.2 + .55 * math.sqrt(max(0, 1 - (mx / .55) ** 2))
             if z1 < zt + .02: d = ((mx) ** 2 + ((z0 + z1) / 2 - 1.75) ** 2) ** .5; b.box(glow(cols[int(d * 14) % 7] if d < .5 else rr.choice(cols), 1.9), a + .006, c - .006, B_ + .1, B_ + .11, z0 + .006, z1 - .006)
-    b.box(plain("#17181a"), x - .55, x + .55, B_ + .112, B_ + .12, .95, 2.75); light(b, "AREA", (x, B_ - .25, 1.8), 26, "#ffd9a0", 1.0, (90, 0, 0)); board(b, px(520, B_), 1.95, .78, 1.25, "HONOUR ROLL", ["IN MEMORIAM", "1914 - 1918", "", "* * *"], "wood", tc="#ffd98a", face="roman"); x = px(612, 1.6); armchair(b, x, 1.7, "#7a2f33", cushions=((0, "#d9b04a"),)); shelf(b, px(570, B_), px(660, B_), 0, 1.0, 2, .3, "books", ok, seed=8); rug(b, x, 1.2, 1.6, 1.0, "#7a2f33", "#d9b06a", "#4a1f22"); text(b, "STORY HOUR · EST. 1922", x + .02, B_ - .02, 1.75, .1, plain("#5a3a22"), "roman", 1.2, .006); board(b, px(690, B_), 2.15, .8, .95, "40 ALBERT ST TODAY", ["Habitat for Humanity", "Canada head office", "since 1990"], "blue"); window(r, px(778, B_), 1.15, .95, 2.6, 2, 3, "#efe6d2", "#4a6a4a"); [shelf(b, a, a + 1.1, 0, 2.5, 6, .34, "books", ok, back=wood("#4e2f1a"), seed=int(a * 9) + 90) for a in (-4.7,)]; shelf(b, 4.05, 4.75, 0, 2.5, 6, .34, "books", ok, back=wood("#4e2f1a"), seed=31); chandelier(b, -1.2, .9, 2.55, .9, 3.3); chandelier(b, 1.6, .9, 2.55, .9, 3.3); table(b, -3.05, 1.05, .3, stuff=[(candle, 0, 0)]); chair(b, -3.6, 1.05, 1); chair(b, -2.5, 1.05, 3); r.close()
+    b.box(plain("#17181a"), x - .55, x + .55, B_ + .112, B_ + .12, .95, 2.75); light(b, "AREA", (x, B_ - .25, 1.8), 26, "#ffd9a0", 1.0, (90, 0, 0))
+    x=px(558,B_)
+    b.box(ok,x-.405,x+.405,2.27,2.42,1.24,2.36)
+    b.box(plain("#483223"),x-.36,x+.36,2.25,2.27,1.29,2.3)
+    for z,words in ((2.07,"HONOUR ROLL"),(1.79,"IN MEMORIAM"),(1.51,"1914 - 1918")):
+        text(b,words,x,2.238,z,.094,plain("#f8e0a8"),"sans",.655,.005)
+    r.close()
+
+
+
+# Public room layouts and furniture follow the sources in SOURCES.md.
+@room("cityAtrium", light=.94, warm="#fff8ee")
+def _():
+    r = Room("#f2ece0", tiles("#beb5a6", None, .56), hw=5.4, h=5.6, back=brick("#bd906a","#a0795e"))
+    b = r.b; rail = metal("#344446", .48); oak = wood("#825539")
+    door(r, 84, w=1.25, frame=rail, label="CITY CENTRE", lw=1.42)
+    window(r,-3.92,1.3,.25,4.88,3,5,"#344446")
+    window(r,3.86,1.72,.25,4.88,4,5,"#344446")
+    # Upper landing and the open stair crossing the atrium.
+    for i in range(16):
+        u = 3.87 - .19*i; z = .166*(i+1)
+        b.box(stone("#dad1bd"),u-.19,u+.015,1.56,2.56,z-.16,z)
+        b.tube(rail,(u,1.56,z),(u,1.56,z+.91),.017,n=8)
+    b.tube(rail,(3.87,1.56,1.076),(.83,1.56,3.732),.034,n=10)
+    b.box(stone("#d7cdb9"),-3.25,.83,1.56,2.91,2.5,2.66)
+    for x in np.arange(-3.2,.83,.14): b.tube(rail,(x,1.56,2.66),(x,1.56,3.73),.014,n=6)
+    b.tube(rail,(-3.25,1.56,3.73),(.83,1.56,3.73),.032,n=10)
+    for x in (-3.26,-.48,4.26):
+        b.box(stone("#ede7d8"),x-.115,x+.115,1.77,2.18,0,5.6)
+    counter(b,-2.05,-.67,1.23,.66,1.03,oak,stone("#383c3c"),panel=.42)
+    monitor(b,-1.52,1.6,1.03)
+    board(b,-1.45,1.86,1.48,.8,"CITY HALL",["SERVICE COUNTERS"],"blue")
+    x = px(421,B_)
+    b.box(rail,x-.68,x+.68,2.68,2.91,0,2.35)
+    for i in (-1,1):
+        u=x+i*.305
+        b.box(metal("#aba9a4",.46,.5),u-.296,u+.296,2.65,2.68,0,2.24)
+    b.box(rail,x-.69,x+.69,2.54,2.67,2.25,2.49)
+    text(b,"3   COUNCIL CHAMBERS",x,2.53,2.37,.103,glow("#fff3d4",.8),"sans",1.26,.004)
+    plant(b,-3.65,1.55,1.67); plant(b,3.4,1.2,1.05)
+    for x in (-3.6,-1.4,1.4,3.6): panel_light(b,x,.7,1.3,.45,4.1,85)
+    r.close()
+
+
+def meeting_screen(b, x, title):
+    b.box(metal("#202528"), x-1.06,x+1.06,B_-.1,B_,1.23,2.5)
+    b.box(glow("#284d59",.86),x-1.02,x+1.02,B_-.11,B_-.1,1.27,2.46)
+    text(b,title,x,B_-.12,1.98,.19,glow("#faf4eb",1.3),"sans",1.8,.003)
+    text(b,"Waterloo Public Library",x,B_-.12,1.68,.092,glow("#9dded7",1),"sans",1.65,.002)
+
+
+@room("libraryBoard", light=.78, warm="#fff8f1")
+def _():
+    r = Room("#e7e3d9",fabric("#544f4d"),panels_ceiling(),base="#55504b")
+    b=r.b
+    door(r,84,frame="#634632",leaf="#986d4a",glassy=False,label="MAIN LEVEL",lw=1.1)
+    door(r,695,frame="#634632",leaf="#986d4a",glassy=False,label="AUDITORIUM",lw=1.2)
+    meeting_screen(b,0,"BOARD ROOM")
+    table(b,0,1.36,w=3.26,d=1.12,top=wood("#a97750",.38,.22))
+    for i in range(5):
+        for y,t in ((.49,2),(2.2,0)):
+            chair(b,(i-2)*.635,y,t,"#45494b","#33414a",style="metal")
+    for i in (-1,1): chair(b,i*1.97,1.36,2+i,"#45494b","#33414a",style="metal")
+    for x in (-2.9,0,2.9): panel_light(b,x,1,1.5,.32,p=55)
+    clock(b,1.75,2.22)
+    r.close()
+
+
+@room("libraryHall", light=.8, warm="#fff8f1")
+def _():
+    r = Room("#e6e2d7",fabric("#585454"),panels_ceiling(),hw=5.5,h=3.35,base="#55504b")
+    b=r.b
+    door(r,84,frame="#634632",leaf="#986d4a",glassy=False,label="MAIN LEVEL",lw=1.1)
+    door(r,695,frame="#634632",leaf="#986d4a",glassy=False,label="BOARD ROOM",lw=1.16)
+    meeting_screen(b,0,"AUDITORIUM")
+    # A workshop setup. The centre aisle stays clear of the screen.
+    for y in (1.9,.73):
+        for x in (-3.18,-1.29,1.29,3.18):
+            table(b,x,y,w=1.58,d=.59,top=plain("#ccc2a5"))
+            for dx in (-.48,0,.48): chair(b,x+dx,y-.44,2,"#484c4d","#394958",k=.86,style="metal")
+    for x in (-3.6,-1.2,1.2,3.6): panel_light(b,x,1,1.65,.35,3.35,62)
+    r.close()
+
+
+@room("libraryStudy", light=.78)
+def _():
+    r = Room("#edece8",fabric("#706c61"),panels_ceiling(),base="#5a5750")
+    b=r.b; metalwork = metal("#43474a")
+    door(r,84,frame=metalwork,label="LIBRARY")
+    window(r,.85,5.72,.34,2.62,5,2,"#4c5053")
+    table(b,-.97,1.38,w=1.49,d=.92,top=plain("#f5f3ee"))
+    for x in (-1.38,-.57):
+        for y,t in ((.62,2),(2.13,0)): chair(b,x,y,t,"#858585","#f1b829",style="metal")
+    for x in (.85,2.35): armchair(b,x,1.92,"#676965",.92)
+    table(b,1.60,1.74,.27,.53,plain("#e2d6c9"))
+    for x in (-3,0,3): panel_light(b,x,1.15,1.36,.28,p=52)
+    r.close()
 
 
 @room("cityhall", light=.85)
 def _():
-    ok = wood("#8a5f3c", .45, .5, 2); r = Room("#b98f62", fabric("#7a3a3a"), panels_ceiling(), hw=5.0, h=3.3, wains=ok, wh=2.2, base="#5d3f28"); b = r.b; door(r, 84, w=1.05, frame="#5d3f28", label="REGINA ST"); board(b, px(152, B_) + .06, 1.85, .74, .8, "SERVICE COUNTERS", ["Mon - Fri", "8:30 - 4:30", "519-886-1550"], "white"); x = px(196, 1.5); b.box(ok, x - .3, x + .3, 1.45, 1.85, 0, 1.1); b.along_x(wood("#6b4630", .35), [(1.36, 1.1), (1.9, 1.24), (1.9, 1.29), (1.36, 1.15)], x - .36, x + .36); b.tube(metal("#1c1d1f", .3), (x, 1.75, 1.22), (x, 1.5, 1.5), .008, n=6); b.ball(plain("#17181a"), (x, 1.49, 1.51), .025, 8); b.tube(metal("#c9a24e", .25), (x, 1.44, .7), (x, 1.45, .7), .15, n=28)
+    ok = wood("#8a5f3c", .45, .5, 2); r = Room("#b98f62", fabric("#7a3a3a"), panels_ceiling(), hw=5.0, h=3.3, wains=ok, wh=2.2, base="#5d3f28"); b = r.b; door(r, 84, w=1.05, frame="#5d3f28", label="ATRIUM", glassy=False, leaf="#855836"); board(b, px(152, B_) + .06, 1.85, .74, .8, "SERVICE COUNTERS", ["Mon - Fri", "8:30 - 4:30", "519-886-1550"], "white"); x = px(196, 1.5); b.box(ok, x - .3, x + .3, 1.45, 1.85, 0, 1.1); b.along_x(wood("#6b4630", .35), [(1.36, 1.1), (1.9, 1.24), (1.9, 1.29), (1.36, 1.15)], x - .36, x + .36); b.tube(metal("#1c1d1f", .3), (x, 1.75, 1.22), (x, 1.5, 1.5), .008, n=6); b.ball(plain("#17181a"), (x, 1.49, 1.51), .025, 8); b.tube(metal("#c9a24e", .25), (x, 1.44, .7), (x, 1.45, .7), .15, n=28)
     flagstand(b, px(262, 2.5), 2.6, "ca"); flagstand(b, px(556, 2.5), 2.6, "on"); b.box(wood("#6b4630", .4, .14, 0), px(290, 1.9), px(530, 1.9), 1.75, B_, 0, .2); x0, x1 = px(305, 2.0), px(520, 2.0); cx = (x0 + x1) / 2
     n = 14
     for i in range(n): a, c = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n; f = lambda q: 1.95 - .28 * (1 - ((q - cx) / (x1 - x0) * 2) ** 2); b.poly(ok, [(a, f(a), .2), (c, f(c), .2), (c, f(c), .98), (a, f(a), .98)], True); b.poly(wood("#4e3322", .3), [(a, f(a) - .04, .98), (c, f(c) - .04, .98), (c, f(c) + .5, .98), (a, f(a) + .5, .98)]); b.poly(wood("#4e3322", .3), [(a, f(a) - .04, .93), (c, f(c) - .04, .93), (c, f(c) - .04, .98), (a, f(a) - .04, .98)])
@@ -678,6 +989,9 @@ def dart(b, x, z, r=.24): [b.tube(plain(c, .7), (x, B_ - .05 - .002 * i, z), (x,
 def _():
     wd = wood("#5a3322", .42, .14, 2); r = Room("#7a2f26", boards("#6b4630", .12), hw=4.7, wains=wd, wh=1.15, base="#33201a"); b = r.b; door(r, 84, frame="#24282a", label="KING ST N"); st = metal("#c9ccd0", .22); x = px(170, 2.0); counter(b, x - .62, x + .62, 1.7, .5, 1.0, wd, st); [b.lathe(st, x - .28 + k * .4, 1.95, [(.05, 1.0), (.17, 1.06), (.18, 1.12), (.165, 1.12)], 22) or [b.ball(plain(["#b3501f", "#8a3a18", "#c9702e"][q % 3], .35), (x - .28 + k * .4 + .1 * math.cos(q * 1.3), 1.95 + .08 * math.sin(q * 1.3), 1.11 + (q % 2) * .03), .042, 8, (1.4, .8, .8)) for q in range(7)] for k in range(2)]; b.box(plain("#1d1a18"), x - .6, x + .6, B_ - .02, B_, 1.35, 2.0); b.box(glow("#ffd9a0", .9), x - .56, x + .56, B_ - .03, B_ - .02, 1.4, 1.95); board(b, x, 2.4, 1.25, .5, "FAMOUS WINGS", ["from $15.99 · since 1981"], "red")
     x = px(292, B_); b.box(wood("#4a2c1c"), x - .5, x + .5, B_ - .05, B_, 1.3, 2.62); text(b, "THE 12 SAUCES", x, B_ - .06, 2.5, .11, plain("#ffd166"), "slab", .9, .002); cs = ["#c9302a", "#e07a2a", "#8a3a18", "#e0b03a", "#5a2a18", "#d9502a", "#a84a1f", "#f0d9a0", "#7a1f1a", "#c98a2a", "#3f6b2a", "#b3401f"]; [b.lathe(plain(cs[i], .3), x - .36 + (i % 4) * .24, B_ - .13, [(0, z), (.05, z), (.055, z + .16), (.025, z + .2), (.025, z + .23), (0, z + .23)], 14) for i in range(12) for z in (1.42 + (i // 4) * .33,)]; [b.box(wood("#6b4630"), x - .48, x + .48, B_ - .22, B_ - .04, 1.4 + k * .33, 1.42 + k * .33) for k in range(3)]; booth(b, px(362, 1.6), 1.7, 1.1, "#7a2a24", "#4a2c1c"); [b.lathe(plain("#7a4a2a", .6), px(362, 1.6) + .05, 1.88, [(.06, .74), (.13, .8), (.125, .8)], 18), [b.ball(plain("#b3501f", .35), (px(362, 1.6) + .05 + .06 * math.cos(q), 1.88 + .05 * math.sin(q), .81), .035, 8, (1.4, .8, .8)) for q in range(6)]]
+    neon(b,"Morty's",px(654,B_),2.79,.24,"#ff6355","script",w=1.12,k=3.4,p=6)
+    for u in (px(594,B_),px(717,B_)):
+        sconce(b,u,2.26,c="#8e673f",p=9)
     [tv(b, px(q, B_), 2.52, .85, c=c, c2=c2, label=t) for q, c, c2, t in ((408, "#8ac0e0", "#dfe9f2", "GAME"), (490, "#5a9a4a", "#3f7a3a", "GAME"))]; x0, x1 = px(412, 1.7), px(545, 1.7); counter(b, x0, x1, 1.75, .55, 1.08, wd, wood("#8a5a34", .25), foot=True); taps(b, px(448, 1.9), px(510, 1.9), 2.0, 1.08, 4); [stool(b, px(q, 1.2), 1.25, .74, "#7a2a24") for q in (425, 475, 525)]; [jersey(b, px(q, B_), 1.85, c, n) for q, c, n in ((420, "#2f4a9a", "99"), (478, "#c9302a", "12"), (532, "#f4f1e8", "7"))]; x = px(592, 1.5); table(b, x, 1.5, .34, stuff=[(plate, -.1, 0), (cup, .15, .06)]); b.lathe(plain("#8a2a1a", .4), x - .1, 1.5, [(0, .8), (.07, .8)], 14); chair(b, x - .5, 1.55, 1, "#4a2c1c"); chair(b, x + .5, 1.55, 3, "#4a2c1c"); board(b, px(655, B_), 2.05, .95, 1.1, "EAT-IN SPECIALS", [("MON & THU", "wings"), ("TUE", "nachos"), ("WED", "foot-long"), ("SUN", "burgers")], "chalk"); window(r, px(748, B_), 1.2, .85, 2.35, 2, 2, "#24282a"); neon(b, "DRAFT", -3.75, 2.45, .24, "#ff5a3a", "tall", w=.9, k=5); booth(b, -3.8, 1.7, 1.4, "#7a2a24", "#4a2c1c"); [pendant(b, q, 1.2, 2.3, "dome", "#1f3d2f") for q in (-3.8, -1.9, -.4, .8, 2.2)]; r.close()
 
 
@@ -986,4 +1300,4 @@ if __name__ == "__main__":
     else:
         from PIL import Image
         os.makedirs(OUT, exist_ok=True)
-        for n in a or [*ROOMS, *EXTRA]: kw = build(n); t = os.path.join(OUT, f"_{n}.png"); RK.render(t, 1.25, 14, kw.get("exposure", .25)); Image.open(t).save(os.path.join(OUT, n + ".webp"), "WEBP", quality=80, method=6, alpha_quality=80); os.remove(t); print("room", n, flush=True)
+        for n in a or [*ROOMS, *EXTRA]: kw = build(n); t = os.path.join(OUT, f"_{n}.png"); RK.render(t, 1.25, 28, kw.get("exposure", .25)); Image.open(t).save(os.path.join(OUT, n + ".webp"), "WEBP", quality=87, method=4, alpha_quality=90); os.remove(t); print("room", n, flush=True)

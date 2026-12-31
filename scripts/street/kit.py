@@ -157,12 +157,27 @@ def cached(key, fn):
 
 
 # ---------------------------------------------------------------- materials
+def masonry(s, col, wear):
+    """Rain streaks, mineral bloom and splashback, continuous across wall sections."""
+    z = s.n("SeparateXYZ", _0=s.n("NewGeometry").outputs["Position"]).outputs[2]
+    damp = s.n("MapRange", Value=z, From_Min=.04, From_Max=.85, To_Min=1., To_Max=0.).outputs[0]
+    wash = s.noise(1.6, 5, .62, stretch=(3., 3., .32))
+    grime = s.ramp(wash, [(.28, "#675749"), (.5, "#e2d8cd"), (.63, "#ffffff")])
+    col = s.mix(.15 + .38 * wear, col, grime, "MULTIPLY")
+    col = s.mix(s.math("MULTIPLY", damp, .72), col, lin("#68594a"), "MULTIPLY")
+    grain = s.ramp(s.noise(14, 4), [(.33, "#756257"), (.59, "#ffffff")])
+    return s.mix(.25, col, grain, "MULTIPLY")
+
+
 def brick(c1="#8f4a35", c2="#6d3526", mortar="#a89a88", w=0.24, h=0.082, wear=0.5, painted=False):
     def f(name):
         s = Nodes(name)
         v = s.flat()
-        b = s.n("TexBrick", Vector=v, Color1=lin(c1), Color2=lin(c2), Mortar=lin(mortar), Scale=1.0, Mortar_Size=0.0075,
-                Mortar_Smooth=0.35, Bias=-0.1, Brick_Width=w, Row_Height=h)
+        # Slightly irregular bed joints keep long walls from reading like a grid.
+        chip = s.math("MULTIPLY", s.math("SUBTRACT", s.noise(10, 3), .5), .024)
+        v = s.n("VectorMath", {"operation": "ADD"}, _0=v, _1=s.n("CombineXYZ", _0=chip, _1=chip).outputs[0]).outputs[0]
+        b = s.n("TexBrick", Vector=v, Color1=lin(shade(c1, 1.13)), Color2=lin(shade(c2, .75)), Mortar=lin(mortar), Scale=1.0, Mortar_Size=0.006,
+                Mortar_Smooth=0.68, Bias=0.0, Brick_Width=w, Row_Height=h)
         big = s.noise(0.7, 6, 0.65)
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", big, 0.35), wear * 1.1, True), b.outputs[0], lin(shade(c2, 0.55)))
         streak = s.noise(2.2, 5, 0.6, stretch=(2.6, 2.6, 0.16))
@@ -171,7 +186,7 @@ def brick(c1="#8f4a35", c2="#6d3526", mortar="#a89a88", w=0.24, h=0.082, wear=0.
         col = s.mix(0.22, col, s.ramp(fine, [(0.3, "#5a4a40"), (0.7, "#ffffff")]), "MULTIPLY")
         if not painted: col = s.n("HueSaturation", Saturation=0.84, Value=0.97, Color=col).outputs[0]
         h1 = s.math("SUBTRACT", s.math("MULTIPLY", fine, 0.35), b.outputs[1])
-        return s.out(s.pbr(col, 0.88 if not painted else 0.6, s.bump(h1, 0.55, 0.012), spec=0.25))
+        return s.out(s.pbr(masonry(s, col, wear), 0.82 if not painted else 0.6, s.bump(h1, 0.74, 0.016), spec=0.3))
     return cached(("brick", c1, c2, mortar, w, h, wear, painted), f)
 
 
@@ -184,7 +199,7 @@ def stone(c="#b9ad98", block=(0.62, 0.3), rough=0.85, joint=0.007, wear=0.5):
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", n2, 0.45), 1.6 * wear, True), b.outputs[0], lin(shade(c, 0.42)))
         col = s.mix(0.4, col, s.ramp(n1, [(0.3, "#8d8478"), (0.7, "#ffffff")]), "MULTIPLY")
         h1 = s.math("SUBTRACT", s.math("MULTIPLY", n1, 0.6), b.outputs[1])
-        return s.out(s.pbr(col, rough, s.bump(h1, 0.4, 0.014), spec=0.3))
+        return s.out(s.pbr(masonry(s, col, wear), rough, s.bump(h1, 0.55, 0.02), spec=0.3))
     return cached(("stone", c, block, joint, wear), f)
 
 
@@ -194,7 +209,7 @@ def plaster(c="#d8d0c0", wear=0.4, rough=0.85):
         n1 = s.noise(1.1, 7, 0.65); n2 = s.noise(1.6, 5, 0.6, stretch=(2, 2, 0.14)); n3 = s.noise(40, 3)
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", n1, 0.42), 0.9 * wear, True), lin(c), lin(shade(c, 0.62)))
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", n2, 0.5), 1.6 * wear, True), col, lin(shade(c, 0.45)))
-        return s.out(s.pbr(col, rough, s.bump(n3, 0.15, 0.006), spec=0.25))
+        return s.out(s.pbr(masonry(s, col, wear), rough, s.bump(n3, 0.32, 0.012), spec=0.25))
     return cached(("plaster", c, wear, rough), f)
 
 
@@ -230,11 +245,12 @@ def shingle(c="#4b4a4e", w=0.28, h=0.15):
         g = s.n("SeparateXYZ", _0=s.n("NewGeometry").outputs["Position"])
         run = s.math("ADD", s.math("MULTIPLY", g.outputs[2], 1.25), s.math("MULTIPLY", g.outputs[1], 0.35))
         v = s.n("CombineXYZ", _0=s.math("ADD", g.outputs[0], s.math("MULTIPLY", g.outputs[1], 0.21)), _1=run).outputs[0]
-        b = s.n("TexBrick", Vector=v, Color1=lin(shade(c, 1.3)), Color2=lin(shade(c, 0.72)), Mortar=lin(shade(c, 0.22)),
-                Scale=1.0, Mortar_Size=0.011, Mortar_Smooth=0.5, Brick_Width=w, Row_Height=h)
+        b = s.n("TexBrick", Vector=v, Color1=lin(shade(c, 1.13)), Color2=lin(shade(c, 0.68)), Mortar=lin(shade(c, 0.38)),
+                Scale=1.0, Mortar_Size=0.007, Mortar_Smooth=0.6, Brick_Width=w, Row_Height=h)
         n1 = s.noise(1.0, 6, 0.6); n2 = s.noise(60, 2)
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", n1, 0.4), 0.9, True), b.outputs[0], lin(shade(c, 0.6)))
         col = s.mix(0.35, col, s.ramp(n2, [(0.35, "#6a6a6a"), (0.65, "#ffffff")]), "MULTIPLY")
+        col = s.mix(.6, col, s.ramp(s.noise(3, 5, stretch=(1, .25, .25)), [(.31, "#61574f"), (.62, "#ffffff")]), "MULTIPLY")
         return s.out(s.pbr(col, 0.92, s.bump(s.math("SUBTRACT", s.math("MULTIPLY", n2, 0.3), b.outputs[1]), 0.7, 0.02), spec=0.2), lo=0.2, hi=0.5)
     return cached(("shingle", c, w, h), f)
 
@@ -301,10 +317,10 @@ def cloth(c="#b8402f", c2=None, stripe=0.28, axis=0):
 def glass(tint="#dfe9ea", reflect=0.24):
     def f(name):
         s = Nodes(name)
-        wob = s.bump(s.noise(0.9, 1, 0.4), 0.02, 0.03)
+        wob = s.bump(s.noise(1.4, 1, 0.4), 0.13, 0.026)
         fres = s.n("Fresnel", IOR=1.5)
-        fac = s.math("ADD", reflect, fres.outputs[0], True)
-        gl = s.n("BsdfGlossy", Color=(0.74, 0.86, 1, 1), Roughness=0.015, Normal=wob)
+        fac = s.math("ADD", reflect * (.85 if NIGHT else 1.32), fres.outputs[0], True)
+        gl = s.n("BsdfGlossy", Color=(0.64, 0.82, 1, 1), Roughness=0.032, Normal=wob)
         tr = s.n("BsdfTransparent", Color=lin(tint))
         # shadow rays pass, so sunlight reaches the rooms behind the panes
         lp = s.n("LightPath")
@@ -346,13 +362,16 @@ def asphalt():
     def f(name):
         s = Nodes(name)
         n1 = s.noise(0.5, 7, 0.6); n2 = s.noise(90, 2, 0.6); n3 = s.noise(1.2, 8, 0.7, stretch=(0.12, 1.2, 1))
-        col = s.ramp(n1, [(0.3, "#34363a"), (0.7, "#4c4d50")])
+        col = s.ramp(n1, [(0.32, "#232328"), (0.65, "#62605d")])
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", n3, 0.5), 1.2, True), col, lin("#232428"))
         col = s.mix(0.5, col, s.ramp(n2, [(0.35, "#666666"), (0.62, "#ffffff")]), "MULTIPLY")
         cr = s.n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=s.n("NewGeometry").outputs["Position"], Scale=0.42, Randomness=1.0)
         crack = s.math("LESS_THAN", s.math("ADD", cr.outputs[0], s.math("MULTIPLY", s.noise(5, 4), 0.02)), 0.0135)
-        col = s.mix(s.math("MULTIPLY", crack, 0.55), col, lin("#17181a"))
-        return s.out(s.pbr(col, 0.9, s.bump(n2, 0.35, 0.01), spec=0.3), patch=0.16)
+        aggregate = s.noise(26, 3, .62, stretch=(1, .35, 1))
+        col = s.mix(.74, col, s.ramp(aggregate, [(.4, "#39383a"), (.57, "#ffffff")]), "MULTIPLY")
+        col = s.mix(s.math("MULTIPLY", crack, 0.83), col, lin("#131214"))
+        sheen = s.n("MapRange", Value=n3, From_Min=.32, From_Max=.66, To_Min=.82, To_Max=.35).outputs[0]
+        return s.out(s.pbr(col, sheen, s.bump(aggregate, 0.48, 0.025), spec=0.38), patch=0.16)
     return cached("asphalt", f)
 
 
@@ -366,7 +385,8 @@ def pavers(c="#a39685", size=(1.5, 1.5), offset=0.0, joint=0.012, tone=0.12, pat
         n1 = s.noise(0.9, 8, 0.7); n2 = s.noise(45, 3); n3 = s.noise(3.5, 6, 0.7)
         col = s.mix(s.math("MULTIPLY", s.math("SUBTRACT", n1, 0.42), 1.1, True), b.outputs[0], lin(shade(c, 0.58)))
         col = s.mix(s.math("MULTIPLY", s.math("GREATER_THAN", n3, 0.67), 0.25), col, lin(shade(c, 0.4)))
-        col = s.mix(0.25, col, s.ramp(n2, [(0.3, "#777777"), (0.7, "#ffffff")]), "MULTIPLY")
+        col = s.mix(.36, col, s.ramp(s.noise(14, 3, stretch=(1, .3, 1)), [(.35, "#625547"), (.62, "#ffffff")]), "MULTIPLY")
+        col = s.mix(.48, col, s.ramp(n1, [(.34, "#8c8275"), (.62, "#ffffff")]), "MULTIPLY")
         h1 = s.math("SUBTRACT", s.math("MULTIPLY", n2, 0.25), b.outputs[1])
         return s.out(s.pbr(col, 0.85, s.bump(h1, 0.4, 0.012), spec=0.3), patch=patch)
     return cached(("pavers", c, size, offset, joint, tone, patch), f)
@@ -597,6 +617,8 @@ def room(b, x0, x1, z0, z1, y, lit, deep=1.4, tone="#4c453d"):
     if kind < 0.42:
         dz = h * R.uniform(0.18, 0.62)
         b.box(cl, x0, x1, y + .05, y + .07, z1 - dz, z1)
+        for z in np.arange(z1 - dz, z1, .047):
+            b.box(cl, x0, x1, y + .024, y + .05, z, z + .012)
     elif kind < 0.82:
         for a, c in ((x0, x0 + w * .24), (x1 - w * .24, x1)):
             n = 5
@@ -610,6 +632,11 @@ def room(b, x0, x1, z0, z1, y, lit, deep=1.4, tone="#4c453d"):
 
 def sash(b, x0, x1, z0, z1, y, frame, rise=0.0, cols=1, rows=2, lit=None, sill=None, t=0.055, meet=True, deep=1.4):
     """a window set back in its opening: frame, glazing bars, wavy glass, a room behind"""
+    # Projecting stops and a sloping bottom rail catch a thin line of sunlight.
+    for x in (x0, x1 - t * .52):
+        bar(b, frame, x, x + t * .52, z0, z1 - rise, y - .05, .036)
+    b.along_x(frame, [(y-.126,z0), (y-.04,z0), (y-.04,z0+.056), (y-.126,z0+.03)], x0, x1)
+    if not rise: bar(b, frame, x0, x1, z1-.034, z1, y - .05, .052)
     bar(b, frame, x0, x0 + t, z0, z1 - rise, y); bar(b, frame, x1 - t, x1, z0, z1 - rise, y)
     bar(b, frame, x0, x1, z0, z0 + t * 1.3, y)
     if rise:
@@ -715,7 +742,15 @@ def shop_room(b, x0, x1, z1, y, wallc="#cbb796", floorc="#8a6a4a", deep=3.6, sty
             cx = x0 + .7 + i * 1.5
             if cx > x1 - .4: break
             b.tube(dk, (cx, y + .8, 0), (cx, y + .8, .72), .03, n=8); b.lathe(lt, cx, y + .8, [(.02, .76), (.34, .76), (.34, .72), (.02, .72)], 16)
+            porcelain = plain("#f3e6cd", .27)
+            for dx in (-.17, .17):
+                b.tube(porcelain, (cx+dx, y+.8, .76), (cx+dx, y+.8, .773), .105)
+                b.tube(porcelain, (cx+dx, y+.8, .774), (cx+dx, y+.8, .88), .044, .058)
+                b.tube(dk, (cx+dx, y+.8, .88), (cx+dx, y+.8, .885), .048)
             for sx in (-.52, .52):
+                for dx in (-.13, .13):
+                    b.box(dk, cx + sx + dx - .018, cx + sx + dx + .018, y + .65, y + .69, 0, .43)
+                    b.box(dk, cx + sx + dx - .018, cx + sx + dx + .018, y + .94, y + .98, 0, .43)
                 b.box(dk, cx + sx - .17, cx + sx + .17, y + .65, y + .98, .42, .46)
                 b.box(dk, cx + sx + (.13 if sx > 0 else -.17), cx + sx + (.17 if sx > 0 else -.13), y + .65, y + .98, .46, .88)
     elif style == "books":
@@ -974,9 +1009,9 @@ def world():
     for e, (p, c) in zip(cr.color_ramp.elements, stops):
         e.position = p; e.color = lin(c)
     t.links.new(cr.outputs[0], bg.inputs[0]); t.links.new(bg.outputs[0], o.inputs[0])
-    bg.inputs[1].default_value = .55 if NIGHT else 1.05
+    bg.inputs[1].default_value = .55 if NIGHT else 1.22
     li = bpy.data.lights.new("sun", "SUN")
-    li.energy = .4 if NIGHT else (2.6 if WINTER else 4.3); li.color = (.6, .7, 1) if NIGHT else ((1, .93, .84) if WINTER else (1, .915, .79)); li.angle = math.radians(2 if NIGHT else .7)
+    li.energy = .46 if NIGHT else (2.9 if WINTER else 5.2); li.color = (.6, .7, 1) if NIGHT else ((1, .93, .84) if WINTER else (1, .86, .69)); li.angle = math.radians(3 if NIGHT else 1.3)
     so = bpy.data.objects.new("sun", li); sc.collection.objects.link(so)
     from mathutils import Vector
     so.rotation_euler = Vector((.62, .78, -.80)).to_track_quat("-Z", "Y").to_euler()
@@ -984,14 +1019,16 @@ def world():
 
 def reflections(x0, x1):
     """the other side of the street: only seen mirrored in the windows"""
-    b = Batch(); r = random.Random(5); x = x0 - 20
-    while x < x1 + 20:
-        w = r.uniform(4, 8); h = r.uniform(5, 10)
-        b.box(plain(r.choice(["#8b5a45", "#a08c74", "#6d5a50", "#b7a58d"]), .9), x, x + w - .2, -34, -30, 0, h)
+    b = Batch()
+    # Anchor each bay to world coordinates, even when baking one tile by itself.
+    for bay in range(math.floor(x0 / 7) - 3, math.ceil(x1 / 7) + 3):
+        r = random.Random(bay * 167 + 5)
+        x, w, h = bay * 7, r.uniform(6.3, 7), r.uniform(7, 16)
+        b.box(plain(r.choice(["#8b5a45", "#a08c74", "#6d5a50", "#b7a58d"]), .9), x, x + w - .2, -26, -23, 0, h)
+        b.box(plain("#d8c6a8"), x, x + w, -23, -22.7, h - .35, h)
         for i in range(int(w / 1.6)):
             for j in range(int(h / 3)):
-                b.box(glow("#ffcf8a", 1.2) if NIGHT and r.random() < .5 else plain("#3a4650", .3), x + .5 + i * 1.6, x + 1.4 + i * 1.6, -30.02, -29.9, 1 + j * 3, 2.7 + j * 3)
-        x += w
+                b.box(glow("#ffcf8a", 2.5) if NIGHT and r.random() < .5 else plain("#27353c", .3), x + .5 + i * 1.6, x + 1.4 + i * 1.6, -23.02, -22.9, 1 + j * 3, 2.7 + j * 3)
     for o in b.flush("refl"):
         o.visible_shadow = False; o.visible_camera = False
 
@@ -1009,11 +1046,23 @@ def camera(px0, px1, y0=0, y1=640):
     return o
 
 
+def render_device(c):
+    # Factory reset clears the per-scene device on every bake.
+    if os.environ.get("STREET_GPU"):
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = os.environ["STREET_GPU"]
+        devices = prefs.get_devices_for_type(prefs.compute_device_type)
+        for device in devices:
+            device.use = device.type == prefs.compute_device_type
+        if any(d.use for d in devices): c.device = "GPU"
+
+
 def render(path, px0, px1, scale=1.5, samples=64, y0=0, y1=640, transparent=True):
     sc = bpy.context.scene
     camera(px0, px1, y0, y1)
     sc.render.engine = "CYCLES"
     c = sc.cycles; c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .03
+    render_device(c)
     c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 7; c.diffuse_bounces = 3; c.glossy_bounces = 3
     c.transparent_max_bounces = 12; c.transmission_bounces = 4; c.sample_clamp_indirect = 4; c.caustics_reflective = False; c.caustics_refractive = False
     c.use_light_tree = True

@@ -237,14 +237,14 @@
     showModal(`<div class="result"><div class="big-emoji">🏛️📚</div>
       <h2>Carnegie Library — 40 Albert St</h2>
       <p class="mini-sub">Opened to the public <b>November 1, 1905</b> with Andrew Carnegie's $10,000 grant — asked for by Mayor David Bean. Red pressed brick from Milton, sandstone from the Credit River Valley, Classical Revival by architect Charles Moogk: Waterloo's only historic public building with a virtually unchanged façade. The cornerstone (laid Nov 12, 1903) still reads "Carnegie" and "1903." It stood behind Carnegie Green for 61 years as the public library — today it's Habitat for Humanity Canada's head office. Step back into its 1905 reading room.</p>
-      <button class="big-btn" id="in-carnegie">🚪 Step into the 1905 reading room</button>
+      <button class="big-btn" id="in-carnegie">🚪 Enter the 1905 vestibule</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="carnegie-story">📜 The full Carnegie story</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="carnegie-today">🏢 What 40 Albert St is today</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Admire the façade</button></div>`);
-    $("#in-carnegie").addEventListener("click", () => enterInterior("carnegie"));
+    $("#in-carnegie").addEventListener("click", () => enterInterior("carnegieEntry", 340));
     $("#carnegie-story").addEventListener("click", openCarnegieStory);
     $("#carnegie-today").addEventListener("click", openCarnegieToday);
     $("#rok").addEventListener("click", closeModal);
@@ -274,17 +274,57 @@
     $("#rok").addEventListener("click", closeModal);
   }
 
-  function carnegieHotspots() {
+  // The two rows follow the historic plan, viewed from the front steps.
+  const carnegiePlan = {
+    carnegieReference: "Reference room", carnegieStacks: "Stack room", carnegieOffice: "Librarian’s room",
+    carnegie: "General reading room", carnegieLobby: "Delivery lobby", carnegieKids: "Children’s room",
+    carnegieEntry: "Vestibule"
+  };
+  function openCarnegiePlan() {
+    const rooms = Object.entries(carnegiePlan).map(([id, name]) =>
+      `<button data-visit="${id}" aria-current="${inside.id === id ? "location" : "false"}">${name}</button>`);
+    showModal(`<div class="archive-map">
+      <h2>Carnegie Library</h2>
+      <p>1905 layout · Select a room to visit</p>
+      <div class="archive-rooms">${rooms.join("")}</div>
+      <button id="archive-out">Front steps · Albert Street ↓</button>
+    </div>`);
+    document.querySelectorAll("[data-visit]").forEach(el => {
+      el.onclick = () => enterInterior(el.dataset.visit, 390);
+    });
+    $("#archive-out").onclick = () => { closeModal(); exitInterior(); };
+  }
+  const carnegieRoutes = {
+    carnegieEntry: () => [ifDoor("Front steps to Albert Street"),
+      roomLink(390,"🪜","Up to the delivery lobby","carnegieLobby",390)],
+    carnegieLobby: () => [
+      roomLink(84,"📖","General reading room","carnegie",90),
+      roomLink(390,"📚","Look behind the desk into the stacks","carnegieStacks",390),
+      roomLink(490,"🪜","Down to the vestibule","carnegieEntry",390),
+      roomLink(696,"🧸","Children’s room","carnegieKids",84)],
+    carnegie: () => [
+      roomLink(84,"🚪","Back to the lobby","carnegieLobby",84),
+      roomLink(700,"📚","Go to the reference room","carnegieReference",695)],
+    carnegieKids: () => [
+      roomLink(84,"🚪","Back to the lobby","carnegieLobby",696),
+      roomLink(700,"🗝️","View the librarian’s room","carnegieOffice",84)],
+    carnegieStacks: () => [roomLink(390,"🚪","Back to the desk","carnegieLobby",390),
+      { x: 184, emoji: "📚", label: "Browse the collection", fn: openCarnegieStory }],
+    carnegieOffice: () => [roomLink(84,"🚪","Back to the children’s room","carnegieKids",700),
+      { x: 350, emoji: "📜", label: "Read the library’s story", fn: openCarnegieStory }],
+    carnegieReference: () => [roomLink(695,"🚪","Back to the reading room","carnegie",700)]
+  };
+
+  function carnegieHotspots(id) {
     const st = GameAPI.state;
-    return [
-      ifDoor("Step back onto Albert St"),
-      { x: 180, emoji: "🕯️", label: "Take a seat at the 1905 reading desk", fn: () => {
+    const activities = [
+      { room: "carnegie", x: 222, emoji: "🕯️", label: "Take a seat at the 1905 reading desk", fn: () => {
           if (!st.done.carnegieDesks) { st.done.carnegieDesks = true; GameAPI.save(); addCoins(1); }
           toast("🕯️ Oak desks, green glass banker's lamps, and a silence like snowfall — this is how 40 Albert St felt in 1905. You borrow nothing and read everything. +1 🪙");
           beep(392, 0.07, "triangle"); beep(494, 0.09, "triangle", 0.05, 0.08);
         } },
-      { x: 142, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carnegie") },
-      { x: 240, emoji: "🏛️", label: "Ask how old the room is", fn: () => {
+      { room: "carnegie", x: 142, emoji: "🕯️", label: "Share this two-top", fn: () => shareTable("carnegie") },
+      { room: "carnegieEntry", x: 240, emoji: "🏛️", label: "Ask how old the room is", fn: () => {
         /* round 231: the library's age, between the reading desk and the card catalogue */
         const l = [
           "🏛️ You ask how old the room is: 1905 — the Carnegie at 40 Albert St has been keeping light and stories ever since, and Habitat for Humanity Canada has called it head office since 1990.",
@@ -293,11 +333,11 @@
         ];
         toast(l[gardenI % l.length]); gardenI++; beep(440, 0.07, "sine"); beep(554, 0.09, "sine", 0.05, 0.09);
       } },
-      { x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
+      { room: "carnegieLobby", x: 300, emoji: "🗂️", label: "Work the card catalogue", fn: () => {
           if (!st.done.carnegieCards) { st.done.carnegieCards = true; GameAPI.save(); addCoins(1); }
           toast("🗂️ Every book in Waterloo on index cards — pull a drawer, read the card, find the shelf. No screens, no fines, just the small brass handles. +1 🪙");
         } },
-      { x: 360, emoji: "💡", label: "Read under the banker's lamp", fn: () => {
+      { room: "carnegieReference", x: 350, emoji: "💡", label: "Read under the banker's lamp", fn: () => {
           if (!st.done.carnegieLamp) { st.done.carnegieLamp = true; GameAPI.save(); addCoins(1); toast("💡 Green glass, brass stem, warm pool of light — the banker's lamp is the 1905 reading room's favourite sentence, and you just read it. +1 🪙"); }
           else {
             const l = ["💡 You tilt the shade; the light pools again. Some traditions are just good lighting.", "💡 The lamp hums its one note. Nobody minds — it's the quietest band in Waterloo."];
@@ -305,23 +345,23 @@
           }
           beep(660, 0.05, "sine"); beep(524, 0.08, "sine", 0.05, 0.07);
         } },
-      { x: 420, emoji: "🪟", label: "Study the stained glass", fn: () => {
+      { room: "carnegie", x: 420, emoji: "🪟", label: "Study the stained glass", fn: () => {
           if (!st.done.carnegieGlass) { st.done.carnegieGlass = true; GameAPI.save(); addCoins(1); }
           toast("🪟 The stained-glass window east of the door — red, gold, blue and green, exactly where Charles Moogk designed it. At dusk it throws colour across the reading room floor. +1 🪙");
         } },
-      { x: 520, emoji: "🎖️", label: "Read the honour roll", fn: () => {
+      { room: "carnegie", x: 560, emoji: "🎖️", label: "Read the honour roll", fn: () => {
           if (!st.done.carnegieRoll) { st.done.carnegieRoll = true; GameAPI.save(); addCoins(1); }
           toast("🎖️ The bronze honour roll on the south façade: IN MEMORIAM. Waterloo names its fallen here, every day, in the library it built for them. +1 🪙");
         } },
-      { x: 615, emoji: "📖", label: "Join the story hour", fn: () => {
+      { room: "carnegieKids", x: 615, emoji: "📖", label: "Join the story hour", fn: () => {
           if (!st.done.carnegieStories) { st.done.carnegieStories = true; GameAPI.save(); addCoins(1); }
           toast("📖 Story hour — the first one was back in 1922. Little chairs, big picture books, and the whole family library of Waterloo singing along. +1 🪙");
         } },
-      { x: 700, emoji: "🏗️", label: "Read today's plaque", fn: () => {
+      { room: "carnegieEntry", x: 690, emoji: "🏗️", label: "Read today's plaque", fn: () => {
           if (!st.done.carnegieToday) { st.done.carnegieToday = true; GameAPI.save(); addCoins(1); }
           toast("🏗️ Public library 1905–1966 · police detachment 1966–1990 · Habitat for Humanity Canada since 1990. Same red Milton brick, ever-changing mission. +1 🪙");
         } },
-      { x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
+      { room: "carnegie", x: 745, emoji: "⛄", label: "Look out at Carnegie Green", fn: () => {
           /* round 302: New Year's week from the Carnegie window */
           if (nyeCountdown() !== null) {
             toast("⛄ New Year's week over Carnegie Green: the gazebo standing quiet in the cold, the picnic lawns waiting for Winterloo — and the Snow King's reign one countdown away.");
@@ -341,6 +381,7 @@
           beep(330, 0.08, "sine");
         } },
     ];
+    return [...carnegieRoutes[id](), ...activities.filter(h => h.room === id)].sort((a,b) => a.x - b.x);
   }
 
   /* ---------------- Words Worth Books — 96 King St S (round 101) ---------------- */

@@ -687,12 +687,18 @@
   /* ---------------- input ---------------- */
   function onKeyDown(e) {
     if (!modeOn) return;
+    if (!$("#modal").hidden) {
+      if (e.key === "Escape") closeModal();
+      return;
+    }
+    if (e.target.closest?.("input,textarea,select,[contenteditable=true]")) return;
+    if (e.key === "Escape") { hideCast(); cancelWalk(); return; }
     if (["ArrowLeft", "a", "A"].includes(e.key)) { keys.left = true; e.preventDefault(); }
     if (["ArrowRight", "d", "D"].includes(e.key)) { keys.right = true; e.preventDefault(); }
     if (["e", "E", "Enter", " "].includes(e.key)) {
-      if ($("#modal").hidden) { interact(); e.preventDefault(); }
+      if (!e.repeat && (e.key.toLowerCase() === "e" || !e.target.closest?.("button"))) { interact(); e.preventDefault(); }
     }
-    if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+
   }
   function onKeyUp(e) {
     if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = false;
@@ -710,7 +716,7 @@
         GameAPI.state.done.intro = true; GameAPI.save();
         showModal(`<div class="trophy"><div class="cup">🍁</div>
           <h2>Welcome to Uptown Waterloo!</h2>
-          <p>Stroll with the ← → arrows, or press your avatar and drag it anywhere. Press <b>E</b> near spots and locals to talk.</p>
+          <p>Tap a door to go inside or a district to travel. Drag your avatar or use ← → and <b>E</b>.<br><br>Open <b>Cast</b> to invite friends and pose together. Drag toys from your hand to a friend or onto a table.</p>
           <button class="big-btn" id="rok">Let's go!</button></div>`);
         $("#rok").addEventListener("click", closeModal);
       }
@@ -729,6 +735,14 @@
         $("#world-svg").addEventListener("pointerdown", onAvatarPointerDown);
         $("#inside-svg").addEventListener("pointerdown", onAvatarPointerDown);
         window.addEventListener("pointermove", dragMove);
+        window.addEventListener("pointermove", slideItem);
+        window.addEventListener("pointermove", moveCompanion);
+        window.addEventListener("pointerup", dropCompanion);
+        window.addEventListener("pointercancel", dropCompanion);
+        window.addEventListener("pointerup", dropItem);
+        window.addEventListener("pointercancel", dropItem);
+        window.addEventListener("pointerup", finishPress);
+        window.addEventListener("pointercancel", cancelWalk);
         window.addEventListener("pointerup", dragEnd);
         window.addEventListener("pointercancel", dragEnd);
         $("#world-svg").addEventListener("pointermove", (e) => {
@@ -736,37 +750,63 @@
           $("#world-svg").style.cursor = hitAvatar(e, inside ? "inside" : "world") ? "grab" : "";
         });
       }
-      $("#t-use").addEventListener("click", () => { if ($("#modal").hidden) interact(); });
+      $("#open-bag").onclick = () => { hideCast(); openBag(); };
+      $("#open-cast").onclick = () => $("#cast-tray").hidden ? showCast() : hideCast();
+      $("#cast-tray").onclick = castAction;
+      mmMarker = $("#mm-marker");
+      const use = () => { if ($("#modal").hidden && !trip) interact(); };
+      $("#t-use").onclick = () => { if ($("#modal").hidden) interact(); };
+      $("#prompt").onclick = use;
+      document.querySelectorAll(".mm-zone").forEach((btn, i) => {
+        btn.onclick = () => { if ($("#modal").hidden) openGuide(i); };
+      });
       /* round 67: the Uptown Guide — every door in town, grouped by district, with you-are-here */
-      function openGuide() {
-        const here = DISTRICTS.find((dd) => player.x >= dd[1] && player.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
-        /* round 76: every stop on the loop — doors, boards, cats and neighbours alike;
-           only the plumbing (crossings, corner turns) stays out */
-        const isStop = (s) => s.game !== "cross" && s.game !== "kingnorth";
-        const groups = [], gmap = {};
-        for (const s of SPOTS) {
-          if (!isStop(s)) continue;
-          const d = DISTRICTS.find((dd) => s.x >= dd[1] && s.x < dd[2]) || DISTRICTS[DISTRICTS.length - 1];
-          if (!gmap[d[0]]) { gmap[d[0]] = []; groups.push(d[0]); }
-          gmap[d[0]].push(s);
+      function openGuide(zone) {
+        const districts = [...document.querySelectorAll(".mm-zone")];
+        const ends = districts.map(el => Number(el.style.flexGrow));
+        for (let i = 1; i < ends.length; i++) ends[i] += ends[i-1];
+        const names = districts.map(el => el.textContent.trim());
+        const stops = SPOTS.filter(s => s.game !== "cross" && s.game !== "kingnorth").sort((a,b) => a.x - b.x);
+        const canTravel = !inside && !busRide && !railRide;
+        const here = ends.findIndex(end => player.x < end);
+        showModal(`<div class="travel-guide">
+          <h2>Explore Uptown</h2>
+          <p>${canTravel ? "Choose a stop to travel there. Tap the door or press E when you arrive." : "Return to the street to travel."}</p>
+          <input id="stop-search" type="search" placeholder="Find a place or address" aria-label="Find a place or address">
+          <div class="stop-filters"><button data-zone="-1">All</button>${names.map((n,i) => `<button data-zone="${i}">${n}</button>`).join("")}</div>
+          <div class="stop-list"></div>
+        </div>`);
+        const input = $("#stop-search"), list = $(".stop-list");
+        function renderStops() {
+          const q = input.value.trim().toLowerCase();
+          $(".stop-filters").querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", Number(el.dataset.zone) === zone));
+          list.replaceChildren();
+          stops.forEach(s => {
+            const i = ends.findIndex(end => s.x < end);
+            if ((zone !== -1 && i !== zone) || !(s.label+" "+names[i]).toLowerCase().includes(q)) return;
+            const btn = document.createElement("button");
+            btn.disabled = !canTravel;
+            const title = document.createElement("b"), detail = document.createElement("small");
+            title.textContent = s.icon+"  "+s.label.split(" — ")[0];
+            detail.textContent = [names[i], ...s.label.split(" — ").slice(1)].join(" · ");
+            btn.append(title, detail);
+            btn.onclick = () => {
+              if (inside || busRide || railRide) return;
+              closeModal(); crossStreet(s.x);
+            };
+            list.appendChild(btn);
+          });
+          if (!list.childElementCount) list.textContent = "No matches. Try another name or address.";
+          list.scrollTop = 0;
         }
-        const stops = SPOTS.filter(isStop).length;
-        const rows = groups.map((g) => {
-          const list = gmap[g].slice().sort((a, b) => a.x - b.x).map((s) => {
-            const cut = s.label.indexOf(" — ");
-            const name = cut < 0 ? s.label : s.label.slice(0, cut);
-            const rest = cut < 0 ? "" : `<span class="mini-sub"> — ${s.label.slice(cut + 3)}</span>`;
-            return `<p style="margin:3px 0;text-align:left">${s.icon} <b>${name}</b>${rest}</p>`;
-          }).join("");
-          return `<h3 style="margin:12px 0 4px">${g === here[0] ? "📍 " : ""}${g}</h3>${list}`;
-        }).join("");
-        showModal(`<div class="result"><div class="big-emoji">🗺️</div>
-          <h2>The Uptown Guide</h2>
-          <p class="mini-sub">${stops} stops — every door, board, cat and neighbour — across ${groups.length} districts: one true loop from the porch at 85 Albert St all the way out Laurel Trail. 📍 You're standing in <b>${here[0]}</b>.</p>
-          <div style="max-height:340px;overflow-y:auto">${rows}</div>
-          <div style="height:10px"></div>
-          <button class="big-btn" id="rok">Back to the stroll!</button></div>`);
-        $("#rok").addEventListener("click", closeModal);
+        zone = Number.isInteger(zone) ? zone : -1;
+        $(".stop-filters").onclick = e => {
+          if (!e.target.matches("button")) return;
+          zone = Number(e.target.dataset.zone); renderStops();
+        };
+        input.oninput = () => { zone = -1; renderStops(); };
+        renderStops();
+        $(".stop-filters").querySelector('[data-zone="'+(zone < 0 ? here : zone)+'"]')?.scrollIntoView({block:"nearest",inline:"nearest"});
       }
       /* round 74: the Uptown Storybook — town history, one chapter per unlocked place (round 84 grew it
          from eight to nine; round 95 added a tenth chapter unlocked by solving the Missing Page) */
@@ -959,13 +999,14 @@
       }
     },
     exit() {
+      cancelWalk(); dragEnd(); hideCast(); playerReaction=0;
       modeOn = false;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = null; keys.left = keys.right = false;
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     },
-    refresh() { if (built) { buildScene(); } updateHUD(); },
+    refresh() { if (built) { buildScene(); if (inside) rerenderInside(); } updateHUD(); },
     figure, lightFigures, /* multiplayer.js draws visitors with the same light */
     _debug: { openMemory, openFarmHub, openCafe, openShop, openSkate, player, toast, talk: talkToNpc, inside: () => (inside ? { id: inside.id, px: inside.px, dir: inside.dir } : null), setInsideX: (x) => { if (inside) inside.px = x; }, enter: enterInterior, rooms: () => Object.keys(INTERIORS), hotspots: () => inside.hotspots.map((h) => [h.x, h.emoji, h.label]), hoursOpenAt: (i, d) => hoursOpenAt(UPTOWN_HOURS[i], d), hoursNote: (g) => hoursNote(g), grtBulletin: (d) => grtBulletinHTML(d), nye: () => nyeCountdown(), winterloo: () => winterlooCountdown(), skateNight: () => skateNightTonight() }, /* rounds 142–147: real-hours board, door notes, GRT bulletin and the real calendar, testable */
   };

@@ -50,6 +50,9 @@ const DEFAULT_STATE = {
   qSnow: 0,
   // photo poses + room decorating (85 Albert St)
   pose: "stand",
+  playItems: {},
+  artStyle: "illustrated",
+  cast: {},
   room: { wall: 0, floor: 0, items: [] },
   skyMode: "day", // round 68: day | golden | dawn
   houseFloor: "main", // round 66: main | two | three | base
@@ -75,113 +78,9 @@ const DEFAULT_STATE = {
 
 let state = { ...DEFAULT_STATE };
 
-/* ---------- poses (photo mode) ---------- */
-const POSES = [
-  { id: "stand", n: "Stand", icon: "🧍", lArm: "M168 298 Q150 350 133 400", rArm: "M252 298 Q270 350 287 400" },
-  { id: "wave",  n: "Wave",  icon: "👋", lArm: "M168 298 Q150 350 133 400", rArm: "M252 298 Q300 282 318 226" },
-  { id: "cheer", n: "Cheer", icon: "🙌", lArm: "M168 298 Q120 282 102 226", rArm: "M252 298 Q300 282 318 226" },
-  { id: "heart", n: "Heart", icon: "🫶", lArm: "M168 298 Q174 342 198 354", rArm: "M252 298 Q246 342 222 354", heart: true },
-  { id: "dance", n: "Dance", icon: "💃", lArm: "M168 298 Q134 338 168 384", rArm: "M252 298 Q296 260 306 206", tilt: -6 },
-  { id: "sit",   n: "Sit",   icon: "🪑", lArm: "M168 298 Q142 344 152 392", rArm: "M252 298 Q278 344 268 392" },
-  { id: "peace", n: "Peace", icon: "✌️", lArm: "M168 298 Q150 350 133 400", rArm: "M252 298 Q298 270 304 212" },
-  { id: "twirl", n: "Twirl", icon: "🌀", lArm: "M168 298 Q136 330 120 372", rArm: "M252 298 Q288 268 306 220", tilt: 5 },
-  { id: "salute", n: "Salute", icon: "🫡", lArm: "M168 298 Q150 350 133 400", rArm: "M252 298 Q280 250 262 196" },
-  { id: "curtsy", n: "Curtsy", icon: "🎀", lArm: "M168 298 Q146 342 136 388", rArm: "M252 298 Q288 322 298 358", tilt: -4 },
-  { id: "highfive", n: "High Five", icon: "✋", lArm: "M168 298 Q150 350 133 400", rArm: "M252 298 Q304 252 314 188" },
-  { id: "bow", n: "Bow", icon: "\ud83d\ude47", lArm: "M168 298 Q158 348 150 396", rArm: "M252 298 Q262 348 270 396", tilt: 14 },
-  { id: "hero", n: "Superhero", icon: "\ud83e\uddb8", lArm: "M168 298 Q138 322 182 352", rArm: "M252 298 Q282 322 238 352" },
-];
-
-/* ---------- character assembly ---------- */
-/* grown: natural proportions for the world (smaller head, longer body). The Studio keeps the big, editable face. */
-const BODY_EXTRAS = ["necklace", "fairyWings", "backpack", "tote", "scarf", "floralScarf", "festBadge", "uptownCamera"];
-const GROWN_HEAD = 'transform="translate(210 214) scale(.66) translate(-210 -262)"';
-const GROWN_BODY = 'transform="translate(210 590) scale(.88 1.14) translate(-210 -590)"';
-function buildCharacter(s, poseId = "stand", grown = false) {
-  const pose = POSES.find((p) => p.id === poseId) || POSES[0];
-  const skin = SKINS[s.skin].c;
-  const hair = HAIR_COLORS[s.hairColor];
-  const fill = (tpl) => tpl.replaceAll("{{C}}", hair.c).replaceAll("{{D}}", hair.d);
-
-  const style = HAIR_STYLES[s.hairStyle];
-  let mouthArt = MOUTH_STYLES[s.mouth].fn;
-  if (s.lip && LIP_COLORS[s.lip] && LIP_COLORS[s.lip].c !== "#a04a4a") mouthArt = mouthArt.replaceAll("#a04a4a", LIP_COLORS[s.lip].c);
-  const top = TOPS.find((t) => t.id === s.top);
-  const bottom = BOTTOMS.find((b) => b.id === s.bottom);
-  const extra = EXTRAS.find((e) => e.id === s.extra);
-  const dress = s.top === "dress";
-
-  // eyes
-  let eyes = "";
-  if (s.eyes === 4) {
-    eyes = EYE_STYLES[0].fn(176) + EYE_STYLES[2].fn(244);
-  } else {
-    eyes = EYE_STYLES[s.eyes].fn(176) + EYE_STYLES[s.eyes].fn(244);
-  }
-  // round 118: optional iris colour (e.g. Stella's blue eyes)
-  if (s.eyeColor) eyes = eyes.replaceAll("#3a2b28", s.eyeColor);
-
-  const shoeTpl = SHOE_L[s.shoes] || "";
-  const shoe = shoeTpl
-    ? MIRROR(shoeTpl.replaceAll("{{S}}", OUTFIT_COLORS[s.shoeColor].c))
-    : "";
-
-  const head = grown ? GROWN_HEAD : "", body = grown ? GROWN_BODY : "";
-  let bodyExtra = "", headExtra = extra.fn();
-  if (grown && BODY_EXTRAS.includes(s.extra)) {
-    bodyExtra = headExtra; headExtra = "";
-    /* the floral scarf comes with earrings: those stay on the ears */
-    if (s.extra === "floralScarf") bodyExtra = bodyExtra.replace(/<circle[^>]*cy="201"[^>]*\/>/g, (m) => { headExtra += m; return ""; });
-  }
-  return `
-  <g class="char"${pose.tilt ? ` transform="rotate(${pose.tilt} 210 420)"` : ""}>
-    ${style.back ? `<g ${head}>${fill(style.back)}</g>` : ""}
-    <g ${body}>
-    <!-- legs -->
-    <path d="M186 412 L182 552" stroke="${skin}" stroke-width="32" stroke-linecap="round"/>
-    <path d="M234 412 L238 552" stroke="${skin}" stroke-width="32" stroke-linecap="round"/>
-    <path d="M199 428 L197 536" stroke="rgba(0,0,0,.07)" stroke-width="9" stroke-linecap="round"/>
-    <path d="M221 428 L223 536" stroke="rgba(0,0,0,.07)" stroke-width="9" stroke-linecap="round"/>
-    ${shoe}
-    <!-- arms -->
-    <path d="${pose.lArm}" stroke="${skin}" stroke-width="26" fill="none" stroke-linecap="round"/>
-    <path d="${pose.rArm}" stroke="${skin}" stroke-width="26" fill="none" stroke-linecap="round"/>
-    ${pose.heart ? `<text x="210" y="368" text-anchor="middle" font-size="32">❤️</text>` : ""}
-    <!-- neck + torso -->
-    <rect x="194" y="238" width="32" height="46" rx="14" fill="${skin}"/>
-    <path d="M158 282 Q210 264 262 282 L270 402 Q210 418 150 402 Z" fill="${skin}"/>
-    <ellipse cx="210" cy="264" rx="24" ry="9" fill="rgba(0,0,0,.10)"/>
-    <!-- clothing -->
-    ${!dress && bottom ? bottom.fn(OUTFIT_COLORS[s.bottomColor].c) : ""}
-    ${top.fn(OUTFIT_COLORS[s.topColor].c)}
-    <path d="M246 278 Q268 320 266 360 Q264 396 248 410 Q262 380 262 340 Q262 300 246 278 Z" fill="rgba(0,0,0,.08)"/>
-    ${bodyExtra}
-    </g>
-    <!-- head -->
-    <g ${head}>
-    <circle cx="131" cy="190" r="13" fill="${skin}"/>
-    <circle cx="289" cy="190" r="13" fill="${skin}"/>
-    <circle cx="131" cy="190" r="6" fill="rgba(0,0,0,.06)"/>
-    <circle cx="289" cy="190" r="6" fill="rgba(0,0,0,.06)"/>
-    <ellipse cx="210" cy="180" rx="80" ry="85" fill="${skin}"/>
-    <path d="M258 118 Q292 152 288 200 Q284 244 252 260 Q274 226 274 186 Q274 148 258 118 Z" fill="rgba(0,0,0,.06)"/>
-    <g class="face">
-      <g class="eyes">${eyes}</g>
-      ${BROW_STYLES[s.brows].fn}
-      <path d="M209 214 q5 7 -1 11" stroke="rgba(0,0,0,.14)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      ${mouthArt}
-      ${s.blush ? BLUSH : ""}
-    </g>
-    ${style.front ? `<g>${fill(style.front)}</g>` : ""}
-    ${style.front ? `<path d="M152 118 Q184 92 228 96" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none" stroke-linecap="round"/>` : ""}
-    ${headExtra}
-    </g>
-  </g>`;
-}
-
 function renderStage() {
   const svg = $("#stage-svg");
-  svg.innerHTML = SCENES[state.bg].fn() + GROUND_SHADOW + buildCharacter(state, state.pose);
+  svg.innerHTML = SCENES[state.bg].fn() + studioShadow() + buildCharacter(state, state.pose);
 }
 
 /* ---------- UI: category tabs ---------- */
@@ -201,10 +100,10 @@ const TABS = [
 const LOOK_FIELDS = ["skin", "hairStyle", "hairColor", "eyes", "brows", "mouth", "blush", "lip", "top", "topColor", "bottom", "bottomColor", "shoes", "shoeColor", "extra"];
 
 const THUMB_VIEWS = {
-  hair: "80 30 260 250",
-  face: "120 110 180 150",
-  tops: "95 235 230 200",
-  bottoms: "95 370 230 190",
+  hair: "65 5 290 340",
+  face: "132 105 156 151",
+  tops: "89 252 242 218",
+  bottoms: "115 365 190 235",
   shoes: "125 460 170 140",
   extras: "85 30 250 260",
   scene: "0 0 420 640",
@@ -233,29 +132,17 @@ function buildPanel() {
   let html = "";
 
   if (activeTab === "hair") {
-    html += `<h3>Style</h3>`;
+    html += `<h3>Hairstyles</h3>`;
     html += itemGrid(HAIR_STYLES, HAIR_STYLES[s.hairStyle].id, THUMB_VIEWS.hair,
-      (it) => `<ellipse cx="210" cy="180" rx="80" ry="85" fill="${SKINS[s.skin].c}"/>` +
-        it.back.replaceAll("{{C}}", HAIR_COLORS[s.hairColor].c).replaceAll("{{D}}", HAIR_COLORS[s.hairColor].d) +
-        it.front.replaceAll("{{C}}", HAIR_COLORS[s.hairColor].c).replaceAll("{{D}}", HAIR_COLORS[s.hairColor].d));
+      (it) => avatarHead(s, it.id));
     html += `<h3>Hair Color</h3>` + swatches(HAIR_COLORS, s.hairColor, "hairColor");
     html += `<h3>Skin Tone</h3>` + swatches(SKINS, s.skin, "skin");
   } else if (activeTab === "face") {
-    const faceBase = `<ellipse cx="210" cy="180" rx="80" ry="85" fill="${SKINS[s.skin].c}"/>`;
-    html += `<h3>Eyes</h3>`;
-    html += `<div class="grid">` + EYE_STYLES.map((e, i) => {
-      let art = e.fn ? e.fn(176) + e.fn(244) : EYE_STYLES[0].fn(176) + EYE_STYLES[2].fn(244);
-      return `<button class="tile ${s.eyes === i ? "on" : ""}" data-id="${i}">
-        <svg viewBox="${THUMB_VIEWS.face}" class="thumb">${faceBase}${art}</svg><span>${e.n}</span></button>`;
-    }).join("") + `</div>`;
-    html += `<h3>Eyebrows</h3>`;
-    html += `<div class="grid">` + BROW_STYLES.map((b, i) =>
-      `<button class="tile ${s.brows === i ? "on" : ""}" data-id="${i}">
-        <svg viewBox="${THUMB_VIEWS.face}" class="thumb">${faceBase}${b.fn}</svg><span>${b.n}</span></button>`).join("") + `</div>`;
-    html += `<h3>Mouth</h3>`;
-    html += `<div class="grid">` + MOUTH_STYLES.map((m, i) =>
-      `<button class="tile ${s.mouth === i ? "on" : ""}" data-id="${i}">
-        <svg viewBox="${THUMB_VIEWS.face}" class="thumb">${faceBase}${m.fn}</svg><span>${m.n}</span></button>`).join("") + `</div>`;
+    for (const [title, key, choices] of [["Eyes", "eyes", EYE_STYLES], ["Eyebrows", "brows", BROW_STYLES], ["Mouth", "mouth", MOUTH_STYLES]]) {
+      html += `<h3>${title}</h3><div class="grid">` + choices.map((label, i) =>
+        `<button class="tile ${s[key] === i ? "on" : ""}" data-id="${i}">
+          <svg viewBox="${THUMB_VIEWS.face}" class="thumb">${avatarHead({ ...s, [key]: i }, "bald")}</svg><span>${label}</span></button>`).join("") + "</div>";
+    }
     html += `<h3>Lip Colour</h3>` + swatches(LIP_COLORS, s.lip || 0, "lip");
     html += `<h3>Blush</h3><div class="toggle-row">
       <button class="pill ${s.blush ? "on" : ""}" data-blush="1">On</button>
@@ -268,12 +155,12 @@ function buildPanel() {
   } else if (activeTab === "bottoms") {
     html += `<h3>Bottom</h3>`;
     html += itemGrid(BOTTOMS, s.bottom, THUMB_VIEWS.bottoms,
-      (b) => b.fn(OUTFIT_COLORS[s.bottomColor].c) || `<text x="210" y="470" text-anchor="middle" font-size="22" fill="#999">none</text>`);
+      (b) => garmentPreview(b.id, OUTFIT_COLORS[s.bottomColor].c, "bottom") || `<text x="210" y="470" text-anchor="middle" font-size="22" fill="#999">none</text>`);
     html += `<h3>Color</h3>` + swatches(OUTFIT_COLORS, s.bottomColor, "bottomColor");
   } else if (activeTab === "shoes") {
     html += `<h3>Shoes</h3>`;
     html += itemGrid(SHOES, s.shoes, THUMB_VIEWS.shoes,
-      (sh) => MIRROR((SHOE_L[sh.id] || "").replaceAll("{{S}}", OUTFIT_COLORS[s.shoeColor].c)));
+      (sh) => garmentPreview(sh.id, OUTFIT_COLORS[s.shoeColor].c, "shoes"));
     html += `<h3>Color</h3>` + swatches(OUTFIT_COLORS, s.shoeColor, "shoeColor");
   } else if (activeTab === "extras") {
     html += `<h3>Accessory</h3>`;
@@ -390,17 +277,16 @@ function buildTabs() {
   tabs.querySelectorAll(".tab").forEach((btn) =>
     btn.addEventListener("click", () => {
       activeTab = btn.dataset.tab;
-      buildTabs(); buildPanel();
+      buildTabs(); buildPanel(); $("#panel").scrollTop = 0;
     }));
 }
 
 /* ---------- actions ---------- */
 function randomize() {
   const pick = (n) => Math.floor(Math.random() * n);
-  const econ = { coins: state.coins, earned: state.earned, unlocked: state.unlocked, done: state.done, qIdx: state.qIdx, qStep: state.qStep, qPages: state.qPages, qSnow: state.qSnow, pose: state.pose, room: state.room, rain: state.rain, buns: state.buns, friends: state.friends, tricks: state.tricks, dogQ: state.dogQ, wplBag: state.wplBag, outfits: state.outfits }; /* round 77: randomize keeps the saved outfits */
+  // Change only the look, keeping the cast, play items and town progress.
   state = {
-    ...DEFAULT_STATE,
-    ...econ,
+    ...state,
     skin: pick(SKINS.length),
     hairStyle: pick(HAIR_STYLES.length),
     hairColor: pick(HAIR_COLORS.length),
@@ -446,7 +332,7 @@ function photoSVG() {
   const date = new Date().toLocaleDateString();
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
     <rect width="${w}" height="${h}" rx="14" fill="#fffdf7" stroke="#e8ddca" stroke-width="3"/>
-    <svg x="${pad}" y="${pad}" width="${pw}" height="${ph}" viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice">${SCENES[state.bg].fn()}${GROUND_SHADOW}${buildCharacter(state, state.pose)}</svg>
+    <svg x="${pad}" y="${pad}" width="${pw}" height="${ph}" viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice">${SCENES[state.bg].fn()}${studioShadow()}${buildCharacter(state, state.pose)}</svg>
     <text x="${w / 2}" y="${ph + pad + 30}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="20" fill="#7a5c48">Uptown Waterloo 🍁</text>
     <text x="${w / 2}" y="${ph + pad + 52}" text-anchor="middle" font-size="14" fill="#9a83a8">${pose.n} pose · ${date}</text>
   </svg>`;
@@ -528,6 +414,17 @@ function load() {
 
 /* ---------- boot ---------- */
 load();
+function updateStyle() {
+  document.body.classList.toggle("illustrated", illustrated());
+  $('meta[name="theme-color"]').content = illustrated() ? "#7747c4" : "#145b4d";
+  $("#style-switch").textContent = illustrated() ? "Illustrated" : "Detailed";
+  $("#style-switch").setAttribute("aria-pressed", illustrated());
+}
+$("#style-switch").onclick = () => {
+  state.artStyle = illustrated() ? "detailed" : "illustrated";
+  save(); updateStyle(); renderStage(); buildPanel();
+};
+updateStyle();
 renderStage();
 buildTabs();
 buildPanel();

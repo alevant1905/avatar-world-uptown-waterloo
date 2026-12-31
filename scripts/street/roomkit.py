@@ -107,7 +107,9 @@ class Room:
 
 def fill(level=1.0, warm="#fff0dc", h=3.0):
     """soft overall light: bounce from the room behind the viewer, from the ceiling, and up onto the ceiling"""
-    q = Batch(); light(q, "AREA", (0, -4.8, 2.2), 420 * level, warm, 5.0, (74, 0, 0)); light(q, "AREA", (-2.2, .6, h - .05), 150 * level, warm, 3.2, (0, 0, 0)); light(q, "AREA", (2.2, .6, h - .05), 150 * level, warm, 3.2, (0, 0, 0)); light(q, "AREA", (0, .2, 1.9), 60 * level, warm, 5.0, (180, 0, 0))
+    q = Batch(); light(q, "AREA", (0, -4.8, 2.2), 255 * level, warm, 4.4, (74, 0, 0)); light(q, "AREA", (-2.2, .6, h - .05), 174 * level, warm, 2.7, (0, 0, 0)); light(q, "AREA", (2.2, .6, h - .05), 150 * level, warm, 3.2, (0, 0, 0)); light(q, "AREA", (0, .2, 1.9), 60 * level, warm, 5.0, (180, 0, 0))
+    # Cooler grazing light from the storefront, against the warm practical lights.
+    light(q, "AREA", (-3.15, -2.6, 2.5), 145 * level, "#e0ecff", 2.0, (71, 0, -32))
     for o in bpy.context.scene.objects:
         if o.type == "LIGHT": o.visible_glossy = False          # no white squares in the glass
 
@@ -228,7 +230,17 @@ def goods(b, x0, x1, y0, y1, z, kind="mix", seed=1, hmax=.3):
     """things standing on a shelf"""
     r = random.Random(seed * 97 + int(x0 * 50) + int(z * 100)); x = x0 + .02; ym = (y0 + y1) / 2
     while x < x1 - .05:
-        if kind == "books": w = r.uniform(.022, .05); h = min(hmax, r.uniform(.17, .28)); b.box(plain(r.choice(K.GOODS), .65), x, x + w * .93, y0 + .02, y1 - .03, z, z + h); x += w; continue
+        if kind == "books":
+            face = r.random() < .07 and x1-x > .19
+            w = .17 if face else r.uniform(.022, .05)
+            h = min(hmax, r.uniform(.17, .28)); y = y0+r.uniform(.003,.037)
+            b.box(plain(r.choice(K.GOODS), .59), x, x+w*.93, y, y1-.03, z, z+h)
+            foil = plain(r.choice(("#dfc799", "#f2ead4", "#383027")), .45)
+            for t in (.77,.84,.14):
+                b.box(foil, x+w*.14, x+w*.81, y-.002,y, z+t*h,z+t*h+.006)
+            if face: b.box(plain(r.choice(K.GOODS)), x+.02,x+.14,y-.003,y,z+.24*h,z+.6*h)
+            x += w
+            continue
         if kind == "bottles": w = r.uniform(.075, .1); h = min(hmax, r.uniform(.24, .32)); c = plain(r.choice(["#5b2c16", "#2f4a2a", "#a86a24", "#d8c9a0", "#38221a", "#7c8f94", "#1f3a52", "#c9d6d8"]), .08, .8); b.lathe(c, x + w / 2, ym, [(.03, z), (.032, z + h * .6), (.012, z + h * .74), (.012, z + h)], 10); b.box(plain("#efe6cf", .7), x + w / 2 - .024, x + w / 2 + .024, ym - .034, ym - .03, z + h * .2, z + h * .42); x += w; continue
         if kind == "jars": w = r.uniform(.1, .13); h = min(hmax, r.uniform(.14, .2)); b.lathe(plain(r.choice(["#8a5a34", "#d9b06a", "#b5452f", "#5a7a3a", "#e9dcc0", "#5a3a24"]), .3, .6), x + w / 2, ym, [(.0, z), (.042, z), (.044, z + h * .8), (.034, z + h * .86)], 14); b.lathe(metal("#b9bcc0", .35), x + w / 2, ym, [(.038, z + h * .86), (.038, z + h), (0, z + h)], 14); x += w; continue
         if kind == "mugs": w = .1; b.lathe(plain(r.choice(["#f2efe6", "#e6ddcc", "#2f3b45", "#b5452f"]), .3), x + w / 2, ym, [(.0, z), (.036, z), (.04, z + .09), (.036, z + .09), (.034, z + .01)], 14); x += w; continue
@@ -324,7 +336,13 @@ def table(b, x, y, r=.38, h=.74, top=None, leg="#26292c", square=False, w=None, 
     if stuff: [f(b, x + dx, y + dy, h) for f, dx, dy in stuff]
 
 
-def cup(b, x, y, z, c="#f4f1e8"): b.lathe(plain("#f4f1e8", .3), x, y, [(0, z), (.06, z), (.075, z + .012)], 16); b.lathe(plain(c, .3), x, y, [(.02, z + .01), (.038, z + .03), (.042, z + .075), (.036, z + .075)], 14); b.lathe(plain("#5a3420", .4), x, y, [(0, z + .066), (.037, z + .066)], 14)
+def cup(b, x, y, z, c="#f4f1e8"):
+    b.lathe(plain("#f4f1e8", .3), x, y, [(0, z), (.06, z), (.075, z + .012)], 16); b.lathe(plain(c, .3), x, y, [(.02, z + .01), (.038, z + .03), (.042, z + .075), (.036, z + .075)], 14); b.lathe(plain("#5a3420", .4), x, y, [(0, z + .066), (.037, z + .066)], 14)
+    glaze = plain(c,.26)
+    def rim(a): return (x+.039+.022*math.sin(a), y, z+.043+.024*math.cos(a))
+    for i in range(10):
+        b.tube(glaze, rim(i*math.pi/10), rim((i+1)*math.pi/10), .004, n=6)
+
 
 
 def glassy(b, x, y, z, c="#c9762a", h=.15): b.lathe(plain(c, .1, .7), x, y, [(0, z + .005), (.03, z + .005), (.036, z + h * .82), (0, z + h * .82)], 14); b.lathe(clear(), x, y, [(.034, z), (.04, z + h)], 14)
@@ -390,4 +408,5 @@ def world(level=.5, c="#fff2e2"):
 
 def render(path, scale=1.25, samples=40, exposure=0.0):
     sc = bpy.context.scene; camera(); sc.render.engine = "CYCLES"; c = sc.cycles; c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 7; c.diffuse_bounces = 4; c.glossy_bounces = 3; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 3; c.caustics_reflective = False; c.caustics_refractive = False; c.use_light_tree = True
+    K.render_device(c)
     sc.render.film_transparent = True; sc.render.resolution_x = round(WIDE * scale); sc.render.resolution_y = round(640 * scale); sc.render.resolution_percentage = 100; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = exposure; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.filepath = path; bpy.ops.render.render(write_still=True)

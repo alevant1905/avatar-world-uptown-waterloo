@@ -22,7 +22,7 @@ Building positions come from the coordinates published on [Historic Waterloo](ht
 | Public Square, shade leaves, water wall | [City of Waterloo](https://www.engagewr.ca/waterloo-public-square) and notes already in the game |
 
 ## No photograph or description found
-The fronts of these are plausible stand-ins: Morty's Pub, Ethel's Lounge (sign and patio described only), Seven Shores, Words Worth Books at 96 King St S, Tim Hortons at 109 King St N, Starbucks at 95 King St S, the Shops at Waterloo Town Square, 15 King St S (Abe Erb, Rosie's), Madras Social, and the plaza shared by Second Cup and Plutus Greek.
+The fronts of these are plausible stand-ins: Tim Hortons at 109 King St N, Starbucks at 95 King St S, the Shops at Waterloo Town Square, 15 King St S (Abe Erb, Rosie's), Madras Social, and the plaza shared by Second Cup and Plutus Greek.
 King St. Café, Willis Way Wears, Willis Wheels, Chapter & Verse, the farmers' market and the dog park belong to the game.
 
 ## Laurier's Dr. Alvin Woods Building
@@ -33,3 +33,21 @@ King St. Café, Willis Way Wears, Willis Wheels, Chapter & Verse, the farmers' m
 ## Rooms
 Each room holds the things the game's own text already described, placed under their hotspots. Layouts, colours and furniture are otherwise invented unless noted here:
 the Jazz Room's oak panelling, terrazzo floor, pressed-tin ceiling and stained glass; Ethel's posters, Detroit neon sign and three screens; the ION's blue seats and yellow poles; the Huether's vaulted brewery cavern; the Carnegie's stained glass and honour roll.
+
+## Layout references and limits
+
+The rooms use side views. Each scene can face a different wall. Door spacing, furniture positions, walking distances and game activities are adapted for play.
+
+* **Carnegie Library, historic interpretation.** The [Waterloo first-floor plan and closed-stacks photograph in the ACO presentation](https://www.aconwr.ca/blog/wp-content/uploads/2018/11/CARNEGIE-LIBRARIES_PresentationPDFcompressed.pdf) show the central delivery lobby, entrance vestibule, reading and children's rooms on opposite sides, rear reference room, stacks and librarian's room. The in-game plan follows those relationships. The counter, shelving, arches and chandelier draw on the interior photo. The game allows a look into the closed stacks. The present-day offices are outside this reconstruction.
+* **Waterloo Public Library.** The [library's construction notice](https://www.wpl.ca/news/main-library-construction-2025/) places both meeting spaces on the lower level. [Room rental specifications](https://www.wpl.ca/services/rent-a-space/) supply the Board Room's single table and twelve chairs and the Auditorium's movable tables and screen. The workshop seating arrangement is one possible configuration. The study furniture draws on the [reservation listing](https://wpl.libnet.info/reserve?roomId=15934). The archive above also shows the older open reading hall, piers, strip lights and stair. Exact current shelving and door positions are unverified.
+* **City Hall.** The [city's meeting directions](https://www.waterloo.ca/council-and-committees/council-and-committee-meetings/attend-a-council-meeting/) place the chamber on level three. [Visitor information](https://www.waterloo.ca/council-and-city-administration/city-hall-service-centre-and-city-facilities/city-hall/) and the [second-floor renovation drawings](https://anacond.ca/wp-content/uploads/2025/04/2329-CoW-2nd-Fl.-Renovations-Drawings.pdf) support the elevator and atrium connections. The ground-floor composition and chamber seating are illustrative.
+* **Huether Hotel.** [Venue description](https://huetherhotel.com/Venues/TheJazzRoom/tabid/128821/Default.aspx) and [Jazz Room entrance directions](https://www.kwjazzroom.com/about/faq/) put the lounge off the main lobby beside Café 1842. The hotel still includes fictional play features.
+
+## Storefront details
+
+These refinements use descriptions of public photographs. They do not establish measured layouts.
+
+* [Morty's Pub](https://mortys.com/about-us/) and [Waterloo Region tourism](https://explorewaterloo.ca/directory/nightlife-pubs/) inform the sign, pale frontage, red rails and yellow umbrellas.
+* [Ethel's roadside sign](https://torontolife.com/food/chefs-in-the-burbs-jonathan-gushue-the-berlin-cambridge-kitchener-waterloo/) informs the red panel and cocktail-glass silhouette.
+* [Seven Shores](https://x.com/SevenShores) and [café photos](https://restaurantguru.com/Seven-Shores-Urban-Market-and-Cafe-Waterloo) inform the timber entrance, shared table, pier and chalk calendar.
+* [Words Worth Books photos](https://www.loc8nearme.com/ontario/waterloo/words-worth-books-ltd/6860581/) inform the dark trim, light sign, shelf displays and tree-and-owl nook.

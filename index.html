@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#145b4d" />
+  <meta name="theme-color" content="#7747c4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Uptown Waterloo" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="icon" type="image/png" href="icon-180.png" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=uptown-4" />
   <title>Avatar Uptown Waterloo</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=uptown-4" />
+  <link rel="stylesheet" href="css/play.css?v=uptown-4" />
 </head>
 <body>
   <header>
@@ -23,11 +24,12 @@
         <path fill="none" stroke="#faf8f2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"
           d="M6 38V25l10-9 10 9v13M6 25h20l6-5 6 5v13M13 38v-8h6v8m12-9v2m4-2v2M5 38h34M11 42h22"/>
       </svg>
-      Avatar Uptown Waterloo <span>Mini Studio</span>
+      Uptown Waterloo <span>Avatar Studio</span>
     </h1>
+    <button id="style-switch" type="button" title="Switch between illustrated and detailed artwork" aria-label="Illustrated artwork">Illustrated</button>
     <button id="btn-play" class="action primary">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 3a1 1 0 0 1 1.5-.86l12 7a1 1 0 0 1 0 1.72l-12 7A1 1 0 0 1 4 17Z"/></svg>
-      <span>Play<span class="play-place"> in Uptown Waterloo</span></span>
+      <span>Play<span class="play-place"> in town</span></span>
     </button>
   </header>
 
@@ -64,16 +66,16 @@
   <!-- ===== Uptown Waterloo world mode ===== -->
   <section id="world-mode" hidden>
     <div class="world-topbar">
-      <button id="btn-studio" class="action small-action">
+      <button id="btn-studio" aria-label="Studio" class="action small-action">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
         Studio
       </button>
       <div id="hud-coins" class="hud-pill">🪙 10</div>
-      <button id="btn-objectives" class="action small-action">
+      <button id="btn-objectives" aria-label="Objectives" class="action small-action">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 13l3 3 5-6"/><rect x="9" y="2" width="6" height="5" rx="1.5"/></svg>
         Objectives
       </button>
-      <button id="btn-mp" class="action small-action" title="Play with family — same screen or across devices">
+      <button id="btn-mp" aria-label="Play Together" class="action small-action" title="Play with family — same screen or across devices">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 5"/></svg>
         Play Together
       </button>
@@ -108,17 +110,17 @@
     <ul id="objectives" hidden></ul>
     <div class="world-card">
       <svg id="world-svg" viewBox="0 0 1386 640" role="img" aria-label="Uptown Waterloo"></svg>
-      <div id="minimap" aria-hidden="true">
-        <div class="mm-zone" style="flex:4210">Albert St. 🏠</div>
-        <div class="mm-zone" style="flex:10150">King St. east ☕</div>
-        <div class="mm-zone" style="flex:2790">Public Square 🎷</div>
-        <div class="mm-zone" style="flex:7230">King St. west 🏨</div>
-        <div class="mm-zone" style="flex:4660">Waterloo Park 🦆</div>
-        <div class="mm-zone" style="flex:1120">Trail 🥾</div>
+      <div id="minimap" role="navigation" aria-label="Travel by district">
+        <button type="button" class="mm-zone" style="flex:4210">Albert St. 🏠</button>
+        <button type="button" class="mm-zone" style="flex:10150">King St. east ☕</button>
+        <button type="button" class="mm-zone" style="flex:2790">Public Square 🎷</button>
+        <button type="button" class="mm-zone" style="flex:7230">King St. west 🏨</button>
+        <button type="button" class="mm-zone" style="flex:4660">Waterloo Park 🦆</button>
+        <button type="button" class="mm-zone" style="flex:1120">Trail 🥾</button>
         <div id="mm-marker">🚶</div>
       </div>
       <div id="inside" hidden><svg id="inside-svg" viewBox="0 0 780 640" role="img" aria-label="Inside a Uptown building"></svg></div>
-      <div id="prompt" hidden></div>
+      <button id="prompt" type="button" hidden></button>
       <div id="quest-edge" hidden aria-hidden="true"></div>
       <div id="mp-panel" hidden>
         <div class="mp-head">👥 Play Together <button id="mp-close" aria-label="Close">✕</button></div>
@@ -148,13 +150,21 @@
       </div>
       <button id="btn-photo-exit" hidden>✕ Exit Photo Mode</button>
       <div id="photo-caption" hidden></div>
+      <button type="button" id="historic-plan" hidden>Floor plan</button>
+      <button id="open-cast" type="button" aria-label="Cast and poses" aria-expanded="false">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="M9 10v1m8-1v1m-8 4q4 5 8 0"/></svg>Cast
+      </button>
+      <div id="cast-tray" hidden></div>
+      <button id="open-bag" type="button" aria-label="My bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag
+      </button>
       <div class="touch-controls">
         <button id="t-left" aria-label="Walk left">◀</button>
         <button id="t-use" aria-label="Interact">E</button>
         <button id="t-right" aria-label="Walk right">▶</button>
       </div>
     </div>
-    <p class="hint">Stroll with ← → or A/D · Press <b>E</b> to interact · Say hi to the locals!</p>
+    <p class="hint">Tap to walk or interact · ← → to move · <b>E</b> to use</p>
     <div id="rotate-hint" aria-hidden="true">↻ Rotate your iPhone — Uptown looks best sideways</div>
   </section>
 
@@ -163,12 +173,15 @@
   <div id="toast"></div>
 
   <footer>
-    Fan-made practice clone inspired by avatar-creator games. All artwork is original.
+    Uptown Waterloo · Dress up, explore and tell your own stories.
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/world.js"></script>
-  <script src="js/multiplayer.js"></script>
+  <script src="js/avatar-art.js?v=uptown-4"></script>
+  <script src="js/data.js?v=uptown-4"></script>
+  <script src="js/avatar.js?v=uptown-4"></script>
+  <script src="js/play-art.js?v=uptown-4"></script>
+  <script src="js/app.js?v=uptown-4"></script>
+  <script src="js/world.js?v=uptown-4"></script>
+  <script src="js/multiplayer.js?v=uptown-4"></script>
 </body>
 </html>

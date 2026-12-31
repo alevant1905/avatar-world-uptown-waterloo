@@ -151,11 +151,7 @@
           toast("🛗 Ding! Upstairs: the pub, a record-listening lounge, and the best King Street view in Uptown.");
           beep(660, 0.1); beep(520, 0.14, "sine", 0.04, 0.12);
         } },
-      { x: 630, emoji: "🎷", label: "Up to the Jazz Room", fn: () => {
-          /* round 91: the Jazz Room keeps the season running — a shortcut up from the lobby */
-          toast("🎷 Up the back stairs — the Jazz Room door is open, and the season keeps running.");
-          enterInterior("jazzroom");
-        } },
+      roomLink(630, "🎷", "Enter the Jazz Room off the lobby", "jazzroom"),
       { x: 700, emoji: "🍺", label: "Step into the Huether Pub", fn: openPub },
     ];
   }
@@ -618,7 +614,7 @@
       <h2>Waterloo City Hall — 100 Regina St S</h2>
       <p class="mini-sub">The <b>City Centre</b> at <b>100 Regina Street South</b>: the <b>council chambers are on the 3rd floor</b> and council meets <b>most Mondays</b> — every meeting is open to everyone, with gallery seating and free parking. Service counters run <b>Mon–Fri 8:30–4:30</b> (☎ 519-886-1550), the secure drop box waits on the William Street side, and the gender-neutral public washrooms stay open <b>8 a.m.–10 p.m.</b> seven days a week.</p>
       <p class="tiny">🏛️ The building: City Hall went up in <b>1987</b> and gained its <b>green roof in 2005</b> — the first Victorian town hall, designed in 1873 by village architect David W. Gingrich for $10,000, served Waterloo for 95 years on the site where <b>Marsland Centre</b> now stands. Free 2-hour parking in the City Centre Lot; the ION's Waterloo Public Square station is 300 m away.</p>
-      <button class="big-btn" id="in-ch">🚪 Step into the council chamber</button>
+      <button class="big-btn" id="in-ch">🚪 Step into the atrium</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="ch-agenda">🗳️ Peek at tonight's agenda</button>
       <div style="height:8px"></div>
@@ -629,7 +625,7 @@
       <button class="big-btn" id="ch-note">✉️ Drop a note in the suggestion box</button>
       <div style="height:8px"></div>
       <button class="big-btn" id="rok">Just admiring the doors</button></div>`);
-    $("#in-ch").addEventListener("click", () => enterInterior("cityhall"));
+    $("#in-ch").addEventListener("click", () => enterInterior("cityAtrium"));
     $("#ch-projects").addEventListener("click", openProjects); /* prompt 10 */
     $("#ch-note").addEventListener("click", openCivicNote); /* round 79 */
     $("#ch-agenda").addEventListener("click", () => {
@@ -697,7 +693,7 @@
     const st = GameAPI.state;
     const spot = (x, emoji, label, fn) => ({ x, emoji, label, fn });
     return [
-      ifDoor("Step back onto Regina Street"),
+      roomLink(84, "🛗", "Return to the City Hall atrium", "cityAtrium", 421),
       spot(145, "📋", "Read the service-counter plaque", () => {
         toast("📋 The plaque: service counters open Monday to Friday, 8:30 to 4:30 — customer service ☎ 519-886-1550 — and the secure drop box on the William Street side never sleeps.");
         beep(500, 0.06);

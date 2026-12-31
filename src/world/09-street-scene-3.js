@@ -42,6 +42,10 @@ l="${roof}"/>
      changes on top: people, traffic, sky, weather, quest props and showtimes. */
   const TILE_W = 1040, TILE_N = 29, SKYLINE_W = 1430, CLOUD_W = 2400, SCREEN_W = 2200;
 
+  // Keep each baked scene on the same revision as the world script.
+  const ART_QUERY = document.currentScript ? new URL(document.currentScript.src).search : "";
+  const streetTile = (mood, i) => `art/${mood}-${i}.webp${ART_QUERY}`;
+
   function streetMood() {
     const st = GameAPI.state;
     return ((st.winter ? "winter" : "") + (st.night ? "night" : "")) || "day";
@@ -80,8 +84,8 @@ l="${roof}"/>
         setTimeout(() => { if (cell.__mood === mood) while (cell.firstChild && cell.firstChild !== img) cell.firstChild.remove(); }, 1000);
       });
       /* a missing picture falls back to the daytime street */
-      img.addEventListener("error", () => { if (img.getAttribute("href") !== `art/day-${i}.webp`) img.setAttribute("href", `art/day-${i}.webp`); });
-      img.setAttribute("href", `art/${mood}-${i}.webp`);
+      img.addEventListener("error", () => { if (img.getAttribute("href") !== streetTile("day", i)) img.setAttribute("href", streetTile("day", i)); });
+      img.setAttribute("href", streetTile(mood, i));
       cell.appendChild(img);
     }
   }
@@ -89,7 +93,7 @@ l="${roof}"/>
   /* pictures that come in a day and a night version; the skyline has a winter one too */
   function spriteHref(name) {
     const st = GameAPI.state;
-    return `art/${name}-${st.night ? "night" : st.winter && name === "skyline" ? "winter" : "day"}.webp`;
+    return `art/${name}-${st.night ? "night" : st.winter && name === "skyline" ? "winter" : "day"}.webp${ART_QUERY}`;
   }
   function sprite(name, x, y, w, h) {
     return `<image data-sprite="${name}" href="${spriteHref(name)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
@@ -108,10 +112,14 @@ l="${roof}"/>
   function lit(markup, vb) { /* any drawing that should take part in the street's light; vb = its box */
     let i = figs.findIndex((f) => f.markup === markup);
     if (i < 0) i = figs.push({ markup, vb }) - 1;
-    return `<g class="fig" data-fig="${i}">${markup}</g>`;
+    // Keep cache keys stable across room visits, but scope live SVG paint ids
+    // to one instance while its cached picture is being decoded.
+    const drawing = markup.includes("avatar-paint-") ? markup.replaceAll("avatar-paint-", avatarPrefix()) : markup;
+    return `<g class="fig" data-fig="${i}">${drawing}</g>`;
   }
   function figure(state, pose = "stand") {
-    return lit(buildCharacter(state, pose, true).replace('class="char"', ""), [0, 0, 420, 640]);
+    if (illustrated()) return PlayArt.doll(state, pose).replace('class="char"', 'class="doll"');
+    return lit(buildCharacter(state, pose, true, "avatar-paint-").replace('class="char"', ""), [0, 0, 420, 640]);
   }
   function litPicture(i, night, done) {
     const key = i + (night ? "n" : "d"), { markup, vb: [x, y, w, h] } = figs[i];
@@ -119,10 +127,10 @@ l="${roof}"/>
     const k = 640 / h, box = `x="${x}" y="${y}" width="${w}" height="${h}"`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * k}" height="640" viewBox="${x} ${y} ${w} ${h}"><defs>
       <filter id="f" filterUnits="userSpaceOnUse" ${box} color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="${8 / k}" result="round"/>
-        <feDiffuseLighting in="round" surfaceScale="${10 / k}" diffuseConstant="1.18" lighting-color="#fff3df" result="light"><feDistantLight azimuth="222" elevation="50"/></feDiffuseLighting>
-        <feColorMatrix in="SourceGraphic" type="saturate" values=".78" result="soft"/>
-        <feComposite in="soft" in2="light" operator="arithmetic" k1="1.1" k2=".02" result="shaded"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="${6 / k}" result="round"/>
+        <feDiffuseLighting in="round" surfaceScale="${5 / k}" diffuseConstant="1.2" lighting-color="#fff3e2" result="light"><feDistantLight azimuth="222" elevation="54"/></feDiffuseLighting>
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".86" result="soft"/>
+        <feComposite in="soft" in2="light" operator="arithmetic" k1=".74" k2=".32" result="shaded"/>
         <feComposite in="shaded" in2="SourceAlpha" operator="in"/>
       </filter></defs><g filter="url(#f)">${markup}</g></svg>`;
     const img = new Image();
@@ -171,7 +179,7 @@ l="${roof}"/>
   /* ---------------- sky ---------------- */
   function skySvg() {
     const stops = {
-      day: ["#3473ac", "#a2ccec", "#f5f1e6"], golden: ["#547499", "#ffba74", "#fff0c9"], dawn: ["#596eab", "#ffb7b1", "#fff0d7"],
+      day: illustrated() ? ["#75cdff", "#acdefc", "#ffeddb"] : ["#3473ac", "#a2ccec", "#f5f1e6"], golden: ["#547499", "#ffba74", "#fff0c9"], dawn: ["#596eab", "#ffb7b1", "#fff0d7"],
       winter: ["#6c92b2", "#ccdce6", "#f4f5f6"], grey: ["#657384", "#bac6cb", "#dfe3e0"], night: ["#060916", "#182442", "#554857"],
     };
     let stars = "";
@@ -184,13 +192,31 @@ l="${roof}"/>
     return `
     <defs>
       ${Object.keys(stops).map((k) => `<linearGradient id="sky-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${stops[k][0]}"/><stop offset=".45" stop-color="${stops[k][1]}"/><stop offset=".84" stop-color="${stops[k][2]}"/></linearGradient>`).join("")}
-      <filter id="sunlit" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values=".91"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues=".02 .195 .52 .82 1"/>
-          <feFuncG type="table" tableValues=".03 .225 .52 .80 .995"/>
-          <feFuncB type="table" tableValues=".052 .27 .51 .76 .96"/>
+      <filter id="storybook-light" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="1.34"/>
+        <feComponentTransfer result="colour">
+          <feFuncR type="table" tableValues=".22 .31 .52 .69 .81 .94 1"/>
+          <feFuncG type="table" tableValues=".16 .29 .47 .66 .8 .94 1"/>
+          <feFuncB type="table" tableValues=".29 .37 .54 .68 .8 .92 .99"/>
         </feComponentTransfer>
+        <feComponentTransfer>
+          <feFuncR type="discrete" tableValues=".06 .17 .28 .39 .5 .61 .72 .83 .94 1"/>
+          <feFuncG type="discrete" tableValues=".06 .17 .28 .39 .5 .61 .72 .83 .94 1"/>
+          <feFuncB type="discrete" tableValues=".06 .17 .28 .39 .5 .61 .72 .83 .94 1"/>
+        </feComponentTransfer>
+        <feComposite in2="colour" operator="arithmetic" k2=".36" k3=".64"/>
+      </filter>
+      <filter id="sunlit" color-interpolation-filters="sRGB">
+        <!-- Scatter only bright sunlit surfaces, retaining detail in the shadows. -->
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 .88  0 0 0 0 .63  .44 1.4 .16 0 -1.55"/>
+        <feGaussianBlur stdDeviation="8" result="halation"/>
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".84"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".016 .168 .46 .82 1"/>
+          <feFuncG type="table" tableValues=".028 .195 .47 .79 .99"/>
+          <feFuncB type="table" tableValues=".046 .226 .46 .73 .95"/>
+        </feComponentTransfer>
+        <feBlend in2="halation" mode="screen"/>
       </filter>
       <filter id="streetBloom" color-interpolation-filters="sRGB">
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .75 1 .25 -1.17 0"/>
@@ -248,7 +274,7 @@ l="${roof}"/>
      cooler skylight for the foreground shadows during dawn and dusk. */
   function daylight() {
     const light = {
-      day: ["#fff4d9", .28, 0], golden: ["#ffce82", .55, .27], dawn: ["#ffded6", .49, .24],
+      day: ["#ffe4ac", .32, 0], golden: ["#ffce82", .55, .27], dawn: ["#ffded6", .49, .24],
       winter: ["#fffbef", .34, .08], grey: ["#d5e4ef", .21, .35], night: ["#617eb5", .09, .02],
     };
     return `<g id="sky-tint" pointer-events="none"><defs>
@@ -538,8 +564,9 @@ l="${roof}"/>
   function npcState(seed) {
     const p = (n) => seed * 7919 % n;
     return {
+      portrait: "local" + (seed % 4),
       skin: p(SKINS.length), hairStyle: 1 + p(HAIR_STYLES.length - 1), hairColor: [1, 0, 2, 4, 9, 3, 0, 1][seed % 8], /* natural shades for the townspeople */
-      eyes: p(4), brows: p(3), mouth: p(4), blush: seed % 2 === 0,
+      eyes: 0, brows: 0, mouth: 0, blush: seed % 2 === 0,
       top: TOPS[p(TOPS.length)].id, topColor: p(OUTFIT_COLORS.length),
       bottom: BOTTOMS[1 + p(BOTTOMS.length - 1)].id, bottomColor: p(OUTFIT_COLORS.length),
       shoes: SHOES[p(SHOES.length)].id, shoeColor: p(OUTFIT_COLORS.length),
@@ -562,7 +589,11 @@ l="${roof}"/>
     svg.innerHTML = buildWorld() + npcs + questMarkers() +
       `<g id="winter-layer" class="${st.winter ? "" : "off"}">${buildWinterLayer()}</g>` +
       (st.pet ? `<g id="dog-g"><ellipse cx="4" cy="-1" rx="38" ry="6" fill="url(#figShadow)"/><g class="dog-in">${lit(dogSvg(), [-60, -120, 130, 130])}</g></g>` : "") +
-      `<g id="player-g">${FIG_SHADOW}<g id="player-facing"><g id="player-bob">${umbrellaSvg(st.rain)}${figure(st)}</g></g></g>` +
+      `<g id="player-g">${FIG_SHADOW}
+        <g class="fig-shadow" opacity=".32" pointer-events="none">
+          <use href="#player-facing" transform="translate(210 590) matrix(1 0 -.56 .14 0 0) translate(-210 -590)" style="filter:brightness(0) blur(6px)"/>
+        </g>
+        <g id="player-facing"><g id="player-bob">${umbrellaSvg(st.rain)}${actorArt("You")}</g></g></g>` +
       trafficLayer() + seasonalPetals() + daylight() +
       `<g id="snowfall" class="${st.winter ? "" : "off"}">${snowfall()}</g>` +
       `<g id="snow-glimmer" class="${st.winter ? "" : "off"}" pointer-events="none">${snowGlimmer()}</g>` +
@@ -570,7 +601,9 @@ l="${roof}"/>
       `<g id="firefly-layer" class="${st.night && !st.winter ? "" : "off"}" pointer-events="none">${fireflies()}</g>` +
       vignette(); /* round 285: the grade sits on the very top */
     placeDog();
+    if (!inside) drawCast();
     lightFigures();
+    drawItems();
     updatePlayer();
     updateNightUI();
     updateSkyUI();

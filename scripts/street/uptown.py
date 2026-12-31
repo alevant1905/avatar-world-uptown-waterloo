@@ -180,6 +180,24 @@ def carnegie(x0, w):
     K.shell(b, rb, 0, W, zt); q.flush(); b.flush()
 
 
+def eaves(b, width, z, reach, trim):
+    """Folded gutter lip, downpipe with two elbows and wall brackets."""
+    m = metal("#72716c", .54, .55)
+    b.along_x(trim, [(-reach-.1,z+.02),(-reach,z+.02),(-reach,z-.1),(-reach-.07,z-.1)], -.18, width+.18)
+    b.tube(m, (-.18,-reach-.1,z+.02), (width+.18,-reach-.1,z+.02), .017)
+    x = width - .09
+    points = [(x,-reach-.04,z), (x,-reach-.04,z-.17), (x,-.09,z-.42), (x,-.09,.31), (x,-.32,.1), (x,-.58,.1)]
+    for a, c in zip(points, points[1:]): b.tube(trim, a, c, .051, n=10)
+    for h in (.46, 1.64, z-.53): b.box(m, x-.057, x+.057, -.148, -.012, h, h+.04)
+
+
+def chimney(b, x, y, z, w, h, rb):
+    b.box(rb, x, x+w, y, y+.5, z, z+h)
+    b.box(rb, x-.034, x+w+.034, y-.04, y+.54, z+h-.21, z+h-.15)
+    b.box(stone("#938475"), x-.055, x+w+.055, y-.05, y+.55, z+h-.07, z+h)
+    b.box(plaster("#88462b"), x+.09, x+w-.09, y+.11, y+.39, z+h, z+h+.13)
+
+
 def h81(x0, w):
     """81 Albert St: Edwardian red brick with cream trim, a gabled roof and a columned porch"""
     b = B(x0 + 22, sy=520); W = (w - 44) / S; rb = brick("#a24a35", "#8a3d2b", "#b18674", wear=.35); cr = paint("#e8dcae", .5); rf = shingle("#57463f"); sh = shakes("#7a5546"); g = .7; f2 = g + 2.65; zt = f2 + 2.35; st = stone("#8f8a82", (.5, .28))
@@ -189,12 +207,23 @@ def h81(x0, w):
     for a, c, ya, yb in ((.25, .7, 0, -.45), (.7, 1.6, -.45, -.45), (1.6, 2.05, -.45, 0)):
         b.poly(cr, [(a, ya, f2 + .1), (c, yb, f2 + .1), (c, yb, zt), (a, ya, zt)])
     b.box(plain("#2a2f33", .1, .8), .82, 1.48, -.47, -.45, f2 + .75, f2 + 1.95); bar(b, cr, .82, 1.48, f2 + 1.33, f2 + 1.39, -.47, .02); b.box(cr, .15, 2.15, -.5, 0, f2, f2 + .12)
+    for x in (.31, .64, .76, 1.49, 1.58, 1.95):
+        y = max(-.45, abs(x-1.15) - .9)
+        b.box(cr, x, x+.05, y-.055, y+.06, f2+.1, zt)
+    b.box(cr, .67, 1.63, -.55, -.44, f2+.65, f2+.74)
+    b.box(cr, .65, 1.65, -.53, -.44, f2+2, f2+2.11)
+    b.poly(glass(), [(.82,-.48,f2+.75),(1.48,-.48,f2+.75),(1.48,-.48,f2+1.95),(.82,-.48,f2+1.95)])
     ht = 2.0; b.along_y(sh, [(-.1, zt), (W + .1, zt), (W / 2, zt + ht)], -.02, .2); L.gable_roof(b, rf, 0, W, zt, ht, -.45, 2.4, .4, .13, cr); sash(b, W / 2 - .7, W / 2 - .1, zt + .35, zt + 1.15, .0, cr); sash(b, W / 2 + .1, W / 2 + .7, zt + .35, zt + 1.15, .0, cr)
     # porch
     pz = g + 2.35; b.box(st, W - 2.35, W + .1, -1.5, 0, 0, g); b.box(wood("#8d8276", .7, .14, 1), W - 2.4, W + .15, -1.55, 0, g, g + .06)
     for x in (W - 2.2, W - 1.75, W - .1): b.lathe(cr, x, -1.38, [(.13, g), (.13, g + .1), (.09, g + .15), (.075, pz - .15), (.12, pz - .08), (.12, pz)], 14)
     picket(b, cr, W - 2.2, W - 1.6, -1.4, g + .06, g + .85); b.box(cr, W - 2.4, W + .15, -1.55, 0, pz, pz + .28); L.gable_roof(b, rf, W - 2.4, W + .15, pz + .28, .75, -1.65, 0, .1, .09, cr); b.along_y(cr, [(W - 2.4, pz + .28), (W + .15, pz + .28), (W - 1.125, pz + 1.03)], -1.5, -1.4); L.steps(b, st, W - 1.5, W - .4, 4, -1.5, g / 4, .22)
-    b.box(rb, W - .9, W - .4, 1, 1.5, zt + .3, zt + 2.1); K.shell(b, rb, 0, W, zt); b.flush()
+    for x in (W/2-.7, W/2+.1):
+        b.box(plain("#26333b", .2), x+.05, x+.55, -.067, -.05, zt+.4, zt+1.10)
+        bar(b, cr, x, x+.6, zt+.72, zt+.76, -.07)
+        bar(b, cr, x+.28, x+.32, zt+.4, zt+1.10, -.07)
+    chimney(b, W-.9, 1, zt+.3, .5, 1.8, rb)
+    K.shell(b, rb, 0, W, zt); b.flush()
 
 
 def h85(x0, w):
@@ -236,7 +265,12 @@ def h85(x0, w):
     L.gable_roof(q, rf, a, c, zs, ap - zs, -.5, 3.2, .42, .12, tb); q.flush()
     # the main roof behind, running along the street
     b.poly(rf, [(-ov, .25, z2), (W + ov, .25, z2), (W + ov, 2.6, z2 + 2.35), (-ov, 2.6, z2 + 2.35)]); b.box(tb, -ov - .04, -ov + .06, .1, .3, z2 - .3, z2)
-    b.box(rb, W - .35, W + .1, 1.9, 2.4, z2 + 1.6, z2 + 3.3)
+    chimney(b, W-.35, 1.9, z2+1.6, .45, 1.7, rb)
+    eaves(b, W, z1, .61, tb)
+    for x in (d0-.16, d1+.05):
+        for i in range(1, 6):
+            t = i/6
+            b.box(m, x-.016, x+.016, -1.27+t*1.25, -1.24+t*1.25, .44+g*t, .95+g*t)
     if K.NIGHT: light(b, "POINT", (d1 + .3, .8, ez - .5), 55, "#ffcf90", .1)
     b.poly(plain("#6d5a3e", .95), [(d0 + .05, .9, g + .012), (d1 - .05, .9, g + .012), (d1 - .05, 1.45, g + .012), (d0 + .05, 1.45, g + .012)])
     for x in (0, W): b.poly(rb, [(x, 0, 0), (x, 2.6, 0), (x, 2.6, ez), (x, 0, ez)])
@@ -246,6 +280,7 @@ def h85(x0, w):
 def h87(x0, w):
     """87 Albert St: a small 1866 house in brown cedar shingles"""
     b = B(x0 + 14, sy=518); W = (w - 28) / S; sh = shakes("#6b4634"); fr = paint("#eeeae0", .45); rf = shingle("#7c7d80", .3, .15); zt = 2.75; hs = [(.55, 1.2, .95, 2.1), (W - 1.25, W - .55, .95, 2.1), (1.85, 2.6, .12, 2.2)]
+    eaves(b, W, zt, .45, fr)
     wall(b, sh, 0, W, 0, zt, hs, reveal=.1, rev=fr); [sash(b, *h, .1, fr, cols=1, rows=2, sill=fr) for h in hs[:2]]; door(b, *hs[2][:2], 2.2, .1, fr, paint("#3a3f42", .4), transom=0, glassy=True); K.wall_lamp(b, 2.85, 1.9)
     L.side_roof(b, rf, 0, W, zt, 2.0, 0, 3.6, .4, 0, fr); b.box(brick("#9a4a36", "#833b29"), W * .55, W * .55 + .5, 1.9, 2.4, zt + 1.2, zt + 2.9); L.steps(b, stone("#8f8a82"), 1.75, 2.7, 1, -.02, .12, .3); K.shell(b, sh, 0, W, zt); b.flush()
 
@@ -328,18 +363,30 @@ def stop(x0, w): pass
 
 
 def mortys(x0, w):
-    """Morty's Pub, 272 King St N. No reference photo was found, so this is a plain brick plaza pub"""
-    b = B(x0); W = w / S; rb = brick("#8b5240", "#74412f", "#a8988a"); fr = metal("#24282a", .45); wd = wood("#4e3526", .55, .16); top = 4.7
+    """Morty's Pub, 272 King St N. Pale single-storey frontage and red patio rails"""
+    b = B(x0); W = w / S; rb = plaster("#ded8c9", .24); fr = metal("#24282a", .45); red = paint("#b61b23", .38); top = 4.7
     b.box(rb, 0, W, 0, .4, 3.25, top); b.box(metal("#2c3032", .5), -.05, W + .05, -.12, .4, top, top + .14)
     for x in (0, 2.35, W - 2.7, W - .35): b.box(rb, x, x + .35, -.06, .5, 0, 3.3)
     store(b, .35, 2.35, 3.0, fr, style="bar", wallc="#8a5a3a", dr=None, tile=rb, bulk=.8); store(b, W - 2.35, W - .35, 3.0, fr, style="bar", wallc="#8a5a3a", dr=None, tile=rb, bulk=.8); store(b, 2.7, W - 2.7, 3.0, fr, style="bar", wallc="#8a5a3a", dr=.5, dw=1.05, bulk=.15)
-    b.box(wd, .2, W - .2, -.2, .02, 3.05, 4.3); text(b, "Morty's Pub", W / 2, -.23, 3.76, .72, paint("#f4e7c4", .4, 0), "slab", W - 1.6, .04); text(b, "272 KING ST N · SINCE 1981", W / 2, -.22, 3.25, .2, paint("#e2a93b", .4, 0), "sans", 3.6, .01); lights_over(b, (1.2, W / 2, W - 1.2), 4.7); K.shell(b, rb, 0, W, top); b.flush()
-    P.patio(x0 + 62, "#2b5a3e", "#f0e7d2", 550); P.patio(x0 + w - 62, "#2b5a3e", "#f0e7d2", 550)
+    for a, c in ((.2, 2.48), (W-2.48, W-.2)):
+        K.awning(b, cloth("#f5f0df"), a, c, 3.17, .36, .72)
+        iron(b, a, c, -2.1, .06, .94, red, .155)
+        b.box(red, a-.04, c+.04, -2.18, -2.04, .94, 1.02)
+        for x in (a,c):
+            b.box(red, x-.045, x+.045, -2.16,-2.04, 0,1.07)
+    b.box(fr, W/2-2.08, W/2+2.08, -.16, .02, 3.26, 4.48)
+    b.box(paint("#fff7ec"), W/2-2, W/2+2, -.18, -.16, 3.33, 4.41)
+    text(b, "Morty's", W/2-.42, -.22, 3.88, .94, red, "slab", 2.85, .035)
+    text(b, "PUB", W/2+1.43, -.22, 3.77, .43, fr, "tall", .85, .025)
+    lights_over(b, (1.2, W/2, W-1.2), 4.7); K.shell(b, rb, 0, W, top); b.flush()
+    for offset in (62, w-62): P.patio(x0 + offset, "#edb732", "#ffda64", 550)
+    P.aframe(x0+115, "BEST", "WINGS", 552)
+
 
 
 def ethels(x0, w):
-    """Ethel's Lounge, 114 King St N: a low roadside lounge with its neon sign and a fenced patio (sign and patio from descriptions, not a photo)"""
-    b = B(x0); W = w / S; sd = siding("#5d4740", .14); st = plaster("#c7b59a", .5); fr = paint("#2a1f1c", .45); top = 4.3; wd = wood("#6a4a35", .7, .13, 2)
+    """Ethel's Lounge, 114 King St N: a low roadside lounge with its neon sign and a fenced patio """
+    b = B(x0); W = w / S; sd = brick("#844932","#693826"); st = brick("#ad674b","#844e37"); fr = paint("#2a1f1c", .45); top = 4.3; wd = wood("#6a4a35", .7, .13, 2)
     wall(b, st, 0, W, 0, 3.0, [(.4, 2.5, .95, 2.45), (3.35, 4.3, .02, 2.45)], reveal=.25); K.shop_room(b, .3, 4.5, 2.7, .3, "#6a3040", "#5a3a2a", 3, "bar", "#ff9fb8")
     for x in (.4, 1.42, 2.44): bar(b, fr, x, x + .07, .95, 2.45, .2)
     b.box(fr, .35, 2.55, .1, .2, .9, .98); b.box(fr, .4, 2.5, .15, .2, 2.4, 2.47); b.poly(glass(reflect=.14), [(.4, .19, .95), (2.5, .19, .95), (2.5, .19, 2.45), (.4, .19, 2.45)]); door(b, 3.35, 4.3, 2.45, .25, fr, paint("#7a2230", .4), transom=0, glassy=True)
@@ -351,6 +398,18 @@ def ethels(x0, w):
     for a, c in ((.05, 2.9),):        # patio fence
         for x in np.arange(a, c, .16): b.box(wd, x, x + .14, -1.02, -.98, .05, .95)
         b.box(wd, a, c, -1.05, -.95, .95, 1.0); b.box(wd, a - .02, a + .06, -1.0, 0, .05, 1.0)
+    # Twin posts and an illuminated letter board by the patio.
+    xx = W-.84
+    for dx in (-.52,.52): b.box(fr, xx+dx-.04, xx+dx+.04, -1.74,-1.65, 0,5.9)
+    b.box(fr, xx-.84, xx+.84, -1.82,-1.61, 4.51,6.04)
+    b.box(paint("#ab1925"), xx-.79, xx+.79, -1.85,-1.82, 5.14,5.99)
+    white = glow("#fff7d6", 1.4 if K.NIGHT else .86)
+    text(b, "Ethel's", xx-.18, -1.88, 5.7, .4, white, "script", 1.08, .012)
+    text(b, "LOUNGE", xx-.18, -1.88, 5.32, .18, white, "sans", 1, .01)
+    pts = [(.32,5.78),(.68,5.78),(.5,5.55),(.32,5.78),(.5,5.55),(.5,5.33),(.39,5.33),(.61,5.33)]
+    for (u,z),(v,h) in zip(pts,pts[1:]): b.tube(white,(xx+u,-1.89,z),(xx+v,-1.89,h),.016,n=6)
+    b.box(white, xx-.78, xx+.78,-1.85,-1.82,4.58,5.08)
+    text(b, "114 KING ST N", xx, -1.88, 4.82, .18, plain("#15171b"), "cond", 1.37, .005)
     K.shell(b, st, 0, W, top); b.flush(); P.patio(x0 + 70, "#6b2f3a", "#f0e4d0", 547)
 
 
@@ -445,14 +504,20 @@ def twin(x0, w):
     for i in range(n):
         xa, xb = W * i / n, W * (i + 1) / n; b.poly(al, [(xa, bow(xa), z0), (xb, bow(xb), z0), (xb, bow(xb), z1), (xa, bow(xa), z1)], True); b.poly(metal("#8b9196", .4), [(xa, bow(xa) - .04, z1), (xb, bow(xb) - .04, z1), (xb, .4, z1 + .02), (xa, .4, z1 + .02)]); b.poly(plain("#d8d6d0", .7), [(xa, .5, z0), (xb, .5, z0), (xb, bow(xb), z0), (xa, bow(xa), z0)])
         for z in (z0, z1 - .05): b.poly(metal("#6e7478", .4), [(xa, bow(xa) - .03, z), (xb, bow(xb) - .03, z), (xb, bow(xb) - .03, z + .06), (xa, bow(xa) - .03, z + .06)])
-    cx = W / 2; yy = bow(cx) - .16; tcol = glow("#e8f4ff", 7 if K.NIGHT else 1.7); text(b, "PRINCESS TWIN", cx, yy, 4.72, .62, tcol, "deco", 4.6, .05); text(b, "CINEMAS", cx + 1.55, yy, 4.2, .27, tcol, "deco", 1.4, .03); b.box(red, cx - 2.25, cx + .75, yy - .03, yy + .02, 4.16, 4.22); b.box(metal("#33373a", .4), cx - 2.3, cx + 2.3, yy + .06, bow(cx) + .3, 4.34, 4.4)
+    cx = W / 2; yy = bow(cx) - .16; tcol = glow("#e8f4ff", 1.65 if K.NIGHT else 1.15)
+    # Separate the channel letters from the bright silver fascia.
+    b.box(paint("#16212c", .74), cx-2.43, cx+2.43, yy+.04, yy+.13, 3.98, 5.15)
+    text(b, "PRINCESS TWIN", cx, yy, 4.72, .62, tcol, "deco", 4.6, .05)
+    text(b, "CINEMAS", cx + 1.55, yy, 4.2, .31, tcol, "deco", 1.4, .03)
+    b.box(red, cx - 2.25, cx + .75, yy - .03, yy + .02, 4.16, 4.22)
+    b.box(metal("#33373a", .4), cx - 2.3, cx + 2.3, yy + .06, bow(cx) + .3, 4.34, 4.4)
     for a, c, sty, wc in ((.15, 2.6, "bakery", "#e9e0cf"), (2.75, W - 2.75, "cafe", "#7a2f2c"), (W - 2.6, W - .15, "cafe", "#c9a16a")): K.shopfront(b, a, c, 3.2, fr, y=.35, door_at=.5 if a > 2 and c < W - 1 else None, door_w=1.7, bulk=.25, style=sty, wallc=wc, floorc="#5a2020", transom=.5)
     for x in (0, 2.6, W - 2.75, W - .15): b.box(cn, x, x + .15, -.05, .5, 0, 3.35)
     # the lit listings box over the doors: the game writes today's films on it
     b.box(metal("#1f2224", .4), cx - 1.38, cx + 1.38, bow(cx) - .3, bow(cx), 2.52, 3.3); b.box(glow("#fff8ea", 1.35 if K.NIGHT else .95), cx - 1.3, cx + 1.3, bow(cx) - .32, bow(cx) - .3, 2.58, 3.24)
     for x, c in ((2.98, "#223a5e"), (3.62, "#7a2a22"), (W - 3.62, "#2b5a4a"), (W - 2.98, "#5a3a6e")):
         b.box(metal("#c9a24e", .3), x - .22, x + .22, .1, .18, .95, 1.75); b.box(plain(c, .4), x - .185, x + .185, .09, .1, .99, 1.71); b.ball(plain(K.R.choice(["#e0a84a", "#d8d2c4", "#c9583c"]), .5), (x, .09, 1.42), .1, 12, (1, .08, 1))
-    if K.NIGHT: light(b, "AREA", (cx, -.7, 3.3), 150, "#ffeccc", 2.2); light(b, "POINT", (cx, yy - .8, 4.4), 45, "#cfe4ff", .3)
+    if K.NIGHT: light(b, "AREA", (cx, -.7, 3.3), 150, "#ffeccc", 2.2); light(b, "POINT", (cx, yy - .8, 4.4), 12, "#cfe4ff", .3)
     text(b, "46 KING ST N", W - 1.2, bow(W - 1.2) - .02, 3.62, .16, plain("#33373a", .5), "sans", 1.2, .006); K.shell(b, cn, 0, W, z1 - .1); b.flush()
 
 
@@ -469,12 +534,30 @@ def carryon(x0, w):
 
 
 def seven(x0, w):
-    """Seven Shores, 10 Regina St N at Dupont: a brick corner unit with a patio (the building itself is not photographed in the sources)"""
-    b = B(x0); W = w / S; rb = brick("#9a7458", "#836047", "#b5a48f"); fr = paint("#2f4a3a", .45); gn = paint("#3f6b4c", .45); top = 5.0; cn = plaster("#cfc6b4", .4)
-    b.box(rb, 0, W, 0, .4, 3.4, top); b.box(cn, -.05, W + .05, -.1, .4, top - .02, top + .14)
-    for x in np.arange(.15, W, .3): b.box(rb, x, x + .14, -.06, 0, top - .5, top - .2)
-    for a, c in ((0, .3), (W - .3, W)): b.box(rb, a, c, -.04, .5, 0, 3.45)
-    store(b, .3, W - .3, 2.7, fr, "Seven Shores", "COMMUNITY CAFE · 10 REGINA ST N", gn, paint("#fbf7ea", .4, 0), "serif", "bakery", "#d9b98a", lamps=3, dr=.5, dw=1.05, bulk=.5, fz=(2.78, 3.5)); K.shell(b, rb, 0, W, top); b.flush(); P.patio(x0 + 56, "#557a52", "#f4efe0", 550); P.patio(x0 + w - 56, "#557a52", "#f4efe0", 550)
+    """Stonework, timber canopy and hanging wood sign at Seven Shores."""
+    b = B(x0); W = w/S; rb = rubble("#c8bba6", "#a38e73", 3.4)
+    fr = paint("#43362d"); oak = wood("#865433", .6); post = wood("#735238", .68, .16, 2)
+    b.box(rb, 0, W, 0,.4, 2.7,5); b.box(stone(), -.05, W+.05, -.1,.4, 4.91,5.1)
+    for a, c in ((0,.34), (W-.34,W)): b.box(rb,a,c,-.04,.5,0,2.75)
+    store(b,.34,W-.34,2.7,fr,style="bakery",wallc="#d9b98a",dr=.5,dw=1.05,bulk=.4)
+    K.awning(b, cloth("#78503a"), W/2-.84,W/2+.84, 2.88,.38,.83)
+    for x in (.26,W-.26):
+        b.box(post, x-.1,x+.1, -1.39,-1.19, 0,3.9)
+        b.tube(oak, (x,-1.33,2.77), (x+.69*(1 if x<1 else -1),-1.33,3.47), .085, n=6)
+    b.box(oak, 0,W, -1.44,-1.21, 3.42,3.68)
+    for x in np.arange(.12,W,.41): b.box(oak,x,x+.09,-1.64,.1,3.68,3.88)
+    b.box(oak,.73,W-.73,-1.51,-1.39,2.81,3.6)
+    text(b, "seven shores", W/2,-1.54,3.32,.43,paint("#f6f1d6"),"serif",W-1.79,.015)
+    text(b, "COMMUNITY CAFE", W/2,-1.54,2.98,.17,paint("#f6f1d6"),"sans",2.4,.012,spacing=1.25)
+    if not K.WINTER:
+        rr = random.Random(581); leaf = K.leaf("#518241")
+        for i in range(370):
+            x = rr.uniform(0,W); z = rr.uniform(3.77,4.02) - (rr.random()**2*.9 if min(x,W-x)<.8 else 0)
+            y = rr.uniform(-1.71,-1.39)
+            b.poly(leaf, [(x-.072,y,z),(x,y+.05,z+.088),(x+.072,y,z),(x,y-.03,z-.086)])
+    lights_over(b, (.58,W-.58), 4.33); K.shell(b,rb,0,W,5); b.flush()
+    for offset in (20,w-20): P.bush(x0+offset,549,.42,seed=offset)
+
 
 
 def longhaul(x0, w):
@@ -627,11 +710,14 @@ def s44(x0, w):
 
 
 def words(x0, w):
-    """Words Worth Books, 96 King St S: a modest brick shop two doors from the store's old home (its present front is not in the photo sources)"""
-    b = B(x0); W = w / S; rb = brick("#8f4a38", "#78392a", "#a8907f"); st = stone("#c9bda4", (.5, .28)); fr = paint("#efeade", .45); mr = paint("#6e1d2a", .4); zt = 6.7; hs = [(c - .42, c + .42, 4.05, 5.5, .1) for c in (.9, W / 2, W - .9)]; wall(b, rb, 0, W, 3.4, zt, hs, reveal=.2); windows(b, hs, .2, fr, st, 2, 2, lk="arch", lm=st, key=st)
+    """Words Worth Books, 96 King St S: display glazing, dark trim and a pale fascia"""
+    b = B(x0); W = w / S; rb = plaster("#ddd2bc",.25); st = stone("#c9bda4", (.5, .28)); fr = paint("#282b2a", .45); mr = paint("#fff9e9", .4); zt = 6.7; hs = [(c - .42, c + .42, 4.05, 5.5, .1) for c in (.9, W / 2, W - .9)]; wall(b, rb, 0, W, 3.4, zt, hs, reveal=.2); windows(b, hs, .2, fr, st, 2, 2, lk="arch", lm=st, key=st)
     for z in np.arange(3.45, zt - .3, .32): [b.box(st, a, c, -.04, .02, z, z + .27) for a, c in ((0, .26 if int(z * 10) % 2 else .18), (W - (.26 if int(z * 10) % 2 else .18), W))]
     b.box(st, -.04, W + .04, -.12, .3, zt - .12, zt); [b.box(rb, a, c, -.02, .3, zt - .1, zt + h) or b.box(st, a - .03, c + .03, -.1, .3, zt + h, zt + h + .1) for a, c, h in ((0, .5, .25), (W / 2 - .6, W / 2 + .6, .25), (W - .5, W, .25))]
-    store(b, .2, W - .2, 2.7, fr, "Words Worth", "BOOKS · 96 KING ST S · SINCE 1984", mr, paint("#f7efdd", .4, 0), "book", "books", "#d9c3a0", lamps=2, dr=.8, dw=.95, bulk=.45, fz=(2.78, 3.42), tile=st); [b.box(st, x, x + .2, -.04, .5, 0, 3.45) for x in (0, W - .2)]; K.shell(b, rb, 0, W, zt); b.flush()
+    b.box(fr, .05, W-.05,-.86,.02,3.46,3.55)
+    for x in (.17,W-.17): b.tube(fr,(x,-.82,3.52),(x,0,3.93),.018,n=8)
+    P.aframe(x0+30,"WORDS WORTH","BOOKS",550)
+    store(b, .2, W - .2, 2.7, fr, "WORDS WORTH BOOKS", None, mr, paint("#161919", .4, 0), "book", "books", "#d9c3a0", lamps=2, dr=.8, dw=.95, bulk=.45, fz=(2.78, 3.42), tile=st); [b.box(st, x, x + .2, -.04, .5, 0, 3.45) for x in (0, W - .2)]; K.shell(b, rb, 0, W, zt); b.flush()
 
 
 # ---------------------------------------------------------------- Regina Street South

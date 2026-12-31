@@ -3,6 +3,7 @@
     pip install bpy pillow
     python scripts/street/street.py bake day                # every tile for one mood
     python scripts/street/street.py bake night 4 5 6        # only some tiles
+    python scripts/street/street.py bake all                # all four moods
     python scripts/street/street.py look day 5400 6600 out.png [scale] [samples]
     python scripts/street/street.py sprites                 # cars, bus, project rewards
     python scripts/street/street.py skyline                 # the towers behind the street
@@ -23,7 +24,7 @@ from layout import X, D
 
 W, TILE = A.W, A.TILE
 LEFT = -A.SHIFT        # the left end of the street in the 3D world (see layout.py)
-SAMPLES = 22      # plenty with the denoiser
+SAMPLES = 26
 ART = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "art"))
 MODS = []
 END = A.ROAD_END                                                   # the road stops where the park begins
@@ -43,6 +44,54 @@ def block(name): return mod(X(name), X(name) + A.P[name][1])
 
 
 # ------------------------------------------------------------------ ground
+def street_edges(a, b):
+    """Drainage, ironwork, patched edges and leaves along the gutter."""
+    g = Batch()
+    iron, slot = metal("#515050", .64, .48), K.plain("#111213", .93)
+    rim = metal("#94887c", .52, .6)
+    leaves = [K.plain(c) for c in ("#9e702f", "#b4a139", "#774731", "#80733a")]
+    for i in range(math.floor(a / 355), math.ceil(min(b, END) / 355)):
+        r = random.Random(201 + 941 * i)
+        px = 355 * i + r.randrange(60, 295)
+        if px >= END or any(x - 48 < px < x + w + 48 for x, w in LANES): continue
+        x, y = px / S, K.depth(593)
+        if i % 2 == 0:
+            g.box(iron, x - .48, x + .48, y - .65, y, -.14, -.12)
+            g.box(slot, x - .4, x + .4, y - .59, y, -.12, -.112)
+            for j in range(9):
+                u = x - .4 + j * .1
+                g.box(iron, u - .018, u + .018, y - .61, y, -.112, -.10)
+            g.box(slot, x - .42, x + .42, y - .012, y, -.12, -.034)
+        else:
+            cy = y - r.uniform(1.1, 1.7)
+            for radius, z, mat in ((.46, -.124, slot), (.425, -.118, rim), (.4, -.109, iron)):
+                g.tube(mat, (x, cy, -.14), (x, cy, z), radius, n=32)
+            for j in range(-3, 4):
+                u = x + j * .1
+                g.box(slot, u, u + .026, cy - .23, cy + .23, -.11, -.10)
+        if not K.WINTER:
+            for j in range(35):
+                u = x + r.gauss(0, 1.22)
+                v = y + r.choice([-.13, .6, 1.4, 3.65]) + r.uniform(-.25, .25)
+                z = -.125 if v < y else .014
+                w = r.uniform(.02, .064)
+                g.poly(r.choice(leaves), [(u-w,v,z), (u,v-w,z+.015), (u+w,v,z), (u,v+w,z+.027)])
+    g.flush("ironwork")
+
+
+def opposite_trees(a, b):
+    """Canopies outside the shot cast soft branch shadows and appear in glass."""
+    for i in range(math.floor(a / 740) - 2, math.ceil(b / 740) + 1):
+        r = random.Random(i * 3217 + 81)
+        x = (i * 740 + r.randint(60, 400)) / S
+        loc = (x, -r.uniform(9.7, 11.8), 0)
+        scale = r.uniform(1.18, 1.46)
+        for mesh in P.tree_mesh("park", 1 + i % 2):
+            if mesh:
+                o = P.put(mesh, loc, i * 2.44, scale)
+                o.visible_camera = False
+
+
 def ground(a, b):
     a, b = max(a, LEFT - 400), min(b, W + 400)
     g = Batch(); d = K.depth
@@ -50,7 +99,9 @@ def ground(a, b):
     def band(m, x0, x1, s0, s1, z=0.0, th=.3):
         x0, x1 = max(x0, a), min(x1, b)
         if x1 > x0: g.box(m, x0 / S, x1 / S, d(s1), d(s0) if s0 is not None else 11, z - th, z, skip="u")
-    paved = [(X("dawb") + 568, X("dawb") + 708, 503, 551), (X("dawb") + 72, X("dawb") + 244, 511, 543)]      # campus walks cut into the lawn
+    paved = [(X("dawb") + 568, X("dawb") + 708, 503, 551), (X("dawb") + 72, X("dawb") + 244, 511, 543)]
+    for name, centre, sy in (("h81", 199, 545), ("h85", 77, 533), ("h87", 125, 521)):
+        paved.append((X(name)+centre-29, X(name)+centre+29, sy, 551))
     walk = K.pavers(); curb = stone("#a39c90", (1.8, .3)); road = K.asphalt(); line = paint("#e9e4d6", .7, .7); unit = K.pavers("#6f6a66", (.22, .11), .5, .006, .16); bike = K.pavers("#77726c", (3, 3), 0, .004, .05); gn = paint("#4d9a5b", .8, .6)
     # Albert Street: lawns behind the sidewalk
     band(K.soil(), LEFT - 400, KING_E, None, 551); band(walk, LEFT - 400, KING_E, 551, 582); band(K.soil(), LEFT - 400, KING_E, 582, 589); band(curb, LEFT - 400, KING_E, 589, 593)
@@ -64,6 +115,8 @@ def ground(a, b):
         band(road, x0, x0 + w, None, 593, .002); band(gn, x0 + 6, x0 + w - 6, 578, 587, .006, .01)
         for e in (x0 - 4, x0 + w - 3): band(curb, e, e + 7, None, 572, .05)
     band(road, LEFT - 400, END, 593, 700, -.14)
+    band(K.pavers("#817a70", (2.4, .34), 0, .009, .18), LEFT - 400, END, 593, 597, -.13, .024)
+    street_edges(a, b)
     x = LEFT - 310
     while x < END - 80: band(line, x, x + 62, 621, 624, -.135, .02) if not any(l - 70 < x < l + w + 10 for l, w in LANES) and not X("lane_tracks") - 70 < x < X("lane_tracks") + 90 else None; x += 150
     for x0, w in LANES: [band(line, x0 + 2 + i * 15, x0 + 10 + i * 15, 597, 639, -.135, .02) for i in range(int((w - 4) / 15) + 1)]
@@ -154,9 +207,9 @@ def bigplanter(px, seed=1, sy=549):
     if not K.WINTER: P.flowers_at(b, (-.38, .38, -.32, .32, .72), ("#a44a9a", "#c05fb0", "#7a4a8c"), 260, seed, .2); q = P.at(px, sy); r = random.Random(seed); [q.tube(K.plain(r.choice(["#5a3a44", "#7a5a5a", "#6d6a45"]), .8), (r.uniform(-.1, .1), 0, .72), (r.uniform(-.4, .4), r.uniform(-.1, .1), r.uniform(1.15, 1.55)), .008, .002, 4, False) for _ in range(34)]; q.flush()
 
 
-def treeguard(px, sy=546, seed=1):
+def treeguard(px, sy=546, seed=1, scale=.82):
     """a young street tree between the two white hoops that stand all along King Street"""
-    P.tree(px, sy, "young", seed, .82); b = P.at(px, sy); m = paint("#e9ebec", .3, .1)
+    P.tree(px, sy, "young", seed, scale); b = P.at(px, sy); m = paint("#e9ebec", .3, .1)
     for s in (-1, 1): pts = [(s * (.22 + .3 * (z / 2.3) ** 2.2), 0, z) for z in (0, .6, 1.2, 1.7, 2.05, 2.3)]; [b.tube(m, p, q, .032, n=8) for p, q in zip(pts, pts[1:])]
     b.flush()
 
@@ -168,7 +221,7 @@ def _():
     x = D("bus"); P.bus_shelter(x, 548); kiosk(D("kiosk")); P.bench(x + 74, 549); P.tree(X("stop") + 312, 500, "street", 3, .95); [P.bush(X("stop") + o, 531, .4, seed=o) for o in range(20, 335, 38)]; P.tree(X("gap1") + 50, 506, "street", 2, .9); [P.bush(X("gap1") + o, 533, .36, seed=o) for o in (14, 46, 82)]
     for n, o, c in (("mortys", 6, "#7a1f2b"), ("ethels", 274, "#1f4d6b"), ("midnight", 4, "#24583d"), ("crown", 4, "#7a1f2b"), ("n50", 4, "#1f4d6b"), ("twin", 425, "#24583d"), ("seven", 266, "#7a1f2b"), ("theatre", 4, "#1f4d6b"), ("hotel2", 4, "#24583d"), ("central", 2, "#7a1f2b"), ("s42", 4, "#1f4d6b"), ("button", 4, "#24583d"), ("cityhall", 3, "#7a1f2b"), ("gap8", 60, None)): P.lamp(X(n) + o, 550, banner=c)
     [bigplanter(X(n) + o, i) for i, (n, o) in enumerate((("caesar", 90), ("crown", 250), ("n52", 196), ("carryon", 200), ("theatre", 160 - 118), ("n10", 14), ("s2", 14), ("s2", 300), ("s44", 178), ("words", 20)))]
-    [treeguard(X(n) + o, 547, i % 4 + 1) for i, (n, o) in enumerate((("caesar", 12), ("midnight", 196), ("n52", 24), ("n50", 178), ("n14", 12), ("hotel2", 230), ("central", 214), ("letter", 176), ("s44", 236)))]
+    [treeguard(X(n) + o, 547, i % 4 + 1, .56 if n == "s44" else .82) for i, (n, o) in enumerate((("caesar", 12), ("midnight", 196), ("n52", 24), ("n50", 178), ("n14", 12), ("hotel2", 230), ("central", 214), ("letter", 176), ("s44", 236)))]
     [bollard(X(n) + o) for n, _, w in A.LANES if n.endswith("_e") or n in ("lane_william",) for o in (-22, -9, w + 9, w + 22)]; [P.bin_(X(n) + o, 548) for n, o in (("mortys", 330), ("twin", 14), ("letter", 6), ("gtr", 362))]; P.newsbox(X("midnight") + 22, "#8f2a22"); P.newsbox(X("midnight") + 48, "#25507a", "THE BELL"); P.hydrant(X("crown") + 26, 553); P.aframe(X("seven") + 135 + 58, "Sticky buns", "TODAY", 554); P.aframe(X("n10") + 172, "Latte art", "OPEN", 555); P.bike_rack(X("central") + 292, 551, 2, ("#2d7f86",)); P.bench(X("s2") + 372, 549); P.bench(X("gap7") + 50, 549); [P.bush(X("gap7") + o, 536, .34, seed=o) for o in (14, 84)]; P.tree(X("gap7") + 50, 512, "street", 1, .9); P.tree(X("gap8") + 40, 512, "street", 2, .9); P.bench(X("gtr") + 180, 551); P.bike_rack(X("button") + 262, 553, 2, ("#c0392b",))
     b = P.at(X("crown") + 294, 551); L.cat(X("caesar") + 252, 553) if not K.WINTER else None
     if K.WINTER: L.hut(D("snowcone"), "SNOW CONES"); P.string_lights([(x, 4.55 if i % 2 else 4.7) for i, x in enumerate(range(X("caesar"), X("lane_erb_e"), 230))], 12, .26, y=-.75)
@@ -242,6 +295,7 @@ def _():
 def build(mood, a, b):
     K.mode("night" in mood, "winter" in mood); P._trees.clear(); K.reset(7)
     K.world(); K.reflections(a / S, b / S); ground(a - 420, b + 260); backdrop(a, b)
+    opposite_trees(a, b)
     for x0, x1, f in MODS:
         if x1 > a - 420 and x0 < b + 260: K.R = random.Random(int(x0 + A.SHIFT if x0 < X("dawb") else x0) * 3 + 1); f()
 
@@ -278,14 +332,41 @@ def skyline(mood):
     row = []
     while x < P_ - 2.5:
         w = min(r.uniform(3.2, 7.5), P_ - x); h = r.choice([4.2, 5.0, 5.8, 6.6, 7.5, 9.6, 11.8]) * r.uniform(.9, 1.1); row.append((x, w, h, r.randrange(6), r.random())); x += w + r.uniform(-.2, 1.6)
+    trim = paint("#d4cfc1"); steel = metal("#525b65", .55, .4)
+    glass = [K.plain(c, .25, .62) for c in ("#223446", "#3f5364", "#52616a", "#273744")]
     for x, w, h, m, q in row:
         for d in (-P_, 0, P_):
             if not -14 < x + d < P_ + 14: continue
-            rr = random.Random(int(q * 1e6)); x0 = x + d; b.box(walls[m], x0, x0 + w, 0, 2, -3, h); b.box(paint("#5a5c5e"), x0 - .05, x0 + w + .05, -.08, 2, h, h + .15); b.box(walls[m], x0 + w * .3, x0 + w * .55, .5, 1.5, h, h + .7)
+            rr = random.Random(int(q * 1e6)); x0 = x + d
+            b.box(walls[m], x0, x0 + w, 0, 2, -3, h)
+            b.box(steel, x0 - .05, x0 + w + .05, -.12, 2, h, h + .1)
+            # Set-back mechanical floors, louvres and rooftop stacks.
+            u = x0 + w * (.12 + .34*q); top = h + .32 + .45*q
+            b.box(walls[m], u, u + .35*w, .5, 1.5, h, top)
+            b.box(trim, u-.05, u+.35*w+.05, .41, 1.55, top, top+.06)
+            for z in (top-.14, top-.21, top-.28):
+                b.box(steel, u+.08, u+.25*w, .44, .51, z, z+.04)
+            for i in range(int(4*q)):
+                vent = x0+.86*w-.21*i
+                b.tube(steel, (vent,.16,h), (vent,.16,h+.46), .064)
+                b.box(steel, vent-.1, vent+.1, .06,.26, h+.45,h+.51)
             n = max(2, int(w / .62)); f = int(h / .82)
             for i in range(n):
+                cx = x0 + w * (i + .5) / n
+                balcony = m in (0, 2, 3) and i in (0, n-1)
+                half = .24 if balcony or m == 3 else .175
                 for j in range(f):
-                    on = K.NIGHT and rr.random() < .42; b.box(K.glow(rr.choice(["#ffcf8a", "#ffe3b5", "#ffd9a0"]), 1.5) if on else K.plain("#39454f", .15, .8), x0 + w * (i + .5) / n - .17, x0 + w * (i + .5) / n + .17, -.02, .1, h - .75 - j * .82, h - .27 - j * .82)
+                    z = h - .75 - j * .82
+                    on = rr.random() < .36
+                    pane = rr.choice(glass); light = rr.choice(["#ffbf77", "#fff2d6", "#ffd9a0"])
+                    if K.NIGHT and on: pane = K.glow(light, 1.5)
+                    b.box(pane, cx-half, cx+half, -.025, .1, z, z+.5)
+                    b.box(steel, cx-.016, cx+.016, -.048, 0, z, z+.5)
+                    b.box(trim, cx-half-.04, cx+half+.04, -.34 if balcony else -.09, .02, z-.056, z)
+                    if balcony:
+                        b.box(steel, cx-.28, cx+.28, -.34, -.31, z+.21, z+.25)
+                        for dx in (-.26, 0, .26):
+                            b.box(steel, cx+dx-.016, cx+dx+.016, -.34, -.31, z, z+.22)
     b.flush()
     for i in range(46):
         x = r.uniform(0, P_); k = r.uniform(.42, .7); sd = 1 + r.randrange(4)
@@ -296,6 +377,28 @@ def skyline(mood):
 def webp(png, out, q):
     from PIL import Image
     Image.open(png).save(out, "WEBP", quality=q, method=6, alpha_quality=80); os.remove(png)
+
+
+def bake(mood, pick):
+    """Share the geometry and lighting across neighbouring camera tiles."""
+    from PIL import Image
+    scale = 1.5
+    group = 4
+    cells = tiles()
+    for start in range(0, len(cells), group):
+        batch = cells[start:start + group]
+        selected = [cell for cell in batch if not pick or cell[0] in pick]
+        if not selected: continue
+        a, b = batch[0][1], batch[-1][2]
+        build(mood, a, b)
+        tmp = os.path.join(ART, f"_{mood}-{start}.png")
+        K.render(tmp, a, b, scale, SAMPLES)
+        with Image.open(tmp) as strip:
+            for i, x0, x1 in selected:
+                cell = strip.crop((round((x0-a)*scale), 0, round((x1-a)*scale), strip.height))
+                cell.save(os.path.join(ART, f"{mood}-{i}.webp"), "WEBP", quality=87, method=4, alpha_quality=90)
+                print("tile", mood, i, flush=True)
+        os.remove(tmp)
 
 
 if __name__ == "__main__":
@@ -317,6 +420,5 @@ if __name__ == "__main__":
                 sprite_scene(mood); catcher(); f(); tmp = os.path.join(ART, f"_{name}.png"); K.render(tmp, x0, x1, 2, 64, y0, y1); webp(tmp, os.path.join(ART, f"{name}-{mood}.webp"), 84)
     elif cmd == "bake":
         mood = sys.argv[2]; pick = [int(v) for v in sys.argv[3:]]; os.makedirs(ART, exist_ok=True)
-        for i, a, b in tiles():
-            if pick and i not in pick: continue
-            build(mood, a, b); tmp = os.path.join(ART, f"_{mood}-{i}.png"); K.render(tmp, a, b, 1.5, SAMPLES); webp(tmp, os.path.join(ART, f"{mood}-{i}.webp"), 78); print("tile", mood, i, flush=True)
+        for variant in (("day", "night", "winter", "winternight") if mood == "all" else (mood,)):
+            bake(variant, pick)
