@@ -47,7 +47,9 @@ const PocketArt = (() => {
     const [wall,roof]=({
       home:["#ffe3a4","#fa7680"],library:["#a1ede0","#4fb8be"],princessTwin:["#b3a7ff","#8464cf"],
       seven:["#ffe6c0","#f39064"],shop:["#ffcada","#eb66a2"],fourall:["#fcdf9c","#85e0cd"],
-      books:["#fbaf80","#c85c72"],mill:["#fae7ce","#73a5bc"]
+      books:["#fbaf80","#c85c72"],mill:["#fae7ce","#73a5bc"],
+      /* round 359: four more uptown landmarks on the map */
+      mortys:["#f0cfa0","#3e6b4f"],hotel:["#f5dfc0","#7a4a35"],oldfirehall:["#f2b49b","#c0392b"],macgregor:["#e9b98c","#4a6f8f"]
     })[id];
     const glass=(x,y,w,h)=>rect(x,y,w,h,"#9bdeef",5)+line(`M${x+5} ${y+h*.63}l${w*.54} -${w*.56}M${x+w*.45} ${y+h*.75}l${w*.3} -${w*.32}`,"#dffaff",4);
     const cone=path("M76 30H108L92 57Z","#e4a154")+oval(92,26,19,15,"#fff4c7")+oval(82,19,14,12,"#ff91bb")+oval(102,19,14,12,"#8ce4d0");
@@ -63,7 +65,17 @@ const PocketArt = (() => {
       shop:rect(24,40,132,24,roof,10)+path("M89 36Q48 61 54 21Q53 7 89 24Q125 7 124 21Q130 61 89 36","#fc86c2")+oval(89,30,10,10,"#fff1b5"),
       fourall:cone,
       books:rect(43,43,94,15,"#ffc369")+rect(51,29,82,14,"#a6e5ce")+rect(37,15,94,14,"#eb889c")+line("M48 22H102M62 36H120M55 51H117","#fff4dd",5),
-      mill:path("M9 61L52 16H129L170 61Z",roof)+path("M54 60L90 23L126 60Z",wall)+glass(83,41,14,17)
+      mill:path("M9 61L52 16H129L170 61Z",roof)+path("M54 60L90 23L126 60Z",wall)+glass(83,41,14,17),
+      /* round 359: the wing pub's plate of drumsticks, the Huether's flag, the fire hall's clock tower, the school bell */
+      mortys:path("M12 60L90 6L168 60V69L90 23L12 69Z",roof)+oval(90,38,32,12,"#fff8e8")+
+        group(76,30,`<g transform="rotate(-22 14 8)"><ellipse cx="14" cy="4" rx="8" ry="10" fill="#c97b3f" stroke="${ink}" stroke-width="2"/><line x1="14" y1="14" x2="14" y2="22" stroke="${ink}" stroke-width="3"/><circle cx="11" cy="23" r="2.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/><circle cx="17" cy="23" r="2.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/></g>`)+
+        group(92,30,`<g transform="rotate(22 12 8)"><ellipse cx="12" cy="4" rx="8" ry="10" fill="#c97b3f" stroke="${ink}" stroke-width="2"/><line x1="12" y1="14" x2="12" y2="22" stroke="${ink}" stroke-width="3"/><circle cx="9" cy="23" r="2.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/><circle cx="15" cy="23" r="2.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/></g>`),
+      hotel:path("M12 60L90 6L168 60V69L90 23L12 69Z",roof)+line("M90 24V4",ink,3)+path("M90 4 L116 10 L90 17 Z","#e5533d")+oval(90,40,10,10,"#9ce1ed"),
+      oldfirehall:rect(30,10,30,50,roof,3)+path("M26 12L45 0L64 12Z","#8f2b20")+rect(30,22,30,6,"#fff3cf",1)+
+        oval(45,40,9,9,"#fff")+line("M45 40V34",ink,2)+line("M45 40L49 42",ink,2)+
+        rect(100,30,44,30,roof,4)+rect(104,34,36,22,"#fff3cf",2)+repeat(3,i=>line(`M104 ${40+i*6}H140`,"#e8b49e",2)),
+      macgregor:rect(76,12,28,36,"#fff3cf",3)+path("M70 14L90 0L110 14Z",roof)+
+        path("M84 30 Q90 20 96 30 Z","#e0a33c",ink,2)+line("M90 30V36",ink,2)+oval(90,38,3,3,"#e0a33c",ink,1.5)
     }[id];
     const awning=["seven","shop","fourall","books"].includes(id);
     const trim=awning ? repeat(8,i=>group(10+i*20,52,path("M3 0H17L20 23Q10 35 0 23Z",i%2?"#fff8df":roof,ink,2))) :

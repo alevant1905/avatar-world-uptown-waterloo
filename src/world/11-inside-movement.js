@@ -248,7 +248,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
   /* The picture map is a set of shortcuts to existing walk-in doors. */
   const mapDoors = [
     ["home","Home","home"], ["wpl","Library","library"], ["princesstwin","Cinema","princessTwin"], ["seven","Café","seven"],
-    ["boutique","Boutique","shop"], ["icecream","Ice cream","fourall"], ["books","Bookshop","books"], ["mill","Mill","mill"]
+    ["boutique","Boutique","shop"], ["icecream","Ice cream","fourall"], ["books","Bookshop","books"], ["mill","Mill","mill"],
+    /* round 359: four more doors on the picture map — the landmarks uptown asks about most */
+    ["mortys","Wing pub","mortys"], ["hotel","Hotel","hotel"], ["oldfirehall","Desserts","oldfirehall"], ["macgregor","School","macgregor"]
   ];
   function townMap() {
     if (busRide || railRide || !$("#modal").hidden) return;
