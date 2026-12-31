@@ -97,7 +97,10 @@ const PocketArt = (() => {
     berries:group(-13,-1,berry)+group(0,-5,berry)+group(13,-1,berry),
     banana:repeat(3,i=>oval(-13+i*13,i===1?-6:-2,8,5,"#fff89e","#d3914a",1.4)+oval(-13+i*13,i===1?-6:-2,2,1.3,"#d3914a","none")),
     fudge:path("M-24 -2C-23 -11 24 -11 24 -2Q27 9 18 4L16 1Q12 0 11 7Q9 14 5 6L4 2Q-5 -1 -11 5Q-16 9 -18 1Z","#9e523f",ink,1.6)+line("M-15 -4L-9 -5","#f6ad85",2),
-    sprinkles:repeat(10,i=>group(i*17%38-19,-i*7%11,line("M-1 -1L2 1",["#ff528b","#44bece","#8944ae","#ffb037"][i%4],2.7)))
+    sprinkles:repeat(10,i=>group(i*17%38-19,-i*7%11,line("M-1 -1L2 1",["#ff528b","#44bece","#8944ae","#ffb037"][i%4],2.7))),
+    /* round 361: maple drizzle and choc chips join the shelf */
+    maple:line("M-20 -4 Q-10 -10 0 -4 Q10 2 20 -4","#c97b3f",4)+line("M-16 1 Q-6 -4 4 1 Q12 5 18 1","#b5651d",3),
+    choc:repeat(6,i=>oval((i*13)%38-19,-(i*7)%9-2,3,2.5,"#6b4226",ink,1))
   };
   function stack(layers) {
     const plate=oval(0,-5,30,6,"#abe9e8",ink,2)+oval(0,-7,27,4,"#fffcef",ink,1.3);

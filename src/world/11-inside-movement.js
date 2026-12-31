@@ -306,7 +306,9 @@ very first Saturday in May is Free Comic Book Day at Carry-On on King St N — s
     name,look:{top,topColor,bottom,bottomColor,shoes,shoeColor,extra}
   }));
   const snackSlots = ["plate1","plate2","plate3","plate4"];
-  const toppings = {cake:"Pancake",cream:"Cream",berries:"Berries",banana:"Banana",fudge:"Fudge",sprinkles:"Sprinkles"};
+  const toppings = {cake:"Pancake",cream:"Cream",berries:"Berries",banana:"Banana",fudge:"Fudge",sprinkles:"Sprinkles",
+    /* round 361: the kitchen shelf grows — maple from the mill and choc chips from the bakery case */
+    maple:"Maple Drizzle",choc:"Choc Chips"};
   const lines = ["Hi!", "Let's play!", "I'm hungry!", "Yum!", "Surprise!", "Your turn!",
     /* round 357: the story tray gets a fuller vocabulary */
     "Follow me!", "Photo time!", "Best day ever!", "Race you!", "Look at this!", "High five!"];
