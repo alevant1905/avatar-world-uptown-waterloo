@@ -261,6 +261,12 @@
 .kit-ghost { z-index:100; position:fixed; top:0; left:0; width:80px; pointer-events:none; filter:drop-shadow(0 3px 4px #58345365); }
 .kit-target { filter:drop-shadow(0 0 10px #ffdf3a) drop-shadow(0 0 4px white); }
 #play-tray .kit-choices.talk { flex-direction:column; align-items:stretch; }
+/* round 364: the hair page — cut chips wrap, dyes are little round pots */
+#play-tray .kit-choices.hair { flex-direction:column; align-items:stretch; gap:6px; overflow-y:auto; }
+#play-tray .kit-choices.hair .hair-cuts { display:flex; flex-wrap:wrap; gap:4px; }
+#play-tray .kit-choices.hair .hair-dyes { display:flex; flex-wrap:wrap; gap:5px; }
+#play-tray .kit-choices.hair .hair-swatch { width:30px; height:30px; border-radius:50%; border:3px solid #fff; box-shadow:0 2px 4px #703d6959; padding:0; flex:none; }
+#play-tray .kit-choices.hair .hair-swatch[aria-pressed="true"] { border-color:#fa94af; transform:scale(1.12); }
 #say-text { min-width:0; flex:1; height:38px; padding:0 12px; border-radius:14px; font:16px "Trebuchet MS",sans-serif; border:2px solid #dbc0f2; }
 #play-tray .line-options { overflow-x:auto; scrollbar-width:thin; }
 #play-tray .line-options button { padding:7px 9px; font-size:13px; white-space:nowrap; background:#ffdfed; color:#893563; flex:1; }

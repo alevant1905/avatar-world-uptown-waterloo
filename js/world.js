@@ -7561,6 +7561,12 @@
       /* round 362: the pose page — six story poses for whoever the kit is pointed at */
       tools=reactions.map(([label,icon],i)=>`<button data-pose="${i}">${icon}<span>${label}</span></button>`).join("");
       tip="Strike a pose for the story — poses appear only on your screen.";
+    } else if (kitMode==="hair") {
+      /* round 364: the hair page — every cut and every dye in the salon, for whoever the kit is pointed at */
+      const cur=actorLook(kitActor);
+      tools=`<div class="hair-cuts">${HAIR_STYLES.map((h,i)=>`<button data-hair="${i}" ${cur.hairStyle===i?'aria-pressed="true"':''}>${h.n}</button>`).join("")}</div>
+        <div class="hair-dyes">${HAIR_COLORS.map((h,i)=>`<button class="hair-swatch" data-haircol="${i}" title="${h.n}" aria-label="${h.n}" ${cur.hairColor===i?'aria-pressed="true"':''} style="background:${h.c}"></button>`).join("")}</div>`;
+      tip="Pick a cut and a colour for "+kitActor+" — the Undo on the Dress-up page brings the old hair back.";
     } else {
       tools=`<form id="say-form"><input id="say-text" maxlength="42" autocomplete="off" placeholder="Write a line for ${kitActor}" aria-label="Story dialogue"><button>Say</button>
         <button type="button" id="clear-speech">Clear</button></form>
@@ -7568,7 +7574,7 @@
       tip="Dialogue appears only on your screen.";
     }
     tray.innerHTML=`<div class="kit-pages">
-      ${[["dress","Dress up"],["snack","Pancakes"],["pose","Poses"],["talk","Dialogue"]].map(([id,label])=>`<button data-kit="${id}" aria-pressed="${kitMode===id}">${label}</button>`).join("")}
+      ${[["dress","Dress up"],["snack","Pancakes"],["pose","Poses"],["hair","Hair"],["talk","Dialogue"]].map(([id,label])=>`<button data-kit="${id}" aria-pressed="${kitMode===id}">${label}</button>`).join("")}
       <button id="kit-close" aria-label="Close play tray">✕</button></div>
       <div class="kit-body">
       <button class="kit-person" id="kit-actor" title="Change character">${actor}<span>${kitActor} ↻</span></button>
@@ -7601,6 +7607,9 @@
     /* round 363: swap the base under whatever is already stacked — breakfast is brave today */
     else if (btn.id==="base-toggle") { cooking[0]=cooking[0]==="cake"?"waffle":"cake"; sfx.hit(); }
     else if (btn.id==="serve-stack") serveStack(kitActor);
+    /* round 364: the hair page — cuts and dyes flow through changeClothes, so Undo covers them too */
+    else if (data.hair!=null) { changeClothes(kitActor,{hairStyle:+data.hair}); }
+    else if (data.haircol!=null) { changeClothes(kitActor,{hairColor:+data.haircol}); }
     /* round 362: the pose page — same six poses the Cast tray uses, one tap away in the kit */
     else if (data.pose!=null) {
       const n=+data.pose;
